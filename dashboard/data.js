@@ -5578,6 +5578,18 @@ window.DSW_DATA = {
      "url": "http://osp.kitchen/foundry/",
      "type": "字体"
     }
+   ],
+   "demo_pages": [
+    {
+     "label": "Web 演示",
+     "path": "demos/anti-design/web.html",
+     "device": "web"
+    },
+    {
+     "label": "移动演示",
+     "path": "demos/anti-design/mobile.html",
+     "device": "mobile"
+    }
    ]
   },
   {
@@ -5703,6 +5715,18 @@ window.DSW_DATA = {
      "name": "GitHub Topic: zine 模板合集",
      "url": "https://github.com/topics/zine",
      "type": "模板"
+    }
+   ],
+   "demo_pages": [
+    {
+     "label": "Web 演示",
+     "path": "demos/punk-zine/web.html",
+     "device": "web"
+    },
+    {
+     "label": "移动演示",
+     "path": "demos/punk-zine/mobile.html",
+     "device": "mobile"
     }
    ]
   },
@@ -5959,6 +5983,18 @@ window.DSW_DATA = {
      "url": "https://designmd.app/library/gen-z-chaos-maximalism",
      "type": "素材"
     }
+   ],
+   "demo_pages": [
+    {
+     "label": "Web 演示",
+     "path": "demos/maximalism/web.html",
+     "device": "web"
+    },
+    {
+     "label": "移动演示",
+     "path": "demos/maximalism/mobile.html",
+     "device": "mobile"
+    }
    ]
   },
   {
@@ -6200,6 +6236,18 @@ window.DSW_DATA = {
      "name": "Russo One 构成主义风无衬线",
      "url": "https://github.com/google/fonts/tree/main/ofl/russoone",
      "type": "字体"
+    }
+   ],
+   "demo_pages": [
+    {
+     "label": "Web 演示",
+     "path": "demos/post-soviet/web.html",
+     "device": "web"
+    },
+    {
+     "label": "移动演示",
+     "path": "demos/post-soviet/mobile.html",
+     "device": "mobile"
     }
    ]
   },
@@ -7437,6 +7485,18 @@ window.DSW_DATA = {
      "name": "Craftpix 免费未来植物图标包",
      "url": "https://craftpix.net/freebies/free-50-futuristic-plant-icons-for-cyberpunk-game/",
      "type": "图标"
+    }
+   ],
+   "demo_pages": [
+    {
+     "label": "Web 演示",
+     "path": "demos/biopunk/web.html",
+     "device": "web"
+    },
+    {
+     "label": "移动演示",
+     "path": "demos/biopunk/mobile.html",
+     "device": "mobile"
     }
    ]
   },
