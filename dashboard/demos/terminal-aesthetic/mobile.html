@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>warden — mobile terminal / 终端风演示</title>
+<style>
+:root{
+  --bg:#0C1A0C; --fg:#39FF14; --amber:#FFB23E; --dim:#7D9683;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:"JetBrains Mono","JetBrains Mono","Cascadia Mono","SF Mono",Consolas,"Courier New",monospace;
+  font-size:13px;line-height:1.6;min-height:100vh;padding-bottom:44px;
+  text-shadow:0 0 6px rgba(57,255,20,.38);
+}
+::selection{background:var(--fg);color:var(--bg)}
+a{color:var(--fg);text-decoration:none}
+.amber{color:var(--amber);text-shadow:0 0 6px rgba(255,178,62,.4)}
+.dim{color:var(--dim);text-shadow:none}
+.inv{background:var(--fg);color:var(--bg);text-shadow:none;padding:0 4px;word-break:break-all}
+.prompt b{font-weight:400;color:var(--amber)}
+.scan{position:fixed;inset:0;z-index:80;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px)}
+.vig{position:fixed;inset:0;z-index:79;pointer-events:none;
+  background:radial-gradient(130% 100% at 50% 42%, transparent 58%, rgba(0,0,0,.5) 100%)}
+.shell{padding:18px 14px 0}
+.banner{font-size:12px;line-height:1.5;white-space:pre;overflow-x:auto;text-shadow:0 0 8px rgba(57,255,20,.5)}
+.tagline{color:var(--dim);margin-top:2px}
+.blink{display:inline-block;width:.62em;height:1.05em;background:var(--fg);vertical-align:text-bottom;animation:cur 1s steps(1) infinite}
+@keyframes cur{50%{opacity:0}}
+.divider{margin:22px 0 10px;color:var(--dim);white-space:pre;overflow:hidden}
+.tbtn{display:inline-block;border:1px solid var(--fg);padding:6px 14px;margin:0 8px 8px 0;color:var(--fg);transition:none;font-size:13px}
+.tbtn:hover,.tbtn:active{background:var(--fg);color:var(--bg);text-shadow:none}
+.tbtn.amber-b{border-color:var(--amber);color:var(--amber)}
+.tbtn.amber-b:hover{background:var(--amber);color:var(--bg)}
+ul.cli{list-style:none;margin:6px 0}
+ul.cli li{padding-left:2ch;text-indent:-2ch;margin:6px 0}
+ul.cli li::before{content:"> ";color:var(--amber)}
+ul.cli b{font-weight:400;color:var(--amber)}
+pre.table{white-space:pre;overflow-x:auto;font-size:11px;margin:10px 0}
+pre.boot{white-space:pre-wrap;margin:6px 0;color:var(--fg)}
+.inputline{margin-top:20px;border:1px solid var(--dim);padding:8px 10px;display:flex;gap:8px;align-items:center}
+.inputline input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--fg);font:inherit;caret-color:var(--fg)}
+.inputline input::placeholder{color:var(--dim)}
+.caret{width:.62em;height:1.05em;background:var(--fg);display:inline-block;animation:cur 1s steps(1) infinite}
+.statusbar{position:fixed;left:0;right:0;bottom:0;z-index:90;height:30px;background:var(--fg);color:var(--bg);
+  text-shadow:none;display:flex;align-items:center;gap:12px;padding:0 12px;font-size:12px;white-space:nowrap;overflow:hidden}
+.statusbar .seg-am{background:var(--amber);padding:0 6px}
+.statusbar .right{margin-left:auto}
+@media (prefers-reduced-motion:reduce){.blink,.caret{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="vig" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<main class="shell">
+  <pre class="banner" aria-label="warden logo">+---------------------+
+|  [ warden ] v2.4.1  |
++---------------------+</pre>
+  <p class="tagline">// 数据管道运行时 · 移动监控端 <span class="blink"></span></p>
+
+  <p><span class="prompt">~/warden $</span> ./boot --verbose</p>
+  <pre class="boot dim" id="boot" aria-live="polite"></pre>
+
+  <p class="divider dim">// ───────── live metrics ─────────</p>
+  <pre class="table">+-------------------+--------+----------+
+| pipeline          | p99    | health   |
++-------------------+--------+----------+
+| orders -> fulfill | 41 ms  | o ok     |
+| events -> ch      | 88 ms  | o ok     |
+| logs -> s3        | 142 ms | ! drain  |
++-------------------+--------+----------+</pre>
+  <p><span class="amber">[warn]</span> logs → s3 回放积压 62%，预计 14 分钟排空。</p>
+
+  <p class="divider dim">// ───────── install ─────────</p>
+  <p><span class="prompt">$</span> <span class="inv">curl -fsSL warden.sh/get | sh</span></p>
+  <p class="dim"># ios / android 均为只读监控视图，写操作请回终端。</p>
+  <div style="margin-top:10px">
+    <a class="tbtn" href="#">[ 快速开始 ]</a>
+    <a class="tbtn amber-b" href="#">[ 帮助手册 ]</a>
+  </div>
+
+  <p class="divider dim">// ───────── capabilities ─────────</p>
+  <ul class="cli">
+    <li><b>watch</b>　延迟流逐秒打印，p50/p95/p99</li>
+    <li><b>replay</b>　任意时间窗事件回放</li>
+    <li><b>guard</b>　越界即 amber 告警</li>
+    <li><b>dump</b>　一行导出 csv / jsonl</li>
+  </ul>
+
+  <div class="inputline">
+    <span class="prompt">~/warden $</span>
+    <input type="text" placeholder="输入命令：help / watch" aria-label="命令输入">
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+</main>
+
+<div class="statusbar">
+  <span>warden v2.4.1</span>
+  <span class="seg-am">3 pipes</span>
+  <span class="right">● 2 ◐ 1 — ctrl+b 帮助</span>
+</div>
+
+<script>
+(function () {
+  var lines = [
+    "[ ok ] warden v2.4.1 mobile — runtime",
+    "[ ok ] linked to host session 0x8f",
+    "[warn] replay buffer 62% — amber",
+    "[ ok ] ready."
+  ];
+  var el = document.getElementById('boot');
+  if (!el) { return; }
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduce = true; }
+  var full = lines.join('\n');
+  if (reduce || !window.requestAnimationFrame) { el.textContent = full + '\n'; return; }
+  var text = ''; var li = 0, ci = 0;
+  function step() {
+    var budget = 2;
+    while (budget-- > 0 && li < lines.length) {
+      text += lines[li].charAt(ci); ci++;
+      if (ci >= lines[li].length) { text += '\n'; li++; ci = 0; budget = 0; }
+    }
+    el.textContent = text + (li < lines.length ? '█' : '');
+    if (li < lines.length) { requestAnimationFrame(step); }
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+
+</body>
+</html>

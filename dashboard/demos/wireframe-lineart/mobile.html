@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线廓 MESHLINE — L1 结构扫描仪（移动端）</title>
+<style>
+/* ============================================================
+   WIREFRAME / LINE ART — 线框透视 · 390 移动布局
+   同一负面纪律：不填色 / 无阴影 / 无渐变 / 无圆角 / 线宽 1-2px / 线条精准
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0B1220;--line:#6EE7F9;--aux:#F0ABFC;
+  --hair:rgba(110,231,249,.18);--hair2:rgba(110,231,249,.34);
+  --t1:rgba(110,231,249,.95);--t2:rgba(110,231,249,.62);--t3:rgba(110,231,249,.42);
+}
+html,body{overflow-x:hidden}
+body{
+  background:var(--bg);color:var(--t1);
+  font-family:"Noto Sans SC","Inter","MiSans","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:300;line-height:1.7;letter-spacing:.02em;
+}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono","IBM Plex Mono",monospace}
+
+header{border-bottom:1px solid var(--hair);position:sticky;top:0;background:var(--bg);z-index:9}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px;max-width:390px;margin:0 auto}
+.logo{display:flex;flex-direction:column;line-height:1.2}
+.logo b{font-weight:400;font-size:14px;letter-spacing:.4em}
+.logo span{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.24em;color:var(--t3)}
+.menu{display:flex;flex-direction:column;gap:5px;padding:6px 2px}
+.menu i{display:block;width:22px;height:1.5px;background:var(--line)}
+.menu i:nth-child(2){width:15px;background:var(--aux)}
+.menu:hover i{background:var(--aux)}
+.menu:hover i:nth-child(2){background:var(--line)}
+
+.hero{padding:44px 20px 36px;max-width:390px;margin:0 auto}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.28em;color:var(--aux);margin-bottom:18px}
+h1{font-weight:200;font-size:32px;line-height:1.4;letter-spacing:.12em}
+h1 small{display:block;font-size:11px;font-weight:300;letter-spacing:.42em;color:var(--t2);margin-top:14px}
+.lede{margin-top:18px;font-size:13px;color:var(--t2)}
+.lede em{font-style:normal;color:var(--aux)}
+
+/* 线框球 */
+.fig{position:relative;margin:30px 0 6px}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.22em;color:var(--t3)}
+.ln{stroke:var(--line);stroke-width:1.2;fill:none}
+.ln2{stroke:var(--line);stroke-width:1;fill:none}
+.aux{stroke:var(--aux);stroke-width:1;fill:none}
+.dash{stroke-dasharray:4 7}
+.dot{fill:var(--aux)}
+.globe{animation:tumble 90s linear infinite;transform-origin:140px 140px}
+@keyframes tumble{to{transform:rotate(360deg)}}
+.draw{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.4s cubic-bezier(.4,0,.2,1) forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.4s}.d3{animation-delay:.7s}.d4{animation-delay:1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.blink{animation:blink 2.6s infinite}.b2{animation-delay:.7s}.b3{animation-delay:1.3s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.gtoggle{position:absolute;right:0;top:-4px;display:flex;align-items:center;gap:8px;cursor:pointer;
+  font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.2em;color:var(--t2);user-select:none}
+.gtoggle .box{width:11px;height:11px;border:1px solid var(--hair2);position:relative}
+input.gi{display:none}
+input.gi:not(:checked) ~ .guides{opacity:0}
+.guides{transition:opacity .2s}
+input.gi:checked ~ .fig .gtoggle .box::after{content:"";position:absolute;inset:2px;background:var(--aux)}
+
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair2);margin-top:26px}
+.metric{padding:14px 6px 4px;border-right:1px solid var(--hair)}
+.metric:last-child{border-right:0}
+.metric b{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:19px}
+.metric span{font-size:9px;letter-spacing:.2em;color:var(--t3)}
+
+.sec-head{display:flex;align-items:baseline;gap:14px;padding:34px 20px 16px;max-width:390px;margin:0 auto}
+.sec-head .no{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--aux);letter-spacing:.26em}
+.sec-head h2{font-weight:200;font-size:20px;letter-spacing:.3em}
+.sec-head hr{flex:1;height:1px;background:var(--hair);border:0}
+
+.feat{max-width:390px;margin:0 auto;border-top:1px solid var(--hair2)}
+.feat article{padding:22px 20px;border-bottom:1px solid var(--hair2);transition:background .18s}
+.feat article:hover{background:rgba(110,231,249,.05)}
+.feat .top{display:flex;align-items:center;gap:16px}
+.feat svg{width:44px;height:44px;flex:none}
+.feat h3{font-weight:400;font-size:15px;letter-spacing:.22em}
+.feat .tag{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.22em;color:var(--aux);margin-top:3px}
+.feat p{font-size:12px;color:var(--t2);margin-top:12px}
+
+.spec{max-width:390px;margin:0 auto 8px}
+.spec .row{display:grid;grid-template-columns:64px 1fr 96px;gap:8px;padding:13px 20px;border-bottom:1px solid var(--hair);align-items:baseline;transition:background .15s}
+.spec .row:hover{background:rgba(110,231,249,.05)}
+.spec .row i{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--aux);letter-spacing:.14em}
+.spec .row b{font-weight:300;font-size:12px;color:var(--t2)}
+.spec .row b u{text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--t1);display:block;letter-spacing:.04em}
+.spec .head{display:grid;grid-template-columns:64px 1fr 96px;gap:8px;padding:10px 20px;border-top:1px solid var(--hair2);border-bottom:1px solid var(--hair)}
+.spec .head span{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.26em;color:var(--t3)}
+
+.cta-band{max-width:390px;margin:0 auto;padding:38px 20px 44px;border-top:1px solid var(--hair2)}
+.cta-band h2{font-weight:200;font-size:22px;letter-spacing:.28em;margin-bottom:10px}
+.cta-band p{font-size:12px;color:var(--t2);margin-bottom:24px}
+.cta{display:inline-block;border:1px solid var(--aux);color:var(--aux);font-family:"JetBrains Mono",monospace;
+  font-size:11px;letter-spacing:.28em;padding:12px 26px 12px 30px;transition:background .18s,color .18s}
+.cta:hover{background:var(--aux);color:var(--bg)}
+.cta:active{transform:translateY(1px)}
+
+footer{border-top:1px solid var(--hair)}
+footer .in{max-width:390px;margin:0 auto;padding:20px;display:flex;justify-content:space-between}
+footer p{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.2em;color:var(--t3)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <a class="logo" href="#"><b>线廓</b><span>MESHLINE · L1</span></a>
+    <a class="menu" href="#spec" aria-label="菜单"><i></i><i></i><i></i></a>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="kicker">L1 / STRUCTURE SCANNER · REV.04</p>
+  <h1>看不见皮肤，才看得见结构。<small>L1 结构扫描仪</small></h1>
+  <p class="lede">0.02mm 线级精度，一次扫描重建全部经纬与背面线；输出即 CAD 可标注的<em>纯结构模型</em>。</p>
+
+  <input class="gi" type="checkbox" id="guides" checked>
+  <div class="fig">
+    <label class="gtoggle" for="guides"><span class="box"></span>GUIDES</label>
+    <svg viewBox="0 0 280 280" role="img" aria-label="线框球体结构图">
+      <g class="globe">
+        <circle class="ln draw d1" cx="140" cy="140" r="100"/>
+        <ellipse class="ln2 draw d2" cx="140" cy="140" rx="31" ry="100"/>
+        <ellipse class="ln2 draw d2" cx="140" cy="140" rx="63" ry="100"/>
+        <ellipse class="ln2 draw d2" cx="140" cy="140" rx="89" ry="100"/>
+        <line class="ln2 draw d3" x1="40" y1="140" x2="240" y2="140"/>
+        <ellipse class="ln2 draw d3" cx="140" cy="90" rx="87" ry="23"/>
+        <ellipse class="ln2 draw d3" cx="140" cy="190" rx="87" ry="23"/>
+        <ellipse class="ln2 draw d3" cx="140" cy="53" rx="50" ry="12"/>
+        <ellipse class="ln2 draw d3" cx="140" cy="227" rx="50" ry="12"/>
+      </g>
+      <ellipse class="aux dash draw d4" cx="140" cy="140" rx="128" ry="44" transform="rotate(-16 140 140)"/>
+      <line class="aux draw d4" x1="59" y1="227" x2="226" y2="56"/>
+      <circle class="dot blink" cx="226" cy="56" r="3"/>
+      <circle class="dot blink b2" cx="59" cy="227" r="2.5"/>
+      <circle class="dot blink b3" cx="140" cy="40" r="2"/>
+      <g class="guides">
+        <rect class="ln2 dash" x="40" y="40" width="200" height="200"/>
+        <line class="ln2 dash" x1="40" y1="40" x2="240" y2="240"/>
+        <line class="ln2 dash" x1="240" y1="40" x2="40" y2="240"/>
+      </g>
+      <line class="aux" x1="215" y1="60" x2="238" y2="42"/>
+      <text x="188" y="34" fill="#F0ABFC" font-size="9" font-family="JetBrains Mono,monospace" letter-spacing="1.5">Ø 200.00</text>
+      <text x="196" y="96" fill="#F0ABFC" font-size="9" font-family="JetBrains Mono,monospace" letter-spacing="1.5">42.7°</text>
+      <text x="30" y="246" fill="#F0ABFC" font-size="9" font-family="JetBrains Mono,monospace" letter-spacing="1.5">CAM-01</text>
+    </svg>
+    <p class="cap">FIG.01 — L1 全经纬重建 · 1:1</p>
+  </div>
+
+  <div class="metric-row">
+    <div class="metric"><b>0.02</b><span>线级精度 MM</span></div>
+    <div class="metric"><b>3.2S</b><span>单幅重建</span></div>
+    <div class="metric"><b>100%</b><span>背面线保留</span></div>
+  </div>
+</section>
+
+<section id="struct">
+  <div class="sec-head"><span class="no">SEC.02</span><h2>结构能力</h2><hr></div>
+  <div class="feat">
+    <article>
+      <div class="top">
+        <svg viewBox="0 0 76 76" aria-hidden="true">
+          <path class="ln" d="M38 8 68 24v28L38 68 8 52V24Z"/>
+          <path class="ln2" d="M8 24l30 16 30-16M38 40v28"/>
+          <circle class="dot blink" cx="38" cy="8" r="2.5"/>
+        </svg>
+        <div><h3>全经纬重建</h3><p class="tag">F-01 / SOLID</p></div>
+      </div>
+      <p>完整边界线与环线一次成像，结构密度自适应，复杂处自动加密。</p>
+    </article>
+    <article>
+      <div class="top">
+        <svg viewBox="0 0 76 76" aria-hidden="true">
+          <circle class="ln" cx="38" cy="38" r="28"/>
+          <ellipse class="ln2" cx="38" cy="38" rx="12" ry="28"/>
+          <ellipse class="ln2" cx="38" cy="38" rx="24" ry="7"/>
+          <circle class="dot blink b2" cx="38" cy="10" r="2.5"/>
+        </svg>
+        <div><h3>背面线保留</h3><p class="tag">F-02 / BACKFACE</p></div>
+      </div>
+      <p>被遮挡的背半程以虚线层归档，背面与正面同等可信。</p>
+    </article>
+    <article>
+      <div class="top">
+        <svg viewBox="0 0 76 76" aria-hidden="true">
+          <path class="ln" d="M10 60 30 20h36L46 60Z"/>
+          <path class="ln2" d="M22 40h36M28 30h36M16 50h36"/>
+          <circle class="dot blink b3" cx="66" cy="20" r="2.5"/>
+        </svg>
+        <div><h3>等宽标注输出</h3><p class="tag">F-03 / ANNOTATE</p></div>
+      </div>
+      <p>导出即带 Ø、角度、编号的工程视图，进 CAD 不再二次描图。</p>
+    </article>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="sec-head"><span class="no">SEC.03</span><h2>技术规格</h2><hr></div>
+  <div class="spec">
+    <div class="head"><span>NO.</span><span>ITEM</span><span>VALUE</span></div>
+    <div class="row"><i>S-01</i><b>线级精度<u>0.02 mm</u></b><b style="text-align:right">10–300mm 量程</b></div>
+    <div class="row"><i>S-02</i><b>单幅重建<u>3.2 s</u></b><b style="text-align:right">含背面线归档</b></div>
+    <div class="row"><i>S-03</i><b>输出格式<u>OBJ/STL/STEP</u></b><b style="text-align:right">标注层随模型</b></div>
+    <div class="row"><i>S-04</i><b>接口<u>USB-C · GbE</u></b><b style="text-align:right">支持触发器</b></div>
+    <div class="row"><i>S-05</i><b>整机重量<u>740 g</u></b><b style="text-align:right">无外壳饰面</b></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>把实物交给骨架。</h2>
+  <p>预约 30 分钟演示，带一件实物来，当场重建它的全部经纬。</p>
+  <a class="cta" href="#">预约演示 →</a>
+</section>
+
+<footer>
+  <div class="in">
+    <p>MESHLINE 线廓</p>
+    <p>BUILD 2026.10</p>
+  </div>
+</footer>
+
+</body>
+</html>

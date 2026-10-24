@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>warden — pipeline runtime / 终端风演示</title>
+<style>
+:root{
+  --bg:#0C1A0C;        /* 磷光黑绿（卡片 colors） */
+  --fg:#39FF14;        /* 荧光绿 */
+  --amber:#FFB23E;     /* 琥珀 */
+  --dim:#7D9683;       /* 暗灰注释色（prompt：加一个暗灰注释色即止） */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:"JetBrains Mono","JetBrains Mono","Cascadia Mono","SF Mono",Consolas,"Courier New",monospace;
+  font-size:14px;line-height:1.6;
+  min-height:100vh;
+  padding:0 0 46px 0;
+  text-shadow:0 0 6px rgba(57,255,20,.38);
+}
+::selection{background:var(--fg);color:var(--bg)}
+a{color:var(--fg);text-decoration:none}
+.amber{color:var(--amber);text-shadow:0 0 6px rgba(255,178,62,.4)}
+.dim{color:var(--dim);text-shadow:none}
+.inv{background:var(--fg);color:var(--bg);text-shadow:none;padding:0 6px}
+.inv-a{background:var(--amber);color:var(--bg);text-shadow:none;padding:0 6px}
+
+/* CRT 质感层 */
+.scan{position:fixed;inset:0;z-index:80;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px)}
+.vig{position:fixed;inset:0;z-index:79;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 45%, transparent 60%, rgba(0,0,0,.5) 100%)}
+.flicker{position:fixed;inset:0;z-index:81;pointer-events:none;background:rgba(57,255,20,.02);
+  animation:flick .18s steps(1) infinite}
+@keyframes flick{50%{background:rgba(57,255,20,.045)}}
+
+.shell{max-width:960px;margin:0 auto;padding:28px 22px 0}
+
+/* ASCII 横幅 */
+.banner{font-size:15px;line-height:1.5;white-space:pre;overflow-x:auto;
+  text-shadow:0 0 8px rgba(57,255,20,.5);margin-bottom:8px}
+.tagline{color:var(--dim)}
+.blink{display:inline-block;width:.62em;background:var(--fg);height:1.05em;vertical-align:text-bottom;
+  animation:cur 1s steps(1) infinite}
+@keyframes cur{50%{opacity:0}}
+
+/* 分区注释线 */
+.divider{margin:34px 0 16px;color:var(--dim);white-space:pre;overflow:hidden}
+.prompt{color:var(--fg)}
+.prompt b{font-weight:400;color:var(--amber)}
+.cmdline{white-space:pre-wrap}
+
+/* 按钮：方括号 + 反色 hover，无圆角无缓动 */
+.tbtn{display:inline-block;border:1px solid var(--fg);padding:3px 14px;cursor:pointer;
+  color:var(--fg);background:transparent;font:inherit;transition:none}
+.tbtn:hover,.tbtn:focus-visible{background:var(--fg);color:var(--bg);text-shadow:none}
+.tbtn.amber-b{border-color:var(--amber);color:var(--amber)}
+.tbtn.amber-b:hover{background:var(--amber);color:var(--bg)}
+.btnrow{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+
+/* ascii 表 */
+pre.table{white-space:pre;overflow-x:auto;margin:12px 0;color:var(--fg)}
+pre.table .row-warn{color:var(--amber);text-shadow:0 0 6px rgba(255,178,62,.4)}
+
+/* 功能列表 */
+ul.cli{list-style:none;margin:8px 0}
+ul.cli li{padding-left:2ch;text-indent:-2ch;margin:4px 0}
+ul.cli li::before{content:"> ";color:var(--amber);text-shadow:0 0 6px rgba(255,178,62,.4)}
+ul.cli b{font-weight:400;color:var(--amber)}
+
+/* 配置示例 */
+pre.conf{white-space:pre;overflow-x:auto;margin:10px 0}
+
+/* 伪输入 */
+.inputline{margin-top:26px;border:1px solid var(--dim);padding:8px 12px;display:flex;gap:8px;align-items:center}
+.inputline .ph{color:var(--dim)}
+.inputline input{flex:1;background:transparent;border:0;outline:0;color:var(--fg);
+  font:inherit;caret-color:var(--fg);text-shadow:0 0 6px rgba(57,255,20,.38)}
+.inputline input::placeholder{color:var(--dim)}
+.caret{width:.62em;height:1.05em;background:var(--fg);display:inline-block;animation:cur 1s steps(1) infinite}
+
+/* 状态栏 */
+.statusbar{position:fixed;left:0;right:0;bottom:0;z-index:90;height:32px;background:var(--fg);color:var(--bg);
+  text-shadow:none;display:flex;align-items:center;gap:18px;padding:0 16px;font-size:13px;overflow:hidden;white-space:nowrap}
+.statusbar .seg-am{background:var(--amber);padding:0 8px}
+.statusbar .right{margin-left:auto}
+
+@media (max-width:760px){.banner{font-size:11px}.statusbar .mid{display:none}}
+@media (prefers-reduced-motion:reduce){.blink,.caret,.flicker{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="vig" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="flicker" aria-hidden="true"></div>
+
+<main class="shell">
+
+  <pre class="banner" aria-label="warden logo">+----------------------------------------+
+|  [ warden ]  pipeline runtime  v2.4.1  |
++----------------------------------------+</pre>
+  <p class="tagline">// 数据管道运行时 —— 把流量的心跳接进你的终端 <span class="blink"></span></p>
+
+  <p class="cmdline"><span class="prompt">~/warden $</span> ./boot --verbose</p>
+  <pre class="dim" id="boot" aria-live="polite"></pre>
+
+  <p class="divider dim">// ─────────────────────────── what is warden ───────────────────────────</p>
+  <p class="cmdline">warden 是一条装在终端里的数据管道监控线：监听上游、测量延迟、在故障发生<span class="amber">之前</span>把警告打在你的屏幕上。没有仪表盘跳转，没有邮件轰炸——只有一行行诚实的输出。</p>
+  <ul class="cli">
+    <li><b>watch</b>　实时延迟流：p50 / p95 / p99，逐秒打印，肉眼可读</li>
+    <li><b>replay</b>　故障回放：把任意时间窗的原始事件倒回管道重跑</li>
+    <li><b>guard</b>　阈值守卫：越界即 amber 告警，无需配置告警平台</li>
+    <li><b>dump</b>　一行导出 csv / jsonl，喂给你的笔记本或 jupyter</li>
+  </ul>
+
+  <p class="divider dim">// ─────────────────────────── installation ───────────────────────────</p>
+  <p class="cmdline"><span class="prompt">$</span> <span class="inv">curl -fsSL https://warden.sh/get | sh</span></p>
+  <p class="cmdline dim"># 或用包管理器：</p>
+  <p class="cmdline"><span class="prompt">$</span> brew install warden-sh/warden/warden</p>
+  <div class="btnrow">
+    <a class="tbtn" href="#quickstart">[ 快速开始 ]</a>
+    <a class="tbtn amber-b" href="#metrics">[ 查看实时指标 ]</a>
+    <a class="tbtn" href="#config">[ 配置样例 ]</a>
+  </div>
+
+  <p class="divider dim">// ─────────────────────────── metrics :: live ───────────────────────────</p>
+  <pre class="table" id="metrics">+---------------------+----------+-----------+----------+
+| pipeline            | lag p99  | state     | health   |
++---------------------+----------+-----------+----------+
+| orders -> fulfill   | 41 ms    | streaming | o ok     |
+| events -> clickhouse| 88 ms    | streaming | o ok     |
+| logs -> s3 archive  | 142 ms   | replaying | ! drain  |
++---------------------+----------+-----------+----------+</pre>
+  <p class="cmdline"><span class="amber">[warn]</span> logs → s3 archive 正在回放 62% 的积压缓冲，预计 14 分钟后排空。<span class="dim">// 此行为演示数据</span></p>
+
+  <p class="divider dim">// ─────────────────────────── config sample ───────────────────────────</p>
+  <pre class="conf" id="config"><span class="dim"># ~/.warden/config.toml</span>
+<span class="prompt">[listen]</span>            <span class="dim">// 监听哪些上游</span>
+sources  = [<span class="prompt">"postgres"</span>, <span class="prompt">"kafka"</span>, <span class="prompt">"s3"</span>]
+interval = <span class="amber">1s</span>
+
+<span class="prompt">[guard]</span>             <span class="dim">// 阈值守卫</span>
+lag_warn  = <span class="amber">100ms</span>
+lag_crit  = <span class="amber">500ms</span>
+on_breach = <span class="prompt">"print"</span>  <span class="dim">// print | hook | both</span></pre>
+
+  <p class="divider dim" id="quickstart">// ─────────────────────────── quickstart ───────────────────────────</p>
+  <p class="cmdline"><span class="prompt">~/warden $</span> warden attach orders→fulfill</p>
+  <pre class="dim">attaching… done.
+  10:42:01  lag.p99 = 38ms   rows/s = 12,481   state = streaming
+  10:42:02  lag.p99 = 41ms   rows/s = 12,905   state = streaming
+  10:42:03  lag.p99 = 39ms   rows/s = 12,774   state = streaming</pre>
+  <p class="cmdline dim"># 就这些。没有引导页，没有 onboarding 邮件。</p>
+
+  <p class="divider dim">// ─────────────────────────── faq ───────────────────────────</p>
+  <ul class="cli">
+    <li><b>q:</b> 会存我的数据吗？　 <b>a:</b> 不会。warden 只读取延迟与计数，数据帧留在你的机器里。</li>
+    <li><b>q:</b> 支持哪些上游？　 <b>a:</b> postgres / mysql / kafka / kinesis / s3，社区驱动持续增加。</li>
+    <li><b>q:</b> 为什么长得像 1983 年？　 <b>a:</b> 因为终端从未过时，过时的是给终端套壳的仪表盘。</li>
+  </ul>
+
+  <div class="inputline">
+    <span class="prompt">~/warden $</span>
+    <input type="text" placeholder="输入命令（演示）：help / watch / guard" aria-label="命令输入">
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <p class="divider dim">// ─────────────────────────── end of transmission ───────────────────────────</p>
+
+</main>
+
+<div class="statusbar">
+  <span>warden.sh v2.4.1</span>
+  <span class="seg-am">3 pipelines</span>
+  <span class="mid">● 2 streaming · ◐ 1 replaying</span>
+  <span class="right">[0]attach [1]config [2]logs — ctrl+b 帮助</span>
+</div>
+
+<script>
+(function () {
+  var lines = [
+    "[ ok ] warden v2.4.1 — pipeline runtime initialized",
+    "[ ok ] detected 3 sources: postgres / kafka / s3",
+    "[ ok ] healthcheck :: 3/3 green",
+    "[warn] replay buffer at 62% — amber until flushed",
+    "[ ok ] ready. waiting for your command."
+  ];
+  var el = document.getElementById('boot');
+  if (!el) { return; }
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduce = true; }
+  var full = lines.join('\n');
+  if (reduce || !window.requestAnimationFrame) { el.textContent = full + '\n'; return; }
+  var text = '';
+  var li = 0, ci = 0;
+  function step() {
+    var budget = 3;
+    while (budget-- > 0 && li < lines.length) {
+      text += lines[li].charAt(ci);
+      ci++;
+      if (ci >= lines[li].length) { text += '\n'; li++; ci = 0; budget = 0; }
+    }
+    el.textContent = text + (li < lines.length ? '█' : '');
+    if (li < lines.length) { requestAnimationFrame(step); }
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+
+</body>
+</html>

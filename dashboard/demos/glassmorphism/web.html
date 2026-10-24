@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA 音乐 — 沉浸式播放器</title>
+<style>
+/* ============================================================
+   GLASSMORPHISM — 玻璃拟态
+   prompt 槽位落实：
+   ① 结构：24px 大圆角半透明卡片层叠；背景先铺高饱和渐变光斑（紫/蓝/粉）供玻璃折射
+   ② 字体：Noto Sans SC / Noto Sans SC，Semibold 标题 + Regular 正文，白色为主（零外部依赖→系统无衬线栈）
+   ③ 颜色：玻璃面 rgba(255,255,255,.15) + 1px rgba(255,255,255,.3) 描边 + backdrop blur 20px；
+      文字 #FFFFFF / 辅文 rgba(255,255,255,.72)；卡内 colors 全部用于背景光斑：#7C3AED 电紫、#FF1493 桃粉、#0A2540 深海军蓝（渐变暗端）、#FFFFFF 描边文字
+   ④ 排版：左对齐为主，层级靠透明度与模糊差，留白充足（密度低）
+   ⑤ 质感：毛玻璃、折射高光、细白描边；图标线性白（内联 SVG）
+   ⑥ 动效：悬浮上浮 + 模糊增强 200ms；无生硬切换、无纯色不透明面板、无重投影
+   ⑦ 边界：音乐播放器（best_for）
+   prompt_negative 全守：无不透明白面板 / 无低饱和灰底 / 无密集小字 / 背景为亮彩光斑非深色沉重 / 无直角 / 有真 backdrop-blur / 无大面积纯黑 / 无黑色重阴影
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh;
+  font-family:"Noto Sans SC Display","Noto Sans SC Text",-apple-system,"Segoe UI",Noto Sans SC,"HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  color:#FFFFFF;
+  /* 亮彩光斑背景：电紫 → 桃粉 主渐变 + 多枚光斑 + 深海军蓝暗端 */
+  background:
+    radial-gradient(560px 420px at 88% 10%, rgba(255,255,255,.34), rgba(255,255,255,0) 62%),
+    radial-gradient(640px 520px at 8% 90%, rgba(255,20,147,.75), rgba(255,20,147,0) 65%),
+    radial-gradient(720px 560px at 42% 30%, rgba(124,58,237,.85), rgba(124,58,237,0) 70%),
+    radial-gradient(520px 420px at 96% 96%, rgba(10,37,64,.55), rgba(10,37,64,0) 62%),
+    linear-gradient(135deg,#7C3AED 0%,#a544d6 46%,#FF1493 100%);
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.glass{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter:blur(20px);
+  backdrop-filter:blur(20px);
+  border-radius:24px;
+  box-shadow:0 12px 40px rgba(124,58,237,.18);
+  transition:transform .2s ease, box-shadow .2s ease, -webkit-backdrop-filter .2s ease, backdrop-filter .2s ease;
+}
+.glass:hover{
+  transform:translateY(-4px);
+  -webkit-backdrop-filter:blur(28px);
+  backdrop-filter:blur(28px);
+  box-shadow:0 18px 48px rgba(124,58,237,.24);
+}
+.sec{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.muted{color:rgba(255,255,255,.72)}
+
+/* ---- 顶栏 ---- */
+.top{display:flex;align-items:center;gap:24px;padding:26px 40px 6px;max-width:1360px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:600;letter-spacing:.06em}
+.brand .mark{
+  width:40px;height:40px;border-radius:14px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  display:flex;align-items:center;justify-content:center;
+}
+.search{
+  flex:1;max-width:420px;margin-left:16px;
+  display:flex;align-items:center;gap:10px;
+  padding:12px 18px;
+}
+.search input{
+  flex:1;background:transparent;border:0;outline:0;color:#FFFFFF;
+  font:inherit;font-size:14px;
+}
+.search input::placeholder{color:rgba(255,255,255,.72)}
+.user{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500}
+.avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.12));
+  border:1px solid rgba(255,255,255,.45);
+}
+
+/* ---- 主布局 ---- */
+.layout{
+  max-width:1360px;margin:18px auto 60px;padding:0 40px;
+  display:grid;grid-template-columns:220px 1fr 320px;gap:24px;align-items:start;
+}
+
+/* 侧栏 */
+.side{padding:22px 18px;position:sticky;top:24px}
+.side .sec{padding:0 10px 14px}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px;border-radius:16px;font-size:14.5px;font-weight:500;
+  color:rgba(255,255,255,.88);transition:background .2s ease,color .2s ease;
+}
+.nav-item svg{opacity:.9}
+.nav-item:hover{background:rgba(255,255,255,.12)}
+.nav-item.on{background:rgba(255,255,255,.2);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.side .tip{
+  margin-top:18px;padding:14px;border-radius:16px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.72);
+}
+
+/* 中央：正在播放 */
+.now{padding:30px 32px}
+.now-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.chip{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.now-body{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+.art{
+  width:290px;height:290px;border-radius:24px;flex:none;
+  background:
+    radial-gradient(120px 120px at 76% 22%, rgba(255,255,255,.65), rgba(255,255,255,0) 70%),
+    radial-gradient(220px 220px at 22% 84%, rgba(255,20,147,.9), rgba(255,20,147,0) 72%),
+    linear-gradient(140deg,#0A2540 0%,#7C3AED 58%,#FF1493 100%);
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:0 16px 40px rgba(10,37,64,.25);
+  position:relative;overflow:hidden;
+}
+.art::after{ /* 玻璃高光弧 */
+  content:"";position:absolute;left:-30%;top:-58%;width:80%;height:120%;
+  background:linear-gradient(120deg,rgba(255,255,255,.5),rgba(255,255,255,0));
+  transform:rotate(18deg);
+}
+.now-meta{flex:1;min-width:240px}
+.now-meta .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.72);font-weight:600}
+.now-meta h1{font-size:34px;font-weight:600;line-height:1.2;margin:10px 0 6px}
+.now-meta .artist{font-size:16px;color:rgba(255,255,255,.72)}
+.tags{display:flex;gap:10px;margin:18px 0 26px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:500;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);color:rgba(255,255,255,.85)}
+.bar{height:6px;border-radius:999px;background:rgba(255,255,255,.22);position:relative;margin:8px 0 10px}
+.bar i{
+  position:absolute;left:0;top:0;bottom:0;width:42%;border-radius:999px;
+  background:linear-gradient(90deg,rgba(255,255,255,.9),#FFFFFF);
+}
+.bar b{ /* 玻璃播放头 */
+  position:absolute;left:42%;top:50%;width:14px;height:14px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.times{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+.controls{display:flex;align-items:center;gap:18px;margin-top:22px}
+.ctrl{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:transform .2s ease, background .2s ease;
+}
+.ctrl:hover{transform:translateY(-3px);background:rgba(255,255,255,.24)}
+.ctrl.play{width:66px;height:66px;background:rgba(255,255,255,.26)}
+.vol{display:flex;align-items:center;gap:10px;margin-left:auto}
+.vol .bar{width:110px;margin:0}
+
+/* 右栏：队列 */
+.queue{padding:24px 22px}
+.queue .sec{margin-bottom:16px}
+.track{
+  display:flex;align-items:center;gap:14px;
+  padding:11px 12px;border-radius:18px;
+  transition:background .2s ease;
+}
+.track:hover{background:rgba(255,255,255,.13)}
+.track.on{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
+.t-art{
+  width:46px;height:46px;border-radius:14px;flex:none;border:1px solid rgba(255,255,255,.35);
+}
+.t1{background:linear-gradient(135deg,#7C3AED,#FF1493)}
+.t2{background:linear-gradient(135deg,#0A2540,#7C3AED)}
+.t3{background:linear-gradient(135deg,#FF1493,#0A2540)}
+.t4{background:linear-gradient(135deg,#7C3AED 20%,#FF1493 80%)}
+.t5{background:linear-gradient(135deg,#0A2540 10%,#FF1493 90%)}
+.track .tt{flex:1;min-width:0}
+.track .tt b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track .tt span{font-size:12.5px;color:rgba(255,255,255,.72)}
+.track .du{font-size:12.5px;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+
+/* 底部：推荐 */
+.rec{grid-column:1 / -1;padding:26px 30px}
+.rec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.rec-head h2{font-size:22px;font-weight:600}
+.rec-head a{font-size:13.5px;color:rgba(255,255,255,.72);transition:color .2s ease}
+.rec-head a:hover{color:#FFFFFF}
+.rec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.alb{padding:16px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);transition:transform .2s ease, background .2s ease}
+.alb:hover{transform:translateY(-4px);background:rgba(255,255,255,.17)}
+.alb .cov{height:110px;border-radius:16px;border:1px solid rgba(255,255,255,.32);margin-bottom:12px}
+.c1{background:linear-gradient(135deg,#0A2540,#7C3AED)}
+.c2{background:linear-gradient(135deg,#FF1493,#7C3AED)}
+.c3{background:linear-gradient(135deg,#7C3AED,#FF1493)}
+.c4{background:linear-gradient(135deg,#0A2540,#FF1493)}
+.alb b{display:block;font-size:14.5px;font-weight:600}
+.alb span{font-size:12.5px;color:rgba(255,255,255,.72)}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.now,.queue,.side,.rec{animation:rise .5s ease both}
+.queue{animation-delay:.08s}
+.rec{animation-delay:.16s}
+
+@media (max-width:1180px){
+  .layout{grid-template-columns:1fr}
+  .side{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶栏 -->
+<div class="top">
+  <a class="brand" href="#now">
+    <span class="mark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round">
+        <path d="M4 14v-3a8 8 0 0 1 16 0v3"/><path d="M4 14a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2z" fill="rgba(255,255,255,.25)"/>
+        <path d="M20 14a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z" fill="rgba(255,255,255,.25)"/>
+      </svg>
+    </span>
+    AURA 音乐
+  </a>
+  <label class="glass search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="text" placeholder="搜索歌单、播客或心情频道…" aria-label="搜索">
+  </label>
+  <div class="user">
+    <span class="muted">晚上好，林晚</span>
+    <span class="avatar" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- 主布局 -->
+<div class="layout">
+
+  <!-- 左：导航 -->
+  <aside class="glass side">
+    <div class="sec">导航</div>
+    <a class="nav-item on" href="#now">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+      现在播放
+    </a>
+    <a class="nav-item" href="#queue">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h9"/></svg>
+      播放队列
+    </a>
+    <a class="nav-item" href="#rec">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.4 5.3 5.6.6-4.2 3.9 1.2 5.6L12 15.5 7 18.4l1.2-5.6L4 8.9l5.6-.6z"/></svg>
+      为你推荐
+    </a>
+    <a class="nav-item" href="#library">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="6" height="16" rx="2"/><rect x="14" y="4" width="6" height="16" rx="2"/></svg>
+      资料库
+    </a>
+    <div class="tip">今晚的「雨夜氛围频道」已根据你的心率放缓了 12% —— 慢慢听，不着急。</div>
+  </aside>
+
+  <!-- 中：正在播放 -->
+  <section class="glass now" id="now">
+    <div class="now-head">
+      <span class="sec">正在播放 · 雨夜氛围频道</span>
+      <span class="chip">Lossless 24bit</span>
+    </div>
+    <div class="now-body">
+      <div class="art" role="img" aria-label="专辑封面：霓虹雨"></div>
+      <div class="now-meta">
+        <span class="k">Now Playing</span>
+        <h1>霓虹雨 · Neon Rain</h1>
+        <div class="artist">雾岛电台 — 《午夜频率》</div>
+        <div class="tags">
+          <span class="tag">氛围电子</span>
+          <span class="tag">助眠</span>
+          <span class="tag">62 BPM</span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div>
+        <div class="times"><span>1:47</span><span>4:12</span></div>
+        <div class="controls">
+          <button class="ctrl" aria-label="上一首">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"><path d="M17 5v14L8 12z" fill="rgba(255,255,255,.25)"/><path d="M7 5v14"/></svg>
+          </button>
+          <button class="ctrl play" aria-label="播放">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <button class="ctrl" aria-label="下一首">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"><path d="M7 5v14l9-7z" fill="rgba(255,255,255,.25)"/><path d="M17 5v14"/></svg>
+          </button>
+          <div class="vol">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><path d="M4 10v4h3l5 4V6l-5 4z" fill="rgba(255,255,255,.25)"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>
+            <div class="bar"><i style="width:66%"></i><b style="left:66%"></b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右：队列 -->
+  <aside class="glass queue" id="queue">
+    <div class="sec">播放队列</div>
+    <a class="track on" href="#now">
+      <span class="t-art t1" aria-hidden="true"></span>
+      <span class="tt"><b>霓虹雨 · Neon Rain</b><span>雾岛电台</span></span>
+      <span class="du">4:12</span>
+    </a>
+    <a class="track" href="#now">
+      <span class="t-art t2" aria-hidden="true"></span>
+      <span class="tt"><b>玻璃海 Glass Sea</b><span>南方公园管弦</span></span>
+      <span class="du">3:48</span>
+    </a>
+    <a class="track" href="#now">
+      <span class="t-art t3" aria-hidden="true"></span>
+      <span class="tt"><b>午夜便利店</b><span>陈默</span></span>
+      <span class="du">5:02</span>
+    </a>
+    <a class="track" href="#now">
+      <span class="t-art t4" aria-hidden="true"></span>
+      <span class="tt"><b>慢速降落 Slow Landing</b><span>Aurora Nine</span></span>
+      <span class="du">4:33</span>
+    </a>
+    <a class="track" href="#now">
+      <span class="t-art t5" aria-hidden="true"></span>
+      <span class="tt"><b>窗台上的卫星</b><span>白噪计划</span></span>
+      <span class="du">6:15</span>
+    </a>
+  </aside>
+
+  <!-- 底：推荐 -->
+  <section class="glass rec" id="rec">
+    <div class="rec-head">
+      <h2>今晚适合这一刻的专辑</h2>
+      <a href="#rec">换一批 →</a>
+    </div>
+    <div class="rec-grid">
+      <a class="alb" href="#now">
+        <div class="cov c1" aria-hidden="true"></div>
+        <b>深水脉冲</b><span>深潜者俱乐部 · 专辑</span>
+      </a>
+      <a class="alb" href="#now">
+        <div class="cov c2" aria-hidden="true"></div>
+        <b>桃色信号</b><span>Peach Signal · EP</span>
+      </a>
+      <a class="alb" href="#now">
+        <div class="cov c3" aria-hidden="true"></div>
+        <b>紫色黄昏</b><span>晚风办公室 · 专辑</span>
+      </a>
+      <a class="alb" href="#now">
+        <div class="cov c4" aria-hidden="true"></div>
+        <b>午夜频率（重制版）</b><span>雾岛电台 · 专辑</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

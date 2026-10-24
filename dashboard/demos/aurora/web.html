@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../fonts.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>澜光 LumenFlow — 让灵感随光流动 · AI 视频创作</title>
+<style>
+/* ============ aurora 卡片纪律 ============
+   底 #0B1026 夜空蓝黑 / 光团 #10B981 #38BDF8 #A78BFA（≤4 团）
+   8-12s 缓慢漂移互相渗透 / 白字永远压暗区 / 细星光粒子 / 无具象物体 */
+:root{
+  --bg:#0B1026;
+  --g1:#10B981; --g2:#38BDF8; --g3:#A78BFA;
+  --ink:#FFFFFF; --ink-70:rgba(255,255,255,.72); --ink-55:rgba(255,255,255,.55); --ink-12:rgba(255,255,255,.12); --ink-25:rgba(255,255,255,.25);
+  --glass:rgba(11,16,38,.72);
+  --mono:"Space Grotesk","JetBrains Mono",ui-monospace,monospace;
+  --sans:"Inter","MiSans","HarmonyOS Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 40px;position:relative;z-index:2}
+
+/* ---- 极光光雾层（pointer-events:none，只放边缘，中央留给文字） ---- */
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.52}
+.orb-1{width:620px;height:620px;background:var(--g1);top:-180px;left:-160px;animation:drift1 11s ease-in-out infinite alternate}
+.orb-2{width:560px;height:560px;background:var(--g2);top:32%;right:-200px;animation:drift2 9s ease-in-out infinite alternate}
+.orb-3{width:640px;height:640px;background:var(--g3);bottom:-240px;left:26%;animation:drift3 13s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(130px,90px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-110px,-70px) scale(.92)}}
+@keyframes drift3{to{transform:translate(90px,-110px) scale(1.08)}}
+/* 细星光粒子 */
+.stars,.stars::after{content:"";position:absolute;inset:0;background-repeat:no-repeat}
+.stars{background-image:
+  radial-gradient(1.5px 1.5px at 12% 22%,rgba(255,255,255,.85),transparent 60%),
+  radial-gradient(1px 1px at 28% 64%,rgba(255,255,255,.6),transparent 60%),
+  radial-gradient(1.5px 1.5px at 44% 12%,rgba(255,255,255,.75),transparent 60%),
+  radial-gradient(1px 1px at 62% 78%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(1.5px 1.5px at 78% 30%,rgba(255,255,255,.8),transparent 60%),
+  radial-gradient(1px 1px at 90% 58%,rgba(255,255,255,.5),transparent 60%),
+  radial-gradient(1px 1px at 8% 82%,rgba(255,255,255,.6),transparent 60%);
+  animation:twinkle 5s ease-in-out infinite alternate}
+.stars::after{background-image:
+  radial-gradient(1px 1px at 20% 44%,rgba(255,255,255,.5),transparent 60%),
+  radial-gradient(1.5px 1.5px at 52% 90%,rgba(255,255,255,.65),transparent 60%),
+  radial-gradient(1px 1px at 70% 10%,rgba(255,255,255,.6),transparent 60%),
+  radial-gradient(1.5px 1.5px at 86% 82%,rgba(255,255,255,.55),transparent 60%);
+  animation:twinkle 7s 1.2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+
+/* ---------- nav ---------- */
+nav{display:flex;align-items:center;gap:34px;padding:26px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}
+.logo i{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,var(--g1),var(--g2),var(--g3),var(--g1));filter:blur(.4px);box-shadow:0 0 18px rgba(56,189,248,.45)}
+.logo .en{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--ink-55);letter-spacing:.05em}
+.navlinks{display:flex;gap:30px;font-size:14px;color:var(--ink-70);margin-left:auto}
+.navlinks a{transition:color .15s}
+.navlinks a:hover{color:#fff}
+.btn{display:inline-block;border:0;cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:600;padding:12px 24px;border-radius:999px;transition:transform .12s,box-shadow .25s}
+.btn-grad{background:linear-gradient(92deg,var(--g1),var(--g2));color:#04121C;box-shadow:0 0 34px rgba(16,185,129,.35)}
+.btn-grad:hover{box-shadow:0 0 52px rgba(56,189,248,.55)}
+.btn-grad:active{transform:translateY(1px)}
+.btn-glass{background:var(--ink-12);color:#fff;border:1px solid var(--ink-25);backdrop-filter:blur(10px)}
+.btn-glass:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:96px 0 66px;max-width:820px;margin:0 auto}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--ink-70);border:1px solid var(--ink-25);border-radius:999px;padding:7px 16px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);margin-bottom:28px}
+.hero .badge i{width:7px;height:7px;border-radius:50%;background:var(--g2);box-shadow:0 0 8px var(--g2)}
+h1{font-size:64px;line-height:1.18;font-weight:700;letter-spacing:.01em;
+   background:linear-gradient(100deg,#fff 30%,#BFE9FF 55%,#DCCBFF 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:24px auto 36px;font-size:17px;color:var(--ink-70);max-width:600px}
+.hero .cta{display:flex;gap:14px;justify-content:center}
+.hero .trust{margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--ink-55);letter-spacing:.08em}
+
+/* ---------- 编辑器示意（暗玻璃浮在光雾上，文字落暗底） ---------- */
+.editor{background:var(--glass);backdrop-filter:blur(24px);border-radius:20px;border:1px solid var(--ink-12);box-shadow:0 40px 100px rgba(2,6,20,.6),0 0 70px rgba(56,189,248,.10);overflow:hidden;margin:12px auto 0;max-width:1000px}
+.ed-bar{display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--ink-12)}
+.ed-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16)}
+.ed-bar i.on{background:var(--g2);box-shadow:0 0 10px var(--g2)}
+.ed-bar span{margin-left:8px;font-family:var(--mono);font-size:12px;color:var(--ink-55)}
+.ed-grid{display:grid;grid-template-columns:190px 1fr 190px;min-height:330px}
+.ed-col{padding:18px;border-right:1px solid var(--ink-12)}
+.ed-col:last-child{border-right:0}
+.ed-col h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--ink-55);margin-bottom:14px}
+.track{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13px;color:var(--ink-70)}
+.track.on{background:rgba(56,189,248,.12);color:#fff}
+.track i{width:8px;height:8px;border-radius:50%;flex:none}
+.tl-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.tl-row em{font-family:var(--mono);font-style:normal;font-size:10.5px;color:var(--ink-55);width:34px;flex:none}
+.clip{height:26px;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:11.5px;color:rgba(4,18,28,.85);font-weight:600;white-space:nowrap}
+.c1{width:46%;background:linear-gradient(90deg,var(--g1),#4EE8AE)}
+.c2{width:30%;background:linear-gradient(90deg,var(--g2),#8AD8FF);margin-left:46%}
+.c3{width:38%;background:linear-gradient(90deg,var(--g3),#C9B4FF)}
+.c4{width:52%;background:linear-gradient(90deg,var(--g2),var(--g3));color:#fff}
+.param{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--ink-70);padding:7px 2px;border-bottom:1px dashed rgba(255,255,255,.10)}
+.param b{color:#fff;font-weight:400}
+.gen{margin:6px 2px 0;padding:10px;text-align:center;font-family:var(--mono);font-size:12px;border-radius:10px;background:linear-gradient(92deg,var(--g1),var(--g2));color:#04121C;font-weight:600}
+
+/* ---------- features ---------- */
+.sec-head{padding:88px 0 36px;text-align:center;max-width:640px;margin:0 auto}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.26em;color:var(--g2);margin-bottom:14px}
+h2{font-size:38px;font-weight:700;line-height:1.3}
+.sub{color:var(--ink-70);font-size:15px;margin-top:14px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--ink-12);border-radius:18px;padding:30px 28px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.4)}
+.card svg{display:block;margin-bottom:18px}
+.card h3{font-size:18px;font-weight:600;margin-bottom:10px}
+.card p{font-size:14px;color:var(--ink-70)}
+
+/* ---------- 主题实验室（color_variants 第二方案） ---------- */
+.lab{margin-top:14px;background:#05010F;border:1px solid rgba(255,255,255,.10);border-radius:22px;overflow:hidden;position:relative}
+.lab .inner{position:relative;z-index:2;padding:44px 48px 40px}
+.lab .mini-orbs .o{position:absolute;border-radius:50%;filter:blur(70px);opacity:.6;z-index:1}
+.lab .o1{width:300px;height:300px;background:#6366F1;top:-80px;left:-60px;animation:drift1 10s ease-in-out infinite alternate}
+.lab .o2{width:260px;height:260px;background:#2DD4BF;top:20%;right:-70px;animation:drift2 8s ease-in-out infinite alternate}
+.lab .o3{width:280px;height:280px;background:#EC4899;bottom:-120px;left:30%;animation:drift3 12s ease-in-out infinite alternate}
+.lab .o4{width:220px;height:220px;background:#8B5CF6;bottom:-60px;right:22%;animation:drift1 9s ease-in-out infinite alternate}
+.lab .tk{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:rgba(255,255,255,.5)}
+.lab h3{font-size:26px;font-weight:700;margin:10px 0 8px}
+.lab p{font-size:14px;color:rgba(255,255,255,.68);max-width:560px;margin-bottom:24px}
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 16px 8px 9px;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.8);backdrop-filter:blur(6px)}
+.sw i{width:18px;height:18px;border-radius:50%}
+
+/* ---------- CTA / footer ---------- */
+.cta-band{margin:88px 0 0;text-align:center;padding:74px 40px;border-radius:24px;background:var(--glass);backdrop-filter:blur(22px);border:1px solid var(--ink-12)}
+.cta-band h2{font-size:32px}
+.cta-band p{color:var(--ink-70);margin:14px 0 30px}
+footer{margin-top:76px;padding:30px 0 40px;border-top:1px solid var(--ink-12);display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--ink-55)}
+footer a:hover{color:#fff}
+
+@media (max-width:1200px){
+  h1{font-size:52px}
+  .ed-grid{grid-template-columns:1fr}
+  .ed-col{border-right:0;border-bottom:1px solid var(--ink-12)}
+  .navlinks{display:none}
+  .feat{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 22px}
+  h1{font-size:38px}
+  .hero{padding:64px 0 44px}
+  .feat{grid-template-columns:1fr}
+  .lab .inner{padding:32px 24px}
+  .cta-band{padding:48px 24px}
+}
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="stars"></div>
+</div>
+
+<div class="wrap">
+
+  <nav>
+    <a class="logo" href="#"><i></i>澜光<span class="en">LumenFlow</span></a>
+    <div class="navlinks">
+      <a href="#feat">能力</a><a href="#lab">主题实验室</a><a href="#price">价格</a><a href="#docs">文档</a>
+    </div>
+    <button class="btn btn-grad">免费开始</button>
+  </nav>
+
+  <section class="hero">
+    <span class="badge"><i></i>Lumen 3 · 多模态引擎已发布</span>
+    <h1>让灵感，随光流动</h1>
+    <p>澜光把脚本、分镜、配乐与成片放进同一片夜空：描述你的想法，光雾会自己聚成画面。8K 成片平均导出 4 分 12 秒。</p>
+    <div class="cta">
+      <button class="btn btn-grad">免费生成第一条</button>
+      <button class="btn btn-glass">观看 90 秒演示</button>
+    </div>
+    <div class="trust">已服务 12,000+ 创作团队 · 出片 480 万条</div>
+  </section>
+
+  <section class="editor" aria-label="澜光创作台示意">
+    <div class="ed-bar"><i class="on"></i><i></i><i></i><span>lumenflow — 《深夜便利店的猫》· 草稿 4</span></div>
+    <div class="ed-grid">
+      <div class="ed-col">
+        <h5>素材轨</h5>
+        <div class="track on"><i style="background:#38BDF8"></i>城市夜景 · 12 镜</div>
+        <div class="track"><i style="background:#10B981"></i>旁白脚本 · v3</div>
+        <div class="track"><i style="background:#A78BFA"></i>氛围配乐 · Lo-Fi</div>
+        <div class="track"><i style="background:rgba(255,255,255,.35)"></i>字幕轨 · 中/英</div>
+      </div>
+      <div class="ed-col">
+        <h5>时间轴 · 00:48</h5>
+        <div class="tl-row"><em>V1</em><div class="clip c1">便利店外景 · 推镜</div></div>
+        <div class="tl-row"><em>V2</em><div class="clip c2">霓虹雨夜</div></div>
+        <div class="tl-row"><em>A1</em><div class="clip c3">冰柜嗡鸣 · 环境声</div></div>
+        <div class="tl-row"><em>A2</em><div class="clip c4">Lo-Fi 夜航 · 84 BPM</div></div>
+      </div>
+      <div class="ed-col">
+        <h5>生成参数</h5>
+        <div class="param"><span>画质</span><b>8K · 24fps</b></div>
+        <div class="param"><span>风格</span><b>暗调霓虹</b></div>
+        <div class="param"><span>时长</span><b>01:30</b></div>
+        <div class="param"><span>预计</span><b>4m12s</b></div>
+        <div class="gen">生成成片 →</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="sec-head">
+      <div class="kicker">CAPABILITY</div>
+      <h2>三团光，照亮整条流水线</h2>
+      <p class="sub">从一句话到成片，中间只隔三次点击。</p>
+    </div>
+    <div class="feat">
+      <div class="card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/><circle cx="12" cy="12" r="3.4"/></svg>
+        <h3>一句话起片</h3>
+        <p>输入一句创意，引擎自动写出分镜、匹配素材库并铺上氛围配乐，初稿 90 秒内浮现。</p>
+      </div>
+      <div class="card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 15l5-4 4 3 3-2 6 4"/></svg>
+        <h3>光雾调色</h3>
+        <p>拖动三个光团改变全片气质：极光绿清新、冰川青冷冽、夜紫浪漫，实时预览零渲染等待。</p>
+      </div>
+      <div class="card">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+        <h3>成片直出</h3>
+        <p>多平台比例一键适配，字幕、封面、花絮同步产出，发布到八个渠道不用离开时间轴。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="sec-head">
+      <div class="kicker">COLOR LAB</div>
+      <h2>主题实验室 · 第二配方</h2>
+      <p class="sub">除了默认夜空三光团，静态 CSS 极光配方提供另一组更浓烈的四色光雾。</p>
+    </div>
+    <div class="lab">
+      <div class="mini-orbs" aria-hidden="true"><span class="o o1"></span><span class="o o2"></span><span class="o o3"></span><span class="o o4"></span></div>
+      <div class="inner">
+        <div class="tk">AURORA RECIPE · 静态 CSS 极光配方</div>
+        <h3>近黑底上的四色浓光</h3>
+        <p>以 #05010F 近黑为基底，靛蓝与青绿托底，粉红与紫罗兰在边缘互相渗透——适合品牌大片与发布会开场。</p>
+        <div class="swatches">
+          <span class="sw"><i style="background:#05010F"></i>#05010F 近黑底</span>
+          <span class="sw"><i style="background:#6366F1"></i>#6366F1 靛蓝</span>
+          <span class="sw"><i style="background:#2DD4BF"></i>#2DD4BF 青绿</span>
+          <span class="sw"><i style="background:#EC4899"></i>#EC4899 粉红</span>
+          <span class="sw"><i style="background:#8B5CF6"></i>#8B5CF6 紫罗兰</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="price">
+    <h2>今晚，把第一缕极光放进你的时间轴</h2>
+    <p>免费版每月 30 条成片，无需绑定信用卡。</p>
+    <button class="btn btn-grad" id="docs">免费开始创作</button>
+  </section>
+
+  <footer>
+    <span>© 2026 澜光智能 LumenFlow AI · 沪ICP备2026-0417</span>
+    <span style="display:flex;gap:22px"><a href="#">状态</a><a href="#">API</a><a href="#">社区</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
