@@ -16336,6 +16336,18 @@ window.DSW_DATA = {
      "url": "https://github.com/kosmos/awesome-generative-art",
      "type": "素材"
     }
+   ],
+   "demo_pages": [
+    {
+     "label": "Web 演示",
+     "path": "demos/generative-art/web.html",
+     "device": "web"
+    },
+    {
+     "label": "移动演示",
+     "path": "demos/generative-art/mobile.html",
+     "device": "mobile"
+    }
    ]
   },
   {
@@ -16582,6 +16594,18 @@ window.DSW_DATA = {
      "name": "Wireframe.cc 在线线框工具",
      "url": "https://wireframe.cc/",
      "type": "工具"
+    }
+   ],
+   "demo_pages": [
+    {
+     "label": "Web 演示",
+     "path": "demos/sketch-wireframe/web.html",
+     "device": "web"
+    },
+    {
+     "label": "移动演示",
+     "path": "demos/sketch-wireframe/mobile.html",
+     "device": "mobile"
     }
    ]
   },
@@ -16877,6 +16901,18 @@ window.DSW_DATA = {
      "url": "https://pelulamu.net/unscii/",
      "type": "字体"
     }
+   ],
+   "demo_pages": [
+    {
+     "label": "Web 演示",
+     "path": "demos/bbs/web.html",
+     "device": "web"
+    },
+    {
+     "label": "移动演示",
+     "path": "demos/bbs/mobile.html",
+     "device": "mobile"
+    }
    ]
   },
   {
@@ -17003,6 +17039,18 @@ window.DSW_DATA = {
      "name": "@techandsoftware/teletext-fonts",
      "url": "https://registry.npmjs.org/@techandsoftware/teletext-fonts",
      "type": "字体"
+    }
+   ],
+   "demo_pages": [
+    {
+     "label": "Web 演示",
+     "path": "demos/teletext/web.html",
+     "device": "web"
+    },
+    {
+     "label": "移动演示",
+     "path": "demos/teletext/mobile.html",
+     "device": "mobile"
     }
    ]
   },
@@ -17157,6 +17205,18 @@ window.DSW_DATA = {
      "name": "ASCIIFlow 在线 ASCII 画板",
      "url": "https://asciiflow.com/",
      "type": "工具"
+    }
+   ],
+   "demo_pages": [
+    {
+     "label": "Web 演示",
+     "path": "demos/ascii-art/web.html",
+     "device": "web"
+    },
+    {
+     "label": "移动演示",
+     "path": "demos/ascii-art/mobile.html",
+     "device": "mobile"
     }
    ]
   },
