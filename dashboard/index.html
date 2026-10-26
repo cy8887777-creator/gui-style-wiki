@@ -256,8 +256,8 @@ main{max-width:1440px;margin:0 auto;padding:18px 28px 80px}
 .tabbar{display:flex;gap:6px;margin-top:10px}
 .tabbar button{border:1px solid var(--line2);border-bottom:0;background:var(--bg);border-radius:4px 4px 0 0;padding:6px 14px;font-size:13px;color:var(--ink2)}
 .tabbar button.on{background:var(--panel);color:var(--ink);font-weight:600}
-.demo-wrap{border:1px solid var(--line2);border-radius:0 var(--r-m) var(--r-m) var(--r-m);background:#EFECE5;padding:16px;display:flex;justify-content:center}
-.demo-wrap iframe{width:100%;height:540px;border:0;background:#fff;border-radius:6px;box-shadow:var(--sh-1)}
+.demo-wrap{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:0 var(--r-m) var(--r-m) var(--r-m);background:#EFECE5;padding:16px;display:flex;justify-content:center}
+.demo-wrap iframe{width:100%;height:540px;border:0;background:#fff;border-radius:6px;box-shadow:var(--sh-1);transform-origin:0 0}
 .demo-wrap.mobile iframe{width:390px;height:660px;border-radius:26px;border:10px solid #1A1A1A}
 .prompt-neg{background:#2A1518;color:#F3D9D4;border:1px solid #4A2A28;border-radius:var(--r-m);padding:14px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.8;margin-top:10px;max-width:56em}
 .pn-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
@@ -408,7 +408,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 28px 80px}
   .tabbar2{gap:14px}
 }
 html,body{overflow-x:hidden}
-body.sheet-open{overflow:hidden}
+body.sheet-open,html.sheet-open{overflow:hidden}
 </style>
 <link rel="stylesheet" href="fonts.css">
 </head>
@@ -1192,8 +1192,7 @@ function viewScene(){
 function viewAbout(){
   return `<div class="page-head"><h2>关于本图鉴</h2></div><div class="about-body">
   <h3>这是什么</h3><p>一份中文 GUI 设计风格图鉴：每个风格一页档案——是什么感觉、从哪来、怎么识别、界面里怎么实现、给 AI 的提示词怎么写。给 AI 当词表和识别指纹，给人当教材和选型导购。</p>
-  <h3>收录规则</h3><ul><li>只收<b>设计风格</b>：有名字、有成体系视觉规则、在 GUI 界面有真实使用证据的视觉流派。</li><li>BI 看板类型、落地页类型、转化/信任类、"无障碍/微交互/视差"等方法论技法、纯页面布局模式——一律不收。</li><li>分族判据：共享至少两项核心识别特征（布局逻辑/形状语言/色彩策略/材质感）；每条只归一个主家族。</li><li><b>独立性三问</b>（2026-10 新增，"SaaS 后台"式品类条目不再收录）：①名字是视觉语言，还是产品/品类名？②指纹能否迁移到任意产品，还是只在某个品类里成立？③它的"默认脸"是跨产品一致，还是某家组件库的默认皮肤？——品类需求走<b>平台/场景筛选</b>（如"Web 后台"），不立风格卡。</li></ul>
-  <h3>验证状态</h3><ul><li><b>csv</b>：本地风格数据集有据可查（关键词、色值、适用场景直接对上）。</li><li><b>待核验</b>：依设计史与公开资料补写，未逐条对照原始出处，引用前请自行核验。</li><li><b>ref</b>：平台参考系统，有官方规范文档。</li></ul>
+  <h3>收录规则</h3><ul><li>只收<b>设计风格</b>：有名字、有成体系视觉规则、在 GUI 界面有真实使用证据的视觉流派。</li><li>BI 看板类型、落地页类型、转化/信任类、"无障碍/微交互/视差"等方法论技法、纯页面布局模式——一律不收。</li><li>分族判据：共享至少两项核心识别特征（布局逻辑/形状语言/色彩策略/材质感）；每条只归一个主家族。</li></ul>
   <h3>怎么用（给人）</h3><p>「风格墙」按脸浏览；「谱系」看谁从谁演化来；「场景选风格」按行业和感觉找候选；进详情页 30 秒读完，就能向别人复述这个风格的特点和边界。</p>
   <h3>怎么用（给 AI）</h3><p>读 <span style="font-family:var(--mono)">atlas/INDEX.md</span>：先扫家族表建立意识，把源实测值（色数/圆角/阴影/字体族）对卡片指纹取 top-3，只读 3 张卡做终审，结论必须引用具体指纹匹配。</p></div>`;
 }
@@ -1245,10 +1244,25 @@ function renderSegments(t){
     return esc(b);
   }).join("\n\n");
 }
+function fitDemos(scope){
+  (scope||document).querySelectorAll(".demo-wrap").forEach(w=>{
+    if(w.closest(".hide"))return;
+    const fr=w.querySelector("iframe");if(!fr)return;
+    const isM=w.classList.contains("mobile");
+    const bw=isM?390:1920, bh=isM?844:1600;
+    const avail=Math.max(200,w.clientWidth-32);
+    const s=avail/bw;
+    fr.style.width=bw+"px";fr.style.height=bh+"px";
+    fr.style.transform="scale("+s+")";
+    w.style.height=(bh*s+32)+"px";
+  });
+}
 function lazyIframes(scope){
   if(!scope)return;
   scope.querySelectorAll("iframe[data-src]").forEach(f=>{if(!f.src)f.src=f.dataset.src;});
+  fitDemos(scope);
 }
+window.addEventListener("resize",()=>fitDemos(document));
 function mdLite(src){
   const lines=esc(src||"").split("\n");const h=[];let inUl=false,inOl=false;
   const cU=()=>{if(inUl){h.push("</ul>");inUl=false;}};
@@ -1482,12 +1496,12 @@ function openCard(id,tab){
   const im=location.hash.match(/inst=(\d+)/);
   history.replaceState(null,"","#/card/"+id+"?tab="+curTab);
   $("#overlay").classList.add("show");
-  document.body.classList.add("sheet-open");
+  document.body.classList.add("sheet-open");document.documentElement.classList.add("sheet-open");
   $("#sheet").scrollTop=0;
   if(im){const gbtn=document.querySelector("[data-geng] .gtab[data-gen='"+im[1]+"']");if(gbtn)gbtn.click();}
   if(sm){const btn=document.querySelector("#pane-gen [data-geng] .gp:not(.hide) .stab[data-stab='"+sm[1]+"']")||document.querySelector("#pane-"+curTab+" [data-stabg] .stab[data-stab='"+sm[1]+"']");if(btn)btn.click();}
 }
-function closeCard(){ $("#overlay").classList.remove("show"); document.body.classList.remove("sheet-open");
+function closeCard(){ $("#overlay").classList.remove("show"); document.body.classList.remove("sheet-open");document.documentElement.classList.remove("sheet-open");
   if(location.hash.startsWith("#/card/"))history.replaceState(null,"","#/wall"); }
 
 /* ============ 筛选器 ============ */
@@ -1583,7 +1597,7 @@ function route(){
   else if(h.startsWith("#/about")){state.view="about";render();}
   else {state.view="wall";render();}
 }
-function closeCardSilent(){$("#overlay").classList.remove("show"); document.body.classList.remove("sheet-open");}
+function closeCardSilent(){$("#overlay").classList.remove("show"); document.body.classList.remove("sheet-open");document.documentElement.classList.remove("sheet-open");}
 window.addEventListener("hashchange",route);
 
 /* ============ boot ============ */

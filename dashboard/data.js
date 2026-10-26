@@ -25814,6 +25814,13 @@ window.DSW_DATA = {
  ],
  "families": [
   {
+   "id": "reference",
+   "zh": "设计系统",
+   "en": "Design Systems",
+   "color": "#475569",
+   "desc": "有官方规范的真实设计系统：不重写规范，只提供识别指纹、风味倾向与官方文档指针。"
+  },
+  {
    "id": "swiss-minimal",
    "zh": "瑞士-极简系",
    "en": "Swiss & Minimal",
@@ -25896,13 +25903,6 @@ window.DSW_DATA = {
    "en": "AI & Spatial Era",
    "color": "#5B6BD6",
    "desc": "2020s 新介质原生：对话式 AI 界面、空间计算、生成艺术——为对话、眼神与算法而生的界面。"
-  },
-  {
-   "id": "reference",
-   "zh": "参考系统",
-   "en": "Reference Systems",
-   "color": "#475569",
-   "desc": "有官方规范的真实设计系统：不重写规范，只提供识别指纹、风味倾向与官方文档指针。"
   }
  ],
  "scenes": [
