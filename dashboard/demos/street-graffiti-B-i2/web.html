@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>云枢 CloudHub · 订单中心</title>
+<style>
+:root{
+  --wall:#2a2622; --wall2:#211e1a; --ink:#161210; --ink2:#0d0a09;
+  --paper:#f3ecd8; --chalk:#e9e2cd; --chalk-dim:#b7b09a;
+  --acid:#d9ff2e; --acid2:#aacc10; --pink:#ff2f92; --pink2:#ff63b0;
+  --hand:"Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS","Chalkboard SE",cursive;
+  --hei:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  --mono:"Consolas","Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--wall2)}
+body{
+  min-width:1440px;font-family:var(--hei);color:var(--chalk);
+  background:var(--wall);
+  background-image:
+    repeating-linear-gradient(104deg,transparent 0 210px,rgba(255,255,255,.025) 210px 300px,transparent 300px 460px,rgba(0,0,0,.05) 460px 560px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='0.5'/></svg>");
+  overflow-x:hidden;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/></filter><rect width='300' height='300' filter='url(%23g)'/></svg>");
+  opacity:.5;mix-blend-mode:multiply}
+.frame{width:1440px;margin:0 auto;position:relative}
+/* ===== 喷雾点缀 ===== */
+.blob{position:absolute;pointer-events:none;filter:blur(7px) url(#rough)}
+.blob.b1{width:520px;height:300px;left:-90px;top:150px;background:radial-gradient(closest-side,rgba(217,255,46,.13),rgba(217,255,46,0) 72%)}
+.blob.b2{width:620px;height:340px;right:-140px;top:60px;background:radial-gradient(closest-side,rgba(255,47,146,.11),rgba(255,47,146,0) 70%)}
+.blob.b3{width:460px;height:260px;right:220px;bottom:40px;background:radial-gradient(closest-side,rgba(233,226,205,.06),rgba(233,226,205,0) 70%)}
+/* ===== 顶栏 ===== */
+.topbar{height:64px;display:flex;align-items:center;gap:18px;padding:0 26px;
+  background:var(--ink2);border-bottom:4px solid #000;position:relative;z-index:20}
+.logo{display:flex;align-items:baseline;gap:10px;cursor:pointer;user-select:none;transform:rotate(-2deg)}
+.logo .zh{font:italic 900 30px/1 var(--hei);color:var(--acid);letter-spacing:2px;position:relative;isolation:isolate;
+  text-shadow:3px 3px 0 var(--pink)}
+.logo .zh::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:7px #000}
+.logo .en{font:italic 700 15px var(--hand);color:var(--paper);letter-spacing:1px;transform:skewX(-8deg)}
+.search{flex:1;max-width:520px;margin-left:12px;position:relative}
+.search input{width:100%;height:38px;background:transparent;border:2px dashed #575043;border-radius:2px;
+  color:var(--paper);font:14px var(--hei);padding:0 14px 0 38px;letter-spacing:1px;transition:transform .15s cubic-bezier(.2,1.4,.4,1)}
+.search input::placeholder{color:#8d8672}
+.search input:focus{outline:none;border-color:var(--acid);border-style:solid;transform:rotate(-.6deg) scale(1.01)}
+.search .mag{position:absolute;left:12px;top:8px;width:20px;height:20px;border:3px solid #8d8672;border-radius:50%}
+.search .mag::after{content:"";position:absolute;width:9px;height:3px;background:#8d8672;transform:rotate(45deg);right:-7px;bottom:-2px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.chip{border:2px dashed #575043;color:var(--chalk-dim);font:12px var(--mono);padding:5px 10px;letter-spacing:1px}
+.bell{position:relative;width:38px;height:38px;border:3px solid var(--chalk);border-radius:3px;background:transparent;
+  display:grid;place-items:center;cursor:pointer;transform:rotate(2deg)}
+.bell i{width:12px;height:12px;background:var(--pink);border:2.5px solid var(--ink2);border-radius:50%;display:block}
+.bell em{position:absolute;top:-12px;right:-12px;background:var(--pink);color:#fff;font:800 11px/1 var(--hei);
+  padding:3px 6px;border:2px solid var(--ink2);transform:rotate(8deg)}
+.avatar{display:flex;align-items:center;gap:9px}
+.avatar .face{width:40px;height:40px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);
+  box-shadow:3px 3px 0 rgba(0,0,0,.8);display:grid;place-items:center;font:900 18px var(--hei);transform:rotate(-4deg)}
+.avatar .who b{display:block;font-size:13px;color:var(--paper)}
+.avatar .who span{font-size:11px;color:var(--chalk-dim)}
+/* ===== 主体 ===== */
+.body-wrap{display:flex;min-height:calc(100vh - 64px)}
+.side{width:218px;padding:22px 16px;border-right:3px solid rgba(233,226,205,.14);position:relative;z-index:10}
+.side .sec{font:11px var(--mono);letter-spacing:3px;color:#7d7663;margin:18px 6px 8px}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:4px 0;color:var(--chalk-dim);
+  font:15px var(--hei);text-decoration:none;border:3px solid transparent;position:relative;transition:transform .12s}
+.nav a .dot{width:9px;height:9px;background:#57503f;border:2px solid #38332a;transform:rotate(45deg);flex:none}
+.nav a .ct{margin-left:auto;font:11px var(--mono);color:#7d7663}
+.nav a:hover{color:var(--paper);transform:translateX(4px) rotate(-.5deg)}
+.nav a:hover .dot{background:var(--chalk)}
+.nav a.on{background:var(--acid);color:var(--ink);font-weight:900;border-color:var(--ink);
+  box-shadow:4px 4px 0 var(--ink2);transform:skewX(-6deg) translateX(6px) rotate(-1deg)}
+.nav a.on .dot{background:var(--ink);border-color:var(--ink)}
+.nav a.on .ct{color:var(--ink);font-weight:700}
+.side .promo{margin-top:26px;background:var(--pink);color:#fff;border:3px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink2);padding:12px 10px;transform:rotate(2.5deg);font-weight:900;font-size:14px;text-align:center;position:relative}
+.side .promo small{display:block;font:10px var(--mono);letter-spacing:2px;margin-top:5px;opacity:.85}
+.side .promo::before{content:"";position:absolute;top:-10px;left:34%;width:52px;height:16px;
+  background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.25);transform:rotate(-5deg)}
+.main{flex:1;padding:26px 30px 40px;position:relative;z-index:5}
+/* ===== 主字区 ===== */
+.hero{position:relative;padding:8px 0 26px;isolation:isolate}
+.hero .echo{position:absolute;left:-6px;top:-26px;font:italic 900 118px/1 var(--hei);letter-spacing:6px;
+  color:transparent;-webkit-text-stroke:2px rgba(233,226,205,.13);transform:rotate(-4deg);white-space:nowrap;z-index:0;user-select:none}
+.tagline{position:relative;z-index:1;display:inline-block;transform:rotate(-3deg);isolation:isolate}
+.tagword{position:relative;display:inline-block;font:italic 900 84px/1.05 var(--hei);letter-spacing:3px;
+  color:var(--acid);-webkit-text-stroke:0;transform:skewX(-7deg)}
+.tagword::before{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;
+  -webkit-text-stroke:13px var(--ink2);text-shadow:9px 9px 0 rgba(0,0,0,.62)}
+.tagword::after{content:attr(data-t);position:absolute;left:3px;top:4px;z-index:2;color:rgba(255,255,255,.30);
+  clip-path:polygon(-3% -8%,103% -8%,103% 36%,-3% 44%)}
+.hero .sub{margin-top:6px;font:700 15px var(--hei);color:var(--chalk);letter-spacing:5px;transform:rotate(-1deg)}
+.hero .sub i{color:var(--pink);font-style:normal}
+.hero .arr{position:absolute;z-index:2;left:520px;top:16px}
+.hero .drips{position:absolute;left:8px;bottom:0;height:34px;width:300px;z-index:1}
+.drip{position:absolute;top:0;width:7px;background:var(--acid);border:2.5px solid var(--ink2);border-top:none;
+  border-radius:0 0 5px 5px;height:0;animation:grow .5s cubic-bezier(.3,1.3,.4,1) forwards}
+.drip::after{content:"";position:absolute;left:-5px;bottom:-6px;width:8px;height:8px;border-radius:50%;
+  background:inherit;border:2.5px solid var(--ink2)}
+.drip.p{background:var(--pink)}
+.drip.d1{left:12px;height:26px;animation-delay:.9s}
+.drip.d2{left:150px;height:34px;animation-delay:1.15s}
+.drip.d3{left:262px;height:18px;animation-delay:1.4s}
+@keyframes grow{to{height:var(--h)}}
+.hero .badge11{position:absolute;right:0;top:4px;z-index:3;background:var(--pink);color:#fff;font-weight:900;font-size:14px;
+  border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink2);padding:8px 14px;transform:rotate(3deg)}
+.hero .badge11 small{display:block;font:10px var(--mono);letter-spacing:2px;opacity:.85;text-align:center}
+.hero-act{position:absolute;right:0;bottom:22px;z-index:3;display:flex;gap:14px}
+.btn{font:900 15px var(--hei);letter-spacing:2px;border:3px solid var(--ink);border-radius:3px;padding:11px 20px;
+  cursor:pointer;position:relative;overflow:hidden;transition:transform .1s,box-shadow .1s;user-select:none}
+.btn-spray{background:var(--acid);color:var(--ink);box-shadow:5px 5px 0 var(--ink2);transform:rotate(-1.5deg)}
+.btn-stk{background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--ink2);transform:rotate(1.2deg)}
+.btn::after{content:"";position:absolute;top:-6px;bottom:-6px;left:-30%;width:26px;
+  background:rgba(255,255,255,.5);transform:skewX(-24deg);transition:left .28s steps(7)}
+.btn:hover{transform:translate(2px,2px) rotate(-1.5deg);box-shadow:3px 3px 0 var(--ink2)}
+.btn:hover::after{left:112%}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink2)}
+/* ===== 指标贴纸 ===== */
+.metrics{display:flex;gap:22px;margin:6px 0 30px}
+.mcard{flex:1;background:var(--paper);color:var(--ink);border:3.5px solid var(--ink);border-radius:3px;
+  box-shadow:7px 7px 0 rgba(8,6,5,.88);padding:16px 18px 14px;position:relative;isolation:isolate;
+  transform:rotate(var(--r));animation:slap .5s cubic-bezier(.2,1.5,.35,1) backwards}
+.mcard::before{content:"";position:absolute;top:-11px;left:40%;width:64px;height:18px;
+  background:rgba(255,255,255,.35);border:1px solid rgba(90,80,60,.25);transform:rotate(-4deg);z-index:2}
+.mcard:nth-child(1){--r:-1.6deg}
+.mcard:nth-child(2){--r:1.2deg;animation-delay:.08s}
+.mcard:nth-child(3){--r:-.9deg;animation-delay:.16s}
+.mcard:nth-child(4){--r:2deg;animation-delay:.24s}
+@keyframes slap{0%{transform:scale(1.5) rotate(var(--r));opacity:0}62%{transform:scale(.93) rotate(var(--r));opacity:1}100%{transform:rotate(var(--r))}}
+.mcard .lab{font:800 13px var(--hei);letter-spacing:3px;color:#4c453a;display:flex;align-items:center;gap:8px}
+.mcard .lab::before{content:"";width:14px;height:14px;border:3px solid var(--ink);background:var(--pc,var(--acid));transform:rotate(45deg) skew(8deg,8deg)}
+.mcard .num{font:italic 900 40px/1.15 var(--hand);margin-top:6px;letter-spacing:1px;color:var(--ink)}
+.mcard .num small{font-size:22px}
+.mcard .delta{margin-top:4px;font:800 13px var(--hei)}
+.mcard .delta.up{color:#1c7a1c}.mcard .delta.down{color:#1c7a1c}.mcard .delta.warn{color:#c40e62}
+.mcard .delta .tri{display:inline-block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;margin-right:5px}
+.mcard .delta.up .tri{border-bottom:11px solid #1c7a1c}
+.mcard .delta.down .tri{border-top:11px solid #1c7a1c}
+.mcard .delta.warn .tri{border-bottom:11px solid var(--pink)}
+.mcard .memo{font:11px var(--mono);color:#7b7361;margin-top:3px;letter-spacing:.5px}
+.mcard.alert{--pc:var(--pink)}
+.mcard.alert .num{color:#c40e62}
+/* ===== 面板通用 ===== */
+.panel{border:3px solid rgba(233,226,205,.2);border-style:dashed;border-radius:2px;background:rgba(0,0,0,.16);
+  padding:20px 22px;margin-bottom:30px;position:relative}
+.p-head{display:flex;align-items:baseline;gap:16px;margin-bottom:16px}
+.p-title{position:relative;display:inline-block;font:italic 900 26px var(--hei);color:var(--paper);
+  letter-spacing:2px;transform:rotate(-1.2deg);isolation:isolate;padding:0 4px}
+.p-title::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:7px var(--ink2)}
+.p-title::after{content:"";position:absolute;left:-2px;bottom:-4px;width:64%;height:10px;background:var(--acid);
+  border:2.5px solid var(--ink2);transform:skewX(-24deg) rotate(-1deg);z-index:-1;opacity:.9}
+.p-note{font:11px var(--mono);color:#8d8672;letter-spacing:1px}
+.p-link{margin-left:auto;font:800 13px var(--hei);color:var(--pink);text-decoration:underline wavy var(--pink) 1.5px;
+  text-underline-offset:4px;cursor:pointer;transform:rotate(-1deg)}
+/* ===== 趋势图 ===== */
+.legend{display:flex;gap:18px;margin-left:auto}
+.lg{display:flex;align-items:center;gap:7px;font:12px var(--hei);color:var(--chalk-dim);letter-spacing:1px}
+.lg .sq{width:14px;height:14px;background:var(--acid);border:2.5px solid var(--ink2)}
+.lg .ln{width:22px;height:0;border-top:4px solid var(--pink)}
+.chart-wrap{position:relative}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.bar{transform:scaleY(0);transform-origin:center 250px;transform-box:view-box}
+svg.go .bar{transform:scaleY(1);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
+.linepath{stroke-dasharray:1500;stroke-dashoffset:1500}
+svg.go .linepath{animation:draw 1.1s .45s cubic-bezier(.5,0,.4,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.peak{position:absolute;right:120px;top:6px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink2);padding:7px 12px;font:900 12px var(--hei);transform:rotate(3deg);letter-spacing:1px}
+.peak svg{position:absolute;left:-34px;top:20px}
+/* ===== 订单表 ===== */
+table{width:100%;border-collapse:collapse}
+th{font:11px var(--mono);letter-spacing:3px;color:#8d8672;text-align:left;padding:8px 10px;border-bottom:2px dashed #57503f}
+td{padding:13px 10px;font-size:14px;border-bottom:1.5px dashed rgba(87,80,63,.55);color:var(--chalk);
+  background:linear-gradient(100deg,transparent 42%,rgba(217,255,46,.10) 50%,transparent 58%) no-repeat;
+  background-size:280% 100%;background-position:130% 0;transition:background-position .3s steps(8)}
+tbody tr:hover td{background-position:-30% 0;color:var(--paper)}
+td.ono{font:13px var(--mono);color:var(--paper);letter-spacing:.5px}
+td.amt{font:italic 800 17px var(--hand);color:var(--pink)}
+td small{color:#8d8672;font:11px var(--mono)}
+.stk{display:inline-block;padding:3px 10px;border:2.5px solid var(--ink2);font:800 12px var(--hei);
+  transform:rotate(-2deg);box-shadow:2px 2px 0 rgba(0,0,0,.7);letter-spacing:1px;white-space:nowrap}
+.st-done{background:var(--acid);color:var(--ink)}
+.st-ship{background:var(--paper);color:var(--ink)}
+.st-pay{background:transparent;color:var(--chalk-dim);border-style:dashed;border-color:#8d8672;box-shadow:none}
+.st-after{background:transparent;color:var(--pink);border-color:var(--pink);box-shadow:2px 2px 0 rgba(255,47,146,.35)}
+.st-bad{background:var(--pink);color:#fff;transform:rotate(2deg)}
+.op a{font:800 13px var(--hei);text-decoration:underline wavy 1.5px;text-underline-offset:4px;margin-right:12px;cursor:pointer}
+.op .a1{color:var(--chalk)}.op .a2{color:var(--pink);text-decoration-color:var(--pink)}
+.foot{font:11px var(--mono);color:#7d7663;letter-spacing:2px;text-align:center;padding:6px 0 26px}
+/* 动效进场 */
+.hero,.metrics,.panel{animation:sprayin .4s steps(5) backwards}
+.metrics{animation-delay:.15s}.panel.chart{animation-delay:.25s}.panel.orders{animation-delay:.35s}
+@keyframes sprayin{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16"/></filter>
+  <filter id="sprayline"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.35" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+</svg>
+
+<div class="frame">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <header class="topbar">
+    <div class="logo" id="logo" title="点一下：再喷一层漆">
+      <span class="zh" data-t="云枢">云枢</span><span class="en">CloudHub</span>
+    </div>
+    <div class="search"><span class="mag"></span><input placeholder="搜订单号 / 客户 / 门店，回车喷射检索…"></div>
+    <div class="top-right">
+      <span class="chip" id="clock">2026.10.26 周一 15:29:24</span>
+      <div class="bell" title="6 条待办喷涂任务"><i></i><em>6</em></div>
+      <div class="avatar"><div class="face">策</div><div class="who"><b>策哥</b><span>云枢科技 · 华东1区</span></div></div>
+    </div>
+  </header>
+
+  <div class="body-wrap">
+    <aside class="side">
+      <div class="sec">作战板 / BOARD</div>
+      <nav class="nav">
+        <a href="#"><span class="dot"></span>工作台</a>
+        <a href="#" class="on"><span class="dot"></span>订单管理<span class="ct">12.8k</span></a>
+        <a href="#"><span class="dot"></span>商品管理</a>
+        <a href="#"><span class="dot"></span>库存仓储<span class="ct">3</span></a>
+        <a href="#"><span class="dot"></span>物流履约</a>
+        <a href="#"><span class="dot"></span>售后工单<span class="ct">23</span></a>
+      </nav>
+      <div class="sec">运营 / OPS</div>
+      <nav class="nav">
+        <a href="#"><span class="dot"></span>营销活动</a>
+        <a href="#"><span class="dot"></span>数据看板</a>
+        <a href="#"><span class="dot"></span>系统设置</a>
+      </nav>
+      <div class="promo">双11 备战<small>D-16 · 火力全开</small></div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="echo">ORDER·CORE</div>
+        <div class="tagline">
+          <span class="tagword" data-t="订单中心">订单中心</span>
+          <div class="sub">华东1区 · 实时作战板 <i>//</i> 数据每 60s 喷新</div>
+        </div>
+        <svg class="arr" width="120" height="90" viewBox="0 0 120 90">
+          <path d="M8 78 C 40 70, 62 48, 84 26" fill="none" stroke="#161210" stroke-width="14" stroke-linecap="round"/>
+          <path d="M8 78 C 40 70, 62 48, 84 26" fill="none" stroke="#ff2f92" stroke-width="8" stroke-linecap="round"/>
+          <path d="M62 14 L 100 18 L 78 50 Z" fill="#ff2f92" stroke="#161210" stroke-width="5" stroke-linejoin="round"/>
+        </svg>
+        <div class="drips">
+          <span class="drip d1" style="--h:26px"></span>
+          <span class="drip p d2" style="--h:34px"></span>
+          <span class="drip d3" style="--h:18px"></span>
+        </div>
+        <div class="badge11">双11 预演<small>10.26 · D-16</small></div>
+        <div class="hero-act">
+          <button class="btn btn-spray">＋ 喷新订单</button>
+          <button class="btn btn-stk">导出对账单</button>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <div class="mcard">
+          <div class="lab">今日订单</div>
+          <div class="num"><span class="cnt" data-v="12847">0</span><small> 单</small></div>
+          <div class="delta up"><span class="tri"></span>12.4% 较昨日</div>
+          <div class="memo">+1,412 单 · 出峰 11:20</div>
+        </div>
+        <div class="mcard">
+          <div class="lab">支付GMV</div>
+          <div class="num"><small>¥</small><span class="cnt" data-v="986.4" data-dec="1">0</span><small> 万</small></div>
+          <div class="delta up"><span class="tri"></span>8.2% 较昨日</div>
+          <div class="memo">客单价 ¥767 · 退款 ¥3.1万</div>
+        </div>
+        <div class="mcard">
+          <div class="lab">平均履约时长</div>
+          <div class="num"><span class="cnt" data-v="3.6" data-dec="1">0</span><small> 小时</small></div>
+          <div class="delta down"><span class="tri"></span>0.4h 较昨日</div>
+          <div class="memo">出库 1.2h · 干线 1.7h · 末端 0.7h</div>
+        </div>
+        <div class="mcard alert">
+          <div class="lab">异常订单</div>
+          <div class="num"><span class="cnt" data-v="23">0</span><small> 单</small></div>
+          <div class="delta warn"><span class="tri"></span>5 较昨日 · 需复核</div>
+          <div class="memo">地址异常 9 · 支付超时 8 · 缺货 6</div>
+        </div>
+      </section>
+
+      <section class="panel chart">
+        <div class="p-head">
+          <span class="p-title" data-t="近14日·订单趋势">近14日·订单趋势</span>
+          <div class="legend">
+            <span class="lg"><span class="sq"></span>订单量（单）</span>
+            <span class="lg"><span class="ln"></span>支付GMV（万元）</span>
+          </div>
+          <span class="p-note">今日截至 15:29 · 未完单</span>
+        </div>
+        <div class="chart-wrap">
+          <svg id="chart" viewBox="0 0 980 300">
+            <g stroke="#57503f" stroke-width="1.5" stroke-dasharray="7 7">
+              <line x1="36" y1="70" x2="944" y2="70"/><line x1="36" y1="160" x2="944" y2="160"/>
+            </g>
+            <line x1="36" y1="250" x2="944" y2="250" stroke="#8d8672" stroke-width="3"/>
+            <g font-family="Consolas,monospace" font-size="12" fill="#8d8672">
+              <text x="8" y="74">12k</text><text x="12" y="164">6k</text><text x="18" y="254">0</text>
+            </g>
+            <g filter="url(#sprayline)">
+              <g fill="#d9ff2e" stroke="#161210" stroke-width="4.5" stroke-linejoin="round">
+                <rect class="bar" x="40" y="157" width="40" height="93"/>
+                <rect class="bar" x="106" y="139" width="40" height="111"/>
+                <rect class="bar" x="172" y="146" width="40" height="104"/>
+                <rect class="bar" x="238" y="128" width="40" height="122"/>
+                <rect class="bar" x="304" y="136" width="40" height="114"/>
+                <rect class="bar" x="370" y="110" width="40" height="140"/>
+                <rect class="bar" x="436" y="118" width="40" height="132"/>
+                <rect class="bar" x="502" y="97" width="40" height="153"/>
+                <rect class="bar" x="568" y="106" width="40" height="144"/>
+                <rect class="bar" x="634" y="79" width="40" height="171"/>
+                <rect class="bar" x="700" y="88" width="40" height="162"/>
+                <rect class="bar" x="766" y="56" width="40" height="194"/>
+                <rect class="bar" x="832" y="46" width="40" height="204"/>
+                <rect class="bar" x="898" y="58" width="40" height="192" fill="#ff2f92"/>
+              </g>
+              <path d="M255 250 v26" stroke="#d9ff2e" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <path class="linepath" filter="url(#sprayline)" d="M60 168 L126 154 L192 161 L258 142 L324 150 L390 124 L456 131 L522 110 L588 117 L654 91 L720 98 L786 68 L852 54 L918 67"
+              fill="none" stroke="#161210" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="linepath" filter="url(#sprayline)" d="M60 168 L126 154 L192 161 L258 142 L324 150 L390 124 L456 131 L522 110 L588 117 L654 91 L720 98 L786 68 L852 54 L918 67"
+              fill="none" stroke="#ff2f92" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#ff2f92" stroke="#161210" stroke-width="2.5">
+              <circle cx="60" cy="168" r="4.5"/><circle cx="258" cy="142" r="4.5"/><circle cx="456" cy="131" r="4.5"/>
+              <circle cx="654" cy="91" r="4.5"/><circle cx="852" cy="54" r="4.5"/><circle cx="918" cy="67" r="4.5"/>
+            </g>
+            <g font-family="Consolas,monospace" font-size="12" fill="#8d8672" text-anchor="middle">
+              <text x="60" y="272">10/13</text><text x="126" y="272">10/14</text><text x="192" y="272">10/15</text>
+              <text x="258" y="272">10/16</text><text x="324" y="272">10/17</text><text x="390" y="272">10/18</text>
+              <text x="456" y="272">10/19</text><text x="522" y="272">10/20</text><text x="588" y="272">10/21</text>
+              <text x="654" y="272">10/22</text><text x="720" y="272">10/23</text><text x="786" y="272">10/24</text>
+              <text x="852" y="272">10/25</text><text x="918" y="272" fill="#ff2f92" font-weight="bold">今天</text>
+            </g>
+          </svg>
+          <div class="peak">峰值 10/25 · 1.36万单
+            <svg width="30" height="34" viewBox="0 0 30 34"><path d="M26 4 C 18 10, 12 18, 8 28" fill="none" stroke="#161210" stroke-width="7" stroke-linecap="round"/><path d="M2 22 L8 34 L16 24 Z" fill="#161210"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel orders">
+        <div class="p-head">
+          <span class="p-title" data-t="最近订单">最近订单</span>
+          <span class="p-note">滚动缓存 500 条 · 点击行喷亮</span>
+          <span class="p-link">查看全部 →</span>
+        </div>
+        <table>
+          <thead><tr>
+            <th>订单号</th><th>客户</th><th>门店 / 渠道</th><th>件数</th><th>金额</th><th>状态</th><th>履约</th><th>下单时间</th><th>操作</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="ono">CH-20261026-88412</td><td>沈亦舟</td><td>天猫 · 栖云服饰旗舰</td><td>3件</td><td class="amt">¥1,286.00</td><td><span class="stk st-ship">配送中</span></td><td>顺丰特快 <small>SF3012…</small></td><td>14:26</td><td class="op"><a class="a1">详情</a><a class="a2">划一笔</a></td></tr>
+            <tr><td class="ono">CH-20261026-88397</td><td>顾时野</td><td>抖音 · 南湾数码专营</td><td>1件</td><td class="amt">¥4,599.00</td><td><span class="stk st-pay">待支付</span></td><td>—</td><td>14:19</td><td class="op"><a class="a1">详情</a><a class="a2">催付</a></td></tr>
+            <tr><td class="ono">CH-20261026-88371</td><td>陆知微</td><td>京东 · 山间咖啡工厂店</td><td>2件</td><td class="amt">¥316.00</td><td><span class="stk st-done">已完成</span></td><td>顺丰标快 <small>SF2871…</small></td><td>14:12</td><td class="op"><a class="a1">详情</a></td></tr>
+            <tr><td class="ono">CH-20261026-88356</td><td>白鹿原</td><td>拼好货 · 沐野家居自营</td><td>5件</td><td class="amt">¥2,048.00</td><td><span class="stk st-ship">配送中</span></td><td>极兔速运 <small>JT7745…</small></td><td>14:05</td><td class="op"><a class="a1">详情</a><a class="a2">划一笔</a></td></tr>
+            <tr><td class="ono">CH-20261026-88340</td><td>姜叙白</td><td>天猫 · 栖云服饰旗舰</td><td>1件</td><td class="amt">¥599.00</td><td><span class="stk st-done">已完成</span></td><td>菜鸟裹裹 <small>CA5518…</small></td><td>13:58</td><td class="op"><a class="a1">详情</a></td></tr>
+            <tr><td class="ono">CH-20261026-88322</td><td>温叙</td><td>拼好货 · 沐野家居自营</td><td>2件</td><td class="amt">¥876.00</td><td><span class="stk st-after">售后中</span></td><td>顺丰特快 <small>SF2966…</small></td><td>13:47</td><td class="op"><a class="a1">详情</a><a class="a2">介入</a></td></tr>
+            <tr><td class="ono">CH-20261026-88301</td><td>霍无涯</td><td>京东 · 山间咖啡工厂店</td><td>4件</td><td class="amt">¥1,120.00</td><td><span class="stk st-done">已完成</span></td><td>极兔速运 <small>JT7702…</small></td><td>13:36</td><td class="op"><a class="a1">详情</a></td></tr>
+            <tr><td class="ono">CH-20261026-88276</td><td>秦晚照</td><td>抖音 · 南湾数码专营</td><td>1件</td><td class="amt">¥12,900.00</td><td><span class="stk st-bad">异常·地址待核</span></td><td>待复核</td><td>13:21</td><td class="op"><a class="a1">详情</a><a class="a2">去处理</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="foot">云枢 CloudHub · ORDER CORE v4.2.1 · 今日漆面已喷 3 层 · © 2026 云枢科技</div>
+    </main>
+  </div>
+</div>
+
+<script>
+// 顶栏时钟
+const wk=['周日','周一','周二','周三','周四','周五','周六'];
+function tick(){const d=new Date(),p=n=>String(n).padStart(2,'0');
+  document.getElementById('clock').textContent=
+  d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+wk[d.getDay()]+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
+tick();setInterval(tick,1000);
+
+// 数字"喷绘"计数：带抖动，非匀速
+document.querySelectorAll('.cnt').forEach(el=>{
+  const v=parseFloat(el.dataset.v),dec=+(el.dataset.dec||0),t0=performance.now();
+  const fmt=n=>n.toLocaleString('zh-CN',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  (function f(t){let p=Math.min(1,(t-t0)/850);p=1-Math.pow(1-p,3);
+    let cur=v*p+(p<1?(Math.random()-.5)*v*.05:0);
+    el.textContent=fmt(Math.max(0,cur));
+    if(p<1)requestAnimationFrame(f);else el.textContent=fmt(v);})(t0);
+});
+
+// 图表：柱子按运笔顺序喷出
+const svg=document.getElementById('chart');
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  svg.classList.add('go');
+  svg.querySelectorAll('.bar').forEach((b,i)=>b.style.transitionDelay=(i*55)+'ms');
+}));
+
+// 侧边菜单切换（本地演示）
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();a.closest('.nav').querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');}));
+
+// 主字点击：换一层漆（酸黄⇄荧光粉）
+const logo=document.getElementById('logo');
+logo.addEventListener('click',()=>{const r=document.documentElement.style;
+  const acid=r.getPropertyValue('--acid'),pink=r.getPropertyValue('--pink');
+  r.setProperty('--acid',pink);r.setProperty('--pink',acid);});
+</script>
+</body>
+</html>

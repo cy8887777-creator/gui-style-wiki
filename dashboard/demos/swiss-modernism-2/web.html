@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONOLITH 格物 — 面向工程团队的构建加速平台</title>
+<style>
+/* ============================================================
+   SWISS MODERNISM 2.0 — 瑞士现代主义 2.0
+   prompt 槽位落实：
+   ① 结构：严格 12 栏网格 + 8 的倍数数学间距；细规则线与留白分区，不用卡片容器
+   ② 颜色：深底 #111111 白字 #F5F5F3；唯一强调红 #DA291C 全页只给「申请接入」一个元素
+   ③ 字体：Inter / Neue Haas（打包 Noto Sans SC 同簇），标题 96px 级、字距收紧 -0.03em；注释用 JetBrains Mono
+   ④ 排版：左对齐、右缘不齐；超大 display 标题 × 极小等宽注释对比
+   ⑤ 质感：无阴影、无圆角容器（radius 0）、无第二强调色
+   ⑥ 动效：几乎不动 — 仅载入时细线展开与文字淡入各一次
+   ⑦ 边界：开发者产品（best_for）
+   prompt_negative 全守：无卡片阴影 / 无圆角容器 / 无第二强调色
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --carbon:#111111;--cold:#F5F5F3;--red:#DA291C;
+  --line:rgba(245,245,243,.16);--dim:rgba(245,245,243,.52);
+}
+html,body{overflow-x:hidden}
+body{
+  background:var(--carbon);color:var(--cold);
+  font-family:"Inter","Neue Haas Grotesk","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:400;line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono","IBM Plex Mono","Noto Sans SC",monospace}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.anno{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+.num{font-variant-numeric:tabular-nums}
+.rule{border:0;border-top:1px solid var(--line);transform-origin:left;animation:line .7s ease-out both}
+@keyframes line{from{transform:scaleX(0)}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.fd{animation:fade .5s ease-out both}
+
+/* ---- 头部 ---- */
+.topline{height:8px;background:var(--cold)}
+header{border-bottom:1px solid var(--line)}
+.hd{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:baseline;padding:24px 0}
+.hd .logo{grid-column:1/5;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.hd .logo em{font-style:normal;font-weight:400;font-size:14px;color:var(--dim);margin-left:12px}
+.hd nav{grid-column:5/13;display:flex;justify-content:flex-end;gap:32px}
+.hd nav a{font-size:13px;letter-spacing:.12em;padding-bottom:2px;border-bottom:1px solid transparent;transition:border-color .2s ease}
+.hd nav a:hover{border-bottom-color:var(--cold)}
+.hd .ver{font-size:11px;color:var(--dim);letter-spacing:.18em}
+
+/* ---- HERO ---- */
+.hero{padding:120px 0 96px}
+.hero .anno{display:block;margin-bottom:40px}
+.hero h1{
+  grid-column:1/12;
+  font-size:clamp(64px,7.6vw,110px);
+  line-height:1.0;letter-spacing:-.03em;font-weight:700;
+  animation:fade .6s .1s ease-out both;
+}
+.hero h1 span{color:var(--dim)}
+.hero .sub{grid-column:1/7;margin-top:56px;font-size:17px;color:var(--dim);max-width:52ch;animation:fade .6s .25s ease-out both}
+.hero .cta{grid-column:10/13;justify-self:end;align-self:end;margin-top:56px;animation:fade .6s .35s ease-out both}
+.btn-red{
+  display:inline-block;background:var(--red);color:var(--carbon);
+  font-weight:700;font-size:16px;letter-spacing:.12em;
+  padding:20px 40px;border-radius:0;transition:opacity .2s ease;
+}
+.btn-red:hover{opacity:.85}
+.hero .side{grid-column:12/13;align-self:end;text-align:right}
+
+/* ---- 指标 ---- */
+section{padding:88px 0 0}
+.sec-rule{border:0;border-top:1px solid var(--line);transform-origin:left;animation:line .7s ease-out both}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:24px 0 56px}
+.sec-head .no{grid-column:1/3}
+.sec-head h2{grid-column:3/11;font-size:clamp(30px,3vw,44px);letter-spacing:-.02em;line-height:1.1;font-weight:700}
+.sec-head .anno{grid-column:11/13;align-self:end;text-align:right}
+.metrics{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-bottom:96px}
+.metrics .m{grid-column:span 3;border-top:1px solid var(--line);padding-top:20px}
+.metrics .m b{display:block;font-size:clamp(40px,3.6vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.metrics .m b i{font-style:normal;font-size:.5em;font-weight:400;color:var(--dim)}
+.metrics .m span{display:block;margin-top:12px;font-size:13px;color:var(--dim)}
+
+/* ---- 能力：细左规线，非卡片 ---- */
+.caps{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-bottom:96px}
+.cap{grid-column:span 4;border-left:1px solid var(--line);padding:8px 0 8px 24px}
+.cap .idx{font-size:12px;color:var(--dim);letter-spacing:.24em}
+.cap h3{font-size:24px;font-weight:700;letter-spacing:-.01em;margin:16px 0 12px}
+.cap p{font-size:15px;color:var(--dim);max-width:34ch}
+.cap code{font-family:"JetBrains Mono","IBM Plex Mono",monospace;font-size:13px;color:var(--cold)}
+
+/* ---- 反白日志带：黑白反转，非卡片 ---- */
+.invert{background:var(--cold);color:var(--carbon);padding:64px 0}
+.invert .lab{font-size:12px;letter-spacing:.28em;color:rgba(17,17,17,.55);text-transform:uppercase;margin-bottom:24px}
+.invert pre{
+  font-family:"JetBrains Mono","IBM Plex Mono","Noto Sans SC",monospace;
+  font-size:14px;line-height:2;white-space:pre;overflow:hidden;
+}
+.invert pre b{font-weight:700}
+
+/* ---- 部署三步 ---- */
+.steps{padding-bottom:96px}
+.step{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;border-top:1px solid var(--line);padding:32px 0;transition:background .2s ease}
+.step:hover{background:rgba(245,245,243,.04)}
+.step .no{grid-column:1/2;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.step h3{grid-column:2/6;font-size:26px;font-weight:700;letter-spacing:-.01em}
+.step p{grid-column:6/11;font-size:15px;color:var(--dim)}
+.step .tag{grid-column:11/13;justify-self:end;align-self:center}
+
+/* ---- 页脚 ---- */
+footer{border-top:1px solid var(--line);padding:48px 0 64px}
+.ft{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.ft .brand{grid-column:1/6;font-weight:700;font-size:18px}
+.ft .brand em{font-style:normal;font-weight:400;font-size:13px;color:var(--dim);margin-left:10px}
+.ft nav{grid-column:7/13;display:flex;justify-content:flex-end;gap:28px;font-size:13px;color:var(--dim)}
+.ft .legal{grid-column:1/13;margin-top:40px;font-size:11px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="wrap hd">
+    <div class="logo">MONOLITH<em>格物 · 构建加速平台</em></div>
+    <nav>
+      <a href="#caps">产品</a><a href="#log">文档</a><a href="#steps">定价</a><a href="#ft">博客</a>
+      <span class="ver mono">V2.4.1 / BUILD 8842</span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero g">
+    <span class="anno mono fd">EDGE BUILD NETWORK — 01 / 工程团队的构建层</span>
+    <h1>代码保存的瞬间，<br>部署<span>已经完成。</span></h1>
+    <p class="sub">格物把构建缓存推到离你最近的 32 个边缘节点：增量编译、原子发布、秒级回滚。不改变你的仓库，只改变等待的时间。</p>
+    <div class="cta"><a class="btn-red" href="#steps">申请接入</a></div>
+    <div class="side anno mono num">P99 41MS</div>
+  </div>
+
+  <hr class="sec-rule">
+  <section>
+    <div class="sec-head">
+      <span class="anno mono num">02 / METRICS</span>
+      <h2>被 1,400 个工程团队验证的数字</h2>
+      <span class="anno mono">2025 Q3 抽样</span>
+    </div>
+    <div class="metrics">
+      <div class="m"><b class="num">41<i>ms</i></b><span>P99 构建触发延迟</span></div>
+      <div class="m"><b class="num">40<i>×</i></b><span>增量构建平均加速</span></div>
+      <div class="m"><b class="num">32</b><span>全球边缘缓存节点</span></div>
+      <div class="m"><b class="num">99.99<i>%</i></b><span>发布通道可用性</span></div>
+    </div>
+  </section>
+
+  <hr class="sec-rule">
+  <section id="caps">
+    <div class="sec-head">
+      <span class="anno mono num">03 / SYSTEM</span>
+      <h2>三件事，做到极致</h2>
+      <span class="anno mono">NO CARD, ONLY RULES</span>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <span class="idx mono">CAP—01</span>
+        <h3>远程构建缓存</h3>
+        <p>以内容寻址存储编译产物，任何一台机器的输出都成为全团队的输入。命中率长期保持在 <code>92%</code> 以上。</p>
+      </div>
+      <div class="cap">
+        <span class="idx mono">CAP—02</span>
+        <h3>原子发布</h3>
+        <p>每次发布是一个不可分割的版本单元，流量切换在边缘完成——要么全量生效，要么保持原状，不存在中间态。</p>
+      </div>
+      <div class="cap">
+        <span class="idx mono">CAP—03</span>
+        <h3>实时观测</h3>
+        <p>构建、部署、线上指标在同一个时间轴上回放，事故定位从小时级缩短到分钟级。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="invert" id="log">
+    <div class="wrap">
+      <div class="lab mono">$ monolith deploy --prod</div>
+      <pre class="num">▲ 解析工作区…… <b>312 个文件</b>，命中缓存 <b>301</b>
+▲ 远程增量编译  src/checkout/pay.ts
+▲ 生成原子版本  <b>v2.4.1+8842</b>
+▲ 边缘发布      hnd → sin → fra → iad   <b>全部就绪</b>
+✓ 完成，用时 <b>3.8s</b> — 回滚保留 30 天</pre>
+    </div>
+  </div>
+
+  <section class="steps" id="steps">
+    <hr class="sec-rule">
+    <div class="sec-head">
+      <span class="anno mono num">04 / PROTOCOL</span>
+      <h2>接入只需三步</h2>
+      <span class="anno mono">EST. 2021 · HANGZHOU</span>
+    </div>
+    <div class="step">
+      <span class="no num">01</span>
+      <h3>连接仓库</h3>
+      <p>授权 GitHub / GitLab / 自建 Git，格物自动识别 monorepo 结构与构建图，无需改写配置。</p>
+      <span class="tag anno mono">2 MIN</span>
+    </div>
+    <div class="step">
+      <span class="no num">02</span>
+      <h3>定义流水线</h3>
+      <p>用一份 <span class="mono">grid.toml</span> 声明构建、测试与发布环境；其余的缓存策略由系统自动推导。</p>
+      <span class="tag anno mono">1 FILE</span>
+    </div>
+    <div class="step">
+      <span class="no num">03</span>
+      <h3>推送即上线</h3>
+      <p>git push 之后的一切——编译、灰度、切流、回滚预案——都已经在边缘节点上等你。</p>
+      <span class="tag anno mono">P99 41MS</span>
+    </div>
+  </section>
+</main>
+
+<footer id="ft">
+  <div class="wrap ft">
+    <div class="brand">MONOLITH<em>格物（杭州）科技有限公司</em></div>
+    <nav><a href="#caps">产品</a><a href="#log">文档</a><a href="#steps">状态页</a><a href="#ft">联系我们</a></nav>
+    <div class="legal mono">© 2025 Monolith Inc. · 浙ICP备20258842号 · Designed on a 12-column grid</div>
+  </div>
+</footer>
+</body>
+</html>

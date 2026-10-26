@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山茶百货 · 订单管理（Shopify Polaris 风演示）</title>
+<style>
+/* Polaris：#F1F1F1 底白卡片 / 墨绿 #008060 主按钮 / 8px 圆角温和阴影 / Inter + 友好文案 / 0.2s 柔和 */
+:root{
+  --bg:#F1F1F1; --card:#FFFFFF; --ink:#303030; --sub:#6D7175; --mut:#8C9196;
+  --line:#E3E3E3; --sky:#DFE3E8;
+  --green:#008060; --green-dark:#004437; --green-bg:#EAF3F0;
+  --ink-nav:#212B36;
+  --blue:#007ACE; --teal:#47C1BF; --yellow:#EEC200; --orange:#F49342; --red:#DE3618;
+  --indigo:#5C6AC4; --green50:#50B83C; --purple:#9C6ADE;
+  --r:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
+  font-family:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+svg{display:block;flex:none}
+.layout{display:flex;min-height:100vh;flex-direction:column}
+
+/* ---------- 顶导航 ---------- */
+.topnav{height:56px;background:var(--ink-nav);color:#fff;display:flex;align-items:center;gap:16px;
+  padding:0 20px;position:sticky;top:0;z-index:20}
+.topnav .store{display:flex;align-items:center;gap:10px;font-size:15px}
+.topnav .logo{width:28px;height:28px;border-radius:var(--r);background:var(--green);display:grid;
+  place-items:center;font-size:13px}
+.topnav .srch{display:flex;align-items:center;gap:8px;height:32px;width:260px;padding:0 12px;
+  background:rgba(255,255,255,.12);border-radius:var(--r);font-size:13px;color:rgba(255,255,255,.72)}
+.topnav .srch input{border:0;outline:0;background:transparent;color:#fff;flex:1;font:inherit}
+.topnav .srch input::placeholder{color:rgba(255,255,255,.55)}
+.topnav .sp{margin-left:auto;display:flex;align-items:center;gap:14px}
+.topnav .tb{width:32px;height:32px;border-radius:var(--r);display:grid;place-items:center;position:relative;
+  transition:background .2s ease}
+.topnav .tb:hover{background:rgba(255,255,255,.12)}
+.topnav .tb i{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--yellow)}
+.topnav .av{width:30px;height:30px;border-radius:var(--r);background:var(--teal);display:grid;
+  place-items:center;font-size:12px;color:#fff}
+
+.body{display:flex;flex:1;min-width:0}
+
+/* ---------- 侧导航 ---------- */
+.side{width:212px;flex:none;background:var(--card);border-right:1px solid var(--sky);padding:12px 8px;
+  position:sticky;top:56px;height:calc(100vh - 56px);display:flex;flex-direction:column;gap:2px}
+.side a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--r);color:var(--sub);
+  font-size:14px;transition:background .2s ease,color .2s ease}
+.side a:hover{background:var(--bg);color:var(--ink)}
+.side a.on{background:var(--green-bg);color:var(--green);font-weight:600}
+.side a .n{margin-left:auto;font-size:12px;background:var(--orange);color:#fff;border-radius:10px;padding:0 6px;line-height:18px}
+.side .foot{margin-top:auto;padding:12px;font-size:12px;color:var(--mut);border-top:1px solid var(--sky)}
+
+/* ---------- 主区 ---------- */
+.main{flex:1;min-width:0;padding:20px;display:flex;flex-direction:column;gap:16px;max-width:1200px}
+.pagehead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pagehead h1{font-size:20px;font-weight:600}
+.pagehead .sub{font-size:13px;color:var(--sub)}
+.pagehead .act{margin-left:auto;display:flex;gap:8px}
+.btn{height:34px;padding:0 16px;border-radius:var(--r);font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;transition:all .2s ease}
+.btn-ghost{border:1px solid #C9CCCF;color:var(--ink);background:var(--card)}
+.btn-ghost:hover{background:var(--bg)}
+.btn-pri{background:var(--green);color:#fff;border:1px solid var(--green)}
+.btn-pri:hover{background:var(--green-dark);border-color:var(--green-dark)}
+
+/* 友好横幅（可关闭：checkbox + :has） */
+.banner{background:var(--green-bg);border:1px solid #CDE8DD;border-radius:var(--r);padding:14px 16px;
+  display:flex;align-items:flex-start;gap:12px;font-size:13px;color:#0B5C46}
+.banner .ic{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;
+  display:grid;place-items:center;flex:none}
+.banner b{color:#0B5C46}
+.banner .x{margin-left:auto;cursor:pointer;color:#5C8A7B;flex:none;width:28px;height:28px;
+  display:grid;place-items:center;border-radius:var(--r)}
+.banner .x:hover{background:rgba(0,128,96,.1)}
+#bm{position:absolute;opacity:0}
+body:has(#bm:checked) .banner{display:none}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kpi{background:var(--card);border-radius:var(--r);padding:16px 20px;box-shadow:0 1px 2px rgba(48,48,48,.06)}
+.kpi .lb{font-size:13px;color:var(--sub)}
+.kpi .num{font-size:24px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .delta{font-size:12px;margin-top:2px}
+.kpi .delta.up{color:#12805C}
+
+/* 订单面板 */
+.panel{background:var(--card);border-radius:var(--r);box-shadow:0 1px 2px rgba(48,48,48,.06)}
+.panel-h{display:flex;align-items:center;gap:12px;padding:16px 20px;flex-wrap:wrap}
+.panel-h h2{font-size:16px;font-weight:600}
+.rg{display:flex;gap:4px;background:var(--bg);border-radius:var(--r);padding:3px}
+.rg label{padding:5px 14px;font-size:13px;color:var(--sub);border-radius:var(--r);cursor:pointer;
+  transition:all .2s ease}
+#f-all:checked ~ .panel-h .rg label[for=f-all],
+#f-ship:checked ~ .panel-h .rg label[for=f-ship],
+#f-pay:checked ~ .panel-h .rg label[for=f-pay]{background:var(--card);color:var(--green);font-weight:600;
+  box-shadow:0 1px 2px rgba(48,48,48,.12)}
+#f-ship:checked ~ .tblwrap tr:not(.f-ship){display:none}
+#f-pay:checked ~ .tblwrap tr:not(.f-pay){display:none}
+.panel-h .lnk{margin-left:auto;font-size:13px;color:var(--blue)}
+.tblwrap table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:12px;color:var(--sub);font-weight:600;padding:10px 12px;
+  border-top:1px solid var(--sky);border-bottom:1px solid var(--sky);background:#FAFAFA;white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--sky);color:var(--sub);white-space:nowrap;vertical-align:middle}
+tbody tr{transition:background .2s ease}
+tbody tr:hover{background:#FAFBFC}
+tbody tr:has(.ck:checked){background:#F4F6F8}
+td .ord{color:var(--ink);font-weight:600}
+.ck{width:16px;height:16px;accent-color:var(--green);cursor:pointer;vertical-align:-3px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:20px;padding:1px 10px;
+  border-radius:20px;font-weight:600}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%}
+.bg-green{background:#DFEFDC;color:#1E7B34}.bg-green::before{background:var(--green50)}
+.bg-yellow{background:#FCF1CD;color:#8A6116}.bg-yellow::before{background:var(--yellow)}
+.bg-red{background:#FCE4DE;color:#A31A07}.bg-red::before{background:var(--red)}
+.bg-teal{background:#D9F3F2;color:#0B6B69}.bg-teal::before{background:var(--teal)}
+.bg-orange{background:#FDEada;color:#A05A20}.bg-orange::before{background:var(--orange)}
+.bg-indigo{background:#E3E5F5;color:#39409E}.bg-indigo::before{background:var(--indigo)}
+td .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12px;color:var(--mut)}
+.op{color:var(--blue);font-size:13px;cursor:pointer}
+.op + .op{margin-left:12px}
+.op:hover{text-decoration:underline}
+.panel-f{display:flex;align-items:center;padding:12px 20px;font-size:13px;color:var(--sub)}
+.panel-f .prev,.panel-f .next{width:28px;height:28px;border-radius:var(--r);border:1px solid #C9CCCF;
+  display:grid;place-items:center;color:var(--sub);margin-left:4px;cursor:pointer;transition:all .2s ease}
+.panel-f .prev:hover,.panel-f .next:hover{border-color:var(--green);color:var(--green)}
+.panel-f .sp{margin-left:auto}
+
+/* 右栏 */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.gcol{min-width:0;display:flex;flex-direction:column;gap:16px}
+.tips{background:var(--card);border-radius:var(--r);padding:16px 20px;box-shadow:0 1px 2px rgba(48,48,48,.06)}
+.tips h3{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.tips h3 .ic{width:22px;height:22px;border-radius:50%;background:#F1E8FB;color:var(--purple);
+  display:grid;place-items:center}
+.tips li{display:flex;gap:8px;padding:10px 0;border-top:1px solid var(--sky);font-size:13px;color:var(--sub);margin-top:10px}
+.tips li:first-of-type{border-top:0;padding-top:12px}
+.tips li b{color:var(--ink);font-weight:600}
+.tips li a{color:var(--blue)}
+.goal{background:var(--card);border-radius:var(--r);padding:16px 20px;box-shadow:0 1px 2px rgba(48,48,48,.06)}
+.goal .row{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:8px;
+  font-variant-numeric:tabular-nums}
+.goal .track{height:8px;border-radius:8px;background:var(--sky);overflow:hidden}
+.goal .fill{width:72%;height:100%;border-radius:8px;background:var(--green)}
+.goal p{font-size:12px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="layout">
+  <header class="topnav">
+    <span class="store"><span class="logo">山</span>山茶百货</span>
+    <label class="srch"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><input placeholder="搜索订单、商品、顾客"></label>
+    <span class="sp">
+      <span class="tb"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2.5a4 4 0 0 1 4 4v3l1.2 2H2.8L4 9.5v-3a4 4 0 0 1 4-4zM6.5 12.5a1.5 1.5 0 0 0 3 0"/></svg><i></i></span>
+      <span class="tb"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="1.2"/><circle cx="3.5" cy="8" r="1.2"/><circle cx="12.5" cy="8" r="1.2"/></svg></span>
+      <span class="av">茶</span>
+    </span>
+  </header>
+
+  <div class="body">
+    <aside class="side">
+      <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 6.5 8 2l5.5 4.5V13a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><path d="M6 14v-4h4v4"/></svg>主页</a>
+      <a class="on" href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5h10l-.8 8a1 1 0 0 1-1 .9H4.8a1 1 0 0 1-1-.9z"/><path d="M5.5 4.5V4a2.5 2.5 0 0 1 5 0v.5"/></svg>订单<span class="n">12</span></a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5.5" width="11" height="8" rx="1"/><path d="M5.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/></svg>商品</a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.8-2.6 2.7-4 5-4s4.2 1.4 5 4"/></svg>顾客</a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 13.5h12M3.5 10.5l3-3.5 2.5 2 3.5-4.5"/></svg>分析</a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 8.5 6 12l7.5-8"/></svg>折扣</a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6l1.4 1.4M11 11l1.4 1.4M12.4 3.6 11 5M5 11l-1.4 1.4"/></svg>设置</a>
+      <div class="foot">山茶百货旗舰店<br>已订阅 · 基础版</div>
+    </aside>
+
+    <main class="main">
+      <div class="pagehead">
+        <h1>订单</h1><span class="sub">共 1,284 笔 · 今日新增 23 笔</span>
+        <span class="act">
+          <button class="btn btn-ghost">导出</button>
+          <button class="btn btn-pri">创建订单</button>
+        </span>
+      </div>
+
+      <input type="checkbox" id="bm">
+      <div class="banner">
+        <span class="ic"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8.5 6 12l7.5-8"/></svg></span>
+        <div><b>今天已经有 23 笔新订单啦！</b>比昨天同一时段多了 6 笔，其中 12 笔等待发货，去处理一下吧。</div>
+        <label class="x" for="bm" title="知道了"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></label>
+      </div>
+
+      <section class="kpis">
+        <div class="kpi"><div class="lb">待发货</div><div class="num">12</div><div class="delta up">较昨日 -3 · 好趋势</div></div>
+        <div class="kpi"><div class="lb">待付款</div><div class="num">5</div><div class="delta up">24 小时后自动关闭</div></div>
+        <div class="kpi"><div class="lb">今日销售额</div><div class="num">¥8,642.15</div><div class="delta up">较昨日 +12.4%</div></div>
+      </section>
+
+      <div class="grid">
+        <section class="gcol">
+          <div class="panel">
+            <input type="radio" name="f" id="f-all" checked style="position:absolute;opacity:0">
+            <input type="radio" name="f" id="f-ship" style="position:absolute;opacity:0">
+            <input type="radio" name="f" id="f-pay" style="position:absolute;opacity:0">
+            <div class="panel-h">
+              <h2>全部订单</h2>
+              <div class="rg">
+                <label for="f-all">全部</label>
+                <label for="f-ship">待发货</label>
+                <label for="f-pay">待付款</label>
+              </div>
+              <a class="lnk" href="#">查看所有 1,284 笔 →</a>
+            </div>
+            <div class="tblwrap">
+              <table>
+                <thead><tr><th></th><th>订单</th><th>日期</th><th>顾客</th><th>商品</th><th>支付状态</th><th>履约状态</th><th style="text-align:right">金额</th><th>操作</th></tr></thead>
+                <tbody>
+                  <tr class="f-ship"><td><input type="checkbox" class="ck"></td><td><span class="ord">#SH-10284</span><br><span class="mono">跳号 8821</span></td><td>今天 14:21</td><td>顾晓棠</td><td>桂花乌龙 ×2、白瓷茶具 ×1</td><td><span class="badge bg-green">已付款</span></td><td><span class="badge bg-orange">待发货</span></td><td style="text-align:right">¥328.00</td><td><span class="op">拣货</span><span class="op">详情</span></td></tr>
+                  <tr class="f-ship"><td><input type="checkbox" class="ck"></td><td><span class="ord">#SH-10283</span><br><span class="mono">跳号 8820</span></td><td>今天 13:47</td><td>孟远舟</td><td>明前龙井礼盒 ×1</td><td><span class="badge bg-green">已付款</span></td><td><span class="badge bg-orange">待发货</span></td><td style="text-align:right">¥599.00</td><td><span class="op">拣货</span><span class="op">详情</span></td></tr>
+                  <tr class="f-pay"><td><input type="checkbox" class="ck"></td><td><span class="ord">#SH-10282</span><br><span class="mono">跳号 8819</span></td><td>今天 12:03</td><td>柳知夏</td><td>冷萃茶包 ×3</td><td><span class="badge bg-yellow">待付款</span></td><td><span class="badge bg-indigo">未发货</span></td><td style="text-align:right">¥126.00</td><td><span class="op">催付</span><span class="op">详情</span></td></tr>
+                  <tr class="f-ship"><td><input type="checkbox" class="ck"></td><td><span class="ord">#SH-10281</span><br><span class="mono">跳号 8818</span></td><td>今天 11:36</td><td>姜叙白</td><td>禅意香炉 ×1、线香 ×2</td><td><span class="badge bg-green">已付款</span></td><td><span class="badge bg-orange">待发货</span></td><td style="text-align:right">¥452.00</td><td><span class="op">拣货</span><span class="op">详情</span></td></tr>
+                  <tr><td><input type="checkbox" class="ck"></td><td><span class="ord">#SH-10280</span><br><span class="mono">跳号 8817</span></td><td>今天 10:22</td><td>温叙年</td><td>桂花乌龙 ×1</td><td><span class="badge bg-green">已付款</span></td><td><span class="badge bg-teal">已发货</span></td><td style="text-align:right">¥89.00</td><td><span class="op">追踪</span><span class="op">详情</span></td></tr>
+                  <tr><td><input type="checkbox" class="ck"></td><td><span class="ord">#SH-10279</span><br><span class="mono">跳号 8816</span></td><td>昨天 21:14</td><td>邵一芦</td><td>白瓷茶具 ×1</td><td><span class="badge bg-red">已退款</span></td><td><span class="badge bg-indigo">未发货</span></td><td style="text-align:right">¥199.00</td><td><span class="op">详情</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel-f">
+              <span>第 1 - 6 笔，共 1,284 笔</span>
+              <span class="prev">‹</span><span class="next">›</span>
+              <span class="sp">每页 50 笔 · 按下单时间倒序</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="gcol">
+          <section class="tips">
+            <h3><span class="ic"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2a4 4 0 0 1 2 7.5c-.6.4-1 .9-1 1.5H7c0-.6-.4-1.1-1-1.5A4 4 0 0 1 8 2z"/><path d="M6.5 13.5h3"/></svg></span>店小蜜的小建议</h3>
+            <ul>
+              <li><div>有 <b>3 个商品</b> 库存低于 10 件，<a href="#">去补货</a>，别让顾客等太久。</div></li>
+              <li><div>「待付款」订单可以在 <b>2 小时后</b> 发一条友好的提醒，挽回率平均提升 18%。</div></li>
+              <li><div>本周店庆日快到了，<a href="#">创建一个满减折扣</a> 会是个好主意。</div></li>
+            </ul>
+          </section>
+          <section class="goal">
+            <div class="row"><span>本月销售目标</span><span>¥216,000 / 300,000</span></div>
+            <div class="track"><div class="fill"></div></div>
+            <p>已完成 72%！按这个节奏，月底有望超额达成 🎉</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

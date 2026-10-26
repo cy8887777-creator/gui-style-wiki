@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>云枢 CloudHub · 移动订单</title>
+<style>
+  :root{
+    --primary:#1677FF; --primary-hover:#4096FF; --primary-active:#0958D9;
+    --success:#52C41A; --warning:#FAAD14; --error:#FF4D4F;
+    --t1:rgba(0,0,0,.88); --t2:rgba(0,0,0,.65); --t3:rgba(0,0,0,.25);
+    --line:#D9D9D9; --divider:rgba(0,0,0,.06);
+    --bg:#F5F5F5; --container:#FFFFFF;
+    --shadow-card:0 1px 2px rgba(0,0,0,.03), 0 1px 6px -1px rgba(0,0,0,.02), 0 2px 4px rgba(0,0,0,.02);
+    --shadow-float:0 6px 16px rgba(0,0,0,.08), 0 3px 6px -4px rgba(0,0,0,.12), 0 9px 28px 8px rgba(0,0,0,.05);
+    --r-ctl:6px; --r-surface:8px; --r-tag:4px;
+    --dur1:.1s; --dur2:.2s; --dur3:.3s;
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    font-size:14px;line-height:22px;font-weight:400;color:var(--t1);background:var(--bg);
+  }
+  button{font-family:inherit}
+  ::selection{background:rgba(22,119,255,.2)}
+
+  .app{max-width:390px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+
+  /* ---------- 顶部：标题 + 搜索 + 状态筛选 ---------- */
+  .m-head{position:sticky;top:0;z-index:20;background:var(--container);border-bottom:1px solid var(--divider)}
+  .title-row{display:flex;align-items:center;gap:12px;padding:12px 16px 8px}
+  .title-row h1{font-size:18px;line-height:26px;font-weight:600}
+  .title-row .acts{margin-left:auto;display:flex;gap:4px}
+  .icon-btn{width:32px;height:32px;border:none;background:transparent;border-radius:var(--r-ctl);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;color:var(--t2);transition:background var(--dur1) var(--ease)}
+  .icon-btn:active{background:rgba(0,0,0,.05)}
+  .icon-btn .dot{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--error);box-shadow:0 0 0 2px #fff}
+  .search{margin:0 16px 8px;position:relative}
+  .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--t3);pointer-events:none}
+  .search input{
+    width:100%;height:36px;border:1px solid transparent;border-radius:var(--r-ctl);
+    background:rgba(0,0,0,.04);padding:0 12px 0 32px;font-size:14px;color:var(--t1);
+    transition:border-color var(--dur1) var(--ease),box-shadow var(--dur1) var(--ease),background var(--dur1) var(--ease);
+  }
+  .search input::placeholder{color:var(--t3)}
+  .search input:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 2px rgba(22,119,255,.12)}
+  .tabs{display:flex;padding:0 8px;border-top:1px solid var(--divider)}
+  .tab{
+    position:relative;flex:1;height:40px;border:none;background:transparent;cursor:pointer;
+    font-size:14px;color:var(--t2);transition:color var(--dur1) var(--ease);
+  }
+  .tab .cnt{font-size:12px;margin-left:2px;color:var(--t3)}
+  .tab:active{color:var(--t1)}
+  .tab.active{color:var(--primary);font-weight:600}
+  .tab.active .cnt{color:var(--primary)}
+  .tab.active::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:24px;height:2px;border-radius:1px;background:var(--primary)}
+
+  /* ---------- 订单卡片列表 ---------- */
+  .list{padding:12px 16px 84px;display:flex;flex-direction:column;gap:12px}
+  .order{
+    background:var(--container);border:1px solid var(--divider);border-radius:var(--r-surface);
+    box-shadow:var(--shadow-card);padding:12px 16px;
+    animation:fade .2s var(--ease);
+  }
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .o-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .o-no{font-size:13px;color:var(--t2);font-variant-numeric:tabular-nums}
+  .tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--r-tag);font-size:12px;line-height:20px;flex:none}
+  .t-success{background:rgba(82,196,26,.12);color:var(--success)}
+  .t-warning{background:rgba(250,173,20,.15);color:var(--warning)}
+  .t-error{background:rgba(255,77,79,.12);color:var(--error)}
+  .t-process{background:rgba(22,119,255,.1);color:var(--primary)}
+  .t-neutral{background:rgba(0,0,0,.04);color:var(--t2)}
+  .o-goods{margin-top:6px;font-size:14px;color:var(--t1);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .o-meta{margin-top:6px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .o-time{font-size:12px;color:var(--t2)}
+  .o-sum{font-size:12px;color:var(--t2)}
+  .o-sum b{font-size:15px;line-height:22px;font-weight:600;color:var(--t1);font-variant-numeric:tabular-nums;margin-left:2px}
+  .o-acts{margin-top:10px;padding-top:10px;border-top:1px solid var(--divider);display:flex;justify-content:flex-end;gap:8px}
+  .btn-s{
+    height:28px;padding:0 12px;border-radius:var(--r-ctl);font-size:13px;line-height:20px;cursor:pointer;
+    background:#fff;border:1px solid var(--line);color:var(--t1);
+    transition:color var(--dur1) var(--ease),border-color var(--dur1) var(--ease);
+  }
+  .btn-s:active{color:var(--primary);border-color:var(--primary)}
+
+  /* ---------- 空状态 ---------- */
+  .empty{padding:64px 24px;text-align:center;color:var(--t2);display:none}
+  .empty svg{color:var(--t3);margin-bottom:12px}
+  .empty p{margin-bottom:16px}
+  .empty .btn-s{height:32px;padding:0 16px}
+  .empty .btn-s:active{color:var(--primary-active)}
+
+  /* ---------- 底部导航 ---------- */
+  .tabbar{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;z-index:20;
+    background:var(--container);border-top:1px solid var(--divider);
+    display:flex;padding-bottom:env(safe-area-inset-bottom);
+  }
+  .tb-item{
+    flex:1;height:54px;border:none;background:transparent;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-size:11px;line-height:16px;color:var(--t2);position:relative;
+    transition:color var(--dur1) var(--ease);
+  }
+  .tb-item.active{color:var(--primary)}
+  .tb-item .dot{position:absolute;top:8px;right:calc(50% - 14px);width:6px;height:6px;border-radius:50%;background:var(--error)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 顶部搜索 + 状态筛选 -->
+  <header class="m-head">
+    <div class="title-row">
+      <h1>订单</h1>
+      <div class="acts">
+        <button class="icon-btn" title="消息通知">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2a4 4 0 0 0-4 4v2.3L2.8 10.6a.6.6 0 0 0 .5.9h9.4a.6.6 0 0 0 .5-.9L12 8.3V6a4 4 0 0 0-4-4Z"/><path d="M6.6 13.5a1.5 1.5 0 0 0 2.8 0"/></svg>
+          <span class="dot"></span>
+        </button>
+        <button class="icon-btn" title="扫一扫">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 5.5v-2a1 1 0 0 1 1-1h2M10.5 2.5h2a1 1 0 0 1 1 1v2M13.5 10.5v2a1 1 0 0 1-1 1h-2M5.5 13.5h-2a1 1 0 0 1-1-1v-2M2.5 8h11"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+      <input id="kw" type="text" placeholder="搜索订单号 / 商品名称">
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-status="全部">全部</button>
+      <button class="tab" data-status="待支付">待支付<em class="cnt" id="cntWait"></em></button>
+      <button class="tab" data-status="配送中">配送中<em class="cnt" id="cntShip"></em></button>
+      <button class="tab" data-status="已完成">已完成</button>
+      <button class="tab" data-status="售后中">售后中</button>
+    </nav>
+  </header>
+
+  <!-- 订单卡片列表 -->
+  <main class="list" id="list"></main>
+
+  <!-- 空状态 -->
+  <div class="empty" id="empty">
+    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10h14l6 6v22a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Z"/><path d="M19 22h10M19 28h10M19 34h6"/></svg>
+    <p>暂无匹配订单</p>
+    <button class="btn-s" id="resetBtn">重置筛选</button>
+  </div>
+
+  <!-- 底部导航 -->
+  <nav class="tabbar">
+    <button class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.2 11 3l7.5 6.2v8.3a1.5 1.5 0 0 1-1.5 1.5h-3.5v-5.5h-5V19H5a1.5 1.5 0 0 1-1.5-1.5V9.2Z"/></svg>
+      首页
+    </button>
+    <button class="tb-item active">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10a1.5 1.5 0 0 1 1.5 1.5v13L15 16l-2 1.5L11 16l-2 1.5L7 16l-2.5 1.5v-13A1.5 1.5 0 0 1 6 3Z"/><path d="M8 7.5h6M8 11h4"/></svg>
+      订单
+    </button>
+    <button class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5a5 5 0 0 0-5 5v2.9L4.4 14a.75.75 0 0 0 .63 1.15h11.94A.75.75 0 0 0 17.6 14L16 11.4V8.5a5 5 0 0 0-5-5Z"/><path d="M9.3 17.5a1.75 1.75 0 0 0 3.4 0"/></svg>
+      <span class="dot"></span>
+      消息
+    </button>
+    <button class="tb-item">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="8" r="3.2"/><path d="M4.8 18.5a6.3 6.3 0 0 1 12.4 0"/></svg>
+      我的
+    </button>
+  </nav>
+</div>
+
+<script>
+/* ================= 订单数据（真实感假数据） ================= */
+var ORDERS = [
+  { no:'CH20261026-002147', status:'待支付', total:368.00,   time:'今天 13:42', goods:'轻氧便携榨汁杯 ×1、冰感保温杯 ×2' },
+  { no:'CH20261026-002139', status:'配送中', total:1299.00,  time:'今天 13:18', goods:'星辰机械键盘 K870 ×1、铝合金无线充电板 ×1' },
+  { no:'CH20261026-002131', status:'已完成', total:89.90,    time:'今天 12:56', goods:'硅藻泥速干地垫 40×60cm ×2' },
+  { no:'CH20261026-002128', status:'售后中', total:4599.00,  time:'今天 11:47', goods:'云枢智能投影仪 P3 ×1' },
+  { no:'CH20261026-002120', status:'已完成', total:256.00,   time:'今天 11:20', goods:'儿童防蓝光护目镜 ×4' },
+  { no:'CH20261026-002112', status:'配送中', total:738.50,   time:'今天 10:58', goods:'全棉贡缎四件套 1.8m ×1、乳胶枕 ×2' },
+  { no:'CH20261026-002105', status:'已取消', total:168.00,   time:'今天 10:22', goods:'折叠便携晾衣架（加粗款）×1' },
+  { no:'CH20261026-002096', status:'待支付', total:2280.00,  time:'今天 09:45', goods:'静音破壁机 Pro ×1' },
+  { no:'CH20261026-002088', status:'已完成', total:59.00,    time:'今天 09:12', goods:'车载出风口香薰 ×3' },
+  { no:'CH20261025-001974', status:'配送中', total:968.00,   time:'昨天 21:36', goods:'人体工学笔记本升降支架 ×2' },
+  { no:'CH20261025-001968', status:'已完成', total:1059.00,  time:'昨天 20:11', goods:'记忆棉独立弹簧床垫 150×200 ×1' },
+  { no:'CH20261025-001955', status:'售后中', total:329.00,   time:'昨天 18:47', goods:'智能体温计 ×1、医用退热贴 ×2' }
+];
+
+var TAG = { '待支付':'t-warning', '配送中':'t-process', '已完成':'t-success', '售后中':'t-error', '已取消':'t-neutral' };
+var curStatus = '全部', kw = '';
+
+var listEl = document.getElementById('list');
+var emptyEl = document.getElementById('empty');
+
+function money(n){
+  return '¥' + n.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function render(){
+  var rows = ORDERS.filter(function(o){
+    var okStatus = curStatus === '全部' || o.status === curStatus;
+    var okKw = !kw || o.no.indexOf(kw) > -1 || o.goods.indexOf(kw) > -1;
+    return okStatus && okKw;
+  });
+  var html = rows.map(function(o){
+    return '<article class="order">' +
+      '<div class="o-head"><span class="o-no">' + o.no + '</span><span class="tag ' + TAG[o.status] + '">' + o.status + '</span></div>' +
+      '<p class="o-goods">' + o.goods + '</p>' +
+      '<div class="o-meta"><span class="o-time">' + o.time + ' 下单</span><span class="o-sum">合计<b>' + money(o.total) + '</b></span></div>' +
+      '<div class="o-acts"><button class="btn-s">查看详情</button></div>' +
+    '</article>';
+  }).join('');
+  listEl.innerHTML = html;
+  listEl.style.display = rows.length ? 'flex' : 'none';
+  emptyEl.style.display = rows.length ? 'none' : 'block';
+}
+
+/* 筛选 tab：切换 + 角标 */
+document.getElementById('tabs').addEventListener('click', function(e){
+  var tab = e.target.closest('.tab');
+  if (!tab) return;
+  this.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  tab.classList.add('active');
+  curStatus = tab.dataset.status;
+  render();
+});
+
+/* 搜索：实时过滤 */
+document.getElementById('kw').addEventListener('input', function(){
+  kw = this.value.trim();
+  render();
+});
+
+/* 重置筛选 */
+document.getElementById('resetBtn').addEventListener('click', function(){
+  curStatus = '全部'; kw = '';
+  document.getElementById('kw').value = '';
+  var tabs = document.querySelectorAll('#tabs .tab');
+  tabs.forEach(function(t, i){ t.classList.toggle('active', i === 0); });
+  render();
+});
+
+/* 待支付 / 配送中角标 */
+document.getElementById('cntWait').textContent = '(' + ORDERS.filter(function(o){ return o.status === '待支付'; }).length + ')';
+document.getElementById('cntShip').textContent = '(' + ORDERS.filter(function(o){ return o.status === '配送中'; }).length + ')';
+
+render();
+</script>
+</body>
+</html>

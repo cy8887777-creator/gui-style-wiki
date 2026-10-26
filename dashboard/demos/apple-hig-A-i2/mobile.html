@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>云枢 CloudHub · 订单</title>
+<style>
+/* ===== 语义色令牌（成对亮/暗变体，集中取色）===== */
+:root{
+  --bg-base:#F2F2F7; --bg-elev:#FFFFFF; --bg-elev2:#FBFBFD;
+  --glass:rgba(255,255,255,.72); --glass-strong:rgba(255,255,255,.85);
+  --label:#1D1D1F; --label2:rgba(60,60,67,.62); --label3:rgba(60,60,67,.34);
+  --separator:rgba(60,60,67,.12); --fill:rgba(120,120,128,.10); --fill2:rgba(120,120,128,.16);
+  --c-blue:#007AFF; --c-green:#34C759; --c-orange:#FF9500; --c-red:#FF3B30; --c-indigo:#5856D6; --c-teal:#00A3BF;
+  --shadow:0 1px 2px rgba(0,0,0,.05);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg-base:#000000; --bg-elev:#1C1C1E; --bg-elev2:#242426;
+    --glass:rgba(22,22,24,.68); --glass-strong:rgba(22,22,24,.85);
+    --label:#F5F5F7; --label2:rgba(235,235,245,.62); --label3:rgba(235,235,245,.32);
+    --separator:rgba(84,84,88,.42); --fill:rgba(120,120,128,.22); --fill2:rgba(120,120,128,.30);
+    --c-blue:#0A84FF; --c-green:#30D158; --c-orange:#FF9F0A; --c-red:#FF453A; --c-indigo:#5E5CE6; --c-teal:#40C8E0;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 0 0 .5px rgba(255,255,255,.04);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bg-base);color:var(--label);font-size:16px;line-height:1.45;
+  -webkit-font-smoothing:antialiased}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+input{outline:none}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* 屏幕容器：390 设计宽；桌面预览时呈现为居中手机画布 */
+#screen{max-width:390px;margin:0 auto;height:100dvh;background:var(--bg-base);position:relative;overflow:hidden}
+@media (min-width:520px){
+  body{background:linear-gradient(180deg,#E3E3E8,#D8D8DE);display:flex;justify-content:center;align-items:center;padding:24px}
+  @media (prefers-color-scheme: dark){body{background:linear-gradient(180deg,#0B0B0D,#161618)}}
+  #screen{width:390px;height:820px;border-radius:36px;box-shadow:0 28px 64px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06)}
+}
+.scroll{height:100%;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ===== 控制层：Liquid Glass 悬浮头部（内容自其下滚过）===== */
+.top{position:sticky;top:0;z-index:20;padding:14px 16px 0;background:var(--glass);
+  -webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
+.top::after{content:"";position:absolute;inset:auto 0 -1px 0;height:1px;background:var(--separator);opacity:0;transition:opacity .18s}
+.top.scrolled::after{opacity:1}
+.top-row{display:flex;align-items:center;justify-content:space-between}
+.top h1{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.top-meta{font-size:11.5px;color:var(--label3);margin-top:0px}
+.tb-actions{display:flex;gap:6px}
+.icon-btn{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--label2)}
+.icon-btn:hover{background:var(--fill)}
+.icon-btn .dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--c-red)}
+.search{display:flex;align-items:center;gap:8px;height:36px;margin-top:10px;padding:0 11px;border-radius:10px;background:var(--fill)}
+.search input{flex:1;border:none;background:none;font-size:16px;color:var(--label)}
+.search input::placeholder{color:var(--label3)}
+.search .clear{width:18px;height:18px;border-radius:50%;background:var(--fill2);color:var(--label2);font-size:11px;line-height:18px;text-align:center;display:none}
+.search.has .clear{display:block}
+
+/* 状态筛选 chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:30px;padding:0 12px;border-radius:999px;background:var(--fill);color:var(--label2);
+  font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:5px;transition:background .15s,transform .15s}
+.chip:active{transform:scale(.95)}
+.chip .n{font-size:11.5px;font-weight:600;color:var(--label3)}
+.chip[aria-selected="true"]{background:color-mix(in srgb,var(--c-blue) 13%,transparent);color:var(--c-blue);font-weight:600}
+.chip[aria-selected="true"] .n{color:var(--c-blue)}
+
+/* ===== 内容层：订单卡片列表 ===== */
+.list-cap{padding:2px 16px 8px;font-size:12px;color:var(--label3)}
+.list{flex:1;display:flex;flex-direction:column;gap:12px;padding:0 16px 16px}
+.ocard{background:var(--bg-elev);border-radius:16px;box-shadow:var(--shadow);padding:14px 14px 12px;
+  animation:cardin .22s ease both;transition:transform .15s}
+.ocard:active{transform:scale(.99)}
+@keyframes cardin{from{opacity:0;transform:translateY(6px)}}
+.o-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--separator)}
+.o-no{font-family:var(--mono);font-size:11.5px;color:var(--label2)}
+.pill{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:500;white-space:nowrap}
+.pill i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.st-blue{color:var(--c-blue);background:color-mix(in srgb,var(--c-blue) 12%,transparent)}
+.st-orange{color:var(--c-orange);background:color-mix(in srgb,var(--c-orange) 14%,transparent)}
+.st-teal{color:var(--c-teal);background:color-mix(in srgb,var(--c-teal) 14%,transparent)}
+.st-green{color:var(--c-green);background:color-mix(in srgb,var(--c-green) 14%,transparent)}
+.st-red{color:var(--c-red);background:color-mix(in srgb,var(--c-red) 12%,transparent)}
+.st-gray{color:var(--label2);background:var(--fill)}
+.o-mid{display:flex;align-items:center;gap:11px;padding:11px 0}
+.thumb{width:46px;height:46px;border-radius:10px;flex:none;display:grid;place-items:center;
+  color:rgba(255,255,255,.95);font-size:19px;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.12)}
+.o-info{flex:1;min-width:0}
+.o-title{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.o-sub{font-size:12px;color:var(--label2);margin-top:2px}
+.o-amt{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.o-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.o-time{font-size:11.5px;color:var(--label3)}
+.o-acts{display:flex;gap:8px}
+.abtn{height:30px;padding:0 13px;border-radius:8px;font-size:13px;font-weight:500;transition:transform .15s}
+.abtn:active{transform:scale(.95)}
+.ab-primary{background:var(--c-blue);color:#fff;font-weight:600}
+.ab-tinted{background:color-mix(in srgb,var(--c-blue) 12%,transparent);color:var(--c-blue)}
+.empty{display:none;flex:1;text-align:center;padding:64px 40px;color:var(--label2)}
+.empty svg{width:44px;height:44px;color:var(--label3);margin-bottom:12px}
+.empty b{display:block;font-size:16px;color:var(--label);margin-bottom:4px}
+.empty span{font-size:13px;color:var(--label2)}
+.list-cap .hit{color:var(--c-blue)}
+
+/* ===== 控制层：底部标签栏 ===== */
+.tabbar{position:sticky;bottom:0;z-index:20;display:flex;margin-top:auto;
+  padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:var(--glass-strong);
+  -webkit-backdrop-filter:saturate(1.8) blur(24px);backdrop-filter:saturate(1.8) blur(24px);
+  border-top:1px solid var(--separator)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 3px;
+  color:var(--label3);font-size:10px;font-weight:500;border-radius:10px}
+.tab svg{width:24px;height:24px}
+.tab.active{color:var(--c-blue);font-weight:600}
+.tab .badge{position:absolute;top:1px;right:calc(50% - 17px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+  background:var(--c-red);color:#fff;font-size:10px;font-weight:600;line-height:16px;text-align:center;
+  box-shadow:0 0 0 2px var(--bg-base)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="screen">
+<div class="scroll" id="scroller">
+
+  <!-- 悬浮头部：标题 + 搜索 + 状态筛选 -->
+  <header class="top" id="top">
+    <div class="top-row">
+      <div>
+        <h1>订单</h1>
+        <p class="top-meta num">10月26日 周一 · 数据截至 17:16</p>
+      </div>
+      <div class="tb-actions">
+        <button class="icon-btn" aria-label="扫一扫">
+          <svg class="ic" viewBox="0 0 24 24" width="21" height="21"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="筛选">
+          <svg class="ic" viewBox="0 0 24 24" width="21" height="21"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="通知（有未读）">
+          <svg class="ic" viewBox="0 0 24 24" width="21" height="21"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16S18 14 18 9Z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg>
+          <span class="dot"></span>
+        </button>
+      </div>
+    </div>
+    <label class="search" id="searchbox">
+      <svg class="ic" viewBox="0 0 24 24" width="16" height="16" style="color:var(--label3)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜索订单号 / 商品 / 客户" aria-label="搜索订单">
+      <button class="clear" id="clear" aria-label="清空搜索">✕</button>
+    </label>
+    <nav class="chips" id="chips" role="tablist" aria-label="订单状态筛选">
+      <button class="chip" role="tab" aria-selected="true" data-st="全部">全部<span class="n num">128</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-st="待支付">待支付<span class="n num">6</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-st="待发货">待发货<span class="n num">23</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-st="已发货">已发货<span class="n num">41</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-st="已完成">已完成<span class="n num">52</span></button>
+      <button class="chip" role="tab" aria-selected="false" data-st="售后中">售后<span class="n num">6</span></button>
+    </nav>
+  </header>
+
+  <p class="list-cap" id="cap">共 10 个订单 · 按下单时间倒序</p>
+  <main class="list" id="list"></main>
+  <div class="empty" id="empty">
+    <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg>
+    <b>未找到相关订单</b>
+    <span>换个关键词或筛选条件试试</span>
+  </div>
+  <noscript><p style="padding:24px 16px;font-size:13px;color:var(--label2)">订单列表需启用 JavaScript 后显示。</p></noscript>
+
+  <!-- 底部导航（控制层） -->
+  <nav class="tabbar" aria-label="底部导航">
+    <a class="tab" href="#"><svg class="ic" viewBox="0 0 24 24"><path d="m4 10.5 8-6.5 8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z"/><path d="M9.5 20.5v-6h5v6"/></svg>首页</a>
+    <a class="tab active" href="#" aria-current="page"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3.5h12V20l-2-1.3-2 1.3-2-1.3L10 20l-2-1.3L6 20V3.5Z"/><path d="M9.5 8h5M9.5 11.5h5"/></svg>订单</a>
+    <a class="tab" href="#" style="position:relative"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 1 8 8 8 8 0 0 1-8 8H4.5l1.8-3A8 8 0 0 1 12 4Z"/><path d="M8.5 12h7"/></svg>消息<span class="badge num">3</span></a>
+    <a class="tab" href="#"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-4 3.4-5.8 7-5.8s6.2 1.8 7 5.8"/></svg>我的</a>
+  </nav>
+</div>
+</div>
+
+<script>
+(function(){
+  var ORDERS=[
+    {no:'CH-20261026-88412',st:'待发货',ch:'咖',g:'linear-gradient(135deg,#FFD9A0,#FF9F0A)',t:'便携咖啡机 象牙白',who:'林晚晴',qty:1,amt:1299,time:'今天 17:02'},
+    {no:'CH-20261026-88401',st:'待发货',ch:'耳',g:'linear-gradient(135deg,#B8C6FF,#5E5CE6)',t:'无线降噪耳机 深空灰',who:'王沐宸',qty:2,amt:2398,time:'今天 16:31'},
+    {no:'CH-20261026-88407',st:'已完成',ch:'枢',g:'linear-gradient(135deg,#9BE7FF,#0A84FF)',t:'云枢 Pro 年度订阅',who:'陈嘉树',qty:1,amt:3999,time:'今天 16:47'},
+    {no:'CH-20261026-88396',st:'已发货',ch:'键',g:'linear-gradient(135deg,#FFE3B0,#FF9500)',t:'机械键盘 87键 奶油黄',who:'苏千寻',qty:1,amt:549,time:'今天 15:58'},
+    {no:'CH-20261026-88388',st:'售后中',ch:'环',g:'linear-gradient(135deg,#FFB3B1,#FF453A)',t:'智能手环 8 NFC版',who:'郑北野',qty:3,amt:1137,time:'今天 15:22'},
+    {no:'CH-20261026-88371',st:'待发货',ch:'屏',g:'linear-gradient(135deg,#C6F6D8,#30D158)',t:'4K 便携显示器 15.6″',who:'顾之遥',qty:1,amt:1899,time:'今天 14:45'},
+    {no:'CH-20261026-88364',st:'已取消',ch:'杯',g:'linear-gradient(135deg,#D9F2F5,#40C8E0)',t:'保温杯 500ml 山雾绿',who:'沈书禾',qty:4,amt:356,time:'今天 13:59'},
+    {no:'CH-20261026-88355',st:'已完成',ch:'企',g:'linear-gradient(135deg,#CBD7FF,#5856D6)',t:'云枢 标准版 季度订阅',who:'韩澈',qty:2,amt:1198,time:'今天 13:12'},
+    {no:'CH-20261026-88347',st:'待支付',ch:'香',g:'linear-gradient(135deg,#FFD1E0,#FF375F)',t:'香薰蜡烛礼盒 三支装',who:'周雨桐',qty:1,amt:268,time:'今天 13:02'},
+    {no:'CH-20261026-88331',st:'待支付',ch:'椅',g:'linear-gradient(135deg,#E2E2E7,#8E8E93)',t:'人体工学椅 黑色',who:'高远征',qty:1,amt:1599,time:'今天 12:41'}
+  ];
+  var STC={'待支付':'st-orange','待发货':'st-blue','已发货':'st-teal','已完成':'st-green','售后中':'st-red','已取消':'st-gray'};
+  var ACT={'待支付':[['去支付','ab-primary']],
+           '待发货':[['打印面单','ab-tinted'],['发货','ab-primary']],
+           '已发货':[['查看物流','ab-tinted']],
+           '已完成':[['再次购买','ab-tinted']],
+           '售后中':[['售后进度','ab-tinted']],
+           '已取消':[]};
+  var state={st:'全部',q:''};
+  var list=document.getElementById('list'),empty=document.getElementById('empty'),cap=document.getElementById('cap');
+
+  function money(n){return '¥'+n.toLocaleString('zh-CN')+'.00'}
+  function render(){
+    var q=state.q.trim().toLowerCase();
+    var rows=ORDERS.filter(function(o){
+      if(state.st!=='全部'&&o.st!==state.st)return false;
+      if(q&&(o.no.toLowerCase().indexOf(q)<0&&o.t.toLowerCase().indexOf(q)<0&&o.who.toLowerCase().indexOf(q)<0))return false;
+      return true;
+    });
+    list.innerHTML=rows.map(function(o,i){
+      var acts=(ACT[o.st]||[]).map(function(a){
+        return '<button class="abtn '+a[1]+'">'+a[0]+'</button>';
+      }).join('');
+      return '<article class="ocard" style="animation-delay:'+Math.min(i*22,220)+'ms">'
+        +'<div class="o-top"><span class="o-no">'+o.no+'</span>'
+        +'<span class="pill '+STC[o.st]+'"><i></i>'+o.st+'</span></div>'
+        +'<div class="o-mid"><span class="thumb" style="background:'+o.g+'" aria-hidden="true">'+o.ch+'</span>'
+        +'<div class="o-info"><div class="o-title">'+o.t+'</div>'
+        +'<div class="o-sub">'+o.who+' · ×'+o.qty+'</div></div>'
+        +'<div class="o-amt num">'+money(o.amt)+'</div></div>'
+        +'<div class="o-foot"><span class="o-time num">'+o.time+'</span>'
+        +'<div class="o-acts">'+acts+'</div></div></article>';
+    }).join('');
+    empty.style.display=rows.length?'none':'flex';
+    list.style.display=rows.length?'flex':'none';
+    cap.innerHTML=rows.length
+      ?'共 <span class="hit num">'+rows.length+'</span> 个订单 · 按下单时间倒序'
+      :'没有匹配的订单';
+  }
+
+  document.getElementById('chips').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    state.st=b.dataset.st;
+    this.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    render();
+  });
+  var box=document.getElementById('searchbox'),qi=document.getElementById('q');
+  qi.addEventListener('input',function(){
+    state.q=qi.value;box.classList.toggle('has',!!qi.value);render();
+  });
+  document.getElementById('clear').addEventListener('click',function(){
+    qi.value='';state.q='';box.classList.remove('has');render();qi.focus();
+  });
+
+  /* 滚动边缘效果：内容滚过玻璃头部时增强其边界 */
+  var sc=document.getElementById('scroller');
+  sc.addEventListener('scroll',function(){
+    document.getElementById('top').classList.toggle('scrolled',sc.scrollTop>4);
+  },{passive:true});
+
+  render();
+})();
+</script>
+</body>
+</html>

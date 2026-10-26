@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>城市晨报 — 报纸风（Newspaper）演示 · 数字日报</title>
+<style>
+:root{
+  --paper:#FDFDFB;   /* 新闻纸 */
+  --ink:#141414;     /* 油墨黑 */
+  --red:#B3261E;     /* 题花红：只标要闻 */
+  --rule:rgba(20,20,20,.34);   /* 栏线 */
+  --rule-strong:rgba(20,20,20,.88);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Serif SC","思源宋体",serif;
+  font-size:12.5px;line-height:1.74;
+}
+p{text-align:justify}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.sans{font-family:"Noto Sans SC","思源黑体",sans-serif}
+
+/* ── 报版容器 ── */
+.sheet{max-width:1300px;margin:0 auto;padding:18px 26px 30px}
+
+/* ── 报眉 ── */
+.eyebrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:"Noto Sans SC","思源黑体",sans-serif;font-size:10.5px;letter-spacing:.18em;
+  border-bottom:1px solid var(--ink);padding:4px 2px}
+.masthead{display:flex;align-items:baseline;justify-content:center;gap:22px;padding:16px 0 10px;position:relative}
+.masthead h1{font-weight:900;font-size:64px;line-height:1.1;letter-spacing:.08em}
+.masthead .ornament{position:absolute;right:6px;top:22px;font-size:11px;letter-spacing:.32em;color:var(--red)}
+.dateline{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-top:4px double var(--ink);border-bottom:1px solid var(--ink);
+  padding:6px 2px;font-size:11px;letter-spacing:.06em}
+.dateline .price b{color:var(--red);font-weight:700}
+
+/* ── 版面导读 ── */
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:0;
+  border-bottom:1px solid var(--rule-strong);margin-bottom:0}
+nav a{font-size:13px;font-weight:700;letter-spacing:.14em;padding:8px 18px;border-right:1px solid var(--rule)}
+nav a:first-child{border-left:1px solid var(--rule)}
+nav a:hover{background:rgba(20,20,20,.05);text-decoration:none}
+nav a sup{font-size:9px;letter-spacing:0;margin-left:3px;color:var(--red)}
+
+/* ── 栏排网格 ── */
+.grid{display:grid;grid-template-columns:repeat(6,1fr)}
+.cell{padding:14px 16px;border-left:1px solid var(--rule)}
+.cell:first-child{border-left:none}
+.rule-under{border-bottom:1px solid var(--rule-strong)}
+.rule-thin{border-bottom:1px solid var(--rule)}
+
+/* ── 标题体系 ── */
+.head-tag{display:inline-block;font-family:"Noto Sans SC","思源黑体",sans-serif;
+  font-size:10.5px;font-weight:700;letter-spacing:.3em;color:var(--paper);background:var(--red);
+  padding:2px 10px 2px 12px;margin-bottom:10px}
+.kicker{font-family:"Noto Sans SC","思源黑体",sans-serif;font-size:10.5px;letter-spacing:.3em;margin-bottom:6px}
+h2.lead-h{font-size:31px;font-weight:900;line-height:1.32;letter-spacing:.02em;margin-bottom:8px}
+h3.col-h{font-size:16.5px;font-weight:900;line-height:1.4;margin-bottom:6px;
+  border-bottom:3px double var(--ink);padding-bottom:5px}
+h4.item-h{font-size:14.5px;font-weight:700;line-height:1.5;margin:8px 0 3px}
+h4.item-h:hover{text-decoration:underline;text-underline-offset:3px}
+.byline{font-size:10.5px;letter-spacing:.12em;margin:6px 0 8px;color:rgba(20,20,20,.72)}
+.byline b{color:var(--red)}
+.cell p+p{margin-top:6px;text-indent:2em}
+.more{font-size:11px;letter-spacing:.14em}
+.more::after{content:"〔全文〕"}
+
+/* ── 头条特排 ── */
+.lead-cell .standfirst{font-size:13.5px;line-height:1.7;margin:4px 0 8px;color:rgba(20,20,20,.86)}
+.dropcap::first-letter{float:left;font-size:44px;line-height:.9;font-weight:900;padding:4px 8px 0 0}
+
+/* ── 行情表 ── */
+table{width:100%;border-collapse:collapse;font-size:11.5px;margin:8px 0 10px}
+caption{caption-side:top;text-align:left;font-size:10.5px;letter-spacing:.24em;padding-bottom:4px}
+th,td{border:1px solid var(--rule);padding:4px 7px;text-align:left}
+th{background:rgba(20,20,20,.06);font-weight:700;letter-spacing:.1em}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--red);font-weight:700}
+.down{color:rgba(20,20,20,.62)}
+
+/* ── 短讯列表 ── */
+.brief{list-style:none}
+.brief li{padding:7px 0;border-bottom:1px dotted var(--rule)}
+.brief li:last-child{border-bottom:none}
+.brief .loc{font-family:"Noto Sans SC","思源黑体",sans-serif;font-size:10px;letter-spacing:.22em;margin-right:8px;
+  border:1px solid var(--ink);padding:1px 6px}
+
+/* ── 今日导读 ── */
+.index{border-top:1px solid var(--rule-strong);margin-top:0;padding:12px 16px}
+.index h3{font-size:13px;letter-spacing:.3em;margin-bottom:8px;display:inline-block;
+  border-bottom:3px double var(--ink);padding-bottom:3px}
+.index ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:2px 34px}
+.index li{font-size:12px;border-bottom:1px dotted var(--rule);padding:3px 0}
+.index li em{font-style:normal;font-family:"Noto Sans SC","思源黑体",sans-serif;font-size:10px;
+  letter-spacing:.16em;color:var(--red);margin-right:8px}
+
+/* ── 版权行 ── */
+.colophon{border-top:1px solid var(--ink);margin-top:12px;padding-top:10px;text-align:center;
+  font-family:"Noto Sans SC","思源黑体",sans-serif;font-size:10.5px;letter-spacing:.22em;color:rgba(20,20,20,.78)}
+
+/* ── 入场：报纸不动是尊严（至多一次淡显） ── */
+@media (prefers-reduced-motion:no-preference){
+  .sheet{animation:inkfade .5s ease-out}
+  @keyframes inkfade{from{opacity:.01}to{opacity:1}}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- 报眉 -->
+  <div class="eyebrow">
+    <span>临江市 · 多云转晴 14℃—22℃ · 空气优</span>
+    <span>农历乙巳年九月初四 · 星期六</span>
+    <span>数字刊 · 全文免费阅读</span>
+  </div>
+
+  <!-- 报头 -->
+  <div class="masthead">
+    <h1>城市晨报</h1>
+    <span class="ornament">CITY MORNING POST · 创刊一九五二年</span>
+  </div>
+  <div class="dateline">
+    <span>第 4021 期 · 数字版 · 今日共 8 个版面</span>
+    <span>主编值班室：moring@citymorning.example</span>
+    <span class="price">数字订阅读价 <b>￥0</b> · 老订户赠周末特刊</span>
+  </div>
+
+  <!-- 版面导读 -->
+  <nav>
+    <a href="#yaowen">要闻<sup>1</sup></a>
+    <a href="#caijing">财经<sup>3</sup></a>
+    <a href="#chengshi">城市<sup>4</sup></a>
+    <a href="#wenhua">文化<sup>5</sup></a>
+    <a href="#guandian">观点<sup>6</sup></a>
+    <a href="#tiyu">体育<sup>7</sup></a>
+  </nav>
+
+  <!-- 第一横排：头版要闻 -->
+  <div class="grid rule-under" id="yaowen">
+    <div class="cell lead-cell" style="grid-column:span 3">
+      <span class="head-tag">要闻</span>
+      <h2 class="lead-h">临江跨江通道今晨通车，两岸通行缩至十七分钟</h2>
+      <p class="standfirst">全长 6.8 公里的临江跨江通道于今晨六时向社会车辆开放。首小时通行车辆 1.2 万台次，桥面运行平稳。配套的两岸公交快线同步开行，早高峰北岸排队时长明显回落。</p>
+      <p class="byline">本报记者 <b>沈知微</b> · 实习生 阮清让 · 摄影 顾北岸</p>
+      <p>清晨五时五十分，收费棚两侧的隔离墩缓缓移开，等候多时的车队以两列纵队依次驶入。家住北岸橙霞里的货车司机佟建军成为首位社会车辆驾驶员，他在闸口领到了一张通车纪念卡：「跑了十一年工地，头一回不用绕上游老桥。」</p>
+      <p>通道全线设三处匝道，与沿江快速路直接互通。项目负责人介绍，通风、照明与消防系统均按最高等级配置，桥面铺装采用了本地高校研发的温拌沥青，可在低温环境下施工。通车初期限速 80 公里，危化品运输车暂禁通行。</p>
+      <p>公共交通方面，两岸快线 B11、B12 路今起加密至八分钟一班，夜间延时至二十三点。市交通研究院测算，通道开通后老桥早高峰流量将下降约三成，沿线三个拥堵点段的平均车速有望提升四分之一。</p>
+      <a class="more" href="#yaowen"></a>
+    </div>
+    <div class="cell" style="grid-column:span 2">
+      <h3 class="col-h">要闻二 · 三</h3>
+      <h4 class="item-h">老城南历史街区保护条例表决通过，十二处院落挂牌</h4>
+      <p>条例明确「修旧如旧、活化利用」原则，禁止整体拆除与外立面贴瓷。首批挂牌院落将引入非遗工坊与社区食堂，租金设上限。表决现场，多位老住户抱着一摞旧照片旁听，散会后久久不愿离场。</p>
+      <h4 class="item-h">云枢科技发布边端计算芯片「枢芯 3 号」</h4>
+      <p>该芯片面向智能交通与工业质检场景，官方称单颗可同时处理 32 路高清视频流，量产线已落地临江东郊产业园。首批订单来自两家轨道交通企业与一家港口集团。</p>
+      <h4 class="item-h">今冬供暖准备就绪，错峰试压本周启动</h4>
+      <p>全市六家热力公司已完成管网检修，试压期间家中留人。12345 热线开通供暖专席，报修工单两小时内响应。</p>
+    </div>
+    <div class="cell" style="grid-column:span 1">
+      <h3 class="col-h">数读临江</h3>
+      <p>· 跨江通道全长 <b>6.8</b> 公里</p>
+      <p>· 首小时车流 <b>1.2</b> 万台次</p>
+      <p>· 两岸快线间隔 <b>8</b> 分钟</p>
+      <p>· 预计老桥分流 <b>30%</b></p>
+      <p style="margin-top:8px;border-top:1px dotted var(--rule);padding-top:8px">「桥修好了，人心里那座也就通了。」——橙霞里居民 佟建军</p>
+    </div>
+  </div>
+
+  <!-- 第二横排：财经 · 城市 -->
+  <div class="grid rule-under">
+    <div class="cell" style="grid-column:span 2" id="caijing">
+      <h3 class="col-h">财经 · 收盘</h3>
+      <table>
+        <caption>临江证券行情 · 昨日收盘</caption>
+        <tr><th>指数</th><th>收盘</th><th>涨跌</th></tr>
+        <tr><td>临江综合</td><td class="num">3148.62</td><td class="num up">+0.61%</td></tr>
+        <tr><td>制造五十</td><td class="num">2412.07</td><td class="num up">+0.34%</td></tr>
+        <tr><td>港运指数</td><td class="num">1866.90</td><td class="num up">+1.02%</td></tr>
+        <tr><td>消费服务</td><td class="num">992.45</td><td class="num down">-0.18%</td></tr>
+      </table>
+      <h4 class="item-h">晨露咖啡连锁完成亿元 B 轮融资</h4>
+      <p>投资方为一家本地产业基金，资金将用于烘焙工厂与社区小店扩张。创始人称「不做 nine 块九的生意」，坚持现磨豆仓到杯。</p>
+      <h4 class="item-h">跨境班列开行量创年内新高</h4>
+      <p>十月经临江编组站中欧班列开行 212 列，机电与家电占比过半，回程带货率首次突破八成。</p>
+    </div>
+    <div class="cell" style="grid-column:span 2" id="chengshi">
+      <h3 class="col-h">城市 · 民生</h3>
+      <ul class="brief">
+        <li><span class="loc">市政</span>滨水步道东延段开放，全程 4.5 公里串联七座渡口遗址。</li>
+        <li><span class="loc">教育</span>三十所中小学体育场地周末向市民预约开放，首次接入统一平台。</li>
+        <li><span class="loc">交通</span>地铁七号线全线轨通，明年春季空载试运行。</li>
+        <li><span class="loc">市集</span>鼓楼早市增设四十个青年摊位，首批招募今夜截止。</li>
+        <li><span class="loc">提示</span>本周末美术馆周边临时交通管制，观展请乘三号线。</li>
+      </ul>
+    </div>
+    <div class="cell" style="grid-column:span 2" id="wenhua">
+      <h3 class="col-h">文化 · 周末</h3>
+      <h4 class="item-h">市美术馆「墨与光」特展开展</h4>
+      <p>八十六件展品来自十七位艺术家，其中六件为首次公开的手稿。策展人以「光是可以称重的」为题布展，展厅顶层设有一间只点油灯的暗室。</p>
+      <h4 class="item-h">青年电影节公布入围片单</h4>
+      <p>第 26 届青年电影节共收到投稿 1143 部，38 部入围。评委会主席、导演温以宁表示，今年短片普遍「敢于从小处下手」。</p>
+      <h4 class="item-h">旧书市集落雨不散场</h4>
+      <p>上周末文庙旧书市集迎来两万人次，一套 1982 年版《临江风物志》以 900 元成交，买主是位中学历史老师。</p>
+    </div>
+  </div>
+
+  <!-- 第三横排：观点 · 体育 -->
+  <div class="grid">
+    <div class="cell" style="grid-column:span 2" id="guandian">
+      <span class="kicker">观点 · 专栏</span>
+      <h3 class="col-h">先把公共交通的椅子焐热</h3>
+      <p class="byline">专栏作者 <b>顾一苇</b></p>
+      <p class="dropcap">一座城市对陌生人的态度，往往写在清晨六点的公交车厢里。跨江通道通车了，车速上去了，但要让两岸真正「通」，还得看那些细处：站牌的字够不够大，末班车与轮渡的衔接紧不紧，雨棚能不能罩住整排候车的老人。</p>
+      <p>我们习惯为宏大的通车仪式鼓掌，却常常忘记问一句：换乘还要走多远？公共服务的美感，不在剪彩的红绸上，而在被反复使用、反复擦亮的细节里。桥是骨架，细节才是体温。</p>
+      <p>（作者系交通规划研究者，著有《慢行临江》）</p>
+    </div>
+    <div class="cell" style="grid-column:span 2" id="tiyu">
+      <h3 class="col-h">体育</h3>
+      <h4 class="item-h">临江马拉松下周日开跑，三万人规模创纪录</h4>
+      <p>赛道沿新通车的滨江段展开，终点设在跨江通道北引桥。组委会提示：全半程选手今起可领取物资，比赛日地铁提前至五点半运营。</p>
+      <h4 class="item-h">青训联赛决赛上演点球大战</h4>
+      <p>临江体校 U17 队 4:3 险胜卫冕冠军，门将姜屿扑出制胜点球后直奔看台，与祖父相拥。老人蹬了三十年三轮，送他上的第一堂训练课。</p>
+      <h4 class="item-h">城市棋院开设盲棋公开课</h4>
+      <p>每周三晚面向视障棋友开放，主讲人是一对退休的盲人棋手夫妇。「棋盘在心里，不用眼睛。」</p>
+    </div>
+    <div class="cell" style="grid-column:span 2">
+      <h3 class="col-h">读编往来</h3>
+      <p class="dropcap">本周共收到读者来信 214 封。关于跨江通道的通行费听证，二十余位读者追问「为何未见公示明细」——编辑部已向交通局发函核实，答复将刊于下周三城市版。另有读者指出上期「苇岸」误植为「苇岸岸」，向较真的您致谢。</p>
+      <p>来信请寄：moring@citymorning.example，注明「读编往来」。来稿一经刊用，稿酬以晨报文创帆布包与当月数字会员相赠。</p>
+      <p style="margin-top:10px;border-top:1px dotted var(--rule);padding-top:8px">
+        <span class="sans" style="font-size:10px;letter-spacing:.26em">今日天气</span><br>
+        多云转晴，14—22℃，东北风二级。周末适宜洗晒与沿江骑行，早晚添衣。
+      </p>
+    </div>
+  </div>
+
+  <!-- 今日导读 -->
+  <div class="index">
+    <h3>今日导读</h3>
+    <ul>
+      <li><em>1 版</em>跨江通道通车全记录</li>
+      <li><em>2 版</em>通车首日影像：两岸十二小时</li>
+      <li><em>3 版</em>行情收评与班列新高的背后</li>
+      <li><em>4 版</em>步道东延：七座渡口遗址导览</li>
+      <li><em>5 版</em>「墨与光」特展策展人访谈</li>
+      <li><em>6 版</em>专栏：先把公共交通的椅子焐热</li>
+      <li><em>7 版</em>马拉松交通管制图与领物指南</li>
+      <li><em>8 版</em>读编往来 · 天气 · 老照片征集</li>
+    </ul>
+  </div>
+
+  <div class="colophon">
+    城市晨报数字版 · 临江晨报社出版 · 临江网备字 2026-0117 · 本页内容均为演示虚构
+  </div>
+</div>
+</body>
+</html>

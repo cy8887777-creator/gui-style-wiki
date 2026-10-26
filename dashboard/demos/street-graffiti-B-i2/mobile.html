@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390">
+<title>云枢 CloudHub · 订单列表</title>
+<style>
+:root{
+  --wall:#2a2622; --ink:#161210; --ink2:#0d0a09;
+  --paper:#f3ecd8; --chalk:#e9e2cd; --chalk-dim:#b7b09a;
+  --acid:#d9ff2e; --pink:#ff2f92;
+  --hand:"Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS","Chalkboard SE",cursive;
+  --hei:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  --mono:"Consolas","Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--wall)}
+body{
+  width:390px;margin:0 auto;font-family:var(--hei);color:var(--chalk);
+  background:var(--wall);
+  background-image:
+    repeating-linear-gradient(104deg,transparent 0 150px,rgba(255,255,255,.025) 150px 220px,transparent 220px 330px,rgba(0,0,0,.05) 330px 400px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='0.5'/></svg>");
+  min-height:100vh;padding-bottom:92px;position:relative;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/></filter><rect width='300' height='300' filter='url(%23g)'/></svg>");
+  opacity:.5;mix-blend-mode:multiply}
+svg.defs{position:absolute;width:0;height:0}
+/* 顶部整块（sticky） */
+.topwrap{position:sticky;top:0;z-index:40;background:var(--ink2);border-bottom:4px solid #000;padding:12px 14px 12px}
+.hrow{display:flex;align-items:baseline;gap:8px}
+.logo-zh{font:italic 900 26px/1 var(--hei);color:var(--acid);letter-spacing:2px;position:relative;isolation:isolate;transform:rotate(-2deg);text-shadow:3px 3px 0 var(--pink)}
+.logo-zh::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:6px #000}
+.logo-en{font:italic 700 12px var(--hand);color:var(--paper);transform:skewX(-8deg)}
+.bell{margin-left:auto;position:relative;width:32px;height:32px;border:3px solid var(--chalk);border-radius:3px;display:grid;place-items:center;transform:rotate(2deg)}
+.bell i{width:10px;height:10px;background:var(--pink);border:2.5px solid var(--ink2);border-radius:50%}
+.bell em{position:absolute;top:-11px;right:-11px;background:var(--pink);color:#fff;font:800 10px/1 var(--hei);padding:2px 5px;border:2px solid var(--ink2);transform:rotate(8deg)}
+.search{margin-top:10px;position:relative}
+.search input{width:100%;height:40px;background:transparent;border:2px dashed #575043;border-radius:2px;color:var(--paper);
+  font:14px var(--hei);padding:0 12px 0 36px;letter-spacing:1px}
+.search input::placeholder{color:#8d8672}
+.search input:focus{outline:none;border-style:solid;border-color:var(--acid);transform:rotate(-.5deg)}
+.search .mag{position:absolute;left:11px;top:10px;width:16px;height:16px;border:3px solid #8d8672;border-radius:50%}
+.search .mag::after{content:"";position:absolute;width:8px;height:3px;background:#8d8672;transform:rotate(45deg);right:-6px;bottom:-2px}
+/* 状态 tab：贴纸式 */
+.tabs{position:sticky;top:110px;z-index:39;display:flex;gap:8px;padding:12px 14px 10px;
+  background:rgba(20,17,15,.92);backdrop-filter:none;border-bottom:2px dashed #57503f;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font:800 13px var(--hei);letter-spacing:1px;color:var(--chalk-dim);padding:7px 12px;cursor:pointer;
+  border:2.5px solid transparent;border-radius:2px;position:relative;user-select:none;transition:transform .1s}
+.tab small{font:10px var(--mono);opacity:.7;margin-left:3px}
+.tab:active{transform:scale(.94) rotate(-2deg)}
+.tab.on{color:var(--ink);background:var(--acid);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink2);transform:skewX(-6deg) rotate(-1.5deg);font-weight:900}
+.tab.on.warn{background:var(--pink);color:#fff}
+/* 结果行 */
+.meta{display:flex;align-items:center;gap:10px;padding:12px 16px 2px;font:11px var(--mono);color:#8d8672;letter-spacing:1px}
+.meta .sort{margin-left:auto;color:var(--chalk-dim);border:1.5px dashed #575043;padding:2px 8px}
+/* 订单贴纸卡 */
+.olist{padding:10px 14px}
+.ocard{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:3px;
+  box-shadow:6px 6px 0 rgba(8,6,5,.88);padding:12px 14px 11px;margin-bottom:16px;position:relative;
+  animation:slap .45s cubic-bezier(.2,1.5,.35,1) backwards}
+.ocard:nth-child(odd){transform:rotate(-1.2deg)}
+.ocard:nth-child(even){transform:rotate(1.1deg)}
+.ocard:nth-child(2n){animation-delay:.05s}.ocard:nth-child(3n){animation-delay:.1s}
+.ocard::before{content:"";position:absolute;top:-10px;left:38%;width:56px;height:16px;
+  background:rgba(255,255,255,.35);border:1px solid rgba(90,80,60,.25);transform:rotate(-4deg)}
+.ocard.bad{border-color:var(--pink);box-shadow:6px 6px 0 rgba(196,14,98,.55)}
+.ocard.bad::after{content:"需复核";position:absolute;right:-9px;top:-9px;background:var(--pink);color:#fff;
+  font:800 11px var(--hei);padding:4px 26px;transform:rotate(8deg);border:2.5px solid var(--ink2);letter-spacing:2px}
+@keyframes slap{0%{opacity:0;scale:1.45}62%{opacity:1;scale:.94}100%{scale:1}}
+.orow{display:flex;align-items:center;gap:8px}
+.ono{font:12px var(--mono);color:#4c453a;letter-spacing:.5px}
+.ostk{margin-left:auto;padding:3px 10px;border:2.5px solid var(--ink);font:800 11px var(--hei);
+  transform:rotate(2deg);box-shadow:2px 2px 0 rgba(0,0,0,.6);letter-spacing:1px;white-space:nowrap}
+.st-done{background:var(--acid)}
+.st-ship{background:var(--paper);border-style:solid}
+.st-pay{background:transparent;border-style:dashed;border-color:#8d8672;box-shadow:none;color:#6e6656}
+.st-bad{background:var(--pink);color:#fff;border-color:var(--ink)}
+.oclient{margin-top:8px;font:900 16px var(--hei);color:var(--ink);letter-spacing:1px}
+.ogoods{margin-top:4px;font-size:12.5px;color:#5c5446}
+.ogoods em{font-style:normal;font:10px var(--mono);color:#6e6656;border:1.5px dashed #8d8672;padding:1px 6px;margin-left:6px}
+.orow.btm{margin-top:9px;padding-top:8px;border-top:1.5px dashed #a99f88}
+.oamt{font:italic 900 21px var(--hand);color:#c40e62;letter-spacing:1px}
+.otime{margin-left:auto;font:10px var(--mono);color:#6e6656}
+.empty{display:none;text-align:center;color:#8d8672;font:13px var(--hei);padding:40px 0;letter-spacing:2px}
+/* 底部导航 */
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:390px;z-index:50;
+  background:var(--ink2);border-top:4px solid #000;display:flex;padding:8px 4px 12px}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#8d8672;font:11px var(--hei);cursor:pointer;position:relative;padding-top:4px}
+.bn svg{display:block;position:relative;z-index:1}
+.bn.on{color:var(--ink);font-weight:900}
+.bn.on::before{content:"";position:absolute;top:-2px;width:46px;height:34px;background:var(--acid);
+  border:2.5px solid var(--ink2);transform:skewX(-8deg) rotate(-2deg);box-shadow:2px 2px 0 rgba(0,0,0,.6);z-index:0}
+.bn .bdg{position:absolute;top:0;right:22%;width:9px;height:9px;background:var(--pink);border:2px solid var(--ink2);border-radius:50%}
+/* 顶部喷晕 */
+.blob{position:absolute;pointer-events:none;filter:blur(8px) url(#rough)}
+.blob.m1{width:300px;height:180px;right:-90px;top:140px;background:radial-gradient(closest-side,rgba(255,47,146,.12),transparent 70%)}
+.blob.m2{width:260px;height:160px;left:-80px;bottom:180px;background:radial-gradient(closest-side,rgba(217,255,46,.10),transparent 70%)}
+/* 底栏漆滴 */
+.navdrip{position:absolute;top:-16px;width:6px;border:2.5px solid #000;border-top:none;background:var(--acid);border-radius:0 0 4px 4px;height:12px}
+</style>
+</head>
+<body>
+<svg class="defs"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12"/></filter></svg>
+
+<div class="blob m1"></div><div class="blob m2"></div>
+
+<div class="topwrap">
+  <div class="hrow">
+    <span class="logo-zh" data-t="云枢">云枢</span><span class="logo-en">CloudHub</span>
+    <div class="bell"><i></i><em>6</em></div>
+  </div>
+  <div class="search"><span class="mag"></span>
+    <input id="q" placeholder="搜订单号 / 客户 / 门店…">
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <span class="tab on" data-s="all">全部<small>8</small></span>
+  <span class="tab" data-s="pay">待支付<small>2</small></span>
+  <span class="tab" data-s="ship">配送中<small>2</small></span>
+  <span class="tab" data-s="done">已完成<small>3</small></span>
+  <span class="tab warn" data-s="bad">异常<small>1</small></span>
+</div>
+
+<div class="meta"><span id="cnt">共 8 单 · 15:29 喷新</span><span class="sort">按时间 ↓</span></div>
+
+<div class="olist" id="list">
+  <article class="ocard" data-s="ship"><div class="orow"><span class="ono">CH-20261026-88412</span><span class="ostk st-ship">配送中</span></div>
+    <div class="oclient">沈亦舟 <span style="font-weight:400;font-size:12px;color:#6e6656">· 天猫 栖云服饰旗舰</span></div>
+    <div class="ogoods">秋冬摇粒绒外套 L ×3<em>顺丰特快</em></div>
+    <div class="orow btm"><span class="oamt">¥1,286.00</span><span class="otime">今天 14:26</span></div></article>
+
+  <article class="ocard" data-s="pay"><div class="orow"><span class="ono">CH-20261026-88397</span><span class="ostk st-pay">待支付</span></div>
+    <div class="oclient">顾时野 <span style="font-weight:400;font-size:12px;color:#6e6656">· 抖音 南湾数码专营</span></div>
+    <div class="ogoods">星尘 Pro 降噪耳机 ×1<em>待发货</em></div>
+    <div class="orow btm"><span class="oamt">¥4,599.00</span><span class="otime">今天 14:19</span></div></article>
+
+  <article class="ocard" data-s="done"><div class="orow"><span class="ono">CH-20261026-88371</span><span class="ostk st-done">已完成</span></div>
+    <div class="oclient">陆知微 <span style="font-weight:400;font-size:12px;color:#6e6656">· 京东 山间咖啡工厂店</span></div>
+    <div class="ogoods">云雾拼配咖啡豆 500g ×2<em>顺丰标快</em></div>
+    <div class="orow btm"><span class="oamt">¥316.00</span><span class="otime">今天 14:12</span></div></article>
+
+  <article class="ocard" data-s="ship"><div class="orow"><span class="ono">CH-20261026-88356</span><span class="ostk st-ship">配送中</span></div>
+    <div class="oclient">白鹿原 <span style="font-weight:400;font-size:12px;color:#6e6656">· 拼好货 沐野家居自营</span></div>
+    <div class="ogoods">粗陶手作餐具五件套 ×5<em>极兔速运</em></div>
+    <div class="orow btm"><span class="oamt">¥2,048.00</span><span class="otime">今天 14:05</span></div></article>
+
+  <article class="ocard" data-s="done"><div class="orow"><span class="ono">CH-20261026-88340</span><span class="ostk st-done">已完成</span></div>
+    <div class="oclient">姜叙白 <span style="font-weight:400;font-size:12px;color:#6e6656">· 天猫 栖云服饰旗舰</span></div>
+    <div class="ogoods">做旧水洗工装衬衫 M ×1<em>菜鸟裹裹</em></div>
+    <div class="orow btm"><span class="oamt">¥599.00</span><span class="otime">今天 13:58</span></div></article>
+
+  <article class="ocard" data-s="pay"><div class="orow"><span class="ono">CH-20261026-88322</span><span class="ostk st-pay">待支付</span></div>
+    <div class="oclient">温叙 <span style="font-weight:400;font-size:12px;color:#6e6656">· 拼好货 沐野家居自营</span></div>
+    <div class="ogoods">黄铜落地灯 ×2<em>待发货</em></div>
+    <div class="orow btm"><span class="oamt">¥876.00</span><span class="otime">今天 13:47</span></div></article>
+
+  <article class="ocard" data-s="done"><div class="orow"><span class="ono">CH-20261026-88301</span><span class="ostk st-done">已完成</span></div>
+    <div class="oclient">霍无涯 <span style="font-weight:400;font-size:12px;color:#6e6656">· 京东 山间咖啡工厂店</span></div>
+    <div class="ogoods">手冲壶套装 + 滤杯 ×4<em>极兔速运</em></div>
+    <div class="orow btm"><span class="oamt">¥1,120.00</span><span class="otime">今天 13:36</span></div></article>
+
+  <article class="ocard bad" data-s="bad"><div class="orow"><span class="ono">CH-20261026-88276</span><span class="ostk st-bad">异常</span></div>
+    <div class="oclient">秦晚照 <span style="font-weight:400;font-size:12px;color:#6e6656">· 抖音 南湾数码专营</span></div>
+    <div class="ogoods">星尘 Max 平板 512G ×1<em>地址待核</em></div>
+    <div class="orow btm"><span class="oamt">¥12,900.00</span><span class="otime">今天 13:21</span></div></article>
+
+  <div class="empty" id="empty">这面墙暂时没单 · 换个喷嘴试试</div>
+</div>
+
+<nav class="bottomnav">
+  <span class="navdrip" style="left:18%"></span><span class="navdrip" style="left:52%;height:8px"></span><span class="navdrip" style="left:83%;height:14px;background:var(--pink)"></span>
+  <span class="bn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z"/></svg>首页</span>
+  <span class="bn on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 6 H19 M5 12 H19 M5 18 H13"/></svg>订单<i class="bdg"></i></span>
+  <span class="bn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 H20 V16 H10 L5 20 V16 H4 Z"/></svg>消息</span>
+  <span class="bn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 20 V11 M12 20 V4 M19 20 V14"/></svg>数据</span>
+  <span class="bn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21 C6 15 18 15 20 21"/></svg>我的</span>
+</nav>
+
+<script>
+const tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.ocard'),
+      cnt=document.getElementById('cnt'),q=document.getElementById('q'),empty=document.getElementById('empty');
+let cur='all';
+function render(){
+  const kw=q.value.trim().toLowerCase();let n=0;
+  cards.forEach(c=>{
+    const ok=(cur==='all'||c.dataset.s===cur)&&(!kw||c.textContent.toLowerCase().includes(kw));
+    c.style.display=ok?'':'none';
+    if(ok){n++;c.style.animation='none';void c.offsetWidth;c.style.animation='';}
+  });
+  empty.style.display=n?'none':'block';
+  cnt.textContent='共 '+n+' 单 · 15:29 喷新';
+}
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('on'));t.classList.add('on');cur=t.dataset.s;render();}));
+q.addEventListener('input',render);
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORION-VII 货船状态控制台 — 移动端 · 卡带未来主义演示</title>
+<style>
+:root{
+  --shell:#D8CFC0;
+  --shell-dk:#B9AE9B;
+  --shell-lt:#EDE7DA;
+  --crt:#141610;
+  --green:#74FF9A;
+  --amber:#FFB23E;
+  --red:#C0392B;
+  --ink:#3E3830;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{
+  background:#8f8776;
+  font-family:"IBM Plex Mono","JetBrains Mono","Courier New",monospace;
+  color:var(--ink);font-size:12px;line-height:1.55;
+}
+.console{margin:10px 8px 18px;background:var(--shell);border:3px solid #a89c86;
+  box-shadow:0 8px 0 #7d745f, 0 18px 30px rgba(30,26,18,.5);padding:12px 10px 14px;position:relative}
+.screw{position:absolute;width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #efe9dc 0 30%, #b9ae9b 70%, #978c76 100%)}
+.screw::after{content:"";position:absolute;left:1px;right:1px;top:4.5px;height:1.5px;background:#7d745f;transform:rotate(38deg)}
+.screw.tl{left:6px;top:6px}.screw.tr{right:6px;top:6px}.screw.bl{left:6px;bottom:6px}.screw.br{right:6px;bottom:6px}
+
+.plate{display:inline-block;background:var(--amber);color:#231a08;font-weight:700;letter-spacing:.12em;
+  font-size:10px;padding:3px 9px 2px;border:1.5px solid #8a5f14;border-bottom-color:#ffd58a;border-right-color:#ffd58a;
+  text-transform:uppercase;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.plate.dk{background:var(--shell-dk);color:#3e3830;border-color:#8f8471;border-bottom-color:#e6dfd0;border-right-color:#e6dfd0}
+
+/* 顶部 */
+.mast{border:2px solid #b9ae9b;border-bottom-color:#e9e2d3;border-right-color:#e9e2d3;
+  background:linear-gradient(180deg,#e2dac9 0%,#d3c9b6 100%);padding:9px 10px;margin-bottom:10px}
+.brand h1{font-size:15px;letter-spacing:.14em;color:#3e3830}
+.brand small{display:block;font-size:8.5px;letter-spacing:.16em;color:#544b3b;margin-top:2px}
+.mast .row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.switch{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:8px;letter-spacing:.1em;color:#544b3b}
+.switch .slot{width:13px;height:28px;background:#141610;border:2px solid #8f8471;border-bottom-color:#e6dfd0;border-right-color:#e6dfd0;position:relative}
+.switch .slot i{position:absolute;left:1px;right:1px;height:10px;background:var(--shell-lt);border:1.5px solid #8f8471;top:2px}
+.switch.on .slot i{top:12px;background:#74FF9A;border-color:#2c5c39}
+.lamp{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:8px;letter-spacing:.08em;color:#544b3b}
+.lamp i{width:12px;height:12px;border-radius:50%;background:#2a3324;border:2px solid #8f8471;border-bottom-color:#e6dfd0}
+.lamp.g i{background:var(--green);box-shadow:0 0 7px rgba(116,255,154,.8)}
+.lamp.r i{background:var(--red);box-shadow:0 0 7px rgba(192,57,43,.8);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.timecode{margin-left:auto;background:var(--crt);border:2px solid #8f8471;border-bottom-color:#e6dfd0;border-right-color:#e6dfd0;
+  padding:4px 8px;color:var(--green);font-size:12px;letter-spacing:.1em;text-shadow:0 0 6px rgba(116,255,154,.7)}
+
+/* 模块 */
+.module{border:2px solid #b9ae9b;border-bottom-color:#e9e2d3;border-right-color:#e9e2d3;
+  background:linear-gradient(180deg,#e6dfd0 0%,#d6ccb9 100%);padding:9px;margin-bottom:10px}
+.mh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.mh .no{margin-left:auto;font-size:9px;color:#544b3b;letter-spacing:.12em}
+
+.crt{background:var(--crt);border:3px solid #8f8471;border-bottom-color:#e6dfd0;border-right-color:#e6dfd0;
+  position:relative;padding:10px 11px;color:var(--green);font-size:11px;line-height:1.75;
+  text-shadow:0 0 7px rgba(116,255,154,.65);overflow:hidden}
+.crt::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.34) 0 1px, transparent 1px 3px)}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 45%, transparent 58%, rgba(0,0,0,.5) 100%)}
+.crt .dim{color:rgba(116,255,154,.62)}
+.crt .amb{color:var(--amber);text-shadow:0 0 7px rgba(255,178,62,.6)}
+.crt .head{letter-spacing:.14em;margin-bottom:5px}
+.crt .cursor{display:inline-block;width:7px;height:11px;background:var(--green);vertical-align:-1px;animation:blink 1s steps(2) infinite}
+.logline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:no-preference){
+  .logline{animation:typein .4s steps(24) both}
+  .logline:nth-child(2){animation-delay:.15s}.logline:nth-child(3){animation-delay:.3s}
+  .logline:nth-child(4){animation-delay:.45s}.logline:nth-child(5){animation-delay:.6s}
+  .logline:nth-child(6){animation-delay:.75s}
+  @keyframes typein{from{max-width:0}to{max-width:100%}}
+}
+
+.orbit-table{width:100%;border-collapse:collapse;font-size:10.5px}
+.orbit-table th{color:#544b3b;font-weight:400;text-align:left;letter-spacing:.08em;border-bottom:1.5px solid #b9ae9b;padding:3px 5px}
+.orbit-table td{padding:5px 5px;border-bottom:1px dashed #c9bfa9;color:#4a4436}
+.orbit-table td.g{color:#17552a;font-weight:700}
+.orbit-table td.a{color:#6d4a0e;font-weight:700}
+
+.crg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}
+.bay{border:2px solid #b9ae9b;border-bottom-color:#e9e2d3;border-right-color:#e9e2d3;background:#cfc5b0;padding:6px 3px;text-align:center}
+.bay b{display:block;font-size:11px;letter-spacing:.08em;color:#3e3830}
+.bay span{font-size:8px;color:#544b3b;letter-spacing:.04em}
+.bay.full{background:#141610;border-color:#8f8471}
+.bay.full b{color:var(--green);text-shadow:0 0 6px rgba(116,255,154,.7)}
+.bay.full span{color:rgba(116,255,154,.62)}
+.bay.warn b{color:var(--ink)}
+
+.meter{margin-bottom:10px}
+.meter .mt{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.1em;color:#544b3b;margin-bottom:3px}
+.meter .mt b{color:#3e3830}
+.meter .seg{display:flex;gap:2px;border:2px solid #8f8471;border-bottom-color:#e6dfd0;border-right-color:#e6dfd0;background:#141610;padding:2px}
+.meter .seg i{flex:1;height:12px;background:#232b1f}
+.meter .seg i.on{background:var(--green);box-shadow:0 0 5px rgba(116,255,154,.7)}
+.meter .seg i.amb{background:var(--amber);box-shadow:0 0 5px rgba(255,178,62,.6)}
+.meter .seg i.red{background:var(--red);box-shadow:0 0 5px rgba(192,57,43,.7)}
+
+.alertband{display:flex;align-items:center;gap:9px;border:2px solid var(--red);
+  background:#e8d5cf;padding:7px 9px;color:#7c2018;font-size:10.5px;letter-spacing:.04em;margin-bottom:10px}
+.alertband i{width:11px;height:11px;background:var(--red);flex:none;animation:blink .8s steps(2) infinite}
+.alertband b{letter-spacing:.14em}
+
+.keyboard{border:2px solid #b9ae9b;border-bottom-color:#e9e2d3;border-right-color:#e9e2d3;background:#cfc5b0;padding:9px}
+.keys{display:flex;gap:7px;flex-wrap:wrap}
+.key{font-family:inherit;font-size:9.5px;letter-spacing:.1em;color:#3e3830;background:var(--shell-lt);
+  border:2px solid #8f8471;border-bottom-color:#f2ecdf;border-right-color:#f2ecdf;padding:8px 11px;cursor:pointer;
+  box-shadow:0 3px 0 #9c9078;transition:none}
+.key:active{transform:translateY(3px);box-shadow:0 0 0 #9c9078;background:#e2dac9}
+.key.warm{background:var(--amber);border-color:#8a5f14;color:#231a08}
+.key.rdy{color:#17552a}
+.maker{margin-top:9px;font-size:8.5px;letter-spacing:.12em;color:#544b3b;line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="console">
+  <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+
+  <div class="mast">
+    <div class="brand">
+      <h1>ORION-VII 控制台</h1>
+      <small>苍穹货运 · 深空货船状态监视 MK-3</small>
+    </div>
+    <div class="row">
+      <div class="switch on"><span class="slot"><i></i></span>PWR</div>
+      <div class="switch on"><span class="slot"><i></i></span>NAV</div>
+      <div class="lamp g"><i></i>主机</div>
+      <div class="lamp g"><i></i>氧循环</div>
+      <div class="lamp r"><i></i>3 号舱</div>
+      <div class="timecode">T+1974:06:12</div>
+    </div>
+  </div>
+
+  <div class="alertband">
+    <i></i><span><b>ALERT</b> · 3 号货舱温度 +6°C，请机械组巡检</span>
+  </div>
+
+  <section class="module">
+    <div class="mh"><span class="plate">SYS · 系统日志</span><span class="no">MOD-01</span></div>
+    <div class="crt">
+      <div class="head amb">&gt;&gt; ORION-VII / 航段日志</div>
+      <div class="logline"><span class="dim">[06:09]</span> 反应堆点火成功 · 输出 84%</div>
+      <div class="logline"><span class="dim">[06:09]</span> 导航锁定：木卫二中继站 EDI-02</div>
+      <div class="logline"><span class="dim">[06:10]</span> 货舱自检完成 · 12/13 正常</div>
+      <div class="logline"><span class="amb">[06:11] 警告：3 号货舱温度 +6°C</span></div>
+      <div class="logline"><span class="dim">[06:12]</span> 氧循环 98.2% · 乘员 6/6 在岗</div>
+      <div class="logline"><span class="dim">&gt; 等待输入</span> <span class="cursor"></span></div>
+    </div>
+  </section>
+
+  <section class="module">
+    <div class="mh"><span class="plate">NAV · 航行计划</span><span class="no">MOD-02</span></div>
+    <table class="orbit-table">
+      <tr><th>航段</th><th>目的地</th><th>状态</th><th>剩余</th></tr>
+      <tr><td>NAV-01</td><td>木卫二中继站</td><td class="g">进行中</td><td>41:53</td></tr>
+      <tr><td>NAV-02</td><td>火卫一补给站</td><td class="a">待命</td><td>---</td></tr>
+      <tr><td>NAV-03</td><td>小行星带 K-77</td><td class="a">待命</td><td>---</td></tr>
+      <tr><td>NAV-04</td><td>土卫六回收坞</td><td class="g">已排程</td><td>14 天</td></tr>
+    </table>
+    <div class="mh" style="margin-top:10px;margin-bottom:0"><span class="plate dk">CRG · 货舱概览</span><span class="no">13 舱</span></div>
+    <div class="crg">
+      <div class="bay full"><b>01</b><span>冷藏·满</span></div>
+      <div class="bay full"><b>02</b><span>标准·满</span></div>
+      <div class="bay warn"><b>03</b><span>温度异常</span></div>
+      <div class="bay"><b>04</b><span>空舱</span></div>
+    </div>
+  </section>
+
+  <section class="module">
+    <div class="mh"><span class="plate dk">PWR · 动力读数</span><span class="no">MOD-03</span></div>
+    <div class="meter">
+      <div class="mt"><span>反应堆输出</span><b>84%</b></div>
+      <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="amb"></i><i></i></div>
+    </div>
+    <div class="meter">
+      <div class="mt"><span>氧循环</span><b>98%</b></div>
+      <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    </div>
+    <div class="meter">
+      <div class="mt"><span>燃料储备</span><b>62%</b></div>
+      <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="amb"></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="meter">
+      <div class="mt"><span>3 号货舱温度</span><b>+6°C</b></div>
+      <div class="seg"><i class="red"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <div class="keyboard">
+    <div class="keys">
+      <button class="key rdy">RUN 自检</button>
+      <button class="key">NAV 重算</button>
+      <button class="key warm">CRG 巡检</button>
+      <button class="key">COM 呼叫</button>
+      <button class="key">LOG 导出</button>
+    </div>
+    <div class="maker">
+      ORION HEAVY INDUSTRIES · 型号 MK-3 · 序列 1974-0612<br>
+      © 2026 苍穹货运（虚构演示）
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

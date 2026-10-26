@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BITSMITH-1 · HELLO. I AM BITSMITH.</title>
+<link rel="stylesheet" href="../../fonts.css">
+<style>
+:root{
+  --paper:#F6F6F2;  /* 荧光白 */
+  --px:#000000;     /* 像素黑 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--px);
+  font-family:"Noto Sans SC",sans-serif;
+  overflow-x:hidden;min-height:100vh;
+}
+::selection{background:var(--px);color:var(--paper)}
+.mono{font-family:"JetBrains Mono","IBM Plex Mono",monospace}
+a{color:inherit;text-decoration:none}
+svg{shape-rendering:crispEdges}
+
+/* 棋盘抖动 = 1bit 灰阶 */
+.d50{background-image:conic-gradient(var(--px) 25%,transparent 0 50%,var(--px) 0 75%,transparent 0);background-size:4px 4px}
+.d25{background-image:conic-gradient(var(--px) 25%,transparent 0);background-size:4px 4px}
+.d75{background-image:conic-gradient(transparent 25%,var(--px) 0 50%,transparent 0 75%,var(--px) 0);background-size:4px 4px}
+
+/* ── 菜单条 ───────────────────────────────── */
+.mbar{
+  display:flex;align-items:center;
+  border-bottom:2px solid var(--px);
+  font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;
+  letter-spacing:.06em;
+}
+.mbar .apple{padding:6px 14px;font-weight:700;border-right:2px solid var(--px)}
+.mbar .mi{padding:6px 16px}
+.mbar .mi:hover{background:var(--px);color:var(--paper)}
+.mbar .clk{margin-left:auto;padding:6px 14px}
+
+/* ── 窗口：直角双线框 ──────────────────────── */
+.wrap{max-width:960px;margin:0 auto;padding:0 32px}
+.foc{position:absolute;opacity:0;pointer-events:none}
+.win{background:var(--paper);border:2px solid var(--px);outline:1px solid var(--px);outline-offset:3px;margin:6px 0}
+.tbar{
+  display:flex;align-items:center;height:30px;padding:0 6px;cursor:pointer;user-select:none;
+  border-bottom:2px solid var(--px);position:relative;background:var(--paper);
+}
+.tbar .ttl{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:var(--paper);border:2px solid var(--px);padding:1px 16px;
+  font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.22em;white-space:nowrap;
+}
+.tbar .cbox{width:16px;height:16px;border:2px solid var(--px);position:relative;flex:0 0 auto}
+.tbar .cbox::after{content:"";position:absolute;inset:3px;background:var(--px);opacity:0}
+.tbar:hover .cbox::after{opacity:1}
+.win.active .tbar{background-image:conic-gradient(var(--px) 25%,transparent 0 50%,var(--px) 0 75%,transparent 0);background-size:4px 4px}
+#w1:checked~.wrap .win1 .tbar,
+#w2:checked~.wrap .win2 .tbar,
+#w3:checked~.wrap .win3 .tbar{background-image:conic-gradient(var(--px) 25%,transparent 0 50%,var(--px) 0 75%,transparent 0);background-size:4px 4px}
+.wbody{padding:22px 24px}
+
+/* ── 按钮：白底黑框，悬停反色 ───────────────── */
+.btn{
+  display:inline-block;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.14em;
+  border:2px solid var(--px);background:var(--paper);color:var(--px);
+  padding:9px 30px;cursor:pointer;user-select:none;
+}
+.btn:hover{background:var(--px);color:var(--paper)}
+.btn:active{background:var(--px);color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
+
+/* ── 开机对话框 ───────────────────────────── */
+.hero{padding:52px 0 8px;display:flex;justify-content:center}
+.dialog{width:520px;max-width:100%}
+.dialog .wbody{display:flex;gap:26px;align-items:center}
+.mac-face{width:104px;flex:0 0 auto}
+.mac-face .eye{animation:blink-eye 4.2s steps(1) infinite}
+@keyframes blink-eye{0%,92%{transform:scaleY(1)}94%,96%{transform:scaleY(.12)}98%,100%{transform:scaleY(1)}}
+.dialog .say{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;letter-spacing:.04em;line-height:1.9}
+.typed{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;width:23ch;animation:type 2.3s steps(23,end) .5s forwards;vertical-align:bottom}
+@keyframes type{to{max-width:23ch}}
+.cur{display:inline-block;width:9px;height:18px;background:var(--px);vertical-align:-3px;animation:blink 1.06s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.dialog .zh{font-size:12.5px;line-height:2;margin:14px 0 18px}
+.dialog .acts{display:flex;justify-content:center}
+
+/* ── 分隔条 ───────────────────────────────── */
+.band{height:18px;border-top:2px solid var(--px);border-bottom:2px solid var(--px);margin:44px 0}
+.band.d25{background-size:4px 4px}
+
+/* ── 工具窗口 ─────────────────────────────── */
+.tools .wbody{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.tool{padding:10px 14px 16px;text-align:center;border-left:2px solid var(--px)}
+.tool:first-child{border-left:none}
+.tool svg{width:56px;height:56px;margin:0 auto 14px;display:block}
+.tool:hover{background:var(--px);color:var(--paper)}
+.tool:hover .fillme{fill:var(--paper)}
+.tool .fillme{fill:var(--px)}
+.tool h3{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;margin-bottom:8px}
+.tool p{font-size:11.5px;line-height:1.9;text-align:justify}
+.tool{transition:none}
+
+/* ── 宣言 ─────────────────────────────────── */
+.manifesto .l{flex:1.2}
+.manifesto h2{font-family:"JetBrains Mono",monospace;font-size:20px;letter-spacing:.1em;margin-bottom:14px}
+.manifesto p{font-size:13px;line-height:2.1;text-align:justify}
+.manifesto p+p{margin-top:10px}
+.graybar{flex:0 0 190px;border:2px solid var(--px)}
+.graybar i{display:block;height:34px;border-bottom:2px solid var(--px)}
+.graybar i:last-child{border-bottom:none}
+.graybar small{display:block;padding:8px 10px;font-family:"JetBrains Mono",monospace;font-size:10px;border-top:2px solid var(--px)}
+
+/* ── 规格 ─────────────────────────────────── */
+.spec{width:100%;border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:12px}
+.spec th,.spec td{border:2px solid var(--px);padding:8px 14px;text-align:left}
+.spec th{width:32%;background-image:conic-gradient(var(--px) 25%,transparent 0);background-size:4px 4px}
+.spec th b{background:var(--paper);padding:1px 6px;display:inline-block}
+.spec tr:hover td{background-image:conic-gradient(var(--px) 25%,transparent 0);background-size:4px 4px}
+.spec .buy{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.spec .price{font-size:20px;font-weight:700}
+
+/* ── 页脚 ─────────────────────────────────── */
+footer{margin-top:56px;border-top:2px solid var(--px)}
+.foot{max-width:960px;margin:0 auto;padding:18px 32px;display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.1em}
+.foot .dither{height:14px;margin-top:14px}
+</style>
+</head>
+<body>
+
+<input class="foc" type="radio" name="w" id="w1" checked>
+<input class="foc" type="radio" name="w" id="w2">
+<input class="foc" type="radio" name="w" id="w3">
+
+<div class="mbar">
+  <span class="apple">⌘</span>
+  <span class="mi">File</span><span class="mi">Edit</span><span class="mi">View</span><span class="mi">Special</span>
+  <span class="clk">9:41 AM</span>
+</div>
+
+<div class="wrap">
+  <!-- 开机对话框 -->
+  <div class="hero">
+    <div class="win win1 active dialog">
+      <label class="tbar" for="w1"><span class="cbox"></span><span class="ttl">BITSMITH-1</span></label>
+      <div class="wbody">
+        <svg class="mac-face" viewBox="0 0 48 56" aria-label="Happy Mac">
+          <path fill="none" stroke="#000" stroke-width="4" d="M10,2 H38 V6 H42 V10 H46 V46 H42 V50 H38 V54 H10 V50 H6 V46 H2 V10 H6 V6 H10 Z"/>
+          <g class="eye" style="transform-origin:center 21px"><rect x="14" y="16" width="6" height="10" fill="#000"/></g>
+          <g class="eye" style="transform-origin:center 21px"><rect x="28" y="16" width="6" height="10" fill="#000"/></g>
+          <rect x="12" y="38" width="8" height="4" fill="#000"/>
+          <rect x="28" y="38" width="8" height="4" fill="#000"/>
+          <rect x="20" y="42" width="8" height="4" fill="#000"/>
+        </svg>
+        <div>
+          <div class="say"><span class="typed">HELLO. I AM BITSMITH-1.</span> <span class="cur"></span></div>
+          <p class="zh">我们是三个怀念 512 × 342 的开发者。BITSMITH-1 是一台跑在现代浏览器里的 1-bit 终端——没有抗锯齿、没有彩色、没有圆角，只有最诚实的像素。512 × 342 个点，计算机第一次对你微笑。</p>
+          <div class="acts"><a class="btn" href="#w2">OK</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band d25"></div>
+
+  <!-- 四件工具 -->
+  <div class="win win2 tools">
+    <label class="tbar" for="w2"><span class="cbox"></span><span class="ttl">TOOLS · 随机附赠</span></label>
+    <div class="wbody">
+      <div class="tool">
+        <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" fill="none" stroke="#000" stroke-width="2"/><rect x="8" y="2" width="8" height="6" fill="#000"/><rect x="7" y="12" width="10" height="7" fill="none" stroke="#000" stroke-width="2"/></svg>
+        <h3>FLOPPY BOOT</h3>
+        <p>从 400K 软盘镜像直接引导，咔哒一声，回到 1984 年 1 月 24 日。</p>
+      </div>
+      <div class="tool">
+        <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="2" fill="#000"/><rect x="5" y="5" width="14" height="2" fill="#000"/><rect x="7" y="8" width="10" height="12" fill="#000"/><rect x="10" y="10" width="2" height="8" fill="#F6F6F2"/><rect x="13" y="10" width="2" height="8" fill="#F6F6F2"/></svg>
+        <h3>TRASH</h3>
+        <p>删除即焚，没有后悔药——像所有的决定都该有的样子。</p>
+      </div>
+      <div class="tool">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="#000" stroke-width="2"/><rect x="4" y="4" width="2" height="2" fill="#000"/><rect x="18" y="4" width="2" height="2" fill="#000"/><rect x="4" y="18" width="2" height="2" fill="#000"/><rect x="18" y="18" width="2" height="2" fill="#000"/><rect x="11" y="7" width="2" height="6" fill="#000"/><rect x="13" y="11" width="5" height="2" fill="#000"/></svg>
+        <h3>CLOCK</h3>
+        <p>内置日历永远停在那一天；你也可以让它重新走，一秒一秒地。</p>
+      </div>
+      <div class="tool">
+        <svg viewBox="0 0 24 24"><text x="12" y="18" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="700" fill="#000">⌘</text></svg>
+        <h3>COMMAND</h3>
+        <p>全键盘操作，花形键来自瑞典营地图标。鼠标？那只是备选。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band d25"></div>
+
+  <!-- 宣言 + 抖动灰阶 -->
+  <div class="win win3 manifesto" id="w2">
+    <label class="tbar" for="w3"><span class="cbox"></span><span class="ttl">WHY 1-BIT · 为什么是黑白</span></label>
+    <div class="wbody" style="display:flex;gap:28px">
+      <div class="l">
+        <h2>WHY 1-BIT?</h2>
+        <p>1984 年，屏幕只有 512 × 342 个像素，每个像素非黑即白，没有第三个选项。想要「灰色」，只能在像素之间做棋盘抖动；想要「层次」，只能靠真正的取舍。</p>
+        <p>我们做 BITSMITH-1，不是为了怀旧，而是为了把这种「两色纪律」带回给被 1600 万色宠坏的自己：约束越死，创造越自由。</p>
+      </div>
+      <div class="graybar" aria-hidden="true">
+        <i></i>
+        <i class="d25"></i>
+        <i class="d50"></i>
+        <i class="d75"></i>
+        <i style="background:var(--px)"></i>
+        <small>0% · 25% · 50% · 75% · 100%</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="band d25"></div>
+
+  <!-- 规格 -->
+  <div class="win win2">
+    <label class="tbar"><span class="cbox"></span><span class="ttl">SYSTEM REQUIREMENTS · 规格</span></label>
+    <div class="wbody">
+      <table class="spec">
+        <tr><th><b>版本</b></th><td>1.0 「Happy」 · 2026 重建版</td></tr>
+        <tr><th><b>体积</b></th><td>170 KB（含三套棋盘抖动算法）</td></tr>
+        <tr><th><b>平台</b></th><td>任何现代浏览器 · 零依赖零联网</td></tr>
+        <tr><th><b>分辨率</b></th><td>512 × 342 原教旨 · 2× 缩放可选</td></tr>
+      </table>
+      <div class="buy">
+        <span class="price mono">¥ 84</span>
+        <a class="btn" href="#w3">DOWNLOAD .SEA</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot">
+    <span>⌘ BITSMITH · 1984-2026</span>
+    <span>512 × 342 REMEMBERED</span>
+  </div>
+  <div class="foot d50" style="padding:0;max-width:none;display:block"></div>
+</footer>
+
+</body>
+</html>

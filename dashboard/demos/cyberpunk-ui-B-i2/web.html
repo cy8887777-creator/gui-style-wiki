@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>云枢 CloudHub · 订单管理控制台</title>
+<style>
+:root{
+  --bg0:#07070C; --bg1:#0D0D14; --panel:rgba(15,17,27,.82);
+  --cyan:#29F1E6; --cyan-d:rgba(41,241,230,.16);
+  --yel:#E8FF2B; --yel-d:rgba(232,255,43,.14);
+  --grn:#7CFF6B; --red:#FF3D5E; --org:#FFB13D;
+  --tx:#C9D2E3; --dim:#76839B; --faint:#4A5468;
+  --mono:"JetBrains Mono","Cascadia Code",ui-monospace,Consolas,"Courier New",monospace;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg0)}
+body{font-family:var(--sans);color:var(--tx);min-width:1440px;font-size:13px;line-height:1.5;overflow-x:auto}
+/* ===== 屏幕本体：噪点 / 扫描线 / 雨丝 / 扫掠 ===== */
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="140" height="140" filter="url(%23n)"/></svg>');}
+.fx-scan{position:fixed;inset:0;z-index:59;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);}
+.fx-sweep{position:fixed;left:0;right:0;height:110px;z-index:58;pointer-events:none;opacity:.5;
+  background:linear-gradient(180deg,transparent,rgba(41,241,230,.045) 45%,rgba(41,241,230,.08) 50%,transparent);
+  animation:sweep 9s linear infinite;}
+@keyframes sweep{0%{top:-15%}100%{top:112%}}
+.fx-rain{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.fx-rain i{position:absolute;top:-140px;width:1px;
+  background:linear-gradient(180deg,transparent 0%,rgba(41,241,230,.4) 60%,rgba(232,255,43,.25) 100%);
+  animation:fall linear infinite;}
+@keyframes fall{to{transform:translateY(120vh)}}
+/* ===== 骨架 ===== */
+.app{width:1440px;margin:0 auto;position:relative;z-index:3;min-height:100vh;
+  background:linear-gradient(180deg,#0A0A11 0%,var(--bg1) 320px,#0B0B12 100%);
+  box-shadow:0 0 0 1px rgba(41,241,230,.08),0 0 90px rgba(0,0,0,.9) inset;}
+/* ===== 顶部导航 ===== */
+.topbar{height:56px;display:flex;align-items:center;gap:22px;padding:0 18px;
+  border-bottom:1px solid var(--cyan-d);
+  background:linear-gradient(90deg,rgba(13,13,20,.96),rgba(16,14,26,.9));
+  box-shadow:0 1px 0 rgba(232,255,43,.06),0 8px 24px rgba(0,0,0,.55);}
+.logo{display:flex;align-items:baseline;gap:8px;user-select:none}
+.logo .zh{font-size:20px;font-weight:800;letter-spacing:2px;color:#EDF2FF;
+  text-shadow:0 0 10px rgba(41,241,230,.55)}
+.logo .en{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:3px;color:var(--yel);
+  text-shadow:1px 0 rgba(255,61,94,.55),-1px 0 rgba(41,241,230,.6)}
+.logo .en.glitching{animation:gl .18s steps(2) both}
+@keyframes gl{20%{transform:translate(-2px,1px);text-shadow:2.5px 0 var(--red),-2.5px 0 var(--cyan)}
+  60%{transform:translate(1px,-1px);clip-path:inset(8% 0 52% 0)}100%{transform:none;clip-path:none}}
+.tnav{display:flex;gap:4px;flex:1}
+.tnav a{color:var(--dim);text-decoration:none;font-size:13px;padding:6px 12px;letter-spacing:1px;
+  border:1px solid transparent;position:relative}
+.tnav a:hover{color:var(--cyan)}
+.tnav a.on{color:var(--yel);border-color:rgba(232,255,43,.35);background:var(--yel-d);
+  text-shadow:0 0 8px rgba(232,255,43,.5)}
+.tnav a.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--yel);
+  box-shadow:0 0 8px var(--yel)}
+.tsearch{width:210px;height:30px;display:flex;align-items:center;gap:6px;padding:0 10px;
+  border:1px solid var(--cyan-d);background:rgba(8,10,16,.8)}
+.tsearch input{flex:1;background:none;border:0;outline:0;color:var(--tx);font-family:var(--mono);font-size:12px}
+.tsearch input::placeholder{color:var(--faint)}
+.tsearch b{color:var(--cyan);font-family:var(--mono);font-weight:400}
+.bell{position:relative;width:30px;height:30px;display:grid;place-items:center;color:var(--dim);
+  border:1px solid transparent}
+.bell:hover{color:var(--cyan);border-color:var(--cyan-d)}
+.bell::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;
+  background:var(--red);box-shadow:0 0 6px var(--red)}
+.who{display:flex;align-items:center;gap:8px}
+.who .av{width:28px;height:28px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;
+  color:#0A0A10;background:var(--cyan);clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%);
+  box-shadow:0 0 10px rgba(41,241,230,.5)}
+.who .nm{font-size:12px;color:var(--tx)}
+.who .rl{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:1px}
+/* ===== 系统横幅 ===== */
+.ticker{height:24px;overflow:hidden;border-bottom:1px solid rgba(41,241,230,.1);
+  background:rgba(8,8,14,.85);display:flex;align-items:center}
+.tk{white-space:nowrap;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:1px;
+  animation:tk 42s linear infinite}
+.ticker:hover .tk{animation-play-state:paused}
+.tk em{font-style:normal;color:var(--cyan)} .tk b{font-weight:400;color:var(--yel)}
+.tk s{text-decoration:none;color:var(--red)}
+@keyframes tk{to{transform:translateX(-50%)}}
+/* ===== 布局 ===== */
+.wrap{display:flex}
+.side{width:208px;flex:none;border-right:1px solid rgba(41,241,230,.12);
+  background:linear-gradient(180deg,rgba(10,11,18,.9),rgba(9,9,14,.9));padding:10px 0 16px;
+  display:flex;flex-direction:column;min-height:calc(100vh - 80px)}
+.sg{margin:10px 0 2px;padding:0 14px;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:2px}
+.sg::before{content:"// "}
+.side a{display:flex;align-items:center;gap:9px;padding:8px 14px;color:var(--dim);text-decoration:none;
+  font-size:13px;border-left:2px solid transparent;margin:1px 0}
+.side a .ic{font-family:var(--mono);font-size:11px;color:var(--faint);width:14px;text-align:center}
+.side a:hover{color:var(--cyan);background:rgba(41,241,230,.05)}
+.side a.on{color:#EAF6FF;border-left-color:var(--yel);background:linear-gradient(90deg,rgba(232,255,43,.10),transparent 70%);
+  text-shadow:0 0 8px rgba(41,241,230,.4)}
+.side a.on .ic{color:var(--yel)}
+.side a .bd{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--red);
+  border:1px solid rgba(255,61,94,.5);padding:0 5px;background:rgba(255,61,94,.12);
+  text-shadow:0 0 6px rgba(255,61,94,.7)}
+.wanted{margin:18px 12px 0;padding:8px 9px;transform:rotate(-2.4deg);font-size:11px;line-height:1.55;
+  color:var(--yel);border:1px dashed rgba(232,255,43,.55);background:rgba(20,20,8,.5);
+  clip-path:polygon(0 0,100% 0,100% 88%,94% 100%,86% 90%,78% 100%,70% 90%,62% 100%,54% 90%,46% 100%,38% 90%,30% 100%,22% 90%,14% 100%,6% 90%,0 100%);}
+.wanted b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--red);
+  text-shadow:0 0 6px rgba(255,61,94,.8)}
+.wanted s{text-decoration:line-through;color:var(--faint)}
+.sysmeta{margin-top:auto;padding:10px 14px 0;border-top:1px solid rgba(255,255,255,.05);
+  font-family:var(--mono);font-size:10px;color:var(--faint);line-height:1.9;letter-spacing:1px}
+.sysmeta em{font-style:normal;color:var(--grn)}
+/* ===== 主区 ===== */
+.main{flex:1;padding:14px 16px 22px;min-width:0}
+.mhead{display:flex;align-items:flex-end;gap:14px;margin-bottom:12px}
+.mhead h1{font-size:22px;font-weight:800;letter-spacing:3px;color:#F2F6FF;
+  text-shadow:1.5px 0 rgba(255,61,94,.5),-1.5px 0 rgba(41,241,230,.6)}
+.mhead h1.glitching{animation:gl .2s steps(2) both}
+.mhead .sub{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:1px;padding-bottom:3px}
+.mhead .sub em{font-style:normal;color:var(--grn)}
+.mhead .sp{flex:1}
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:1px;color:var(--cyan);cursor:pointer;
+  background:rgba(41,241,230,.08);border:1px solid rgba(41,241,230,.45);padding:6px 14px;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%);
+  text-shadow:0 0 6px rgba(41,241,230,.5)}
+.btn:hover{background:rgba(41,241,230,.16);box-shadow:0 0 12px rgba(41,241,230,.35)}
+.btn.warn{color:#0A0A10;background:var(--yel);border-color:var(--yel);text-shadow:none;font-weight:700}
+.btn.warn:hover{box-shadow:0 0 14px rgba(232,255,43,.55)}
+/* ===== 指标卡 ===== */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.metric{position:relative;padding:12px 14px 10px;background:var(--panel);
+  border:1px solid var(--cyan-d);overflow:hidden}
+.metric::before{content:"";position:absolute;top:0;left:0;width:12px;height:12px;
+  border-top:2px solid var(--yel);border-left:2px solid var(--yel)}
+.metric::after{content:"";position:absolute;bottom:0;right:0;width:12px;height:12px;
+  border-bottom:2px solid var(--cyan);border-right:2px solid var(--cyan)}
+.metric .lab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;
+  letter-spacing:2px;color:var(--faint)}
+.metric .lab b{font-weight:400;color:var(--dim)}
+.metric .val{font-family:var(--mono);font-size:27px;font-weight:700;letter-spacing:1px;margin:4px 0 2px;
+  color:#F0F5FF;text-shadow:0 0 14px rgba(41,241,230,.35)}
+.metric .val small{font-size:13px;color:var(--dim);font-weight:400}
+.metric .delta{font-family:var(--mono);font-size:11px;letter-spacing:1px}
+.up{color:var(--grn)} .dn{color:var(--red)} .warn-t{color:var(--org)}
+.metric svg{position:absolute;right:10px;bottom:10px;opacity:.9}
+.metric .spark{filter:drop-shadow(0 0 4px currentColor)}
+.metric.bad{border-color:rgba(255,61,94,.4)}
+.metric.bad::before{width:6px;height:100%;border:0;
+  background:repeating-linear-gradient(-45deg,var(--yel) 0 6px,#14140A 6px 12px)}
+.metric.bad .val{color:#FFE9EE;text-shadow:0 0 14px rgba(255,61,94,.5)}
+.mflash{position:absolute;top:6px;right:10px;font-family:var(--mono);font-size:9px;letter-spacing:2px;
+  color:var(--red);animation:mfl 2.6s steps(1) infinite}
+@keyframes mfl{0%,88%{opacity:1}92%,96%{opacity:.15}100%{opacity:1}}
+/* ===== 面板通用 ===== */
+.panel{position:relative;background:var(--panel);border:1px solid rgba(41,241,230,.14);margin-bottom:12px;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
+.phead{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(41,241,230,.1)}
+.phead h2{font-size:14px;letter-spacing:2px;color:#E8EEFA;font-weight:700}
+.phead .jp{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:2px}
+.phead .jp::before{content:"「"}.phead .jp::after{content:"」"}
+.phead .sp{flex:1}
+.lg{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.lg i{width:16px;height:0;border-top:2px solid var(--cyan);box-shadow:0 0 6px var(--cyan)}
+.lg.y i{border-top-style:dashed;border-color:var(--yel);box-shadow:0 0 6px rgba(232,255,43,.6)}
+.peak{font-family:var(--mono);font-size:11px;color:var(--yel);letter-spacing:1px}
+.peak b{font-weight:700;text-shadow:0 0 8px rgba(232,255,43,.6)}
+/* ===== 图表 ===== */
+.cwrap{position:relative;padding:8px 10px 4px}
+#read{position:absolute;top:14px;right:18px;font-family:var(--mono);font-size:11px;letter-spacing:1px;
+  color:var(--cyan);background:rgba(8,10,16,.85);border:1px solid var(--cyan-d);padding:4px 10px;
+  box-shadow:0 0 12px rgba(41,241,230,.15);pointer-events:none}
+#read b{color:#fff;font-weight:700}
+svg text{font-family:var(--mono);font-size:10px;fill:var(--faint)}
+.grid-l{stroke:rgba(255,255,255,.05)} .grid-v{stroke:rgba(41,241,230,.06)}
+/* ===== 表格 ===== */
+.chips{display:flex;gap:8px}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--dim);cursor:pointer;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);padding:3px 10px}
+.chip em{font-style:normal;color:var(--faint)}
+.chip:hover{color:var(--cyan);border-color:var(--cyan-d)}
+.chip.on{color:var(--yel);border-color:rgba(232,255,43,.5);background:var(--yel-d);
+  text-shadow:0 0 6px rgba(232,255,43,.5)}
+.chip.on em{color:var(--yel)}
+.barcode{height:16px;width:86px;opacity:.5;
+  background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 6px,currentColor 6px 9px,transparent 9px 12px)}
+.bcz{color:var(--yel)}
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:2px;color:var(--faint);
+  text-align:left;padding:8px 12px;border-bottom:1px solid rgba(41,241,230,.14);background:rgba(255,255,255,.015)}
+th.r,td.r{text-align:right}
+td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.045);font-size:13px;color:var(--tx);white-space:nowrap}
+td.mono{font-family:var(--mono);font-size:12px;letter-spacing:.5px}
+td.mono.oid{color:var(--cyan);text-shadow:0 0 6px rgba(41,241,230,.25)}
+td .gd{color:var(--dim);font-size:12px}
+td.amt{font-family:var(--mono);font-weight:700;color:#F2F6FF}
+tr{transition:background .12s}
+tbody tr:hover{background:rgba(41,241,230,.05);box-shadow:inset 2px 0 0 var(--cyan)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:1px;padding:2px 9px;
+  border:1px solid;font-family:var(--mono)}
+.st i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+.st-paid{color:var(--grn);border-color:rgba(124,255,107,.5);background:rgba(124,255,107,.08);text-shadow:0 0 6px rgba(124,255,107,.5)}
+.st-ful{color:var(--cyan);border-color:rgba(41,241,230,.5);background:rgba(41,241,230,.08)}
+.st-ful i{animation:pl 1.8s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+.st-sent{color:var(--cyan);border-color:rgba(41,241,230,.35);background:transparent}
+.st-pend{color:var(--yel);border-color:rgba(232,255,43,.5);background:rgba(232,255,43,.07);animation:mfl 2.8s steps(1) infinite}
+.st-bad{color:var(--red);border-color:rgba(255,61,94,.6);background:rgba(255,61,94,.1);
+  text-shadow:0 0 7px rgba(255,61,94,.7);animation:mfl 1.9s steps(1) infinite}
+.st-ref{color:var(--faint);border-color:rgba(255,255,255,.14);background:transparent}
+.st-done{color:#9AF58F;border-color:rgba(154,245,143,.3);background:transparent;opacity:.75}
+tfoot td{border-bottom:0;font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:1px}
+.pq{position:absolute;top:10px;right:14px;display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--faint)}
+.pq em{font-style:normal;color:var(--grn)}
+</style>
+</head>
+<body>
+<div class="fx-rain" aria-hidden="true">
+  <i style="left:3%;height:120px;animation-duration:4.6s;animation-delay:-1s"></i>
+  <i style="left:11%;height:90px;animation-duration:3.4s;animation-delay:-2.2s"></i>
+  <i style="left:19%;height:140px;animation-duration:5.8s;animation-delay:-.6s"></i>
+  <i style="left:28%;height:80px;animation-duration:3.9s;animation-delay:-3.1s"></i>
+  <i style="left:41%;height:130px;animation-duration:5.2s;animation-delay:-1.8s"></i>
+  <i style="left:55%;height:100px;animation-duration:4.2s;animation-delay:-2.7s"></i>
+  <i style="left:63%;height:150px;animation-duration:6.1s;animation-delay:-.9s"></i>
+  <i style="left:74%;height:85px;animation-duration:3.6s;animation-delay:-1.4s"></i>
+  <i style="left:86%;height:120px;animation-duration:4.9s;animation-delay:-3.4s"></i>
+  <i style="left:95%;height:95px;animation-duration:4.4s;animation-delay:-2s"></i>
+</div>
+<div class="fx-sweep" aria-hidden="true"></div>
+<div class="fx-scan" aria-hidden="true"></div>
+
+<div class="app">
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <div class="logo"><span class="zh">云枢</span><span class="en glitch" data-t>CloudHub</span></div>
+    <nav class="tnav">
+      <a class="on" href="#">运营总览</a><a href="#">订单中心</a><a href="#">履约调度</a><a href="#">数据洞察</a><a href="#">风控审计</a>
+    </nav>
+    <div class="tsearch"><b>&gt;_</b><input placeholder="搜索 订单号 / 客户 / 商品" aria-label="搜索"><b>⌕</b></div>
+    <div class="bell" title="告警 5">◫</div>
+    <div class="who"><span class="av">CJ</span><span><span class="nm">陈界</span><br><span class="rl">ADMIN·SECTOR-09</span></span></div>
+    <div style="font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:1px" id="clock">--:--:--</div>
+  </header>
+  <div class="ticker" aria-hidden="true">
+    <div class="tk" id="tk">SYSTEM://CLOUDHUB <em>网关正常</em> ▸ 支付通道 <em>3/3</em> ▸ 履约延迟告警 <s>2 区</s> ▸ 反欺诈规则 <b>v2.4.1</b> ▸ 雨量 87% · 深夜モード起動中 ▸ 数据延迟 ≤3s ▸ 第9区仓库 分拣中 <b>WAVE-42</b> ▸ 全息对账完成 <em>OK</em> ▸&nbsp;</div>
+  </div>
+
+  <div class="wrap">
+    <!-- 侧边菜单 -->
+    <aside class="side">
+      <div class="sg">总览</div>
+      <a class="on" href="#"><span class="ic">◈</span>运营总览</a>
+      <a href="#"><span class="ic">◉</span>实时大盘</a>
+      <div class="sg">订单管理</div>
+      <a href="#"><span class="ic">▤</span>全部订单</a>
+      <a href="#"><span class="ic">⚠</span>异常订单<span class="bd">37</span></a>
+      <a href="#"><span class="ic">↺</span>退款售后</a>
+      <a href="#"><span class="ic">⇶</span>物流跟踪</a>
+      <div class="sg">履约中心</div>
+      <a href="#"><span class="ic">▩</span>拣货作业</a>
+      <a href="#"><span class="ic">≡</span>波次计划</a>
+      <a href="#"><span class="ic">≫</span>骑手调度</a>
+      <div class="sg">商户 / 风控</div>
+      <a href="#"><span class="ic">▣</span>商户列表</a>
+      <a href="#"><span class="ic">✚</span>入驻审核</a>
+      <a href="#"><span class="ic">⛨</span>规则引擎</a>
+      <div class="wanted"><b>WANTED // 风控通缉</b>风险账户 <s>RU-0093</s> 已拦截<br>关联异常单 12 · 赏金 ¥500</div>
+      <div class="sysmeta">NODE <em>ONLINE</em> · 延迟 12ms<br>内存 62% · 链路 <em>OK</em><br>ver 4.2.1-neon</div>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main">
+      <div class="mhead">
+        <h1 class="glitch" data-t>订单总览</h1>
+        <span class="sub">CONSOLE://ORDER-OVERVIEW · 2026-10-26 星期一 · <em>实时</em> · 延迟≤3s</span>
+        <span class="sp"></span>
+        <button class="btn">导出报表</button>
+        <button class="btn warn">刷新数据 ↻</button>
+      </div>
+
+      <!-- 四指标卡 -->
+      <section class="mgrid">
+        <div class="metric">
+          <div class="lab"><span>今日订单</span><b>ORDERS//TODAY</b></div>
+          <div class="val">12,847<small> 单</small></div>
+          <div class="delta up">▲ +8.2% 较昨日</div>
+          <svg class="spark" width="120" height="34" style="color:var(--cyan)"><polyline points="0,27 12,25 24,26 36,21 48,19 60,20 72,15 84,12 96,13 108,7 120,4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <div class="metric">
+          <div class="lab"><span>支付GMV</span><b>PAID//GMV</b></div>
+          <div class="val">¥2,847,392</div>
+          <div class="delta up">▲ +12.6% 较昨日</div>
+          <svg class="spark" width="120" height="34" style="color:var(--yel)"><polyline points="0,29 12,26 24,27 36,22 48,20 60,22 72,16 84,14 96,10 108,8 120,3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <div class="metric">
+          <div class="lab"><span>平均履约时长</span><b>AVG//FULFILL</b></div>
+          <div class="val">3.4<small> 小时</small></div>
+          <div class="delta up">▼ -0.6h 效率提升</div>
+          <svg class="spark" width="120" height="34" style="color:var(--grn)"><polyline points="0,7 12,9 24,8 36,12 48,11 60,15 72,14 84,18 96,20 108,23 120,26" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <div class="metric bad">
+          <span class="mflash">ALERT</span>
+          <div class="lab"><span>异常订单</span><b>ANOMALY//TODAY</b></div>
+          <div class="val">37<small> 单</small></div>
+          <div class="delta dn">▲ +5 较昨日 · 3 单待人工</div>
+          <svg class="spark" width="120" height="34" style="color:var(--red)"><polyline points="0,28 10,24 20,26 30,20 40,23 50,16 60,19 70,12 80,15 90,9 100,12 110,6 120,8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+      </section>
+
+      <!-- 趋势图 -->
+      <section class="panel">
+        <div class="phead">
+          <h2>订单趋势 · 近24小时</h2><span class="jp">受注動向</span>
+          <span class="sp"></span>
+          <span class="lg"><i></i>今日</span>
+          <span class="lg y"><i></i>昨日</span>
+          <span class="peak">峰值 <b>21:00 · 986 单/时</b></span>
+        </div>
+        <div class="cwrap">
+          <div id="read">移入曲线查看 · 今日合计 <b>12,847</b> 单</div>
+          <svg id="cv" viewBox="0 0 960 292" width="100%" height="292" aria-label="订单趋势图">
+            <defs>
+              <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#29F1E6" stop-opacity=".28"/>
+                <stop offset="1" stop-color="#29F1E6" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="gc" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2.6" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g id="gGrid"></g>
+            <path id="area" fill="url(#ag)"/>
+            <path id="lineY" fill="none" stroke="#E8FF2B" stroke-width="1.4" stroke-dasharray="5 4" opacity=".55"/>
+            <path id="lineT" fill="none" stroke="#29F1E6" stroke-width="2" filter="url(#gc)"/>
+            <g id="xhair" style="display:none">
+              <line id="xline" y1="14" y2="262" stroke="rgba(232,255,43,.4)" stroke-dasharray="3 3"/>
+              <circle id="dotY" r="3.2" fill="#E8FF2B"/>
+              <circle id="dotT" r="4" fill="#0D0D14" stroke="#29F1E6" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 最近订单 -->
+      <section class="panel">
+        <div class="pq">SECTOR-09 <em>●LIVE</em></div>
+        <div class="phead">
+          <h2>最近订单</h2><span class="jp">最近の受注</span>
+          <span class="sp"></span>
+          <div class="chips" id="chips">
+            <button class="chip on" data-f="all">全部 <em>8</em></button>
+            <button class="chip" data-f="bad">异常 <em>1</em></button>
+            <button class="chip" data-f="pend">待支付 <em>1</em></button>
+            <button class="chip" data-f="ful">履约中 <em>1</em></button>
+          </div>
+          <span class="barcode bcz" title="SECTOR-09-DOCKET"></span>
+        </div>
+        <table>
+          <thead><tr>
+            <th>订单号 ORDER</th><th>客户</th><th>商品</th><th class="r">金额</th>
+            <th>支付方式</th><th>状态</th><th style="text-align:right">时间</th>
+          </tr></thead>
+          <tbody id="rows">
+            <tr data-s="paid"><td class="mono oid">CH-20261026-94521</td><td>林晚秋</td><td>全息投影键盘 HK-7 <span class="gd">×1</span></td><td class="r amt">¥1,299.00</td><td class="mono">支付宝</td><td><span class="st st-paid"><i></i>已支付</span></td><td class="r mono">21:47:03</td></tr>
+            <tr data-s="ful"><td class="mono oid">CH-20261026-94518</td><td>赵砚</td><td>冷萃咖啡礼盒 <span class="gd">×2</span></td><td class="r amt">¥316.00</td><td class="mono">微信支付</td><td><span class="st st-ful"><i></i>履约中·分拣</span></td><td class="r mono">21:46:41</td></tr>
+            <tr data-s="sent"><td class="mono oid">CH-20261026-94515</td><td>孙一宁</td><td>无线降噪耳机 AIR-3 <span class="gd">×1</span></td><td class="r amt">¥459.00</td><td class="mono">云闪付</td><td><span class="st st-sent"><i></i>已发货</span></td><td class="r mono">21:45:58</td></tr>
+            <tr data-s="paid"><td class="mono oid">CH-20261026-94509</td><td>郭川</td><td>机械键盘 K87 <span class="gd">×1</span></td><td class="r amt">¥699.00</td><td class="mono">支付宝</td><td><span class="st st-paid"><i></i>已支付</span></td><td class="r mono">21:45:12</td></tr>
+            <tr data-s="bad"><td class="mono oid">CH-20261026-94503</td><td>唐薇</td><td>香薰蜡烛套装 <span class="gd">×1</span></td><td class="r amt">¥189.00</td><td class="mono">微信支付</td><td><span class="st st-bad"><i></i>异常·地址校验失败</span></td><td class="r mono">21:44:37</td></tr>
+            <tr data-s="pend"><td class="mono oid">CH-20261026-94497</td><td>韩铮</td><td>屏幕挂灯 PRO <span class="gd">×1</span></td><td class="r amt">¥229.00</td><td class="mono">花呗</td><td><span class="st st-pend"><i></i>待支付</span></td><td class="r mono">21:43:52</td></tr>
+            <tr data-s="done"><td class="mono oid">CH-20261026-94490</td><td>苏叶</td><td>钛真空保温杯 500ml <span class="gd">×3</span></td><td class="r amt">¥246.00</td><td class="mono">微信支付</td><td><span class="st st-done"><i></i>已完成</span></td><td class="r mono">21:42:18</td></tr>
+            <tr data-s="ref"><td class="mono oid">CH-20261026-94481</td><td>秦墨</td><td>蓝牙音箱 PULSE <span class="gd">×1</span></td><td class="r amt">¥349.00</td><td class="mono">支付宝</td><td><span class="st st-ref"><i></i>已退款</span></td><td class="r mono">21:40:05</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="7">SHOWING 8 / 12,847 RECORDS · 数据源 CH-GATEWAY-03 · 按创建时间倒序 · 全息对账 <span style="color:var(--grn)">OK</span></td></tr></tfoot>
+        </table>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 时钟
+  var ck=document.getElementById('clock'), wk='日一二三四五六';
+  function tick(){var d=new Date();
+    ck.textContent=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+
+    String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' 周'+wk[d.getDay()];}
+  tick(); setInterval(tick,1000);
+  // 横幅无缝
+  var tk=document.getElementById('tk'); tk.innerHTML+=tk.innerHTML;
+  // 间歇故障脉冲（低频）
+  var gls=document.querySelectorAll('.glitch');
+  function pulse(){var el=gls[Math.floor(Math.random()*gls.length)];
+    if(el){el.classList.add('glitching');setTimeout(function(){el.classList.remove('glitching')},200);}
+    setTimeout(pulse,2600+Math.random()*2600);}
+  setTimeout(pulse,1200);
+  // ===== 趋势图 =====
+  var T=[142,116,88,79,86,118,204,316,422,576,712,826,788,660,602,630,712,806,864,888,986,868,748,610];
+  var Y=[156,128,96,86,92,130,224,348,468,632,780,904,862,722,658,690,778,880,942,970,988,946,816,668];
+  var L=48,R=16,TP=14,B=30,W=960,H=292,pw=W-L-R,ph=H-TP-B,MAX=1000,N=T.length;
+  function x(i){return L+i*pw/(N-1)} function y(v){return TP+ph*(1-v/MAX)}
+  var NS='http://www.w3.org/2000/svg', gg=document.getElementById('gGrid');
+  function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  [0,250,500,750,1000].forEach(function(v){
+    gg.appendChild(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),'class':'grid-l'}));
+    var t=el('text',{x:L-8,y:y(v)+3,'text-anchor':'end'});t.textContent=v===1000?'1.0k':v;gg.appendChild(t);});
+  for(var i=0;i<N;i+=4){gg.appendChild(el('line',{x1:x(i),x2:x(i),y1:TP,y2:TP+ph,'class':'grid-v'}));
+    var lb=el('text',{x:x(i),y:H-10,'text-anchor':'middle'});lb.textContent=(i===0?'00':i)+':00';gg.appendChild(lb);}
+  var lb=el('text',{x:x(N-1),y:H-10,'text-anchor':'middle'});lb.textContent='24:00';gg.appendChild(lb);
+  function pts(a){return a.map(function(v,i){return x(i).toFixed(1)+','+y(v).toFixed(1)}).join(' ')}
+  document.getElementById('lineT').setAttribute('points',pts(T));
+  document.getElementById('lineT').setAttribute('d','M'+pts(T).replace(/ /g,' L'));
+  document.getElementById('lineY').setAttribute('d','M'+pts(Y).replace(/ /g,' L'));
+  document.getElementById('area').setAttribute('d','M'+pts(T).replace(/ /g,' L')+' L'+x(N-1)+','+(TP+ph)+' L'+x(0)+','+(TP+ph)+' Z');
+  // 十字线
+  var cv=document.getElementById('cv'),xh=document.getElementById('xhair'),read=document.getElementById('read');
+  function fmt(n){return n.toLocaleString('en-US')}
+  cv.addEventListener('mousemove',function(e){
+    var r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*(W/r.width);
+    var i=Math.round((px-L)/(pw/(N-1))); i=Math.max(0,Math.min(N-1,i));
+    xh.style.display='';
+    document.getElementById('xline').setAttribute('x1',x(i));document.getElementById('xline').setAttribute('x2',x(i));
+    document.getElementById('dotT').setAttribute('cx',x(i));document.getElementById('dotT').setAttribute('cy',y(T[i]));
+    document.getElementById('dotY').setAttribute('cx',x(i));document.getElementById('dotY').setAttribute('cy',y(Y[i]));
+    read.innerHTML=String(i).padStart(2,'0')+':00 今日 <b>'+fmt(T[i])+'</b> · 昨日 '+fmt(Y[i]);});
+  cv.addEventListener('mouseleave',function(){xh.style.display='none';
+    read.innerHTML='移入曲线查看 · 今日合计 <b>12,847</b> 单';});
+  // 表格筛选
+  var chips=document.querySelectorAll('#chips .chip'),rows=document.querySelectorAll('#rows tr');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(o){o.classList.remove('on')});c.classList.add('on');
+    var f=c.dataset.f;
+    rows.forEach(function(r){r.style.display=(f==='all'||r.dataset.s===f)?'':'none';});});});
+})();
+</script>
+</body>
+</html>

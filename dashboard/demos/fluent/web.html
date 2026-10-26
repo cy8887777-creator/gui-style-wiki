@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澜途 FlowDesk · 项目工作台（Fluent 风演示）</title>
+<style>
+/* Fluent：Mica 材质透壁纸 / Acrylic 仅小面积（导航栏）/ 8px 圆角 + reveal 高光描边 / 微软蓝 #0078D4 / Segoe UI Variable / 柔和景深 */
+/* color_variants：暗色主题 #1B1A19 底 / #282828 卡面 / #60CDFF 暗色主蓝 / #FFFFFF 主文字 */
+:root{
+  --acc:#0078D4; --acc-hov:#106EB0; --acc-soft:rgba(0,120,212,.10);
+  --paper1:#DBE7F4; --paper2:#E9EFF7; --paper3:#F3E9DC;
+  --mica:rgba(246,248,251,.82); --mica-solid:#F6F8FB;
+  --acry:rgba(252,253,255,.68); --acry-strong:rgba(252,253,255,.86);
+  --ink:#1B1B19; --reg:#424242; --sub:#616161; --faint:#8A8A8A;
+  --line:rgba(0,0,0,.07); --line2:rgba(0,0,0,.11);
+  --card:rgba(255,255,255,.86); --fill:#F5F7FA; --fill2:#EEF2F6;
+  --ok:#0F7B0F; --warn:#9D5D00; --bad:#C42B1C;
+  --shadow-2:0 1px 2px rgba(24,38,56,.09),0 4px 12px rgba(24,38,56,.07);
+  --shadow-4:0 2px 4px rgba(24,38,56,.10),0 12px 28px rgba(24,38,56,.10);
+  --focus:2px solid #000;
+}
+body:has(#dk:checked){
+  --acc:#60CDFF; --acc-hov:#8AD9FF; --acc-soft:rgba(96,205,255,.12);
+  --paper1:#101C28; --paper2:#14181F; --paper3:#1E1712;
+  --mica:rgba(27,26,25,.80); --mica-solid:#1B1A19;
+  --acry:rgba(40,40,40,.66); --acry-strong:rgba(40,40,40,.88);
+  --ink:#FFFFFF; --reg:#D4D4D4; --sub:#A0A0A0; --faint:#797979;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.13);
+  --card:rgba(40,40,40,.82); --fill:#2C2C2C; --fill2:#333333;
+  --ok:#6CCB5F; --warn:#F7C348; --bad:#FF99A4;
+  --shadow-2:0 1px 2px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.28);
+  --shadow-4:0 2px 4px rgba(0,0,0,.4),0 12px 28px rgba(0,0,0,.34);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-size:14px;line-height:1.6;color:var(--ink);
+  font-family:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(52vw 46vh at 88% 4%,var(--paper3) 0%,transparent 62%),
+    radial-gradient(60vw 52vh at 6% 96%,var(--paper1) 0%,transparent 60%),
+    linear-gradient(160deg,var(--paper2) 0%,var(--paper1) 100%);
+  background-attachment:fixed;transition:color .2s}
+button,a,label{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button{border:0;background:none}
+ul{list-style:none}
+input[type=checkbox]{position:absolute;opacity:0;pointer-events:none}
+svg{display:block}
+/* ---------- 窗口（Mica 层叠） ---------- */
+.win{display:flex;flex-direction:column;margin:18px;height:calc(100vh - 36px);min-height:640px;
+  background:var(--mica);backdrop-filter:blur(48px) saturate(1.35);-webkit-backdrop-filter:blur(48px) saturate(1.35);
+  border:1px solid var(--line2);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-4);
+  transition:background .2s}
+/* 标题栏 */
+.tbar{display:flex;align-items:center;gap:12px;height:44px;padding:0 14px;flex:none;
+  background:var(--acry);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
+.tbar .app{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+.tbar .app .lg{width:18px;height:18px;border-radius:4px;background:linear-gradient(135deg,var(--acc),#2B9DF0)}
+body:has(#dk:checked) .tbar .app .lg{background:linear-gradient(135deg,#2B9DF0,var(--acc))}
+.tbar .paths{display:flex;gap:2px;margin-left:6px}
+.tbar .paths a{font-size:12.5px;color:var(--sub);padding:4px 9px;border-radius:5px;transition:background .15s,color .15s}
+.tbar .paths a:hover{background:var(--fill);color:var(--ink)}
+.tbar .paths a.on{color:var(--ink);font-weight:600;background:var(--fill)}
+.tbar .search{margin-left:auto;display:flex;align-items:center;gap:8px;width:280px;height:30px;padding:0 10px;
+  background:var(--card);border:1px solid var(--line2);border-bottom:1px solid var(--faint);border-radius:6px;color:var(--sub);
+  font-size:12.5px;transition:border-color .15s}
+.tbar .search:focus-within{border-color:var(--acc);border-bottom-width:2px;color:var(--ink)}
+.tbar .search input{flex:1;border:0;outline:0;background:none;font:inherit;color:var(--ink);min-width:0}
+.tbar .search input::placeholder{color:var(--faint)}
+.dkbtn{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);cursor:pointer;padding:4px 8px;border-radius:5px;transition:background .15s,color .15s}
+.dkbtn:hover{background:var(--fill);color:var(--ink)}
+.dkbtn .tk{width:32px;height:16px;border-radius:999px;background:var(--faint);position:relative;transition:background .2s;flex:none}
+.dkbtn .tk::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:999px;background:#fff;transition:left .2s}
+#dk:checked ~ .win .dkbtn .tk{background:var(--acc)}
+#dk:checked ~ .win .dkbtn .tk::after{left:18px}
+.ava{width:26px;height:26px;border-radius:999px;background:var(--acc-soft);color:var(--acc);
+  display:grid;place-items:center;font-size:11px;font-weight:600;border:1px solid var(--line2)}
+/* ---------- 主体：Acrylic 导航 + 内容 ---------- */
+.body{display:flex;flex:1;min-height:0}
+.rail{width:236px;flex:none;background:var(--acry);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-right:1px solid var(--line);display:flex;flex-direction:column;padding:10px}
+.rail .cap{font-size:11.5px;color:var(--sub);padding:10px 12px 5px;font-weight:600}
+.rail a{position:relative;display:flex;align-items:center;gap:11px;height:38px;padding:0 12px;border-radius:6px;
+  color:var(--reg);font-size:13.5px;margin-bottom:2px;transition:background .15s,color .15s}
+.rail a:hover{background:var(--fill2);color:var(--ink)}
+.rail a.on{background:var(--fill2);color:var(--ink);font-weight:600}
+.rail a.on::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:16px;border-radius:2px;background:var(--acc)}
+.rail a .n{margin-left:auto;font-size:11px;background:var(--bad);color:#fff;border-radius:999px;min-width:17px;height:17px;line-height:17px;text-align:center;padding:0 4px}
+.rail .foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+.rail .foot .who b{display:block;font-size:12.5px;font-weight:600;line-height:1.3}
+.rail .foot .who span{font-size:11px;color:var(--sub)}
+/* 内容区 */
+.content{flex:1;min-width:0;overflow-y:auto;padding:20px 24px 28px}
+.ch{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px}
+.ch h1{font-size:26px;font-weight:600;letter-spacing:-.01em}
+.ch p{font-size:13px;color:var(--sub);margin-top:2px}
+.ch .acts{margin-left:auto;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:600;
+  background:var(--card);border:1px solid var(--line2);color:var(--reg);transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{background:var(--fill2);color:var(--ink)}
+.btn:active{transform:scale(.985)}
+.btn.pri{background:var(--acc);border-color:transparent;color:#fff}
+.btn.pri:hover{background:var(--acc-hov);color:#fff}
+/* reveal 卡片：默认微光边，hover 高光描边点亮 */
+.card{position:relative;background:var(--card);border:1px solid var(--line2);border-radius:8px;box-shadow:var(--shadow-2);
+  transition:box-shadow .2s,border-color .2s,transform .2s}
+.card::after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 34%);
+  opacity:.0;transition:opacity .2s;mix-blend-mode:screen}
+.card:hover{border-color:rgba(255,255,255,.55);box-shadow:var(--shadow-4);transform:translateY(-1px)}
+body:has(#dk:checked) .card:hover{border-color:rgba(96,205,255,.4)}
+.card:hover::after{opacity:1}
+body:has(#dk:checked) .card::after{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 40%)}
+.card .hd{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.card .hd h2{font-size:14.5px;font-weight:600}
+.card .hd .lk{margin-left:auto;font-size:12.5px;color:var(--acc);font-weight:600}
+.card .hd .lk:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:2.1fr 1fr;gap:14px}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+/* KPI 行 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{padding:14px 16px}
+.kpi .t{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--sub);font-weight:600}
+.kpi .ic{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc);flex:none}
+.kpi .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:8px;letter-spacing:-.01em}
+.kpi .d{font-size:11.5px;color:var(--sub);margin-top:1px}
+.kpi .d b{color:var(--ok);font-weight:600}
+body:has(#dk:checked) .kpi .d b{color:var(--ok)}
+/* 进度列表 */
+.prog li{padding:11px 16px;border-bottom:1px solid var(--line)}
+.prog li:last-child{border-bottom:0}
+.prog .r1{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.prog .r1 .pct{margin-left:auto;font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.prog .r2{display:flex;align-items:center;gap:10px;margin-top:6px}
+.prog .track{flex:1;height:6px;border-radius:3px;background:var(--fill2);overflow:hidden}
+.prog .track i{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .3s}
+.prog .st{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--fill);color:var(--sub);font-weight:600}
+.prog .st.on{background:var(--acc-soft);color:var(--acc)}
+.prog .st.risk{background:rgba(196,43,28,.1);color:var(--bad)}
+/* 任务列表 */
+.tasks li{display:flex;align-items:flex-start;gap:11px;padding:11px 16px;border-bottom:1px solid var(--line);transition:background .15s}
+.tasks li:hover{background:var(--fill)}
+.tasks li:last-child{border-bottom:0}
+.tcheck{position:relative;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--sub);flex:none;margin-top:3px;cursor:pointer;transition:background .15s,border-color .15s}
+.tcheck:hover{border-color:var(--acc)}
+.tcheck input{position:absolute;opacity:0;pointer-events:none}
+.tcheck svg{position:absolute;inset:2px;opacity:0;transition:opacity .15s}
+.tcheck input:checked ~ svg{opacity:1}
+.tcheck:has(input:checked){background:var(--acc);border-color:var(--acc)}
+.tcheck:has(input:checked) + div b{text-decoration:line-through;color:var(--sub);font-weight:400}
+.tasks b{font-size:13.5px;font-weight:400;display:block}
+.tasks .meta{display:flex;gap:10px;font-size:11.5px;color:var(--sub);margin-top:2px}
+.tasks .chip{font-size:10.5px;padding:1px 7px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-weight:600}
+.tasks .chip.r{background:rgba(196,43,28,.1);color:var(--bad)}
+.tasks time{margin-left:auto;font-size:11.5px;color:var(--faint);flex:none;padding-top:3px}
+/* 日历 */
+.cal{padding:14px 16px 16px}
+.cal .wk{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;color:var(--sub);margin-bottom:6px}
+.cal .days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12.5px}
+.cal .days span{height:32px;display:grid;place-items:center;border-radius:6px;cursor:default;transition:background .15s}
+.cal .days span:hover{background:var(--fill2)}
+.cal .days span.dim{color:var(--faint)}
+.cal .days span.today{background:var(--acc);color:#fff;font-weight:600}
+.cal .days span.ev{position:relative}
+.cal .days span.ev::after{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:999px;background:var(--acc)}
+/* 团队动态 */
+.act li{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.act li:last-child{border-bottom:0}
+.act .ava2{width:26px;height:26px;border-radius:999px;flex:none;display:grid;place-items:center;font-size:10.5px;font-weight:600;color:#fff}
+.act p{font-size:12.5px;color:var(--reg)}
+.act p b{color:var(--ink);font-weight:600}
+.act time{font-size:11px;color:var(--faint)}
+</style>
+</head>
+<body>
+<input type="checkbox" id="dk">
+<div class="win">
+  <div class="tbar">
+    <span class="app"><span class="lg"></span>澜途 FlowDesk</span>
+    <nav class="paths">
+      <a class="on" href="#">项目</a>
+      <a href="#">计划</a>
+      <a href="#">讨论</a>
+      <a href="#">文件</a>
+    </nav>
+    <label class="search">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="m10.6 10.6 3 3"/></svg>
+      <input placeholder="搜索任务、文档、成员">
+    </label>
+    <label class="dkbtn" for="dk"><span class="tk"></span>亮暗</label>
+    <span class="ava">温</span>
+  </div>
+
+  <div class="body">
+    <aside class="rail">
+      <nav>
+        <div class="cap">工作区</div>
+        <a class="on" href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="5" height="5" rx="1"/><rect x="9" y="2.5" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>主页</a>
+        <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6h12M5.5 9h5"/></svg>我的任务<span class="n">7</span></a>
+        <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3" width="11" height="10.5" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v2.5M10.5 2v2.5"/></svg>日程</a>
+        <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 13.5h12M3.5 10.5l3-3.5 2.5 2 3.5-4.5"/></svg>报表</a>
+        <div class="cap">项目</div>
+        <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 5.5 8 2.5l5.5 3v5L8 13.5l-5.5-3z"/><path d="M2.5 5.5 8 8.5l5.5-3"/></svg>星桥迁移</a>
+        <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 2"/></svg>秋发会战</a>
+        <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.5 8l1.8 1.8L10.5 6"/></svg>质检中台</a>
+      </nav>
+      <div class="foot">
+        <span class="ava">温</span>
+        <div class="who"><b>温蔚宁</b><span>项目管理部 · 组长</span></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="ch">
+        <div>
+          <h1>早上好，蔚宁</h1>
+          <p>10 月 25 日 星期日 · 你有 7 个今日任务、2 场会议</p>
+        </div>
+        <div class="acts">
+          <button class="btn">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"/></svg>
+            筛选
+          </button>
+          <button class="btn pri">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg>
+            新建任务
+          </button>
+        </div>
+      </div>
+
+      <section class="kpis">
+        <div class="card kpi">
+          <div class="t"><span class="ic"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 13.5h12M3.5 10.5l3-3.5 2.5 2 3.5-4.5"/></svg></span>进行中项目</div>
+          <div class="v">4</div><div class="d"><b>▲ 1</b> 个本周新启动</div>
+        </div>
+        <div class="card kpi">
+          <div class="t"><span class="ic"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.5 8l1.8 1.8L10.5 6"/></svg></span>今日到期</div>
+          <div class="v">7</div><div class="d"><b>2</b> 项已逾期待处理</div>
+        </div>
+        <div class="card kpi">
+          <div class="t"><span class="ic"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.8-2.6 2.7-4 5-4s4.2 1.4 5 4"/></svg></span>本周关闭</div>
+          <div class="v">23</div><div class="d">平均交付周期 <b>3.4 天</b></div>
+        </div>
+        <div class="card kpi">
+          <div class="t"><span class="ic"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 2"/></svg></span>按期完成率</div>
+          <div class="v">92%</div><div class="d"><b>▲ 4pt</b> 较上月</div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div class="col">
+          <section class="card">
+            <div class="hd"><h2>项目进度</h2><a class="lk" href="#">查看全部项目</a></div>
+            <ul class="prog">
+              <li>
+                <div class="r1">星桥迁移 · 数据中心 华东一区<span class="pct">78%</span></div>
+                <div class="r2"><span class="track"><i style="width:78%"></i></span><span class="st on">正常</span></div>
+              </li>
+              <li>
+                <div class="r1">秋发会战 · 三条产品线联调<span class="pct">54%</span></div>
+                <div class="r2"><span class="track"><i style="width:54%"></i></span><span class="st risk">风险 2</span></div>
+              </li>
+              <li>
+                <div class="r1">质检中台 · 视觉质检模型上线<span class="pct">91%</span></div>
+                <div class="r2"><span class="track"><i style="width:91%"></i></span><span class="st on">正常</span></div>
+              </li>
+              <li>
+                <div class="r1">渠道数据看板 · 二期<span class="pct">33%</span></div>
+                <div class="r2"><span class="track"><i style="width:33%"></i></span><span class="st">排期中</span></div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <div class="hd"><h2>我的任务 · 今日</h2><a class="lk" href="#">全部 7 项</a></div>
+            <ul class="tasks">
+              <li>
+                <label class="tcheck"><input type="checkbox"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2"><path d="m3 7.2 2.6 2.6L11 4.4"/></svg></label>
+                <div><b>确认星桥迁移割接窗口与回滚预案</b><div class="meta"><span class="chip">星桥迁移</span><span>截止 18:00</span></div></div>
+                <time>今天</time>
+              </li>
+              <li>
+                <label class="tcheck"><input type="checkbox"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2"><path d="m3 7.2 2.6 2.6L11 4.4"/></svg></label>
+                <div><b>评审质检中台误报率优化方案 v3</b><div class="meta"><span class="chip">质检中台</span><span>预计 1.5h</span></div></div>
+                <time>今天</time>
+              </li>
+              <li>
+                <label class="tcheck"><input type="checkbox"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2"><path d="m3 7.2 2.6 2.6L11 4.4"/></svg></label>
+                <div><b>与渠道团队对齐看板二期指标口径</b><div class="meta"><span class="chip r">逾期 1 天</span><span>相关 3 人</span></div></div>
+                <time>昨天</time>
+              </li>
+              <li>
+                <label class="tcheck"><input type="checkbox"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2"><path d="m3 7.2 2.6 2.6L11 4.4"/></svg></label>
+                <div><b>整理秋发会战风险清单并同步干系人</b><div class="meta"><span class="chip">秋发会战</span><span>截止 20:00</span></div></div>
+                <time>今天</time>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <div class="hd"><h2>十月</h2><span style="margin-left:auto;font-size:12.5px;color:var(--sub)">2026 年</span></div>
+            <div class="cal">
+              <div class="wk"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+              <div class="days">
+                <span class="dim">28</span><span class="dim">29</span><span class="dim">30</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                <span>5</span><span class="ev">6</span><span>7</span><span>8</span><span class="ev">9</span><span>10</span><span>11</span>
+                <span>12</span><span>13</span><span class="ev">14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+                <span>19</span><span class="ev">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span class="today">25</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="hd"><h2>团队动态</h2></div>
+            <ul class="act">
+              <li><span class="ava2" style="background:#0F7B8A">岑</span><div><p><b>岑晚舟</b> 完成了「割接演练第二轮」并上传了报告</p><time>26 分钟前</time></div></li>
+              <li><span class="ava2" style="background:#7A4FB8">聂</span><div><p><b>聂风眠</b> 将 3 个缺陷指派给质检中台小组</p><time>1 小时前</time></div></li>
+              <li><span class="ava2" style="background:#B85C4F">盛</span><div><p><b>盛怀瑾</b> 更新了「秋发会战」里程碑：联调 11-02 开始</p><time>2 小时前</time></div></li>
+              <li><span class="ava2" style="background:#3D7AB8">白</span><div><p><b>白望舒</b> 评论了任务「渠道看板指标口径」</p><time>昨天 17:40</time></div></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

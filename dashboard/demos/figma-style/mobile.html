@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../fonts.css">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>画幕 Canvex · 移动端</title>
+<style>
+  :root{
+    --canvas:#1E1E1E;
+    --panel:#2C2C2C;
+    --panel2:#383838;
+    --line:rgba(255,255,255,.10);
+    --tx:#E8E8E8;
+    --tx2:#B3B3B3;
+    --purple:#A259FF;
+    --green:#0ACF83;
+    --blue:#1ABCFE;
+    --red:#F24E1E;
+    --salmon:#FF7262;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--canvas);color:var(--tx);font-family:"Inter","Noto Sans SC",sans-serif;font-size:12px;-webkit-font-smoothing:antialiased;overflow:hidden;display:flex;flex-direction:column}
+  .mono{font-family:"JetBrains Mono","Roboto Mono",monospace}
+  svg{display:block}
+
+  /* 顶栏 */
+  .top{height:46px;flex:none;background:var(--panel);display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line)}
+  .ic{width:30px;height:30px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--tx2);transition:background .15s}
+  .ic:hover{background:var(--panel2)}
+  .ic svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.7;fill:none}
+  .fn{flex:1;text-align:center;font-size:11.5px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fn small{display:block;font-size:9.5px;color:var(--tx2);font-weight:400}
+  .avas{display:flex}
+  .avas span{width:20px;height:20px;border-radius:10px;border:2px solid var(--panel);display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:600;margin-left:-5px}
+
+  /* 画布 */
+  .canvas{flex:1;position:relative;overflow:hidden;min-height:0}
+  .canvas .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:24px 24px}
+  .board{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:280px;height:207px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .board .bl{position:absolute;top:-18px;left:0;font-size:10px;color:#767676}
+  .art{position:relative;width:100%;height:100%;overflow:hidden}
+  .art .c1{position:absolute;right:-30px;top:-30px;width:104px;height:104px;border-radius:50%;background:var(--red)}
+  .art .c2{position:absolute;right:26px;top:30px;width:38px;height:38px;border-radius:50%;border:6px solid var(--salmon)}
+  .art .c3{position:absolute;left:-20px;bottom:-20px;width:72px;height:72px;border-radius:50%;background:rgba(162,89,255,.16)}
+  .art .t1{position:absolute;left:22px;top:62px;font-size:26px;font-weight:700;letter-spacing:4px;color:#1E1E1E}
+  .art .t2{position:absolute;left:23px;top:98px;font-size:7.5px;letter-spacing:2px;color:#8a8a8a;font-family:"JetBrains Mono",monospace}
+  .art .c4{position:absolute;left:23px;top:120px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .art .t3{position:absolute;left:35px;top:116px;font-size:8px;color:#555}
+  .sel{position:absolute;left:22px;top:59px;width:182px;height:36px;border:2px solid var(--purple);pointer-events:none}
+  .sel i{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--purple)}
+  .sel i:nth-child(1){left:-5px;top:-5px}
+  .sel i:nth-child(2){right:-5px;top:-5px}
+  .sel i:nth-child(3){left:-5px;bottom:-5px}
+  .sel i:nth-child(4){right:-5px;bottom:-5px}
+  .sel .size{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:var(--purple);color:#fff;font-family:"JetBrains Mono",monospace;font-size:9px;padding:1px 5px;border-radius:2px;white-space:nowrap}
+  .cur{position:absolute;display:flex;align-items:flex-start;gap:2px;z-index:5;animation:drift 4s ease-in-out infinite alternate}
+  .cur svg{width:13px;height:13px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+  .cur .tag{margin-top:10px;font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:2px 7px 7px 7px;background:var(--green);color:#053B2B;white-space:nowrap}
+  .cur.c1{left:60%;top:58%}
+  @keyframes drift{from{transform:translate(0,0)}to{transform:translate(8px,6px)}}
+  .zoom{position:absolute;left:10px;bottom:10px;display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel)}
+  .zoom span{padding:4px 8px;font-size:10.5px;color:var(--tx2)}
+  .zoom .val{color:var(--tx);border-left:1px solid var(--line);border-right:1px solid var(--line);font-family:"JetBrains Mono",monospace}
+  /* 评论气泡（协作绿） */
+  .bubble{position:absolute;right:12px;bottom:12px;max-width:220px;background:var(--green);color:#053B2B;border-radius:3px 10px 10px 10px;padding:8px 10px;font-size:10.5px;line-height:1.5;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  .bubble b{display:block;font-size:9.5px;margin-bottom:2px}
+  .bubble .av{position:absolute;left:-8px;top:-8px;width:18px;height:18px;border-radius:9px;background:var(--green);color:#053B2B;display:flex;align-items:center;justify-content:center;font-size:8.5px;border:2px solid var(--canvas)}
+
+  /* 底部工具栏 */
+  .tools{height:52px;flex:none;background:var(--panel);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:4px}
+  .tools .t{width:38px;height:38px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--tx2);transition:background .15s,color .15s}
+  .tools .t:hover{background:var(--panel2);color:var(--tx)}
+  .tools .t.on{background:rgba(26,188,254,.16);color:var(--blue)}
+  .tools .t svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none}
+</style>
+</head>
+<body>
+<h1 style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">画幕 Canvex · 春节主视觉 v3 移动端画布</h1>
+
+<header class="top">
+  <span class="ic"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+  <div class="fn">春节主视觉 · v3<small>已自动保存 · 正与阿禾协作</small></div>
+  <span class="avas">
+    <span style="background:#0ACF83;color:#053B2B">禾</span>
+    <span style="background:#1ABCFE;color:#063045">K</span>
+  </span>
+  <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+</header>
+
+<section class="canvas">
+  <div class="dots"></div>
+  <div class="board">
+    <div class="bl">主视觉画板 280 × 207</div>
+    <div class="art">
+      <div class="c1"></div><div class="c2"></div><div class="c3"></div>
+      <div class="t1">福启新岁</div>
+      <div class="t2">SPRING FESTIVAL · 2026</div>
+      <div class="c4"></div><div class="t3">丙午马年 · 宜远行</div>
+      <div class="sel"><i></i><i></i><i></i><i></i><span class="size">182 × 36</span></div>
+    </div>
+  </div>
+  <div class="cur c1">
+    <svg viewBox="0 0 16 16"><path d="M2 1l5 13 1.8-5.2L14 7z" fill="#0ACF83"/></svg>
+    <span class="tag">阿禾</span>
+  </div>
+  <div class="zoom"><span>−</span><span class="val">100%</span><span>+</span></div>
+  <div class="bubble">
+    <span class="av">禾</span>
+    <b>阿禾 · 刚刚</b>
+    主标题再放大一档？画板右侧留白足够。
+  </div>
+</section>
+
+<nav class="tools">
+  <span class="t on"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L9.6 19z"/></svg></span>
+  <span class="t"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></span>
+  <span class="t"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="9" height="9"/><circle cx="15" cy="15" r="5"/></svg></span>
+  <span class="t"><svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v13"/></svg></span>
+  <span class="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+  <span class="t"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+</nav>
+
+</body>
+</html>

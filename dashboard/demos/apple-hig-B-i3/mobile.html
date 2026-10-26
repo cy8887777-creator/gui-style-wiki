@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>云枢 CloudHub · 订单</title>
+<style>
+/* ===== 语义令牌：亮暗成对提供 ===== */
+:root{
+  color-scheme: light dark;
+  --bg:#F5F5F7;
+  --surface:#FFFFFF;
+  --nav-bg:rgba(251,251,253,.78);
+  --text:#1D1D1F;
+  --text-2:#6E6E73;
+  --text-3:#86868B;
+  --sep:rgba(0,0,0,.085);
+  --fill:rgba(120,120,128,.10);
+  --fill-2:rgba(120,120,128,.16);
+  --accent:#007AFF;
+  --accent-bg:rgba(0,122,255,.12);
+  --green:#1FA84A;  --green-bg:rgba(52,199,89,.15);
+  --orange:#C76A00; --orange-bg:rgba(255,149,0,.15);
+  --red:#E0311E;    --red-bg:rgba(255,59,48,.12);
+  --gray-bg:rgba(120,120,128,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.03), 0 10px 28px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000000;
+    --surface:#1C1C1E;
+    --nav-bg:rgba(18,18,20,.72);
+    --text:#F5F5F7;
+    --text-2:#AEAEB2;
+    --text-3:#8E8E93;
+    --sep:rgba(255,255,255,.12);
+    --fill:rgba(120,120,128,.24);
+    --fill-2:rgba(120,120,128,.34);
+    --accent:#0A84FF;
+    --accent-bg:rgba(10,132,255,.18);
+    --green:#30D158;  --green-bg:rgba(48,209,88,.16);
+    --orange:#FF9F0A; --orange-bg:rgba(255,159,10,.16);
+    --red:#FF453A;    --red-bg:rgba(255,69,58,.16);
+    --gray-bg:rgba(120,120,128,.24);
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px rgba(0,0,0,.4);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--text);
+  font-size:16px; line-height:1.45; font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font-family:inherit}
+a{color:var(--accent);text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.tnum{font-variant-numeric:tabular-nums}
+
+.app{max-width:430px;margin:0 auto;min-height:100vh;position:relative}
+@media (min-width:431px){ .app{border-left:1px solid var(--sep);border-right:1px solid var(--sep)} }
+
+/* ===== 顶部：大标题 + 搜索 + 筛选（毛玻璃，内容自下滚过） ===== */
+.top{
+  position:sticky;top:0;z-index:40;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--sep);
+  padding:10px 16px 0;
+  padding-top:calc(10px + env(safe-area-inset-top));
+}
+.trow{display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--text-2)}
+.brand .mark{width:20px;height:20px;border-radius:6px;background:var(--accent);display:grid;place-items:center;flex:none}
+.brand .mark svg{width:12px;height:12px;stroke:#fff;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bell{margin-left:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--text-2);position:relative}
+.bell:active{background:var(--fill)}
+.bell svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bell .dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--red-bg);background:var(--red);border:1.5px solid var(--bg)}
+h1{font-size:32px;font-weight:700;letter-spacing:.2px;margin-top:8px}
+.dsub{font-size:13px;color:var(--text-3);margin-top:2px}
+
+.search{
+  margin-top:12px;display:flex;align-items:center;gap:8px;
+  background:var(--fill);border-radius:11px;padding:0 11px;height:38px;
+}
+.search svg{width:17px;height:17px;stroke:var(--text-3);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.search input{
+  flex:1;border:0;background:transparent;color:var(--text);
+  font-size:16px;height:100%;
+}
+.search input::placeholder{color:var(--text-3)}
+.search input:focus{outline:none}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+
+/* 状态筛选：胶囊 tab，可横向滚动 */
+.tabs{
+  display:flex;gap:8px;margin:12px -16px 0;padding:0 16px 11px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none;padding:6px 15px;border-radius:980px;
+  font-size:14px;font-weight:500;color:var(--text-2);
+  background:transparent;transition:background .15s ease-out;
+}
+.tab:active{background:var(--fill)}
+.tab.on{background:var(--text);color:var(--bg);font-weight:600}
+.tab .n{font-size:12px;font-weight:500;opacity:.7;margin-left:3px;font-variant-numeric:tabular-nums}
+
+/* ===== 订单卡片列表 ===== */
+.list{padding:14px 16px 100px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.meta{font-size:12px;color:var(--text-3);padding:2px 2px 10px}
+.ocard{
+  background:var(--surface);border-radius:16px;box-shadow:var(--shadow);
+  padding:15px 16px 13px;margin-bottom:12px;
+}
+.orow1{display:flex;align-items:center;gap:8px}
+.ono{font-size:13px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.pill{margin-left:auto;border-radius:980px;padding:3px 11px;font-size:12px;font-weight:500;flex:none}
+.p-done{color:var(--green);background:var(--green-bg)}
+.p-run{color:var(--accent);background:var(--accent-bg)}
+.p-pay{color:var(--orange);background:var(--orange-bg)}
+.p-err{color:var(--red);background:var(--red-bg)}
+.orow2{display:flex;align-items:baseline;gap:10px;margin-top:9px}
+.ocust{font-size:16px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ocust em{font-style:normal;font-weight:400;font-size:13px;color:var(--text-3)}
+.oamt{margin-left:auto;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.ogoods{margin-top:4px;font-size:14px;color:var(--text-2)}
+.onote{margin-top:6px;font-size:12px;color:var(--orange)}
+.orow3{
+  display:flex;align-items:center;margin-top:11px;padding-top:11px;
+  border-top:1px solid var(--sep);
+}
+.otime{font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.acts{margin-left:auto;display:flex;gap:6px}
+.alink{color:var(--accent);font-size:14px;font-weight:500;padding:5px 10px;border-radius:980px}
+.alink:active{background:var(--accent-bg)}
+.abtn{
+  color:var(--accent);background:var(--fill);font-size:13px;font-weight:600;
+  padding:5px 13px;border-radius:980px;
+}
+.abtn:active{background:var(--fill-2)}
+.empty{
+  text-align:center;color:var(--text-3);font-size:14px;padding:48px 0 20px;display:none;
+}
+.empty svg{width:44px;height:44px;stroke:var(--text-3);stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.7;margin-bottom:10px}
+
+/* ===== 底部导航（毛玻璃 + 安全区） ===== */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  max-width:430px;margin:0 auto;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-top:1px solid var(--sep);
+  display:flex;
+  padding:5px 8px calc(5px + env(safe-area-inset-bottom));
+}
+.titem{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:5px 0 3px;color:var(--text-3);font-size:10px;font-weight:500;
+  border-radius:10px;transition:color .15s ease-out;
+}
+.titem svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.titem.on{color:var(--accent)}
+.titem.on svg{stroke-width:1.9}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 顶部搜索 + 状态筛选 -->
+  <header class="top">
+    <div class="trow">
+      <span class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 15.5h7.2a3.2 3.2 0 0 0 .6-6.35A4.6 4.6 0 0 0 7 8.6a3.45 3.45 0 0 0 1 6.9Z"/></svg>
+        </span>
+        云枢 CloudHub
+      </span>
+      <button class="bell" aria-label="通知，有未读">
+        <svg viewBox="0 0 24 24"><path d="M12 4a5.4 5.4 0 0 0-5.4 5.4c0 3.8-1.8 5-1.8 5h14.4s-1.8-1.2-1.8-5A5.4 5.4 0 0 0 12 4Z"/><path d="M10.4 17.6a1.7 1.7 0 0 0 3.2 0"/></svg>
+        <span class="dot"></span>
+      </button>
+    </div>
+    <h1>订单</h1>
+    <p class="dsub tnum">10月26日 星期一</p>
+    <label class="search">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="4.6"/><path d="m11.6 11.6 3.4 3.4"/></svg>
+      <input id="q" type="search" placeholder="搜索订单号、客户或商品" aria-label="搜索订单">
+    </label>
+    <div class="tabs" role="tablist" aria-label="订单状态筛选">
+      <button class="tab on" data-f="all" role="tab" aria-selected="true">全部<span class="n">128</span></button>
+      <button class="tab" data-f="pay" role="tab" aria-selected="false">待支付<span class="n">2</span></button>
+      <button class="tab" data-f="run" role="tab" aria-selected="false">履约中<span class="n">2</span></button>
+      <button class="tab" data-f="done" role="tab" aria-selected="false">已完成<span class="n">2</span></button>
+      <button class="tab" data-f="err" role="tab" aria-selected="false">异常<span class="n">1</span></button>
+    </div>
+  </header>
+
+  <!-- 订单卡片列表 -->
+  <main class="list">
+    <p class="meta" id="meta">今日 23 笔 · 待处理 3 笔</p>
+
+    <article class="ocard" data-s="done">
+      <div class="orow1"><span class="ono">CH20261026-08412</span><span class="pill p-done">已完成</span></div>
+      <div class="orow2"><span class="ocust">林晚晴 <em>· 天猫旗舰店</em></span><span class="oamt tnum">¥8,596</span></div>
+      <p class="ogoods">云枢Pro 年度订阅 ×2</p>
+      <div class="orow3"><span class="otime">今天 14:32</span><span class="acts"><button class="alink">详情</button></span></div>
+    </article>
+
+    <article class="ocard" data-s="run">
+      <div class="orow1"><span class="ono">CH20261026-08409</span><span class="pill p-run">履约中</span></div>
+      <div class="orow2"><span class="ocust">周北辰 <em>· 企微渠道</em></span><span class="oamt tnum">¥12,500</span></div>
+      <p class="ogoods">标准版 增购席位 ×50</p>
+      <div class="orow3"><span class="otime">今天 13:47</span><span class="acts"><button class="alink">详情</button></span></div>
+    </article>
+
+    <article class="ocard" data-s="pay">
+      <div class="orow1"><span class="ono">CH20261026-08397</span><span class="pill p-pay">待支付</span></div>
+      <div class="orow2"><span class="ocust">苏黎 <em>· 抖音商城</em></span><span class="oamt tnum">¥1,299</span></div>
+      <p class="ogoods">轻量版 月度订阅</p>
+      <div class="orow3"><span class="otime">今天 12:58</span><span class="acts"><button class="abtn">提醒支付</button><button class="alink">详情</button></span></div>
+    </article>
+
+    <article class="ocard" data-s="pay">
+      <div class="orow1"><span class="ono">CH20261026-08381</span><span class="pill p-pay">待支付</span></div>
+      <div class="orow2"><span class="ocust">陈叙白 <em>· 官网直营</em></span><span class="oamt tnum">¥4,298</span></div>
+      <p class="ogoods">云枢Pro 年度订阅</p>
+      <div class="orow3"><span class="otime">今天 11:24</span><span class="acts"><button class="abtn">提醒支付</button><button class="alink">详情</button></span></div>
+    </article>
+
+    <article class="ocard" data-s="done">
+      <div class="orow1"><span class="ono">CH20261026-08376</span><span class="pill p-done">已完成</span></div>
+      <div class="orow2"><span class="ocust">高见 <em>· 京东自营</em></span><span class="oamt tnum">¥6,000</span></div>
+      <p class="ogoods">席位扩容包 ×200</p>
+      <div class="orow3"><span class="otime">今天 10:41</span><span class="acts"><button class="alink">详情</button></span></div>
+    </article>
+
+    <article class="ocard" data-s="err">
+      <div class="orow1"><span class="ono">CH20261026-08364</span><span class="pill p-err">异常</span></div>
+      <div class="orow2"><span class="ocust">何山月 <em>· 天猫旗舰店</em></span><span class="oamt tnum">¥9,800</span></div>
+      <p class="ogoods">标准版 年度订阅</p>
+      <p class="onote">收货地址无法解析，需人工确认</p>
+      <div class="orow3"><span class="otime">今天 09:57</span><span class="acts"><button class="abtn">去处理</button><button class="alink">详情</button></span></div>
+    </article>
+
+    <article class="ocard" data-s="run">
+      <div class="orow1"><span class="ono">CH20261026-08352</span><span class="pill p-run">履约中</span></div>
+      <div class="orow2"><span class="ocust">郑楚原 <em>· 钉钉渠道</em></span><span class="oamt tnum">¥11,691</span></div>
+      <p class="ogoods">轻量版 年度订阅 ×3</p>
+      <div class="orow3"><span class="otime">今天 09:12</span><span class="acts"><button class="alink">详情</button></span></div>
+    </article>
+
+    <div class="empty" id="empty">
+      <svg viewBox="0 0 24 24"><path d="M6.5 3.5h11a.8.8 0 0 1 .8.8v16.2l-2.6-1.8-2.7 1.8-2.7-1.8-2.6 1.8V4.3a.8.8 0 0 1-.2-.8Z"/><path d="M9.5 8.5h5M9.5 12h5"/></svg>
+      <p>没有符合条件的订单</p>
+    </div>
+  </main>
+
+  <!-- 底部导航 -->
+  <nav class="tabbar" aria-label="底部导航">
+    <button class="titem">
+      <svg viewBox="0 0 24 24"><path d="M4.5 10.2 12 4.2l7.5 6v8.3a1.3 1.3 0 0 1-1.3 1.3H5.8a1.3 1.3 0 0 1-1.3-1.3Z"/><path d="M9.8 19.8v-5.6h4.4v5.6"/></svg>
+      首页
+    </button>
+    <button class="titem on" aria-current="page">
+      <svg viewBox="0 0 24 24"><path d="M6.5 3.5h11a.8.8 0 0 1 .8.8v16.2l-2.6-1.8-2.7 1.8-2.7-1.8-2.6 1.8V4.3a.8.8 0 0 1 .8-.8Z"/><path d="M9.5 8h5M9.5 11.5h5"/></svg>
+      订单
+    </button>
+    <button class="titem">
+      <svg viewBox="0 0 24 24"><path d="M5 19.5v-6.5M12 19.5v-14M19 19.5v-9.5"/></svg>
+      数据
+    </button>
+    <button class="titem">
+      <svg viewBox="0 0 24 24"><path d="M12 4.8c-4.4 0-7.6 2.8-7.6 6.3 0 1.8.9 3.4 2.3 4.5l-.9 3.6 3.6-1.5c.8.2 1.7.4 2.6.4 4.4 0 7.6-2.8 7.6-6.3S16.4 4.8 12 4.8Z"/></svg>
+      消息
+    </button>
+    <button class="titem">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.4 20a6.8 6.8 0 0 1 13.2 0"/></svg>
+      我的
+    </button>
+  </nav>
+</div>
+
+<script>
+/* 状态筛选 + 关键词即时过滤；频繁操作不加动画 */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.ocard'));
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var q=document.getElementById('q');
+  var meta=document.getElementById('meta');
+  var empty=document.getElementById('empty');
+  var f='all';
+
+  function apply(){
+    var kw=q.value.trim().toLowerCase(), n=0;
+    cards.forEach(function(c){
+      var ok=(f==='all'||c.dataset.s===f)&&(!kw||c.textContent.toLowerCase().indexOf(kw)>-1);
+      c.style.display=ok?'':'none';
+      if(ok)n++;
+    });
+    empty.style.display=n?'none':'block';
+    meta.textContent=kw?('搜索到 '+n+' 笔订单'):('今日 23 笔 · 待处理 3 笔 · 当前显示 '+n+' 笔');
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
+      t.classList.add('on');t.setAttribute('aria-selected','true');
+      f=t.dataset.f;apply();
+    });
+  });
+  q.addEventListener('input',apply);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云枢 CloudHub · 我的订单</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --surface:#e8ebf3;
+  --hi:#fbfcff;
+  --lo:#c5cbde;
+  --lo2:#b6bdd4;
+  --text:#383f5e;
+  --text2:#5d668a;
+  --accent:#5b6de0;
+  --accent-deep:#4a5cce;
+  --warn:#bf6a5f;
+  --raise:-6px -6px 12px var(--hi),6px 6px 12px var(--lo);
+  --raise-sm:-3px -3px 7px var(--hi),3px 3px 7px var(--lo);
+  --sink:inset 3px 3px 7px var(--lo2),inset -3px -3px 7px var(--hi);
+  --sink-sm:inset 2px 2px 5px var(--lo2),inset -2px -2px 5px var(--hi);
+  --ease:box-shadow .18s cubic-bezier(.4,0,.2,1),color .18s,background .18s;
+}
+html{background:var(--surface)}
+body{
+  font-family:Inter,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--text);font-size:16px;line-height:1.55;
+  width:390px;margin:0 auto;background:var(--surface);
+  min-height:100vh;padding-bottom:104px;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:transparent;transition:var(--ease)}
+button:active{box-shadow:var(--sink-sm)}
+input{font:inherit;border:0;outline:none;background:transparent}
+svg{display:block}
+
+/* ---- 顶部 ---- */
+.app-head{padding:22px 20px 14px;display:flex;align-items:center;gap:12px}
+.app-head h1{font-size:21px;font-weight:700}
+.head-mark{
+  width:38px;height:38px;border-radius:12px;box-shadow:var(--raise);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:17px;color:var(--accent);
+}
+.msg-btn{
+  margin-left:auto;width:40px;height:40px;border-radius:50%;
+  box-shadow:var(--raise-sm);display:flex;align-items:center;justify-content:center;
+  color:var(--text2);position:relative;
+}
+.msg-btn:active{box-shadow:var(--sink-sm)}
+.msg-btn i{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.search-bar{
+  margin:2px 20px 14px;height:46px;border-radius:999px;box-shadow:var(--sink);
+  display:flex;align-items:center;gap:10px;padding:0 18px;
+}
+.search-bar input{flex:1;font-size:15px;color:var(--text)}
+.search-bar input::placeholder{color:var(--text2)}
+.search-bar svg{color:var(--text2);flex:none}
+.scan-btn{
+  width:30px;height:30px;border-radius:50%;box-shadow:var(--raise-sm);
+  display:flex;align-items:center;justify-content:center;color:var(--text2);flex:none;
+}
+.scan-btn:active{box-shadow:var(--sink-sm);color:var(--accent)}
+
+/* ---- 状态筛选 tab ---- */
+.tabs{
+  display:flex;gap:8px;padding:10px 20px 14px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none;padding:9px 18px;border-radius:999px;box-shadow:var(--raise-sm);
+  font-size:15px;color:var(--text2);display:flex;align-items:center;gap:7px;
+}
+.tab:active{box-shadow:var(--sink-sm)}
+.tab.on{box-shadow:var(--sink-sm);color:var(--accent);font-weight:700}
+.tab .n{font-size:13px;font-weight:600}
+.tab.on .n{color:#fff;background:var(--accent);border-radius:999px;padding:0 8px;line-height:20px}
+
+/* ---- 订单卡片 ---- */
+.list{padding:2px 20px 8px;display:flex;flex-direction:column;gap:22px}
+.ocard{border-radius:22px;box-shadow:var(--raise);padding:18px 18px 16px}
+.ocard-top{display:flex;align-items:center;gap:10px}
+.oid{font-size:13.5px;color:var(--text2);letter-spacing:.3px}
+.ostat{margin-left:auto;font-size:14px;font-weight:700;color:var(--accent)}
+.ostat.done{color:var(--text2)}
+.ostat.warn{color:var(--warn)}
+.ocard-body{
+  margin:14px 0;border-radius:14px;box-shadow:var(--sink-sm);padding:13px 15px;
+  display:flex;flex-direction:column;gap:7px;
+}
+.pline{display:flex;font-size:15px}
+.pline .p-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pline .p-qty{color:var(--text2);margin-left:10px;flex:none}
+.more-hint{font-size:13px;color:var(--text2)}
+.ocard-foot{display:flex;align-items:center}
+.opay{font-size:14px;color:var(--text2)}
+.opay b{font-size:19px;color:var(--text);margin-left:4px;letter-spacing:.3px}
+.obtns{margin-left:auto;display:flex;gap:12px}
+.obtn{
+  height:38px;padding:0 18px;border-radius:12px;box-shadow:var(--raise-sm);
+  font-size:14px;font-weight:600;color:var(--text2);
+  display:inline-flex;align-items:center;
+}
+.obtn:active{box-shadow:var(--sink-sm);color:var(--accent)}
+.obtn.primary{background:var(--accent);color:#fff}
+.obtn.primary:active{box-shadow:var(--sink);background:var(--accent-deep);color:#fff}
+.empty{
+  text-align:center;color:var(--text2);font-size:15px;padding:60px 0 30px;
+}
+
+/* ---- 底部导航 ---- */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:390px;background:var(--surface);
+  border-radius:24px 24px 0 0;box-shadow:0 -6px 16px rgba(182,189,212,.5);
+  display:flex;padding:12px 8px 20px;z-index:10;
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-size:12.5px;color:var(--text2);border-radius:14px;padding:6px 0 2px;
+}
+.nav-item .ic{
+  width:46px;height:30px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--ease);
+}
+.nav-item.on{color:var(--accent);font-weight:600}
+.nav-item.on .ic{box-shadow:var(--sink-sm)}
+.nav-item:active .ic{box-shadow:var(--sink-sm)}
+</style>
+</head>
+<body>
+
+<header class="app-head">
+  <div class="head-mark">枢</div>
+  <h1>我的订单</h1>
+  <button class="msg-btn" aria-label="消息">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+    <i></i>
+  </button>
+</header>
+
+<label class="search-bar">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+  <input type="text" id="searchInput" placeholder="搜索订单号 / 商品名称">
+  <button class="scan-btn" aria-label="扫一扫">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V4h4M17 4h4v4M21 17v4h-4M7 21H3v-4M3 12h18"/></svg>
+  </button>
+</label>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-st="all">全部 <span class="n">26</span></button>
+  <button class="tab" data-st="unpaid">待付款 <span class="n">3</span></button>
+  <button class="tab" data-st="toship">待发货 <span class="n">8</span></button>
+  <button class="tab" data-st="shipping">配送中 <span class="n">6</span></button>
+  <button class="tab" data-st="done">已完成 <span class="n">18</span></button>
+  <button class="tab" data-st="after">售后 <span class="n">1</span></button>
+</nav>
+
+<main class="list" id="list"></main>
+
+<nav class="bottom-nav">
+  <button class="nav-item">
+    <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>
+    首页
+  </button>
+  <button class="nav-item on">
+    <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+    订单
+  </button>
+  <button class="nav-item">
+    <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+    消息
+  </button>
+  <button class="nav-item">
+    <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+    我的
+  </button>
+</nav>
+
+<script>
+const ORDERS=[
+  {id:"CH20261026-008214",st:"done",stText:"已完成",pay:"支付宝",time:"今天 14:32",
+   items:[["无线降噪耳机 Pro（曜石黑）","×1"]],amt:"1,299.00",btns:[["查看详情",""]]},
+  {id:"CH20261026-008213",st:"toship",stText:"待发货",pay:"微信支付",time:"今天 14:28",
+   items:[["北欧简约陶瓷马克杯","×2"]],amt:"86.00",btns:[["催发货",""],["查看详情",""]]},
+  {id:"CH20261026-008212",st:"shipping",stText:"配送中",pay:"云闪付",time:"今天 13:51",
+   items:[["智能体脂秤 S2","×1"]],amt:"199.00",btns:[["查看物流","primary"],["查看详情",""]]},
+  {id:"CH20261026-008211",st:"toship",stText:"待发货",pay:"支付宝",time:"今天 13:07",
+   items:[["人体工学椅 · 升级款","×1"]],amt:"1,899.00",btns:[["查看详情",""]]},
+  {id:"CH20261026-008210",st:"unpaid",stText:"待付款",pay:"待支付",time:"今天 12:40",
+   items:[["65W 氮化镓充电器","×3"]],amt:"444.00",btns:[["去支付","primary"],["取消订单",""]]},
+  {id:"CH20261026-008209",st:"after",stText:"售后中",pay:"微信支付",time:"今天 11:58",
+   items:[["婴儿安抚睡袋 · 四季款","×1"]],amt:"328.00",btns:[["售后进度","primary"],["查看详情",""]]},
+  {id:"CH20261026-008207",st:"shipping",stText:"配送中",pay:"支付宝",time:"今天 10:47",
+   items:[["电动牙刷 T5 礼盒","×2"],["替换刷头 4 支装","×1"]],amt:"686.00",btns:[["查看物流","primary"],["查看详情",""]]},
+  {id:"CH20261026-008206",st:"done",stText:"已完成",pay:"微信支付",time:"今天 09:21",
+   items:[["全钢保温杯 500ml","×1"],["杯刷套装","×1"]],amt:"152.00",btns:[["评价","primary"],["再次购买",""]]},
+  {id:"CH20261026-008205",st:"unpaid",stText:"待付款",pay:"待支付",time:"今天 08:55",
+   items:[["桌面升降支架 · 白色","×1"]],amt:"399.00",btns:[["去支付","primary"],["取消订单",""]]},
+];
+const list=document.getElementById("list");
+let curSt="all",kw="";
+const STATUSES={all:"all",unpaid:"unpaid",toship:"toship",shipping:"shipping",done:"done",after:"after"};
+function render(){
+  const rows=ORDERS.filter(o=>(curSt==="all"||STATUSES[o.st]===curSt)&&
+    (!kw||o.id.toLowerCase().includes(kw)||o.items.some(i=>i[0].toLowerCase().includes(kw))));
+  if(!rows.length){list.innerHTML='<div class="empty">没有符合条件的订单，换个筛选试试～</div>';return;}
+  list.innerHTML=rows.map(o=>`
+    <article class="ocard">
+      <div class="ocard-top">
+        <span class="oid">订单号 ${o.id}</span>
+        <span class="ostat ${o.st==="done"?"done":o.st==="after"?"warn":""}">${o.stText}</span>
+      </div>
+      <div class="ocard-body">
+        ${o.items.map(i=>`<div class="pline"><span class="p-name">${i[0]}</span><span class="p-qty">${i[1]}</span></div>`).join("")}
+        ${o.items.length>1?`<span class="more-hint">共 ${o.items.reduce((s,i)=>s+ +i[1].replace("×",""),0)} 件商品</span>`:""}
+      </div>
+      <div class="ocard-foot">
+        <span class="opay">${o.time} · ${o.pay}<b>¥${o.amt}</b></span>
+        <span class="obtns">${o.btns.map(b=>`<button class="obtn ${b[1]}">${b[0]}</button>`).join("")}</span>
+      </div>
+    </article>`).join("");
+}
+document.getElementById("tabs").addEventListener("click",e=>{
+  const t=e.target.closest(".tab");if(!t)return;
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  t.classList.add("on");curSt=t.dataset.st;render();
+});
+document.getElementById("searchInput").addEventListener("input",e=>{kw=e.target.value.trim().toLowerCase();render();});
+render();
+</script>
+</body>
+</html>

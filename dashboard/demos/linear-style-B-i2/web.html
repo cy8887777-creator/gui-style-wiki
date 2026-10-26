@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<meta name="color-scheme" content="dark">
+<title>云枢 CloudHub · 订单总览</title>
+<style>
+:root{
+  --bg:#08090A; --p1:#0D0E11; --p2:#101116; --p3:#16171C;
+  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --t1:#F7F8F8; --t2:#B4B8BF; --t3:#8A8F98; --t4:#62666D; --t5:#4E5257;
+  --acc:#5E6AD2; --acc-hi:#6E79DB; --acc-soft:rgba(94,106,210,.16);
+  --grn:#4CB782; --org:#F2994A; --red:#EB5757; --blu:#4EA7FC;
+  --r:6px;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{color:var(--t1);font:13px/1.5 Inter,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;min-width:1440px}
+::selection{background:rgba(94,106,210,.45)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:5px;border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+a{color:inherit;text-decoration:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(1100px 460px at 50% -180px,rgba(94,106,210,.20),transparent 70%),
+             radial-gradient(820px 380px at 86% -160px,rgba(94,106,210,.09),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+#app{position:relative;z-index:1}
+
+/* ── 顶部导航 ─────────────────────────── */
+.topbar{height:48px;display:flex;align-items:center;gap:4px;padding:0 16px;position:sticky;top:0;z-index:40;
+  background:rgba(11,12,15,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;padding:4px 10px 4px 4px;margin-right:8px}
+.brand b{font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.brand span{color:var(--t4);font-size:12px;font-weight:400;margin-left:1px}
+.tnav{display:flex;gap:2px}
+.tnav a{padding:5px 11px;border-radius:var(--r);color:var(--t3);font-size:13px;transition:background .15s,color .15s}
+.tnav a:hover{background:rgba(255,255,255,.045);color:var(--t2)}
+.tnav a.on{background:rgba(255,255,255,.07);color:var(--t1)}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.sync{font-family:var(--mono);font-size:11px;color:var(--t5)}
+.searchpill{display:flex;align-items:center;gap:8px;width:250px;height:28px;padding:0 6px 0 9px;border:1px solid var(--line);
+  border-radius:var(--r);background:rgba(255,255,255,.03);color:var(--t4);font-size:12.5px;transition:border-color .15s,background .15s}
+.searchpill:hover{border-color:var(--line2);background:rgba(255,255,255,.045);color:var(--t3)}
+.searchpill svg{flex:none}
+.searchpill em{font-style:normal;flex:1}
+kbd{font-family:var(--mono);font-size:10.5px;color:var(--t3);background:rgba(255,255,255,.045);border:1px solid var(--line2);
+  border-radius:4px;padding:1px 5px;line-height:1.5;white-space:nowrap}
+.iconbtn{position:relative;width:28px;height:28px;display:grid;place-items:center;border-radius:var(--r);color:var(--t3);
+  border:1px solid transparent;transition:background .15s,color .15s}
+.iconbtn:hover{background:rgba(255,255,255,.05);color:var(--t1)}
+.iconbtn .pip{position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #0b0c0f}
+.avatar{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:600;color:#fff;
+  background:linear-gradient(135deg,#6E79DB,#4F58BC);border:1px solid rgba(255,255,255,.14)}
+
+/* ── 三栏骨架 ─────────────────────────── */
+.shell{display:flex;min-height:calc(100vh - 48px)}
+.side{width:212px;flex:none;border-right:1px solid var(--line);padding:12px 8px 16px;display:flex;flex-direction:column;gap:2px}
+.sgroup{font-size:11px;color:var(--t4);padding:14px 8px 5px}
+.sitem{display:flex;align-items:center;gap:9px;padding:5px 8px;border-radius:var(--r);color:var(--t3);font-size:13px;
+  transition:background .15s,color .15s}
+.sitem svg{flex:none;opacity:.85}
+.sitem:hover{background:rgba(255,255,255,.04);color:var(--t2)}
+.sitem.on{background:rgba(255,255,255,.065);color:var(--t1)}
+.sitem.on svg{color:var(--acc-hi);opacity:1}
+.badge{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--red);background:rgba(235,87,87,.12);
+  border-radius:999px;padding:0 6px;line-height:16px}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:10px 8px 2px;display:flex;align-items:center;gap:9px}
+.side-foot .who{line-height:1.3}
+.side-foot .who b{display:block;font-size:12.5px;font-weight:500;color:var(--t2)}
+.side-foot .who span{font-size:11px;color:var(--t5)}
+.side-foot svg{margin-left:auto;color:var(--t4)}
+
+main{flex:1;min-width:0;padding:18px 24px 48px}
+
+/* ── 页头 ────────────────────────────── */
+.phead{display:flex;align-items:flex-end;gap:16px}
+.crumb{font-size:12px;color:var(--t4);margin-bottom:5px}
+.crumb i{font-style:normal;margin:0 5px;color:var(--t5)}
+h1{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.hmeta{font-size:12px;color:var(--t4);margin-left:2px;font-family:var(--mono);letter-spacing:0}
+.phead .acts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.seg{display:flex;padding:2px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.03);gap:2px}
+.seg button{padding:3px 10px;border-radius:5px;font-size:12px;color:var(--t3);transition:background .15s,color .15s}
+.seg button:hover{color:var(--t2)}
+.seg button.on{background:rgba(255,255,255,.08);color:var(--t1)}
+.btn{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border-radius:var(--r);font-size:12.5px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.035);color:var(--t2);transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:rgba(255,255,255,.07);color:var(--t1)}
+.btn.pri{background:var(--acc);border-color:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.pri:hover{background:var(--acc-hi)}
+
+/* ── 指标卡 ──────────────────────────── */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 42%),var(--p1);
+  border:1px solid var(--line);border-radius:var(--r)}
+.kpi{padding:13px 16px 12px}
+.kpi .lb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3)}
+.kpi .lb svg{color:var(--t5)}
+.kpi .v{margin-top:7px;font-family:var(--mono);font-size:24px;font-weight:500;letter-spacing:-.02em}
+.kpi .v small{font-size:13px;color:var(--t4);font-weight:400;margin-left:3px}
+.kpi .ft{margin-top:8px;display:flex;align-items:center;gap:7px;font-size:12px}
+.dlt{display:inline-flex;align-items:center;gap:4px}
+.dlt.up{color:var(--grn)}.dlt.dn{color:var(--red)}
+.dlt svg{flex:none}
+.kpi .ft span{color:var(--t5)}
+.kpi .ft .spark{margin-left:auto}
+
+/* ── 趋势图 ──────────────────────────── */
+.chart-card{margin-top:12px}
+.chead{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chead h2{font-size:13px;font-weight:600}
+.legend{margin-left:auto;display:flex;gap:16px;font-size:12px;color:var(--t3);align-items:center}
+.legend .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.chart-wrap{position:relative;padding:10px 16px 14px}
+#trend{display:block;cursor:crosshair}
+#trend text{fill:#565A61;font:10px var(--mono)}
+.tip{position:absolute;display:none;z-index:5;pointer-events:none;min-width:158px;padding:8px 10px;border-radius:var(--r);
+  background:rgba(20,21,26,.96);border:1px solid var(--line2);font-size:12px;color:var(--t2);
+  box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.tip b{display:block;font-size:11px;color:var(--t3);font-family:var(--mono);font-weight:500;margin-bottom:5px}
+.tip .row{display:flex;align-items:center;gap:6px;line-height:1.8}
+.tip .row i{font-style:normal;margin-left:auto;font-family:var(--mono);color:var(--t1)}
+.tip .d{width:6px;height:6px;border-radius:50%;flex:none}
+
+/* ── 表格 ────────────────────────────── */
+.tbl-card{margin-top:12px}
+.tchead{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tchead h2{font-size:13px;font-weight:600}
+.tchead a{margin-left:auto;font-size:12px;color:var(--t3);display:inline-flex;align-items:center;gap:3px;transition:color .15s}
+.tchead a:hover{color:var(--acc-hi)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:500;color:var(--t4);text-align:left;padding:8px 16px;border-bottom:1px solid var(--line);letter-spacing:.03em}
+td{padding:8px 16px;border-bottom:1px solid var(--line);color:var(--t2);font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(255,255,255,.022)}
+.oid{font-family:var(--mono);font-size:12px;color:#8B93E8}
+.oid:hover{text-decoration:underline;cursor:pointer}
+.cust b{display:block;font-weight:400;color:var(--t2);font-size:12.5px}
+.cust span{font-size:11px;color:var(--t5);font-family:var(--mono)}
+.amt{font-family:var(--mono);text-align:right;color:var(--t1)}
+.amt small{color:var(--t4);font-size:11px;margin-right:2px}
+th.r,td.r{text-align:right}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}
+.st .d{width:6px;height:6px;border-radius:50%;flex:none}
+.st.ok .d{background:var(--grn)}.st.ok{color:var(--t2)}
+.st.run .d{background:var(--blu)}.st.run{color:var(--t2)}
+.st.pay .d{background:var(--org)}.st.pay{color:var(--t2)}
+.st.ref .d{background:var(--t4)}.st.ref{color:var(--t3)}
+.st.err .d{background:var(--red)}.st.err{color:var(--t2)}
+.mono{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.dim{color:var(--t5);font-size:12px}
+.tfoot{display:flex;align-items:center;padding:10px 16px;font-size:12px;color:var(--t4)}
+.pager{margin-left:auto;display:flex;gap:4px;align-items:center}
+.pager button{min-width:24px;height:24px;border-radius:5px;border:1px solid transparent;color:var(--t3);font-size:12px;
+  font-family:var(--mono);transition:background .15s,color .15s}
+.pager button:hover{background:rgba(255,255,255,.05);color:var(--t1)}
+.pager button.on{background:rgba(94,106,210,.18);border-color:rgba(94,106,210,.35);color:#B9BFEF}
+.pager button:disabled{opacity:.35;cursor:default;background:none}
+
+/* ── ⌘K 命令面板 ─────────────────────── */
+.pal{position:fixed;inset:0;z-index:100;display:none;background:rgba(4,4,6,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.pal.open{display:block;animation:fade .15s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.pal-box{width:560px;margin:16vh auto 0;background:rgba(17,18,23,.97);border:1px solid var(--line2);border-radius:8px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.03),0 16px 48px rgba(0,0,0,.45);animation:pop .15s ease;overflow:hidden}
+@keyframes pop{from{opacity:0;transform:translateY(4px) scale(.99)}to{opacity:1;transform:none}}
+.pal-in{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--t4)}
+.pal-in input{flex:1;background:none;border:none;outline:none;color:var(--t1);font:14px Inter,-apple-system,"PingFang SC",sans-serif}
+.pal-in input::placeholder{color:var(--t5)}
+.pal-list{max-height:328px;overflow:auto;padding:6px}
+.pgroup{font-size:11px;color:var(--t4);padding:8px 10px 4px}
+.cmd{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:var(--r);color:var(--t2);font-size:13px;cursor:pointer;transition:background .12s}
+.cmd svg{color:var(--t4)}
+.cmd:hover{background:rgba(255,255,255,.055);color:var(--t1)}
+.cmd .keys{margin-left:auto;display:flex;gap:3px}
+.none{padding:22px;text-align:center;color:var(--t5);font-size:12.5px;display:none}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <a class="brand" href="#">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6E79DB"/><stop offset="1" stop-color="#4F58BC"/>
+        </linearGradient></defs>
+        <rect width="18" height="18" rx="4.5" fill="url(#lg)"/>
+        <path d="M4.2 10.6 9.6 4.6h2.9L6.4 11.9z" fill="#fff" opacity=".95"/>
+        <path d="M8.1 12.6l3.5-3.9h2.6l-4.4 4.9z" fill="#fff" opacity=".65"/>
+      </svg>
+      <b>云枢</b><span>CloudHub</span>
+    </a>
+    <nav class="tnav">
+      <a href="#">工作台</a><a href="#" class="on">订单</a><a href="#">商品</a><a href="#">履约</a><a href="#">报表</a><a href="#">设置</a>
+    </nav>
+    <div class="tb-right">
+      <span class="sync">数据同步 · 3 分钟前</span>
+      <button class="searchpill" id="openPal">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4"/><path d="m13 13-3.2-3.2"/></svg>
+        <em>搜索订单、客户、商品…</em>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="iconbtn" title="通知">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2a4 4 0 0 0-4 4V9l-1.1 2h10.2L12 9V6.2a4 4 0 0 0-4-4z"/><path d="M6.7 12.8a1.35 1.35 0 0 0 2.6 0"/></svg>
+        <span class="pip"></span>
+      </button>
+      <span class="avatar">沈</span>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- 侧边菜单 -->
+    <aside class="side">
+      <div class="sgroup">订单中心</div>
+      <a class="sitem on" href="#">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 4.5h10M3 8h10M3 11.5h6"/></svg>订单列表</a>
+      <a class="sitem" href="#">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.6 14 13H2z"/><path d="M8 6.8v2.9M8 11.5h.01"/></svg>异常订单<i class="badge">17</i></a>
+      <a class="sitem" href="#">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4"/><path d="M4.4 1.9v2.9h2.9"/></svg>退款售后</a>
+      <a class="sitem" href="#">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="4.4" width="7.8" height="5.8" rx="1"/><path d="M9.4 6.4h2.9l1.7 2v1.8h-4.6"/><circle cx="4.9" cy="11.9" r="1.25"/><circle cx="11.4" cy="11.9" r="1.25"/></svg>履约任务</a>
+      <div class="sgroup">商品与库存</div>
+      <a class="sitem" href="#">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>商品类目</a>
+      <a class="sitem" href="#">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 1.9 14 5v6l-6 3.1L2 11V5z"/><path d="M2 5l6 3 6-3M8 8v6"/></svg>库存快照</a>
+      <div class="sgroup">数据分析</div>
+      <a class="sitem" href="#">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 13.5h11M4.5 11.5v-3.6M8 11.5V4.6M11.5 11.5V7"/></svg>经营概览</a>
+      <a class="sitem" href="#">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5h7.5L13 5v8.5H3z"/><path d="M5.5 7.5h5M5.5 10h3.2"/></svg>报表中心</a>
+      <div class="sgroup">系统</div>
+      <a class="sitem" href="#">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.7 3.7 5 5M11 11l1.3 1.3M12.3 3.7 11 5M5 11l-1.3 1.3"/></svg>渠道设置</a>
+      <a class="sitem" href="#">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5A2 2 0 0 1 4.5 3.5h7a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2z"/><path d="M4.8 6.5h.01M8 6.5h.01M11.2 6.5h.01M4.8 9.5h.01M8 9.5h.01M11.2 9.5h.01"/></svg>通知偏好</a>
+      <div class="side-foot">
+        <span class="avatar">沈</span>
+        <div class="who"><b>沈知远</b><span>华东运营中心</span></div>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3.5 4.5 4.5L5 12.5"/></svg>
+      </div>
+    </aside>
+
+    <!-- 主区 -->
+    <main>
+      <div class="phead">
+        <div>
+          <div class="crumb">工作台<i>/</i>订单</div>
+          <h1>订单总览 <span class="hmeta">2026-10-26 周一</span></h1>
+        </div>
+        <div class="acts">
+          <div class="seg" id="rseg">
+            <button class="on" data-r="30">近 30 天</button>
+            <button data-r="7">近 7 天</button>
+          </div>
+          <button class="btn">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7M5 7l3 3 3-3M3 12.5h10"/></svg>导出 CSV<kbd>E</kbd>
+          </button>
+          <button class="btn pri">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>新建订单
+          </button>
+        </div>
+      </div>
+
+      <!-- 四指标卡 -->
+      <section class="kpis">
+        <div class="card kpi">
+          <div class="lb">今日订单
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.4v3.4M8 5.2h.01"/></svg></div>
+          <div class="v">3,284</div>
+          <div class="ft">
+            <span class="dlt up"><svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><path d="M5 1.5 8.6 7H1.4z"/></svg>+12.4%</span>
+            <span>较昨日</span>
+            <svg class="spark" width="64" height="26" viewBox="0 0 64 26"><polyline points="1,19 12,17 23,18 34,13 45,14 56,8 63,5" fill="none" stroke="#5E6AD2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63" cy="5" r="2" fill="#5E6AD2"/></svg>
+          </div>
+        </div>
+        <div class="card kpi">
+          <div class="lb">支付 GMV
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.4v3.4M8 5.2h.01"/></svg></div>
+          <div class="v">¥1,842,560</div>
+          <div class="ft">
+            <span class="dlt up"><svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><path d="M5 1.5 8.6 7H1.4z"/></svg>+8.2%</span>
+            <span>较昨日</span>
+            <svg class="spark" width="64" height="26" viewBox="0 0 64 26"><polyline points="1,20 12,16 23,18 34,12 45,13 56,9 63,6" fill="none" stroke="#5E6AD2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63" cy="6" r="2" fill="#5E6AD2"/></svg>
+          </div>
+        </div>
+        <div class="card kpi">
+          <div class="lb">平均履约时长
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.4v3.4M8 5.2h.01"/></svg></div>
+          <div class="v">2.4<small>小时</small></div>
+          <div class="ft">
+            <span class="dlt up"><svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><path d="M5 8.5 1.4 3h7.2z"/></svg>-0.3h</span>
+            <span>越短越好</span>
+            <svg class="spark" width="64" height="26" viewBox="0 0 64 26"><polyline points="1,6 12,9 23,8 34,12 45,14 56,16 63,17" fill="none" stroke="#4CB782" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63" cy="17" r="2" fill="#4CB782"/></svg>
+          </div>
+        </div>
+        <div class="card kpi">
+          <div class="lb">异常订单
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 7.4v3.4M8 5.2h.01"/></svg></div>
+          <div class="v" style="color:#F0F1F4">17</div>
+          <div class="ft">
+            <span class="dlt dn"><svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><path d="M5 8.5 1.4 3h7.2z"/></svg>+5</span>
+            <span>待人工介入</span>
+            <svg class="spark" width="64" height="26" viewBox="0 0 64 26"><polyline points="1,21 12,18 23,19 34,15 45,17 56,10 63,7" fill="none" stroke="#EB5757" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63" cy="7" r="2" fill="#EB5757"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 订单趋势 -->
+      <section class="card chart-card">
+        <div class="chead">
+          <h2>订单趋势</h2>
+          <div class="legend">
+            <span><span class="dot" style="background:#5E6AD2"></span>订单量</span>
+            <span><span class="dot" style="background:rgba(138,143,152,.8)"></span>支付 GMV（万元）</span>
+          </div>
+        </div>
+        <div class="chart-wrap" id="wrap">
+          <svg id="trend" height="240"></svg>
+          <div class="tip" id="tip"></div>
+        </div>
+      </section>
+
+      <!-- 最近订单 -->
+      <section class="card tbl-card">
+        <div class="tchead">
+          <h2>最近订单</h2>
+          <a href="#">查看全部<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 3.5 4.5 4.5-4.5 4.5"/></svg></a>
+        </div>
+        <table>
+          <thead><tr>
+            <th>订单号</th><th>客户</th><th>商品</th><th class="r">金额</th><th>支付方式</th><th>状态</th><th>履约时长</th><th>下单时间</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="oid">CH20261026-0821</td><td class="cust"><b>杭州明澈科技有限公司</b><span>联系人 王砚 138****2041</span></td><td>云枢企业版 · 年费</td><td class="amt"><small>¥</small>12,800.00</td><td>对公转账</td><td><span class="st ok"><span class="d"></span>已完成</span></td><td class="mono">1.2h</td><td class="dim">10-26 14:32</td></tr>
+            <tr><td class="oid">CH20261026-0817</td><td class="cust"><b>上海临舟贸易有限公司</b><span>联系人 陆一舟 159****8830</span></td><td>智能网关 Pro × 3</td><td class="amt"><small>¥</small>3,897.00</td><td>支付宝</td><td><span class="st run"><span class="d"></span>履约中</span></td><td class="mono">0.6h</td><td class="dim">10-26 13:47</td></tr>
+            <tr><td class="oid">CH20261026-0812</td><td class="cust"><b>深圳市澜湾电子</b><span>联系人 高澜 137****6612</span></td><td>无线会议音箱 S2</td><td class="amt"><small>¥</small>1,299.00</td><td>微信支付</td><td><span class="st ok"><span class="d"></span>已完成</span></td><td class="mono">2.1h</td><td class="dim">10-26 13:05</td></tr>
+            <tr><td class="oid">CH20261026-0806</td><td class="cust"><b>北京九合智联</b><span>联系人 韩澈 186****5577</span></td><td>边缘计算盒子 E1 × 2</td><td class="amt"><small>¥</small>5,598.00</td><td>对公转账</td><td><span class="st pay"><span class="d"></span>待支付</span></td><td class="mono">—</td><td class="dim">10-26 11:58</td></tr>
+            <tr><td class="oid">CH20261026-0799</td><td class="cust"><b>广州云澈信息技术</b><span>联系人 麦云 150****3394</span></td><td>云枢企业版 · 年费</td><td class="amt"><small>¥</small>12,800.00</td><td>对公转账</td><td><span class="st ok"><span class="d"></span>已完成</span></td><td class="mono">1.8h</td><td class="dim">10-26 11:12</td></tr>
+            <tr><td class="oid">CH20261026-0793</td><td class="cust"><b>成都星野软件</b><span>联系人 何星 189****0126</span></td><td>数据大屏授权</td><td class="amt"><small>¥</small>6,400.00</td><td>微信支付</td><td><span class="st ref"><span class="d"></span>已退款</span></td><td class="mono">3.4h</td><td class="dim">10-26 10:40</td></tr>
+            <tr><td class="oid">CH20261026-0788</td><td class="cust"><b>南京砚台网络</b><span>联系人 许砚 152****7745</span></td><td>智能网关 Pro</td><td class="amt"><small>¥</small>1,299.00</td><td>支付宝</td><td><span class="st run"><span class="d"></span>履约中</span></td><td class="mono">0.9h</td><td class="dim">10-26 10:03</td></tr>
+            <tr><td class="oid">CH20261025-0776</td><td class="cust"><b>苏州共济医疗器械</b><span>联系人 秦济 131****9028</span></td><td>云枢企业版 · 年费 × 2</td><td class="amt"><small>¥</small>25,600.00</td><td>对公转账</td><td><span class="st ok"><span class="d"></span>已完成</span></td><td class="mono">2.6h</td><td class="dim">10-25 18:21</td></tr>
+            <tr><td class="oid">CH20261025-0771</td><td class="cust"><b>武汉青崖科技</b><span>联系人 白青 177****4460</span></td><td>无线会议音箱 S2 × 4</td><td class="amt"><small>¥</small>5,196.00</td><td>微信支付</td><td><span class="st err"><span class="d"></span>异常</span></td><td class="mono">—</td><td class="dim">10-25 17:44</td></tr>
+            <tr><td class="oid">CH20261025-0765</td><td class="cust"><b>厦门潮汐传媒</b><span>联系人 苏潮 135****2287</span></td><td>边缘计算盒子 E1</td><td class="amt"><small>¥</small>2,799.00</td><td>支付宝</td><td><span class="st ok"><span class="d"></span>已完成</span></td><td class="mono">1.5h</td><td class="dim">10-25 16:30</td></tr>
+          </tbody>
+        </table>
+        <div class="tfoot">
+          共 3,284 条 · 每页 10 条
+          <div class="pager">
+            <button disabled>‹</button><button class="on">1</button><button>2</button><button>3</button><button>…</button><button>329</button><button>›</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ⌘K 命令面板 -->
+<div class="pal" id="pal">
+  <div class="pal-box">
+    <div class="pal-in">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4"/><path d="m13 13-3.2-3.2"/></svg>
+      <input id="pin" placeholder="输入命令或搜索…" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="pal-list" id="plist">
+      <div class="pgroup">建议操作</div>
+      <div class="cmd" data-k="新建订单 创建 n"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>新建订单<span class="keys"><kbd>N</kbd></span></div>
+      <div class="cmd" data-k="导出报表 csv e"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7M5 7l3 3 3-3M3 12.5h10"/></svg>导出当前报表<span class="keys"><kbd>E</kbd></span></div>
+      <div class="pgroup">跳转</div>
+      <div class="cmd" data-k="订单列表 跳转 g o"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 4.5h10M3 8h10M3 11.5h6"/></svg>订单列表<span class="keys"><kbd>G</kbd><kbd>O</kbd></span></div>
+      <div class="cmd" data-k="异常订单 跳转"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.6 14 13H2z"/><path d="M8 6.8v2.9M8 11.5h.01"/></svg>异常订单（17）<span class="keys"><kbd>G</kbd><kbd>X</kbd></span></div>
+      <div class="cmd" data-k="经营概览 跳转"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 13.5h11M4.5 11.5v-3.6M8 11.5V4.6M11.5 11.5V7"/></svg>经营概览<span class="keys"><kbd>G</kbd><kbd>D</kbd></span></div>
+      <div class="pgroup">筛选</div>
+      <div class="cmd" data-k="筛选 待支付"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h11L9 8.8v4.2l-2-1.2V8.8z"/></svg>筛选：待支付订单<span class="keys"><kbd>F</kbd><kbd>P</kbd></span></div>
+      <div class="cmd" data-k="筛选 异常"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h11L9 8.8v4.2l-2-1.2V8.8z"/></svg>筛选：异常订单<span class="keys"><kbd>F</kbd><kbd>X</kbd></span></div>
+      <div class="none" id="pnone">没有匹配的命令</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── 订单趋势图（运行时按容器像素构建，保证发丝线清晰）── */
+var VOL=[2140,1980,2210,2050,2320,2480,2310,2190,2380,2520,2410,2260,2450,2610,2780,2650,2520,2700,2840,2760,2620,2790,2950,3080,2920,2810,2980,3120,3240,3284];
+var GMV=[98,86,102,95,110,118,109,104,115,124,119,108,121,132,141,133,127,138,147,142,133,143,152,161,150,142,156,166,174,184];
+var D0=new Date(2026,8,27);/* 09-27 起 30 天 */
+function dLabel(i){var d=new Date(D0);d.setDate(d.getDate()+i);
+  return ('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function fmt(n){return n.toLocaleString('zh-CN');}
+var svg=document.getElementById('trend'),tip=document.getElementById('tip'),wrap=document.getElementById('wrap');
+var geo=null,range=30;
+function build(){
+  var n=range,off=VOL.length-n;
+  var vol=VOL.slice(off),gmv=GMV.slice(off);
+  var W=wrap.clientWidth-32,H=240,L=46,R=14,T=16,B=26,iw=W-L-R,ih=H-T-B;
+  var vmin=1800,vmax=3400;
+  function y(v){return T+ih-(v-vmin)/(vmax-vmin)*ih;}
+  function x(i){return L+i*iw/(n-1);}
+  var gmin=Math.min.apply(null,gmv),gmax=Math.max.apply(null,gmv),g0=gmin-4,g1=gmax+4;
+  function gy(v){return T+ih-(v-g0)/(g1-g0)*ih;}
+  var s='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">'
+       +'<stop offset="0" stop-color="rgba(94,106,210,.20)"/><stop offset="1" stop-color="rgba(94,106,210,0)"/></linearGradient></defs>';
+  [2000,2500,3000].forEach(function(t){var yy=y(t);
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="rgba(255,255,255,.06)"/>'
+      +'<text x="'+(L-8)+'" y="'+(yy+3)+'" text-anchor="end">'+(t/1000).toFixed(1)+'k</text>';});
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T+ih)+'" y2="'+(T+ih)+'" stroke="rgba(255,255,255,.10)"/>';
+  var step=Math.max(1,Math.ceil(n/6));
+  for(var i=0;i<n;i+=step){s+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle">'+dLabel(off+i)+'</text>';}
+  var pts=vol.map(function(v,i){return x(i).toFixed(1)+','+y(v).toFixed(1);});
+  var gpts=gmv.map(function(v,i){return x(i).toFixed(1)+','+gy(v).toFixed(1);});
+  s+='<path d="M'+pts.join(' L')+' L'+x(n-1).toFixed(1)+','+(T+ih)+' L'+x(0).toFixed(1)+','+(T+ih)+' Z" fill="url(#ag)"/>';
+  s+='<polyline points="'+gpts.join(' ')+'" fill="none" stroke="rgba(138,143,152,.55)" stroke-width="1.2"/>';
+  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#5E6AD2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<line id="hl" y1="'+T+'" y2="'+(T+ih)+'" stroke="rgba(255,255,255,.14)" opacity="0"/>'
+    +'<circle id="h2" r="3.2" fill="#08090A" stroke="#8A8F98" stroke-width="1.6" opacity="0"/>'
+    +'<circle id="h1" r="3.2" fill="#08090A" stroke="#5E6AD2" stroke-width="1.6" opacity="0"/>'
+    +'<rect id="ov" x="'+L+'" y="'+T+'" width="'+iw+'" height="'+ih+'" fill="transparent"/>';
+  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.innerHTML=s;
+  geo={x:x,y:y,gy:gy,n:n,vol:vol,gmv:gmv,off:off,L:L,iw:iw};
+}
+svg.addEventListener('mousemove',function(e){
+  if(!geo)return;
+  var r=svg.getBoundingClientRect();
+  var i=Math.round((e.clientX-r.left-geo.L)/(geo.iw/(geo.n-1)));
+  i=Math.max(0,Math.min(geo.n-1,i));
+  var px=geo.x(i);
+  var hl=document.getElementById('hl'),h1=document.getElementById('h1'),h2=document.getElementById('h2');
+  hl.setAttribute('x1',px);hl.setAttribute('x2',px);hl.setAttribute('opacity','1');
+  h1.setAttribute('cx',px);h1.setAttribute('cy',geo.y(geo.vol[i]));h1.setAttribute('opacity','1');
+  h2.setAttribute('cx',px);h2.setAttribute('cy',geo.gy(geo.gmv[i]));h2.setAttribute('opacity','1');
+  tip.innerHTML='<b>'+dLabel(geo.off+i)+'</b>'
+    +'<div class="row"><span class="d" style="background:#5E6AD2"></span>订单量<i>'+fmt(geo.vol[i])+' 单</i></div>'
+    +'<div class="row"><span class="d" style="background:#8A8F98"></span>支付 GMV<i>¥'+geo.gmv[i].toFixed(1)+' 万</i></div>';
+  tip.style.display='block';
+  var wr=wrap.getBoundingClientRect();
+  var lx=e.clientX-wr.left+14;
+  if(lx+tip.offsetWidth>wr.width-8)lx=e.clientX-wr.left-tip.offsetWidth-14;
+  tip.style.left=lx+'px';tip.style.top='14px';
+});
+svg.addEventListener('mouseleave',function(){
+  tip.style.display='none';
+  ['hl','h1','h2'].forEach(function(id){var el=document.getElementById(id);if(el)el.setAttribute('opacity','0');});
+});
+document.getElementById('rseg').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  this.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+  b.classList.add('on');range=+b.dataset.r;build();
+});
+window.addEventListener('resize',build);
+build();
+
+/* ── ⌘K 命令面板 ── */
+var pal=document.getElementById('pal'),pin=document.getElementById('pin');
+function openPal(){pal.classList.add('open');pin.value='';filterCmd('');setTimeout(function(){pin.focus();},0);}
+function closePal(){pal.classList.remove('open');}
+function filterCmd(q){
+  q=q.trim().toLowerCase();var hit=0;
+  document.querySelectorAll('#plist .cmd').forEach(function(c){
+    var ok=!q||c.dataset.k.toLowerCase().indexOf(q)>-1||c.textContent.toLowerCase().indexOf(q)>-1;
+    c.style.display=ok?'':'none';if(ok)hit++;
+  });
+  document.querySelectorAll('#plist .pgroup').forEach(function(g){
+    var any=false,el=g.nextElementSibling;
+    while(el&&!el.classList.contains('pgroup')){if(el.classList.contains('cmd')&&el.style.display!=='none')any=true;el=el.nextElementSibling;}
+    g.style.display=any?'':'none';
+  });
+  document.getElementById('pnone').style.display=hit?'none':'block';
+}
+document.getElementById('openPal').addEventListener('click',openPal);
+pal.addEventListener('click',function(e){if(e.target===pal)closePal();});
+pin.addEventListener('input',function(){filterCmd(pin.value);});
+document.addEventListener('keydown',function(e){
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.contains('open')?closePal():openPal();}
+  else if(e.key==='Escape'){closePal();}
+});
+document.querySelectorAll('#plist .cmd').forEach(function(c){c.addEventListener('click',closePal);});
+</script>
+</body>
+</html>

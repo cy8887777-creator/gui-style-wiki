@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>番茄专注 — 专注计时工具</title>
+<style>
+/* ============================================================
+   FLAT DESIGN — 扁平设计
+   prompt 槽位落实：
+   ① 纯色几何形状拼装界面：太阳（圆）、山丘（弧形）、云（圆组）、树（三角+方），全部无描边
+   ② 完全去掉渐变、阴影、高光、纹理、斜面——所有 surface 为纯色块
+   ③ 4-6 个高饱和纯色：湖蓝 #2FA3C7（主）、明黄 #FFD54F（点缀）、白 #FFFFFF、
+      天空浅蓝 #EAF4FB、深青蓝 #2C6E8F（文字）；白底承托，主色一个、辅色两个
+   ④ 简洁几何图标（纯 CSS 形状），Roboto / 思源黑体
+   ⑤ 动效仅快速淡入与颜色过渡 150-200ms；按压轻微变色，不做物理弹性
+   ⑥ 边界：工具类产品官网 + 信息图表（best_for）
+   prompt_negative 全守：无渐变 / 无阴影 / 无高光 / 无纹理 / 无斜面——一切拟物残留为零
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#2FA3C7;--yellow:#FFD54F;--sky:#EAF4FB;--teal:#2C6E8F;--white:#FFFFFF;
+}
+html,body{overflow-x:hidden}
+body{
+  background:var(--white);color:var(--teal);
+  font-family:"Roboto","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 48px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.fd{animation:fade .2s ease-out both}
+h1,h2,h3{font-weight:700;line-height:1.25}
+button{font-family:inherit;border:0;cursor:pointer;border-radius:4px}
+
+/* ---- 顶栏：白色，色块 logo ---- */
+header{background:var(--white)}
+.hd{display:flex;align-items:center;gap:12px;padding:20px 0}
+.logo-mark{width:36px;height:36px;background:var(--blue);border-radius:4px;position:relative}
+.logo-mark::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--yellow)}
+.logo{font-size:20px;font-weight:700}
+.logo small{font-size:13px;font-weight:400;color:var(--blue);margin-left:6px}
+.hd nav{margin-left:auto;display:flex;align-items:center;gap:32px}
+.hd nav a{font-size:15px;padding:8px 2px;border-radius:4px;transition:color .2s ease,background .2s ease}
+.hd nav a:hover{color:var(--blue)}
+.btn{
+  display:inline-block;background:var(--blue);color:var(--white);
+  font-size:15px;font-weight:500;padding:12px 28px;border-radius:4px;
+  transition:background .15s ease,transform .15s ease;
+}
+.btn:hover{background:#2389AB}
+.btn:active{background:#1E7A99;transform:scale(.98)}
+.btn.yellow{background:var(--yellow);color:var(--teal)}
+.btn.yellow:hover{background:#F5C836}
+.btn.yellow:active{background:#E9BC25}
+
+/* ---- HERO：左文右扁平场景 ---- */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(38px,3.6vw,54px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{margin:20px 0 32px;font-size:17px;max-width:40ch;color:#3D7E9B}
+.hero .acts{display:flex;gap:16px}
+/* 扁平场景：天空块 + 太阳 + 云 + 山丘 + 树（无描边无渐变无影） */
+.scene{position:relative;background:var(--sky);border-radius:4px;height:380px;overflow:hidden}
+.sun{position:absolute;top:40px;right:56px;width:96px;height:96px;border-radius:50%;background:var(--yellow)}
+.cloud{position:absolute;background:var(--white);border-radius:40px}
+.cloud.c1{top:56px;left:48px;width:120px;height:36px}
+.cloud.c1::before{content:"";position:absolute;top:-22px;left:22px;width:52px;height:52px;border-radius:50%;background:var(--white)}
+.cloud.c1::after{content:"";position:absolute;top:-14px;left:62px;width:38px;height:38px;border-radius:50%;background:var(--white)}
+.cloud.c2{top:120px;left:200px;width:88px;height:28px;opacity:.85}
+.hill{position:absolute;border-radius:50%;background:var(--blue)}
+.hill.h1{bottom:-150px;left:-80px;width:420px;height:300px}
+.hill.h2{bottom:-190px;right:-100px;width:520px;height:320px;background:#57B7D4}
+.tree{position:absolute;bottom:96px;left:64px}
+.tree .trunk{width:12px;height:36px;background:#2C6E8F;margin:0 auto}
+.tree .leaf{width:64px;height:64px;border-radius:50%;background:#2389AB}
+.tree.t2{left:auto;right:120px;bottom:80px;transform:scale(.78)}
+.timer-card{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:var(--white);border-radius:4px;padding:18px 28px;text-align:center}
+.timer-card .t{font-size:34px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1}
+.timer-card .l{font-size:12px;margin-top:6px;color:#3D7E9B}
+
+/* ---- 功能 ---- */
+.sec{padding:80px 0}
+.sec-head{text-align:left;max-width:560px;margin-bottom:48px}
+.sec-head .kicker{display:inline-block;background:var(--sky);color:var(--blue);font-size:13px;font-weight:500;padding:6px 14px;border-radius:4px;margin-bottom:16px}
+.sec-head h2{font-size:34px}
+.sec-head p{margin-top:12px;color:#3D7E9B}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.feat{background:var(--sky);border-radius:4px;padding:32px 28px;transition:background .15s ease}
+.feat:hover{background:#DDEFF8}
+.f-ico{width:64px;height:64px;border-radius:4px;background:var(--blue);position:relative;margin-bottom:20px}
+.f-ico.clock::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--white)}
+.f-ico.clock i{position:absolute;inset:12px;border-radius:50%;background:var(--white)}
+.f-ico.clock i::before{content:"";position:absolute;left:50%;top:50%;width:3px;height:13px;background:var(--blue);transform:translate(-50%,-100%)}
+.f-ico.clock i::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:9px;background:var(--yellow);transform:translate(-50%,-100%) rotate(120deg);transform-origin:bottom}
+.f-ico.chart{background:var(--yellow)}
+.f-ico.chart i{position:absolute;left:12px;right:12px;bottom:12px;top:12px;display:flex;align-items:flex-end;gap:6px}
+.f-ico.chart i b{flex:1;background:var(--teal);border-radius:2px}
+.f-ico.chart i b:nth-child(1){height:40%}
+.f-ico.chart i b:nth-child(2){height:75%;background:var(--blue)}
+.f-ico.chart i b:nth-child(3){height:100%}
+.f-ico.wave{background:var(--teal)}
+.f-ico.wave i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px}
+.f-ico.wave i b{width:6px;border-radius:3px;background:var(--white)}
+.f-ico.wave i b:nth-child(1){height:16px}
+.f-ico.wave i b:nth-child(2){height:32px;background:var(--yellow)}
+.f-ico.wave i b:nth-child(3){height:22px}
+.f-ico.wave i b:nth-child(4){height:34px}
+.f-ico.wave i b:nth-child(5){height:14px}
+.feat h3{font-size:20px;margin-bottom:8px}
+.feat p{font-size:14.5px;color:#3D7E9B}
+
+/* ---- 信息图表：扁平条形图 ---- */
+.chartband{background:var(--blue);color:var(--white);border-radius:4px;padding:56px;display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+.chartband h2{font-size:32px}
+.chartband p{margin-top:12px;color:#D9F1FA;font-size:15px}
+.bignum{display:flex;gap:40px;margin-top:28px}
+.bignum b{display:block;font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.bignum span{font-size:13px;color:#D9F1FA}
+.bars{display:flex;align-items:flex-end;gap:20px;height:220px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;text-align:center;height:100%}
+.bar i{display:block;background:#57B7D4;border-radius:4px 4px 0 0}
+.bar.hi i{background:var(--yellow)}
+.bar b{font-size:15px;font-weight:500}
+.bar span{font-size:12px;color:#D9F1FA}
+
+/* ---- App 预览 ---- */
+.appband{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:80px 0}
+.phone{width:290px;margin:0 auto;background:var(--teal);border-radius:4px;padding:14px}
+.screen{background:var(--white);border-radius:4px;padding:22px 20px;text-align:center}
+.screen .s-time{font-size:44px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1}
+.screen .ring{width:150px;height:150px;margin:18px auto;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center}
+.screen .ring b{width:118px;height:118px;border-radius:50%;background:var(--white);font-size:26px;color:var(--teal);display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.screen .s-btn{display:inline-block;background:var(--yellow);color:var(--teal);font-size:14px;font-weight:500;padding:10px 30px;border-radius:4px;transition:background .15s ease}
+.screen .s-btn:hover{background:#F5C836}
+.screen .s-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:10px 12px;background:var(--sky);border-radius:4px;font-size:13px;text-align:left}
+.screen .s-row b{width:16px;height:16px;border-radius:4px;background:var(--blue)}
+.screen .s-row b.off{background:var(--white);border:2px solid #B9D8E6}
+.appband .txt h2{font-size:34px}
+.appband .txt p{margin:16px 0 28px;color:#3D7E9B;font-size:16px;max-width:44ch}
+.stores{display:flex;gap:14px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:var(--white);border-radius:4px;padding:10px 18px;font-size:13px;transition:background .15s ease}
+.badge:hover{background:#245A75}
+.badge i{width:18px;height:18px;background:var(--yellow);border-radius:4px}
+
+/* ---- 页脚 ---- */
+footer{background:var(--teal);color:var(--white);margin-top:24px}
+.ft{display:flex;align-items:center;gap:12px;padding:40px 0}
+.ft .logo-mark{width:28px;height:28px}
+.ft nav{margin-left:auto;display:flex;gap:24px;font-size:13px;color:#BFE3F1}
+.ft nav a:hover{color:var(--white)}
+.ft .cp{border-top:1px solid #3D7E9B;padding:18px 0;font-size:12px;color:#9CCFE2}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd fd">
+    <div class="logo-mark"></div>
+    <div class="logo">番茄专注<small>Pomofocus</small></div>
+    <nav>
+      <a href="#feats">功能</a><a href="#chart">数据</a><a href="#app">下载</a><a href="#ft">关于</a>
+      <a class="btn" href="#app">免费开始</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="fd">
+      <h1>专注 <em>25 分钟</em>，<br>休息 5 分钟。</h1>
+      <p class="lead">番茄专注把番茄工作法变成最简单的计时器：开始一个番茄，种下一棵虚拟树，让每一次专注都看得见。</p>
+      <div class="acts">
+        <a class="btn" href="#app">立即下载</a>
+        <a class="btn yellow" href="#chart">查看演示</a>
+      </div>
+    </div>
+    <div class="scene fd">
+      <div class="sun"></div>
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="hill h1"></div>
+      <div class="hill h2"></div>
+      <div class="tree"><div class="leaf"></div><div class="trunk"></div></div>
+      <div class="tree t2"><div class="leaf"></div><div class="trunk"></div></div>
+      <div class="timer-card"><div class="t">18:32</div><div class="l">专注中 · 第 3 个番茄</div></div>
+    </div>
+  </div>
+
+  <section class="sec" id="feats">
+    <div class="sec-head">
+      <span class="kicker">核心功能</span>
+      <h2>三个色块，装下整段专注</h2>
+      <p>没有复杂设置——打开就能开始的专注计时器。</p>
+    </div>
+    <div class="feats">
+      <div class="feat fd">
+        <div class="f-ico clock"><i></i></div>
+        <h3>番茄计时</h3>
+        <p>25 分钟专注、5 分钟休息自动循环；自定义时长，长休息提醒一个不落。</p>
+      </div>
+      <div class="feat fd">
+        <div class="f-ico chart"><i><b></b><b></b><b></b></i></div>
+        <h3>统计报告</h3>
+        <p>按日、周、月统计专注番茄数，看清你的高效时段，把时间花在刀刃上。</p>
+      </div>
+      <div class="feat fd">
+        <div class="f-ico wave"><i><b></b><b></b><b></b><b></b><b></b></i></div>
+        <h3>白噪音</h3>
+        <p>雨声、咖啡厅、林间鸟鸣等 12 种环境音，一键屏蔽开放式办公室的嘈杂。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chartband" id="chart">
+    <div>
+      <h2>每一颗番茄，都在结果里</h2>
+      <p>上千万用户的专注数据证明：坚持 21 天，日均专注时长平均提升 2.4 倍。</p>
+      <div class="bignum">
+        <div><b>1,200 万</b><span>注册用户</span></div>
+        <div><b>2.4 倍</b><span>日均专注提升</span></div>
+        <div><b>21 天</b><span>习惯养成周期</span></div>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="bar"><b>2.1h</b><i style="height:34%"></i><span>周一</span></div>
+      <div class="bar"><b>3.4h</b><i style="height:55%"></i><span>周二</span></div>
+      <div class="bar"><b>2.8h</b><i style="height:45%"></i><span>周三</span></div>
+      <div class="bar hi"><b>5.2h</b><i style="height:84%"></i><span>周四</span></div>
+      <div class="bar hi"><b>6.1h</b><i style="height:100%"></i><span>周五</span></div>
+      <div class="bar"><b>1.6h</b><i style="height:26%"></i><span>周六</span></div>
+      <div class="bar"><b>1.2h</b><i style="height:20%"></i><span>周日</span></div>
+    </div>
+  </section>
+
+  <section class="appband" id="app">
+    <div class="phone fd">
+      <div class="screen">
+        <div class="s-time">18:32</div>
+        <div class="ring"><b>66%</b></div>
+        <span class="s-btn">暂停专注</span>
+        <div class="s-row"><b></b><span>写季度复盘 · 3/4</span></div>
+        <div class="s-row"><b class="off"></b><span>准备周会提纲 · 0/2</span></div>
+      </div>
+    </div>
+    <div class="txt fd">
+      <h2>手机上，专注更顺手</h2>
+      <p>iOS 与 Android 双端同步：锁屏实时动态、专注提醒、与系统日历整合。桌面专注到一半，通勤路上也能继续。</p>
+      <div class="stores">
+        <a class="badge" href="#app"><i></i>App Store 下载</a>
+        <a class="badge" href="#app"><i></i>Android 下载</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="ft">
+  <div class="wrap ft">
+    <div class="logo-mark"></div>
+    <span style="font-weight:700">番茄专注</span>
+    <nav><a href="#feats">功能</a><a href="#chart">数据</a><a href="#app">下载</a><a href="#ft">联系</a></nav>
+  </div>
+  <div class="wrap cp">© 2025 番茄专注 · 杭州番茄科技有限公司 · 浙ICP备2025021330号</div>
+</footer>
+</body>
+</html>

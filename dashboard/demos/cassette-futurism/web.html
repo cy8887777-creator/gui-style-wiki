@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORION-VII 货船状态控制台 — 卡带未来主义演示 · 苍穹货运</title>
+<style>
+:root{
+  --shell:#D8CFC0;      /* 米色塑料 */
+  --shell-dk:#B9AE9B;   /* 外壳暗部（中性米灰） */
+  --shell-lt:#EDE7DA;   /* 外壳高光（中性米灰） */
+  --crt:#141610;        /* 屏幕黑 */
+  --green:#74FF9A;      /* 荧光绿 */
+  --amber:#FFB23E;      /* 琥珀 */
+  --red:#C0392B;        /* 警示红：只给警示灯 */
+  --ink:#3E3830;        /* 外壳压字深灰（中性） */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{
+  background:#8f8776;
+  font-family:"IBM Plex Mono","JetBrains Mono","Courier New",monospace;
+  color:var(--ink);font-size:13px;line-height:1.5;
+}
+a{color:inherit;text-decoration:none}
+.console{max-width:1320px;margin:18px auto 26px;background:var(--shell);border:3px solid #a89c86;
+  box-shadow:0 10px 0 #7d745f, 0 22px 40px rgba(30,26,18,.5);padding:14px 16px 18px;position:relative}
+
+/* 螺丝 */
+.screw{position:absolute;width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #efe9dc 0 30%, #b9ae9b 70%, #978c76 100%)}
+.screw::after{content:"";position:absolute;left:1px;right:1px;top:5px;height:1.6px;background:#7d745f;transform:rotate(38deg)}
+.screw.tl{left:8px;top:8px}.screw.tr{right:8px;top:8px}.screw.bl{left:8px;bottom:8px}.screw.br{right:8px;bottom:8px}
+
+/* ── 压字标签 ── */
+.plate{display:inline-block;background:var(--amber);color:#231a08;font-weight:700;letter-spacing:.14em;
+  font-size:11px;padding:3px 10px 2px;border:1.5px solid #8a5f14;border-bottom-color:#ffd58a;border-right-color:#ffd58a;
+  text-transform:uppercase;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.plate.dk{background:var(--shell-dk);color:#3e3830;border-color:#8f8471;border-bottom-color:#e6dfd0;border-right-color:#e6dfd0}
+
+/* ── 顶部面板 ── */
+.mast{display:flex;align-items:stretch;gap:14px;border:2px solid #b9ae9b;border-bottom-color:#e9e2d3;border-right-color:#e9e2d3;
+  background:linear-gradient(180deg,#e2dac9 0%,#d3c9b6 100%);padding:10px 14px;margin-bottom:14px}
+.brand h1{font-size:19px;letter-spacing:.18em;color:#3e3830}
+.brand small{display:block;font-size:10px;letter-spacing:.22em;color:#544b3b;margin-top:2px}
+.mast .mid{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* 拨杆开关 */
+.switch{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;letter-spacing:.12em;color:#544b3b}
+.switch .slot{width:16px;height:34px;background:#141610;border:2px solid #8f8471;border-bottom-color:#e6dfd0;border-right-color:#e6dfd0;position:relative}
+.switch .slot i{position:absolute;left:2px;right:2px;height:12px;background:var(--shell-lt);border:1.5px solid #8f8471;top:2px}
+.switch.on .slot i{top:16px;background:#74FF9A;border-color:#2c5c39}
+/* 指示灯 */
+.lamps{display:flex;gap:12px;align-items:center;padding:0 6px}
+.lamp{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9px;letter-spacing:.1em;color:#544b3b}
+.lamp i{width:14px;height:14px;border-radius:50%;background:#2a3324;border:2px solid #8f8471;border-bottom-color:#e6dfd0}
+.lamp.g i{background:var(--green);box-shadow:0 0 8px rgba(116,255,154,.8)}
+.lamp.r i{background:var(--red);box-shadow:0 0 8px rgba(192,57,43,.8);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.timecode{background:var(--crt);border:2px solid #8f8471;border-bottom-color:#e6dfd0;border-right-color:#e6dfd0;
+  padding:6px 12px;color:var(--green);font-size:15px;letter-spacing:.12em;text-shadow:0 0 6px rgba(116,255,154,.7)}
+
+/* ── 主区域 ── */
+.deck{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 300px;gap:14px}
+.module{border:2px solid #b9ae9b;border-bottom-color:#e9e2d3;border-right-color:#e9e2d3;
+  background:linear-gradient(180deg,#e6dfd0 0%,#d6ccb9 100%);padding:10px;min-width:0}
+.module .mh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.module .mh .no{margin-left:auto;font-size:10px;color:#544b3b;letter-spacing:.14em}
+
+/* CRT 屏幕 */
+.crt{background:var(--crt);border:3px solid #8f8471;border-bottom-color:#e6dfd0;border-right-color:#e6dfd0;
+  position:relative;padding:12px 14px;color:var(--green);font-size:12.5px;line-height:1.7;
+  text-shadow:0 0 7px rgba(116,255,154,.65);overflow:hidden;min-height:250px}
+.crt::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.34) 0 1px, transparent 1px 3px)}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 45%, transparent 58%, rgba(0,0,0,.5) 100%)}
+.crt .dim{color:rgba(116,255,154,.62)}
+.crt .amb{color:var(--amber);text-shadow:0 0 7px rgba(255,178,62,.6)}
+.crt .head{letter-spacing:.18em;margin-bottom:6px}
+.crt .cursor{display:inline-block;width:8px;height:13px;background:var(--green);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+.logline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:no-preference){
+  .logline{animation:typein .4s steps(24) both}
+  .logline:nth-child(2){animation-delay:.15s}.logline:nth-child(3){animation-delay:.3s}
+  .logline:nth-child(4){animation-delay:.45s}.logline:nth-child(5){animation-delay:.6s}
+  .logline:nth-child(6){animation-delay:.75s}.logline:nth-child(7){animation-delay:.9s}
+  @keyframes typein{from{max-width:0}to{max-width:100%}}
+}
+
+/* 中列：轨道与货舱 */
+.orbit-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.orbit-table th{color:#544b3b;font-weight:400;text-align:left;letter-spacing:.1em;border-bottom:1.5px solid #b9ae9b;padding:3px 6px}
+.orbit-table td{padding:5px 6px;border-bottom:1px dashed #c9bfa9;color:#4a4436}
+.orbit-table td.g{color:#17552a;font-weight:700}
+.orbit-table td.a{color:#6d4a0e;font-weight:700}
+.crg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.bay{border:2px solid #b9ae9b;border-bottom-color:#e9e2d3;border-right-color:#e9e2d3;background:#cfc5b0;padding:7px 6px;text-align:center}
+.bay b{display:block;font-size:12px;letter-spacing:.1em;color:#3e3830}
+.bay span{font-size:9.5px;color:#544b3b;letter-spacing:.08em}
+.bay.full{background:#141610;color:var(--green);border-color:#8f8471}
+.bay.full b{color:var(--green);text-shadow:0 0 6px rgba(116,255,154,.7)}
+.bay.full span{color:rgba(116,255,154,.62)}
+.bay.warn b{color:var(--ink)}
+
+/* 右列：仪表与旋钮 */
+.meter{margin-bottom:12px}
+.meter .mt{display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.12em;color:#544b3b;margin-bottom:4px}
+.meter .mt b{color:#3e3830}
+.meter .seg{display:flex;gap:2px;border:2px solid #8f8471;border-bottom-color:#e6dfd0;border-right-color:#e6dfd0;background:#141610;padding:2px}
+.meter .seg i{flex:1;height:14px;background:#232b1f}
+.meter .seg i.on{background:var(--green);box-shadow:0 0 5px rgba(116,255,154,.7)}
+.meter .seg i.amb{background:var(--amber);box-shadow:0 0 5px rgba(255,178,62,.6)}
+.meter .seg i.red{background:var(--red);box-shadow:0 0 5px rgba(192,57,43,.7)}
+.knobrow{display:flex;gap:14px;justify-content:space-around;margin-top:6px}
+.knob{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9px;letter-spacing:.12em;color:#544b3b}
+.knob .dial{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #efe9dc 0 40%, #c9bfa9 75%, #a89c86 100%);
+  border:2px solid #8f8471;position:relative}
+.knob .dial::after{content:"";position:absolute;left:50%;top:3px;width:3px;height:13px;background:#3e3830;transform:translateX(-50%) rotate(28deg);transform-origin:50% 16px}
+
+/* 警示条 */
+.alertband{margin-top:14px;display:flex;align-items:center;gap:12px;border:2px solid var(--red);
+  background:#e8d5cf;padding:8px 12px;color:#7c2018;font-size:12px;letter-spacing:.08em}
+.alertband i{width:12px;height:12px;background:var(--red);flex:none;animation:blink .8s steps(2) infinite}
+.alertband b{letter-spacing:.2em}
+.alertband span{margin-left:auto;font-size:10.5px;color:#7c2018}
+
+/* 底部键盘区与铭牌 */
+.keyboard{margin-top:14px;border:2px solid #b9ae9b;border-bottom-color:#e9e2d3;border-right-color:#e9e2d3;background:#cfc5b0;padding:10px}
+.keys{display:flex;gap:8px;flex-wrap:wrap}
+.key{font-family:inherit;font-size:10.5px;letter-spacing:.14em;color:#3e3830;background:var(--shell-lt);
+  border:2px solid #8f8471;border-bottom-color:#f2ecdf;border-right-color:#f2ecdf;padding:9px 16px;cursor:pointer;
+  box-shadow:0 3px 0 #9c9078;transition:none}
+.key:active{transform:translateY(3px);box-shadow:0 0 0 #9c9078;background:#e2dac9}
+.key.warm{background:var(--amber);border-color:#8a5f14;color:#231a08}
+.key.rdy{color:#17552a}
+.maker{margin-top:12px;display:flex;align-items:center;gap:12px;font-size:9.5px;letter-spacing:.2em;color:#544b3b}
+.maker .no{margin-left:auto}
+</style>
+</head>
+<body>
+
+<div class="console">
+  <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+
+  <!-- 顶部面板 -->
+  <div class="mast">
+    <div class="brand">
+      <h1>ORION-VII 控制台</h1>
+      <small>苍穹货运 · 深空货船状态监视系统 MK-3</small>
+    </div>
+    <div class="mid">
+      <div class="switch on"><span class="slot"><i></i></span>PWR</div>
+      <div class="switch on"><span class="slot"><i></i></span>NAV</div>
+      <div class="switch"><span class="slot"><i></i></span>AUX</div>
+      <div class="lamps">
+        <span class="lamp g"><i></i>主机</span>
+        <span class="lamp g"><i></i>导航</span>
+        <span class="lamp g"><i></i>氧循环</span>
+        <span class="lamp r"><i></i>3 号货舱</span>
+      </div>
+      <div class="timecode">T+ 1974:06:12</div>
+    </div>
+  </div>
+
+  <!-- 主甲板 -->
+  <div class="deck">
+
+    <!-- 左：系统日志 CRT -->
+    <section class="module">
+      <div class="mh"><span class="plate">SYS · 系统日志</span><span class="no">MOD-01</span></div>
+      <div class="crt">
+        <div class="head amb">&gt;&gt; ORION-VII / 航段日志 BOOT SEQUENCE</div>
+        <div class="logline"><span class="dim">[1974:06:09]</span> 主反应堆点火成功 · 输出 84% ↓</div>
+        <div class="logline"><span class="dim">[1974:06:09]</span> 导航锁定：木卫二中继站 EDI-02</div>
+        <div class="logline"><span class="dim">[1974:06:10]</span> 货舱自检完成 · 12/13 舱正常</div>
+        <div class="logline"><span class="amb">[1974:06:11] 警告：3 号货舱温度 +6°C，请巡检</span></div>
+        <div class="logline"><span class="dim">[1974:06:12]</span> 氧循环 98.2% · 乘员 6/6 在岗</div>
+        <div class="logline"><span class="dim">[1974:06:12]</span> 下一跳跃窗口：T+ 00:41:53</div>
+        <div class="logline"><span class="dim">&gt; 等待输入</span> <span class="cursor"></span></div>
+      </div>
+    </section>
+
+    <!-- 中：航行计划与货舱 -->
+    <section class="module">
+      <div class="mh"><span class="plate">NAV · 航行计划</span><span class="no">MOD-02</span></div>
+      <table class="orbit-table">
+        <tr><th>航段</th><th>目的地</th><th>状态</th><th>剩余</th></tr>
+        <tr><td>NAV-01</td><td>木卫二中继站</td><td class="g">进行中</td><td>41:53</td></tr>
+        <tr><td>NAV-02</td><td>火卫一补给站</td><td class="a">待命</td><td>---</td></tr>
+        <tr><td>NAV-03</td><td>小行星带 K-77</td><td class="a">待命</td><td>---</td></tr>
+        <tr><td>NAV-04</td><td>土卫六回收坞</td><td class="g">已排程</td><td>14 天</td></tr>
+      </table>
+      <div class="mh" style="margin-top:12px"><span class="plate dk">CRG · 货舱概览</span><span class="no">13 舱</span></div>
+      <div class="crg">
+        <div class="bay full"><b>01</b><span>冷藏 · 满载</span></div>
+        <div class="bay full"><b>02</b><span>标准 · 满载</span></div>
+        <div class="bay warn"><b>03</b><span>温度异常</span></div>
+        <div class="bay"><b>04</b><span>空舱</span></div>
+      </div>
+    </section>
+
+    <!-- 右：仪表 -->
+    <section class="module">
+      <div class="mh"><span class="plate dk">PWR · 动力读数</span><span class="no">MOD-03</span></div>
+      <div class="meter">
+        <div class="mt"><span>反应堆输出</span><b>84%</b></div>
+        <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="amb"></i><i></i></div>
+      </div>
+      <div class="meter">
+        <div class="mt"><span>氧循环</span><b>98%</b></div>
+        <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      </div>
+      <div class="meter">
+        <div class="mt"><span>燃料储备</span><b>62%</b></div>
+        <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="amb"></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="meter">
+        <div class="mt"><span>3 号货舱温度</span><b>+6°C</b></div>
+        <div class="seg"><i class="red"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="knobrow">
+        <span class="knob"><span class="dial"></span>增益 GAIN</span>
+        <span class="knob"><span class="dial"></span>灵敏度 SEN</span>
+        <span class="knob"><span class="dial"></span>亮度 DIM</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- 警示条 -->
+  <div class="alertband">
+    <i></i><b>ALERT · 3 号货舱温度异常</b>　请机械组前往巡检，预计影响冷藏货品 2.4 吨
+    <span>值班：机械长 陈北号 · T+1974:06:12</span>
+  </div>
+
+  <!-- 键盘区 -->
+  <div class="keyboard">
+    <div class="keys">
+      <button class="key rdy">RUN 自检 ▸</button>
+      <button class="key">LOG 导出日志</button>
+      <button class="key">NAV 航段重算</button>
+      <button class="key warm">CRG 货舱巡检</button>
+      <button class="key">COM 呼叫中继站</button>
+      <button class="key">DIM 夜间模式</button>
+    </div>
+    <div class="maker">
+      <span class="plate dk">ORION HEAVY INDUSTRIES</span>
+      <span>型号 MK-3 · 序列 1974-0612 · 保修已过期 51 年仍坚挺</span>
+      <span class="no">© 2026 苍穹货运（虚构演示）</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

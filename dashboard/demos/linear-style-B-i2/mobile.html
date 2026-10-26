@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>云枢 CloudHub · 订单</title>
+<style>
+:root{
+  --bg:#08090A; --p1:#0D0E11; --p2:#101116; --p3:#16171C;
+  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --t1:#F7F8F8; --t2:#B4B8BF; --t3:#8A8F98; --t4:#62666D; --t5:#4E5257;
+  --acc:#5E6AD2; --acc-hi:#6E79DB; --acc-soft:rgba(94,106,210,.16);
+  --grn:#4CB782; --org:#F2994A; --red:#EB5757; --blu:#4EA7FC;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#050506}
+body{margin:0 auto;max-width:390px;min-height:100vh;background:var(--bg);color:var(--t1);
+  font:13px/1.5 Inter,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  letter-spacing:-.01em;-webkit-font-smoothing:antialiased;position:relative;
+  border-left:1px solid var(--line);border-right:1px solid var(--line);padding-bottom:78px}
+::selection{background:rgba(94,106,210,.45)}
+::-webkit-scrollbar{width:0;height:0}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(560px 300px at 50% -120px,rgba(94,106,210,.22),transparent 70%)}
+body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+#app{position:relative;z-index:1}
+kbd{font-family:var(--mono);font-size:10px;color:var(--t3);background:rgba(255,255,255,.045);
+  border:1px solid var(--line2);border-radius:4px;padding:1px 5px}
+
+/* ── 状态栏 + 头部 ───────────────────── */
+.statusbar{display:flex;align-items:center;justify-content:space-between;height:40px;padding:10px 18px 0;
+  font-family:var(--mono);font-size:12px;color:var(--t2)}
+.statusbar .rig{display:flex;align-items:center;gap:6px;color:var(--t3)}
+.statusbar svg{display:block}
+header{padding:10px 16px 12px}
+.hrow{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.hrow h1{font-size:20px;font-weight:600;letter-spacing:-.015em;flex:1}
+.hrow .cnt{font-family:var(--mono);font-size:11px;color:var(--t5);letter-spacing:0}
+.iconbtn{position:relative;width:30px;height:30px;display:grid;place-items:center;border-radius:7px;color:var(--t3);
+  border:1px solid var(--line);background:rgba(255,255,255,.03);transition:background .15s,color .15s}
+.iconbtn:active{background:rgba(255,255,255,.07);color:var(--t1)}
+.iconbtn .pip{position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.search{display:flex;align-items:center;gap:9px;height:38px;padding:0 12px;border:1px solid var(--line);
+  border-radius:8px;background:rgba(255,255,255,.035);color:var(--t5);transition:border-color .15s,background .15s}
+.search:focus-within{border-color:rgba(94,106,210,.55);background:rgba(255,255,255,.05)}
+.search svg{flex:none;color:var(--t4)}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--t1);font-size:13.5px;min-width:0}
+.search input::placeholder{color:var(--t5)}
+.search .scan{color:var(--t4);display:grid}
+
+/* ── 状态筛选 tab ────────────────────── */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:2px;padding:0 8px;overflow-x:auto;
+  background:rgba(8,9,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;padding:10px 11px 9px;font-size:13px;color:var(--t3);white-space:nowrap;transition:color .15s;flex:none}
+.tab i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--t5);margin-left:4px;letter-spacing:0}
+.tab::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px 2px 0 0;
+  background:transparent;transition:background .15s}
+.tab.on{color:var(--t1)}
+.tab.on i{color:var(--acc-hi)}
+.tab.on::after{background:var(--acc)}
+
+/* ── 订单卡片列表 ────────────────────── */
+.list{padding:12px 16px 8px;display:grid;gap:10px}
+.oc{border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 40%),var(--p1);
+  padding:12px 13px 11px;transition:border-color .15s}
+.oc:active{border-color:var(--line2)}
+.oc .r1{display:flex;align-items:center;gap:8px}
+.oid{font-family:var(--mono);font-size:11px;color:var(--t4);letter-spacing:0}
+.oc .r1 .st{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--t3)}
+.st .d{width:6px;height:6px;border-radius:50%;flex:none}
+.st.ok .d{background:var(--grn)}.st.run .d{background:var(--blu)}.st.pay .d{background:var(--org)}
+.st.ref .d{background:var(--t4)}.st.err .d{background:var(--red)}
+.st.err{color:#E8918F}
+.oc h3{margin:7px 0 2px;font-size:13.5px;font-weight:500;color:var(--t1);letter-spacing:-.01em}
+.oc .who{font-size:12px;color:var(--t4)}
+.oc .r3{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.oc .amt{font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:-.02em}
+.oc .amt small{font-size:11px;color:var(--t4);font-weight:400;margin-right:1px}
+.oc .time{font-family:var(--mono);font-size:10.5px;color:var(--t5);letter-spacing:0}
+.oc .r3 .sp{flex:1}
+.mbtn{height:26px;padding:0 12px;border-radius:6px;font-size:12px;display:inline-flex;align-items:center;gap:5px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.035);color:var(--t2);transition:background .15s}
+.mbtn:active{background:rgba(255,255,255,.07)}
+.mbtn.pri{background:var(--acc);border-color:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.mbtn.pri:active{background:var(--acc-hi)}
+.empty{display:none;padding:44px 0 30px;text-align:center;color:var(--t5)}
+.empty svg{margin:0 auto 10px;display:block;color:var(--t5)}
+.empty b{display:block;font-size:13px;font-weight:500;color:var(--t4)}
+.empty span{font-size:12px}
+.endh{padding:6px 0 10px;text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--t5);letter-spacing:0}
+
+/* ── 底部导航 ────────────────────────── */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:390px;z-index:30;
+  display:flex;padding:7px 6px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(10,11,13,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line)}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 2px;
+  font-size:10.5px;color:var(--t5);transition:color .15s;position:relative}
+.bn svg{display:block}
+.bn.on{color:var(--acc-hi)}
+.bn .pip{position:absolute;top:3px;right:calc(50% - 13px);width:6px;height:6px;border-radius:50%;
+  background:var(--red);box-shadow:0 0 0 2px #0a0b0d}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="statusbar">
+    <span>9:41</span>
+    <span class="rig">5G
+      <svg width="15" height="10" viewBox="0 0 15 10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M1 8.6v-1.6M4.2 8.6V5.4M7.4 8.6V3.2M10.6 8.6V1.6"/></svg>
+      <svg width="20" height="10" viewBox="0 0 20 10"><rect x=".6" y=".6" width="16" height="8.8" rx="2.4" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1"/><rect x="2.1" y="2.1" width="11" height="5.8" rx="1.2" fill="#4CB782"/><path d="M18.3 3.4v3.2c1-.3 1.4-.8 1.4-1.6s-.4-1.3-1.4-1.6z" fill="currentColor" fill-opacity=".5"/></svg>
+    </span>
+  </div>
+
+  <header>
+    <div class="hrow">
+      <h1>订单</h1>
+      <span class="cnt">2026-10-26 · 3,284 单</span>
+      <button class="iconbtn" title="通知">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2a4 4 0 0 0-4 4V9l-1.1 2h10.2L12 9V6.2a4 4 0 0 0-4-4z"/><path d="M6.7 12.8a1.35 1.35 0 0 0 2.6 0"/></svg>
+        <span class="pip"></span>
+      </button>
+    </div>
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4"/><path d="m13 13-3.2-3.2"/></svg>
+      <input id="q" type="search" placeholder="搜索订单号 / 客户 / 商品" autocomplete="off">
+      <span class="scan"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 5.5V3.5A1.5 1.5 0 0 1 3.5 2h2M10.5 2h2A1.5 1.5 0 0 1 14 3.5v2M14 10.5v2a1.5 1.5 0 0 1-1.5 1.5h-2M5.5 14h-2A1.5 1.5 0 0 1 2 12.5v-2M2.8 8h10.4"/></svg></span>
+    </label>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-s="all">全部<i>128</i></button>
+    <button class="tab" data-s="pay">待支付<i>12</i></button>
+    <button class="tab" data-s="run">履约中<i>24</i></button>
+    <button class="tab" data-s="ok">已完成<i>89</i></button>
+    <button class="tab" data-s="err">异常<i>3</i></button>
+  </nav>
+
+  <section class="list" id="list">
+    <article class="oc" data-s="ok" data-t="云枢企业版 年费 杭州明澈科技有限公司 CH20261026-0821">
+      <div class="r1"><span class="oid">CH20261026-0821</span><span class="st ok"><span class="d"></span>已完成</span></div>
+      <h3>云枢企业版 · 年费</h3>
+      <div class="who">杭州明澈科技有限公司 · 王砚</div>
+      <div class="r3"><span class="amt"><small>¥</small>12,800.00</span><span class="time">今天 14:32</span><span class="sp"></span><span class="time">对公转账</span></div>
+    </article>
+
+    <article class="oc" data-s="run" data-t="智能网关 Pro 上海临舟贸易有限公司 CH20261026-0817">
+      <div class="r1"><span class="oid">CH20261026-0817</span><span class="st run"><span class="d"></span>履约中</span></div>
+      <h3>智能网关 Pro × 3</h3>
+      <div class="who">上海临舟贸易有限公司 · 陆一舟</div>
+      <div class="r3"><span class="amt"><small>¥</small>3,897.00</span><span class="time">今天 13:47</span><span class="sp"></span><button class="mbtn">查看物流</button></div>
+    </article>
+
+    <article class="oc" data-s="ok" data-t="无线会议音箱 S2 深圳市澜湾电子 CH20261026-0812">
+      <div class="r1"><span class="oid">CH20261026-0812</span><span class="st ok"><span class="d"></span>已完成</span></div>
+      <h3>无线会议音箱 S2</h3>
+      <div class="who">深圳市澜湾电子 · 高澜</div>
+      <div class="r3"><span class="amt"><small>¥</small>1,299.00</span><span class="time">今天 13:05</span><span class="sp"></span><span class="time">履约 2.1h</span></div>
+    </article>
+
+    <article class="oc" data-s="pay" data-t="边缘计算盒子 E1 北京九合智联 CH20261026-0806">
+      <div class="r1"><span class="oid">CH20261026-0806</span><span class="st pay"><span class="d"></span>待支付</span></div>
+      <h3>边缘计算盒子 E1 × 2</h3>
+      <div class="who">北京九合智联 · 韩澈</div>
+      <div class="r3"><span class="amt"><small>¥</small>5,598.00</span><span class="time">今天 11:58</span><span class="sp"></span><button class="mbtn">取消</button><button class="mbtn pri">去支付</button></div>
+    </article>
+
+    <article class="oc" data-s="ok" data-t="云枢企业版 年费 广州云澈信息技术 CH20261026-0799">
+      <div class="r1"><span class="oid">CH20261026-0799</span><span class="st ok"><span class="d"></span>已完成</span></div>
+      <h3>云枢企业版 · 年费</h3>
+      <div class="who">广州云澈信息技术 · 麦云</div>
+      <div class="r3"><span class="amt"><small>¥</small>12,800.00</span><span class="time">今天 11:12</span><span class="sp"></span><span class="time">对公转账</span></div>
+    </article>
+
+    <article class="oc" data-s="run" data-t="智能网关 Pro 南京砚台网络 CH20261026-0788">
+      <div class="r1"><span class="oid">CH20261026-0788</span><span class="st run"><span class="d"></span>履约中</span></div>
+      <h3>智能网关 Pro</h3>
+      <div class="who">南京砚台网络 · 许砚</div>
+      <div class="r3"><span class="amt"><small>¥</small>1,299.00</span><span class="time">今天 10:03</span><span class="sp"></span><button class="mbtn">查看物流</button></div>
+    </article>
+
+    <article class="oc" data-s="err" data-t="无线会议音箱 S2 武汉青崖科技 CH20261025-0771">
+      <div class="r1"><span class="oid">CH20261025-0771</span><span class="st err"><span class="d"></span>异常</span></div>
+      <h3>无线会议音箱 S2 × 4</h3>
+      <div class="who">武汉青崖科技 · 白青 · 支付回调未确认</div>
+      <div class="r3"><span class="amt"><small>¥</small>5,196.00</span><span class="time">昨天 17:44</span><span class="sp"></span><button class="mbtn pri">查看原因</button></div>
+    </article>
+
+    <article class="oc" data-s="ref" data-t="数据大屏授权 成都星野软件 CH20261026-0793">
+      <div class="r1"><span class="oid">CH20261026-0793</span><span class="st ref"><span class="d"></span>已退款</span></div>
+      <h3>数据大屏授权</h3>
+      <div class="who">成都星野软件 · 何星</div>
+      <div class="r3"><span class="amt"><small>¥</small>6,400.00</span><span class="time">今天 10:40</span><span class="sp"></span><span class="time">原路退回</span></div>
+    </article>
+
+    <article class="oc" data-s="ok" data-t="边缘计算盒子 E1 厦门潮汐传媒 CH20261025-0765">
+      <div class="r1"><span class="oid">CH20261025-0765</span><span class="st ok"><span class="d"></span>已完成</span></div>
+      <h3>边缘计算盒子 E1</h3>
+      <div class="who">厦门潮汐传媒 · 苏潮</div>
+      <div class="r3"><span class="amt"><small>¥</small>2,799.00</span><span class="time">昨天 16:30</span><span class="sp"></span><span class="time">履约 1.5h</span></div>
+    </article>
+  </section>
+
+  <div class="empty" id="empty">
+    <svg width="30" height="30" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M8 1.9 14 5v6l-6 3.1L2 11V5z"/><path d="M2 5l6 3 6-3M8 8v6"/></svg>
+    <b>没有符合条件的订单</b>
+    <span>换个关键词或切换状态试试</span>
+  </div>
+  <div class="endh">— 已加载最近 10 条 —</div>
+
+  <nav class="bnav">
+    <a class="bn" href="#">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.4"/><rect x="11" y="3" width="6" height="6" rx="1.4"/><rect x="3" y="11" width="6" height="6" rx="1.4"/><rect x="11" y="11" width="6" height="6" rx="1.4"/></svg>工作台</a>
+    <a class="bn on" href="#">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h12M4 10h12M4 13.5h7"/></svg>订单</a>
+    <a class="bn" href="#">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6z"/><path d="M3 6l7 3.5L17 6M10 9.5V17"/></svg>商品</a>
+    <a class="bn" href="#">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.6a6 6 0 0 0-6 6V12l-1.4 2.6h14.8L16 12V8.6a6 6 0 0 0-6-6z"/><path d="M8.3 16.6a1.75 1.75 0 0 0 3.4 0"/></svg><span class="pip"></span>消息</a>
+    <a class="bn" href="#">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="7" r="3.2"/><path d="M4 17c.8-3 3.1-4.6 6-4.6s5.2 1.6 6 4.6"/></svg>我的</a>
+  </nav>
+</div>
+
+<script>
+/* 状态筛选 + 关键词搜索（组合过滤） */
+var cur='all',q=document.getElementById('q'),
+    cards=[].slice.call(document.querySelectorAll('#list .oc')),
+    tabs=document.getElementById('tabs'),empty=document.getElementById('empty');
+function apply(){
+  var kw=q.value.trim().toLowerCase(),n=0;
+  cards.forEach(function(c){
+    var okS=cur==='all'||c.dataset.s===cur,
+        okQ=!kw||c.dataset.t.toLowerCase().indexOf(kw)>-1;
+    var show=okS&&okQ;
+    c.style.display=show?'':'none';if(show)n++;
+  });
+  empty.style.display=n?'none':'block';
+}
+tabs.addEventListener('click',function(e){
+  var b=e.target.closest('.tab');if(!b)return;
+  tabs.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+  b.classList.add('on');cur=b.dataset.s;apply();
+});
+q.addEventListener('input',apply);
+</script>
+</body>
+</html>

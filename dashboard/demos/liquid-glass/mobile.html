@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曜界 Y7 · 澈 OS — 液态玻璃演示（移动）</title>
+<style>
+:root{
+  --sea:#0E7490;      /* 深海青 · 底色之一 */
+  --violet:#A78BFA;   /* 虹紫 · 折射过渡 */
+  --pink:#F472B6;     /* 霞粉 · 边缘色散 */
+  --hi:#FFFFFF;       /* 高光白 · 玻璃亮弧 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{
+  min-height:100vh;
+  font-family:"Noto Sans SC","思源黑体",sans-serif;
+  color:#fff;line-height:1.75;
+  background:
+    radial-gradient(560px 420px at -12% -6%, rgba(167,139,250,.78) 0%, rgba(167,139,250,0) 60%),
+    radial-gradient(520px 400px at 112% 10%, rgba(244,114,182,.6) 0%, rgba(244,114,182,0) 56%),
+    radial-gradient(640px 520px at 50% 116%, rgba(103,232,249,.5) 0%, rgba(103,232,249,0) 62%),
+    linear-gradient(170deg, #12687F 0%, var(--sea) 48%, #07465A 100%);
+}
+a{color:inherit;text-decoration:none}
+.gt{text-shadow:0 1px 2px rgba(8,58,74,.6)}
+.glass{
+  position:relative;
+  background:linear-gradient(132deg, rgba(255,255,255,.17), rgba(255,255,255,.06));
+  backdrop-filter:blur(18px) saturate(1.55);-webkit-backdrop-filter:blur(18px) saturate(1.55);
+  border-radius:26px;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.78),
+    -8px 6px 18px -12px rgba(244,114,182,.5), 8px -6px 18px -12px rgba(167,139,250,.55),
+    0 20px 40px -22px rgba(6,48,62,.55);
+}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.1px;pointer-events:none;
+  background:linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.05) 32%, rgba(244,114,182,.6) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude}
+.scrim{background:linear-gradient(180deg, rgba(8,58,74,.14), rgba(8,58,74,.28));border-radius:inherit}
+
+/* 顶部玻璃条 */
+.top{position:sticky;top:12px;z-index:40;margin:12px 14px 0;padding:11px 18px;border-radius:999px;
+  display:flex;align-items:center;justify-content:space-between;background-color:rgba(8,58,74,.16)}
+.top .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;letter-spacing:.05em;text-shadow:0 1px 2px rgba(8,58,74,.55)}
+.top .logo i{width:16px;height:16px;border-radius:52% 48% 58% 42%/48% 55% 45% 52%;
+  background:linear-gradient(140deg,#fff,rgba(255,255,255,.25) 55%,rgba(244,114,182,.7))}
+.top .live{font-size:12px;letter-spacing:.14em;opacity:.9}
+
+/* HERO */
+.hero{padding:44px 22px 8px;text-align:left}
+.kicker{display:inline-block;padding:7px 15px;border-radius:999px;font-size:11.5px;letter-spacing:.2em;background-color:rgba(8,58,74,.35)}
+h1{font-weight:200;font-size:46px;line-height:1.18;letter-spacing:.03em;margin:20px 0 6px}
+h1 b{font-weight:500;background:linear-gradient(105deg,#fff 10%,#FBCFE8 45%,#DDD6FE 80%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-weight:300;font-size:14.5px;opacity:.94;margin-top:10px}
+.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;
+  font-size:14px;letter-spacing:.08em;transition:transform .3s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:linear-gradient(135deg, rgba(255,255,255,.36), rgba(255,255,255,.1));
+  border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(12px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.05)}
+
+/* 悬浮玻璃控件（叠放） */
+.stage{position:relative;margin:40px 22px 0;min-height:400px}
+.drop{position:absolute;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:linear-gradient(135deg, rgba(255,255,255,.2), rgba(255,255,255,.05));
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85), -6px 5px 14px -9px rgba(244,114,182,.6), 6px -5px 14px -9px rgba(167,139,250,.6)}
+.d1{width:92px;height:92px;right:6%;top:-8px;border-radius:53% 47% 62% 38%/46% 58% 42% 54%;animation:bob 6.4s ease-in-out infinite}
+.d2{width:46px;height:46px;left:8%;top:34px;border-radius:48% 52% 44% 56%/58% 42% 58% 42%;animation:bob 5s .8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.widget{padding:20px;transition:transform .35s}
+.w-main{position:relative;margin-top:44px;border-radius:30px;animation:bob 7.4s ease-in-out infinite}
+.w-main .num{font-weight:200;font-size:46px}
+.w-main .num span{font-size:20px}
+.w-main .unit{float:right;font-weight:300;font-size:12.5px;opacity:.85;margin-top:8px}
+.w-main .cap{clear:both;font-size:12px;letter-spacing:.1em;opacity:.85;margin-top:4px}
+.w-ctl{margin-top:18px;border-radius:26px}
+.row-ctl{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.16em}
+.row-ctl + .row-ctl{margin-top:14px}
+.sw{display:block;position:relative;width:56px;height:28px;flex:none}
+.sw input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.sw .tr{position:absolute;inset:0;border-radius:999px;background:rgba(8,58,74,.35);box-shadow:inset 0 1px 4px rgba(8,58,74,.4);transition:background .3s}
+.sw .th{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(145deg,#fff,#DDE7EE);box-shadow:0 2px 6px rgba(8,58,74,.45);transition:left .3s cubic-bezier(.6,-.2,.3,1.5)}
+.sw input:checked ~ .tr{background:linear-gradient(90deg, rgba(167,139,250,.85), rgba(244,114,182,.85))}
+.sw input:checked ~ .th{left:31px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:26px;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg, rgba(244,114,182,.85), rgba(167,139,250,.85))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-7px;border-radius:50%;background:linear-gradient(145deg,#fff,#D9E4EC);box-shadow:0 3px 8px rgba(8,58,74,.5)}
+
+/* 区块 */
+.sec{padding:52px 22px 0}
+.eyebrow{font-size:11.5px;letter-spacing:.36em;opacity:.85}
+h2{font-weight:200;font-size:30px;letter-spacing:.06em;margin:10px 0 24px}
+.cards{display:grid;gap:16px}
+.card{padding:24px 22px;border-radius:28px}
+.card h3{font-weight:500;font-size:17px;margin-bottom:8px}
+.card p{font-weight:300;font-size:13px;opacity:.92}
+
+.spec{border-radius:30px;overflow:hidden}
+.spec-in{padding:26px 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.item{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.item .k{font-size:11px;letter-spacing:.16em;opacity:.8}
+.item .v{font-weight:300;font-size:17px;margin-top:4px}
+
+.cta-band{padding:56px 22px 12px;text-align:center}
+.cta-band h2{font-size:27px}
+.cta-band .btn{width:100%;padding:16px}
+
+.foot{margin-top:44px;padding:22px;text-align:center;font-size:12px;letter-spacing:.12em;opacity:.75;
+  border-top:1px solid rgba(255,255,255,.16)}
+
+/* 底部玻璃 Dock */
+.dock{margin:44px 14px 0;padding:12px 20px;border-radius:999px;
+  display:flex;justify-content:space-between;align-items:center}
+.dock span{width:44px;height:44px;border-radius:50% 46% 54% 48%/48% 54% 46% 52%;display:grid;place-items:center;
+  background:linear-gradient(140deg, rgba(255,255,255,.6), rgba(255,255,255,.1));font-size:17px;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9)}
+.dock span:active{transform:scale(.92)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top glass">
+  <a class="logo" href="#"><i></i>曜界 Y7</a>
+  <span class="live gt">发布会 · 11.03</span>
+</header>
+
+<section class="hero">
+  <span class="kicker glass gt">直播预约 · 19:30 开讲</span>
+  <h1 class="gt">曜界 <b>Y7</b><br>一滴会流动的光</h1>
+  <p class="sub gt">澈 OS 2 首发液态玻璃引擎：控件实时折射底层世界，随指尖缓缓流动——晶莹得像把黄昏裹进水滴。</p>
+  <div class="cta">
+    <a class="btn btn-main gt" href="#live">预约直播</a>
+    <a class="btn btn-ghost gt" href="#feat">了解澈 OS</a>
+  </div>
+</section>
+
+<div class="stage" aria-hidden="true">
+  <span class="drop d1"></span>
+  <span class="drop d2"></span>
+  <div class="widget w-main glass scrim">
+    <span class="num gt">120<span>Hz</span></span><span class="unit gt">瞳孔屏 · 全程亮屏</span>
+    <div class="cap gt">拖动滑杆，看光在玻璃边缘色散</div>
+    <div style="margin-top:12px"><input type="range" min="0" max="100" value="62" style="width:100%" aria-label="折射演示滑杆"></div>
+  </div>
+  <div class="widget w-ctl glass scrim">
+    <div class="row-ctl gt"><span>流形动效</span>
+      <label class="sw"><input type="checkbox" checked><span class="tr"></span><span class="th"></span></label>
+    </div>
+    <div class="row-ctl gt"><span>边缘色散</span>
+      <label class="sw"><input type="checkbox" checked><span class="tr"></span><span class="th"></span></label>
+    </div>
+  </div>
+</div>
+
+<section class="sec" id="feat">
+  <div class="eyebrow gt">澈 OS 2 · 三件玻璃事</div>
+  <h2 class="gt">把界面泡进光里</h2>
+  <div class="cards">
+    <div class="card glass scrim gt">
+      <h3>一滴光 · 玻璃引擎</h3>
+      <p>系统级实时折射：玻璃是真实的透射材质，底下的世界被它轻轻揉碎，再递还给你。</p>
+    </div>
+    <div class="card glass scrim gt">
+      <h3>流形 · 弹性形变</h3>
+      <p>控件外形跟着内容呼吸，轮廓随滚动流动，像水滴落在斜玻璃上。</p>
+    </div>
+    <div class="card glass scrim gt">
+      <h3>全链路 · 边缘色散</h3>
+      <p>每块玻璃边缘都有 RGB 分离：霞粉与虹紫轻轻错位，角度一变，色散游走。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="spec glass">
+    <div class="spec-in scrim">
+      <div class="eyebrow gt">Y7 旗舰规格</div>
+      <div class="grid gt">
+        <div class="item"><div class="k">瞳孔屏</div><div class="v">6.9″ 120Hz</div></div>
+        <div class="item"><div class="k">平台</div><div class="v">曜芯 X3</div></div>
+        <div class="item"><div class="k">电池</div><div class="v">5800mAh</div></div>
+        <div class="item"><div class="k">快充</div><div class="v">100W</div></div>
+        <div class="item"><div class="k">影像</div><div class="v">一英寸大底</div></div>
+        <div class="item"><div class="k">首发价</div><div class="v">¥4999 起</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="live">
+  <h2 class="gt">11 月 3 日，隔着玻璃见</h2>
+  <a class="btn btn-main gt" href="#">立即预约直播</a>
+</section>
+
+<footer class="foot gt">曜界科技 · 液态玻璃风格演示 · 虚构品牌</footer>
+
+<nav class="dock glass" aria-label="快捷入口">
+  <span>◉</span><span>☰</span><span>✦</span><span>◎</span>
+</nav>
+
+</body>
+</html>

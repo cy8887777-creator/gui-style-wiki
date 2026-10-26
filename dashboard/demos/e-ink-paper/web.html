@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山止阅读 — 把屏幕还给一张纸</title>
+<style>
+/* ============================================================
+   E-INK PAPER — E-Ink 纸感
+   prompt 槽位落实：
+   ① 底/墨：米纸底 #F5F1E6、墨黑 #2B2620 文字（墨色黑而非纯黑）
+   ② 字体：衬线正文 Noto Serif SC 18px / 行高 2.0；等宽注释 JetBrains Mono；标题衬线粗
+   ③ 纸感：SVG feTurbulence 纸纹颗粒 overlay + inset 阴影做的边缘略暗 + 装订线穿孔
+   ④ 强调：荧光橘黄 #B4690E 与荧光黄划线 #FFE082 是唯一「现代污染」
+   ⑤ 动效：翻页硬切（steps 墨水刷新感），全站无平滑过渡、无余晖
+   ⑥ 分区用纸的物理逻辑：装订线 / 折页 / 页码，而非 UI 卡片；圆角 0、无阴影、禁渐变
+   ⑦ best_for：阅读应用 / 专注写作 / 数字戒断产品 → 慢阅读产品页「山止阅读」
+   prompt_negative 全守：无渐变、无发光、无彩色照片（插画全部单色墨点）
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#F5F1E6;               /* 米纸 · 底 */
+  --ink:#2B2620;                 /* 墨黑 · 文字 */
+  --ink-62:rgba(43,38,32,.78);   /* 灰墨 · 段落 */
+  --ink-38:rgba(43,38,32,.38);   /* 淡墨 · 注释线 */
+  --mark:#FFE082;                /* 荧光黄划线 */
+  --accent:#B4690E;              /* 荧光橘黄 · 唯一强调 */
+}
+html{background:var(--paper)}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","宋体",serif;
+  font-size:18px;line-height:2;
+}
+/* 纸纹颗粒 + 边缘略暗（inset 阴影，非渐变） */
+body::before{
+  content:"";position:fixed;inset:0;z-index:40;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.07'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:41;pointer-events:none;
+  box-shadow:inset 0 0 160px rgba(43,38,32,.20);
+}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono","Noto Sans SC",monospace}
+/* ---------- 交互开关（翻页硬切 / 专注模式） ---------- */
+.switch{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- 页框：装订线 · 书页 · 旁注 ---------- */
+.frame{max-width:1180px;margin:0 auto;padding:0 48px 96px;
+  display:grid;grid-template-columns:72px minmax(0,700px) minmax(220px,1fr);column-gap:56px}
+.gutter{position:relative;border-right:2px dashed var(--ink-38)}
+.gutter i{position:absolute;left:-9px;width:14px;height:14px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--ink-38)}
+.gutter i:nth-child(1){top:120px}.gutter i:nth-child(2){top:340px}
+.gutter i:nth-child(3){top:560px}.gutter i:nth-child(4){top:780px}
+.gutter i:nth-child(5){top:1000px}.gutter i:nth-child(6){top:1220px}
+.gutter i:nth-child(7){top:1440px}.gutter i:nth-child(8){top:1660px}
+/* ---------- 页眉 ---------- */
+header{border-bottom:3px double var(--ink)}
+.mast{max-width:1180px;margin:0 auto;padding:26px 48px 18px;
+  display:flex;align-items:baseline;gap:36px}
+.brand{font-size:26px;font-weight:900;letter-spacing:.12em}
+.brand em{font-style:normal;color:var(--accent)}
+.brand small{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-62);letter-spacing:.2em;margin-left:10px}
+nav{margin-left:auto;display:flex;gap:8px}
+nav a{font-size:15px;padding:2px 12px;letter-spacing:.08em}
+nav a:hover{background:var(--ink);color:var(--paper)}
+.zen-label{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-62);
+  border:1px solid var(--ink-38);padding:2px 12px;cursor:pointer;letter-spacing:.1em}
+.zen-label:hover{background:var(--ink);color:var(--paper)}
+/* 专注模式：收起旁注与页码 */
+#zen:checked ~ .frame .notes,
+#zen:checked ~ .frame .folio{display:none}
+#zen:checked ~ .frame{grid-template-columns:72px minmax(0,760px) 0}
+/* ---------- 头版 ---------- */
+.hero{padding:72px 0 64px;border-bottom:1px solid var(--ink-38)}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.34em;color:var(--ink)}
+h1{font-size:58px;font-weight:900;line-height:1.32;letter-spacing:.02em;margin:18px 0 26px}
+h1 span{box-shadow:inset 0 -0.42em var(--mark)}
+.lede{color:var(--ink-62);max-width:36em}
+.lede b{color:var(--ink);font-weight:700}
+.meta-row{margin-top:30px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-62);letter-spacing:.14em}
+.meta-row i{font-style:normal;color:var(--accent);margin:0 10px}
+/* ---------- 选文：翻页硬切 ---------- */
+.reader{padding:56px 0;border-bottom:1px solid var(--ink-38)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:30px}
+.sec-no{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink);letter-spacing:.2em}
+h2{font-size:30px;font-weight:900;letter-spacing:.06em}
+.tabs{margin-left:auto;display:flex}
+.tabs label{font-family:"JetBrains Mono",monospace;font-size:14px;letter-spacing:.1em;
+  padding:2px 14px;border:1px solid var(--ink-38);border-left:0;cursor:pointer;color:var(--ink-62)}
+.tabs label:first-of-type{border-left:1px solid var(--ink-38)}
+.tabs label:hover{color:var(--ink)}
+.sheet{display:none}
+#ch1:checked ~ .frame .tabs label[for=ch1],
+#ch2:checked ~ .frame .tabs label[for=ch2],
+#ch3:checked ~ .frame .tabs label[for=ch3]{background:var(--ink);color:var(--paper)}
+#ch1:checked ~ .frame #s1,
+#ch2:checked ~ .frame #s2,
+#ch3:checked ~ .frame #s3{display:block;animation:inkrefresh .32s steps(3)}
+@keyframes inkrefresh{
+  0%{opacity:.15;filter:contrast(.3)}
+  45%{opacity:.85;filter:contrast(1.4)}
+  100%{opacity:1;filter:none}
+}
+.sheet h3{font-size:24px;font-weight:900;margin-bottom:4px}
+.byline{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-62);letter-spacing:.16em;margin-bottom:24px}
+.sheet p{text-indent:2em;margin-bottom:6px;color:var(--ink-62)}
+.sheet p b{color:var(--ink)}
+.sheet p:first-of-type::first-letter{
+  float:left;font-size:64px;line-height:1;font-weight:900;padding:6px 12px 0 0;color:var(--ink)}
+.scribble{margin-top:22px;padding:14px 18px;border-left:3px solid var(--accent)}
+.scribble .hand{font-family:"Long Cang","Ma Shan Zheng",cursive;font-size:24px;line-height:1.7;color:var(--ink)}
+.scribble .who{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-62);letter-spacing:.14em}
+/* ---------- 功能：纸的目录 ---------- */
+.func{padding:56px 0;border-bottom:1px solid var(--ink-38)}
+.func dl{border-top:1px solid var(--ink-38)}
+.func .row{display:grid;grid-template-columns:200px 1fr;gap:24px;
+  padding:20px 0;border-bottom:1px solid var(--ink-38)}
+.func dt{font-weight:900;font-size:19px}
+.func dt small{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:var(--accent);letter-spacing:.18em;margin-top:2px}
+.func dd{color:var(--ink-62);font-size:16px;line-height:1.9}
+/* ---------- 参数：等宽规格表 ---------- */
+.spec{padding:56px 0}
+.spec table{width:100%;border-collapse:collapse;font-family:"JetBrains Mono","Noto Sans SC",monospace;font-size:14px}
+.spec td{border:1px solid var(--ink-38);padding:10px 16px;line-height:1.7}
+.spec td:first-child{color:var(--ink-62);width:11em}
+/* ---------- 获取 ---------- */
+.get{margin-top:8px;background:var(--ink);color:var(--paper);padding:44px 48px}
+.get h2{font-size:30px}
+.get p{color:rgba(245,241,230,.72);margin:10px 0 26px;max-width:34em}
+.btn{display:inline-block;font-family:"JetBrains Mono","Noto Sans SC",monospace;font-size:15px;
+  letter-spacing:.2em;padding:12px 34px;border:1px solid var(--paper);cursor:pointer}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.btn.mark{border-color:var(--accent);color:var(--mark);margin-left:14px}
+.btn.mark:hover{background:var(--accent);color:var(--ink)}
+/* ---------- 旁注 ---------- */
+.notes{padding-top:120px}
+.note-block{margin-bottom:40px}
+.note-block h4{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;
+  color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:8px;margin-bottom:14px}
+.note-block ul{list-style:none;font-size:15px;color:var(--ink-62);line-height:2.1}
+.note-block li b{font-family:"JetBrains Mono",monospace;color:var(--ink);font-weight:400;font-size:17px}
+.hand-note{font-family:"Long Cang","Ma Shan Zheng",cursive;font-size:24px;line-height:1.8;
+  transform:rotate(-1.5deg);border-bottom:2px solid var(--accent);display:inline-block}
+.notes .say{font-size:15px;color:var(--ink-62)}
+/* ---------- 页脚 ---------- */
+footer{border-top:3px double var(--ink)}
+.colophon{max-width:1180px;margin:0 auto;padding:26px 48px 60px;
+  font-family:"JetBrains Mono","Noto Sans SC",monospace;font-size:13px;color:var(--ink-62);
+  display:flex;gap:28px;flex-wrap:wrap;letter-spacing:.08em}
+.colophon a{border-bottom:1px solid var(--ink-38)}
+.colophon a:hover{background:var(--ink);color:var(--paper)}
+.colophon .right{margin-left:auto}
+/* ---------- 1440 纵向节奏 ---------- */
+@media (min-width:1420px){
+  h1{font-size:62px}
+}
+</style>
+</head>
+<body>
+<!-- 交互状态（纯 CSS） -->
+<input type="radio" name="ch" id="ch1" class="switch" checked>
+<input type="radio" name="ch" id="ch2" class="switch">
+<input type="radio" name="ch" id="ch3" class="switch">
+<input type="checkbox" id="zen" class="switch">
+
+<header>
+  <div class="mast">
+    <div class="brand">山<em>止</em>阅读<small>山止 · 电子书房</small></div>
+    <nav>
+      <a href="#reader">选文</a>
+      <a href="#func">功能</a>
+      <a href="#spec">规格</a>
+    </nav>
+    <label class="zen-label" for="zen">专注开关</label>
+  </div>
+</header>
+
+<div class="frame">
+  <div class="gutter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <main>
+    <!-- 头版 -->
+    <section class="hero">
+      <p class="kicker">VOL.03 · 慢阅读宣言</p>
+      <h1>把屏幕，<br>还给<span>一张纸</span>。</h1>
+      <p class="lede">山止是一座装在口袋里的<b>墨水书房</b>：没有推送，没有信息流，没有小红点。
+      一天只翻开一章，读完了，就合上。剩下的时间，归还给窗外的天气。</p>
+      <p class="meta-row">无推送<i>·</i>无信息流<i>·</i>一天一章<i>·</i>读完即合</p>
+    </section>
+
+    <!-- 选文：硬切换 -->
+    <section class="reader" id="reader">
+      <div class="sec-head">
+        <span class="sec-no">01</span><h2>本周选文</h2>
+        <div class="tabs">
+          <label for="ch1">其一</label>
+          <label for="ch2">其二</label>
+          <label for="ch3">其三</label>
+        </div>
+      </div>
+
+      <article class="sheet" id="s1">
+        <h3>慢，是被发明出来的奢侈品</h3>
+        <p class="byline">选自《纸间漫谈》 · 作者 沈砚秋 · 全文约 2,400 字</p>
+        <p>电灯没有发明之前，黄昏是一整天里最贵的时间。人点一盏油灯，读几页书，字与字的间隙里全是灯芯的哔剥声。<b>慢原本不是美德，只是常态</b>；是速度把常态变成了奢侈品。</p>
+        <p>山止想做的，不过是把这件奢侈品，重新放到每个人的口袋里——用一块不会发光的屏幕，一次只摊开一页纸。</p>
+        <div class="scribble">
+          <span class="hand">「读到灯芯的哔剥声时，我把手机放下了。」</span><br>
+          <span class="who">—— 读者批注 · 第 41 页</span>
+        </div>
+      </article>
+
+      <article class="sheet" id="s2">
+        <h3>墨水屏为什么必须闪一下</h3>
+        <p class="byline">选自《器件小史》 · 作者 陆知微 · 全文约 1,900 字</p>
+        <p>翻页时那一瞬间的黑白闪烁，常被误认成故障。其实那是<b>墨水微胶囊在电场里列队</b>：黑粒子向上，白粒子退场，一页新字就这样被「搬」到表面。</p>
+        <p>山止保留了这一下闪烁，并且把它调得更干脆。因为页面切换一旦有了拖影，人就会把屏幕当成视频；而有了干脆的刷新，屏幕才重新成为纸。</p>
+        <div class="scribble">
+          <span class="hand">「闪一下，像纸被翻过去的声音。」</span><br>
+          <span class="who">—— 读者批注 · 第 7 页</span>
+        </div>
+      </article>
+
+      <article class="sheet" id="s3">
+        <h3>数字戒断的第一周</h3>
+        <p class="byline">选自《口袋书房》 · 作者 顾一苇 · 全文约 3,100 字</p>
+        <p>第一周很难。手指会不受控制地去摸右上角——那里本该有一个红色的圆点。但山止的右上角什么都没有，<b>只有纸的边缘</b>。</p>
+        <p>到第四天，指尖开始习惯另一种触感：翻页、折角、在页边写一行小字。一周之后，通勤的一小时变成了完完整整的一本书的前三章。</p>
+        <div class="scribble">
+          <span class="hand">「第四天，我在地铁上读完了一整章。」</span><br>
+          <span class="who">—— 读者批注 · 第 112 页</span>
+        </div>
+      </article>
+
+      <p class="meta-row folio" style="margin-top:34px">山止选文<i>·</i>第 3 页 / 共 128 页<i>·</i>预计 18 分钟</p>
+    </section>
+
+    <!-- 功能 -->
+    <section class="func" id="func">
+      <div class="sec-head"><span class="sec-no">02</span><h2>纸才有的功能</h2></div>
+      <dl>
+        <div class="row">
+          <dt>一日一章<small>每天零点更新一章</small></dt>
+          <dd>每天零点只更新一章，读完当日的，明日的还锁着。进度不可氪、不可买快，只能等。</dd>
+        </div>
+        <div class="row">
+          <dt>页边批注<small>手写体印在页边</small></dt>
+          <dd>长按句末，写一句自己的话。批注用手写体印在页边，像从图书馆借来的旧书。</dd>
+        </div>
+        <div class="row">
+          <dt>折角不丢<small>折痕永久保留</small></dt>
+          <dd>没有书签按钮，想记就折角。折过的页会留一道永久的折痕，翻回去一眼就找到。</dd>
+        </div>
+        <div class="row">
+          <dt>离线书房<small>不申请网络权限</small></dt>
+          <dd>整座书房装在本机，飞行模式是最好的阅读模式。山止不申请网络权限。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 规格 -->
+    <section class="spec" id="spec">
+      <div class="sec-head"><span class="sec-no">03</span><h2>器件规格</h2></div>
+      <table>
+        <tr><td>屏幕</td><td>6.13 英寸电子墨水屏 · 300 ppi · 无背光</td></tr>
+        <tr><td>刷新</td><td>翻页硬切，全刷一次 / 二十页，无残影余晖</td></tr>
+        <tr><td>正文</td><td>思源宋体 18 px · 行距 2.0 · 两端对齐可选</td></tr>
+        <tr><td>续航</td><td>一次充电约 21 天（按每日一章计）</td></tr>
+        <tr><td>权限</td><td>不联网、不定位、不收集。关掉就是一本书。</td></tr>
+      </table>
+    </section>
+
+    <!-- 获取 -->
+    <section class="get">
+      <h2>把书房装进口袋</h2>
+      <p>山止阅读现于应用商店与墨水屏硬件同步发行。购断制，无订阅、无广告，一次付费，所有选文永久可读。</p>
+      <span class="btn" role="button" tabindex="0">获取山止 · ¥68 买断</span>
+      <span class="btn mark" role="button" tabindex="0">先读样章</span>
+    </section>
+  </main>
+
+  <!-- 旁注 -->
+  <aside class="notes">
+    <div class="note-block">
+      <h4>本周书房</h4>
+      <ul>
+        <li>在读 <b>312</b> 人</li>
+        <li>读完第一章 <b>87%</b></li>
+        <li>折角 <b>1,204</b> 次</li>
+        <li>批注 <b>356</b> 条</li>
+      </ul>
+    </div>
+    <div class="note-block">
+      <h4>读者的话</h4>
+      <p class="hand-note">慢慢读，别赶路。</p>
+      <p class="say" style="margin-top:12px">—— 山止编辑部，每周末手写一句，印在扉页。</p>
+    </div>
+    <div class="note-block">
+      <h4>版本</h4>
+      <ul>
+        <li>口袋版 <b>v3.1</b> · 适配 6-7 寸墨水屏</li>
+        <li>书桌版 <b>v3.1</b> · 适配 10.3 寸手写本</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="colophon">
+    <span>山止阅读 · 电子书房</span>
+    <a href="#reader">本周选文</a>
+    <a href="#func">功能</a>
+    <a href="#spec">规格</a>
+    <span class="right">纸上得来 · 卷三 · 甲辰年秋刷</span>
+  </div>
+</footer>
+</body>
+</html>

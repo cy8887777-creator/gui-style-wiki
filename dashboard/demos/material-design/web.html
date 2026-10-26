@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../fonts.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>栖云笔记 — 一叠会同步的纸</title>
+<style>
+  /* ===== Material Design 3 语义色板（卡片精确 hex） ===== */
+  :root{
+    --primary:#6750A4;          /* M3 主紫 主操作 */
+    --on-primary:#FFFFFF;
+    --primary-container:#EADDFF;
+    --on-primary-container:#21005D;
+    --teal:#00BFA5;             /* 次强调 teal */
+    --deep:#5E35B1;             /* 深紫（应用条/图形） */
+    --accent2:#7C4DFF;          /* 高紫点缀 */
+    --surface:#F5F3F7;          /* M3 面 表面 */
+    --surface-container:#ECE6F0;
+    --surface-variant:#E7E0EC;
+    --on-surface:#1D1B20;
+    --on-surface-var:#49454F;
+    --outline:#79747E;
+    /* M3 层级影：影深与 z 轴绑定 */
+    --e1:0 1px 2px rgba(0,0,0,.30),0 1px 3px 1px rgba(0,0,0,.15);
+    --e2:0 1px 2px rgba(0,0,0,.30),0 2px 6px 2px rgba(0,0,0,.15);
+    --e3:0 1px 3px rgba(0,0,0,.30),0 4px 8px 3px rgba(0,0,0,.15);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--surface);color:var(--on-surface)}
+  body{font-family:"Roboto","Noto Sans SC","Inter",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+  img,svg{display:block}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+  /* ===== 应用条 z1 ===== */
+  .appbar{position:sticky;top:0;z-index:10;background:var(--primary);color:var(--on-primary);box-shadow:var(--e1)}
+  .appbar .in{max-width:1200px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;gap:24px}
+  .appbar .logo{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:500;letter-spacing:.2px}
+  .appbar .logo .mk{width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:15px}
+  .appbar nav{display:flex;gap:8px;margin-left:auto}
+  .appbar nav a{font-size:14px;font-weight:500;letter-spacing:.1px;padding:8px 14px;border-radius:20px;transition:background .2s}
+  .appbar nav a:hover{background:rgba(255,255,255,.12)}
+  .appbar .get{background:var(--on-primary);color:var(--primary);border-radius:20px;padding:8px 20px;font-weight:600}
+  .appbar .get:hover{box-shadow:var(--e1)}
+
+  /* ===== 波纹反馈（纯 CSS） ===== */
+  .ripple{position:relative;overflow:hidden}
+  .ripple::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(255,255,255,.4);opacity:0;transform:scale(0);pointer-events:none}
+  .ripple:active::after{animation:ink .5s ease-out}
+  .ripple.dark::after{background:rgba(103,80,164,.28)}
+  @keyframes ink{0%{opacity:.85;transform:scale(0)}100%{opacity:0;transform:scale(30)}}
+
+  /* ===== 按钮 ===== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 24px;border-radius:20px;font-size:14px;font-weight:600;letter-spacing:.5px;cursor:pointer;border:0;transition:box-shadow .25s,transform .25s,background .2s}
+  .btn-filled{background:var(--primary);color:var(--on-primary)}
+  .btn-filled:hover{box-shadow:var(--e1)}
+  .btn-tonal{background:var(--primary-container);color:var(--on-primary-container)}
+  .btn-tonal:hover{box-shadow:var(--e1)}
+  .btn-outline{background:transparent;color:var(--primary);box-shadow:inset 0 0 0 1px var(--outline)}
+  .btn-outline:hover{background:rgba(103,80,164,.08)}
+
+  /* ===== Hero ===== */
+  .hero{padding:64px 0 56px;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+  .hero .chip{display:inline-flex;align-items:center;gap:8px;background:var(--primary-container);color:var(--on-primary-container);font-size:13px;font-weight:500;padding:6px 14px;border-radius:8px;margin-bottom:24px}
+  .hero .chip i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  .hero h1{font-size:54px;line-height:1.16;font-weight:500;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--primary)}
+  .hero p{margin-top:20px;font-size:17px;color:var(--on-surface-var);max-width:460px}
+  .hero .acts{margin-top:32px;display:flex;gap:12px}
+  .hero .hint{margin-top:20px;font-size:13px;color:var(--on-surface-var)}
+  /* Hero 视觉：纸面层级示意 */
+  .paper-stack{position:relative;min-height:440px}
+  .sheet{position:absolute;background:#FFFFFF;border-radius:28px;box-shadow:var(--e2)}
+  .sheet.back{left:24px;top:24px;right:64px;bottom:56px;transform:rotate(2deg);background:var(--surface-container)}
+  .sheet.mid{left:56px;top:48px;right:24px;bottom:24px;transform:rotate(-1.5deg)}
+  .sheet.front{left:40px;top:64px;right:40px;bottom:40px;padding:24px;overflow:hidden}
+  .sheet .mini-bar{height:44px;background:var(--deep);border-radius:20px 20px 0 0;position:absolute;left:0;right:0;top:0;display:flex;align-items:center;padding:0 20px;color:#fff;font-size:14px;font-weight:500}
+  .sheet .note{margin-top:64px;background:var(--surface);border-radius:12px;padding:14px 16px;box-shadow:var(--e1)}
+  .sheet .note b{display:block;font-size:14px;font-weight:500}
+  .sheet .note span{font-size:12px;color:var(--on-surface-var)}
+  .sheet .note+.note{margin-top:12px}
+  .sheet .note .tag{float:right;font-size:11px;color:var(--primary);background:var(--primary-container);border-radius:8px;padding:2px 8px}
+  .sheet .fab{position:absolute;right:20px;bottom:20px;width:56px;height:56px;border-radius:16px;background:var(--teal);box-shadow:var(--e3);display:flex;align-items:center;justify-content:center}
+  .sheet .fab svg{width:24px;height:24px;stroke:#fff;stroke-width:2.4;fill:none}
+
+  /* ===== 特性卡 z2 · 8dp 网格 ===== */
+  .features{padding:40px 0 24px}
+  .features h2{font-size:30px;font-weight:500;letter-spacing:-.2px}
+  .features .sub{margin-top:8px;color:var(--on-surface-var);font-size:15px}
+  .cards{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:#fff;border-radius:12px;box-shadow:var(--e1);padding:24px;transition:box-shadow .25s,transform .25s}
+  .card:hover{box-shadow:var(--e2);transform:translateY(-2px)}
+  .card .ico{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .card:nth-child(1) .ico{background:var(--primary-container);color:var(--primary)}
+  .card:nth-child(2) .ico{background:#CCFCF3;color:#00695C}
+  .card:nth-child(3) .ico{background:#E8DAFF;color:var(--deep)}
+  .card .ico svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none}
+  .card h3{font-size:17px;font-weight:500}
+  .card p{margin-top:8px;font-size:14px;color:var(--on-surface-var)}
+
+  /* ===== 规范条（fp 展示） ===== */
+  .specs{padding:32px 0 56px}
+  .spec-row{display:flex;flex-wrap:wrap;gap:12px}
+  .spec{background:var(--surface-container);border-radius:8px;padding:14px 20px;min-width:200px}
+  .spec b{display:block;font-size:18px;font-weight:600;color:var(--deep);letter-spacing:.3px}
+  .spec span{font-size:12px;color:var(--on-surface-var)}
+
+  /* ===== CTA 区 ===== */
+  .cta{margin:16px 0 64px;background:var(--primary-container);border-radius:28px;padding:56px 56px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .cta h2{font-size:28px;font-weight:500;color:var(--on-primary-container)}
+  .cta p{margin-top:8px;color:#4A4458;font-size:15px}
+  .cta .acts{display:flex;gap:12px;flex:none}
+
+  /* ===== 页脚 ===== */
+  footer{background:var(--surface-container);padding:40px 0 32px;color:var(--on-surface-var);font-size:13px}
+  footer .cols{display:flex;gap:64px;flex-wrap:wrap}
+  footer b{display:block;color:var(--on-surface);font-size:14px;font-weight:500;margin-bottom:12px}
+  footer a{display:block;padding:4px 0}
+  footer a:hover{color:var(--primary)}
+  footer .fine{margin-top:32px;padding-top:16px;border-top:1px solid var(--surface-variant);color:var(--on-surface-var)}
+
+  /* ===== FAB z3+ 固定悬浮 ===== */
+  .fab-global{position:fixed;right:24px;bottom:24px;z-index:20;width:56px;height:56px;border-radius:16px;background:var(--teal);box-shadow:var(--e3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,box-shadow .2s}
+  .fab-global:hover{transform:translateY(-2px);box-shadow:0 8px 12px 4px rgba(0,0,0,.15)}
+  .fab-global svg{width:24px;height:24px;stroke:#fff;stroke-width:2.4;fill:none}
+</style>
+</head>
+<body>
+
+<!-- 应用条 z1：影浅 -->
+<header class="appbar">
+  <div class="in">
+    <a class="logo" href="#"><span class="mk">栖</span>栖云笔记</a>
+    <nav>
+      <a class="ripple" href="#">功能</a>
+      <a class="ripple" href="#">模板</a>
+      <a class="ripple" href="#">定价</a>
+      <a class="ripple" href="#">下载</a>
+      <a class="get ripple" href="#">免费开始</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="chip"><i></i>Material You · 动态取色已上线</span>
+      <h1>一叠<em>会同步</em>的纸，<br>装下团队的每一点灵感</h1>
+      <p>栖云笔记是一套跨平台笔记与知识库工具。安卓、桌面与网页共享同一套 Material 体验：影子的深浅标明信息的轻重，波纹回应每一次触碰。</p>
+      <div class="acts">
+        <a class="btn btn-filled ripple" href="#">创建笔记本</a>
+        <a class="btn btn-tonal ripple dark" href="#">观看 90 秒演示</a>
+      </div>
+      <div class="hint">支持 Android / Windows / macOS / Web · 8dp 网格对齐</div>
+    </div>
+    <div class="paper-stack" aria-hidden="true">
+      <div class="sheet back"></div>
+      <div class="sheet mid"></div>
+      <div class="sheet front">
+        <div class="mini-bar">栖云笔记</div>
+        <div class="note"><span class="tag">今日</span><b>产品评审 · 三月迭代</b><span>上周 14:32 编辑 · 与 阿禾 协作</span></div>
+        <div class="note"><span class="tag">灵感</span><b>春季营销视觉关键词</b><span>昨天 09:10 语音速记</span></div>
+        <div class="note"><b>读书摘录 · 《设计中的设计》</b><span>3 月 18 日归档</span></div>
+        <div class="fab"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>纸面层级，安放每一条思绪</h2>
+    <p class="sub">应用条、卡片、悬浮按钮各居其层——影子告诉你什么更重要。</p>
+    <div class="cards">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M4 8V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2M8 13h8"/></svg></div>
+        <h3>层级化知识库</h3>
+        <p>分区 → 笔记 → 段落三级结构，面包屑与导航栏随层级自动加深底色，位置感从影子里长出来。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16" fill="currentColor" stroke="none"/></svg></div>
+        <h3>动态取色主题</h3>
+        <p>Material You 从你选择的壁纸生成整套色板，界面与内容同源；深浅两种模式一键切换。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3l-6 6M21 9V3h-6"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <h3>离线优先同步</h3>
+        <p>地铁里照常记录，联网后按段落增量同步；冲突以时间线合并，永不覆盖你的字。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="specs">
+    <div class="spec-row">
+      <div class="spec"><b>8dp</b><span>网格与间距基数</span></div>
+      <div class="spec"><b>z1 – z24</b><span>层级影等级</span></div>
+      <div class="spec"><b>4 – 28px</b><span>组件圆角谱系</span></div>
+      <div class="spec"><b>200 – 300ms</b><span>共享轴转场强缓动</span></div>
+      <div class="spec"><b>墨水波纹</b><span>签名触碰反馈</span></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>现在开始，铺好你的第一张纸</h2>
+      <p>免费版含 3 个分区与无限笔记，无需绑定支付方式。</p>
+    </div>
+    <div class="acts">
+      <a class="btn btn-filled ripple" href="#">免费创建账户</a>
+      <a class="btn btn-outline ripple dark" href="#">下载桌面端</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>产品</b><a href="#">功能总览</a><a href="#">更新日志</a><a href="#">路线图</a></div>
+      <div><b>资源</b><a href="#">使用指南</a><a href="#">模板中心</a><a href="#">开发者 API</a></div>
+      <div><b>公司</b><a href="#">关于栖云</a><a href="#">加入我们</a><a href="#">联系方式</a></div>
+    </div>
+    <div class="fine">© 2026 栖云笔记 QiCloud Notes · 沪ICP备2026号示例 · 以 Material Design 3 致敬纸的秩序</div>
+  </div>
+</footer>
+
+<!-- FAB z3+：影最深 -->
+<div class="fab-global" title="新建笔记"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+
+</body>
+</html>

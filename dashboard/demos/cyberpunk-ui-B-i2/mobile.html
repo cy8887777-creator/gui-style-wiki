@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云枢 CloudHub · 订单列表</title>
+<style>
+:root{
+  --bg0:#07070C; --bg1:#0D0D14; --panel:rgba(16,18,28,.85);
+  --cyan:#29F1E6; --cyan-d:rgba(41,241,230,.16);
+  --yel:#E8FF2B; --grn:#7CFF6B; --red:#FF3D5E;
+  --tx:#C9D2E3; --dim:#76839B; --faint:#4A5468;
+  --mono:"JetBrains Mono","Cascadia Code",ui-monospace,Consolas,"Courier New",monospace;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#050508}
+body{font-family:var(--sans);color:var(--tx);font-size:13px;line-height:1.5;
+  -webkit-font-smoothing:antialiased}
+/* 屏幕本体：噪点 + 扫描线 + 雨丝 */
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="140" height="140" filter="url(%23n)"/></svg>');}
+.fx-scan{position:fixed;inset:0;z-index:59;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px)}
+.fx-rain{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fx-rain i{position:absolute;top:-140px;width:1px;
+  background:linear-gradient(180deg,transparent,rgba(41,241,230,.4) 60%,rgba(232,255,43,.22));
+  animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(130vh)}}
+/* ===== 设备画布 390 ===== */
+.app{width:390px;margin:0 auto;min-height:100vh;position:relative;z-index:3;
+  background:linear-gradient(180deg,#0A0A11,var(--bg1) 260px,#0B0B12);
+  box-shadow:0 0 0 1px rgba(41,241,230,.09),0 0 80px rgba(0,0,0,.9) inset;
+  display:flex;flex-direction:column}
+/* ===== 顶部：状态行 + 搜索 ===== */
+.sysrow{display:flex;align-items:center;gap:8px;padding:7px 14px 0;
+  font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--faint)}
+.sysrow .live{color:var(--grn);text-shadow:0 0 6px rgba(124,255,107,.6)}
+.sysrow .jp{margin-left:auto;color:var(--cyan);opacity:.75}
+.sysrow #clock{color:var(--dim)}
+.hdr{padding:8px 14px 10px;border-bottom:1px solid var(--cyan-d);
+  background:linear-gradient(180deg,rgba(13,13,20,.97),rgba(15,14,24,.92));
+  box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.hrow{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.hrow .zh{font-size:19px;font-weight:800;letter-spacing:2px;color:#F0F5FF;
+  text-shadow:1.5px 0 rgba(255,61,94,.5),-1.5px 0 rgba(41,241,230,.6)}
+.hrow .en{font-family:var(--mono);font-size:11px;letter-spacing:2.5px;color:var(--yel);
+  text-shadow:0 0 8px rgba(232,255,43,.45)}
+.hrow .cnt{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.search{display:flex;align-items:center;gap:8px;height:36px;padding:0 11px;
+  border:1px solid var(--cyan-d);background:rgba(8,10,16,.85);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
+  box-shadow:inset 0 0 14px rgba(0,0,0,.5)}
+.search b{font-family:var(--mono);font-weight:400;color:var(--cyan);font-size:12px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--tx);
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.5px;caret-color:var(--yel)}
+.search input::placeholder{color:var(--faint)}
+.search .scan{color:var(--yel);font-family:var(--mono);font-size:11px;cursor:pointer}
+/* ===== 状态筛选 tab ===== */
+.tabs{display:flex;gap:4px;padding:8px 10px;overflow-x:auto;scrollbar-width:none;
+  border-bottom:1px solid rgba(41,241,230,.1);background:rgba(8,8,14,.7);position:sticky;top:0;z-index:10}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font-family:var(--mono);font-size:11.5px;letter-spacing:1px;color:var(--dim);
+  background:none;border:1px solid transparent;padding:5px 11px;cursor:pointer}
+.tab em{font-style:normal;font-size:10px;color:var(--faint)}
+.tab.on{color:var(--yel);border-color:rgba(232,255,43,.45);background:var(--yel-d);
+  text-shadow:0 0 7px rgba(232,255,43,.55);position:relative}
+.tab.on::after{content:"";position:absolute;left:9px;right:9px;bottom:-9px;height:2px;
+  background:var(--yel);box-shadow:0 0 8px var(--yel)}
+/* ===== 订单卡片列表 ===== */
+.list{flex:1;padding:10px 12px 14px;display:flex;flex-direction:column;gap:9px}
+.card{position:relative;background:var(--panel);border:1px solid rgba(41,241,230,.15);
+  padding:10px 12px 9px;box-shadow:inset 0 0 26px rgba(0,0,0,.45)}
+.card::before{content:"";position:absolute;top:0;left:0;width:10px;height:10px;
+  border-top:2px solid var(--cyan);border-left:2px solid var(--cyan);opacity:.7}
+.card::after{content:"";position:absolute;bottom:0;right:0;width:10px;height:10px;
+  border-bottom:2px solid var(--yel);border-right:2px solid var(--yel);opacity:.5}
+.card.bad{border-color:rgba(255,61,94,.45)}
+.card.bad::before{border-color:var(--red)}
+.c-top{display:flex;align-items:center;gap:8px;padding-bottom:6px;
+  border-bottom:1px dashed rgba(255,255,255,.08)}
+.c-top .ono{font-family:var(--mono);font-size:11px;letter-spacing:.5px;color:var(--cyan);
+  text-shadow:0 0 6px rgba(41,241,230,.3)}
+.c-top .tm{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.c-goods{margin:7px 0 2px;font-size:13.5px;color:#E9EEFA;font-weight:600}
+.c-goods em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim);font-weight:400}
+.c-sub{font-size:11.5px;color:var(--dim)}
+.c-sub .pay{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.c-foot{display:flex;align-items:center;margin-top:8px}
+.amt{font-family:var(--mono);font-size:16px;font-weight:700;color:#F2F6FF;
+  text-shadow:0 0 10px rgba(41,241,230,.3)}
+.amt small{font-size:11px;color:var(--dim);font-weight:400}
+.c-btns{margin-left:auto;display:flex;gap:6px}
+.cbtn{font-family:var(--mono);font-size:11px;letter-spacing:1px;padding:4px 11px;cursor:pointer;
+  color:var(--cyan);background:rgba(41,241,230,.08);border:1px solid rgba(41,241,230,.45);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%)}
+.cbtn:hover{box-shadow:0 0 10px rgba(41,241,230,.35)}
+.cbtn.pri{color:#0A0A10;background:var(--yel);border-color:var(--yel);font-weight:700;
+  text-shadow:none}
+.cbtn.pri:hover{box-shadow:0 0 12px rgba(232,255,43,.55)}
+.cbtn.dgr{color:var(--red);border-color:rgba(255,61,94,.55);background:rgba(255,61,94,.1)}
+/* 状态徽章 */
+.st{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:1px;padding:1px 8px;border:1px solid}
+.st i{width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+.st-paid{color:var(--grn);border-color:rgba(124,255,107,.5);background:rgba(124,255,107,.08);text-shadow:0 0 6px rgba(124,255,107,.5)}
+.st-ship{color:var(--cyan);border-color:rgba(41,241,230,.5);background:rgba(41,241,230,.08)}
+.st-ship i{animation:pl 1.8s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+.st-pend{color:var(--yel);border-color:rgba(232,255,43,.5);background:rgba(232,255,43,.07);
+  animation:mfl 2.8s steps(1) infinite}
+@keyframes mfl{0%,88%{opacity:1}92%,96%{opacity:.2}100%{opacity:1}}
+.st-bad{color:var(--red);border-color:rgba(255,61,94,.6);background:rgba(255,61,94,.1);
+  text-shadow:0 0 7px rgba(255,61,94,.7);animation:mfl 1.9s steps(1) infinite}
+.st-done{color:#9AF58F;border-color:rgba(154,245,143,.3);opacity:.75}
+.st-ref{color:var(--faint);border-color:rgba(255,255,255,.14)}
+.st-pend + .cd{font-family:var(--mono);font-size:10px;color:var(--yel);opacity:.8}
+.empty{display:none;text-align:center;padding:34px 0 44px;color:var(--faint);
+  font-family:var(--mono);font-size:11px;letter-spacing:2px}
+.empty b{display:block;font-size:22px;margin-bottom:8px;color:var(--cyan);opacity:.5}
+.foot-hint{padding:0 14px 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:1.5px;
+  color:var(--faint);text-align:center}
+/* ===== 底部导航 ===== */
+.bot{position:sticky;bottom:0;z-index:20;display:flex;height:56px;
+  border-top:1px solid var(--cyan-d);
+  background:linear-gradient(0deg,rgba(10,10,17,.98),rgba(14,13,22,.94));
+  box-shadow:0 -8px 24px rgba(0,0,0,.55)}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--faint);font-size:10px;text-decoration:none;position:relative}
+.bn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.bn.on{color:var(--yel);text-shadow:0 0 8px rgba(232,255,43,.5)}
+.bn.on svg{filter:drop-shadow(0 0 5px rgba(232,255,43,.7))}
+.bn .bdg{position:absolute;top:6px;right:calc(50% - 16px);font-family:var(--mono);font-size:9px;
+  color:var(--red);border:1px solid rgba(255,61,94,.6);background:rgba(30,6,10,.9);padding:0 4px}
+.bn.fab{color:#0A0A10}
+.bn.fab .fab-in{width:40px;height:40px;margin-top:-16px;display:grid;place-items:center;
+  background:var(--cyan);clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%);
+  box-shadow:0 0 16px rgba(41,241,230,.65);font-family:var(--mono);font-size:17px;font-weight:700}
+.bn.fab span.lb{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="fx-rain" aria-hidden="true">
+    <i style="left:6%;height:110px;animation-duration:4.2s;animation-delay:-1.2s"></i>
+    <i style="left:18%;height:85px;animation-duration:3.5s;animation-delay:-2.4s"></i>
+    <i style="left:33%;height:130px;animation-duration:5.6s;animation-delay:-.7s"></i>
+    <i style="left:47%;height:95px;animation-duration:4.8s;animation-delay:-3s"></i>
+    <i style="left:62%;height:120px;animation-duration:3.9s;animation-delay:-1.6s"></i>
+    <i style="left:78%;height:88px;animation-duration:5.1s;animation-delay:-2.1s"></i>
+    <i style="left:91%;height:125px;animation-duration:4.5s;animation-delay:-.4s"></i>
+  </div>
+  <div class="fx-scan" aria-hidden="true"></div>
+
+  <!-- 顶部 -->
+  <header class="hdr">
+    <div class="sysrow">
+      <span class="live">●LIVE</span><span>SECTOR-09</span><span id="clock">--:--</span>
+      <span>▮▮▮▯ 雨量87%</span><span class="jp">受注リスト</span>
+    </div>
+    <div class="hrow">
+      <span class="zh">订单</span><span class="en">ORDERS//LIST</span>
+      <span class="cnt">今日 12,847 · 异常 37</span>
+    </div>
+    <div class="search">
+      <b>&gt;_</b>
+      <input id="q" placeholder="搜索 订单号 / 客户 / 商品" aria-label="搜索订单">
+      <span class="scan">⌗扫码</span>
+    </div>
+  </header>
+
+  <!-- 状态筛选 -->
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-f="all">全部 <em>8</em></button>
+    <button class="tab" data-f="pend">待支付 <em>1</em></button>
+    <button class="tab" data-f="paid">已支付 <em>2</em></button>
+    <button class="tab" data-f="ship">履约中 <em>2</em></button>
+    <button class="tab" data-f="bad">异常 <em>1</em></button>
+  </nav>
+
+  <!-- 订单卡片 -->
+  <main class="list" id="list">
+    <article class="card" data-st="pend" data-txt="ch-1026-94534 何夜阑 荧光雨伞 花呗">
+      <div class="c-top"><span class="ono">CH-1026-94534</span><span class="st st-pend"><i></i>待支付</span><span class="tm">21:48</span></div>
+      <div class="c-goods">荧光涂层雨伞 NEON-UM <em>×1</em></div>
+      <div class="c-sub">客户 何夜阑 · <span class="pay">花呗</span> · <span class="cd">支付剩余 14:59</span></div>
+      <div class="c-foot"><span class="amt">¥89.00</span>
+        <span class="c-btns"><button class="cbtn">取消</button><button class="cbtn pri">去支付</button></span></div>
+    </article>
+
+    <article class="card" data-st="paid" data-txt="ch-1026-94521 林晚秋 全息投影键盘 hk-7 支付宝">
+      <div class="c-top"><span class="ono">CH-1026-94521</span><span class="st st-paid"><i></i>已支付</span><span class="tm">21:47</span></div>
+      <div class="c-goods">全息投影键盘 HK-7 <em>×1</em></div>
+      <div class="c-sub">客户 林晚秋 · <span class="pay">支付宝</span></div>
+      <div class="c-foot"><span class="amt">¥1,299.00</span>
+        <span class="c-btns"><button class="cbtn">详情</button><button class="cbtn pri">催发货</button></span></div>
+    </article>
+
+    <article class="card" data-st="ship" data-txt="ch-1026-94518 赵砚 冷萃咖啡礼盒 微信支付">
+      <div class="c-top"><span class="ono">CH-1026-94518</span><span class="st st-ship"><i></i>履约中·分拣</span><span class="tm">21:46</span></div>
+      <div class="c-goods">冷萃咖啡礼盒 <em>×2</em></div>
+      <div class="c-sub">客户 赵砚 · <span class="pay">微信支付</span> · 波次 WAVE-42</div>
+      <div class="c-foot"><span class="amt">¥316.00</span>
+        <span class="c-btns"><button class="cbtn">轨迹</button></span></div>
+    </article>
+
+    <article class="card" data-st="ship" data-txt="ch-1026-94515 孙一宁 无线降噪耳机 air-3 云闪付">
+      <div class="c-top"><span class="ono">CH-1026-94515</span><span class="st st-ship"><i></i>履约中·打包</span><span class="tm">21:45</span></div>
+      <div class="c-goods">无线降噪耳机 AIR-3 <em>×1</em></div>
+      <div class="c-sub">客户 孙一宁 · <span class="pay">云闪付</span></div>
+      <div class="c-foot"><span class="amt">¥459.00</span>
+        <span class="c-btns"><button class="cbtn">轨迹</button></span></div>
+    </article>
+
+    <article class="card" data-st="paid" data-txt="ch-1026-94509 郭川 机械键盘 k87 支付宝">
+      <div class="c-top"><span class="ono">CH-1026-94509</span><span class="st st-paid"><i></i>已支付</span><span class="tm">21:45</span></div>
+      <div class="c-goods">机械键盘 K87 <em>×1</em></div>
+      <div class="c-sub">客户 郭川 · <span class="pay">支付宝</span></div>
+      <div class="c-foot"><span class="amt">¥699.00</span>
+        <span class="c-btns"><button class="cbtn">详情</button><button class="cbtn pri">催发货</button></span></div>
+    </article>
+
+    <article class="card bad" data-st="bad" data-txt="ch-1026-94503 唐薇 香薰蜡烛套装 微信支付">
+      <div class="c-top"><span class="ono">CH-1026-94503</span><span class="st st-bad"><i></i>异常·地址校验失败</span><span class="tm">21:44</span></div>
+      <div class="c-goods">香薰蜡烛套装 <em>×1</em></div>
+      <div class="c-sub">客户 唐薇 · <span class="pay">微信支付</span> · 风控码 RC-0417</div>
+      <div class="c-foot"><span class="amt">¥189.00</span>
+        <span class="c-btns"><button class="cbtn">日志</button><button class="cbtn dgr">人工处理</button></span></div>
+    </article>
+
+    <article class="card" data-st="done" data-txt="ch-1026-94490 苏叶 钛真空保温杯 微信支付">
+      <div class="c-top"><span class="ono">CH-1026-94490</span><span class="st st-done"><i></i>已完成</span><span class="tm">21:42</span></div>
+      <div class="c-goods">钛真空保温杯 500ml <em>×3</em></div>
+      <div class="c-sub">客户 苏叶 · <span class="pay">微信支付</span> · 已签收</div>
+      <div class="c-foot"><span class="amt">¥246.00</span>
+        <span class="c-btns"><button class="cbtn">详情</button></span></div>
+    </article>
+
+    <article class="card" data-st="ref" data-txt="ch-1026-94481 秦墨 蓝牙音箱 pulse 支付宝">
+      <div class="c-top"><span class="ono">CH-1026-94481</span><span class="st st-ref"><i></i>已退款</span><span class="tm">21:40</span></div>
+      <div class="c-goods">蓝牙音箱 PULSE <em>×1</em></div>
+      <div class="c-sub">客户 秦墨 · <span class="pay">支付宝</span> · 原路退回</div>
+      <div class="c-foot"><span class="amt">¥349.00</span>
+        <span class="c-btns"><button class="cbtn">详情</button></span></div>
+    </article>
+
+    <div class="empty" id="empty"><b>⌀</b>NO SIGNAL · 无匹配订单</div>
+  </main>
+  <div class="foot-hint">CH-GATEWAY-03 · 延迟≤3s · ネオン第九区节点 · ver 4.2.1-neon</div>
+
+  <!-- 底部导航 -->
+  <nav class="bot">
+    <a class="bn" href="#"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>总览</a>
+    <a class="bn on" href="#"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>订单</a>
+    <a class="bn fab" href="#"><span class="fab-in">⌗</span><span class="lb">扫码</span></a>
+    <a class="bn" href="#"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 10-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2 2 0 004 0"/></svg>消息<span class="bdg">3</span></a>
+    <a class="bn" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>我的</a>
+  </nav>
+</div>
+
+<script>
+(function(){
+  // 时钟
+  var ck=document.getElementById('clock');
+  function tick(){var d=new Date();
+    ck.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');}
+  tick();setInterval(tick,1000);
+  // 状态筛选 + 搜索（叠加生效）
+  var tabs=document.querySelectorAll('#tabs .tab'),filter='all',q='';
+  var cards=document.querySelectorAll('#list .card'),empty=document.getElementById('empty');
+  function apply(){var n=0;
+    cards.forEach(function(c){
+      var ok=(filter==='all'||c.dataset.st===filter)&&(!q||c.dataset.txt.indexOf(q)>-1);
+      c.style.display=ok?'':'none'; if(ok)n++;});
+    empty.style.display=n?'none':'block';}
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(o){o.classList.remove('on')});t.classList.add('on');
+    filter=t.dataset.f;apply();});});
+  document.getElementById('q').addEventListener('input',function(e){
+    q=e.target.value.trim().toLowerCase();apply();});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>云枢 CloudHub · 订单管理控制台</title>
+<style>
+:root{
+  --ink:#141414; --paper:#FAF6EE;
+  --rose:#FF3366; --blue:#33CCFF; --lemon:#FFD93D;
+  --mint:#9BF0D1; --pink:#FFB3D9; --lav:#C9B8FF;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Trebuchet MS","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.page{width:1440px;margin:0 auto;position:relative}
+
+/* ---------- 孟菲斯装饰层（反网格散点，均为无意义形状） ---------- */
+.deco{position:absolute;pointer-events:none;z-index:5}
+.dots{background-image:radial-gradient(var(--ink) 2px,transparent 2.5px);background-size:13px 13px}
+.sq{border:3px solid var(--ink)}
+.stripes{background:repeating-linear-gradient(45deg,var(--rose) 0 7px,#fff 7px 14px)}
+
+/* ---------- 顶部导航 ---------- */
+.topbar{
+  position:relative;z-index:3;height:66px;display:flex;align-items:center;gap:18px;
+  padding:0 28px;border-bottom:3px solid var(--ink);background:#fff;
+}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:20px;letter-spacing:.5px}
+.logo-mark{
+  width:36px;height:36px;background:var(--rose);border:3px solid var(--ink);
+  transform:rotate(-8deg);box-shadow:3px 3px 0 var(--ink);
+  display:grid;place-items:center;color:#fff;font-size:18px;font-weight:900;
+}
+.logo .en{font-size:12px;font-weight:900;color:#6b6353;letter-spacing:2px;align-self:flex-end;padding-bottom:4px}
+.tnav{display:flex;gap:2px;margin-left:14px}
+.tnav a{
+  padding:6px 15px;font-size:14px;font-weight:700;color:var(--ink);
+  text-decoration:none;border:2.5px solid transparent;
+}
+.tnav a.on{
+  background:var(--lemon);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);
+  transform:rotate(-2deg);font-weight:900;
+}
+.tsearch{
+  margin-left:auto;width:250px;height:38px;border:3px solid var(--ink);background:#fff;
+  padding:0 12px;font-size:13px;font-family:inherit;outline:none;box-shadow:3px 3px 0 var(--ink);
+}
+.tsearch:focus{box-shadow:3px 3px 0 var(--blue)}
+.bell{position:relative;width:38px;height:38px;border:2.5px solid var(--ink);background:#fff;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.bell i{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:var(--rose);border:2px solid var(--ink)}
+.avatar{
+  width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);background:var(--lav);
+  display:grid;place-items:center;font-weight:900;font-size:14px;box-shadow:2px 2px 0 var(--ink);
+}
+
+/* ---------- 布局：侧边菜单 + 主区 ---------- */
+.layout{display:flex;align-items:stretch;position:relative;z-index:2}
+.sidebar{
+  width:232px;flex:none;border-right:3px solid var(--ink);background:#fff;
+  padding:20px 14px 26px;position:relative;
+}
+.sgroup{font-size:11px;font-weight:900;letter-spacing:3px;color:#8a8478;margin:18px 8px 8px}
+.sitem{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;margin:5px 0;
+  font-size:14px;font-weight:700;border:2.5px solid transparent;cursor:pointer;user-select:none;
+}
+.sitem:hover{border-color:var(--ink)}
+.sitem.on{background:var(--lemon);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-1deg);font-weight:900}
+.sbadge{
+  margin-left:auto;background:var(--rose);color:#fff;font-size:11px;font-weight:900;
+  border:2px solid var(--ink);padding:0 7px;border-radius:999px;line-height:16px;
+}
+.spromo{
+  margin:26px 4px 0;padding:14px 12px;background:var(--mint);border:3px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg);position:relative;
+}
+.spromo b{font-size:14px;font-weight:900;display:block}
+.spromo span{font-size:11px;display:block;margin-top:4px}
+
+.main{flex:1;min-width:0;padding:26px 28px 44px;position:relative}
+
+/* ---------- 页头 ---------- */
+.page-head{display:flex;align-items:flex-end;gap:16px;position:relative}
+.h1{font-size:32px;font-weight:900;letter-spacing:1px;position:relative;display:inline-block;line-height:1.15;margin:0}
+.h1 .swipe{position:absolute;left:-5px;right:-8px;bottom:3px;height:13px;background:var(--pink);z-index:-1;transform:rotate(-1.2deg)}
+.live{
+  display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--lemon);
+  font-weight:900;font-size:11px;letter-spacing:2px;padding:5px 11px;transform:rotate(3deg);
+  box-shadow:3px 3px 0 var(--rose);
+}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block}
+.head-date{margin-left:auto;font-size:13px;font-weight:700;color:#55503f;display:flex;align-items:center;gap:14px}
+.btn{
+  font-family:inherit;font-size:13px;font-weight:900;padding:8px 16px;cursor:pointer;
+  border:3px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);color:var(--ink);
+}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.solid{background:var(--rose);color:#fff}
+.btn.lemon{background:var(--lemon)}
+
+/* ---------- 指标卡 ---------- */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:24px 0 26px}
+.mcard{
+  position:relative;border:3px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink);
+  padding:16px 18px 14px;min-height:136px;
+}
+.mcard.c-blue{background:var(--blue)} .mcard.c-lemon{background:var(--lemon)}
+.mcard.c-mint{background:var(--mint)} .mcard.c-pink{background:var(--pink)}
+.mlabel{font-size:13px;font-weight:900;display:flex;align-items:center;gap:9px;letter-spacing:1px}
+.mnum{font-size:34px;font-weight:900;margin:10px 0 6px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.mnum small{font-size:15px;font-weight:900;margin-left:2px}
+.mrow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#2b2b2b}
+.delta{font-weight:900;font-size:11px;padding:1px 8px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:#fff}
+.delta.up{background:var(--mint)} .delta.bad{background:var(--rose);color:#fff}
+.mcorner{position:absolute;top:-12px;right:-10px}
+
+/* ---------- 图表卡 ---------- */
+.panel{border:3px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink);padding:18px 22px 16px;margin-bottom:26px;position:relative}
+.panel-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.panel-head h2{font-size:17px;font-weight:900;letter-spacing:1px;margin:0;display:flex;align-items:center;gap:10px}
+.panel-head .tag{font-size:11px;font-weight:900;background:var(--lav);border:2px solid var(--ink);padding:1px 8px;transform:rotate(-2deg)}
+.legend{margin-left:auto;display:flex;gap:16px;font-size:12px;font-weight:700}
+.legend .sw{display:inline-block;width:14px;height:14px;border:2.5px solid var(--ink);vertical-align:-2px;margin-right:6px}
+#trend{display:block;width:100%;height:auto}
+.chart-tip{
+  position:fixed;display:none;z-index:99;background:var(--ink);color:#fff;
+  padding:8px 12px;font-size:12px;font-weight:700;border:2px solid var(--ink);
+  box-shadow:4px 4px 0 var(--rose);pointer-events:none;white-space:nowrap;
+}
+.chart-tip b{color:var(--lemon)}
+
+/* ---------- 表格 ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.tbl thead th{
+  background:var(--ink);color:#fff;text-align:left;padding:11px 12px;
+  font-weight:900;font-size:12px;letter-spacing:2px;
+}
+.tbl tbody td{padding:12px;border-bottom:2px solid var(--ink)}
+.tbl tbody tr:hover{background:#FFF3B8}
+.ordno{font-weight:900;letter-spacing:.5px}
+.amount{font-weight:900;font-variant-numeric:tabular-nums}
+.pill{
+  display:inline-block;font-size:12px;font-weight:900;padding:2px 11px;
+  border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);background:#fff;white-space:nowrap;
+}
+.pill.pend{background:var(--lemon)} .pill.paid{background:var(--blue)}
+.pill.ship{background:var(--mint)} .pill.done{background:var(--lav)}
+.pill.abn{background:var(--rose);color:#fff}
+.link{color:var(--rose);font-weight:900;text-decoration:none;border-bottom:2.5px solid var(--rose)}
+.more{margin-left:auto;font-size:13px;font-weight:900;color:var(--rose);text-decoration:none;border-bottom:2.5px solid var(--rose)}
+.foot{font-size:12px;color:#8a8478;font-weight:700;text-align:center;padding:6px 0 18px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <div class="logo"><span class="logo-mark">云</span>云枢 <span class="en">CLOUDHUB</span></div>
+    <nav class="tnav">
+      <a href="#">首页</a><a href="#">工作台</a><a href="#" class="on">订单中心</a><a href="#">数据中心</a><a href="#">帮助中心</a>
+    </nav>
+    <input class="tsearch" type="text" placeholder="搜索订单号 / 客户 / 商品…">
+    <div class="bell" title="通知">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 2a5 5 0 0 1 5 5v3l2 3H2l2-3V7a5 5 0 0 1 5-5z" fill="#FFD93D" stroke="#141414" stroke-width="2"/><path d="M7 14a2 2 0 0 0 4 0" fill="none" stroke="#141414" stroke-width="2"/></svg>
+      <i></i>
+    </div>
+    <div class="avatar">麦</div>
+  </header>
+
+  <div class="layout">
+    <!-- 侧边菜单 -->
+    <aside class="sidebar">
+      <div class="sgroup">订单管理</div>
+      <div class="sitem on"><svg width="17" height="17" viewBox="0 0 18 18"><rect x="3" y="3" width="12" height="12" fill="#FF3366" stroke="#141414" stroke-width="2" transform="rotate(12 9 9)"/></svg>订单列表</div>
+      <div class="sitem"><svg width="17" height="17" viewBox="0 0 18 18"><polygon points="9,2 16,15 2,15" fill="#FFD93D" stroke="#141414" stroke-width="2"/></svg>异常订单<span class="sbadge">17</span></div>
+      <div class="sitem"><svg width="17" height="17" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="#33CCFF" stroke="#141414" stroke-width="2"/></svg>批量发货</div>
+      <div class="sgroup">履约管理</div>
+      <div class="sitem"><svg width="17" height="17" viewBox="0 0 18 18"><polygon points="9,1.5 16.5,9 9,16.5 1.5,9" fill="#9BF0D1" stroke="#141414" stroke-width="2"/></svg>地址库</div>
+      <div class="sitem"><svg width="17" height="17" viewBox="0 0 18 18"><path d="M2 14 A7 7 0 0 1 16 14 Z" fill="#C9B8FF" stroke="#141414" stroke-width="2"/></svg>物流模板</div>
+      <div class="sitem"><svg width="17" height="17" viewBox="0 0 18 18"><path d="M2 9 Q5 3 9 9 T16 9" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/></svg>售后工单<span class="sbadge">3</span></div>
+      <div class="sgroup">配置</div>
+      <div class="sitem"><svg width="17" height="17" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="#FFB3D9" stroke="#141414" stroke-width="2"/></svg>通知规则</div>
+      <div class="sitem"><svg width="17" height="17" viewBox="0 0 18 18"><rect x="3" y="3" width="12" height="12" fill="#33CCFF" stroke="#141414" stroke-width="2"/></svg>权限设置</div>
+      <div class="spromo">
+        <svg width="64" height="14" viewBox="0 0 64 14" style="position:absolute;top:-9px;right:8px"><path d="M2 7 Q7 2 12 7 T22 7 T32 7 T42 7 T52 7 T62 7" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/></svg>
+        <b>会员日 · 10.28</b><span>全场包邮 + 履约提速券待领取</span>
+      </div>
+    </aside>
+
+    <!-- 主区 -->
+    <main class="main">
+
+      <!-- 散点装饰（无意义形状，叠置于卡角） -->
+      <svg class="deco" style="top:6px;right:26px" width="130" height="26" viewBox="0 0 130 26" aria-hidden="true"><path d="M3 13 Q13 3 23 13 T43 13 T63 13 T83 13 T103 13 T123 13" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/></svg>
+      <div class="deco dots" style="top:196px;right:6px;width:88px;height:58px" aria-hidden="true"></div>
+      <svg class="deco" style="top:176px;left:-16px" width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><polygon points="17,3 31,29 3,29" fill="none" stroke="#141414" stroke-width="3"/></svg>
+      <svg class="deco" style="bottom:34px;right:110px" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="#FFB3D9" stroke="#141414" stroke-width="3"/></svg>
+      <div class="deco stripes" style="bottom:20px;left:-14px;width:46px;height:46px;border:3px solid #141414;transform:rotate(-14deg)" aria-hidden="true"></div>
+
+      <div class="page-head">
+        <h1 class="h1"><span class="swipe"></span>订单管理</h1>
+        <span class="live"><i></i>LIVE 实时</span>
+        <div class="head-date">
+          <span>2026-10-26 周一 · 数据 <b id="syncTime">--</b></span>
+          <button class="btn lemon">导出报表</button>
+          <button class="btn solid">+ 新建订单</button>
+        </div>
+      </div>
+
+      <!-- 四指标卡 -->
+      <section class="metrics">
+        <div class="mcard c-blue">
+          <svg class="mcorner" width="30" height="30" viewBox="0 0 30 30"><rect x="6" y="6" width="18" height="18" fill="#FFD93D" stroke="#141414" stroke-width="2.5" transform="rotate(18 15 15)"/></svg>
+          <div class="mlabel"><svg width="15" height="15" viewBox="0 0 15 15"><rect x="2" y="2" width="11" height="11" fill="#fff" stroke="#141414" stroke-width="2" transform="rotate(12 7.5 7.5)"/></svg>今日订单</div>
+          <div class="mnum">1,284<small>笔</small></div>
+          <div class="mrow"><span class="delta up">▲ +12.4%</span>较昨日同期</div>
+        </div>
+        <div class="mcard c-lemon">
+          <div class="mcorner dots" style="top:-8px;right:-8px;width:56px;height:34px"></div>
+          <div class="mlabel"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="5.5" fill="#fff" stroke="#141414" stroke-width="2"/></svg>支付GMV</div>
+          <div class="mnum">¥86.42<small>万</small></div>
+          <div class="mrow"><span class="delta up">▲ +8.7%</span>客单价 ¥673</div>
+        </div>
+        <div class="mcard c-mint">
+          <svg class="mcorner" width="32" height="30" viewBox="0 0 32 30"><polygon points="16,3 30,27 2,27" fill="none" stroke="#141414" stroke-width="3"/></svg>
+          <div class="mlabel"><svg width="15" height="15" viewBox="0 0 15 15"><polygon points="7.5,1.5 13.5,13.5 1.5,13.5" fill="#fff" stroke="#141414" stroke-width="2"/></svg>平均履约时长</div>
+          <div class="mnum">26.5<small>小时</small></div>
+          <div class="mrow"><span class="delta up">▼ −1.2h</span>目标 ≤ 28h</div>
+        </div>
+        <div class="mcard c-pink">
+          <svg class="mcorner" width="60" height="18" viewBox="0 0 60 18"><path d="M3 13 L11 5 L19 13 L27 5 L35 13 L43 5 L51 13 L57 7" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/></svg>
+          <div class="mlabel"><svg width="15" height="15" viewBox="0 0 15 15"><path d="M7.5 1 C10 1 13 3 13 7 C13 11 10 13.5 7.5 13.5 C5 13.5 2 11 2 7 C2 3 5 1 7.5 1 Z" fill="#fff" stroke="#141414" stroke-width="2"/></svg>异常订单</div>
+          <div class="mnum">17<small>笔</small></div>
+          <div class="mrow"><span class="delta bad">▲ +4</span>地址异常 9 · 支付超时 8</div>
+        </div>
+      </section>
+
+      <!-- 订单趋势图 -->
+      <section class="panel">
+        <svg width="46" height="20" viewBox="0 0 46 20" style="position:absolute;top:-11px;right:34px" aria-hidden="true"><path d="M3 15 Q9 5 15 15 T27 15 T39 15" fill="none" stroke="#FF3366" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <div class="panel-head">
+          <h2>近 14 日订单趋势<span class="tag">10/13 – 10/26</span></h2>
+          <div class="legend">
+            <span><i class="sw" style="background:#FFD93D"></i>订单量（笔）</span>
+            <span><i class="sw" style="background:#FF3366"></i>支付GMV（万元）</span>
+          </div>
+        </div>
+        <svg id="trend" viewBox="0 0 920 320" role="img" aria-label="近14日订单量柱状图与GMV折线图"></svg>
+      </section>
+
+      <!-- 最近订单表 -->
+      <section class="panel">
+        <div class="panel-head" style="margin-bottom:2px">
+          <h2>最近订单</h2>
+          <a class="more" href="#">查看全部 12,847 单 →</a>
+        </div>
+        <table class="tbl">
+          <thead><tr>
+            <th>订单号</th><th>客户</th><th>商品</th><th>金额</th><th>状态</th><th>下单时间</th><th>操作</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="ordno">CH20261026-003412</td><td>林晚晴</td><td>便携意式咖啡机套装（奶白色）</td><td class="amount">¥1,299.00</td><td><span class="pill ship">履约中</span></td><td>今天 14:32</td><td><a class="link" href="#">详情</a></td></tr>
+            <tr><td class="ordno">CH20261026-003398</td><td>陈以川</td><td>无线降噪耳机 Pro · 曜石黑</td><td class="amount">¥899.00</td><td><span class="pill paid">已付款</span></td><td>今天 14:21</td><td><a class="link" href="#">详情</a></td></tr>
+            <tr><td class="ordno">CH20261026-003387</td><td>苏映荷</td><td>香薰蜡烛礼盒 ×2</td><td class="amount">¥358.00</td><td><span class="pill pend">待付款</span></td><td>今天 13:58</td><td><a class="link" href="#">详情</a></td></tr>
+            <tr><td class="ordno">CH20261026-003376</td><td>郑北辰</td><td>折叠电动滑板车 S2</td><td class="amount">¥3,499.00</td><td><span class="pill abn">异常 · 地址待确认</span></td><td>今天 13:40</td><td><a class="link" href="#">处理</a></td></tr>
+            <tr><td class="ordno">CH20261026-003365</td><td>何晓雨</td><td>有机燕麦片 1kg ×4</td><td class="amount">¥216.00</td><td><span class="pill done">已完成</span></td><td>今天 13:12</td><td><a class="link" href="#">详情</a></td></tr>
+            <tr><td class="ordno">CH20261026-003351</td><td>罗文昊</td><td>智能体脂秤 Mini</td><td class="amount">¥199.00</td><td><span class="pill done">已完成</span></td><td>今天 12:47</td><td><a class="link" href="#">详情</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="foot">云枢 CloudHub · 交易中台 v4.2 · 数据每 5 分钟自动同步</div>
+    </main>
+  </div>
+</div>
+
+<div id="tip" class="chart-tip"></div>
+
+<script>
+/* ---------- 趋势图（纯 JS 生成 SVG，零依赖） ---------- */
+var NS='http://www.w3.org/2000/svg';
+var DAYS=['10/13','10/14','10/15','10/16','10/17','10/18','10/19','10/20','10/21','10/22','10/23','10/24','10/25','10/26'];
+var ORDERS=[820,858,793,942,1013,871,926,1049,988,1121,1083,1197,1152,1284];
+var GMV=[55.2,58.1,52.4,63.8,69.5,57.3,61.2,70.9,66.4,75.8,72.6,80.3,77.1,86.4];
+var BAR=['#FFD93D','#33CCFF','#9BF0D1','#FFB3D9'];
+var INK='#141414',ROSE='#FF3366';
+var W=920,H=320,L=56,R=18,T=28,B=48,BOT=H-B,SPAN=BOT-T,MAXO=1400,MAXG=100;
+var STEP=(W-L-R)/DAYS.length,BW=32;
+function X(i){return L+i*STEP;}
+function mk(tag,attrs,parent){var n=document.createElementNS(NS,tag);for(var k in attrs)n.setAttribute(k,attrs[k]);parent.appendChild(n);return n;}
+var svg=document.getElementById('trend');
+/* 网格与刻度 */
+[0,400,800,1200].forEach(function(v){
+  var y=BOT-v/MAXO*SPAN;
+  mk('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:INK,'stroke-width':1.5,'stroke-dasharray':'5 6',opacity:.3},svg);
+  var t=mk('text',{x:L-10,y:y+4,'text-anchor':'end','font-size':11,'font-weight':700,fill:'#6b6353'},svg);
+  t.textContent=v;
+});
+/* 柱：错位实心投影 + 平涂色块 + 细黑描边 */
+ORDERS.forEach(function(v,i){
+  var h=v/MAXO*SPAN,y=BOT-h,x=X(i)+(STEP-BW)/2;
+  mk('rect',{x:x+5,y:y+5,width:BW,height:h,fill:INK},svg);
+  mk('rect',{x:x,y:y,width:BW,height:h,fill:BAR[i%4],stroke:INK,'stroke-width':2.5},svg);
+});
+/* 底轴 */
+mk('line',{x1:L,y1:BOT,x2:W-R,y2:BOT,stroke:INK,'stroke-width':3},svg);
+/* GMV 折线：黑色错位影线 + 玫红主线 */
+var pts=GMV.map(function(v,i){return X(i)+','+(BOT-v/MAXG*SPAN);}).join(' ');
+mk('polyline',{points:pts,fill:'none',stroke:INK,'stroke-width':4,transform:'translate(4,4)'},svg);
+mk('polyline',{points:pts,fill:'none',stroke:ROSE,'stroke-width':4,'stroke-linejoin':'round'},svg);
+GMV.forEach(function(v,i){
+  mk('circle',{cx:X(i),cy:BOT-v/MAXG*SPAN,r:5.5,fill:ROSE,stroke:INK,'stroke-width':2.5},svg);
+});
+/* X 轴日期 */
+DAYS.forEach(function(d,i){
+  var t=mk('text',{x:X(i),y:H-20,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#6b6353'},svg);
+  t.textContent=d;
+});
+/* 悬停命中区 + 提示 */
+var tip=document.getElementById('tip');
+ORDERS.forEach(function(v,i){
+  var r=mk('rect',{x:X(i)-STEP/2,y:T,width:STEP,height:SPAN,fill:'transparent'},svg);
+  r.style.cursor='crosshair';
+  r.addEventListener('mousemove',function(e){
+    tip.style.display='block';
+    tip.innerHTML='<b>'+DAYS[i]+'</b>　订单 '+ORDERS[i]+' 笔 · GMV ¥'+GMV[i]+'万';
+    tip.style.left=(e.clientX+16)+'px';
+    tip.style.top=(e.clientY-14)+'px';
+  });
+  r.addEventListener('mouseleave',function(){tip.style.display='none';});
+});
+
+/* ---------- 同步时间 ---------- */
+function tick(){
+  var d=new Date(),p=function(n){return String(n).padStart(2,'0');};
+  document.getElementById('syncTime').textContent=(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+' 已同步';
+}
+tick();setInterval(tick,30000);
+
+/* ---------- 侧边菜单（演示交互） ---------- */
+document.querySelectorAll('.sitem').forEach(function(it){
+  it.addEventListener('click',function(){
+    var on=document.querySelector('.sitem.on');if(on)on.classList.remove('on');
+    it.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
