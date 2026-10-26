@@ -25815,10 +25815,10 @@ window.DSW_DATA = {
  "families": [
   {
    "id": "reference",
-   "zh": "设计系统",
-   "en": "Design Systems",
+   "zh": "软件大厂设计风格",
+   "en": "Big-Tech Software Styles",
    "color": "#475569",
-   "desc": "有官方规范的真实设计系统：不重写规范，只提供识别指纹、风味倾向与官方文档指针。"
+   "desc": "大厂软件产品的界面设计语言——有官方规范与组件库，只能用于软件界面，用不到平面与包装。提供识别指纹、风味倾向与官方文档指针。"
   },
   {
    "id": "swiss-minimal",
