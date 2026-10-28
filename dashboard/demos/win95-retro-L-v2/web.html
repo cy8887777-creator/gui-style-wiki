@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>像素矿工 95 - 安装程序</title>
+<style>
+  :root{
+    --face:#C0C0C0;      /* 窗口银灰 */
+    --light:#DFDFDF;     /* 凸起亮阶 */
+    --hl:#FFFFFF;        /* 高光白 */
+    --shadow:#808080;    /* 中间暗 */
+    --dk:#000000;        /* 深黑 */
+    --title:#000080;     /* 标题条深蓝 */
+    --titletext:#FFFFFF;
+    --desktop:#008080;   /* 青绿桌面 */
+    --field:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    background:var(--desktop);
+    font-family:"MS Sans Serif","Microsoft Sans Serif","宋体",SimSun,"Tahoma",sans-serif;
+    font-size:12px;line-height:1.5;color:#000;
+    -webkit-font-smoothing:none;
+    cursor:default;
+    overflow:hidden;
+  }
+  img,svg{image-rendering:pixelated;}
+
+  /* ---------- Win95 通用凸起 / 凹陷（硬边，无模糊） ---------- */
+  .out{border:0;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hl),inset -2px -2px var(--shadow),inset 2px 2px var(--light);}
+  .in{border:0;box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow),inset -2px -2px var(--light),inset 2px 2px var(--dk);}
+  .thin-in{box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow);}
+
+  /* ---------- 按钮 ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-width:88px;height:26px;padding:0 12px;
+    background:var(--face);color:#000;
+    font-family:inherit;font-size:12px;
+    border:0;cursor:pointer;user-select:none;
+    box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hl),inset -2px -2px var(--shadow),inset 2px 2px var(--light);
+  }
+  .btn:active{box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow),inset -2px -2px var(--light),inset 2px 2px var(--dk);padding-top:1px;}
+  .btn:focus{outline:1px dotted #000;outline-offset:-4px;}
+  .btn u{text-decoration:underline;}
+
+  /* ---------- 窗口 ---------- */
+  .win{position:absolute;background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hl),inset -2px -2px var(--shadow),inset 2px 2px var(--light);padding:3px;}
+  .titlebar{display:flex;align-items:center;height:20px;background:var(--title);color:var(--titletext);padding:0 2px 0 3px;gap:3px;user-select:none;}
+  .titlebar .t{flex:1;font-weight:700;font-size:12px;letter-spacing:0;white-space:nowrap;overflow:hidden;}
+  .titlebar .icon{flex:0 0 auto;display:flex;}
+  .tb-btn{width:18px;height:16px;background:var(--face);border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hl),inset -2px -2px var(--shadow),inset 2px 2px var(--light);}
+  .tb-btn:active{box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow),inset -2px -2px var(--light),inset 2px 2px var(--dk);}
+  .tb-btn svg{display:block;}
+  .menubar{display:flex;gap:0;padding:1px 2px;user-select:none;}
+  .menubar span{padding:2px 7px;font-size:12px;cursor:default;}
+  .menubar span:hover{background:var(--title);color:#fff;}
+  .statusbar{display:flex;gap:2px;padding:2px;}
+  .statusbar .cell{height:20px;display:flex;align-items:center;padding:0 8px;background:var(--face);
+    box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow);}
+
+  /* ---------- 桌面 ---------- */
+  .desktop{position:absolute;inset:0 0 30px 0;overflow:hidden;}
+  .dicon{position:absolute;width:74px;text-align:center;user-select:none;}
+  .dicon .ic{display:flex;justify-content:center;margin-bottom:3px;}
+  .dicon .lb{display:inline-block;color:#fff;font-size:12px;padding:0 3px;background:var(--desktop);}
+  .dicon.sel .lb{background:var(--title);}
+  .dicon.sel .ic{outline:1px dotted #fff;}
+
+  /* ---------- 主安装窗口 ---------- */
+  #mainWin{left:200px;top:56px;width:960px;}
+  .setup-body{display:flex;gap:12px;padding:12px;}
+  .shot{flex:0 0 330px;padding:10px;display:flex;flex-direction:column;gap:8px;
+    box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow),inset -2px -2px var(--light),inset 2px 2px var(--dk);}
+  .shot .screen{background:#000;}
+  .shot .caption{font-size:11px;color:#000;}
+  .setup-right{flex:1;display:flex;flex-direction:column;gap:10px;}
+  .setup-right h1{font-size:26px;line-height:1.25;letter-spacing:1px;}
+  .ver{font-size:11px;color:#000;opacity:.85;}
+  .intro p{margin:0 0 8px;}
+  fieldset.grp{border:0;box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow),inset -2px -2px var(--light),inset 2px 2px var(--dk);padding:10px 12px 12px;}
+  fieldset.grp legend{padding:0 4px;font-weight:700;}
+  .sysreq ul{list-style:none;}
+  .sysreq li{display:flex;align-items:center;gap:8px;padding:1px 0;}
+  .actions{display:flex;gap:10px;align-items:center;}
+  .actions .spacer{flex:1;}
+  .link-btn{background:none;border:0;font-family:inherit;font-size:12px;color:#000;text-decoration:underline;cursor:pointer;padding:4px 2px;}
+
+  /* ---------- 记事本子窗口 ---------- */
+  #readmeWin{left:430px;top:472px;width:620px;z-index:5;}
+  #readmeWin .body{padding:2px;}
+  .notepad textarea{
+    display:block;width:100%;height:148px;border:0;resize:none;background:var(--field);color:#000;
+    font-family:"宋体",SimSun,"Courier New",monospace;font-size:12px;line-height:1.6;padding:6px 8px;
+    box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow),inset -2px -2px var(--light),inset 2px 2px var(--dk);
+    outline:none;
+  }
+
+  /* ---------- 关于对话框 ---------- */
+  #aboutWin{left:520px;top:250px;width:420px;z-index:8;}
+  #aboutWin .body{display:flex;gap:14px;padding:14px 12px 12px;}
+  #aboutWin .info{font-size:12px;line-height:1.7;}
+  #aboutWin .ok{position:absolute;right:10px;bottom:10px;}
+
+  /* ---------- 消息框 ---------- */
+  .msgbox-mask{position:fixed;inset:0;z-index:20;}
+  .msgbox{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:420px;background:var(--face);
+    box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hl),inset -2px -2px var(--shadow),inset 2px 2px var(--light);padding:3px;}
+  .msgbox .body{display:flex;gap:14px;padding:18px 14px;}
+  .msgbox .txt{flex:1;font-size:12px;line-height:1.7;}
+  .msgbox .row{display:flex;justify-content:center;padding:0 0 14px;}
+
+  /* ---------- 安装进度 ---------- */
+  #progressWin{left:520px;top:280px;width:440px;z-index:9;display:none;}
+  #progressWin .body{padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;}
+  .pbar{height:20px;background:var(--face);padding:2px;
+    box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow),inset -2px -2px var(--light),inset 2px 2px var(--dk);}
+  .pbar .track{display:flex;gap:2px;height:100%;}
+  .pbar .b{flex:1;background:var(--title);display:none;}
+  .pfile{font-size:11px;font-family:"宋体",SimSun,monospace;}
+
+  /* ---------- 任务栏 ---------- */
+  .taskbar{position:absolute;left:0;right:0;bottom:0;height:30px;background:var(--face);z-index:30;
+    display:flex;align-items:center;gap:4px;padding:2px 2px 2px 2px;
+    box-shadow:inset 0 1px var(--hl);}
+  .start{display:flex;align-items:center;gap:5px;height:24px;padding:0 8px 0 5px;background:var(--face);border:0;cursor:pointer;
+    font-family:inherit;font-size:12px;font-weight:700;color:#000;
+    box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hl),inset -2px -2px var(--shadow),inset 2px 2px var(--light);}
+  .start:active,.start.open{box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow),inset -2px -2px var(--light),inset 2px 2px var(--dk);}
+  .taskbtn{height:24px;min-width:200px;max-width:260px;display:flex;align-items:center;gap:6px;padding:0 10px;
+    background:var(--face);border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;color:#000;overflow:hidden;
+    box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow),inset -2px -2px var(--light),inset 2px 2px var(--dk);}
+  .taskbtn .cap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tray{margin-left:auto;height:24px;display:flex;align-items:center;gap:8px;padding:0 10px;
+    box-shadow:inset -1px -1px var(--hl),inset 1px 1px var(--shadow);font-size:12px;}
+  #clock{min-width:52px;text-align:center;}
+
+  /* ---------- 开始菜单 ---------- */
+  .startmenu{position:absolute;left:2px;bottom:32px;width:196px;background:var(--face);display:none;z-index:31;
+    box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hl),inset -2px -2px var(--shadow),inset 2px 2px var(--light);padding:3px;}
+  .startmenu.open{display:flex;}
+  .sm-side{flex:0 0 24px;background:var(--title);color:#fff;font-weight:700;font-size:13px;letter-spacing:1px;
+    writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;padding:6px 0;display:flex;align-items:flex-start;}
+  .sm-items{flex:1;padding:2px 0;}
+  .sm-items .it,.sm-items label{display:flex;align-items:center;gap:9px;padding:6px 10px;font-size:12px;cursor:default;}
+  .sm-items .it:hover,.sm-items label:hover{background:var(--title);color:#fff;}
+  .sm-items .sep{height:2px;margin:3px 2px;box-shadow:inset 0 1px var(--shadow),inset 0 -1px var(--hl);}
+  .sm-items .grow{flex:1;}
+  .sm-items .arrow{margin-left:auto;font-size:9px;}
+</style>
+</head>
+<body>
+
+<!-- ===================== 桌面 ===================== -->
+<div class="desktop">
+  <div class="dicon sel" style="left:18px;top:16px;">
+    <div class="ic">
+      <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="2" y="1" width="12" height="10" fill="#C0C0C0" stroke="#000"/>
+        <rect x="3" y="2" width="10" height="7" fill="#008080"/>
+        <rect x="6" y="11" width="4" height="2" fill="#808080"/>
+        <rect x="3" y="13" width="10" height="1" fill="#C0C0C0" stroke="#000"/>
+      </svg>
+    </div>
+    <span class="lb">我的电脑</span>
+  </div>
+  <div class="dicon" style="left:18px;top:96px;">
+    <div class="ic">
+      <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <path d="M4 3 L12 3 L13 13 L3 13 Z" fill="#C0C0C0" stroke="#000"/>
+        <path d="M5 1 L11 1 L12 3 L4 3 Z" fill="#C0C0C0" stroke="#000"/>
+        <rect x="5" y="5" width="1" height="6" fill="#008080"/>
+        <rect x="7.5" y="5" width="1" height="6" fill="#008080"/>
+        <rect x="10" y="5" width="1" height="6" fill="#008080"/>
+      </svg>
+    </div>
+    <span class="lb">回收站</span>
+  </div>
+  <div class="dicon" style="left:18px;top:176px;">
+    <div class="ic">
+      <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <path d="M3 1 L11 1 L13 3 L13 15 L3 15 Z" fill="#FFFFFF" stroke="#000"/>
+        <rect x="5" y="6" width="6" height="1" fill="#000080"/>
+        <rect x="5" y="8" width="6" height="1" fill="#000080"/>
+        <rect x="5" y="10" width="4" height="1" fill="#000080"/>
+        <path d="M11 1 L11 3 L13 3 Z" fill="#C0C0C0" stroke="#000"/>
+      </svg>
+    </div>
+    <span class="lb">README.TXT</span>
+  </div>
+</div>
+
+<!-- ===================== 主安装窗口 ===================== -->
+<div class="win" id="mainWin">
+  <div class="titlebar">
+    <span class="icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="2" y="3" width="4" height="3" fill="#C0C0C0" stroke="#000"/>
+        <rect x="7" y="6" width="6" height="2" fill="#C0C0C0" stroke="#000"/>
+        <rect x="1" y="8" width="3" height="3" fill="#C0C0C0" stroke="#000"/>
+        <rect x="8" y="9" width="3" height="3" fill="#C0C0C0" stroke="#000"/>
+        <rect x="5" y="11" width="4" height="2" fill="#C0C0C0" stroke="#000"/>
+      </svg>
+    </span>
+    <span class="t">像素矿工 95 - 安装程序</span>
+    <button class="tb-btn" aria-label="最小化"><svg width="8" height="8" viewBox="0 0 8 8"><rect x="1" y="6" width="6" height="2" fill="#000"/></svg></button>
+    <button class="tb-btn" aria-label="最大化"><svg width="8" height="8" viewBox="0 0 8 8"><rect x="0" y="0" width="8" height="7" fill="none" stroke="#000"/><rect x="0" y="0" width="8" height="2" fill="#000"/></svg></button>
+    <button class="tb-btn" aria-label="关闭" onclick="hide('mainWin')"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M0 0 L2 0 L4 2 L6 0 L8 0 L5 4 L8 8 L6 8 L4 6 L2 8 L0 8 L3 4 Z" fill="#000"/></svg></button>
+  </div>
+  <div class="menubar">
+    <span>文件(F)</span><span>选项(O)</span><span>帮助(H)</span>
+  </div>
+  <div class="setup-body">
+    <div class="shot">
+      <div class="screen">
+        <!-- 矿洞像素场景：16 色板 -->
+        <svg width="308" height="210" viewBox="0 0 44 30" shape-rendering="crispEdges">
+          <rect width="44" height="30" fill="#000000"/>
+          <!-- 远景岩层 -->
+          <rect x="0" y="20" width="44" height="10" fill="#000080"/>
+          <rect x="0" y="20" width="44" height="1" fill="#0000A8"/>
+          <!-- 矿道拱顶 -->
+          <path d="M6 30 L6 16 Q10 8 22 8 Q34 8 38 16 L38 30 Z" fill="#3F3F3F"/>
+          <path d="M8 30 L8 16 Q11 10 22 10 Q33 10 36 16 L36 30 Z" fill="#7F7F7F"/>
+          <!-- 青金石矿脉 -->
+          <rect x="10" y="14" width="4" height="4" fill="#00A8A8"/>
+          <rect x="11" y="15" width="2" height="2" fill="#00FFFF"/>
+          <rect x="30" y="13" width="3" height="4" fill="#00A8A8"/>
+          <rect x="31" y="14" width="1" height="2" fill="#00FFFF"/>
+          <rect x="20" y="11" width="3" height="3" fill="#00A8A8"/>
+          <!-- 木支架 -->
+          <rect x="12" y="12" width="2" height="18" fill="#A85400"/>
+          <rect x="30" y="12" width="2" height="18" fill="#A85400"/>
+          <rect x="10" y="10" width="24" height="2" fill="#D2802A"/>
+          <!-- 铁轨 -->
+          <rect x="0" y="26" width="44" height="1" fill="#C0C0C0"/>
+          <rect x="0" y="28" width="44" height="1" fill="#C0C0C0"/>
+          <rect x="4" y="27" width="2" height="1" fill="#808080"/>
+          <rect x="14" y="27" width="2" height="1" fill="#808080"/>
+          <rect x="24" y="27" width="2" height="1" fill="#808080"/>
+          <rect x="34" y="27" width="2" height="1" fill="#808080"/>
+          <!-- 矿车 -->
+          <rect x="16" y="20" width="10" height="5" fill="#C0C0C0" stroke="#000000" stroke-width="0.5"/>
+          <circle cx="10.5" cy="27" r="2" fill="#C0C0C0" stroke="#000000" stroke-width="0.5"/>
+          <circle cx="17.5" cy="27" r="2" fill="#C0C0C0" stroke="#000000" stroke-width="0.5"/>
+          <circle cx="24.5" cy="27" r="2" fill="#C0C0C0" stroke="#000000" stroke-width="0.5"/>
+          <circle cx="31.5" cy="27" r="2" fill="#C0C0C0" stroke="#000000" stroke-width="0.5"/>
+          <rect x="17" y="18" width="8" height="2" fill="#00A8A8"/>
+          <rect x="19" y="17" width="4" height="1" fill="#00FFFF"/>
+          <!-- 矿工镐 -->
+          <rect x="36" y="16" width="1" height="8" fill="#D2802A"/>
+          <path d="M33 15 L40 15 L39 16 L34 16 Z" fill="#C0C0C0"/>
+          <!-- 灯笼 -->
+          <rect x="41" y="12" width="1" height="4" fill="#808080"/>
+          <rect x="40" y="16" width="3" height="3" fill="#FFFF00"/>
+          <rect x="40" y="19" width="3" height="1" fill="#A85400"/>
+        </svg>
+      </div>
+      <div class="caption">实机画面 · 第 3 矿层「青金石走廊」</div>
+    </div>
+
+    <div class="setup-right">
+      <div>
+        <h1>像素矿工 95</h1>
+        <div class="ver">版本 1.0 · 1996 年 4 月 12 日 · 独立矿工小组 出品</div>
+      </div>
+      <div class="intro">
+        <p>欢迎来到 1996 年最硬核的挖矿模拟器！你要接管一座废弃的青金石矿：开矿车、躲塌方、跟地精讨价还价，把一筐筐矿石变成新镐头。49 个手工像素矿层，每一层都藏着一块会唱歌的晶体。</p>
+        <p>不需要 3D 加速卡，不需要光盘，一张 1.44MB 软盘装得下整个矿山的浪漫。装完顺手把 README 读完——老矿工的忠告都写在第 4 条。</p>
+      </div>
+      <fieldset class="grp sysreq">
+        <legend>系统要求</legend>
+        <ul>
+          <li><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="1" width="10" height="10" fill="none" stroke="#808080"/></svg>486DX/66 或更高处理器</li>
+          <li><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="1" width="10" height="10" fill="none" stroke="#808080"/></svg>Windows 95 / 98 / MS-DOS 6.22</li>
+          <li><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="1" width="10" height="10" fill="none" stroke="#808080"/></svg>8 MB 内存</li>
+          <li><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="1" width="10" height="10" fill="none" stroke="#808080"/></svg>12 MB 可用硬盘空间</li>
+        </ul>
+      </fieldset>
+      <div class="actions">
+        <button class="btn" style="font-weight:700;" onclick="startInstall()"><u>立即安装</u>(I)</button>
+        <button class="btn" onclick="msg('自定义安装','自定义安装需要插入第 2 张软盘。')"><u>自定义安装</u>(C)</button>
+        <span class="spacer"></span>
+        <button class="link-btn" onclick="show('readmeWin')">查看 README</button>
+        <button class="link-btn" onclick="show('aboutWin')">关于(A)...</button>
+      </div>
+    </div>
+  </div>
+  <div class="statusbar">
+    <div class="cell" style="flex:2;">目标文件夹：C:\MINER95&nbsp;&nbsp;可用空间 41.2 MB</div>
+    <div class="cell" style="flex:1;">按 F1 呼叫矿工手册</div>
+  </div>
+</div>
+
+<!-- ===================== README 记事本 ===================== -->
+<div class="win" id="readmeWin">
+  <div class="titlebar">
+    <span class="icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="2" y="1" width="12" height="14" fill="#FFFFFF" stroke="#000"/>
+        <rect x="4" y="4" width="8" height="1" fill="#000080"/>
+        <rect x="4" y="6" width="8" height="1" fill="#000080"/>
+        <rect x="4" y="8" width="8" height="1" fill="#000080"/>
+        <rect x="4" y="10" width="5" height="1" fill="#000080"/>
+      </svg>
+    </span>
+    <span class="t">README.TXT - 记事本</span>
+    <button class="tb-btn" aria-label="关闭" onclick="hide('readmeWin')"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M0 0 L2 0 L4 2 L6 0 L8 0 L5 4 L8 8 L6 8 L4 6 L2 8 L0 8 L3 4 Z" fill="#000"/></svg></button>
+  </div>
+  <div class="body">
+    <div class="menubar"><span>文件(F)</span><span>编辑(E)</span><span>搜索(S)</span><span>帮助(H)</span></div>
+    <div class="notepad">
+<textarea readonly> 像素矿工 95 · README.TXT
+================================
+
+【1.0.3 更新日志】
+ + 修复第 17 层矿车穿墙 bug
+ + 地精商店新增「半价镐头」周二特惠
+ + 支持摇杆：-gravity 参数照旧
+ * 老矿工忠告：第 4 层别挖左下角，
+   会挖到 1998 年才发布的彩蛋。
+
+按 F1 呼叫矿工手册。祝挖得开心！
+—— 独立矿工小组 · 1996</textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 关于对话框 ===================== -->
+<div class="win" id="aboutWin" style="display:none;">
+  <div class="titlebar">
+    <span class="t">关于「像素矿工 95」</span>
+    <button class="tb-btn" aria-label="关闭" onclick="hide('aboutWin')"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M0 0 L2 0 L4 2 L6 0 L8 0 L5 4 L8 8 L6 8 L4 6 L2 8 L0 8 L3 4 Z" fill="#000"/></svg></button>
+  </div>
+  <div class="body">
+    <svg width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="2" y="3" width="4" height="3" fill="#C0C0C0" stroke="#000"/>
+      <rect x="7" y="6" width="6" height="2" fill="#C0C0C0" stroke="#000"/>
+      <rect x="1" y="8" width="3" height="3" fill="#C0C0C0" stroke="#000"/>
+      <rect x="8" y="9" width="3" height="3" fill="#C0C0C0" stroke="#000"/>
+      <rect x="5" y="11" width="4" height="2" fill="#C0C0C0" stroke="#000"/>
+    </svg>
+    <div class="info">
+      像素矿工 95<br>
+      版本 1.0.3（1996 年 4 月补丁）<br>
+      版权所有 © 1996 独立矿工小组<br>
+      本产品已通过镐头耐久认证。
+    </div>
+  </div>
+  <div class="ok"><button class="btn" onclick="hide('aboutWin')"><u>确定</u></button></div>
+</div>
+
+<!-- ===================== 安装进度 ===================== -->
+<div class="win" id="progressWin">
+  <div class="titlebar">
+    <span class="t">正在复制文件...</span>
+  </div>
+  <div class="body">
+    <div>正在把矿山搬进你的硬盘，请稍候：</div>
+    <div class="pbar"><div class="track" id="pTrack"></div></div>
+    <div class="pfile" id="pFile">C:\MINER95\MINE.DAT</div>
+  </div>
+</div>
+
+<!-- ===================== 消息框 ===================== -->
+<div class="msgbox-mask" id="msgMask" style="display:none;">
+  <div class="msgbox">
+    <div class="titlebar">
+      <span class="t" id="msgTitle">像素矿工 95</span>
+      <button class="tb-btn" aria-label="关闭" onclick="hideMsg()"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M0 0 L2 0 L4 2 L6 0 L8 0 L5 4 L8 8 L6 8 L4 6 L2 8 L0 8 L3 4 Z" fill="#000"/></svg></button>
+    </div>
+    <div class="body">
+      <svg width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <circle cx="8" cy="8" r="7" fill="#000080"/>
+        <rect x="7" y="3" width="2" height="6" fill="#FFFFFF"/>
+        <rect x="7" y="11" width="2" height="2" fill="#FFFFFF"/>
+      </svg>
+      <div class="txt" id="msgText">安装完成！</div>
+    </div>
+    <div class="row"><button class="btn" style="min-width:76px;" onclick="hideMsg()"><u>确定</u></button></div>
+  </div>
+</div>
+
+<!-- ===================== 开始菜单 ===================== -->
+<div class="startmenu" id="startMenu">
+  <div class="sm-side"><span>像素矿工 95</span></div>
+  <div class="sm-items">
+    <div class="it">
+      <svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="5" width="10" height="6" fill="#FF0000" stroke="#000"/><circle cx="5" cy="12" r="1.6" fill="#C0C0C0" stroke="#000"/><circle cx="10" cy="12" r="1.6" fill="#C0C0C0" stroke="#000"/></svg>
+      程序(P) <span class="arrow">▶</span>
+    </div>
+    <div class="it">
+      <svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M3 1 L11 1 L13 3 L13 15 L3 15 Z" fill="#FFF" stroke="#000"/><rect x="5" y="6" width="6" height="1" fill="#000080"/><rect x="5" y="9" width="6" height="1" fill="#000080"/></svg>
+      文档(D) <span class="arrow">▶</span>
+    </div>
+    <div class="it">
+      <svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><circle cx="8" cy="8" r="3" fill="none" stroke="#000"/><circle cx="8" cy="8" r="6" fill="none" stroke="#000" stroke-dasharray="2 2"/></svg>
+      设置(S) <span class="arrow">▶</span>
+    </div>
+    <div class="it">
+      <svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><circle cx="7" cy="7" r="4" fill="none" stroke="#000"/><rect x="10" y="10" width="4" height="2" fill="#000"/></svg>
+      查找(F) <span class="arrow">▶</span>
+    </div>
+    <div class="it">
+      <svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#00A8A8" stroke="#000"/><text x="5" y="12" font-size="10" fill="#FFF" font-family="SimSun">?</text></svg>
+      帮助(H)
+    </div>
+    <div class="it">
+      <svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="4" width="14" height="8" fill="#C0C0C0" stroke="#000"/><rect x="3" y="6" width="10" height="4" fill="#FFF"/></svg>
+      运行(R)...
+    </div>
+    <div class="sep"></div>
+    <div class="it" onclick="hide('startMenu');msg('关闭 Windows','真的要现在关机吗？\n（矿山还在等你。）');">
+      <svg width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="9" fill="#C0C0C0" stroke="#000"/><rect x="5" y="12" width="6" height="2" fill="#808080"/></svg>
+      关机(U)...
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 任务栏 ===================== -->
+<div class="taskbar">
+  <button class="start" id="startBtn">
+    <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="1" y="1" width="6" height="6" fill="#FF0000"/>
+      <rect x="9" y="1" width="6" height="6" fill="#00A840"/>
+      <rect x="1" y="9" width="6" height="6" fill="#000080"/>
+      <rect x="9" y="9" width="6" height="6" fill="#FFC000"/>
+    </svg>
+    开始
+  </button>
+  <button class="taskbtn">
+    <svg width="14" height="14" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <rect x="2" y="3" width="4" height="3" fill="#C0C0C0" stroke="#000"/>
+      <rect x="7" y="6" width="6" height="2" fill="#C0C0C0" stroke="#000"/>
+      <rect x="5" y="11" width="4" height="2" fill="#C0C0C0" stroke="#000"/>
+    </svg>
+    <span class="cap">像素矿工 95 - 安装程序</span>
+  </button>
+  <div class="tray">
+    <svg width="14" height="14" viewBox="0 0 16 16" shape-rendering="crispEdges">
+      <path d="M2 6 L5 6 L9 2 L9 14 L5 10 L2 10 Z" fill="#C0C0C0" stroke="#000"/>
+      <rect x="11" y="5" width="1" height="6" fill="#000"/>
+      <rect x="13" y="3" width="1" height="10" fill="#000"/>
+    </svg>
+    <span id="clock">10:24</span>
+  </div>
+</div>
+
+<script>
+  function show(id){document.getElementById(id).style.display='block';}
+  function hide(id){document.getElementById(id).style.display='none';}
+
+  var msgMask=document.getElementById('msgMask');
+  function msg(title,text){
+    document.getElementById('msgTitle').textContent=title;
+    document.getElementById('msgText').textContent=text;
+    msgMask.style.display='block';
+  }
+  function hideMsg(){msgMask.style.display='none';}
+  msgMask.addEventListener('click',function(e){if(e.target===msgMask)hideMsg();});
+
+  var startBtn=document.getElementById('startBtn');
+  var startMenu=document.getElementById('startMenu');
+  startBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=startMenu.classList.toggle('open');
+    startBtn.classList.toggle('open',open);
+  });
+  document.addEventListener('click',function(e){
+    if(!startMenu.contains(e.target)){
+      startMenu.classList.remove('open');
+      startBtn.classList.remove('open');
+    }
+  });
+
+  /* 时钟 */
+  function tick(){
+    var d=new Date();
+    var h=d.getHours(),m=d.getMinutes();
+    document.getElementById('clock').textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+  }
+  tick();setInterval(tick,10000);
+
+  /* 安装进度：离散分块蓝条，无平滑动画 */
+  var pTrack=document.getElementById('pTrack');
+  for(var i=0;i<24;i++){var b=document.createElement('div');b.className='b';pTrack.appendChild(b);}
+  var files=['C:\\MINER95\\MINE.DAT','C:\\MINER95\\LEVELS\\L03.LMP','C:\\MINER95\\LEVELS\\L17.LMP','C:\\MINER95\\GOBLIN.SHOP','C:\\MINER95\\PICKAXE.16B','C:\\MINER95\\README.TXT','C:\\MINER95\\SETUP.EXE','C:\\MINER95\\CRYSTAL.WAV'];
+  var installing=false;
+  function startInstall(){
+    if(installing)return;installing=true;
+    var bars=pTrack.children;var n=0;
+    show('progressWin');
+    for(var i=0;i<bars.length;i++)bars[i].style.display='none';
+    var timer=setInterval(function(){
+      if(n<bars.length){
+        bars[n].style.display='block';
+        document.getElementById('pFile').textContent=files[n%files.length];
+        n++;
+      }else{
+        clearInterval(timer);installing=false;
+        hide('progressWin');
+        msg('像素矿工 95','安装完成！\n\n已复制 7 个文件到 C:\\MINER95（共 1.38 MB）。\n双击桌面上的「我的电脑」进入矿山。');
+      }
+    },140);
+  }
+
+  /* Esc 关闭顶层弹窗 */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){hideMsg();hide('aboutWin');}
+  });
+</script>
+</body>
+</html>
