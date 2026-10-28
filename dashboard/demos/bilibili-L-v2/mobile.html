@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>哔哩哔哩 · 移动端 · lineD 实例 bilibili-L</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:#F6F7F8; color:#18191C; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; font-size:14px; line-height:1.7; }
+  a { text-decoration:none; color:#61666D; }
+  img { display:block; }
+  .app { max-width:390px; margin:0 auto; min-height:100vh; background:#F6F7F8; padding-bottom:76px; }
+
+  /* ===== 顶栏 ===== */
+  .hd { position:sticky; top:0; z-index:40; background:#FFFFFF; border-bottom:1px solid #E3E5E7; padding:10px 12px; }
+  .hdrow { display:flex; align-items:center; gap:10px; }
+  .hdrow svg.tv { width:30px; height:27px; flex:none; }
+  .search { flex:1; display:flex; align-items:center; gap:6px; height:32px; background:#F1F2F3; border-radius:6px; padding:0 10px; color:#9499A0; font-size:13px; }
+  .search svg { width:14px; height:14px; }
+  .icbtn { flex:none; color:#61666D; position:relative; }
+  .icbtn svg { width:22px; height:22px; }
+  .icbtn .reddot { position:absolute; right:-2px; top:-2px; min-width:14px; height:14px; padding:0 3px; background:#FB7299; border-radius:7px; color:#fff; font-size:10px; line-height:14px; text-align:center; }
+
+  /* ===== 频道胶囊 ===== */
+  .chans { display:flex; gap:8px; padding:10px 12px 4px; overflow-x:auto; }
+  .chans::-webkit-scrollbar { display:none; }
+  .chan { flex:none; padding:3px 14px; font-size:13px; background:#F1F2F3; color:#61666D; border-radius:6px; }
+  .chan.on { background:#00AEEC; color:#fff; font-weight:600; }
+
+  /* ===== 置顶横幅播放器（弹幕层同构） ===== */
+  .hero { margin:8px 12px 0; position:relative; border-radius:6px; overflow:hidden; aspect-ratio:16/9; background:#18191C; }
+  .hero img { width:100%; height:100%; object-fit:cover; opacity:.92; }
+  .dmlayer { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .dm { position:absolute; white-space:nowrap; font-size:14px; line-height:20px; height:20px; color:#FFFFFF; text-shadow:-1px -1px 0 rgba(0,0,0,.75),1px -1px 0 rgba(0,0,0,.75),-1px 1px 0 rgba(0,0,0,.75),1px 1px 0 rgba(0,0,0,.75); will-change:transform; }
+  .dm.fade { opacity:0; transition:opacity .6s linear; }
+  .hero .stats { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; padding:16px 8px 4px; font-size:13px; color:#fff; background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 100%); }
+  .hero .stats i { font-style:normal; display:flex; align-items:center; gap:3px; }
+  .hero .stats svg { width:13px; height:13px; }
+  .hero .live { position:absolute; left:6px; top:6px; padding:0 7px; font-size:11px; color:#fff; background:#FB7299; border-radius:4px; }
+  .loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:6px; background:rgba(24,25,28,.85); transition:opacity .4s; z-index:5; }
+  .loading.off { opacity:0; pointer-events:none; }
+  .loading i { width:6px; height:6px; border-radius:50%; background:#FB7299; animation:blink 1s infinite; }
+  .loading i:nth-child(2){ animation-delay:.2s; } .loading i:nth-child(3){ animation-delay:.4s; }
+  @keyframes blink { 0%,100%{opacity:.25;} 50%{opacity:1;} }
+
+  /* ===== 双列瀑布流 ===== */
+  .falls { columns:2; column-gap:8px; padding:12px; }
+  .card { break-inside:avoid; margin-bottom:16px; cursor:pointer; }
+  .cover { position:relative; border-radius:6px; overflow:hidden; aspect-ratio:16/9; background:#E3E5E7; }
+  .cover img { width:100%; height:100%; object-fit:cover; }
+  .cover .stats { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; padding:14px 6px 3px; font-size:12px; color:#fff; background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 100%); }
+  .cover .stats i { font-style:normal; display:flex; align-items:center; gap:2px; }
+  .cover .stats svg { width:12px; height:12px; }
+  .cover .dur { position:absolute; right:5px; bottom:24px; padding:0 4px; font-size:11px; color:#fff; background:rgba(0,0,0,.55); border-radius:4px; }
+  .cover .badge { position:absolute; left:5px; top:5px; padding:0 6px; font-size:11px; color:#fff; background:#FB7299; border-radius:4px; }
+  .card h3 { margin-top:6px; font-size:15px; font-weight:500; line-height:1.45; color:#18191C; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .card:active h3 { color:#00AEEC; }
+  .meta { display:flex; align-items:center; gap:5px; margin-top:3px; font-size:13px; color:#9499A0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .meta .uav { width:18px; height:18px; border-radius:50%; flex:none; color:#fff; font-size:10px; display:flex; align-items:center; justify-content:center; }
+
+  /* ===== 底栏五 Tab + 中央凸起发布钮 ===== */
+  .tabbar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:390px; z-index:50; background:#FFFFFF; border-top:1px solid #E3E5E7; display:flex; align-items:flex-end; height:62px; padding-bottom:env(safe-area-inset-bottom); }
+  .tab { flex:1; display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 0 6px; color:#9499A0; font-size:11px; }
+  .tab svg { width:22px; height:22px; }
+  .tab.on { color:#00AEEC; font-weight:600; }
+  .fab-wrap { flex:1; display:flex; justify-content:center; align-items:flex-start; }
+  .fab { width:46px; height:46px; margin-top:-16px; border-radius:50%; background:#00AEEC; border:4px solid #FFFFFF; color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .fab svg { width:22px; height:22px; }
+  .fab:active { background:#0095CC; }
+
+  .toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:#18191C; color:#fff; font-size:13px; padding:8px 18px; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .25s; z-index:99; max-width:80%; }
+  .toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hd">
+    <div class="hdrow">
+      <svg class="tv" viewBox="0 0 48 48" fill="none">
+        <path d="M12 12 L19 5" stroke="#FB7299" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M36 12 L29 5" stroke="#FB7299" stroke-width="3.4" stroke-linecap="round"/>
+        <rect x="5" y="12" width="38" height="28" rx="8" fill="#FB7299"/>
+        <rect x="16" y="21" width="4.6" height="9" rx="2.3" fill="#fff"/>
+        <rect x="27.4" y="21" width="4.6" height="9" rx="2.3" fill="#fff"/>
+      </svg>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg>
+        搜索视频、UP主、番剧
+      </div>
+      <a class="icbtn" onclick="toast('扫一扫')" href="javascript:;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" stroke-linecap="round"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+      </a>
+      <a class="icbtn" onclick="toast('暂无新消息')" href="javascript:;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6" stroke-linejoin="round"/><path d="M10.5 19a1.7 1.7 0 0 0 3 0" stroke-linecap="round"/></svg>
+        <span class="reddot">6</span>
+      </a>
+    </div>
+    <div class="chans">
+      <span class="chan on">首页</span><span class="chan">热门</span><span class="chan">动画</span><span class="chan">番剧</span><span class="chan">直播</span><span class="chan">游戏</span><span class="chan">知识</span><span class="chan">美食</span><span class="chan">鬼畜</span><span class="chan">影视</span>
+    </div>
+  </header>
+
+  <!-- 置顶横幅播放器：弹幕层与卡片元组同构 -->
+  <div class="hero" id="hero">
+    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&q=80&auto=format&fit=crop" alt="视频画面">
+    <div class="dmlayer" id="dmlayer"></div>
+    <div class="loading" id="tvload"><i></i><i></i><i></i></div>
+    <span class="live">热门</span>
+    <div class="stats">
+      <i><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>286.4万</i>
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M7 10h4M13 10h4" stroke-linecap="round"/></svg>1.8万</i>
+    </div>
+  </div>
+
+  <!-- 双列瀑布流 -->
+  <section class="falls" id="falls"></section>
+
+  <!-- 底栏五 Tab -->
+  <nav class="tabbar">
+    <a class="tab on" href="javascript:;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2h-4v-6h-4v6H6a2 2 0 0 1-2-2z"/></svg>
+      首页
+    </a>
+    <a class="tab" href="javascript:;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      频道
+    </a>
+    <div class="fab-wrap">
+      <div class="fab" onclick="toast('发布视频 / 动态 / 文字')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </div>
+    </div>
+    <a class="tab" href="javascript:;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 9h16M8 5v13" stroke-linecap="round"/></svg>
+      动态
+    </a>
+    <a class="tab" href="javascript:;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-3.5 3.8-5 7-5s6 1.5 7 5" stroke-linecap="round"/></svg>
+      我的
+    </a>
+  </nav>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var DATA = [
+  {t:"【4K修复】1998年的东京街头：的士夜行城市记忆", u:"机械与轴", p:"328.5万", c:"1.2万", dur:"12:45", img:"photo-1540959733332-eab4deabeeaf", av:"#00AEEC", ch:"机"},
+  {t:"猫咪第一次见雪，反应笑不活了哈哈哈哈", u:"云养猫研究所", p:"512.7万", c:"8.9万", dur:"03:21", img:"photo-1514888286974-6c03e2ca1dba", av:"#61666D", ch:"猫", hot:1},
+  {t:"深夜食堂 EP.12：一人食深夜拉面，治愈打工魂", u:"深夜厨房", p:"156.2万", c:"3.4万", dur:"15:40", img:"photo-1569718212165-3a8278d5f624", av:"#FB7299", ch:"夜"},
+  {t:"【鬼畜】小电视的一百种崩溃方式", u:"鬼畜调教师", p:"891.4万", c:"45.6万", dur:"02:58", img:"photo-1593359677879-a4bb92f829d1", av:"#FB7299", ch:"鬼", hot:1},
+  {t:"JDM神车复盘：GT-R R34 为什么被称为战神", u:"汽修手册", p:"178.9万", c:"2.8万", dur:"22:10", img:"photo-1492144534655-ae79c964c9d7", av:"#00AEEC", ch:"车"},
+  {t:"山脊线上的日出：4K延时摄影《破晓》", u:"风光党", p:"98.2万", c:"5601", dur:"06:06", img:"photo-1519681393784-d120267933ba", av:"#FB7299", ch:"风"},
+  {t:"宅舞翻跳《Galaxy Rush》：练了三个月的成果", u:"舞见小鹿", p:"120.8万", c:"1.5万", dur:"03:52", img:"photo-1508700115892-45ecd05ae2ad", av:"#FB7299", ch:"鹿"},
+  {t:"甜品实验室：三分钟学会布丁不翻车的关键温度", u:"糖分补给站", p:"201.5万", c:"4.6万", dur:"07:15", img:"photo-1504674900247-0877df9cc836", av:"#FB7299", ch:"糖", hot:1},
+  {t:"硬核知识区：为什么显示器刷新率越高越丝滑", u:"老电源科普", p:"54.2万", c:"3210", dur:"13:29", img:"photo-1522202176988-66273c2fd55f", av:"#61666D", ch:"知"},
+  {t:"城市夜跑Vlog：从静安寺跑到外滩的12公里", u:"跑者日记", p:"45.6万", c:"1893", dur:"18:24", img:"photo-1552674605-db6ffd4facb5", av:"#61666D", ch:"跑"},
+  {t:"【钢琴】当《干杯》响起时，整个录音棚都安静了", u:"黑白琴键", p:"76.4万", c:"8890", dur:"04:47", img:"photo-1493225457124-a3eb161ffa5f", av:"#00AEEC", ch:"琴"},
+  {t:"硬核拆解：Game Boy 内部电路与掌机进化史", u:"极客拆解所", p:"67.8万", c:"4210", dur:"31:02", img:"photo-1550745165-9bc0b252726f", av:"#00AEEC", ch:"极"}
+];
+var IP = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+var ID = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M7 10h4M13 10h4" stroke-linecap="round"/></svg>';
+var f = document.getElementById('falls');
+f.innerHTML = DATA.map(function(v){
+  return '<div class="card">'
+    + '<div class="cover"><img loading="lazy" src="https://images.unsplash.com/' + v.img + '?w=480&q=80&auto=format&fit=crop" alt="">'
+    + (v.hot ? '<span class="badge">热门</span>' : '')
+    + '<span class="dur">' + v.dur + '</span>'
+    + '<div class="stats"><i>' + IP + v.p + '</i><i>' + ID + v.c + '</i></div></div>'
+    + '<h3>' + v.t + '</h3>'
+    + '<div class="meta"><span class="uav" style="background:' + v.av + '">' + v.ch + '</span>' + v.u + ' · 刚刚更新</div>'
+    + '</div>';
+}).join('');
+
+/* 弹幕层：与 Web 同构，4 泳道 */
+var layer = document.getElementById('dmlayer');
+var LANES = 4, LANE_H = 26;
+var laneBusy = [0,0,0,0];
+var POOL = ['前方高能！！！','23333333','弹幕护体','此生无悔入B站','AWSL','泪目','爷青回','一键三连走起','小电视可爱捏','干杯 (゜-゜)つロ','下次一定','进度条撑住'];
+function pickLane(){
+  var now = Date.now(), free = [];
+  for (var i = 0; i < LANES; i++) if (laneBusy[i] < now) free.push(i);
+  return free.length ? free[Math.floor(Math.random() * free.length)] : Math.floor(Math.random() * LANES);
+}
+function spawn(text){
+  var el = document.createElement('span');
+  el.className = 'dm';
+  el.textContent = text;
+  layer.appendChild(el);
+  var lane = pickLane();
+  laneBusy[lane] = Date.now() + text.length * 220 + 2400;
+  el.style.top = (6 + lane * LANE_H) + 'px';
+  var w = layer.clientWidth, tw = el.offsetWidth;
+  var dur = 6500 + Math.random() * 3000;
+  el.style.transition = 'none';
+  el.style.left = w + 'px';
+  requestAnimationFrame(function(){
+    el.style.transition = 'transform ' + dur + 'ms linear';
+    el.style.transform = 'translateX(-' + (w + tw + 40) + 'px)';
+  });
+  setTimeout(function(){ el.remove(); }, dur + 200);
+}
+setInterval(function(){ spawn(POOL[Math.floor(Math.random() * POOL.length)]); }, 850);
+setTimeout(function(){ document.getElementById('tvload').classList.add('off'); }, 1200);
+
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1500);
+}
+</script>
+</body>
+</html>

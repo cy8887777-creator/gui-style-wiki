@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>哔哩哔哩 (゜-゜)つロ 干杯~-bilibili · lineD 实例 bilibili-L</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:#F6F7F8; color:#18191C; font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; font-size:14px; line-height:1.7; }
+  a { text-decoration:none; color:#61666D; }
+  a:hover { color:#00AEEC; }
+  ul { list-style:none; }
+  img { display:block; }
+  .wrap { width:1440px; margin:0 auto; padding:0 24px; }
+  ::selection { background:#00AEEC33; }
+
+  /* ===== 顶部横导航 ===== */
+  .topnav { position:sticky; top:0; z-index:50; background:#FFFFFF; border-bottom:1px solid #E3E5E7; }
+  .topnav .wrap { display:flex; align-items:center; gap:16px; height:60px; }
+  .logo { display:flex; align-items:center; gap:8px; }
+  .logo svg { width:38px; height:34px; }
+  .logo b { font-size:18px; color:#FB7299; letter-spacing:1px; font-weight:700; }
+  .navlinks { display:flex; gap:4px; margin-left:8px; }
+  .navlinks a { display:block; padding:6px 12px; font-size:14px; color:#61666D; border-radius:6px; }
+  .navlinks a.on { color:#00AEEC; font-weight:600; }
+  .search { display:flex; align-items:center; margin-left:auto; width:320px; height:36px; border:1px solid #E3E5E7; border-radius:6px; background:#F6F7F8; overflow:hidden; }
+  .search input { flex:1; border:0; outline:0; background:transparent; padding:0 12px; font-size:13px; color:#18191C; }
+  .search input::placeholder { color:#9499A0; }
+  .search button { width:58px; height:100%; border:0; background:#00AEEC; color:#fff; font-size:13px; cursor:pointer; }
+  .search button:hover { background:#0095CC; }
+  .topact { display:flex; align-items:center; gap:16px; }
+  .vip { display:flex; align-items:center; gap:4px; font-size:13px; color:#FB7299; font-weight:600; }
+  .vip svg { width:16px; height:16px; }
+  .avatar { width:34px; height:34px; border-radius:50%; background:#FB7299; color:#fff; font-size:14px; display:flex; align-items:center; justify-content:center; }
+  .btn-up { height:36px; padding:0 18px; border:0; border-radius:6px; background:#00AEEC; color:#fff; font-size:14px; cursor:pointer; }
+  .btn-up:hover { background:#0095CC; }
+
+  /* ===== 分区导航横条 ===== */
+  .chbar { background:#FFFFFF; border-bottom:1px solid #E3E5E7; }
+  .chbar .wrap { display:flex; align-items:center; gap:2px; height:44px; overflow:hidden; }
+  .chbar a { flex:none; padding:4px 13px; font-size:14px; color:#61666D; border-radius:6px; position:relative; }
+  .chbar a.on { color:#00AEEC; font-weight:600; }
+  .chbar a.on::after { content:""; position:absolute; left:13px; right:13px; bottom:-13px; height:3px; background:#00AEEC; border-radius:2px; }
+  .chbar .sep { flex:none; width:1px; height:16px; background:#E3E5E7; margin:0 8px; }
+
+  /* ===== 推荐标签行 ===== */
+  .tagrow { display:flex; align-items:center; gap:8px; padding:16px 0 4px; }
+  .tagrow h1 { font-size:20px; font-weight:600; margin-right:8px; }
+  .chip { padding:3px 14px; font-size:13px; color:#61666D; background:#FFFFFF; border:1px solid #E3E5E7; border-radius:6px; cursor:pointer; }
+  .chip:hover { color:#00AEEC; border-color:#00AEEC; }
+  .chip.hot { color:#FB7299; border-color:#FB7299; }
+  .chip.on { background:#00AEEC; border-color:#00AEEC; color:#fff; }
+
+  /* ===== 五列卡片网格 ===== */
+  .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; padding:16px 0 32px; }
+  .card { cursor:pointer; }
+  .cover { position:relative; border-radius:6px; overflow:hidden; aspect-ratio:16/9; background:#E3E5E7; }
+  .cover img { width:100%; height:100%; object-fit:cover; }
+  .cover .stats { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:center; padding:14px 8px 4px; font-size:13px; color:#fff; background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 100%); }
+  .cover .stats i { font-style:normal; display:flex; align-items:center; gap:3px; }
+  .cover .stats svg { width:14px; height:14px; }
+  .cover .dur { position:absolute; right:6px; bottom:26px; padding:0 5px; font-size:12px; color:#fff; background:rgba(0,0,0,.55); border-radius:4px; }
+  .cover .badge { position:absolute; left:6px; top:6px; padding:1px 8px; font-size:12px; color:#fff; background:#FB7299; border-radius:4px; }
+  .card h3 { margin-top:8px; font-size:15px; font-weight:500; line-height:1.45; height:43px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; color:#18191C; }
+  .card:hover h3 { color:#00AEEC; }
+  .meta { display:flex; align-items:center; gap:6px; margin-top:4px; font-size:13px; color:#9499A0; }
+  .meta .uav { width:20px; height:20px; border-radius:50%; flex:none; color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; }
+  .meta a.up { color:#9499A0; }
+  .meta a.up:hover { color:#00AEEC; }
+  .meta .dot { color:#E3E5E7; }
+
+  /* ===== 播放页三段式 ===== */
+  .play-sec { border-top:1px solid #E3E5E7; background:#F6F7F8; padding:24px 0 48px; }
+  .sec-head { display:flex; align-items:baseline; gap:12px; margin-bottom:16px; }
+  .sec-head h2 { font-size:20px; font-weight:600; }
+  .sec-head span { font-size:13px; color:#9499A0; }
+  .playcols { display:flex; gap:16px; align-items:flex-start; }
+  .maincol { flex:1; min-width:0; }
+  .sidecol { width:340px; flex:none; }
+
+  /* 段① 播放器 + 弹幕层 */
+  .stage { position:relative; border-radius:6px; overflow:hidden; aspect-ratio:16/9; background:#18191C; }
+  .stage > img { width:100%; height:100%; object-fit:cover; opacity:.92; }
+  .dmlayer { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .dm { position:absolute; white-space:nowrap; font-size:16px; line-height:22px; height:22px; color:#FFFFFF; text-shadow:-1px -1px 0 rgba(0,0,0,.75),1px -1px 0 rgba(0,0,0,.75),-1px 1px 0 rgba(0,0,0,.75),1px 1px 0 rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.6); will-change:transform; }
+  .dm.fade { opacity:0; transition:opacity .6s linear; }
+  .dmlayer.dim { opacity:.35; transition:opacity .2s linear; }
+  .loading { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(24,25,28,.85); transition:opacity .4s; z-index:5; }
+  .loading.off { opacity:0; pointer-events:none; }
+  .loading svg { width:64px; height:56px; }
+  .dots { display:flex; gap:6px; }
+  .dots i { width:6px; height:6px; border-radius:50%; background:#FB7299; animation:blink 1s infinite; }
+  .dots i:nth-child(2){ animation-delay:.2s; } .dots i:nth-child(3){ animation-delay:.4s; }
+  @keyframes blink { 0%,100%{opacity:.25;} 50%{opacity:1;} }
+  .ctrl { position:absolute; left:0; right:0; bottom:0; z-index:4; background:#18191C; padding:6px 12px 8px; }
+  .prog { position:relative; height:4px; background:#61666D; border-radius:2px; cursor:pointer; }
+  .prog .played { position:absolute; left:0; top:0; bottom:0; width:34%; background:#00AEEC; border-radius:2px; }
+  .prog .thumb { position:absolute; left:34%; top:50%; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; background:#fff; }
+  .ctrlrow { display:flex; align-items:center; gap:12px; margin-top:6px; color:#E3E5E7; font-size:13px; }
+  .cbtn { display:flex; align-items:center; gap:4px; cursor:pointer; background:none; border:0; color:#E3E5E7; font-size:13px; padding:2px 4px; border-radius:4px; }
+  .cbtn:hover { color:#00AEEC; }
+  .cbtn svg { width:16px; height:16px; }
+  .cbtn.on { color:#00AEEC; }
+  .qbadge { padding:0 6px; font-size:12px; color:#FB7299; border:1px solid #FB7299; border-radius:4px; }
+  .dmbox { margin-left:auto; display:flex; align-items:center; gap:8px; }
+  .dmbox input { width:190px; height:26px; border:1px solid #61666D; border-radius:6px; background:#000000; color:#fff; font-size:13px; padding:0 8px; outline:none; }
+  .dmbox input:focus { border-color:#00AEEC; }
+  .dmbox input::placeholder { color:#9499A0; }
+  .dmbox button { height:26px; padding:0 14px; border:0; border-radius:6px; background:#00AEEC; color:#fff; font-size:13px; cursor:pointer; }
+  .dmbox button:hover { background:#0095CC; }
+
+  /* 段② 信息与三连 */
+  .vinfo { margin-top:16px; }
+  .vinfo h2 { font-size:20px; font-weight:600; line-height:1.4; }
+  .vstats { margin-top:6px; font-size:13px; color:#9499A0; display:flex; gap:16px; flex-wrap:wrap; }
+  .vstats b { color:#61666D; font-weight:500; }
+  .uprow { display:flex; align-items:center; gap:12px; margin-top:16px; padding:12px 16px; background:#FFFFFF; border:1px solid #E3E5E7; border-radius:6px; }
+  .upav { width:44px; height:44px; border-radius:50%; background:#FB7299; color:#fff; font-size:18px; display:flex; align-items:center; justify-content:center; flex:none; }
+  .uprow .un { font-size:14px; color:#00AEEC; font-weight:600; }
+  .uprow .uf { font-size:13px; color:#9499A0; }
+  .btn-f { margin-left:auto; height:32px; padding:0 22px; border:0; border-radius:6px; background:#00AEEC; color:#fff; font-size:13px; cursor:pointer; }
+  .btn-f:hover { background:#0095CC; }
+  .triple { display:flex; gap:16px; margin-top:12px; }
+  .tbtn { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 0; background:#FFFFFF; border:1px solid #E3E5E7; border-radius:6px; cursor:pointer; color:#61666D; font-size:13px; }
+  .tbtn svg { width:20px; height:20px; }
+  .tbtn:hover { color:#00AEEC; border-color:#00AEEC; }
+  .tbtn.did { color:#FB7299; border-color:#FB7299; }
+  .tbtn .coin { transform-origin:center; }
+  .tbtn.spun .coin { animation:spin .6s ease; }
+  @keyframes spin { from{transform:rotateY(0);} to{transform:rotateY(360deg);} }
+
+  /* 段③ 评论区 */
+  .cmtbox { margin-top:24px; background:#FFFFFF; border:1px solid #E3E5E7; border-radius:6px; padding:16px; }
+  .cmtbox h3 { font-size:15px; font-weight:600; }
+  .cmtsend { display:flex; gap:12px; margin-top:12px; }
+  .cmtsend textarea { flex:1; height:64px; resize:none; border:1px solid #E3E5E7; border-radius:6px; padding:8px 10px; font-size:13px; color:#18191C; outline:none; font-family:inherit; }
+  .cmtsend textarea:focus { border-color:#00AEEC; }
+  .cmt { display:flex; gap:10px; padding:14px 0; border-bottom:1px solid #F1F2F3; }
+  .cmt .cav { width:32px; height:32px; border-radius:50%; flex:none; color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .cmt .cn { font-size:13px; color:#00AEEC; }
+  .cmt .ct { font-size:14px; color:#18191C; margin:2px 0; }
+  .cmt .cm { font-size:13px; color:#9499A0; display:flex; gap:16px; align-items:center; }
+  .cmt .cm .likebtn { cursor:pointer; display:flex; gap:4px; align-items:center; }
+  .cmt .cm .likebtn:hover { color:#00AEEC; }
+  .cmt .cm svg { width:14px; height:14px; }
+
+  /* 侧栏：弹幕列表 + 相关推荐 */
+  .panel { background:#FFFFFF; border:1px solid #E3E5E7; border-radius:6px; }
+  .panel + .panel { margin-top:16px; }
+  .panel .ph { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; border-bottom:1px solid #F1F2F3; font-size:14px; font-weight:600; }
+  .panel .ph span { font-size:13px; color:#9499A0; font-weight:400; }
+  .dmlist { max-height:322px; overflow:auto; padding:4px 14px; }
+  .dmlist li { display:flex; gap:10px; padding:5px 0; font-size:13px; border-bottom:1px solid #F6F7F8; }
+  .dmlist .t { flex:none; color:#00AEEC; font-size:12px; padding-top:1px; }
+  .dmlist .x { color:#18191C; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rel { padding:6px 14px 12px; }
+  .rel .ritem { display:flex; gap:10px; padding:8px 0; cursor:pointer; }
+  .rel .rcover { position:relative; width:120px; height:68px; flex:none; border-radius:6px; overflow:hidden; background:#E3E5E7; }
+  .rel .rcover img { width:100%; height:100%; object-fit:cover; }
+  .rel .rcover i { position:absolute; right:4px; bottom:4px; font-style:normal; font-size:12px; color:#fff; background:rgba(0,0,0,.55); border-radius:4px; padding:0 4px; }
+  .rel h4 { font-size:13px; font-weight:500; color:#18191C; line-height:1.45; height:38px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .ritem:hover h4 { color:#00AEEC; }
+  .rel .rm { margin-top:3px; font-size:13px; color:#9499A0; }
+
+  .toast { position:fixed; left:50%; top:76px; transform:translateX(-50%); background:#18191C; color:#fff; font-size:13px; padding:8px 20px; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .25s; z-index:99; }
+  .toast.show { opacity:1; }
+  footer { border-top:1px solid #E3E5E7; background:#FFFFFF; }
+  footer .wrap { padding:20px 24px; font-size:13px; color:#9499A0; }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M12 12 L19 5" stroke="#FB7299" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M36 12 L29 5" stroke="#FB7299" stroke-width="3.4" stroke-linecap="round"/>
+        <rect x="5" y="12" width="38" height="28" rx="8" fill="#FB7299"/>
+        <rect x="16" y="21" width="4.6" height="9" rx="2.3" fill="#fff"/>
+        <rect x="27.4" y="21" width="4.6" height="9" rx="2.3" fill="#fff"/>
+      </svg>
+      <b>哔哩哔哩</b>
+    </a>
+    <nav class="navlinks">
+      <a class="on" href="#">首页</a><a href="#">番剧</a><a href="#">直播</a><a href="#">游戏中心</a><a href="#">会员购</a><a href="#">漫画</a><a href="#">赛事</a>
+    </nav>
+    <div class="search">
+      <input placeholder="搜索视频、番剧、UP主">
+      <button>搜索</button>
+    </div>
+    <div class="topact">
+      <a class="vip" href="#"><svg viewBox="0 0 24 24" fill="#FB7299"><path d="M3 7l4 4 5-6 5 6 4-4v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>大会员</a>
+      <div class="avatar">阿</div>
+      <button class="btn-up">投稿</button>
+    </div>
+  </div>
+</header>
+
+<nav class="chbar">
+  <div class="wrap">
+    <a class="on" href="#">首页</a><a href="#">动画</a><a href="#">番剧</a><a href="#">国创</a><a href="#">音乐</a><a href="#">舞蹈</a><a href="#">游戏</a><a href="#">知识</a><a href="#">科技</a><a href="#">运动</a><a href="#">汽车</a><a href="#">生活</a><a href="#">美食</a><a href="#">动物圈</a><a href="#">鬼畜</a><a href="#">时尚</a><a href="#">资讯</a><a href="#">娱乐</a><a href="#">影视</a><a href="#">纪录片</a>
+    <span class="sep"></span>
+    <a href="#">排行榜</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="tagrow">
+    <h1>为你推荐</h1>
+    <button class="chip on">全部</button>
+    <button class="chip hot">热门</button>
+    <button class="chip">最新</button>
+    <button class="chip">每周必看</button>
+    <button class="chip">入站必刷</button>
+  </div>
+
+  <section class="grid" id="grid"></section>
+</main>
+
+<section class="play-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>播放页 · 三段式</h2>
+      <span>① 播放器与弹幕层 → ② 视频信息与三连互动 → ③ 评论区</span>
+    </div>
+    <div class="playcols">
+      <div class="maincol">
+        <!-- 段① 播放器 -->
+        <div class="stage" id="stage">
+          <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1280&q=80&auto=format&fit=crop" alt="视频画面">
+          <div class="dmlayer" id="dmlayer"></div>
+          <div class="loading" id="tvload">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M12 12 L19 5" stroke="#9499A0" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M36 12 L29 5" stroke="#9499A0" stroke-width="3.4" stroke-linecap="round"/>
+              <rect x="5" y="12" width="38" height="28" rx="8" fill="#E3E5E7"/>
+              <rect x="16" y="21" width="4.6" height="9" rx="2.3" fill="#fff"/>
+              <rect x="27.4" y="21" width="4.6" height="9" rx="2.3" fill="#fff"/>
+            </svg>
+            <div class="dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="ctrl">
+            <div class="prog"><div class="played"></div><div class="thumb"></div></div>
+            <div class="ctrlrow">
+              <button class="cbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>00:41 / 12:05</button>
+              <button class="cbtn on" id="dmtoggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M7 10h4M13 10h4" stroke-linecap="round"/><path d="M9 21h6" stroke-linecap="round"/></svg>弹幕 1.8万</button>
+              <button class="cbtn" id="density">密度：中</button>
+              <span class="qbadge">1080P 大会员</span>
+              <div class="dmbox">
+                <input id="dminput" placeholder="发个弹幕见证当下" maxlength="30">
+                <button id="dmsend">发送</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 段② 信息与三连 -->
+        <div class="vinfo">
+          <h2>「自制桌面小电视」树莓派弹幕机全教程：把B站搬到桌上</h2>
+          <div class="vstats">
+            <span><b>286.4万</b> 播放</span><span><b>1.8万</b> 弹幕</span><span>2026-10-27 20:15</span><span>未经作者授权，禁止转载</span>
+          </div>
+          <div class="uprow">
+            <div class="upav">极</div>
+            <div>
+              <div class="un"><a href="#" style="color:#00AEEC">极客拆解所</a></div>
+              <div class="uf">56.8万 粉丝 · 328 个视频</div>
+            </div>
+            <button class="btn-f" onclick="toast('关注成功，更新第一时间通知你')">+ 关注</button>
+          </div>
+          <div class="triple">
+            <button class="tbtn" id="btnLike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3zm0 0l4-7a2.4 2.4 0 0 1 2.4 2.4V10H19a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 20H7"/></svg><span id="likeN">12.4万</span></button>
+            <button class="tbtn" id="btnCoin"><svg class="coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M9.5 10.5c0-1 1.1-1.8 2.5-1.8s2.5.7 2.5 1.7c0 2.4-5 1.6-5 4 0 1 1.1 1.8 2.5 1.8s2.5-.8 2.5-1.8" stroke-linecap="round"/></svg>投币 <span id="coinN">3421</span></button>
+            <button class="tbtn" id="btnStar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z" stroke-linejoin="round"/></svg>收藏 <span id="starN">8902</span></button>
+            <button class="tbtn" id="btnShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 5l7 6-7 6v-4C7 13 4 16 3 19c0-7 4-10 11-10z" stroke-linejoin="round"/></svg>分享 2106</button>
+          </div>
+        </div>
+
+        <!-- 段③ 评论区 -->
+        <div class="cmtbox">
+          <h3>评论 1284</h3>
+          <div class="cmtsend">
+            <div class="avatar" style="background:#00AEEC">阿</div>
+            <textarea placeholder="善语结善缘，恶言伤人心"></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn-up" style="height:32px" onclick="toast('评论发布成功')">发表评论</button></div>
+          <div class="cmt">
+            <div class="cav" style="background:#00AEEC">电</div>
+            <div style="flex:1">
+              <div class="cn">电子羊想睡觉</div>
+              <div class="ct">看到小电视眨眼那一瞬间，DNA 动了，已三连。</div>
+              <div class="cm"><span>2026-10-27 21:02</span><span class="likebtn" onclick="fakeLike(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3zm0 0l4-7a2.4 2.4 0 0 1 2.4 2.4V10H19a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 20H7"/></svg>2333</span><span>回复</span></div>
+            </div>
+          </div>
+          <div class="cmt">
+            <div class="cav" style="background:#FB7299">弹</div>
+            <div style="flex:1">
+              <div class="cn">弹幕拓扑学家</div>
+              <div class="ct">防挡算法讲得太清楚了，这才是弹幕礼仪：不挡脸、不刷屏、不发无意义内容。</div>
+              <div class="cm"><span>2026-10-27 21:18</span><span class="likebtn" onclick="fakeLike(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3zm0 0l4-7a2.4 2.4 0 0 1 2.4 2.4V10H19a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 20H7"/></svg>1284</span><span>回复</span></div>
+            </div>
+          </div>
+          <div class="cmt" style="border-bottom:0">
+            <div class="cav" style="background:#61666D">树</div>
+            <div style="flex:1">
+              <div class="cn">树莓派在逃CPU</div>
+              <div class="ct">材料清单已三连获取，周末开整，失败了回来评论区哭。</div>
+              <div class="cm"><span>2026-10-28 09:47</span><span class="likebtn" onclick="fakeLike(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3zm0 0l4-7a2.4 2.4 0 0 1 2.4 2.4V10H19a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 20H7"/></svg>566</span><span>回复</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidecol">
+        <div class="panel">
+          <div class="ph">弹幕列表 <span>共 1.8万 条</span></div>
+          <ul class="dmlist">
+            <li><span class="t">00:03</span><span class="x">前方高能！！！</span></li>
+            <li><span class="t">00:07</span><span class="x">小电视可爱捏</span></li>
+            <li><span class="t">00:12</span><span class="x">进度条你撑住</span></li>
+            <li><span class="t">00:19</span><span class="x">此生无悔入B站</span></li>
+            <li><span class="t">00:26</span><span class="x">2333333333</span></li>
+            <li><span class="t">00:33</span><span class="x">弹幕护体</span></li>
+            <li><span class="t">00:41</span><span class="x">名场面预定</span></li>
+            <li><span class="t">00:48</span><span class="x">泪目，爷青回</span></li>
+            <li><span class="t">00:55</span><span class="x">一键三连走起</span></li>
+            <li><span class="t">01:02</span><span class="x">下次一定（狗头）</span></li>
+            <li><span class="t">01:09</span><span class="x">AWSL</span></li>
+            <li><span class="t">01:15</span><span class="x">拓扑学防挡弹幕，学到了</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="ph">相关推荐</div>
+          <div class="rel" id="rel"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">哔哩哔哩风格实验 · lineD · 实例 bilibili-L — UI 是工作台，弹幕是共看的声音</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var DATA = [
+  {t:"【4K修复】1998年的东京街头：的士夜行城市记忆", u:"机械与轴", d:"10-26", p:"328.5万", c:"1.2万", dur:"12:45", img:"photo-1540959733332-eab4deabeeaf", av:"#00AEEC", ch:"机"},
+  {t:"用CSS手写一个B站首页，弹幕防挡算法全解析", u:"前端急诊室", d:"10-27", p:"89.3万", c:"6742", dur:"24:18", img:"photo-1461749280684-dccba630e2f6", av:"#FB7299", ch:"前"},
+  {t:"猫咪第一次见雪，反应笑不活了哈哈哈哈", u:"云养猫研究所", d:"10-25", p:"512.7万", c:"8.9万", dur:"03:21", img:"photo-1514888286974-6c03e2ca1dba", av:"#61666D", ch:"猫", hot:1},
+  {t:"深夜食堂 EP.12：一人食深夜拉面，治愈打工魂", u:"深夜厨房", d:"10-24", p:"156.2万", c:"3.4万", dur:"15:40", img:"photo-1569718212165-3a8278d5f624", av:"#FB7299", ch:"夜"},
+  {t:"硬核拆解：Game Boy 内部电路与掌机进化史", u:"极客拆解所", d:"10-23", p:"67.8万", c:"4210", dur:"31:02", img:"photo-1550745165-9bc0b252726f", av:"#00AEEC", ch:"极"},
+  {t:"【鬼畜】小电视的一百种崩溃方式", u:"鬼畜调教师", d:"10-26", p:"891.4万", c:"45.6万", dur:"02:58", img:"photo-1593359677879-a4bb92f829d1", av:"#FB7299", ch:"鬼", hot:1},
+  {t:"三分钟看懂国产动画的十年：从崛起到破圈", u:"国创观察局", d:"10-22", p:"234.1万", c:"2.1万", dur:"09:33", img:"photo-1578632767115-351597cf2477", av:"#00AEEC", ch:"国"},
+  {t:"城市夜跑Vlog：从静安寺跑到外滩的12公里", u:"跑者日记", d:"10-27", p:"45.6万", c:"1893", dur:"18:24", img:"photo-1552674605-db6ffd4facb5", av:"#61666D", ch:"跑"},
+  {t:"JDM神车复盘：GT-R R34 为什么被称为战神", u:"汽修手册", d:"10-21", p:"178.9万", c:"2.8万", dur:"22:10", img:"photo-1492144534655-ae79c964c9d7", av:"#00AEEC", ch:"车"},
+  {t:"山脊线上的日出：4K延时摄影《破晓》", u:"风光党", d:"10-20", p:"98.2万", c:"5601", dur:"06:06", img:"photo-1519681393784-d120267933ba", av:"#FB7299", ch:"风"},
+  {t:"【钢琴】当《干杯》响起时，整个录音棚都安静了", u:"黑白琴键", d:"10-25", p:"76.4万", c:"8890", dur:"04:47", img:"photo-1493225457124-a3eb161ffa5f", av:"#00AEEC", ch:"琴"},
+  {t:"宅舞翻跳《Galaxy Rush》：练了三个月的成果", u:"舞见小鹿", d:"10-26", p:"120.8万", c:"1.5万", dur:"03:52", img:"photo-1508700115892-45ecd05ae2ad", av:"#FB7299", ch:"鹿"},
+  {t:"硬核知识区：为什么显示器刷新率越高越丝滑", u:"老电源科普", d:"10-23", p:"54.2万", c:"3210", dur:"13:29", img:"photo-1522202176988-66273c2fd55f", av:"#61666D", ch:"知"},
+  {t:"【影评】从《东京物语》看小津安二郎的镜头语法", u:"第七放映室", d:"10-19", p:"43.7万", c:"2718", dur:"28:44", img:"photo-1489599849927-2ee91cede3ba", av:"#00AEEC", ch:"影"},
+  {t:"甜品实验室：三分钟学会布丁不翻车的关键温度", u:"糖分补给站", d:"10-27", p:"201.5万", c:"4.6万", dur:"07:15", img:"photo-1504674900247-0877df9cc836", av:"#FB7299", ch:"糖", hot:1}
+];
+var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+var ICON_DM = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M7 10h4M13 10h4" stroke-linecap="round"/></svg>';
+var g = document.getElementById('grid');
+g.innerHTML = DATA.map(function(v){
+  return '<div class="card">'
+    + '<div class="cover"><img loading="lazy" src="https://images.unsplash.com/' + v.img + '?w=640&q=80&auto=format&fit=crop" alt="">'
+    + (v.hot ? '<span class="badge">热门</span>' : '')
+    + '<span class="dur">' + v.dur + '</span>'
+    + '<div class="stats"><i>' + ICON_PLAY + v.p + '</i><i>' + ICON_DM + v.c + '</i></div></div>'
+    + '<h3>' + v.t + '</h3>'
+    + '<div class="meta"><span class="uav" style="background:' + v.av + '">' + v.ch + '</span><a class="up" href="#">' + v.u + '</a><span class="dot">·</span><span>' + v.d + '</span></div>'
+    + '</div>';
+}).join('');
+
+var REL = [DATA[1], DATA[4], DATA[5], DATA[12], DATA[3]];
+document.getElementById('rel').innerHTML = REL.map(function(v){
+  return '<div class="ritem"><div class="rcover"><img loading="lazy" src="https://images.unsplash.com/' + v.img + '?w=320&q=80&auto=format&fit=crop" alt=""><i>' + v.dur + '</i></div>'
+    + '<div><h4>' + v.t + '</h4><div class="rm">' + v.u + ' · ' + v.p + '播放</div></div></div>';
+}).join('');
+
+/* ===== 弹幕引擎：滚动/顶/底/逆向 + 泳道防挡 ===== */
+var layer = document.getElementById('dmlayer');
+var LANES = 8, LANE_H = 30;
+var laneBusy = [0,0,0,0,0,0,0,0];
+var POOL = ['前方高能！！！','弹幕护体','2333333333','此生无悔入B站','下次一定','AWSL','泪目','爷青回','进度条撑住','名场面预定','一键三连走起','小电视可爱捏','拓扑学防挡弹幕','哈哈这也能防挡','干杯 (゜-゜)つロ'];
+var density = 1, DM_ON = true, timer = null;
+var GAP = [1600, 900, 420];
+
+function pickLane(){
+  var now = Date.now(), free = [];
+  for (var i = 0; i < LANES; i++) if (laneBusy[i] < now) free.push(i);
+  if (!free.length) return Math.floor(Math.random() * LANES);
+  return free[Math.floor(Math.random() * free.length)];
+}
+function spawn(text, type){
+  if (!DM_ON) return;
+  var el = document.createElement('span');
+  el.className = 'dm';
+  el.textContent = text;
+  layer.appendChild(el);
+  type = type || (Math.random() < 0.82 ? 'scroll' : (Math.random() < 0.5 ? 'top' : 'bottom'));
+  if (type === 'scroll' || type === 'reverse'){
+    var lane = pickLane();
+    laneBusy[lane] = Date.now() + text.length * 200 + 2600;
+    el.style.top = (8 + lane * LANE_H) + 'px';
+    var w = layer.clientWidth, tw = el.offsetWidth;
+    var dur = 7000 + Math.random() * 4000;
+    el.style.transition = 'none';
+    if (type === 'reverse'){
+      el.style.left = -(tw + 20) + 'px';
+      requestAnimationFrame(function(){
+        el.style.transition = 'transform ' + dur + 'ms linear';
+        el.style.transform = 'translateX(' + (w + 20 + tw) + 'px)';
+      });
+    } else {
+      el.style.left = w + 'px';
+      requestAnimationFrame(function(){
+        el.style.transition = 'transform ' + dur + 'ms linear';
+        el.style.transform = 'translateX(-' + (w + tw + 40) + 'px)';
+      });
+    }
+    setTimeout(function(){ el.remove(); }, dur + 200);
+  } else {
+    var isTop = type === 'top';
+    el.style[isTop ? 'top' : 'bottom'] = (10 + Math.floor(Math.random() * 2) * LANE_H) + 'px';
+    el.style.left = '50%';
+    el.style.transform = 'translateX(-50%)';
+    setTimeout(function(){ el.classList.add('fade'); }, 3200);
+    setTimeout(function(){ el.remove(); }, 3900);
+  }
+}
+function loop(){
+  spawn(POOL[Math.floor(Math.random() * POOL.length)], Math.random() < 0.12 ? 'reverse' : null);
+}
+function restart(){
+  if (timer) clearInterval(timer);
+  timer = setInterval(loop, GAP[density]);
+}
+document.getElementById('dmtoggle').onclick = function(){
+  DM_ON = !DM_ON;
+  this.classList.toggle('on', DM_ON);
+  layer.classList.toggle('dim', !DM_ON);
+  if (DM_ON) restart(); else clearInterval(timer);
+};
+document.getElementById('density').onclick = function(){
+  density = (density + 1) % 3;
+  this.textContent = '密度：' + ['少','中','多'][density];
+  restart();
+};
+document.getElementById('dmsend').onclick = sendDm;
+document.getElementById('dminput').addEventListener('keydown', function(e){ if (e.key === 'Enter') sendDm(); });
+function sendDm(){
+  var v = document.getElementById('dminput').value.trim();
+  if (!v) { toast('先输入弹幕内容哦'); return; }
+  spawn(v, 'scroll');
+  document.getElementById('dminput').value = '';
+  toast('弹幕发送成功');
+}
+
+/* 小电视三点加载彩蛋 → 开播 */
+setTimeout(function(){ document.getElementById('tvload').classList.add('off'); restart(); }, 1400);
+
+/* 三连互动 */
+var likeN = 124000, coinN = 3421, starN = 8902;
+function fmt(n){ return n >= 10000 ? (n / 10000).toFixed(1) + '万' : n + ''; }
+document.getElementById('btnLike').onclick = function(){
+  this.classList.toggle('did');
+  likeN += this.classList.contains('did') ? 1 : -1;
+  document.getElementById('likeN').textContent = fmt(likeN);
+};
+document.getElementById('btnCoin').onclick = function(){
+  var self = this;
+  if (self.classList.contains('did')) return;
+  self.classList.add('did','spun');
+  coinN += 2;
+  document.getElementById('coinN').textContent = fmt(coinN);
+  toast('投币成功，感谢对UP主的支持');
+  setTimeout(function(){ self.classList.remove('spun'); }, 700);
+};
+document.getElementById('btnStar').onclick = function(){
+  this.classList.toggle('did');
+  starN += this.classList.contains('did') ? 1 : -1;
+  document.getElementById('starN').textContent = fmt(starN);
+};
+document.getElementById('btnShare').onclick = function(){ toast('链接已复制，去分享吧'); };
+function fakeLike(el){
+  var n = parseInt(el.textContent, 10);
+  n++; el.textContent = n;
+  el.style.color = '#00AEEC';
+}
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1600);
+}
+</script>
+</body>
+</html>
