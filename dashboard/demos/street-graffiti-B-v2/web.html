@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漆流 PAINTDRIP — 手写的光 · 街头涂鸦滑板品牌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Liu+Jian+Mao+Cao&family=Long+Cang&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+<style>
+:root{
+  --acid:#E9FF32; --pink:#FF3DA6; --cyan:#3CF2E0;
+  --ink:#14120C; --wall:#221D14; --wall2:#1A1610;
+  --paper:#F2ECDD; --cream:#EDE6D6; --dim:#B4AB95;
+  --tag:'Liu Jian Mao Cao','Long Cang',cursive;
+  --mk:'Permanent Marker',cursive;
+  --wild:'Sedgwick Ave Display',cursive;
+  --sten:'ZCOOL QingKe HuangYou',sans-serif;
+  --body:'ZCOOL KuaiLe',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);color:var(--cream);font-size:17px;line-height:1.9;
+  background-color:var(--wall);
+  background-image:
+    radial-gradient(1100px 620px at 78% -8%,rgba(0,0,0,.5),rgba(0,0,0,0) 70%),
+    radial-gradient(900px 700px at 8% 108%,rgba(0,0,0,.42),rgba(0,0,0,0) 72%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='184' height='92'><g stroke='%23120F0A' stroke-opacity='.55' stroke-width='4' fill='none'><path d='M0 3 H184 M0 49 H184'/><path d='M92 3 V49 M0 49 V92 M138 49 V92'/></g></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  overflow-x:hidden;
+}
+section,footer{scroll-margin-top:96px}
+.wrap{width:min(1240px,92vw);margin:0 auto;position:relative}
+::selection{background:var(--acid);color:var(--ink)}
+
+/* ── 涂鸦字：填色 / 描边 / 硬落影 / 扫笔高光，层层喷叠 ── */
+.pw{position:relative;display:inline-block;font-family:var(--tag);font-weight:400;line-height:1.06;
+  color:var(--acid);transform:rotate(var(--tilt,-4deg));
+  filter:drop-shadow(0 0 26px rgba(233,255,50,.3));}
+.pw::before,.pw::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.pw::before{color:var(--acid);-webkit-text-stroke:14px var(--ink);z-index:-1}
+.pw::after{color:var(--ink);transform:translate(9px,10px);z-index:-2}
+.pw i{position:absolute;inset:0;font-style:normal;
+  background:linear-gradient(112deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.78) 46%,rgba(255,255,255,0) 60%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.pw.pkc{color:var(--pink);filter:drop-shadow(0 0 20px rgba(255,61,166,.24))}
+.pw.pkc::before{color:var(--pink)}
+.pw.pkc2{color:var(--cyan);filter:drop-shadow(0 0 20px rgba(60,242,224,.22))}
+.pw.pkc2::before{color:var(--cyan)}
+.pw.sm{filter:drop-shadow(0 0 16px rgba(233,255,50,.26))}
+.pw-wrap{position:relative;display:inline-block}
+.pw-wrap.on .drip{animation:drip 1s var(--dd,.6s) cubic-bezier(.25,.6,.3,1) forwards}
+.drip{position:absolute;top:94%;width:10px;height:0;background:var(--acid);
+  border:3px solid var(--ink);border-top:none;border-radius:0 0 9px 9px;z-index:-1}
+.pkc .drip{background:var(--pink)}
+.pkc2 .drip{background:var(--cyan)}
+@keyframes drip{to{height:var(--h)}}
+
+/* 喷字模板 / 马克笔 */
+.stencil{font-family:var(--sten);letter-spacing:.14em;color:var(--dim)}
+.wipe{clip-path:inset(-12% 103% -12% -3%)}
+.wipe.on{clip-path:inset(-12% -3% -12% -3%);transition:clip-path .55s steps(7,end)}
+.rv{opacity:0;transform:translateY(16px) scale(1.05)}
+.rv.on{opacity:1;transform:translateY(0) scale(1);
+  transition:opacity .34s steps(5,end) var(--d,0s),transform .5s cubic-bezier(.2,1.35,.3,1) var(--d,0s)}
+
+/* ── 顶栏：喷在墙沿上 ── */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(20,17,11,.94);
+  border-bottom:3px solid rgba(233,255,50,.16)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.logo b{font-family:var(--tag);font-weight:400;font-size:34px;color:var(--pink);
+  -webkit-text-stroke:1.2px var(--ink);text-shadow:3px 3px 0 var(--ink);transform:rotate(-4deg);display:inline-block}
+.logo small{font-family:var(--sten);font-size:13px;letter-spacing:.22em;color:var(--dim)}
+nav{display:flex;gap:34px}
+nav a{font-family:var(--sten);font-size:17px;letter-spacing:.14em;color:var(--cream);
+  text-decoration:none;position:relative;padding:4px 2px;transform:rotate(var(--r,0deg))}
+nav a::after{content:"";position:absolute;left:-2px;right:102%;bottom:-3px;height:6px;
+  background:var(--acid);transform:skewX(-18deg);transition:right .18s cubic-bezier(.3,1,.4,1)}
+nav a:hover{color:var(--acid)}
+nav a:hover::after{right:-4px}
+
+/* ── Hero：主字压墙 ── */
+.hero{position:relative;min-height:100vh;padding:70px 0 150px;overflow:hidden}
+.stains{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sp{position:absolute;border-radius:50%;opacity:0;animation:spk .5s ease-out forwards}
+@keyframes spk{from{opacity:0;transform:scale(0)}to{opacity:.85;transform:scale(1)}}
+.vtag{position:absolute;writing-mode:vertical-rl;font-family:var(--sten);font-size:13px;
+  letter-spacing:.55em;color:rgba(180,171,149,.5);top:190px}
+.vtag.l{left:26px;transform:rotate(180deg)}
+.vtag.r{right:26px;top:auto;bottom:170px}
+.stage{position:relative;text-align:center;z-index:2}
+.kicker{display:inline-block;font-size:16px;margin:16px 0 6px;transform:rotate(-1.4deg);color:var(--dim)}
+.tagline{position:relative;margin-top:-6px}
+.wild{display:block;width:min(1150px,94vw);margin:0 auto;opacity:.94}
+.hero-tag{position:absolute;left:50%;bottom:-84px;transform:translateX(-50%);z-index:3}
+.hero-tag .pw{font-size:clamp(150px,17vw,252px)}
+.lead{max-width:560px;margin:130px auto 0;font-size:17.5px;line-height:2.05;color:#DCD4C0;
+  transform:rotate(-.8deg);text-align:center}
+.lead b{color:var(--acid);font-weight:400}
+.lead b.pk{color:var(--pink)}
+.ctas{margin-top:42px;display:flex;gap:30px;justify-content:center;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;font-family:var(--sten);font-size:20px;letter-spacing:.12em;
+  color:var(--ink);background:var(--acid);border:3px solid var(--ink);
+  border-radius:10px 4px 12px 5px;padding:14px 34px;text-decoration:none;cursor:pointer;
+  box-shadow:6px 7px 0 rgba(0,0,0,.55);transform:rotate(-1.4deg);position:relative;overflow:hidden}
+.btn::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:46%;
+  background:rgba(255,255,255,.4);transform:skewX(-22deg);transition:left .22s cubic-bezier(.3,1,.4,1)}
+.btn:hover{transform:rotate(-1.4deg) translate(-2px,-3px);box-shadow:9px 11px 0 rgba(0,0,0,.55)}
+.btn:hover::before{left:130%}
+.btn.alt{background:transparent;color:var(--cyan);box-shadow:5px 6px 0 rgba(60,242,224,.85)}
+.btn.alt:hover{box-shadow:8px 9px 0 rgba(60,242,224,.85)}
+.go{position:absolute;left:50%;bottom:26px;transform:translateX(-50%) rotate(-3deg);
+  font-family:var(--sten);font-size:14px;letter-spacing:.3em;color:var(--dim)}
+.go svg{display:block;margin:2px auto 0;width:34px}
+
+/* ── 滚筒印分隔带 ── */
+.roller{height:30px;margin:0 -20px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);
+  background:repeating-linear-gradient(90deg,var(--acid) 0 34px,var(--ink) 34px 41px);
+  transform:rotate(-1.1deg) scaleX(1.03);opacity:.92}
+.roller.pk{background:repeating-linear-gradient(90deg,var(--pink) 0 34px,var(--ink) 34px 41px)}
+
+/* ── 栏目标头 ── */
+.sect{padding:96px 0 30px}
+.sh{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-bottom:58px;transform:rotate(-.6deg)}
+.sh .pw{font-size:82px}
+.sh .sub{font-size:16px;padding-bottom:14px;transform:rotate(.8deg)}
+
+/* ── 板卡：贴纸拍上墙 ── */
+.decks{display:flex;justify-content:center;align-items:flex-start;gap:44px;flex-wrap:wrap;padding-bottom:90px}
+.card{position:relative;width:332px;background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);border-radius:4px 14px 5px 12px;padding:74px 26px 26px;
+  transform:rotate(var(--r));box-shadow:0 0 0 9px #EFE9DA,15px 17px 0 9px rgba(0,0,0,.45);
+  transition:transform .22s cubic-bezier(.3,1.2,.4,1),box-shadow .22s}
+.card:hover{transform:rotate(0) translateY(-8px);box-shadow:0 0 0 9px #EFE9DA,20px 23px 0 9px rgba(0,0,0,.5)}
+.tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-58px;
+  background:rgba(240,230,168,.8);border:2px solid rgba(20,18,12,.22);transform:rotate(-5deg)}
+.stkr{position:absolute;top:-20px;right:-14px;font-family:var(--sten);font-size:15px;letter-spacing:.1em;
+  padding:7px 14px;background:var(--acid);color:var(--ink);border:3px solid var(--ink);
+  border-radius:3px 12px 4px 9px;box-shadow:4px 5px 0 var(--ink);transform:rotate(6deg)}
+.stkr.pk{background:var(--pink);color:var(--paper)}
+.deckart{width:170px;margin:-6px auto 8px;position:relative;z-index:1}
+.deckart svg{display:block;width:100%}
+.ph{position:absolute;top:44px;right:-20px;width:126px;transform:rotate(7deg);
+  border:3px solid var(--ink);background:repeating-linear-gradient(45deg,var(--acid) 0 14px,var(--ink) 14px 22px);
+  box-shadow:6px 7px 0 rgba(0,0,0,.4);padding:6px 6px 22px;background-color:var(--paper);z-index:2}
+.ph img{display:block;width:100%;height:96px;object-fit:cover;filter:contrast(1.06) saturate(1.05)}
+.ph figcaption{position:absolute;left:0;right:0;bottom:2px;text-align:center;
+  font-family:var(--mk);font-size:12px;color:var(--ink)}
+.ph.noph img{display:none}
+.card h3{font-family:var(--tag);font-weight:400;font-size:34px;line-height:1.2;
+  color:var(--pink);-webkit-text-stroke:.6px var(--ink)}
+.card h3 .nm{color:var(--ink);-webkit-text-stroke:0;font-size:20px;font-family:var(--sten);margin-left:6px}
+.card p{font-size:15.5px;line-height:1.95;color:#3A342A;margin:10px 0 16px;min-height:120px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:var(--sten);font-size:26px;color:var(--ink);background:var(--acid);
+  padding:2px 12px;transform:rotate(-2deg);border:2px solid var(--ink);box-shadow:3px 4px 0 var(--ink)}
+.buy{font-family:var(--sten);font-size:16px;letter-spacing:.1em;color:var(--ink);background:var(--paper);
+  border:3px solid var(--ink);border-radius:8px 3px 10px 4px;padding:9px 18px;cursor:pointer;
+  box-shadow:4px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.buy:hover{transform:translate(-1px,-2px);box-shadow:6px 8px 0 var(--ink);background:var(--acid)}
+.buy:active{transform:translate(2px,3px);box-shadow:1px 2px 0 var(--ink)}
+
+/* ── 墙面争霸战 ── */
+.battle{background:var(--wall2);margin-top:80px;padding:100px 0 110px;position:relative;
+  border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='184' height='92'><g stroke='%23100D08' stroke-opacity='.6' stroke-width='4' fill='none'><path d='M0 3 H184 M0 49 H184'/><path d='M92 3 V49 M0 49 V92 M138 49 V92'/></g></svg>")}
+.bgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
+.bh{position:relative;margin-bottom:34px}
+.bh .pw{font-size:118px}
+.bh .pw.b2{font-size:148px;margin:-38px 0 0 66px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin:38px 0 30px;max-width:520px}
+.meta dt{font-family:var(--sten);font-size:16px;letter-spacing:.2em;color:var(--dim);padding-top:4px}
+.meta dd{font-family:var(--sten);font-size:19px;letter-spacing:.06em;color:var(--acid);transform:rotate(-.6deg)}
+.meta dd.cy{color:var(--cyan)}
+.meta dd.pk b{background:var(--pink);color:var(--ink);padding:1px 10px;box-shadow:3px 3px 0 var(--ink);font-weight:400}
+.bwall{position:relative;border:4px solid var(--ink);box-shadow:12px 14px 0 rgba(0,0,0,.5);transform:rotate(-1.2deg)}
+.bwall img{display:block;width:100%;height:252px;object-fit:cover;filter:contrast(1.06) saturate(1.08)}
+.bwall.noph img{display:none}
+.bwall.noph{background:repeating-linear-gradient(0deg,#2A241A 0 42px,#221D14 42px 46px)}
+.bwall figcaption{position:absolute;left:-4px;bottom:14px;background:var(--acid);color:var(--ink);
+  font-family:var(--sten);font-size:15px;letter-spacing:.12em;padding:5px 16px;border:3px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);transform:rotate(1.2deg)}
+/* 报名贴纸 */
+.form{position:relative;background:var(--paper);color:var(--ink);border:3px solid var(--ink);
+  border-radius:4px 16px 5px 14px;padding:38px 34px 34px;transform:rotate(1.6deg);
+  box-shadow:0 0 0 9px #EFE9DA,16px 18px 0 9px rgba(0,0,0,.45)}
+.form .tape{left:34px;margin:0;transform:rotate(-8deg)}
+.form .tape.t2{left:auto;right:26px;transform:rotate(7deg)}
+.form h3{font-family:var(--tag);font-weight:400;font-size:44px;color:var(--pink);
+  -webkit-text-stroke:.7px var(--ink);transform:rotate(-2deg);margin-bottom:2px}
+.form .sub{font-family:var(--sten);font-size:14px;letter-spacing:.1em;color:#6B6250;margin:2px 0 20px}
+.form label{display:block;font-family:var(--sten);font-size:15px;letter-spacing:.16em;color:#3A342A;margin:16px 0 2px}
+.form input{width:100%;background:transparent;border:none;border-bottom:3px solid #2A251C;
+  font-family:var(--body);font-size:18px;color:var(--ink);padding:8px 4px;border-radius:0}
+.form input:focus{outline:none;border-bottom-color:var(--pink)}
+.form .send{margin-top:28px;width:100%;font-family:var(--sten);font-size:21px;letter-spacing:.16em;
+  color:var(--ink);background:var(--acid);border:3px solid var(--ink);border-radius:10px 4px 12px 5px;
+  padding:14px;cursor:pointer;box-shadow:6px 7px 0 var(--ink);transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.form .send::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:46%;
+  background:rgba(255,255,255,.4);transform:skewX(-22deg);transition:left .2s}
+.form .send:hover{transform:translate(-2px,-3px);box-shadow:9px 10px 0 var(--ink)}
+.form .send:hover::before{left:130%}
+.form .send:active{transform:translate(2px,3px);box-shadow:2px 3px 0 var(--ink)}
+.done{background:var(--acid);border:3px solid var(--ink);border-radius:6px 18px 6px 16px;
+  padding:30px 26px;transform:rotate(-1.6deg);box-shadow:8px 9px 0 var(--ink);
+  animation:slap .38s cubic-bezier(.2,1.5,.4,1)}
+.done b{font-family:var(--tag);font-weight:400;font-size:42px;display:block;line-height:1.3}
+.done p{font-family:var(--sten);font-size:16px;letter-spacing:.08em;margin-top:8px}
+.done .no{display:inline-block;margin-top:12px;background:var(--pink);color:var(--paper);
+  font-family:var(--sten);font-size:18px;padding:3px 14px;border:3px solid var(--ink);
+  box-shadow:3px 4px 0 var(--ink);transform:rotate(-2deg)}
+@keyframes slap{0%{transform:rotate(-14deg) scale(1.7);opacity:0}60%{opacity:1}100%{transform:rotate(-1.6deg) scale(1)}}
+
+/* ── 墙上规矩 ── */
+.rules{display:flex;gap:40px;justify-content:center;align-items:stretch;flex-wrap:wrap;padding-bottom:110px}
+.plq{position:relative;width:344px;background:#1B1712;border:3px solid var(--c,var(--acid));
+  border-radius:4px 16px 5px 14px;padding:26px 28px 30px;transform:rotate(var(--r));
+  box-shadow:10px 12px 0 rgba(0,0,0,.5);transition:transform .2s}
+.plq:hover{transform:rotate(0) translateY(-6px)}
+.plq .num{font-family:var(--tag);font-size:88px;line-height:1;color:var(--c,var(--acid));
+  -webkit-text-stroke:2px var(--ink);text-shadow:5px 6px 0 var(--ink);display:block}
+.plq h3{font-family:'Long Cang',var(--tag);font-weight:400;font-size:31px;color:var(--cream);margin:8px 0 6px}
+.plq p{font-size:15.5px;line-height:1.95;color:#C9C1AC}
+
+/* ── 页脚 ── */
+footer{padding:84px 0 44px;text-align:center;position:relative}
+.sig .pw{font-size:64px}
+.foot-info{margin-top:34px;font-family:var(--sten);font-size:16px;letter-spacing:.1em;color:var(--dim);line-height:2.3}
+.foot-info b{color:var(--cream);font-weight:400}
+.foot-info a{color:var(--pink);text-decoration:none;border-bottom:3px solid rgba(255,61,166,.5)}
+.foot-info a:hover{border-bottom-color:var(--pink)}
+.copy{margin-top:26px;font-family:var(--sten);font-size:13px;letter-spacing:.24em;color:#7A7260}
+
+/* ── 提示贴纸 ── */
+#toast{position:fixed;left:50%;bottom:30px;z-index:99;transform:translate(-50%,160%) rotate(-2deg);
+  background:var(--paper);color:var(--ink);font-family:var(--sten);font-size:17px;letter-spacing:.06em;
+  border:3px solid var(--ink);border-radius:4px 14px 5px 12px;padding:13px 26px;
+  box-shadow:7px 8px 0 rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+#toast.show{transform:translate(-50%,0) rotate(-2deg)}
+
+@media (max-width:1100px){.vtag{display:none}}
+@media (max-width:960px){
+  .bgrid{grid-template-columns:1fr;gap:56px}
+  .bh .pw{font-size:88px}.bh .pw.b2{font-size:112px;margin-left:40px}
+  nav{gap:18px}nav a{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv,.wipe,.pw-wrap{opacity:1!important;transform:none!important;clip-path:none!important}
+  .drip{height:var(--h)}
+}
+</style>
+<noscript><style>.rv,.wipe,.pw-wrap{opacity:1!important;transform:none!important;clip-path:none!important}.drip{height:var(--h)}</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rf" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="3" seed="9" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="14"/>
+    </filter>
+    <filter id="rs" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="10"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>漆流</b><small>PAINTDRIP SKATE</small></a>
+    <nav>
+      <a href="#decks" style="--r:-1.5deg">滑板系列</a>
+      <a href="#battle" style="--r:1deg">墙面争霸战</a>
+      <a href="#rule" style="--r:-1deg">墙上规矩</a>
+      <a href="#foot" style="--r:1.5deg">找到我们</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="stains" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="hr1" x="-40%" y="-40%" width="180%" height="180%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09 0.13" numOctaves="3" seed="7" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="90"/>
+      </filter>
+      <filter id="hr2" x="-40%" y="-40%" width="180%" height="180%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.08" numOctaves="3" seed="21" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="130"/>
+      </filter>
+    </defs>
+    <g filter="url(#hr1)">
+      <circle cx="1130" cy="150" r="150" fill="rgba(233,255,50,.09)"/>
+      <circle cx="215" cy="620" r="190" fill="rgba(255,61,166,.08)"/>
+    </g>
+    <g filter="url(#hr2)" opacity=".8">
+      <circle cx="720" cy="330" r="270" fill="rgba(60,242,224,.06)"/>
+    </g>
+    <g filter="url(#rs)" fill="none" opacity=".5">
+      <circle cx="1130" cy="150" r="196" stroke="rgba(233,255,50,.22)" stroke-width="18"/>
+      <circle cx="215" cy="620" r="238" stroke="rgba(255,61,166,.16)" stroke-width="20"/>
+    </g>
+  </svg>
+  <span class="vtag l">PAINTDRIP SKATE CREW</span>
+  <span class="vtag r">城市南墙 · EST.2016</span>
+
+  <div class="wrap stage">
+    <p class="kicker stencil wipe">城市墙面 · 署名即艺术 · EST.2016</p>
+    <div class="tagline">
+      <svg class="wild" viewBox="0 0 1200 350" aria-hidden="true">
+        <defs>
+          <linearGradient id="hlW" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#FF3DA6"/><stop offset=".4" stop-color="#FF3DA6"/>
+            <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".85"/>
+            <stop offset=".6" stop-color="#FF3DA6"/><stop offset="1" stop-color="#FF3DA6"/>
+          </linearGradient>
+          <filter id="ws" x="-15%" y="-15%" width="130%" height="130%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.13 0.2" numOctaves="2" seed="5" result="t"/>
+            <feDisplacementMap in="SourceGraphic" in2="t" scale="16"/>
+          </filter>
+        </defs>
+        <g transform="rotate(-4 600 185)" font-family="'Sedgwick Ave Display',cursive" font-size="196" text-anchor="middle">
+          <text x="612" y="256" fill="#14120C" stroke="#14120C" stroke-width="40" filter="url(#ws)" opacity=".92">PAINTDRIP</text>
+          <text x="600" y="248" fill="#14120C" stroke="#14120C" stroke-width="26" paint-order="stroke" filter="url(#ws)">PAINTDRIP</text>
+          <text x="600" y="248" fill="#FF3DA6" filter="url(#ws)">PAINTDRIP</text>
+          <text x="600" y="248" fill="url(#hlW)" opacity=".85" filter="url(#ws)">PAINTDRIP</text>
+        </g>
+        <g filter="url(#ws)" stroke-linecap="round" fill="none">
+          <path d="M985 300 C900 336 640 342 452 326" stroke="#14120C" stroke-width="26"/>
+          <path d="M985 300 C900 336 640 342 452 326" stroke="#E9FF32" stroke-width="13"/>
+          <path d="M960 96 C1040 66 1060 120 1006 148" stroke="#14120C" stroke-width="22"/>
+          <path d="M960 96 C1040 66 1060 120 1006 148" stroke="#3CF2E0" stroke-width="11"/>
+        </g>
+        <g fill="#E9FF32" stroke="#14120C" stroke-width="4">
+          <path d="M470 306 l-46 20 40 22 -6 -16 z"/>
+          <path d="M1002 144 l48 14 -34 30 2 -17 z"/>
+        </g>
+        <g fill="#FF3DA6" stroke="#14120C" stroke-width="4">
+          <path d="M388 262 c4 26 5 44 2 60 c-2 10 -12 10 -14 0 c-3 -16 -2 -34 1 -60 z"/>
+          <path d="M812 268 c3 22 4 38 2 52 c-1 9 -10 9 -12 0 c-2 -14 -1 -30 1 -52 z"/>
+        </g>
+      </svg>
+      <div class="hero-tag pw-wrap rv" style="--d:.15s">
+        <span class="pw" data-t="漆流" style="--tilt:-5deg">漆流<i aria-hidden="true">漆流</i></span>
+        <b class="drip" style="left:16%;--h:40px;--dd:.7s"></b>
+        <b class="drip" style="left:52%;--h:26px;--dd:.95s"></b>
+        <b class="drip" style="left:80%;--h:46px;--dd:1.15s"></b>
+      </div>
+    </div>
+
+    <p class="lead rv" style="--d:.35s">从桥洞到菜市场卷帘门，我们只做一件事：<b>把名字签得够响</b>。<br>
+      每一块板面都是一段墙——漆会流下来，字会活下去。<br>
+      滑不滑得好另说，<b class="pk">先让墙面记住你</b>。</p>
+
+    <div class="ctas rv" style="--d:.5s">
+      <a class="btn" href="#decks">看看这季的板</a>
+      <a class="btn alt" href="#battle">报名墙面争霸战</a>
+    </div>
+  </div>
+  <div class="go rv" style="--d:.7s">往下 · 这季的板在这
+    <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 4 V30 M8 22 L20 36 L32 22" fill="none" stroke="#E9FF32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+<div class="roller" aria-hidden="true"></div>
+
+<section class="sect" id="decks">
+  <div class="wrap">
+    <div class="sh">
+      <span class="pw-wrap wipe"><span class="pw sm" data-t="这季的板" style="--tilt:-3deg">这季的板<i aria-hidden="true">这季的板</i></span>
+        <b class="drip" style="left:70%;--h:26px;--dd:.8s"></b></span>
+      <span class="stencil sub wipe">2026 春夏 · 全部手工喷绘 · 每块不重样</span>
+    </div>
+
+    <div class="decks">
+      <article class="card rv" style="--r:-2.6deg;--d:.05s">
+        <span class="tape"></span><span class="stkr">限量 40</span>
+        <div class="deckart">
+          <svg viewBox="0 0 320 640" role="img" aria-label="漆滴 PRO · 荧光粉板面">
+            <g transform="rotate(5 160 320)">
+              <path d="M160 16 C222 16 244 54 246 98 L246 522 C244 578 216 624 160 624 C104 624 76 578 74 522 L74 98 C76 54 98 16 160 16 Z" fill="#F5F0E2" stroke="#14120C" stroke-width="7"/>
+              <g filter="url(#rf)" stroke-linecap="round" fill="none">
+                <path d="M96 210 C150 150 214 236 118 300 S96 430 208 446" stroke="#14120C" stroke-width="36"/>
+                <path d="M96 210 C150 150 214 236 118 300 S96 430 208 446" stroke="#FF3DA6" stroke-width="22"/>
+                <path d="M112 486 C170 444 210 518 236 478" stroke="#14120C" stroke-width="24"/>
+                <path d="M112 486 C170 444 210 518 236 478" stroke="#E9FF32" stroke-width="13"/>
+              </g>
+              <g fill="#FF3DA6" stroke="#14120C" stroke-width="3">
+                <path d="M150 302 c3 20 4 34 2 46 c-1 8 -9 8 -10 0 c-2 -12 -1 -26 1 -46 z"/>
+                <path d="M200 448 c3 16 4 27 2 37 c-1 7 -8 7 -9 0 c-2 -10 -1 -21 1 -37 z"/>
+              </g>
+              <g fill="none" stroke="#14120C" stroke-width="6">
+                <circle cx="120" cy="118" r="9"/><circle cx="200" cy="118" r="9"/>
+                <circle cx="120" cy="536" r="9"/><circle cx="200" cy="536" r="9"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <figure class="ph rv" style="--d:.3s">
+          <img src="https://images.unsplash.com/photo-1547447134-cd3f5c716030?auto=format&fit=crop&w=640&q=70" alt="街头滑手实测" loading="lazy" onerror="this.parentNode.classList.add('noph')">
+          <figcaption>street test</figcaption>
+        </figure>
+        <h3>漆滴 PRO<span class="nm">· 荧光粉</span></h3>
+        <p>8.25" 加枫三层，板尾加宽好发力。粉漆是我们调的夜光款——晚上路灯一照，字会先亮。</p>
+        <div class="row"><span class="price">¥399</span><button class="buy" data-n="漆滴 PRO · 荧光粉">带一块走</button></div>
+      </article>
+
+      <article class="card rv" style="--r:1.8deg;--d:.18s;margin-top:44px">
+        <span class="tape"></span>
+        <div class="deckart">
+          <svg viewBox="0 0 320 640" role="img" aria-label="滚筒印 · 薄荷板面">
+            <g transform="rotate(-4 160 320)">
+              <path d="M160 16 C222 16 244 54 246 98 L246 522 C244 578 216 624 160 624 C104 624 76 578 74 522 L74 98 C76 54 98 16 160 16 Z" fill="#F5F0E2" stroke="#14120C" stroke-width="7"/>
+              <g filter="url(#rf)">
+                <rect x="84" y="176" width="152" height="34" fill="#3CF2E0" stroke="#14120C" stroke-width="6" transform="rotate(-3 160 193)"/>
+                <rect x="90" y="248" width="140" height="30" fill="#3CF2E0" stroke="#14120C" stroke-width="6" transform="rotate(2 160 263)"/>
+                <rect x="86" y="314" width="146" height="32" fill="rgba(60,242,224,.55)" stroke="#14120C" stroke-width="6" transform="rotate(-2 160 330)"/>
+              </g>
+              <g filter="url(#rf)" stroke-linecap="round" fill="none">
+                <path d="M104 402 C140 380 170 424 214 396" stroke="#14120C" stroke-width="18"/>
+                <path d="M104 402 C140 380 170 424 214 396" stroke="#E9FF32" stroke-width="9"/>
+                <path d="M118 448 C150 430 176 462 206 442" stroke="#14120C" stroke-width="14"/>
+                <path d="M118 448 C150 430 176 462 206 442" stroke="#FF3DA6" stroke-width="7"/>
+              </g>
+              <path d="M208 330 c3 18 4 30 2 40 c-1 7 -8 7 -9 0 c-2 -10 -1 -22 1 -40 z" fill="#3CF2E0" stroke="#14120C" stroke-width="3"/>
+              <g fill="none" stroke="#14120C" stroke-width="6">
+                <circle cx="120" cy="118" r="9"/><circle cx="200" cy="118" r="9"/>
+                <circle cx="120" cy="536" r="9"/><circle cx="200" cy="536" r="9"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <figure class="ph rv" style="--d:.42s">
+          <img src="https://images.unsplash.com/photo-1519810755548-39cd217da494?auto=format&fit=crop&w=640&q=70" alt="滑板场的下午" loading="lazy" onerror="this.parentNode.classList.add('noph')">
+          <figcaption>parker</figcaption>
+        </figure>
+        <h3>滚筒印<span class="nm">· 薄荷</span></h3>
+        <p>滚筒一遍过的粗印版。远看是条漆痕，近看藏着全队滑手的 tag，找得到算你眼尖。</p>
+        <div class="row"><span class="price">¥359</span><button class="buy" data-n="滚筒印 · 薄荷">带一块走</button></div>
+      </article>
+
+      <article class="card rv" style="--r:-1.2deg;--d:.3s;margin-top:16px">
+        <span class="tape"></span><span class="stkr pk">签名款</span>
+        <div class="deckart">
+          <svg viewBox="0 0 320 640" role="img" aria-label="队长连笔签名板面">
+            <g transform="rotate(3 160 320)">
+              <path d="M160 16 C222 16 244 54 246 98 L246 522 C244 578 216 624 160 624 C104 624 76 578 74 522 L74 98 C76 54 98 16 160 16 Z" fill="#F5F0E2" stroke="#14120C" stroke-width="7"/>
+              <g filter="url(#rf)" stroke-linecap="round" fill="none">
+                <path d="M88 250 C130 156 182 176 170 238 S108 336 150 358 S232 306 226 386 S148 476 190 508" stroke="#14120C" stroke-width="42"/>
+                <path d="M88 250 C130 156 182 176 170 238 S108 336 150 358 S232 306 226 386 S148 476 190 508" stroke="#E9FF32" stroke-width="24"/>
+                <path d="M100 552 C160 532 212 562 238 536" stroke="#14120C" stroke-width="22"/>
+                <path d="M100 552 C160 532 212 562 238 536" stroke="#FF3DA6" stroke-width="12"/>
+              </g>
+              <path d="M196 500 c4 22 5 36 2 48 c-1 8 -10 8 -11 0 c-3 -12 -2 -26 1 -48 z" fill="#FF3DA6" stroke="#14120C" stroke-width="3"/>
+              <g fill="none" stroke="#14120C" stroke-width="6">
+                <circle cx="120" cy="118" r="9"/><circle cx="200" cy="118" r="9"/>
+                <circle cx="120" cy="536" r="9"/><circle cx="200" cy="536" r="9"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <figure class="ph rv" style="--d:.54s">
+          <img src="https://images.unsplash.com/photo-1561059488-916d69792237?auto=format&fit=crop&w=640&q=70" alt="队长的板" loading="lazy" onerror="this.parentNode.classList.add('noph')">
+          <figcaption>captain</figcaption>
+        </figure>
+        <h3>队长连笔<span class="nm">· 签名款</span></h3>
+        <p>阿ghost 一笔写完的「漆流」，笔锋甩出去没收住——就像他过台阶那下，也没打算收。</p>
+        <div class="row"><span class="price">¥459</span><button class="buy" data-n="队长连笔 · 签名款">带一块走</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="battle" id="battle">
+  <div class="wrap bgrid">
+    <div>
+      <div class="bh pw-wrap rv">
+        <span class="pw pkc" data-t="墙面" style="--tilt:-4deg">墙面<i aria-hidden="true">墙面</i></span><br>
+        <span class="pw b2" data-t="争霸战" style="--tilt:2deg">争霸战<i aria-hidden="true">争霸战</i></span>
+        <b class="drip" style="left:56%;--h:34px;--dd:.9s"></b>
+        <b class="drip" style="left:74%;--h:48px;--dd:1.1s"></b>
+      </div>
+      <dl class="meta rv" style="--d:.2s">
+        <dt>时间</dt><dd>5.21 周六 14:00 - 天黑</dd>
+        <dt>地点</dt><dd>老纺织厂西墙 · 200 米长墙</dd>
+        <dt>赛制</dt><dd class="cy">限时 tag / 双人接力 / 评委全街坊</dd>
+        <dt>冠军</dt><dd class="pk"><b>整面墙永久署名权 + 漆流全年板粮</b></dd>
+      </dl>
+      <figure class="bwall rv" style="--d:.32s">
+        <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=1400&q=70" alt="老纺织厂西墙现在的样子" loading="lazy" onerror="this.parentNode.classList.add('noph')">
+        <figcaption>西墙 · 等你来盖</figcaption>
+      </figure>
+    </div>
+
+    <form class="form rv" id="bform" style="--d:.25s">
+      <span class="tape"></span><span class="tape t2"></span>
+      <h3>留个名，来喷</h3>
+      <p class="sub">报名免费 · 漆罐我们出 · 手套自备</p>
+      <label for="nm">你的 tag</label>
+      <input id="nm" type="text" placeholder="例：一罐白" autocomplete="off">
+      <label for="tel">联系用手机号</label>
+      <input id="tel" type="tel" placeholder="只用来通知入围" autocomplete="off">
+      <button class="send" type="submit">把名字喷上去</button>
+    </form>
+  </div>
+</section>
+
+<div class="roller pk" aria-hidden="true"></div>
+
+<section class="sect" id="rule">
+  <div class="wrap">
+    <div class="sh">
+      <span class="pw-wrap wipe"><span class="pw sm pkc" data-t="墙上规矩" style="--tilt:-2.5deg">墙上规矩<i aria-hidden="true">墙上规矩</i></span>
+        <b class="drip" style="left:30%;--h:24px;--dd:.85s"></b></span>
+      <span class="stencil sub wipe">店里贴了十年的一张纸</span>
+    </div>
+    <div class="rules">
+      <div class="plq rv" style="--c:var(--acid);--r:-2.2deg;--d:.05s">
+        <span class="num">一</span>
+        <h3>别喷别人的字</h3>
+        <p>墙是大家的，tag 是个人的。盖别人的签名，等于把名字借走还弄丢。</p>
+      </div>
+      <div class="plq rv" style="--c:var(--pink);--r:1.6deg;--d:.18s;margin-top:36px">
+        <span class="num">二</span>
+        <h3>漆要流得自然</h3>
+        <p>滴流是重力替你签名。刻意摆出来的滴，评委一眼就看穿——街坊也是评委。</p>
+      </div>
+      <div class="plq rv" style="--c:var(--cyan);--r:-1.4deg;--d:.3s;margin-top:12px">
+        <span class="num">三</span>
+        <h3>喷完把地面带走</h3>
+        <p>漆可以留在墙上，纸壳和罐子必须跟我们回家。这条不守，tag 再好看也白搭。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="foot">
+  <div class="roller" aria-hidden="true" style="margin-bottom:70px"></div>
+  <div class="wrap">
+    <div class="sig pw-wrap rv">
+      <span class="pw" data-t="漆流 · 手写的光" style="--tilt:-3.5deg">漆流 · 手写的光<i aria-hidden="true">漆流 · 手写的光</i></span>
+      <b class="drip" style="left:12%;--h:30px;--dd:.75s"></b>
+      <b class="drip" style="left:86%;--h:38px;--dd:1s"></b>
+    </div>
+    <div class="foot-info rv" style="--d:.2s">
+      线下店：<b>城南旧货市场北门 3 号铺</b> · 每周三店休（去喷墙）<br>
+      合作与约稿：<a href="mailto:hey@paintdrip.cn">hey@paintdrip.cn</a>
+    </div>
+    <p class="copy rv" style="--d:.32s">城市墙面 · 署名即艺术 © 2026 PAINTDRIP</p>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+  var stage=document.querySelector('.hero');
+  if(stage){
+    for(var i=0;i<90;i++){
+      var d=document.createElement('i');d.className='sp';
+      var s=(1+Math.random()*3.2).toFixed(1);
+      d.style.cssText='left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+
+        '%;width:'+s+'px;height:'+s+'px;background:'+['#E9FF32','#FF3DA6','#3CF2E0','#F2ECDD'][i%4]+
+        ';animation-delay:'+(Math.random()*1.4).toFixed(2)+'s;opacity:0';
+      stage.appendChild(d);
+    }
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+  },{threshold:.22});
+  document.querySelectorAll('.rv,.wipe,.pw-wrap').forEach(function(el){io.observe(el);});
+
+  var tm;
+  function toast(m){
+    var t=document.getElementById('toast');
+    t.textContent=m;t.classList.add('show');
+    clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show');},2600);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.buy');
+    if(b){toast('拍上了！「'+b.getAttribute('data-n')+'」给你留一块 · 到店自提');}
+  });
+  var f=document.getElementById('bform');
+  if(f){f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=(document.getElementById('nm').value||'').trim()||'无名氏';
+    var no=String(200+Math.floor(Math.random()*700));
+    f.innerHTML='<div class="done"><b>喷上了，'+n+'！</b><p>5.21 周六 14:00 · 老纺织厂西墙见 · 漆罐我们出</p><span class="no">报名编号 #'+no+'</span></div>';
+  });}
+})();
+</script>
+</body>
+</html>
