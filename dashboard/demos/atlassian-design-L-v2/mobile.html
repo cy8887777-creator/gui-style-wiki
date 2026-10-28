@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>磐石项目 · Sprint 24 · 迭代看板（移动版）</title>
+<style>
+:root{
+  --blue:#0052CC;--blue-h:#0747A6;--blue-s:#DEEBFF;--focus:#4C9AFF;
+  --ink:#172B4D;--body:#42526E;--sub:#6B778C;--faint:#8993A4;
+  --bg:#F4F5F7;--card:#FFFFFF;--n50:#FAFBFC;--n100:#EBECF0;--n200:#DFE1E6;--n300:#C1C7D0;
+  --red:#FF5630;--red-bg:#FFEBE6;--red-t:#BF2600;
+  --yel-bg:#FFF0B3;--yel-t:#7F5F00;
+  --grn-bg:#E3FCEF;--grn-t:#006644;
+  --r:3px;
+  --sh1:0 1px 2px rgba(9,30,66,.2),0 0 1px rgba(9,30,66,.2);
+  --sh2:0 4px 8px -2px rgba(9,30,66,.25),0 0 1px rgba(9,30,66,.31);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{max-width:100%}
+body{background:var(--bg);color:var(--body);font:14px/1.5 -apple-system,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+button{font-family:inherit;transition:all .12s ease-out}
+svg{display:block}
+.lz{display:inline-block;font-size:11px;font-weight:600;padding:2px 6px;border-radius:var(--r);white-space:nowrap}
+.lz.mid{background:var(--blue-s);color:var(--blue-h)}
+.lz.bad{background:var(--red-bg);color:var(--red-t)}
+.lz.rev{background:var(--yel-bg);color:var(--yel-t)}
+.lz.gray{background:var(--n200);color:var(--body)}
+.lz.ok{background:var(--grn-bg);color:var(--grn-t)}
+.kav{width:24px;height:24px;border-radius:50%;color:#fff;font:600 11px/24px "PingFang SC",sans-serif;text-align:center;flex:none}
+
+/* ---------- 顶栏 ---------- */
+.top{position:sticky;top:0;height:52px;background:var(--card);border-bottom:1px solid var(--n100);display:flex;align-items:center;gap:10px;padding:0 16px;z-index:30}
+.mark{width:26px;height:26px;border-radius:var(--r);background:var(--blue);color:#fff;font:700 14px/26px "PingFang SC",sans-serif;text-align:center;flex:none}
+.top .app{font-size:15px;font-weight:600;color:var(--ink)}
+.top .sp{flex:1}
+.ibtn{width:34px;height:34px;border:none;background:transparent;border-radius:var(--r);color:var(--sub);display:grid;place-items:center}
+.ibtn:active{background:var(--n100)}
+
+/* ---------- 页头 ---------- */
+.shead{padding:14px 16px 0}
+.crumb{font-size:12px;color:var(--faint);margin-bottom:6px}
+.crumb b{color:var(--sub);font-weight:500}
+h1{font-size:20px;line-height:1.3;font-weight:600;color:var(--ink)}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--sub)}
+.statcard{margin-top:12px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh1);padding:12px 14px}
+.srow{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--sub)}
+.srow + .srow{margin-top:8px}
+.srow .lbl{width:64px;flex:none}
+.srow .bar{flex:1;height:6px;background:var(--n100);border-radius:var(--r);overflow:hidden}
+.srow .bar i{display:block;height:100%;background:var(--blue);border-radius:var(--r)}
+.srow.g .bar i{background:#36B37E}
+.srow b{font-weight:600;color:var(--body);white-space:nowrap}
+.chips{display:flex;gap:8px;margin-top:12px}
+.chip{flex:1;height:34px;border-radius:var(--r);background:var(--n50);box-shadow:inset 0 0 0 2px var(--n200);color:var(--body);font-size:13px;font-weight:500;border:none;cursor:pointer}
+.chip.on{background:var(--blue-s);box-shadow:inset 0 0 0 2px var(--blue);color:var(--blue)}
+.chip:active{transform:scale(.98)}
+
+/* ---------- 分段切换 ---------- */
+.seg{position:sticky;top:52px;display:flex;background:var(--bg);z-index:20;padding-top:6px}
+.seg button{flex:1;height:42px;border:none;background:transparent;font-size:14px;font-weight:600;color:var(--sub);border-bottom:2px solid transparent;cursor:pointer}
+.seg button.on{color:var(--blue);border-bottom-color:var(--blue)}
+.seg button:active{background:rgba(0,82,204,.06)}
+
+/* ---------- 视图 ---------- */
+.view{display:none}
+.view.on{display:block}
+.hint{padding:10px 16px 0;font-size:12px;color:var(--faint)}
+
+/* 看板：横向滑动 */
+.hboard{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 18px;-webkit-overflow-scrolling:touch}
+.kcol{flex:0 0 78%;max-width:320px;scroll-snap-align:start;background:var(--card);border-radius:var(--r);box-shadow:var(--sh1);padding:12px}
+.col-h{display:flex;align-items:center;gap:8px;padding-bottom:10px}
+.col-h .name{font-size:14px;font-weight:600;color:var(--body)}
+.col-h .n{background:var(--n200);color:var(--body);font-size:11px;font-weight:700;border-radius:10px;padding:1px 7px}
+.col-h .plus{margin-left:auto;width:24px;height:24px;border:none;background:transparent;border-radius:var(--r);color:var(--sub);font-size:16px;line-height:1}
+.kcol.over{box-shadow:var(--sh2),inset 0 0 0 2px var(--blue)}
+.stack{display:flex;flex-direction:column;gap:8px;min-height:72px}
+.kcard{background:var(--card);border:1px solid var(--n100);border-radius:var(--r);padding:10px 12px;cursor:pointer;transition:all .12s ease-out}
+.kcard:active{background:var(--n50);transform:scale(.99)}
+.kcard .key{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.kcard .key b{font-size:12px;font-weight:600;color:var(--sub)}
+.kcard .ttl{font-size:14px;color:var(--ink);line-height:1.45}
+.kcard .ft{display:flex;align-items:center;gap:6px;margin-top:10px}
+.pts{min-width:20px;height:20px;line-height:20px;text-align:center;background:var(--n100);color:var(--body);font-size:12px;font-weight:600;border-radius:var(--r);padding:0 4px}
+.kcard .ft .kav{margin-left:auto}
+
+/* 问题列表 */
+.ilist{display:flex;flex-direction:column;gap:8px;padding:10px 16px 18px}
+.irow{background:var(--card);border-radius:var(--r);box-shadow:var(--sh1);padding:12px}
+.irow .r1{display:flex;align-items:center;gap:6px}
+.irow .r1 b{font-size:12px;font-weight:600;color:var(--sub)}
+.irow.mine .r1 b{color:var(--blue)}
+.irow .upd{margin-left:auto;font-size:11px;color:var(--faint)}
+.irow .ttl{font-size:14px;color:var(--ink);line-height:1.45;margin:6px 0}
+.irow .r2{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.pri{display:inline-flex;align-items:center;gap:4px}
+.who{display:inline-flex;align-items:center;gap:5px}
+.who .kav{width:18px;height:18px;line-height:18px;font-size:9px}
+
+/* 概览 */
+.ov{padding:10px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sh1);padding:14px 16px}
+.panel h2{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.kv{list-style:none}
+.kv li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--n100);font-size:13px}
+.kv li:last-child{border-bottom:none}
+.kv .k{color:var(--sub)}
+.kv .v{font-weight:600;color:var(--ink);text-align:right}
+.kv .v .bar{display:inline-block;width:56px;height:6px;background:var(--n100);border-radius:var(--r);overflow:hidden;margin-right:6px;vertical-align:2px}
+.kv .v .bar i{display:block;height:100%;background:var(--blue)}
+.kv .v.warn{color:#974F0C}
+.panel h3{font-size:14px;font-weight:600;color:var(--ink);margin:12px 0 8px}
+.chart{width:100%;height:auto}
+.legend{display:flex;gap:16px;margin-top:6px;font-size:12px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:3px;border-radius:2px}
+
+footer{padding:20px 16px calc(24px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:var(--faint)}
+
+#toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:10px 16px;border-radius:4px;box-shadow:var(--sh2);opacity:0;pointer-events:none;transition:opacity .12s ease-out;z-index:99;max-width:86vw;text-align:center}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="mark">磐</span><span class="app">磐石 App</span>
+  <span class="sp"></span>
+  <button class="ibtn" aria-label="通知"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2a4 4 0 0 0-4 4v3l-1.2 2h10.4L12 9V6a4 4 0 0 0-4-4z"/><path d="M6.8 13a1.4 1.4 0 0 0 2.4 0"/></svg></button>
+  <span class="kav" style="background:#00B8D9">陆</span>
+</header>
+
+<section class="shead">
+  <div class="crumb">项目 / 磐石 App / <b>迭代看板</b></div>
+  <h1>Sprint 24 · 支付与风控</h1>
+  <div class="meta">
+    <span class="lz mid">进行中</span>
+    <span>10-20 → 10-31 · 剩余 5 天 3 小时 · 负责人 陆知行</span>
+  </div>
+  <div class="statcard">
+    <div class="srow"><span class="lbl">故事点</span><div class="bar"><i style="width:31%"></i></div><b class="mono">16 / 52 已完成</b></div>
+    <div class="srow g"><span class="lbl">已解决</span><div class="bar"><i style="width:50%"></i></div><b class="mono">5 / 10 个问题</b></div>
+  </div>
+  <div class="chips">
+    <button class="chip" id="c-mine">仅看我的</button>
+    <button class="chip" id="c-high">仅最高优先级</button>
+  </div>
+</section>
+
+<nav class="seg" id="seg">
+  <button class="on" data-v="board">看板</button>
+  <button data-v="issues">问题 10</button>
+  <button data-v="overview">概览</button>
+</nav>
+
+<section class="view on" id="v-board">
+  <p class="hint">横向滑动看板 · 点按卡片推进到下一列</p>
+  <div class="hboard">
+    <div class="kcol" data-col="todo" data-name="待办">
+      <div class="col-h"><span class="name">待办</span><span class="n">3</span><button class="plus" aria-label="新建">+</button></div>
+      <div class="stack">
+        <div class="kcard mine high" data-key="PSP-341">
+          <div class="key"><svg class="ty" width="16" height="16" viewBox="0 0 16 16"><path fill="#36B37E" d="M3.5 1h9v14l-4.5-3.2L3.5 15z"/></svg><b class="mono">PSP-341</b></div>
+          <div class="ttl">支付风控规则引擎接入黑名单服务</div>
+          <div class="ft"><span class="pts">5</span><svg class="ty" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FF5630" stroke-width="1.6"><path d="M3.5 2v12M3.5 2.5h8l-2 3 2 3h-8"/></svg><span class="lz bad">阻塞</span><span class="kav" style="background:#00B8D9">陆</span></div>
+        </div>
+        <div class="kcard" data-key="PSP-347">
+          <div class="key"><svg class="ty" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#FF5630"/><circle cx="8" cy="8.6" r="2.8" fill="#fff"/><path d="M8 5.6 6.9 3.9M8 5.6l1.1-1.7M5.2 7.2 3.4 6.4M5.2 9.9l-1.8.9M10.8 7.2l1.8-.8M10.8 9.9l1.8.9" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><b class="mono">PSP-347</b></div>
+          <div class="ttl">对账单导出在 Safari 下乱码</div>
+          <div class="ft"><span class="pts">2</span><span class="lz gray">待定</span><span class="kav" style="background:#FFAB00">沈</span></div>
+        </div>
+        <div class="kcard" data-key="PSP-352">
+          <div class="key"><svg class="ty" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#0052CC"/><path d="m4.5 8.2 2.4 2.4 4.6-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="mono">PSP-352</b></div>
+          <div class="ttl">整理支付渠道压测报告并归档</div>
+          <div class="ft"><span class="pts">1</span><span class="lz gray">待定</span><span class="kav" style="background:#36B37E">顾</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kcol" data-col="doing" data-name="进行中">
+      <div class="col-h"><span class="name">进行中</span><span class="n">2</span><button class="plus" aria-label="新建">+</button></div>
+      <div class="stack">
+        <div class="kcard high" data-key="PSP-338">
+          <div class="key"><svg class="ty" width="16" height="16" viewBox="0 0 16 16"><path fill="#36B37E" d="M3.5 1h9v14l-4.5-3.2L3.5 15z"/></svg><b class="mono">PSP-338</b></div>
+          <div class="ttl">refunds 退款接口幂等性改造</div>
+          <div class="ft"><span class="pts">8</span><svg class="ty" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FF5630" stroke-width="1.6"><path d="M3.5 2v12M3.5 2.5h8l-2 3 2 3h-8"/></svg><span class="lz mid">进行中</span><span class="kav" style="background:#6554C0">白</span></div>
+        </div>
+        <div class="kcard mine" data-key="PSP-344">
+          <div class="key"><svg class="ty" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#0052CC"/><path d="m4.5 8.2 2.4 2.4 4.6-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="mono">PSP-344</b></div>
+          <div class="ttl">风控大盘埋点补齐（渠道维度）</div>
+          <div class="ft"><span class="pts">3</span><span class="lz mid">进行中</span><span class="kav" style="background:#00B8D9">陆</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kcol" data-col="review" data-name="评审中">
+      <div class="col-h"><span class="name">评审中</span><span class="n">2</span><button class="plus" aria-label="新建">+</button></div>
+      <div class="stack">
+        <div class="kcard mine high" data-key="PSP-336">
+          <div class="key"><svg class="ty" width="16" height="16" viewBox="0 0 16 16"><path fill="#36B37E" d="M3.5 1h9v14l-4.5-3.2L3.5 15z"/></svg><b class="mono">PSP-336</b></div>
+          <div class="ttl">商户分账 T+1 结算提效</div>
+          <div class="ft"><span class="pts">5</span><span class="lz rev">待验收</span><span class="kav" style="background:#00B8D9">陆</span></div>
+        </div>
+        <div class="kcard" data-key="PSP-345">
+          <div class="key"><svg class="ty" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#FF5630"/><circle cx="8" cy="8.6" r="2.8" fill="#fff"/><path d="M8 5.6 6.9 3.9M8 5.6l1.1-1.7M5.2 7.2 3.4 6.4M5.2 9.9l-1.8.9M10.8 7.2l1.8-.8M10.8 9.9l1.8.9" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><b class="mono">PSP-345</b></div>
+          <div class="ttl">回调重试导致重复发货通知</div>
+          <div class="ft"><span class="pts">2</span><span class="lz rev">待验收</span><span class="kav" style="background:#FFAB00">沈</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kcol" data-col="done" data-name="已完成">
+      <div class="col-h"><span class="name">已完成</span><span class="n">3</span><button class="plus" aria-label="新建">+</button></div>
+      <div class="stack">
+        <div class="kcard" data-key="PSP-331">
+          <div class="key"><svg class="ty" width="16" height="16" viewBox="0 0 16 16"><path fill="#36B37E" d="M3.5 1h9v14l-4.5-3.2L3.5 15z"/></svg><b class="mono">PSP-331</b></div>
+          <div class="ttl">收银台支持云闪付渠道</div>
+          <div class="ft"><span class="pts">5</span><span class="lz ok">完成</span><span class="kav" style="background:#6554C0">白</span></div>
+        </div>
+        <div class="kcard" data-key="PSP-333">
+          <div class="key"><svg class="ty" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#0052CC"/><path d="m4.5 8.2 2.4 2.4 4.6-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="mono">PSP-333</b></div>
+          <div class="ttl">支付网关灰度发布流程文档化</div>
+          <div class="ft"><span class="pts">2</span><span class="lz ok">完成</span><span class="kav" style="background:#36B37E">顾</span></div>
+        </div>
+        <div class="kcard" data-key="PSP-329">
+          <div class="key"><svg class="ty" width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#FF5630"/><circle cx="8" cy="8.6" r="2.8" fill="#fff"/><path d="M8 5.6 6.9 3.9M8 5.6l1.1-1.7M5.2 7.2 3.4 6.4M5.2 9.9l-1.8.9M10.8 7.2l1.8-.8M10.8 9.9l1.8.9" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><b class="mono">PSP-329</b></div>
+          <div class="ttl">优惠券叠加计算金额误差</div>
+          <div class="ft"><span class="pts">3</span><span class="lz ok">完成</span><span class="kav" style="background:#6554C0">白</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-issues">
+  <div class="ilist">
+    <div class="irow mine high">
+      <div class="r1"><svg class="ty" width="14" height="14" viewBox="0 0 16 16"><path fill="#36B37E" d="M3.5 1h9v14l-4.5-3.2L3.5 15z"/></svg><b class="mono">PSP-341</b><span class="lz bad">阻塞</span><span class="upd">10 分钟前</span></div>
+      <div class="ttl">支付风控规则引擎接入黑名单服务</div>
+      <div class="r2"><span class="pri"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#FF5630" stroke-width="2"><path d="m3 8.5 5-5 5 5"/><path d="m3 13.5 5-5 5 5"/></svg>最高</span><span>·</span><span class="who"><span class="kav" style="background:#00B8D9">陆</span>陆知行</span><span>·</span><span class="mono">5 故事点</span></div>
+    </div>
+    <div class="irow high">
+      <div class="r1"><svg class="ty" width="14" height="14" viewBox="0 0 16 16"><path fill="#36B37E" d="M3.5 1h9v14l-4.5-3.2L3.5 15z"/></svg><b class="mono">PSP-338</b><span class="lz mid">进行中</span><span class="upd">1 小时前</span></div>
+      <div class="ttl">refunds 退款接口幂等性改造</div>
+      <div class="r2"><span class="pri"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#FF5630" stroke-width="2"><path d="m3 8.5 5-5 5 5"/><path d="m3 13.5 5-5 5 5"/></svg>最高</span><span>·</span><span class="who"><span class="kav" style="background:#6554C0">白</span>白景舟</span><span>·</span><span class="mono">8 故事点</span></div>
+    </div>
+    <div class="irow mine high">
+      <div class="r1"><svg class="ty" width="14" height="14" viewBox="0 0 16 16"><path fill="#36B37E" d="M3.5 1h9v14l-4.5-3.2L3.5 15z"/></svg><b class="mono">PSP-336</b><span class="lz rev">待验收</span><span class="upd">3 小时前</span></div>
+      <div class="ttl">商户分账 T+1 结算提效</div>
+      <div class="r2"><span class="pri"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#FF5630" stroke-width="2"><path d="m3 10.5 5-5 5 5"/></svg>高</span><span>·</span><span class="who"><span class="kav" style="background:#00B8D9">陆</span>陆知行</span><span>·</span><span class="mono">5 故事点</span></div>
+    </div>
+    <div class="irow">
+      <div class="r1"><svg class="ty" width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#FF5630"/><circle cx="8" cy="8.6" r="2.8" fill="#fff"/><path d="M8 5.6 6.9 3.9M8 5.6l1.1-1.7M5.2 7.2 3.4 6.4M5.2 9.9l-1.8.9M10.8 7.2l1.8-.8M10.8 9.9l1.8.9" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><b class="mono">PSP-347</b><span class="lz gray">待定</span><span class="upd">昨天</span></div>
+      <div class="ttl">对账单导出在 Safari 下乱码</div>
+      <div class="r2"><span class="pri"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#FF5630" stroke-width="2"><path d="m3 10.5 5-5 5 5"/></svg>高</span><span>·</span><span class="who"><span class="kav" style="background:#FFAB00">沈</span>沈亦舟</span><span>·</span><span class="mono">2 故事点</span></div>
+    </div>
+    <div class="irow mine">
+      <div class="r1"><svg class="ty" width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#0052CC"/><path d="m4.5 8.2 2.4 2.4 4.6-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="mono">PSP-344</b><span class="lz mid">进行中</span><span class="upd">昨天</span></div>
+      <div class="ttl">风控大盘埋点补齐（渠道维度）</div>
+      <div class="r2"><span class="pri"><svg width="12" height="12" viewBox="0 0 16 16" stroke="#6B778C" stroke-width="2"><path d="M3.5 6.5h9M3.5 9.5h9"/></svg>中</span><span>·</span><span class="who"><span class="kav" style="background:#00B8D9">陆</span>陆知行</span><span>·</span><span class="mono">3 故事点</span></div>
+    </div>
+    <div class="irow">
+      <div class="r1"><svg class="ty" width="14" height="14" viewBox="0 0 16 16"><path fill="#36B37E" d="M3.5 1h9v14l-4.5-3.2L3.5 15z"/></svg><b class="mono">PSP-331</b><span class="lz ok">完成</span><span class="upd">10-22</span></div>
+      <div class="ttl">收银台支持云闪付渠道</div>
+      <div class="r2"><span class="pri"><svg width="12" height="12" viewBox="0 0 16 16" stroke="#6B778C" stroke-width="2"><path d="M3.5 6.5h9M3.5 9.5h9"/></svg>中</span><span>·</span><span class="who"><span class="kav" style="background:#6554C0">白</span>白景舟</span><span>·</span><span class="mono">5 故事点</span></div>
+    </div>
+    <div class="irow">
+      <div class="r1"><svg class="ty" width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#FF5630"/><circle cx="8" cy="8.6" r="2.8" fill="#fff"/><path d="M8 5.6 6.9 3.9M8 5.6l1.1-1.7M5.2 7.2 3.4 6.4M5.2 9.9l-1.8.9M10.8 7.2l1.8-.8M10.8 9.9l1.8.9" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><b class="mono">PSP-345</b><span class="lz rev">待验收</span><span class="upd">10-22</span></div>
+      <div class="ttl">回调重试导致重复发货通知</div>
+      <div class="r2"><span class="pri"><svg width="12" height="12" viewBox="0 0 16 16" stroke="#6B778C" stroke-width="2"><path d="M3.5 6.5h9M3.5 9.5h9"/></svg>中</span><span>·</span><span class="who"><span class="kav" style="background:#FFAB00">沈</span>沈亦舟</span><span>·</span><span class="mono">2 故事点</span></div>
+    </div>
+    <div class="irow">
+      <div class="r1"><svg class="ty" width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#0052CC"/><path d="m4.5 8.2 2.4 2.4 4.6-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="mono">PSP-333</b><span class="lz ok">完成</span><span class="upd">10-21</span></div>
+      <div class="ttl">支付网关灰度发布流程文档化</div>
+      <div class="r2"><span class="pri"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#6B778C" stroke-width="2"><path d="m3 6.5 5 5 5-5"/></svg>低</span><span>·</span><span class="who"><span class="kav" style="background:#36B37E">顾</span>顾青梧</span><span>·</span><span class="mono">2 故事点</span></div>
+    </div>
+    <div class="irow">
+      <div class="r1"><svg class="ty" width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#FF5630"/><circle cx="8" cy="8.6" r="2.8" fill="#fff"/><path d="M8 5.6 6.9 3.9M8 5.6l1.1-1.7M5.2 7.2 3.4 6.4M5.2 9.9l-1.8.9M10.8 7.2l1.8-.8M10.8 9.9l1.8.9" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><b class="mono">PSP-329</b><span class="lz ok">完成</span><span class="upd">10-21</span></div>
+      <div class="ttl">优惠券叠加计算金额误差</div>
+      <div class="r2"><span class="pri"><svg width="12" height="12" viewBox="0 0 16 16" stroke="#6B778C" stroke-width="2"><path d="M3.5 6.5h9M3.5 9.5h9"/></svg>中</span><span>·</span><span class="who"><span class="kav" style="background:#6554C0">白</span>白景舟</span><span>·</span><span class="mono">3 故事点</span></div>
+    </div>
+    <div class="irow">
+      <div class="r1"><svg class="ty" width="14" height="14" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="#0052CC"/><path d="m4.5 8.2 2.4 2.4 4.6-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="mono">PSP-352</b><span class="lz gray">待定</span><span class="upd">10-20</span></div>
+      <div class="ttl">整理支付渠道压测报告并归档</div>
+      <div class="r2"><span class="pri"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#6B778C" stroke-width="2"><path d="m3 6.5 5 5 5-5"/></svg>低</span><span>·</span><span class="who"><span class="kav" style="background:#36B37E">顾</span>顾青梧</span><span>·</span><span class="mono">1 故事点</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-overview">
+  <div class="ov">
+    <div class="panel">
+      <h2>迭代概览</h2>
+      <ul class="kv">
+        <li><span class="k">状态</span><span class="v">进行中 · 第 2 周</span></li>
+        <li><span class="k">剩余时间</span><span class="v">5 天 3 小时</span></li>
+        <li><span class="k">已解决问题</span><span class="v"><span class="bar"><i style="width:50%"></i></span>5 / 10</span></li>
+        <li><span class="k">燃尽预测</span><span class="v warn">预计延期 2 天</span></li>
+        <li><span class="k">负责人</span><span class="v">陆知行</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>燃尽图（故事点）</h3>
+      <svg class="chart" viewBox="0 0 280 150" role="img" aria-label="燃尽图：剩余故事点 36，低于参考线">
+        <g stroke="#EBECF0" stroke-width="1"><path d="M12 140H268M12 110H268M12 80H268M12 50H268M12 20H268"/></g>
+        <g fill="#8993A4" font-size="9" font-family="Consolas,monospace"><text x="2" y="143">0</text><text x="2" y="113">13</text><text x="2" y="83">26</text><text x="2" y="53">39</text><text x="2" y="23">52</text></g>
+        <path d="M151.6 14V140" stroke="#C1C7D0" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="156" y="12" font-size="9" fill="#8993A4">今天 10-26</text>
+        <polyline points="12,20 151.6,85.5 268,140" fill="none" stroke="#C1C7D0" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <polyline points="12,20 35.3,20 58.5,26.9 81.8,36.2 105.1,45.4 128.4,52.3 151.6,56.9" fill="none" stroke="#0052CC" stroke-width="2" stroke-linejoin="round"/>
+        <g fill="#0052CC"><circle cx="12" cy="20" r="2"/><circle cx="35.3" cy="20" r="2"/><circle cx="58.5" cy="26.9" r="2"/><circle cx="81.8" cy="36.2" r="2"/><circle cx="105.1" cy="45.4" r="2"/><circle cx="128.4" cy="52.3" r="2"/><circle cx="151.6" cy="56.9" r="3" stroke="#fff" stroke-width="1.5"/></g>
+        <g fill="#8993A4" font-size="9" font-family="Consolas,monospace"><text x="12" y="149">10-20</text><text x="254" y="149">10-31</text></g>
+      </svg>
+      <div class="legend"><span><i style="background:#0052CC"></i>剩余</span><span><i style="background:#C1C7D0"></i>参考线</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>磐石项目 · Atlassian 设计风格演示 · 数据均为演示假数据</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+const toast=(m)=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)};
+const counts=()=>{document.querySelectorAll('.kcol').forEach(c=>{c.querySelector('.n').textContent=c.querySelector('.stack').children.length})};
+const order=['todo','doing','review','done'];
+document.querySelectorAll('.kcard').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const col=card.closest('.kcol');
+    const i=order.indexOf(col.dataset.col);
+    if(i<0||i>=order.length-1){toast(card.dataset.key+' 已在「已完成」列');return}
+    const next=document.querySelector('.kcol[data-col="'+order[i+1]+'"]');
+    next.querySelector('.stack').appendChild(card);
+    counts();
+    toast(card.dataset.key+' 已推进至「'+next.dataset.name+'」');
+  });
+});
+const seg=document.getElementById('seg');
+seg.querySelectorAll('button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    seg.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+    document.getElementById('v-'+btn.dataset.v).classList.add('on');
+  });
+});
+const filters={mine:false,high:false};
+const applyFilters=()=>{
+  document.querySelectorAll('.kcard, .irow').forEach(el=>{
+    el.style.display=((filters.mine&&!el.classList.contains('mine'))||(filters.high&&!el.classList.contains('high')))?'none':'';
+  });
+};
+const bindChip=(id,key)=>{
+  const el=document.getElementById(id);
+  el.addEventListener('click',()=>{filters[key]=!filters[key];el.classList.toggle('on',filters[key]);applyFilters()});
+};
+bindChip('c-mine','mine');
+bindChip('c-high','high');
+counts();
+</script>
+</body>
+</html>
