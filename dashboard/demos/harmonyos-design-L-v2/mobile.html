@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HarmonyOS NEXT · 我的桌面</title>
+<style>
+  :root{
+    --bg:#F1F3F5;
+    --card:rgba(255,255,255,0.72);
+    --card-strong:rgba(255,255,255,0.86);
+    --ink-90:rgba(0,0,0,0.90);
+    --ink-60:rgba(0,0,0,0.60);
+    --ink-40:rgba(0,0,0,0.40);
+    --ink-20:rgba(0,0,0,0.20);
+    --brand:#0A59F7;
+    --brand-deep:#317AF7;
+    --ok:#64BB5C;
+    --warn:#ED6F21;
+    --err:#E84026;
+    --hairline:rgba(0,0,0,0.06);
+    --line:rgba(0,0,0,0.08);
+    --gloss:rgba(255,255,255,0.70);
+    --shadow:0 8px 24px rgba(15,35,80,0.05);
+    --track:rgba(0,0,0,0.10);
+    --tile:linear-gradient(180deg,rgba(49,122,247,0.92),rgba(10,89,247,0.92));
+    --sky:linear-gradient(180deg,#317AF7,#0A59F7);
+    --r-card:24px;
+    --r-sm:16px;
+    --r-ctl:12px;
+    --ease:cubic-bezier(0.20,0,0,1);
+  }
+  html[data-theme="dark"]{
+    --bg:#000000;
+    --card:rgba(28,28,30,0.62);
+    --card-strong:rgba(38,38,40,0.78);
+    --ink-90:rgba(255,255,255,0.90);
+    --ink-60:rgba(255,255,255,0.60);
+    --ink-40:rgba(255,255,255,0.40);
+    --ink-20:rgba(255,255,255,0.20);
+    --brand:#317AF7;
+    --brand-deep:#5AA0FF;
+    --hairline:rgba(255,255,255,0.10);
+    --line:rgba(255,255,255,0.12);
+    --gloss:rgba(255,255,255,0.06);
+    --shadow:0 8px 24px rgba(0,0,0,0.40);
+    --track:rgba(255,255,255,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);color:var(--ink-90);
+    font-family:"HarmonyOS Sans SC","HarmonyOS Sans","MiSans","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    max-width:390px;margin:0 auto;
+    padding-bottom:calc(76px + env(safe-area-inset-bottom));
+  }
+  ::selection{background:rgba(10,89,247,0.18)}
+  .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer}
+  img{display:block}
+
+  /* 状态栏 */
+  .statusbar{
+    height:44px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 24px 0 28px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;
+  }
+  .statusbar .r{display:flex;align-items:center;gap:5px;color:var(--ink-90)}
+  .statusbar .r .ic{width:15px;height:15px}
+
+  /* 头部 */
+  .head{display:flex;align-items:center;gap:12px;padding:8px 16px 4px}
+  .head .avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;border:1px solid var(--hairline);flex:none}
+  .head .avatar img{width:100%;height:100%;object-fit:cover}
+  .head .who{min-width:0}
+  .head .hi{font-size:20px;font-weight:700;line-height:1.4}
+  .head .dt{font-size:12px;color:var(--ink-40)}
+  .icon-btn{
+    margin-left:auto;width:36px;height:36px;border-radius:50%;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--hairline);color:var(--ink-60);
+    transition:transform 120ms var(--ease),color 120ms var(--ease);
+  }
+  .icon-btn:active{transform:scale(0.92)}
+  html[data-theme="light"] .ic-moon-btn{display:none}
+  html[data-theme="dark"] .ic-sun-btn{display:none}
+
+  main{padding:8px 16px 0}
+  .view{display:none}
+  .view.active{display:block;animation:viewIn 250ms var(--ease)}
+  @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .sec-title{font-size:24px;font-weight:700;line-height:1.4;margin:20px 2px 4px}
+  .sec-desc{font-size:14px;color:var(--ink-60);margin:0 2px 12px}
+
+  /* 卡片基底 */
+  .card{
+    background:var(--card);
+    backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);
+    border:1px solid var(--hairline);border-radius:var(--r-card);
+    box-shadow:inset 0 1px 0 var(--gloss),var(--shadow);
+    position:relative;overflow:hidden;
+    transition:transform 140ms var(--ease),border-color 140ms var(--ease);
+  }
+  .card:active{transform:scale(0.98)}
+
+  /* 桌面视图 */
+  .w-weather{
+    background:var(--sky);border:0;color:rgba(255,255,255,0.96);
+    padding:20px;margin-bottom:12px;
+  }
+  .w-weather .glow{position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.14);filter:blur(44px);right:-50px;top:-50px}
+  .w-weather .top{display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(255,255,255,0.72)}
+  .w-weather .aqi{font-size:12px;color:rgba(255,255,255,0.96);background:rgba(100,187,92,0.85);padding:2px 10px;border-radius:999px;margin-left:auto}
+  .w-weather .big{font-size:48px;font-weight:300;line-height:1.15;font-variant-numeric:tabular-nums}
+  .w-weather .cond{font-size:14px;color:rgba(255,255,255,0.90)}
+  .hours{display:flex;gap:6px;margin-top:14px}
+  .hour{flex:1;text-align:center;font-size:11px;color:rgba(255,255,255,0.72);padding:6px 2px;border-radius:10px;background:rgba(255,255,255,0.12)}
+  .hour b{display:block;font-size:13px;font-weight:500;color:rgba(255,255,255,0.96)}
+  .hour .ic{width:16px;height:16px;margin:2px auto}
+  .w-weather .foot{font-size:11px;color:rgba(255,255,255,0.72);margin-top:10px}
+
+  .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-auto-rows:152px}
+  .w{padding:16px;display:flex;flex-direction:column}
+  .w-wide{grid-column:span 2}
+  .w-head{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-60)}
+  .w-head .ic{width:14px;height:14px}
+  .w-foot{font-size:11px;color:var(--ink-40);margin-top:auto}
+
+  .w-cal .date{font-size:20px;font-weight:700;line-height:1.4;margin-top:8px}
+  .evt{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-60);padding:5px 8px;border-radius:10px;background:rgba(10,89,247,0.06);margin-top:6px;white-space:nowrap}
+  .evt i{width:5px;height:5px;border-radius:50%;background:var(--brand);flex:none}
+  .evt.dim{background:none;color:var(--ink-40)}
+  .evt.dim i{background:var(--ink-20)}
+
+  .w-music .cover{width:44px;height:44px;border-radius:10px;object-fit:cover;margin-top:8px;box-shadow:0 4px 12px rgba(15,35,80,0.18)}
+  .w-music .t{font-size:13px;font-weight:500;margin-top:6px;line-height:1.4}
+  .w-music .a{font-size:11px;color:var(--ink-40)}
+  .w-music .ctl{display:flex;align-items:center;gap:10px;margin-top:auto;color:var(--ink-60)}
+  .w-music .play{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 3px 10px rgba(10,89,247,0.30)}
+  .w-music .play .ic{width:13px;height:13px}
+  .w-music .ctl .ic{width:14px;height:14px}
+
+  .w-gallery .ph{display:flex;gap:6px;height:76px;margin-top:8px}
+  .w-gallery img{flex:1;min-width:0;border-radius:10px;object-fit:cover;height:100%}
+
+  .w-health .steps{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3;margin-top:6px}
+  .w-health .unit{font-size:11px;color:var(--ink-40)}
+  .ring{width:44px;height:44px;margin-left:auto;align-self:center;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+  .ring .bg{stroke:var(--track)}
+  .ring .fg{stroke:var(--brand);stroke-dasharray:119;stroke-dashoffset:38}
+
+  .w-clock .time{font-size:30px;font-weight:300;font-variant-numeric:tabular-nums;line-height:1.3;margin-top:4px}
+  .w-clock .alarm{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink-40)}
+
+  .w-trip .dest{font-size:16px;font-weight:700;margin-top:6px}
+  .w-trip .eta{font-size:11px;color:var(--ink-60);line-height:1.5;margin-top:2px}
+  .w-trip .ok-dot{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:4px}
+
+  .w-home{padding:16px}
+  .hrow{display:flex;align-items:center;gap:10px;padding:6px 0}
+  .hrow + .hrow{border-top:1px solid var(--hairline)}
+  .hrow .tile-s{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--brand);background:rgba(10,89,247,0.10);flex:none}
+  .hrow .tile-s.off{color:var(--ink-40);background:var(--track)}
+  .hrow .tile-s .ic{width:15px;height:15px}
+  .hrow .nm{font-size:13px}
+  .hrow .st{font-size:10px;color:var(--ink-40);display:block;line-height:1.4}
+  .hrow .sw{margin-left:auto}
+
+  /* 开关 */
+  .sw{
+    width:44px;height:26px;border-radius:999px;background:var(--track);position:relative;flex:none;
+    border:1px solid var(--hairline);transition:background 150ms var(--ease);
+  }
+  .sw::after{
+    content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
+    background:#FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.18);
+    transition:transform 150ms var(--ease);
+  }
+  .sw.on{background:var(--brand);border-color:transparent}
+  .sw.on::after{transform:translateX(18px)}
+
+  /* 卡片库 */
+  .seg{display:flex;gap:8px;margin:0 2px 12px}
+  .seg .chip{flex:1;height:32px;border-radius:999px;font-size:13px;color:var(--ink-60);border:1px solid var(--line);transition:all 140ms var(--ease)}
+  .seg .chip.on{color:#FFFFFF;background:var(--brand);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,0.30)}
+  .store{padding:4px}
+  .app{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-sm)}
+  .app + .app{position:relative}
+  .app + .app::before{content:"";position:absolute;left:58px;right:12px;top:0;height:1px;background:var(--hairline)}
+  .tile{
+    width:40px;height:40px;border-radius:var(--r-ctl);flex:none;
+    background:var(--tile);color:#FFFFFF;display:flex;align-items:center;justify-content:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .tile .ic{width:20px;height:20px}
+  .app .nm{font-size:14px;line-height:1.5}
+  .app .ds{font-size:11px;color:var(--ink-40)}
+  .add{
+    margin-left:auto;width:30px;height:30px;border-radius:50%;flex:none;
+    background:rgba(10,89,247,0.10);color:var(--brand);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform 120ms var(--ease),background 120ms var(--ease),color 120ms var(--ease);
+  }
+  .add:active{transform:scale(0.9);background:var(--brand);color:#FFFFFF}
+  .add .ic{width:16px;height:16px}
+
+  /* 超级终端 */
+  .stage-card{padding:16px 0 12px;display:flex;flex-direction:column;align-items:center}
+  .orbit-stage{position:relative;width:320px;height:320px}
+  .orbit-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px dashed var(--line);border-radius:50%}
+  .hub{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:84px;height:84px;border-radius:50%;
+    background:var(--card-strong);border:1px solid var(--hairline);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    color:var(--brand);box-shadow:inset 0 1px 0 var(--gloss),0 0 32px rgba(10,89,247,0.18),var(--shadow);
+  }
+  .hub .ic{width:22px;height:22px}
+  .hub span{font-size:11px;color:var(--ink-60)}
+  .hub::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(10,89,247,0.35);animation:pulse 2.4s var(--ease) infinite}
+  @keyframes pulse{0%{transform:scale(0.92);opacity:0.9}70%{transform:scale(1.14);opacity:0}100%{opacity:0}}
+  .dev{position:absolute;width:64px;text-align:center;transform:translate(-50%,-50%);transition:transform 150ms var(--ease)}
+  .dev .bub{
+    width:48px;height:48px;margin:0 auto;border-radius:50%;
+    background:var(--card-strong);border:1px solid var(--hairline);
+    display:flex;align-items:center;justify-content:center;color:var(--ink-60);
+    box-shadow:inset 0 1px 0 var(--gloss);
+    transition:all 150ms var(--ease);
+  }
+  .dev .bub .ic{width:19px;height:19px}
+  .dev span.lb{display:block;font-size:11px;color:var(--ink-40);margin-top:3px;transition:color 150ms var(--ease)}
+  .dev.near{transform:translate(-50%,-50%) scale(1.08)}
+  .dev.near .bub{color:var(--brand);border-color:rgba(10,89,247,0.5);background:rgba(10,89,247,0.08);box-shadow:inset 0 1px 0 var(--gloss),0 0 20px rgba(10,89,247,0.35)}
+  .dev.near span.lb{color:var(--brand)}
+  .comet{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;background:var(--brand);box-shadow:0 0 12px 4px rgba(10,89,247,0.55)}
+  .trail{position:absolute;left:0;top:0;border-radius:50%;background:var(--brand);filter:blur(1px)}
+  .orbit-cap{font-size:11px;color:var(--ink-40);margin-top:4px;text-align:center}
+
+  .tasks{padding:8px;margin-top:12px}
+  .task{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-sm)}
+  .task + .task{position:relative}
+  .task + .task::before{content:"";position:absolute;left:30px;right:12px;top:0;height:1px;background:var(--hairline)}
+  .task .st-dot{width:7px;height:7px;border-radius:50%;flex:none}
+  .task .nm{font-size:13px;line-height:1.5}
+  .task .to{font-size:11px;color:var(--ink-40)}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;margin-left:auto;flex:none}
+  .pill.run{color:var(--brand);background:rgba(10,89,247,0.10)}
+  .pill.wait{color:var(--ink-40);background:var(--track)}
+  .pill.done{color:var(--ok);background:rgba(100,187,92,0.12)}
+  .pill.retry{color:var(--warn);background:rgba(237,111,33,0.10)}
+  .task-actions{display:flex;gap:8px;padding:8px}
+  .btn{flex:1;height:40px;border-radius:999px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform 120ms var(--ease)}
+  .btn:active{transform:scale(0.96)}
+  .btn-pri{background:var(--brand);color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,0.30),0 4px 14px rgba(10,89,247,0.28)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink-60)}
+
+  /* 设置 */
+  .set-card{padding:4px}
+  .srow{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:var(--r-sm);position:relative}
+  .srow + .srow::before{content:"";position:absolute;left:64px;right:14px;top:0;height:1px;background:var(--hairline)}
+  .tile-sq{width:34px;height:34px;border-radius:10px;flex:none;background:var(--tile);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35)}
+  .tile-sq .ic{width:18px;height:18px}
+  .s-name{font-size:15px;line-height:1.5}
+  .s-sub{font-size:11px;color:var(--ink-40)}
+  .s-chev{color:var(--ink-20);flex:none}
+  .ctl-row{display:flex;align-items:center;gap:10px;padding:10px 14px 16px}
+  .ctl-row .lbl{font-size:13px;color:var(--ink-60);flex:none}
+  input[type="range"]{-webkit-appearance:none;appearance:none;flex:1;height:24px;background:transparent}
+  input[type="range"]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--brand) var(--val,72%),var(--track) var(--val,72%))}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;margin-top:-7px;background:#FFFFFF;border:1px solid var(--hairline);box-shadow:0 2px 6px rgba(0,0,0,0.18)}
+  input[type="range"]::-moz-range-track{height:4px;border-radius:2px;background:var(--track)}
+  input[type="range"]::-moz-range-progress{height:4px;border-radius:2px;background:var(--brand)}
+  input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#FFFFFF;border:1px solid var(--hairline)}
+
+  /* 底部页签 */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:100;
+    display:flex;justify-content:space-around;align-items:flex-start;
+    padding:8px 8px calc(10px + env(safe-area-inset-bottom));
+    max-width:390px;margin:0 auto;
+    background:var(--card);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);
+    border-top:1px solid var(--hairline);
+  }
+  .tab{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+    font-size:11px;color:var(--ink-40);padding:4px 0;border-radius:var(--r-ctl);
+    transition:color 150ms var(--ease),transform 120ms var(--ease);
+  }
+  .tab:active{transform:scale(0.92)}
+  .tab .ic{width:23px;height:23px}
+  .tab.on{color:var(--brand)}
+
+  footer{margin:28px 16px 0;padding-top:16px;border-top:1px solid var(--hairline);font-size:11px;color:var(--ink-40);text-align:center}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0M12 19.5h.01"/></symbol>
+  <symbol id="i-bt" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11L12 22V2l5.5 4.5-11 11"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 18v-3M9 18v-6M14 18v-9M19 18V6"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="3"/><rect x="4.5" y="9.5" width="9" height="5" rx="1.5" fill="currentColor" stroke="none"/><path d="M22.5 10.5v3"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 5.5v13L8.5 12Z" fill="currentColor" stroke="none"/><path d="M6 5.5v13"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5.5v13L15.5 12Z" fill="currentColor" stroke="none"/><path d="M18 5.5v13"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 9.5h17M8 3v3.5M16 3v3.5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6 9.5 4.5 4.5 0 0 0 7 18Z"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15 16 10.5 7 19.5"/></symbol>
+  <symbol id="i-act" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.6.5-.6 1.2-.6 2.2h-6c0-1 0-1.7-.6-2.2A6 6 0 0 1 12 3Z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.8 4.4A2 2 0 1 1 11 8H2M17.5 8a2.5 2.5 0 1 1 2 4H2M12.8 19.6A2 2 0 1 0 14 16H2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2.5-7.5L3 11Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="3"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 3l4 3 4-3"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M9 21h6M12 17v4"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="5.5"/><path d="M9 7.5 9.5 3h5l.5 4.5M9 17.5 9.5 21h5l.5-3.5"/></symbol>
+  <symbol id="i-buds" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5Z"/><path d="M3 13.5l9 5 9-5"/></symbol>
+  <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M17 4l3 3-3 3M20 7H7M7 20l-3-3 3-3M4 17h13"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="statusbar">
+  <span>14:08</span>
+  <span class="r">
+    <svg class="ic"><use href="#i-signal"/></svg>
+    <svg class="ic"><use href="#i-wifi"/></svg>
+    <svg class="ic"><use href="#i-battery"/></svg>
+  </span>
+</div>
+
+<header class="head">
+  <span class="avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80" alt="用户头像" loading="lazy"></span>
+  <div class="who">
+    <div class="hi">下午好，林川</div>
+    <div class="dt">10月28日 周二 · 3 个日程待办</div>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="切换深浅色">
+    <svg class="ic ic-sun-btn"><use href="#i-sun"/></svg>
+    <svg class="ic ic-moon-btn"><use href="#i-moon"/></svg>
+  </button>
+</header>
+
+<main>
+  <!-- 桌面 -->
+  <section class="view active" data-view="home">
+    <div class="card w-weather">
+      <span class="glow"></span>
+      <div class="top">上海 · 浦东<span class="aqi">AQI 42 优</span></div>
+      <div class="big">24°</div>
+      <div class="cond">多云 24° / 18°</div>
+      <div class="hours">
+        <div class="hour">现在<svg class="ic"><use href="#i-cloud"/></svg><b>24°</b></div>
+        <div class="hour">15时<svg class="ic"><use href="#i-cloud"/></svg><b>24°</b></div>
+        <div class="hour">16时<svg class="ic"><use href="#i-sun"/></svg><b>23°</b></div>
+        <div class="hour">17时<svg class="ic"><use href="#i-cloud"/></svg><b>21°</b></div>
+        <div class="hour">18时<svg class="ic"><use href="#i-cloud"/></svg><b>20°</b></div>
+      </div>
+      <div class="foot">今天体感 23°，湿度 62%，紫外线中等</div>
+    </div>
+
+    <div class="wgrid">
+      <div class="card w w-cal">
+        <div class="w-head"><svg class="ic"><use href="#i-cal"/></svg>日历</div>
+        <div class="date">10月28日</div>
+        <div class="evt"><i></i>14:30 产品评审会</div>
+        <div class="evt dim"><i></i>16:00 设计走查</div>
+        <div class="w-foot">今日 3 个日程</div>
+      </div>
+      <div class="card w w-music">
+        <div class="w-head"><svg class="ic"><use href="#i-music"/></svg>音乐</div>
+        <img class="cover" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=240&q=80" alt="专辑封面" loading="lazy">
+        <div class="t">山止川行</div>
+        <div class="a">云汐乐队</div>
+        <div class="ctl">
+          <svg class="ic"><use href="#i-prev"/></svg>
+          <span class="play"><svg class="ic"><use href="#i-play"/></svg></span>
+          <svg class="ic"><use href="#i-next"/></svg>
+        </div>
+      </div>
+      <div class="card w w-gallery">
+        <div class="w-head"><svg class="ic"><use href="#i-img"/></svg>图库</div>
+        <div class="ph">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=320&q=80" alt="雪域山脉" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=320&q=80" alt="晨雾森林" loading="lazy">
+        </div>
+        <div class="w-foot">雪域拾光 · 128 张</div>
+      </div>
+      <div class="card w w-health">
+        <div class="w-head"><svg class="ic"><use href="#i-act"/></svg>运动健康</div>
+        <div class="steps">8,742</div>
+        <div class="unit">今日步数 · 6.2 公里</div>
+        <svg class="ring" viewBox="0 0 44 44">
+          <circle class="bg" cx="22" cy="22" r="19"/>
+          <circle class="fg" cx="22" cy="22" r="19"/>
+        </svg>
+        <div class="w-foot">目标完成 68%</div>
+      </div>
+      <div class="card w w-clock">
+        <div class="w-head"><svg class="ic"><use href="#i-clock"/></svg>时钟</div>
+        <div class="time">14:08</div>
+        <div class="w-foot">闹钟 07:30 · 工作日</div>
+      </div>
+      <div class="card w w-trip">
+        <div class="w-head"><svg class="ic"><use href="#i-nav"/></svg>出行</div>
+        <div class="dest">回家 · 32 分钟</div>
+        <div class="eta"><span class="ok-dot"></span>沪闵路畅通，地铁 2 号线 3 分钟进站</div>
+      </div>
+      <div class="card w-home w-wide">
+        <div class="w-head"><svg class="ic"><use href="#i-grid"/></svg>智慧生活 · 3 台设备已连接</div>
+        <div class="hrow">
+          <span class="tile-s"><svg class="ic"><use href="#i-wind"/></svg></span>
+          <span><span class="nm">客厅空调</span><span class="st">制热 26° · 静音</span></span>
+          <button class="sw on" role="switch" aria-checked="true" aria-label="客厅空调开关"></button>
+        </div>
+        <div class="hrow">
+          <span class="tile-s off"><svg class="ic"><use href="#i-bulb"/></svg></span>
+          <span><span class="nm">落地灯</span><span class="st">已关闭</span></span>
+          <button class="sw" role="switch" aria-checked="false" aria-label="落地灯开关"></button>
+        </div>
+        <div class="hrow">
+          <span class="tile-s"><svg class="ic"><use href="#i-bt"/></svg></span>
+          <span><span class="nm">空气净化器</span><span class="st">自动 · PM2.5 18</span></span>
+          <button class="sw on" role="switch" aria-checked="true" aria-label="空气净化器开关"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 卡片库 -->
+  <section class="view" data-view="store">
+    <h2 class="sec-title">万能卡片</h2>
+    <p class="sec-desc">270+ 原生卡片，2×2 与 2×4 两种原子形态，长按即可添加到桌面。</p>
+    <div class="seg">
+      <button class="chip on">全部</button>
+      <button class="chip">系统应用</button>
+      <button class="chip">三方服务</button>
+    </div>
+    <div class="card store">
+      <div class="app">
+        <span class="tile"><svg class="ic"><use href="#i-cloud"/></svg></span>
+        <div><div class="nm">天气</div><div class="ds">实况与逐小时预报</div></div>
+        <button class="add" aria-label="添加天气卡片"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="app">
+        <span class="tile"><svg class="ic"><use href="#i-cal"/></svg></span>
+        <div><div class="nm">日历</div><div class="ds">今日日程一览</div></div>
+        <button class="add" aria-label="添加日历卡片"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="app">
+        <span class="tile"><svg class="ic"><use href="#i-music"/></svg></span>
+        <div><div class="nm">音乐</div><div class="ds">正在播放控制</div></div>
+        <button class="add" aria-label="添加音乐卡片"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="app">
+        <span class="tile"><svg class="ic"><use href="#i-img"/></svg></span>
+        <div><div class="nm">图库</div><div class="ds">精选回忆轮播</div></div>
+        <button class="add" aria-label="添加图库卡片"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="app">
+        <span class="tile"><svg class="ic"><use href="#i-act"/></svg></span>
+        <div><div class="nm">运动健康</div><div class="ds">步数与活动圆环</div></div>
+        <button class="add" aria-label="添加运动健康卡片"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="app">
+        <span class="tile"><svg class="ic"><use href="#i-grid"/></svg></span>
+        <div><div class="nm">智慧生活</div><div class="ds">常用设备快捷开关</div></div>
+        <button class="add" aria-label="添加智慧生活卡片"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 超级终端 -->
+  <section class="view" data-view="super">
+    <h2 class="sec-title">超级终端</h2>
+    <p class="sec-desc">5 台附近设备在线，光点流经即为焦点，靠近即可拖拽流转。</p>
+    <div class="card stage-card">
+      <div class="orbit-stage" data-radius="118">
+        <div class="orbit-ring"></div>
+        <div class="hub"><svg class="ic"><use href="#i-phone"/></svg><span>本机 · 手机</span></div>
+        <div class="dev" data-angle="0"><span class="bub"><svg class="ic"><use href="#i-buds"/></svg></span><span class="lb">耳机</span></div>
+        <div class="dev" data-angle="72"><span class="bub"><svg class="ic"><use href="#i-pad"/></svg></span><span class="lb">平板</span></div>
+        <div class="dev" data-angle="144"><span class="bub"><svg class="ic"><use href="#i-tv"/></svg></span><span class="lb">智慧屏</span></div>
+        <div class="dev" data-angle="216"><span class="bub"><svg class="ic"><use href="#i-pc"/></svg></span><span class="lb">PC</span></div>
+        <div class="dev" data-angle="288"><span class="bub"><svg class="ic"><use href="#i-watch"/></svg></span><span class="lb">手表</span></div>
+        <div class="comet"></div>
+        <span class="trail"></span><span class="trail"></span><span class="trail"></span><span class="trail"></span><span class="trail"></span>
+      </div>
+      <div class="orbit-cap">电量 本机 82% · 平板 64% · 手表 91%</div>
+    </div>
+    <div class="card tasks">
+      <div class="task"><span class="st-dot" style="background:var(--brand)"></span>
+        <div><div class="nm">视频通话 · 与设计组</div><div class="to">手机 → 平板</div></div>
+        <span class="pill run">进行中</span>
+      </div>
+      <div class="task"><span class="st-dot" style="background:var(--ok)"></span>
+        <div><div class="nm">无损音质 · 「山止川行」</div><div class="to">手机 → 耳机</div></div>
+        <span class="pill done">已完成</span>
+      </div>
+      <div class="task"><span class="st-dot" style="background:var(--warn)"></span>
+        <div><div class="nm">运动数据同步</div><div class="to">手表 → 手机</div></div>
+        <span class="pill retry">弱网重试</span>
+      </div>
+      <div class="task-actions">
+        <button class="btn btn-pri"><svg class="ic" style="width:16px;height:16px"><use href="#i-transfer"/></svg>一碰流转</button>
+        <button class="btn btn-ghost">设备管理</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 设置 -->
+  <section class="view" data-view="settings">
+    <h2 class="sec-title">设置</h2>
+    <p class="sec-desc">HarmonyOS NEXT 6.0.2 · 版本号 6.0.2.118</p>
+    <div class="card set-card">
+      <div class="srow">
+        <span class="tile-sq"><svg class="ic"><use href="#i-wifi"/></svg></span>
+        <div><div class="s-name">WLAN</div><div class="s-sub">已连接 · HUAWEI-5G-Pro</div></div>
+        <svg class="ic s-chev" style="margin-left:auto"><use href="#i-right"/></svg>
+      </div>
+      <div class="srow">
+        <span class="tile-sq"><svg class="ic"><use href="#i-bt"/></svg></span>
+        <div><div class="s-name">蓝牙</div><div class="s-sub">FreeBuds Pro 3 · WATCH GT</div></div>
+        <button class="sw on" role="switch" aria-checked="true" aria-label="蓝牙" style="margin-left:auto"></button>
+      </div>
+      <div class="srow">
+        <span class="tile-sq"><svg class="ic"><use href="#i-signal"/></svg></span>
+        <div><div class="s-name">移动数据</div><div class="s-sub">本月已用 12.6 GB · 套餐 60 GB</div></div>
+        <button class="sw on" role="switch" aria-checked="true" aria-label="移动数据" style="margin-left:auto"></button>
+      </div>
+      <div class="srow" style="flex-wrap:wrap">
+        <span class="tile-sq"><svg class="ic"><use href="#i-sun"/></svg></span>
+        <div><div class="s-name">显示与亮度</div><div class="s-sub">亮度 72% · 深色模式跟随日出日落</div></div>
+        <div class="ctl-row" style="width:100%;padding:6px 2px 2px">
+          <input type="range" min="0" max="100" value="72" style="--val:72%" aria-label="屏幕亮度">
+          <button class="sw" data-act="theme" role="switch" aria-checked="false" aria-label="深色模式"></button>
+        </div>
+      </div>
+      <div class="srow">
+        <span class="tile-sq"><svg class="ic"><use href="#i-battery"/></svg></span>
+        <div><div class="s-name">电池</div><div class="s-sub">预计续航 9 小时 20 分</div></div>
+        <span class="s-sub" style="margin-left:auto;color:var(--ok);font-size:14px">82%</span>
+        <svg class="ic s-chev"><use href="#i-right"/></svg>
+      </div>
+      <div class="srow">
+        <span class="tile-sq"><svg class="ic"><use href="#i-transfer"/></svg></span>
+        <div><div class="s-name">超级终端</div><div class="s-sub">5 台设备在线 · 2 个任务流转中</div></div>
+        <svg class="ic s-chev" style="margin-left:auto"><use href="#i-right"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <footer>HarmonyOS Design · 鸿蒙原生设计语言演示 · 数据均为虚构</footer>
+</main>
+
+<nav class="tabbar">
+  <button class="tab on" data-tab="home"><svg class="ic"><use href="#i-grid"/></svg>桌面</button>
+  <button class="tab" data-tab="store"><svg class="ic"><use href="#i-layers"/></svg>卡片库</button>
+  <button class="tab" data-tab="super"><svg class="ic"><use href="#i-transfer"/></svg>超级终端</button>
+  <button class="tab" data-tab="settings"><svg class="ic"><use href="#i-gear"/></svg>设置</button>
+</nav>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setTheme(t){
+    root.setAttribute('data-theme',t);
+    document.querySelectorAll('.sw[data-act="theme"]').forEach(function(b){
+      var on=t==='dark';b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');
+    });
+  }
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');
+  });
+  document.querySelectorAll('.sw').forEach(function(b){
+    b.addEventListener('click',function(){
+      var on=!b.classList.contains('on');
+      b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');
+      if(b.dataset.act==='theme')setTheme(on?'dark':'light');
+    });
+  });
+  document.querySelectorAll('input[type="range"]').forEach(function(r){
+    r.addEventListener('input',function(){r.style.setProperty('--val',r.value+'%');});
+  });
+  document.querySelectorAll('.seg .chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      c.parentElement.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');});
+      c.classList.add('on');
+    });
+  });
+
+  /* 底部页签 */
+  var tabs=document.querySelectorAll('.tab');
+  var views=document.querySelectorAll('.view');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on');
+      views.forEach(function(v){v.classList.toggle('active',v.dataset.view===t.dataset.tab);});
+      window.scrollTo({top:0,behavior:'auto'});
+      layoutAll();
+    });
+  });
+
+  /* 超级终端：拖尾光点 + 磁吸点亮 */
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stages=[].slice.call(document.querySelectorAll('.orbit-stage'));
+  function layout(stage){
+    var r=parseFloat(stage.dataset.radius)||118;
+    var w=stage.clientWidth,h=stage.clientHeight;
+    if(!w||!h)return null;
+    var cx=w/2,cy=h/2;
+    var ring=stage.querySelector('.orbit-ring');
+    ring.style.width=ring.style.height=(r*2)+'px';
+    var devs=[].slice.call(stage.querySelectorAll('.dev'));
+    devs.forEach(function(d){
+      var a=parseFloat(d.dataset.angle)*Math.PI/180;
+      d._a=a;
+      d.style.left=(cx+Math.cos(a)*r)+'px';
+      d.style.top=(cy+Math.sin(a)*r)+'px';
+    });
+    return {cx:cx,cy:cy,r:r,devs:devs,
+      comet:stage.querySelector('.comet'),
+      trails:[].slice.call(stage.querySelectorAll('.trail'))};
+  }
+  var geos=[];
+  function layoutAll(){
+    geos=stages.map(function(s){return s.offsetParent?layout(s):null;});
+  }
+  window.addEventListener('resize',layoutAll);
+  window.addEventListener('load',layoutAll);
+  layoutAll();
+
+  if(!reduced){
+    var hist=stages.map(function(){return [];});
+    var ang=stages.map(function(){return -Math.PI/2;});
+    var last=performance.now();
+    function frame(t){
+      var dt=Math.min(48,t-last)/1000;last=t;
+      geos.forEach(function(g,i){
+        if(!g)return;
+        ang[i]+=dt*0.7;
+        var x=g.cx+Math.cos(ang[i])*g.r,y=g.cy+Math.sin(ang[i])*g.r;
+        g.comet.style.transform='translate('+(x-4.5)+'px,'+(y-4.5)+'px)';
+        var h=hist[i];h.unshift([x,y]);if(h.length>40)h.pop();
+        g.trails.forEach(function(el,k){
+          var p=h[Math.min(h.length-1,(k+1)*5)];
+          if(p){el.style.transform='translate('+(p[0]-4+k)+'px,'+(p[1]-4+k)+'px)';}
+          el.style.width=el.style.height=(7-k)+'px';
+          el.style.opacity=(0.40-k*0.07).toFixed(2);
+        });
+        g.devs.forEach(function(d){
+          var diff=Math.abs(Math.atan2(Math.sin(ang[i]-d._a),Math.cos(ang[i]-d._a)));
+          d.classList.toggle('near',diff<0.45);
+        });
+      });
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }else{
+    stages.forEach(function(s){
+      var c=s.querySelector('.comet');if(c)c.style.display='none';
+      s.querySelectorAll('.trail').forEach(function(el){el.style.display='none';});
+    });
+  }
+})();
+</script>
+</body>
+</html>
