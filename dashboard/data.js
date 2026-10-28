@@ -27879,8 +27879,8 @@ window.DSW_DATA = {
      "mobile": "demos/bilibili-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
-     "bytes_web": 32453,
-     "bytes_mobile": 15056
+     "bytes_web": 45418,
+     "bytes_mobile": 32314
     }
    ]
   },
