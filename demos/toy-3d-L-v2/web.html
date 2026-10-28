@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扭扭星 TUKI — 会陪孩子造玩具的桌面机器人</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Baloo+2:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#DFF3FF; --bg2:#EFF9FF; --ink:#173A5E; --ink2:#4A6B8A;
+  --orange:#FFB525; --orange-d:#D98400; --orange-l:#FFD36B;
+  --blue:#2E9BD6; --blue-d:#15648F; --blue-l:#9AD4F0;
+  --white:#FFFFFF; --r-lg:32px;
+  --han:'ZCOOL KuaiLe','PingFang SC','Microsoft YaHei',sans-serif;
+  --num:'Baloo 2','Noto Sans SC',sans-serif;
+  --body:'Noto Sans SC','PingFang SC',sans-serif;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--body);overflow-x:hidden}
+img,span,div{user-select:none}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* ===== 塑料高光泽渲染体系：棚灯球面渐变 + 锐利白高光 + 环境反光 ===== */
+.g-o{background:radial-gradient(circle at 32% 24%,#FFF3D6 0%,#FFD35F 20%,var(--orange) 52%,#F09B00 78%,var(--orange-d) 100%)}
+.g-b{background:radial-gradient(circle at 32% 24%,#EAF9FF 0%,#7FC6E9 20%,var(--blue) 55%,#1E7FB8 80%,var(--blue-d) 100%)}
+.g-w{background:radial-gradient(circle at 32% 24%,#FFFFFF 0%,#F4FBFF 42%,#DFF1FC 76%,#C9E6F7 100%)}
+.ball{position:relative;display:inline-block;border-radius:50%;
+  box-shadow:inset -6px -12px 18px rgba(21,70,110,.28),inset 5px 8px 14px rgba(255,255,255,.5),0 16px 28px -14px rgba(23,58,94,.4)}
+.ball::before{content:"";position:absolute;left:19%;top:11%;width:30%;height:20%;background:#fff;border-radius:50%;
+  transform:rotate(-24deg);filter:blur(1px);opacity:.95}
+.ball::after{content:"";position:absolute;left:14%;bottom:5%;width:64%;height:20%;border-radius:50%;filter:blur(5px);
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.6),rgba(46,155,214,0) 72%)}
+
+/* ===== 通用按钮：糖果实体键 ===== */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:17px 34px;border-radius:999px;
+  font:800 18px/1 var(--num);letter-spacing:.04em;color:#fff;cursor:pointer;border:0;
+  background:linear-gradient(180deg,#FFCF5E 0%,var(--orange) 52%,#F5A400 100%);
+  box-shadow:0 8px 0 var(--orange-d),0 20px 30px -12px rgba(217,132,0,.5),inset 0 2px 0 rgba(255,255,255,.65);
+  transition:transform .18s var(--spring),box-shadow .18s}
+.btn::before{content:"";position:absolute;left:22px;top:7px;width:34%;height:26%;background:#fff;border-radius:999px;
+  filter:blur(2px);opacity:.75;transform:rotate(-8deg)}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(5px);box-shadow:0 3px 0 var(--orange-d),0 10px 16px -10px rgba(217,132,0,.5),inset 0 2px 0 rgba(255,255,255,.65)}
+.btn.blue{background:linear-gradient(180deg,#63B9E7 0%,var(--blue) 52%,#1E86C0 100%);
+  box-shadow:0 8px 0 var(--blue-d),0 20px 30px -12px rgba(21,100,143,.45),inset 0 2px 0 rgba(255,255,255,.65)}
+.btn.blue:active{box-shadow:0 3px 0 var(--blue-d),0 10px 16px -10px rgba(21,100,143,.45),inset 0 2px 0 rgba(255,255,255,.65)}
+.btn.sm{padding:12px 24px;font-size:16px}
+
+/* ===== 入场：弹性 pop ===== */
+@keyframes pop{0%{opacity:0;transform:translateY(34px) scale(.7)}62%{opacity:1;transform:translateY(-7px) scale(1.045)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.rv{opacity:0}
+.rv.go{animation:pop .95s var(--spring) both;animation-delay:var(--d,0s)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+
+/* ===== 导航 ===== */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);
+  border-bottom:2px solid rgba(46,155,214,.14)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px;font:26px/1 var(--han);color:var(--ink)}
+.logo .dot{width:30px;height:30px}
+nav .links{display:flex;gap:34px;font-weight:700;font-size:16px;color:var(--ink2)}
+nav .links a{transition:color .2s}
+nav .links a:hover{color:var(--blue)}
+
+/* ===== HERO：棚内主光 + 浅景深 ===== */
+.hero{position:relative;padding:64px 0 96px;overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 78% 30%,rgba(255,255,255,.85),rgba(255,255,255,0) 62%),
+    radial-gradient(1200px 700px at 50% 118%,#BEE3F8 0%,var(--bg) 58%);
+}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;background:var(--white);
+  font:700 15px/1 var(--body);color:var(--ink);box-shadow:0 10px 22px -12px rgba(23,58,94,.35),inset 0 -3px 0 rgba(46,155,214,.12)}
+.badge i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--orange) 60%,var(--orange-d));animation:breathe 2.4s ease-in-out infinite}
+h1{font:64px/1.22 var(--han);font-weight:400;margin:26px 0 20px;letter-spacing:.02em}
+h1 .hl{color:var(--orange);position:relative;display:inline-block;text-shadow:0 3px 0 rgba(217,132,0,.18)}
+h1 .hl::after{content:"";position:absolute;left:2%;bottom:2px;width:96%;height:12px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(46,155,214,.4),rgba(46,155,214,.08));z-index:-1}
+.sub{font-size:18px;color:var(--ink2);max-width:30em}
+.cta{display:flex;gap:16px;margin:32px 0 40px}
+.stats{display:flex;gap:44px}
+.stats b{display:block;font:800 40px/1.1 var(--num);color:var(--ink)}
+.stats b em{font-style:normal;color:var(--orange)}
+.stats span{font-size:14px;color:var(--ink2)}
+.stats>div{position:relative;padding-left:18px}
+.stats>div::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:6px;border-radius:999px;
+  background:linear-gradient(180deg,var(--blue-l),var(--blue))}
+
+/* ===== 舞台：机器人 + 糖果 + 景深 ===== */
+.stage{position:relative;height:600px}
+.bg-shape{position:absolute;border-radius:50%;filter:blur(7px);opacity:.55}
+.bg-shape.s1{width:120px;height:120px;left:2%;top:8%;background:radial-gradient(circle at 32% 26%,#fff,var(--blue-l) 55%,var(--blue))}
+.bg-shape.s2{width:70px;height:70px;right:4%;top:2%;background:radial-gradient(circle at 32% 26%,#FFF3D6,var(--orange-l) 55%,var(--orange))}
+.bg-shape.s3{width:90px;height:90px;right:0;bottom:22%;background:radial-gradient(circle at 32% 26%,#fff,var(--blue) 60%,var(--blue-d))}
+.ring{position:absolute;left:50%;top:56%;width:560px;height:200px;margin:-100px 0 0 -280px;border:3px dashed rgba(46,155,214,.4);
+  border-radius:50%;animation:spin 32s linear infinite}
+.podium{position:absolute;left:50%;bottom:44px;width:400px;height:96px;margin-left:-200px;border-radius:50%;
+  background:radial-gradient(ellipse at 42% 30%,#FFFFFF 0%,#EAF6FE 48%,#C6E4F6 100%);
+  box-shadow:0 24px 40px -20px rgba(23,58,94,.4),inset 0 -10px 20px rgba(46,155,214,.25),inset 0 6px 12px rgba(255,255,255,.9)}
+.shadow-e{position:absolute;left:50%;bottom:52px;width:300px;height:46px;margin-left:-150px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(23,58,94,.32),rgba(23,58,94,0) 70%);filter:blur(6px)}
+.bot{position:absolute;left:50%;bottom:96px;width:300px;height:360px;margin-left:-150px;animation:bob 5.6s ease-in-out infinite;transform-origin:50% 90%}
+.bot .head{position:absolute;left:50%;top:0;width:220px;height:196px;margin-left:-110px;z-index:3;
+  border-radius:48% 48% 44% 44%;box-shadow:inset -10px -20px 30px rgba(217,132,0,.35),inset 8px 14px 22px rgba(255,255,255,.55),0 18px 30px -16px rgba(23,58,94,.35)}
+.bot .visor{position:absolute;left:50%;top:52px;width:168px;height:86px;margin-left:-84px;border-radius:44px;
+  background:radial-gradient(circle at 30% 22%,#3E6E96 0%,#1E4B70 46%,#123A5C 100%);
+  box-shadow:inset 0 6px 12px rgba(0,0,0,.4),inset 0 -4px 8px rgba(122,197,236,.35),0 6px 14px -6px rgba(18,58,92,.6)}
+.bot .visor::before{content:"";position:absolute;left:16%;top:12%;width:44%;height:22%;background:rgba(255,255,255,.85);
+  border-radius:999px;filter:blur(2px);transform:rotate(-10deg)}
+.eye{position:absolute;top:28px;width:26px;height:30px;border-radius:50%;animation:blink 4.4s ease-in-out infinite;
+  background:radial-gradient(circle at 35% 30%,#fff 0%,#EAF6FF 45%,#9AD4F0 100%)}
+.eye.l{left:34px}.eye.r{right:34px;animation-delay:.05s}
+.smile{position:absolute;left:50%;bottom:12px;width:44px;height:20px;margin-left:-22px;border-radius:0 0 44px 44px;
+  background:radial-gradient(ellipse at 50% 0%,#9AD4F0,#5AAFD9);opacity:.9}
+.cheek{position:absolute;top:96px;width:26px;height:14px;border-radius:50%;background:rgba(255,122,89,.5);filter:blur(2px)}
+.cheek.l{left:16px}.cheek.r{right:16px}
+.ant{position:absolute;left:50%;top:-38px;margin-left:-7px;width:14px;height:52px;border-radius:999px;z-index:2;
+  background:linear-gradient(90deg,var(--blue-l),var(--blue) 55%,var(--blue-d));box-shadow:inset 0 2px 3px rgba(255,255,255,.5)}
+.ant i{position:absolute;left:50%;top:-30px;width:34px;height:34px;margin-left:-17px}
+.ear{position:absolute;top:96px;width:44px;height:44px;z-index:2}
+.ear.l{left:-18px}.ear.r{right:-18px}
+.bot .bodyy{position:absolute;left:50%;top:172px;width:236px;height:176px;margin-left:-118px;z-index:2;
+  border-radius:44% 44% 40% 40%;box-shadow:inset -10px -20px 30px rgba(217,132,0,.35),inset 8px 14px 22px rgba(255,255,255,.55),0 18px 30px -16px rgba(23,58,94,.35)}
+.belly{position:absolute;left:50%;top:34px;width:148px;height:112px;margin-left:-74px;border-radius:40px;
+  background:radial-gradient(circle at 32% 24%,#FFFFFF 0%,#F4FBFF 40%,#DFF1FC 78%,#C9E6F7 100%);
+  box-shadow:inset 0 -8px 14px rgba(46,155,214,.28),inset 0 5px 10px rgba(255,255,255,.95),0 8px 16px -10px rgba(23,58,94,.4)}
+.belly .b1{position:absolute;left:50%;top:26px;width:44px;height:44px;margin-left:-22px;animation:breathe 3s ease-in-out infinite}
+.belly .b2{position:absolute;left:50%;bottom:16px;width:56px;height:14px;margin-left:-28px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(46,155,214,.35),rgba(46,155,214,.12))}
+.arm{position:absolute;top:216px;width:52px;height:110px;border-radius:999px;z-index:1;
+  box-shadow:inset -6px -12px 16px rgba(21,100,143,.4),inset 4px 8px 12px rgba(255,255,255,.5)}
+.arm.l{left:-8px;transform:rotate(14deg)}.arm.r{right:-8px;transform:rotate(-14deg)}
+.foot{position:absolute;bottom:-14px;width:84px;height:44px;border-radius:999px;z-index:1;
+  background:radial-gradient(circle at 34% 22%,#FFF3D6,#FFC94D 45%,var(--orange) 78%,var(--orange-d));
+  box-shadow:inset -5px -10px 14px rgba(217,132,0,.4),0 8px 14px -8px rgba(23,58,94,.4)}
+.foot.l{left:34px}.foot.r{right:34px}
+.candy{position:absolute;z-index:4}
+.candy.c1{width:46px;height:46px;left:-36px;top:110px;animation:bob 4.8s ease-in-out infinite}
+.candy.c2{width:34px;height:34px;right:-22px;top:60px;animation:bob 5.6s ease-in-out .6s infinite}
+.candy.c3{width:56px;height:56px;right:-52px;bottom:130px;animation:bob 6.4s ease-in-out 1.1s infinite}
+.candy.c4{width:30px;height:30px;left:-14px;bottom:88px;animation:bob 5.2s ease-in-out 1.6s infinite}
+.star{clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.fg-blur{position:absolute;left:-40px;bottom:-30px;width:170px;height:170px;border-radius:50%;z-index:6;filter:blur(9px);opacity:.5;
+  background:radial-gradient(circle at 32% 26%,#fff,var(--orange) 55%,var(--orange-d))}
+
+/* ===== 章节头 ===== */
+section{padding:96px 0;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 var(--body);color:var(--blue);
+  background:var(--white);padding:9px 18px;border-radius:999px;box-shadow:0 8px 18px -10px rgba(23,58,94,.3)}
+h2{font:46px/1.3 var(--han);font-weight:400;margin:18px 0 12px}
+.sec-head p{color:var(--ink2);font-size:17px;max-width:34em}
+.sec-head{margin-bottom:52px}
+
+/* ===== 玩法卡：糖果圆卡 ===== */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{position:relative;background:var(--white);border-radius:var(--r-lg);padding:34px 30px 30px;overflow:hidden;
+  box-shadow:0 24px 44px -24px rgba(23,58,94,.35),inset 0 3px 0 rgba(255,255,255,.9);transition:transform .25s var(--spring)}
+.card:hover{transform:translateY(-8px) rotate(-.6deg)}
+.card::after{content:"";position:absolute;right:-46px;top:-46px;width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.9),rgba(46,155,214,.16) 60%,rgba(46,155,214,0) 72%)}
+.card .scene{height:120px;display:flex;align-items:flex-end;gap:14px;margin-bottom:24px;position:relative;z-index:1}
+.cube{width:52px;height:52px;border-radius:14px;position:relative;
+  box-shadow:inset -5px -9px 12px rgba(21,70,110,.25),inset 4px 7px 10px rgba(255,255,255,.5),0 12px 18px -10px rgba(23,58,94,.4)}
+.cube::before{content:"";position:absolute;left:16%;top:10%;width:38%;height:22%;background:#fff;border-radius:50%;filter:blur(1px);transform:rotate(-20deg)}
+.stack{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.card h3{font:30px/1.3 var(--han);font-weight:400;margin-bottom:10px}
+.card p{color:var(--ink2);font-size:15.5px;min-height:5.2em}
+.age{display:inline-block;margin-top:16px;padding:8px 16px;border-radius:999px;font:700 13px/1 var(--body)}
+.age.o{background:#FFF1D6;color:#9A6400}.age.b{background:#E1F3FD;color:#0F6C9E}
+.torus{width:64px;height:64px;border-radius:50%;position:relative;
+  -webkit-mask:radial-gradient(circle,transparent 30%,#000 31%);mask:radial-gradient(circle,transparent 30%,#000 31%);
+  box-shadow:inset -5px -9px 12px rgba(217,132,0,.3),inset 4px 7px 10px rgba(255,255,255,.55),0 12px 18px -10px rgba(23,58,94,.4)}
+
+/* ===== 开箱三步 ===== */
+#steps{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));border-radius:64px 64px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:44px;border-top:4px dashed rgba(46,155,214,.35)}
+.step{position:relative;text-align:center;padding:0 18px}
+.step .no{width:88px;height:88px;margin:0 auto 22px;font:800 38px/88px var(--num);color:#fff;text-align:center}
+.step h3{font:28px/1.3 var(--han);font-weight:400;margin-bottom:8px}
+.step p{color:var(--ink2);font-size:15.5px;max-width:20em;margin:0 auto}
+
+/* ===== 家长放心 ===== */
+.parents{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.checks{display:grid;gap:16px}
+.check{display:flex;align-items:center;gap:16px;background:var(--white);border-radius:24px;padding:18px 22px;
+  box-shadow:0 16px 30px -20px rgba(23,58,94,.35),inset 0 2px 0 rgba(255,255,255,.9);font-weight:500}
+.check .ck{width:40px;height:40px;flex:none;color:#fff;font:800 20px/40px var(--num);text-align:center}
+.medal{width:320px;height:320px;margin:0 auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  box-shadow:inset -10px -20px 30px rgba(46,155,214,.22),inset 8px 14px 22px rgba(255,255,255,.95),0 30px 50px -26px rgba(23,58,94,.45)}
+.medal b{font:800 84px/1 var(--num);color:var(--ink)}
+.medal b em{font-style:normal;color:var(--orange)}
+.stars{display:flex;gap:6px;margin:12px 0 10px}
+.stars i{width:26px;height:26px;background:radial-gradient(circle at 35% 28%,#FFE9B0,var(--orange) 60%,var(--orange-d));
+  filter:drop-shadow(0 4px 6px rgba(217,132,0,.4))}
+.medal span{font-size:14px;color:var(--ink2)}
+.medal-wrap{position:relative}
+.medal-wrap .mini{position:absolute;width:44px;height:44px;animation:bob 5s ease-in-out infinite}
+.medal-wrap .mini.m1{left:-10px;top:6px}.medal-wrap .mini.m2{right:-4px;bottom:30px;animation-delay:.8s}
+
+/* ===== 底部 CTA ===== */
+.cta-band{position:relative;background:var(--white);border-radius:48px;padding:64px 56px;text-align:center;overflow:hidden;
+  box-shadow:0 34px 60px -30px rgba(23,58,94,.4),inset 0 3px 0 rgba(255,255,255,.9)}
+.cta-band h2{font-size:44px}
+.cta-band p{color:var(--ink2);margin-bottom:30px}
+.cta-band .flo{position:absolute;border-radius:50%;opacity:.9}
+.cta-band .flo.f1{width:60px;height:60px;left:6%;top:24%;animation:bob 5s ease-in-out infinite}
+.cta-band .flo.f2{width:40px;height:40px;right:8%;top:18%;animation:bob 5.6s ease-in-out .7s infinite}
+.cta-band .flo.f3{width:34px;height:34px;right:16%;bottom:18%;animation:bob 6.2s ease-in-out 1.2s infinite}
+footer{padding:44px 0 56px;text-align:center;color:var(--ink2);font-size:14px}
+footer .fl{display:flex;gap:26px;justify-content:center;margin-bottom:14px;font-weight:700}
+footer .fl a:hover{color:var(--blue)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1}}
+
+/* ===== 响应 ===== */
+@media (max-width:1080px){
+  .hero .wrap{grid-template-columns:1fr;gap:12px}
+  .stage{height:480px;order:-1;transform:scale(.86);transform-origin:bottom center}
+  .parents{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  nav .links{display:none}
+  h1{font-size:42px}
+  .cards,.steps{grid-template-columns:1fr}
+  .steps::before{display:none}
+  .stats{gap:24px}
+  .stats b{font-size:30px}
+  section{padding:64px 0}
+  .cta-band{padding:48px 26px}
+  .cta-band h2{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="dot ball g-o"></span>扭扭星 TUKI</a>
+    <div class="links"><a href="#play3">玩法</a><a href="#steps">开箱</a><a href="#parents">家长</a></div>
+    <a class="btn sm" href="#cta">带它回家</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="badge rv" style="--d:.05s"><i></i>新品首发 · 适合 5-10 岁</span>
+      <h1 class="rv" style="--d:.15s">把孩子的想象力，<br>拧成<span class="hl">会动的玩具</span></h1>
+      <p class="sub rv" style="--d:.25s">扭扭星是一台会陪孩子拼积木、试发明、发贴纸的桌面机器人。不用屏幕，动手就上手。</p>
+      <div class="cta rv" style="--d:.35s">
+        <a class="btn" href="#steps">开箱玩一玩</a>
+        <a class="btn blue" href="#play3">看看玩法</a>
+      </div>
+      <div class="stats rv" style="--d:.45s">
+        <div><b>120<em>+</em></b><span>关卡式小发明</span></div>
+        <div><b>0 屏幕</b><span>全程动手不伤眼</span></div>
+        <div><b>4.9 <em>分</em></b><span>3,200 位家长的评分</span></div>
+      </div>
+    </div>
+
+    <div class="stage rv" style="--d:.2s">
+      <span class="bg-shape s1"></span><span class="bg-shape s2"></span><span class="bg-shape s3"></span>
+      <div class="ring"></div>
+      <div class="podium"></div>
+      <div class="shadow-e"></div>
+      <div class="bot">
+        <span class="ant"><i class="ball g-b"></i></span>
+        <span class="ear ball g-b l"></span><span class="ear ball g-b r"></span>
+        <div class="head g-o">
+          <div class="visor"><span class="eye l"></span><span class="eye r"></span><span class="smile"></span></div>
+          <span class="cheek l"></span><span class="cheek r"></span>
+        </div>
+        <div class="bodyy g-o">
+          <div class="belly"><span class="b1 ball g-b"></span><span class="b2"></span></div>
+        </div>
+        <span class="arm g-b l"></span><span class="arm g-b r"></span>
+        <span class="foot l"></span><span class="foot r"></span>
+      </div>
+      <span class="candy c1 ball g-b"></span>
+      <span class="candy c2 ball g-o"></span>
+      <span class="candy c3 star g-b" style="filter:drop-shadow(0 10px 12px rgba(23,58,94,.35))"></span>
+      <span class="candy c4 ball g-w"></span>
+      <span class="fg-blur"></span>
+    </div>
+  </div>
+</header>
+
+<section id="play3">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">三种玩法</span>
+      <h2>三种玩法，越玩越上头</h2>
+      <p>从照着拼，到自由造——每一关都是一个真的能跑起来的小发明。</p>
+    </div>
+    <div class="cards">
+      <div class="card rv" style="--d:.05s">
+        <div class="scene">
+          <span class="stack"><span class="cube g-b"></span><span class="cube g-o"></span></span>
+          <span class="stack" style="padding-top:26px"><span class="cube g-o"></span><span class="cube g-w"></span></span>
+          <span class="cube star g-b" style="width:44px;height:44px;border-radius:0;align-self:center;margin-left:6px"></span>
+        </div>
+        <h3>照着拼</h3>
+        <p>跟着发光说明书，把大颗粒拼成小狗、小车和小风车。</p>
+        <span class="age o">5-6 岁 · 120 关</span>
+      </div>
+      <div class="card rv" style="--d:.15s">
+        <div class="scene">
+          <span class="torus g-o"></span>
+          <span class="cube g-b" style="margin-left:-8px;align-self:center"></span>
+          <span class="cube g-w" style="width:40px;height:40px;align-self:flex-start;margin-top:8px"></span>
+        </div>
+        <h3>改造它</h3>
+        <p>给小狗加个风扇尾巴，扭扭星当场帮你试跑、打分、发贴纸。</p>
+        <span class="age b">7-8 岁 · 自由改造</span>
+      </div>
+      <div class="card rv" style="--d:.25s">
+        <div class="scene">
+          <span class="cube star g-o" style="width:70px;height:70px;border-radius:0;align-self:center"></span>
+          <span class="stack"><span class="cube g-b" style="width:44px;height:44px"></span><span class="cube g-w" style="width:32px;height:32px"></span></span>
+        </div>
+        <h3>发明它</h3>
+        <p>混搭自己的声光模块，编一段小剧情，全家一起看首演。</p>
+        <span class="age o">9-10 岁 · 创客模式</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">开箱三步</span>
+      <h2>开箱三步，今晚就能玩</h2>
+      <p>不用装 App、不用配网，拧开盒子就开场。</p>
+    </div>
+    <div class="steps">
+      <div class="step rv" style="--d:.05s"><span class="no ball g-o">1</span><h3>充满电</h3><p>磁吸充电底座，吸上就走，一小时充满。</p></div>
+      <div class="step rv" style="--d:.2s"><span class="no ball g-b">2</span><h3>拼第一件</h3><p>「摇尾巴小狗」只需 14 块积木，说明书会发光。</p></div>
+      <div class="step rv" style="--d:.35s"><span class="no ball g-o">3</span><h3>按下去</h3><p>按下头顶按钮，小狗摇尾巴、汪汪叫，全场欢呼。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="parents">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">家长放心</span>
+      <h2>家长可以放心的四件事</h2>
+    </div>
+    <div class="parents">
+      <div class="checks">
+        <div class="check rv" style="--d:.05s"><span class="ck ball g-o">✓</span>全程不用手机屏幕，动手动脑不动眼</div>
+        <div class="check rv" style="--d:.15s"><span class="ck ball g-b">✓</span>积木大颗粒安全材质，吞咽尺寸警告清晰</div>
+        <div class="check rv" style="--d:.25s"><span class="ck ball g-o">✓</span>没有内购、没有广告，买断制一步到位</div>
+        <div class="check rv" style="--d:.35s"><span class="ck ball g-b">✓</span>家长旋钮可以一键关闭音效，设好睡觉时间</div>
+      </div>
+      <div class="medal-wrap rv" style="--d:.2s">
+        <span class="mini ball g-b m1"></span><span class="mini ball g-o m2"></span>
+        <div class="medal g-w">
+          <b>4.9<em> 分</em></b>
+          <div class="stars"><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i></div>
+          <span>3,200 位家长的<br>真实评分</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta" style="padding-top:24px">
+  <div class="wrap">
+    <div class="cta-band rv">
+      <span class="flo ball g-o f1"></span><span class="flo ball g-b f2"></span><span class="flo star g-b f3"></span>
+      <h2>今晚开箱，<br>和孩子一起把想象力拧出声来。</h2>
+      <p>新品首发 · 适合 5-10 岁 · 买断制无内购</p>
+      <a class="btn" href="#top">带它回家</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fl"><a href="#play3">玩法</a><a href="#steps">开箱</a><a href="#parents">家长</a><a href="#top">联系后天团</a></div>
+    © 2026 扭扭星 TUKI · 会陪孩子造玩具的桌面机器人
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.16});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const hero=document.querySelector('.hero'),bot=document.querySelector('.bot');
+if(hero&&bot&&matchMedia('(pointer:fine)').matches){
+  hero.addEventListener('mousemove',e=>{
+    const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    bot.style.transform=`translate(${x*14}px,${y*10}px) rotate(${x*2}deg)`;
+  });
+  hero.addEventListener('mouseleave',()=>{bot.style.transform=''});
+}
+</script>
+</body>
+</html>
