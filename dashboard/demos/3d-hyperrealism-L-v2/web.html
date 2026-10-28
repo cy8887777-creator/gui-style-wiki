@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<meta name="theme-color" content="#101322">
+<title>MONO 01 — 钛金属悬浮耳机 · 发布会主题页</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   3D HYPERREALISM · 深空棚拍舞台
+   基底 #101322 · HDR 环境光 + 冷白高光 + 地面倒影
+   体积光 / 微粒子 / PBR 质感（钛金属反射 · 玻璃折射 · 绒面哑光）
+   UI 悬浮：中性小字 · 极少 · 暗角保对比
+   动效：缓慢自转光泽扫过 + 悬浮呼吸 + 镜头视差（仅指针环境）
+   ============================================================ */
+:root{
+  --space:#101322;        /* 深空底 */
+  --space-deep:#0B0E19;
+  --hi:#FFFFFF;           /* 冷白高光 */
+  --rim:#8FA3E8;          /* 冷色轮廓光 */
+  --fill:#3A4570;         /* 补光蓝 */
+  --metal-hi:#E9EFFB;
+  --metal-mid:#77839F;
+  --metal-lo:#2A3145;
+  --tx:#DDE4F2;           /* 主文字 · 中性 */
+  --tx2:rgba(205,214,235,.58);
+  --tx3:rgba(190,201,228,.38);
+  --hair:rgba(221,228,244,.09);
+  --glass:rgba(18,22,38,.58);
+  --serif:"Noto Serif SC",serif;
+  --sans:"Noto Sans SC",-apple-system,"Segoe UI",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--space);
+  color:var(--tx);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.8;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(143,163,232,.35);color:#FFFFFF}
+a{color:inherit;text-decoration:none}
+/* 全屏渲染噪点（模拟离线渲染的微噪） */
+body::after{
+  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------- 顶栏（悬浮 UI） ---------------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:64px;
+  background:rgba(13,16,28,.52);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--hair);
+}
+.logo{font-family:var(--serif);font-weight:900;font-size:17px;letter-spacing:.42em;color:#F2F5FD}
+.logo i{font-style:normal;color:var(--tx3);font-size:11px;letter-spacing:.28em;margin-left:10px;font-family:var(--sans);font-weight:400}
+.topnav{display:flex;gap:36px}
+.topnav a{font-size:12px;letter-spacing:.22em;color:var(--tx2);transition:color .3s}
+.topnav a:hover{color:#FFFFFF}
+.cta{
+  font-size:12px;letter-spacing:.14em;color:#101322;
+  background:linear-gradient(180deg,#F4F7FF,#C7D2EA);
+  padding:9px 20px;border-radius:8px;font-weight:500;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 24px rgba(70,90,160,.25);
+  transition:transform .3s,box-shadow .3s;
+}
+.cta:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 12px 28px rgba(80,100,180,.35)}
+
+/* ---------------- 舞台 ---------------- */
+.stage{position:relative;min-height:100vh;overflow:hidden;
+  background:
+    radial-gradient(1000px 520px at 50% -10%, rgba(238,243,255,.15), transparent 62%),   /* 顶部冷白主光 */
+    radial-gradient(1300px 760px at 84% 16%, rgba(126,138,226,.10), transparent 60%),    /* 右侧冷色补光 */
+    radial-gradient(1100px 680px at 10% 28%, rgba(88,110,180,.08), transparent 60%),     /* 左侧环境 */
+    radial-gradient(1500px 560px at 50% 110%, rgba(48,62,118,.20), transparent 66%),     /* 地面反光板 */
+    linear-gradient(180deg,#0D101D 0%, #101322 46%, #0D1120 100%);
+}
+/* 体积光束 */
+.beam{position:absolute;top:-24%;height:150%;width:300px;mix-blend-mode:screen;pointer-events:none;
+  background:linear-gradient(180deg,rgba(216,228,255,.20) 0%,rgba(200,214,250,.07) 52%,transparent 82%);
+  filter:blur(24px);transform:skewX(-14deg);
+}
+.beam.b1{left:30%;width:260px}
+.beam.b2{left:52%;width:150px;opacity:.7;transform:skewX(-10deg)}
+.beam.b3{left:70%;width:380px;opacity:.5;transform:skewX(-18deg)}
+.dust{position:absolute;inset:0;z-index:2;pointer-events:none}
+/* 暗角：压边缘、保 UI 对比 */
+.vignette{position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:radial-gradient(120% 92% at 50% 42%, transparent 52%, rgba(5,7,14,.62) 100%);}
+
+.stage-inner{
+  position:relative;z-index:5;max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:470px 1fr;gap:24px;align-items:center;
+  min-height:100vh;padding:130px 48px 210px;
+}
+
+/* 主文案（中性小字悬浮） */
+.eyebrow{font-size:12px;letter-spacing:.34em;color:var(--tx2);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,rgba(221,228,244,.5),transparent)}
+h1{
+  font-family:var(--serif);font-weight:900;color:#F1F4FC;
+  font-size:clamp(44px,4.6vw,68px);line-height:1.24;letter-spacing:.02em;margin:22px 0 20px;
+}
+h1 b{font-weight:900;color:transparent;
+  background:linear-gradient(160deg,#FFFFFF 20%,#B9C6E8 60%,#7C89C4 100%);
+  -webkit-background-clip:text;background-clip:text;}
+.sub{font-size:14px;color:var(--tx2);max-width:400px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{
+  font-size:11px;letter-spacing:.12em;color:var(--tx2);
+  border:1px solid var(--hair);border-radius:999px;padding:6px 14px;
+  background:rgba(255,255,255,.025);
+}
+
+/* ---------------- 渲染主体（CSS 物理渲染） ---------------- */
+.scene{position:relative;z-index:3;--px:0;--py:0}
+.rig{transform:translate3d(calc(var(--px)*14px),calc(var(--py)*9px),0);will-change:transform}
+.subj{position:relative;width:640px;height:290px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;
+  animation:breathe 7s ease-in-out infinite;}
+/* 磨砂绒面全包耳环（哑光 · 无高光反射） */
+.torus{position:absolute;left:-6px;top:52px;width:186px;height:186px;border-radius:50%;z-index:1;
+  background:radial-gradient(closest-side,transparent 50%,#3A4158 55%,#59627E 68%,#333A50 76%,transparent 82%);
+  box-shadow:inset 0 10px 18px rgba(255,255,255,.07),0 24px 40px rgba(4,6,12,.5);
+  transform:rotate(-8deg);}
+.torus i{content:"";position:absolute;inset:0;border-radius:50%;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23f)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;}
+/* 钛金属胶囊舱（反射金属 · 多段光泽） */
+.capsule{
+  position:relative;z-index:2;width:430px;height:168px;border-radius:999px;
+  background:
+    radial-gradient(340px 90px at 34% 6%, rgba(255,255,255,.5), transparent 55%),
+    linear-gradient(180deg,
+      #EDF2FC 0%, #C3CFE6 7%, #8B98B4 20%, #4A5470 38%,
+      #2C334A 52%, #3D4763 66%, #6C7A9C 82%, #AEBBD6 93%, #E4EBF8 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.85),
+    inset 0 -20px 34px rgba(5,8,16,.6),
+    inset 0 0 0 1px rgba(255,255,255,.08),
+    0 46px 90px rgba(3,5,12,.62);
+  animation:turn 16s ease-in-out infinite;
+}
+/* 电镀色变体层 */
+.capsule::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  background:var(--tint,transparent);mix-blend-mode:screen;transition:background .6s;}
+/* 舱体高光扫过（缓慢自转的镜面感） */
+.sweep{position:absolute;inset:0;border-radius:inherit;overflow:hidden;mix-blend-mode:screen;pointer-events:none}
+.sweep::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-40%;width:44%;
+  background:linear-gradient(102deg,transparent 8%,rgba(255,255,255,.5) 42%,rgba(255,255,255,.10) 55%,transparent 72%);
+  transform:translateX(-30%);animation:sweep 9s ease-in-out infinite;}
+/* 接缝与刻字 */
+.seam{position:absolute;left:7%;right:7%;top:50%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(10,14,24,.75) 18%,rgba(10,14,24,.75) 82%,transparent);}
+.engrave{position:absolute;left:50%;top:50%;transform:translate(-50%,-42%);
+  font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.62em;text-indent:.62em;
+  color:rgba(12,16,28,.62);
+  text-shadow:0 1px 0 rgba(255,255,255,.35);}
+.dots{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#141A2C;
+  box-shadow:0 1px 1px rgba(255,255,255,.4),inset 0 1px 1px rgba(0,0,0,.8);}
+/* 玻璃折射球 */
+.orb{position:absolute;right:-14px;top:6px;width:138px;height:138px;border-radius:50%;z-index:3;
+  background:
+    radial-gradient(circle at 32% 26%, #FFFFFF 0%, #DFE8FA 7%, rgba(196,210,242,.30) 24%, rgba(84,100,156,.14) 50%, rgba(18,24,46,.55) 82%),
+    radial-gradient(circle at 72% 78%, rgba(150,172,224,.28), transparent 42%),
+    conic-gradient(from 210deg, rgba(255,255,255,.14), transparent 22%, rgba(164,184,236,.16) 46%, transparent 72%, rgba(255,255,255,.14));
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.22),
+    inset -10px -14px 26px rgba(6,10,22,.55),
+    inset 8px 10px 22px rgba(255,255,255,.16),
+    0 30px 60px rgba(3,5,12,.55);
+  animation:spinHi 26s linear infinite;}
+.orb i{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 30% 24%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 14%);}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFFFFF;
+  box-shadow:0 0 10px 2px rgba(214,226,255,.85);animation:tw 3.4s ease-in-out infinite}
+.spark.s1{left:16%;top:18%}
+.spark.s2{left:84%;top:64%;animation-delay:1.6s}
+/* 地面：倒影 + 反光板 */
+.floorline{height:1px;max-width:760px;margin:2px auto 0;
+  background:linear-gradient(90deg,transparent,rgba(196,208,240,.34) 30%,rgba(226,234,252,.5) 50%,rgba(196,208,240,.34) 70%,transparent);
+  filter:blur(.4px);}
+.mirror{animation:breatheM 7s ease-in-out infinite;
+  transform:scaleY(-1);
+  filter:blur(7px) brightness(.72) saturate(.85);
+  opacity:.42;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.9) 0%, transparent 56%);
+  mask-image:linear-gradient(to top, rgba(0,0,0,.9) 0%, transparent 56%);}
+.mirror .capsule,.mirror .orb,.mirror .torus{animation:none}
+.floorglow{position:relative;height:120px;margin-top:-64px;pointer-events:none;
+  background:radial-gradient(560px 120px at 50% 0%, rgba(112,132,200,.20), transparent 70%);}
+.ao{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;width:560px;height:44px;border-radius:50%;z-index:1;
+  background:radial-gradient(closest-side, rgba(2,3,8,.72), transparent 72%);filter:blur(6px);}
+
+/* ---------------- 购买条（悬浮 UI） ---------------- */
+.buybar{
+  position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:6;
+  width:min(1120px,calc(100% - 96px));
+  display:flex;align-items:center;gap:28px;
+  padding:20px 30px;border-radius:16px;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid var(--hair);
+  box-shadow:0 30px 70px rgba(3,5,12,.5), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.price{display:flex;flex-direction:column;gap:2px;margin-right:auto}
+.price b{font-family:var(--serif);font-size:30px;font-weight:900;color:#F2F5FD;letter-spacing:.02em}
+.price span{font-size:11px;letter-spacing:.14em;color:var(--tx3)}
+.vset{display:flex;align-items:center;gap:14px}
+.vl{font-size:11px;letter-spacing:.26em;color:var(--tx3)}
+.vdot{width:26px;height:26px;border-radius:50%;cursor:pointer;border:1px solid rgba(255,255,255,.14);
+  position:relative;background:var(--c);box-shadow:inset 0 2px 4px rgba(255,255,255,.35),inset 0 -4px 8px rgba(0,0,0,.4);}
+.vdot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid transparent;transition:border-color .3s}
+.vdot.on::after{border-color:rgba(221,228,244,.55)}
+.btn-solid,.btn-ghost{font-size:13px;letter-spacing:.14em;padding:13px 30px;border-radius:10px;transition:transform .3s,background .3s;cursor:pointer}
+.btn-solid{font-weight:500;color:#0E1220;border:0;
+  background:linear-gradient(180deg,#F4F7FF,#C7D2EA);
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 12px 30px rgba(70,90,160,.30);}
+.btn-solid:hover{transform:translateY(-2px)}
+.btn-ghost{color:var(--tx2);background:transparent;border:1px solid rgba(221,228,244,.22)}
+.btn-ghost:hover{color:#FFFFFF;border-color:rgba(221,228,244,.45)}
+
+/* ---------------- 通用 section ---------------- */
+.sec{position:relative;max-width:1280px;margin:0 auto;padding:130px 48px 0}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--tx3);margin-bottom:16px}
+.sec h2{font-family:var(--serif);font-weight:900;font-size:clamp(30px,2.8vw,42px);line-height:1.35;color:#F1F4FC}
+.sec h2 b{color:#AEBCE8;font-weight:900}
+.sec-sub{font-size:13px;color:var(--tx2);max-width:520px;margin-top:14px}
+
+/* 材质档案：三块质感特写（PBR 质感用 CSS/SVG 程序化渲染） */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.tile{border:1px solid var(--hair);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.015)}
+.tex{position:relative;height:250px;overflow:hidden}
+.tex .num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-family:var(--serif);font-weight:900;font-size:96px;letter-spacing:.04em;color:rgba(226,234,252,.05);user-select:none}
+.t-cap{padding:22px 24px 26px;border-top:1px solid var(--hair)}
+.t-cap b{display:block;font-size:15px;font-weight:700;color:#E9EEFA;letter-spacing:.06em}
+.t-cap span{display:block;font-size:11px;letter-spacing:.14em;color:var(--tx3);margin-top:6px}
+/* 蓝宝石玻璃：折射高光 + 背板折射字 */
+.tex-glass{
+  background:
+    radial-gradient(240px 60px at 28% 24%, rgba(255,255,255,.55), transparent 68%),
+    radial-gradient(300px 140px at 82% 84%, rgba(142,160,226,.22), transparent 70%),
+    linear-gradient(138deg, rgba(158,180,238,.20), rgba(26,34,62,.42) 55%, rgba(16,19,34,.6)),
+    linear-gradient(180deg,#1A2036,#12172A);
+}
+.tex-glass .num{color:rgba(240,246,255,.10);text-shadow:0 0 18px rgba(150,172,230,.25)}
+.tex-glass::after{content:"";position:absolute;left:-10%;right:-10%;top:56%;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);filter:blur(1px);}
+/* 拉丝钛金属 */
+.tex-metal{
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0px, rgba(255,255,255,.05) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 4px),
+    radial-gradient(260px 90px at 70% 18%, rgba(255,255,255,.30), transparent 60%),
+    linear-gradient(165deg,#8E9BB8 0%, #4C5570 30%, #2E3549 52%, #525C78 76%, #97A4C2 100%);
+}
+.tex-metal .num{color:rgba(10,14,26,.35);text-shadow:0 1px 0 rgba(255,255,255,.22)}
+/* 记忆绒：细噪哑光 */
+.tex-fabric{
+  background:
+    radial-gradient(300px 120px at 30% 20%, rgba(255,255,255,.10), transparent 62%),
+    linear-gradient(180deg,#2A2F42,#1B2032 60%,#232839);
+}
+.tex-fabric::after{content:"";position:absolute;inset:0;opacity:.4;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='110' height='110' filter='url(%23f)'/%3E%3C/svg%3E");}
+.tex-fabric .num{color:rgba(228,234,250,.06)}
+
+/* 渲染特写带（实拍级画面 · 视差固定） */
+.band{position:relative;height:440px;margin-top:130px;
+  background:
+    linear-gradient(rgba(14,17,30,.5), rgba(14,17,30,.86)),
+    url("https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=1800&auto=format&fit=crop") center/cover no-repeat,
+    radial-gradient(900px 400px at 50% 30%, rgba(110,130,200,.18), transparent 70%), #101322;
+  background-attachment:fixed,fixed,scroll;
+  display:flex;align-items:center;justify-content:center;text-align:center;}
+.band-inner{max-width:760px;padding:0 48px}
+.band .q{font-family:var(--serif);font-weight:700;font-size:26px;color:#F0F3FB;line-height:1.7}
+.band .qs{font-size:11px;letter-spacing:.3em;color:var(--tx3);margin-top:18px}
+.band-stats{display:flex;justify-content:center;gap:64px;margin-top:44px}
+.band-stats div b{display:block;font-family:var(--serif);font-size:30px;font-weight:900;color:#F2F5FD}
+.band-stats div span{font-size:11px;letter-spacing:.22em;color:var(--tx3)}
+
+/* 参数 */
+.specs{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;margin-top:50px}
+.spec-row{display:flex;align-items:baseline;justify-content:space-between;gap:24px;
+  padding:17px 2px;border-bottom:1px solid var(--hair)}
+.spec-row span{font-size:12px;letter-spacing:.18em;color:var(--tx3);white-space:nowrap}
+.spec-row b{font-size:14px;font-weight:500;color:#E6EBF8;text-align:right}
+
+/* 尾部 */
+.footer{margin-top:130px;border-top:1px solid var(--hair);padding:44px 48px 54px;
+  display:flex;align-items:center;justify-content:space-between}
+.footer .fl{display:flex;gap:34px}
+.footer a{font-size:12px;letter-spacing:.2em;color:var(--tx2)}
+.footer a:hover{color:#FFFFFF}
+.fine{font-size:11px;letter-spacing:.12em;color:var(--tx3)}
+
+/* 滚动显现 */
+.rev{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rev.in{opacity:1;transform:none}
+
+/* ---------------- 动效 ---------------- */
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes breatheM{0%,100%{transform:scaleY(-1) translateY(0)}50%{transform:scaleY(-1) translateY(12px)}}
+@keyframes turn{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.6deg)}}
+@keyframes sweep{0%,12%{transform:translateX(-40%)}55%,100%{transform:translateX(330%)}}
+@keyframes spinHi{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+
+@media (max-width:1100px){
+  .stage-inner{grid-template-columns:1fr;padding-top:150px;justify-items:center;text-align:center}
+  .subj{transform:scale(.78);transform-origin:top center}
+  .eyebrow{justify-content:center}
+  .sub{margin:0 auto}
+  .chips{justify-content:center}
+  .buybar{flex-wrap:wrap;justify-content:center;text-align:center;gap:18px}
+  .specs{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
+}
+@media (hover:none),(max-width:860px){
+  .dust{display:none}
+  .subj,.mirror,.capsule,.orb,.sweep::after,.spark{animation:none !important}
+  .rig{transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="logo">MONO<i>ACOUSTIC LAB</i></span>
+  <nav class="topnav">
+    <a href="#material">材质</a><a href="#specs">参数</a><a href="#buy">预订</a>
+  </nav>
+  <a class="cta" href="#buy">预约发布会直播</a>
+</header>
+
+<!-- 舞台 -->
+<section class="stage" id="top">
+  <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+  <canvas class="dust" id="dust"></canvas>
+  <div class="vignette"></div>
+
+  <div class="stage-inner">
+    <div class="copy" data-par="-0.4">
+      <p class="eyebrow">新一代旗舰 · 11 月 2 日发布</p>
+      <h1>静，是一种<b>重量</b>。</h1>
+      <p class="sub">MONO 01 悬浮耳机：整舱钛合金切削，蓝宝石玻璃声学窗，记忆绒全包耳。悬于耳侧，重若无声。</p>
+      <div class="chips">
+        <span class="chip">整舱钛金属</span><span class="chip">蓝宝石玻璃</span>
+        <span class="chip">记忆绒耳罩</span><span class="chip">60 小时续航</span>
+      </div>
+    </div>
+
+    <!-- 渲染主体（物理质感：钛金属反射 / 玻璃折射 / 绒面哑光） -->
+    <div class="scene" data-par="1">
+      <div class="rig">
+        <div class="subj">
+          <div class="torus"><i></i></div>
+          <div class="capsule">
+            <span class="seam"></span>
+            <span class="engrave">MONO 01</span>
+            <span class="dots"><i></i><i></i></span>
+            <span class="sweep"></span>
+          </div>
+          <div class="orb"><i></i></div>
+          <span class="spark s1"></span><span class="spark s2"></span>
+        </div>
+        <div class="floorline"></div>
+        <div class="subj mirror" aria-hidden="true">
+          <div class="torus"><i></i></div>
+          <div class="capsule">
+            <span class="seam"></span>
+            <span class="engrave">MONO 01</span>
+            <span class="dots"><i></i><i></i></span>
+          </div>
+          <div class="orb"><i></i></div>
+        </div>
+      </div>
+      <div class="floorglow"></div>
+      <div class="ao"></div>
+    </div>
+  </div>
+
+  <!-- 购买条 -->
+  <div class="buybar" id="buy">
+    <div class="price"><b>¥ 6,999</b><span>发布会当晚 20:00 开启全款预订</span></div>
+    <div class="vset">
+      <span class="vl">配色</span>
+      <button class="vdot on" data-c="obsidian"  style="--c:linear-gradient(145deg,#2A2F42,#0E1220)" title="曜石黑" aria-label="曜石黑"></button>
+      <button class="vdot" data-c="moonlight"   style="--c:linear-gradient(145deg,#F2F5FC,#9AA6C2)" title="月光银" aria-label="月光银"></button>
+      <button class="vdot" data-c="nebula"      style="--c:linear-gradient(145deg,#8A8CC8,#3A3C6E)" title="星云紫" aria-label="星云紫"></button>
+    </div>
+    <a class="btn-solid" href="#buy">立即预订</a>
+    <a class="btn-ghost" href="#specs">查看参数</a>
+  </div>
+</section>
+
+<!-- 材质 -->
+<section class="sec" id="material">
+  <div class="rev">
+    <div class="kicker">材质档案 · 材质即声学</div>
+    <h2>三种材质，<b>一声不响</b>地贵着</h2>
+    <p class="sec-sub">每一种材质都为安静服务：钛金属削平振动，玻璃导走驻波，绒面吃掉余音。</p>
+  </div>
+  <div class="tiles">
+    <div class="tile rev">
+      <div class="tex tex-glass"><span class="num">1.77</span></div>
+      <div class="t-cap"><b>蓝宝石玻璃声学窗</b><span>折射率 1.77 · 双面抛光</span></div>
+    </div>
+    <div class="tile rev" style="transition-delay:.12s">
+      <div class="tex tex-metal"><span class="num">GR.5</span></div>
+      <div class="t-cap"><b>整舱五轴切削钛金属</b><span>GR.5 钛合金 · 一体成形</span></div>
+    </div>
+    <div class="tile rev" style="transition-delay:.24s">
+      <div class="tex tex-fabric"><span class="num">0 dB</span></div>
+      <div class="t-cap"><b>记忆绒全包耳罩</b><span>慢回弹绒面 · 呼吸性内衬</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 渲染特写带 -->
+<section class="band">
+  <div class="band-inner">
+    <p class="q">每一道高光都经过校准——<br>如同这台机器对待每一分贝。</p>
+    <p class="qs">RENDERED · NOT PHOTOGRAPHED · 以假乱真</p>
+    <div class="band-stats">
+      <div><b>286 g</b><span>整机重量</span></div>
+      <div><b>-48 dB</b><span>主动降噪</span></div>
+      <div><b>60 h</b><span>续航时间</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 参数 -->
+<section class="sec" id="specs">
+  <div class="rev">
+    <div class="kicker">规格清单 · 完整参数</div>
+    <h2>把话说进<b>数字</b>里</h2>
+  </div>
+  <div class="specs rev">
+    <div class="spec-row"><span>驱动单元</span><b>50mm 平面振膜 · 双腔体</b></div>
+    <div class="spec-row"><span>频响范围</span><b>4Hz – 54kHz</b></div>
+    <div class="spec-row"><span>整机重量</span><b>286 g（含耳罩）</b></div>
+    <div class="spec-row"><span>主动降噪</span><b>-48 dB · 自适应风噪抑制</b></div>
+    <div class="spec-row"><span>续航时间</span><b>60 小时（降噪开）</b></div>
+    <div class="spec-row"><span>充电</span><b>磁吸触点 · 10 分钟续航 8 小时</b></div>
+    <div class="spec-row"><span>连接</span><b>LDAC / USB-C 数字 / 3.5mm</b></div>
+    <div class="spec-row"><span>首发价格</span><b>¥ 6,999（11 月 2 日 20:00）</b></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="logo" style="letter-spacing:.42em;font-size:14px">MONO</span>
+  <nav class="fl"><a href="#material">材质</a><a href="#specs">参数</a><a href="#buy">预订</a></nav>
+  <span class="fine">© 2026 MONO ACOUSTIC LAB · 发布会主题页</span>
+</footer>
+
+<script>
+/* 微粒子光尘（仅指针环境 · 慢速漂浮） */
+  var c=document.getElementById('dust');if(!c)return;
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>860;
+  if(!fine){c.style.display='none';return;}
+  var x=c.getContext('2d'),W,H,P=[],dpr=Math.min(devicePixelRatio||1,2);
+  function size(){W=c.width=innerWidth*dpr;H=c.height=document.querySelector('.stage').offsetHeight*dpr;
+    c.style.width=innerWidth+'px';c.style.height=document.querySelector('.stage').offsetHeight+'px';}
+  size();addEventListener('resize',size);
+  for(var i=0;i<90;i++)P.push({x:Math.random(),y:Math.random(),r:(Math.random()*1.4+.4),v:(Math.random()*.05+.015),o:(Math.random()*.5+.15),s:Math.random()*6.28});
+  (function loop(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];
+      p.y-=p.v/100;p.s+=.008;if(p.y<-.02){p.y=1.02;p.x=Math.random();}
+      var px=p.x*W+Math.sin(p.s)*14*dpr,py=p.y*H;
+      var g=x.createRadialGradient(px,py,0,px,py,p.r*4*dpr);
+      g.addColorStop(0,'rgba(226,234,255,'+p.o+')');g.addColorStop(1,'rgba(226,234,255,0)');
+      x.fillStyle=g;x.beginPath();x.arc(px,py,p.r*4*dpr,0,6.28);x.fill();}
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* 镜头视差（主体 / 文案反向微移，lerp 平滑） */
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||innerWidth<861)return;
+  var stage=document.querySelector('.stage'),tx=0,ty=0,cx=0,cy=0;
+  stage.addEventListener('pointermove',function(e){
+    var r=stage.getBoundingClientRect();
+    tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;});
+  stage.addEventListener('pointerleave',function(){tx=0;ty=0;});
+  (function raf(){
+    cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;
+    document.querySelectorAll('[data-par]').forEach(function(el){
+      var k=parseFloat(el.dataset.par);
+      el.style.setProperty('--px',(cx*k).toFixed(4));
+      el.style.setProperty('--py',(cy*k).toFixed(4));});
+    requestAnimationFrame(raf);
+  })();
+})();
+
+/* 滚动显现 */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.16});
+document.querySelectorAll('.rev').forEach(function(el){io.observe(el);});
+
+/* 配色变体（电镀层换色） */
+var TINTS={obsidian:'transparent',moonlight:'rgba(206,216,236,.30)',nebula:'rgba(112,112,196,.34)'};
+document.querySelectorAll('.vdot').forEach(function(d){
+  d.addEventListener('click',function(){
+    document.querySelectorAll('.vdot').forEach(function(o){o.classList.remove('on');});
+    d.classList.add('on');
+    document.documentElement.style.setProperty('--tint',TINTS[d.dataset.c]||'transparent');});
+});
+</script>
+</body>
+</html>

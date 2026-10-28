@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微信读书 · lineD 实例 weread-L · 移动版</title>
+<style>
+  :root{
+    --ink:#262626; --ink2:#4E4E4E; --gray:#8C8C8C; --gray2:#B3B3B3;
+    --line:#ECECEA; --bg:#FAFAF8; --card:#FFFFFF;
+    --blue:#1A73E8; --gold:#C0954D; --gold-l:#E8D5AE; --heat:#DE6439;
+    --paper:#FFFFFF; --paper-m:#F6EEDC; --paper-g:#E7F0E3; --night:#202020;
+    --hl-y:#FFF3B0; --hl-b:#CFE2FF;
+    --sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --serif:"Songti SC","STSong","SimSun",Georgia,serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{max-width:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;padding-bottom:64px}
+  a{text-decoration:none;color:inherit}
+  img{display:block;object-fit:cover;background:#D9D4C8;max-width:100%}
+  .wrap{width:100%;padding:0 16px}
+  /* ===== 顶栏 ===== */
+  .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;gap:12px;height:52px}
+  .logo{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:1px}
+  .logo i{font-style:normal;color:var(--gold)}
+  .search{flex:1;display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:999px;background:#F2F2F0;color:var(--gray);font-size:12px}
+  .search span:last-child{margin-left:auto}
+  .avatar{width:28px;height:28px;border-radius:50%}
+  /* ===== 橱窗 ===== */
+  .hero{position:relative;height:236px;overflow:hidden}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.82) saturate(.9)}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,21,16,.30) 0%,rgba(24,21,16,.78) 100%)}
+  .hero-in{position:absolute;inset:0;display:flex;align-items:flex-end}
+  .hero-copy{padding:0 18px 18px}
+  .kick{font-size:10px;letter-spacing:4px;color:var(--gold-l);margin-bottom:6px}
+  .hero h1{font-family:var(--serif);font-size:30px;line-height:1.25;font-weight:700;color:#F5EFE2;letter-spacing:3px}
+  .hero .sub{margin:4px 0 8px;font-size:12px;color:#CFC8B8;line-height:1.7}
+  .laurel{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .laurel .disc{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);box-shadow:inset 0 0 0 2px rgba(192,149,77,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold-l)}
+  .laurel .disc b{font-family:var(--serif);font-size:15px;line-height:1.1}
+  .laurel .disc span{font-size:8px;transform:scale(.9)}
+  .laurel p{font-size:11px;color:#BDB6A5;line-height:1.5}
+  .laurel p b{display:block;font-size:12px;color:#E9E2D0;font-weight:600}
+  .hero-btns{display:flex;gap:10px}
+  .btn-primary{background:var(--blue);color:#fff;border:none;border-radius:999px;padding:9px 24px;font-size:13px}
+  .btn-ghost{background:transparent;border:1px solid rgba(245,239,226,.5);color:#EFE9DA;border-radius:999px;padding:8px 18px;font-size:13px}
+  /* ===== 胶囊分类 ===== */
+  .chips{display:flex;gap:8px;padding:14px 16px 2px;overflow-x:auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:6px 16px;border-radius:999px;background:#F1F1EE;color:var(--ink2);font-size:12px;border:1px solid transparent}
+  .chip.on{background:#fff;border-color:var(--ink);color:var(--ink);font-weight:600}
+  /* ===== 区块 ===== */
+  .sec{padding:22px 0 4px}
+  .sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;padding:0 16px}
+  .sec-h h2{font-size:17px;font-weight:700}
+  .sec-h em{font-style:normal;font-family:var(--serif);color:var(--gold);font-size:12px;letter-spacing:2px}
+  .sec-h a{margin-left:auto;font-size:11px;color:var(--gray)}
+  /* 单列卡片流 */
+  .flow{display:flex;flex-direction:column;gap:12px;padding:0 16px}
+  .fcard{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(30,30,30,.04)}
+  .fcard img{width:84px;height:116px;border-radius:6px;flex:none}
+  .fcard .info{flex:1;min-width:0;display:flex;flex-direction:column}
+  .fcard h3{font-size:15px;font-weight:700;line-height:1.4}
+  .heat{display:inline-block;font-size:10px;color:var(--heat);border:1px solid rgba(222,100,57,.35);border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:1px}
+  .fcard .au{font-size:11px;color:var(--gray);margin:2px 0 4px}
+  .fcard .desc{font-size:12px;color:var(--ink2);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .fcard .foot{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--gray2)}
+  .fcard .foot .add{font-size:11px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:2px 12px;background:#fff}
+  .fcard .foot b{color:var(--gold);font-family:var(--serif);font-size:12px}
+  /* 三列网格 */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;padding:0 16px}
+  .gitem img{width:100%;height:126px;border-radius:8px}
+  .gitem h4{font-size:12px;font-weight:600;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gitem p{font-size:10px;color:var(--gray);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gitem .fr{font-size:9px;color:var(--gray2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 详情白卡四列 */
+  .detail{margin:0 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .detail-top{display:flex;gap:12px}
+  .detail-top img{width:82px;height:116px;border-radius:6px;flex:none}
+  .detail-top h3{font-size:17px;font-weight:700}
+  .detail-top .au{font-size:11px;color:var(--gray);margin:2px 0 6px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:10px;color:var(--ink2);background:#F2F2EF;border-radius:5px;padding:1px 8px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .stat{text-align:center;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:none}
+  .stat b{display:block;font-family:var(--serif);font-size:17px;color:var(--ink)}
+  .stat.gold b{color:var(--gold)}
+  .stat span{font-size:9px;color:var(--gray)}
+  .seg{display:flex;gap:20px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:13px;color:var(--gray)}
+  .seg a.on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:3px}
+  .seg .rc-mini{margin-left:auto;font-size:11px;color:var(--gold);font-family:var(--serif)}
+  /* 好友想法 */
+  .minds{padding:0 16px;display:flex;flex-direction:column;gap:12px}
+  .mind{border-top:1px dashed var(--line);padding-top:10px}
+  .mind .who{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .mind .who img{width:22px;height:22px;border-radius:50%}
+  .mind .who b{font-size:12px;color:var(--ink2);font-weight:600}
+  .mind .who span{font-size:10px;color:var(--gray2)}
+  .mind .q{font-size:12px;color:var(--gray);line-height:1.8}
+  .mind .src{font-size:10px;color:var(--gray2);margin-top:2px}
+  /* ===== 素纸阅读 ===== */
+  .reader-shell{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:6px 16px 0}
+  .reader{background:var(--paper);position:relative;transition:background .25s ease}
+  .r-top{display:flex;align-items:center;gap:14px;padding:12px 14px 6px;color:var(--gray);font-size:12px;border-bottom:1px solid var(--line)}
+  .r-top .bk{flex:1;text-align:center;color:var(--gray2);font-size:11px}
+  .r-edge{position:absolute;top:96px;right:8px;writing-mode:vertical-rl;font-size:9px;color:var(--gray2);letter-spacing:2px}
+  .r-body{padding:22px 20px 84px}
+  .r-body h3{font-family:var(--serif);font-size:17px;letter-spacing:2px;margin-bottom:4px}
+  .r-body .r-sub{font-size:10px;color:var(--gray2);margin-bottom:20px}
+  .r-body p{font-size:17px;line-height:1.95;text-indent:2em;margin-bottom:18px}
+  .hl-y{background:var(--hl-y);border-radius:2px}
+  .hl-b{background:var(--hl-b);border-radius:2px}
+  .r-foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:18px;padding:11px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--gray);background:inherit}
+  .r-foot .prog{flex:1;display:flex;align-items:center;gap:8px;font-size:10px}
+  .r-foot .bar{flex:1;height:2px;background:var(--line);border-radius:2px;position:relative}
+  .r-foot .bar i{position:absolute;left:0;top:0;bottom:0;width:42%;background:var(--ink);border-radius:2px}
+  .r-foot .bar s{position:absolute;left:42%;top:50%;width:9px;height:9px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);text-decoration:none}
+  .quill{position:absolute;right:12px;bottom:52px;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(30,30,30,.10);display:flex;align-items:center;justify-content:center;z-index:5}
+  .quill em{position:absolute;bottom:-3px;right:-2px;background:var(--gray);color:#fff;font-style:normal;font-size:9px;border-radius:8px;padding:0 4px}
+  .quill svg{width:17px;height:17px;stroke:var(--ink2);fill:none;stroke-width:1.5}
+  /* 贴边白平底板 */
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px 14px;display:none;z-index:6}
+  .sheet.open{display:block}
+  .sheet-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:11px;color:var(--gray)}
+  .sheet-row:last-child{margin-bottom:0}
+  .sheet-row .lb{width:40px;flex:none}
+  .sw{width:20px;height:20px;border-radius:50%;border:1px solid var(--line)}
+  .sw.on{outline:2px solid var(--blue);outline-offset:2px}
+  .fs{display:flex;align-items:center;gap:8px}
+  .fs button{border:none;background:#F2F2EF;border-radius:7px;width:28px;height:24px;color:var(--ink2)}
+  .fs .track{width:110px;height:2px;background:var(--line);position:relative}
+  .fs .track i{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+  .seg3{display:flex;background:#F2F2EF;border-radius:999px;padding:2px}
+  .seg3 span{padding:3px 10px;border-radius:999px;font-size:11px;color:var(--gray)}
+  .seg3 span.on{background:#fff;color:var(--ink);font-weight:600}
+  .pen .d{width:15px;height:15px;border-radius:50%;display:inline-block;margin-right:8px;border:1px solid rgba(0,0,0,.08)}
+  .pen .d.on{outline:2px solid var(--ink);outline-offset:2px}
+  .sheet .hint{margin-left:auto;font-size:10px;color:var(--gray2)}
+  /* ===== 底部四 Tab(社交居一级) ===== */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.98);border-top:1px solid var(--line);display:flex;padding:8px 0 10px}
+  .tabbar a{flex:1;text-align:center;font-size:10px;color:var(--gray)}
+  .tabbar a i{display:block;font-style:normal;font-size:17px;line-height:1.2;margin-bottom:1px}
+  .tabbar a.on{color:var(--blue);font-weight:600}
+  footer{padding:20px 16px 12px;text-align:center;color:var(--gray2);font-size:10px;line-height:2}
+</style>
+</head>
+<body>
+
+<!-- 顶栏 -->
+<div class="top"><div class="wrap top-in">
+  <div class="logo">微信<i>读书</i></div>
+  <div class="search"><span>⌕</span><span>搜索书名 / 作者 / 想法</span><span>⌕</span></div>
+  <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=64&q=80" alt="我">
+</div></div>
+
+<!-- 橱窗 -->
+<header class="hero">
+  <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=80" alt="橱窗底图">
+  <div class="veil"></div>
+  <div class="hero-in"><div class="hero-copy">
+    <div class="kick">每周荐读 · 第 42 期</div>
+    <h1>人间词话</h1>
+    <p class="sub">王国维 著 · "词以境界为最上"</p>
+    <div class="laurel">
+      <div class="disc"><b>92%</b><span>推荐值</span></div>
+      <p><b>2.4 万人读 · 中国文学榜 第 3</b>全站 Top 50 · 4,891 条想法</p>
+    </div>
+    <div class="hero-btns"><button class="btn-primary">开始阅读</button><button class="btn-ghost">加入书架</button></div>
+  </div></div>
+</header>
+
+<!-- 胶囊分类 -->
+<div class="chips">
+  <span class="chip on">推荐</span><span class="chip">小说</span><span class="chip">文学</span><span class="chip">历史</span><span class="chip">心理</span><span class="chip">科技</span><span class="chip">经管</span><span class="chip">漫画</span><span class="chip">外文原版</span>
+</div>
+
+<!-- 主编荐读 -->
+<section class="sec">
+  <div class="sec-h"><h2>主编荐读</h2><em>编辑手选</em><a>查看全部 ›</a></div>
+  <div class="flow">
+    <article class="fcard">
+      <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=300&q=80" alt="长安的荔枝">
+      <div class="info">
+        <h3>长安的荔枝<span class="heat">热度 9.4</span></h3>
+        <div class="au">马伯庸 著 · 湖南文艺出版社</div>
+        <p class="desc">小吏李善德接下不可能的任务:把岭南鲜荔枝运到五千里外的长安。历史缝隙里的职场、人情与微光。</p>
+        <div class="foot"><span>36,208 人在读</span><span>读完约 <b>5</b> 小时</span><span class="add">＋ 书架</span></div>
+      </div>
+    </article>
+    <article class="fcard">
+      <img src="https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?auto=format&fit=crop&w=300&q=80" alt="蛤蟆先生">
+      <div class="info">
+        <h3>蛤蟆先生去看心理医生<span class="heat">热度 9.1</span></h3>
+        <div class="au">罗伯特·戴博德 著 · 天津人民出版社</div>
+        <p class="desc">借蛤蟆先生十次咨询,读懂"儿童自我状态"与"人生坐标",一次温柔的自我疗愈。好友 Luna、Momo 在读。</p>
+        <div class="foot"><span>58,741 人在读</span><span>读完约 <b>4.5</b> 小时</span><span class="add">＋ 书架</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 新书首发 三列网格 -->
+<section class="sec">
+  <div class="sec-h"><h2>新书首发</h2><em>编辑严选</em><a>更多 ›</a></div>
+  <div class="grid3">
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=400&q=80" alt=""><h4>夜晚的潜水艇</h4><p>陈春成 · 短篇集</p><div class="fr">推荐值 89%</div></div>
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?auto=format&fit=crop&w=400&q=80" alt=""><h4>百年孤独</h4><p>马尔克斯 · 长篇</p><div class="fr">Luna 在读</div></div>
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=400&q=80" alt=""><h4>三体(典藏版)</h4><p>刘慈欣 · 科幻</p><div class="fr">31.6 万人读过</div></div>
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=400&q=80" alt=""><h4>人类简史</h4><p>赫拉利 · 历史</p><div class="fr">热度 9.0</div></div>
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=400&q=80" alt=""><h4>悉达多</h4><p>黑塞 · 中篇</p><div class="fr">划线 9,655 次</div></div>
+    <div class="gitem"><img src="https://images.unsplash.com/photo-1526243741027-444d633d7365?auto=format&fit=crop&w=400&q=80" alt=""><h4>我的阿勒泰</h4><p>李娟 · 散文</p><div class="fr">Momo 划线 12 处</div></div>
+  </div>
+</section>
+
+<!-- 详情统计 -->
+<section class="sec">
+  <div class="sec-h"><h2>书籍详情</h2><em>权威评分</em><a>以《活着》为例 ›</a></div>
+  <div class="detail">
+    <div class="detail-top">
+      <img src="https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=300&q=80" alt="活着">
+      <div>
+        <h3>活着</h3>
+        <div class="au">余华 著 · 作家出版社</div>
+        <div class="tags"><span class="tag">长篇小说</span><span class="tag">中国文学</span><span class="tag">茅奖作家</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>9.3</b><span>读者评分</span></div>
+      <div class="stat"><b>3.6万</b><span>本月阅读</span></div>
+      <div class="stat gold"><b>96%✓</b><span>推荐值</span></div>
+      <div class="stat"><b>2.8万</b><span>想法讨论</span></div>
+    </div>
+    <div class="seg"><a class="on">简介</a><a>目录</a><a>书评</a><a>热门划线</a><span class="rc-mini">10 人里 9 位推荐</span></div>
+  </div>
+</section>
+
+<!-- 好友想法 -->
+<section class="sec">
+  <div class="sec-h"><h2>好友想法</h2><em>此刻在读</em><a>进入「想法」›</a></div>
+  <div class="minds">
+    <div class="mind"><div class="who"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=64&q=80" alt=""><b>沈屿</b><span>23 分钟前</span></div><div class="q">划线:"人是为活着本身而活着,而不是为了活着之外的任何事物所活着。"</div><div class="src">《活着》第 3 章</div></div>
+    <div class="mind"><div class="who"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=64&q=80" alt=""><b>Luna</b><span>1 小时前</span></div><div class="q">想法:读到这里忽然明白,境界不是写出来的,是"隔"与"不隔"之间那口气。</div><div class="src">《人间词话》第 42 则</div></div>
+  </div>
+</section>
+
+<!-- 素纸阅读 -->
+<section class="sec">
+  <div class="sec-h"><h2>阅读页</h2><em>素纸 · 去界面</em><a onclick="toggleSheet()" style="cursor:pointer">背景 / 字体</a></div>
+  <div class="reader-shell">
+    <div class="reader" id="reader">
+      <div class="r-top"><span>‹</span><span class="bk">人间词话 · 第三则</span><span>AI 问</span><span>⋯</span></div>
+      <div class="r-edge">已读 42% · 剩 6 分钟</div>
+      <div class="r-body" id="rbody">
+        <h3>有境界,则自成高格</h3>
+        <div class="r-sub">约 6 分钟 · 12 条段评</div>
+        <p>词以<span class="hl-y">境界为最上</span>。有境界,则自成高格,自有名句。五代、北宋之词所以独绝者在此。</p>
+        <p>有造境,有写境,此理想与写实二派之所由分。因大诗人所造之境,必合乎自然,所写之境,亦必邻于理想故也。</p>
+        <p>有有我之境,有无我之境。<span class="hl-b">"采菊东篱下,悠然见南山"</span>,无我之境也。以我观物,故物皆著我之色彩;以物观物,故不知何者为我,何者为物。</p>
+      </div>
+      <button class="quill" title="这一段的段评"><svg viewBox="0 0 24 24"><path d="M20 4c-5 0-11 3-13 9l-3 7 7-3c6-2 9-8 9-13z"/><path d="M4 20c3-6 8-11 12-13"/></svg><em>12</em></button>
+      <div class="r-foot">
+        <span>☰ 目录</span>
+        <span class="prog">42%<span class="bar"><i></i><s></s></span>128/305页</span>
+        <span onclick="toggleSheet()" style="cursor:pointer">◐</span>
+        <span onclick="toggleSheet()" style="cursor:pointer">A</span>
+      </div>
+      <div class="sheet" id="sheet">
+        <div class="sheet-row"><span class="lb">背景</span>
+          <span class="sw on" style="background:#FFFFFF" onclick="setBg(this,'paper')"></span>
+          <span class="sw" style="background:#F6EEDC" onclick="setBg(this,'m')"></span>
+          <span class="sw" style="background:#E7F0E3" onclick="setBg(this,'g')"></span>
+          <span class="sw" style="background:#202020" onclick="setBg(this,'night')"></span>
+          <span class="hint">知白 · 护眼 · 浅绿 · 夜间</span>
+        </div>
+        <div class="sheet-row"><span class="lb">字号</span>
+          <div class="fs"><button onclick="fstep(-1)">A-</button><div class="track"><i id="fdot" style="left:38%"></i></div><button onclick="fstep(1)">A+</button><span id="fv" style="color:var(--ink)">17px · 8 档</span></div>
+        </div>
+        <div class="sheet-row"><span class="lb">翻页</span><div class="seg3"><span class="on">仿真</span><span>覆盖</span><span>平移</span></div></div>
+        <div class="sheet-row"><span class="lb">划线笔</span><div class="pen"><span class="d on" style="background:var(--hl-y)" onclick="setPen(this,'hl-y')"></span><span class="d" style="background:var(--hl-b)" onclick="setPen(this,'hl-b')"></span><span class="hint">点划线可换色</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>微信读书 · 让阅读不再孤独<br>lineD 风格实验演示 · 数据均为虚构 · 图源 Unsplash</footer>
+
+<!-- 底部四 Tab -->
+<nav class="tabbar">
+  <a class="on" href="#"><i>❐</i>书城</a>
+  <a href="#"><i>▤</i>书架</a>
+  <a href="#"><i>✎</i>想法</a>
+  <a href="#"><i>◉</i>我的</a>
+</nav>
+
+<script>
+  var FONTS=[14,15,16,17,19,21,23,25],FI=3;
+  var body=document.getElementById('rbody');
+  function fstep(d){FI=Math.min(7,Math.max(0,FI+d));body.style.fontSize=FONTS[FI]+'px';document.getElementById('fdot').style.left=(FI/7*100)+'%';document.getElementById('fv').textContent=FONTS[FI]+'px · 8 档';}
+  function toggleSheet(){document.getElementById('sheet').classList.toggle('open');}
+  function setBg(el,m){var sibs=el.parentNode.querySelectorAll('.sw');for(var i=0;i<sibs.length;i++)sibs[i].classList.remove('on');el.classList.add('on');var r=document.getElementById('reader');r.className='reader'+(m==='paper'?'':' reader-'+m);}
+  var pen='hl-y';
+  function setPen(el,c){var sibs=el.parentNode.querySelectorAll('.d');for(var i=0;i<sibs.length;i++)sibs[i].classList.remove('on');el.classList.add('on');pen=c;}
+  body.addEventListener('click',function(e){if(e.target.classList.contains('hl-y')||e.target.classList.contains('hl-b')){e.target.className=pen;}});
+  var chips=document.querySelectorAll('.chip');
+  chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on')});c.classList.add('on');});});
+  var style=document.createElement('style');
+  style.textContent='.reader-m{background:var(--paper-m)!important}.reader-m p{color:var(--ink)}.reader-g{background:var(--paper-g)!important}.reader-night{background:var(--night)!important}.reader-night p,.reader-night h3{color:#B8B8B8}.reader-night .r-sub,.reader-night .r-edge{color:#6B6B6B}.reader-night .r-foot,.reader-night .r-top{color:#8A8A8A}.reader-night .r-foot .bar i,.reader-night .r-foot .bar s{background:#8A8A8A}';
+  document.head.appendChild(style);
+  var chips=document.querySelectorAll('.chip');
+</script>
+</body>
+</html>
