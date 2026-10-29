@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>ORION-VII 货船状态控制台 — 卡带未来主义 · 苍穹货运</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --shell:#D8CFC0; --shell-hi:#EFE9DC; --shell-mid:#C9BFAE; --shell-lo:#B3A893; --shell-dk:#A29781;
+  --ink:#3E3830; --ink-soft:#6E6452;
+  --crt-bg:#0B100B; --bezel:#312E27; --bezel-dk:#171512;
+  --green:#74FF9A; --amber:#FFB23E; --red:#E2483D; --slot:#23201B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#16130E}
+body{font-family:'IBM Plex Mono','Noto Sans SC',monospace;color:var(--ink);padding:26px 40px 44px}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%);z-index:60}
+
+/* ── 机身 ── */
+.console{position:relative;width:1360px;margin:0 auto;background:var(--shell);
+  background-image:repeating-linear-gradient(0deg, rgba(62,56,48,.035) 0 1px, rgba(0,0,0,0) 1px 4px);
+  border:1px solid #8F8571;border-radius:6px;padding:20px 26px 16px;
+  box-shadow:inset 0 2px 0 var(--shell-hi),inset 0 -3px 0 var(--shell-lo),inset 2px 0 0 #E4DCCB,inset -2px 0 0 var(--shell-dk),0 26px 60px rgba(0,0,0,.6)}
+.screw{position:absolute;width:13px;height:13px;border-radius:50%;background:#B4A992;
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.6),0 1px 1px rgba(0,0,0,.25)}
+.screw::before{content:"";position:absolute;left:2px;right:2px;top:5.5px;height:2px;background:#6E6452;border-radius:1px;transform:rotate(38deg)}
+.tl{top:9px;left:11px}.tr{top:9px;right:11px}.bl{bottom:9px;left:11px}.br{bottom:9px;right:11px}
+
+/* ── 压字与铭牌 ── */
+.eng{color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.55);letter-spacing:.08em}
+.plate{display:inline-block;background:var(--amber);color:#3A2E14;padding:4px 12px;border-radius:2px;
+  font:700 13px/1.2 'IBM Plex Mono','Noto Sans SC',monospace;letter-spacing:.14em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.45)}
+.plate.big{font-size:15px;padding:6px 14px}
+.no{font:12px/1 'IBM Plex Mono',monospace;color:var(--ink-soft);letter-spacing:.14em;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+/* ── 顶部面板 ── */
+.top{display:flex;align-items:center;gap:26px;padding:4px 6px 16px;border-bottom:2px solid var(--shell-lo);box-shadow:0 2px 0 rgba(255,255,255,.4)}
+.brand{display:flex;flex-direction:column;gap:6px;min-width:150px}
+.brand .eng{font-size:10px;letter-spacing:.22em}
+.tblock{flex:1;min-width:0}
+.tblock h1{font:700 25px/1.2 'IBM Plex Mono','Noto Sans SC',monospace;letter-spacing:.16em;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.tblock p{margin-top:5px;font-size:12px;letter-spacing:.14em;color:var(--ink-soft);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.switches{display:flex;gap:16px}
+.switch{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.switch .cap{font:700 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.slot{width:30px;height:50px;background:#BCB19D;border-radius:3px;position:relative;box-shadow:inset 0 2px 5px rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.5)}
+.slot i{position:absolute;left:3px;right:3px;height:21px;top:3px;background:#E9E2D2;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(0,0,0,.35)}
+.switch.on .slot i{top:26px;background:var(--shell)}
+.lamps{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.lamp{display:flex;align-items:center;gap:7px;font:700 11px/1 'IBM Plex Mono','Noto Sans SC',monospace;letter-spacing:.1em;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.dot{width:10px;height:10px;border-radius:50%;background:#4A443A;box-shadow:inset 0 1px 2px rgba(0,0,0,.6);flex:none}
+.dot.g{background:var(--green);box-shadow:0 0 7px rgba(116,255,154,.75),inset 0 1px 1px rgba(255,255,255,.4)}
+.dot.r{background:var(--red);box-shadow:0 0 7px rgba(226,72,61,.8),inset 0 1px 1px rgba(255,255,255,.35)}
+.blink{animation:blip 1.2s steps(1,end) infinite}
+@keyframes blip{0%{opacity:1}50%{opacity:.25}}
+.tcs{display:flex;gap:12px}
+.tc{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.tc b{background:#151812;border-radius:3px;padding:7px 13px;color:var(--green);font:26px/1 'VT323','IBM Plex Mono',monospace;letter-spacing:.06em;
+  text-shadow:0 0 7px rgba(116,255,154,.5);box-shadow:inset 0 2px 6px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.4);min-width:150px;text-align:right}
+.tc label{font:10px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:var(--ink-soft);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+/* ── 主甲板 ── */
+.deck{display:grid;grid-template-columns:440px 1fr 380px;gap:20px;margin-top:18px}
+.mod{display:flex;flex-direction:column;gap:11px;min-width:0}
+.mh{display:flex;align-items:center;justify-content:space-between}
+.mh.mt{margin-top:6px}
+
+/* CRT 屏 */
+.crt{position:relative;background:var(--crt-bg);border:12px solid var(--bezel);border-radius:8px;
+  box-shadow:0 0 0 1px var(--bezel-dk),inset 0 0 26px rgba(0,0,0,.85),0 2px 0 rgba(255,255,255,.35),0 7px 14px rgba(0,0,0,.3);
+  --phos:var(--green);--phos-dim:rgba(116,255,154,.55);--bloom:rgba(116,255,154,.45);--thc:#FFB23E}
+body.night .crt{--phos:#FFB23E;--phos-dim:rgba(255,178,62,.55);--bloom:rgba(255,178,62,.45);--thc:#FFE2A8}
+.crt::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:2px;
+  background:repeating-linear-gradient(0deg, rgba(4,6,4,0) 0 2px, rgba(4,6,4,.32) 2px 3px)}
+.crt::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;box-shadow:inset 0 0 64px rgba(0,0,0,.62)}
+.scr{position:relative;z-index:2;padding:12px 14px;color:var(--phos);
+  font:18px/1.5 'VT323','IBM Plex Mono','Noto Sans SC',monospace;text-shadow:0 0 6px var(--bloom);letter-spacing:.03em}
+.scr.log{height:262px;overflow:hidden;word-break:break-all}
+.ll{white-space:pre-wrap}
+.ll.hd{color:#FFB23E}
+.ll.dim{color:var(--phos-dim)}
+.ll.amb{color:#FFB23E}
+.cursor{display:inline-block;width:9px;height:15px;background:var(--phos);vertical-align:-2px;animation:cbl 1s steps(1,end) infinite}
+@keyframes cbl{0%{opacity:1}50%{opacity:0}}
+.tag{position:absolute;right:18px;bottom:16px;z-index:3;font:11px/1 'VT323','IBM Plex Mono',monospace;color:var(--phos-dim);letter-spacing:.16em}
+canvas{display:block;width:100%;height:112px}
+
+/* CRT 表格 */
+table{width:100%;border-collapse:collapse}
+th{color:var(--thc);font-weight:400;font-size:16px;text-align:left;padding:2px 8px 6px;letter-spacing:.08em;border-bottom:1px dashed var(--phos-dim)}
+td{padding:6px 8px;font-size:17px;border-bottom:1px dotted rgba(116,255,154,.18)}
+body.night td{border-bottom-color:rgba(255,178,62,.2)}
+tr:last-child td{border-bottom:none}
+td.st-g{color:var(--phos)}
+td.st-a{color:#FFB23E}
+td.st-d{color:var(--phos-dim)}
+
+/* 货舱 */
+.bays{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;padding:6px;background:var(--slot);border-radius:3px;box-shadow:inset 0 1px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.4)}
+.bays b{height:26px;display:flex;align-items:center;justify-content:center;border-radius:2px;background:#171512;
+  font:400 14px/1 'VT323',monospace;color:#57523F}
+.bays b.full{color:var(--green);text-shadow:0 0 5px rgba(116,255,154,.5)}
+.bays b.warn{color:#FFB23E;text-shadow:0 0 5px rgba(255,178,62,.5)}
+.brow{display:flex;align-items:center;gap:10px;background:var(--shell-mid);border:1px solid var(--shell-lo);border-radius:2px;padding:7px 11px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.08)}
+.brow b{font:400 17px/1 'VT323',monospace;letter-spacing:.06em}
+.brow .nm{flex:1;font-size:12px;letter-spacing:.08em}
+.brow .rt{font:400 16px/1 'VT323','IBM Plex Mono',monospace;color:var(--ink-soft)}
+.brow.warn{background:#E4D6BC}
+.brow.warn .nm,.brow.warn .rt{color:#8A5A14}
+
+/* 仪表面板 */
+.panel{background:var(--shell-mid);border:1px solid var(--shell-lo);border-radius:4px;padding:14px;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.22),inset 0 -1px 0 rgba(255,255,255,.5);display:flex;flex-direction:column;gap:13px}
+.meter .ml{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.meter .ml span{font-size:11px;font-weight:700;letter-spacing:.12em}
+.meter .ml b{font:400 22px/1 'VT323',monospace;color:var(--ink)}
+.meter .ml b.amb{color:#8A5A14}
+.segs{display:flex;gap:2px;padding:3px;background:var(--slot);border-radius:2px;box-shadow:inset 0 1px 3px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.4)}
+.segs i{flex:1;height:12px;background:#3A362E;border-radius:1px}
+.segs i.on{background:var(--green);box-shadow:0 0 5px rgba(116,255,154,.55)}
+.segs i.on.hot{background:var(--amber);box-shadow:0 0 5px rgba(255,178,62,.55)}
+.trow{display:flex;align-items:center;justify-content:space-between;background:var(--slot);border-radius:2px;padding:8px 11px;box-shadow:inset 0 1px 3px rgba(0,0,0,.85)}
+.trow b{font:400 24px/1 'VT323',monospace;color:#FFB23E;text-shadow:0 0 6px rgba(255,178,62,.45)}
+.trow .flag{font:700 10px/1 'IBM Plex Mono','Noto Sans SC',monospace;letter-spacing:.12em;color:#3A2E14;background:var(--amber);padding:3px 7px;border-radius:2px}
+.trow .lim{font:400 13px/1 'VT323',monospace;color:#8D8672;letter-spacing:.08em}
+.knobs{display:flex;justify-content:space-around;padding-top:4px;border-top:1px dashed var(--shell-lo)}
+.knob{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.knob .dial{width:50px;height:50px;border-radius:50%;background:#CFC5B4;position:relative;
+  box-shadow:inset 0 2px 0 var(--shell-hi),inset 0 -3px 4px rgba(0,0,0,.28),0 2px 3px rgba(0,0,0,.35),0 0 0 1px var(--shell-lo)}
+.knob .dial i{position:absolute;left:50%;top:4px;width:3px;height:13px;margin-left:-1.5px;background:var(--ink);border-radius:1px;transform-origin:50% 21px}
+.knob label{font:700 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--ink-soft);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+/* ── 警示条 ── */
+.alert{display:flex;align-items:center;gap:14px;margin-top:20px;background:#241F18;border:1px solid #14110C;border-radius:3px;
+  padding:11px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 0 rgba(255,255,255,.35)}
+.alert .dot{width:13px;height:13px}
+.alert b{font-size:13px;letter-spacing:.1em;color:var(--amber)}
+.alert .desc{flex:1;font-size:12px;letter-spacing:.06em;color:#C9BFAE}
+.alert .who{font-size:11px;letter-spacing:.08em;color:#8D8672}
+
+/* ── 底部：键盘 + 磁带机 ── */
+.bottom{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:18px;align-items:stretch}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.key{appearance:none;border:0;cursor:pointer;background:#453E32;color:#EFE7D4;border-radius:3px;padding:12px 8px;
+  font:700 12px/1.3 'IBM Plex Mono','Noto Sans SC',monospace;letter-spacing:.06em;
+  box-shadow:0 4px 0 #2A251D,inset 0 1px 0 rgba(255,255,255,.2),0 7px 9px rgba(0,0,0,.32)}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 #2A251D,inset 0 1px 0 rgba(255,255,255,.2)}
+.key.amber{color:var(--amber)}
+.tape{display:flex;align-items:center;gap:14px;background:var(--shell-mid);border:1px solid #9A9080;border-radius:4px;padding:10px 16px;
+  box-shadow:inset 0 2px 0 #E4DCCB,inset 0 -2px 0 var(--shell-lo)}
+.reel{width:42px;height:42px;border-radius:50%;background:#241F18;border:4px solid #4E463A;position:relative;flex:none;
+  box-shadow:inset 0 0 0 3px #241F18,0 1px 0 rgba(255,255,255,.35);animation:spin 2.8s steps(8) infinite}
+.reel.rev{animation-direction:reverse}
+.reel i{position:absolute;left:50%;top:1px;width:4px;height:10px;margin-left:-2px;background:#8D8371;border-radius:1px}
+.reel::after{content:"";position:absolute;inset:13px;background:#4E463A;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tinfo{display:flex;flex-direction:column;gap:5px}
+.tinfo label{font:10px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--ink-soft);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.cnt{background:#151812;border-radius:3px;padding:4px 10px;color:var(--green);font:22px/1.2 'VT323',monospace;letter-spacing:.1em;
+  text-shadow:0 0 6px rgba(116,255,154,.5);box-shadow:inset 0 2px 5px rgba(0,0,0,.85);text-align:right;min-width:96px}
+.trec{display:flex;align-items:center;gap:6px;font:700 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+/* 铭牌 */
+.nameplate{display:flex;justify-content:space-between;gap:16px;margin-top:16px;padding-top:12px;border-top:1px dashed var(--shell-lo);
+  font-size:11px;letter-spacing:.14em;color:var(--ink-soft);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+</style>
+</head>
+<body>
+<div class="vignette"></div>
+<div class="console">
+  <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+
+  <header class="top">
+    <div class="brand">
+      <span class="plate big">苍穹货运</span>
+      <span class="eng">SKYWARD FREIGHT CO.</span>
+    </div>
+    <div class="tblock">
+      <h1>ORION-VII 控制台</h1>
+      <p class="eng">深空货船状态监视系统 MK-3 · 航线 EDI-02 木卫二中继</p>
+    </div>
+    <div class="switches">
+      <div class="switch on" id="swPwr"><span class="slot"><i></i></span><span class="cap">PWR</span></div>
+      <div class="switch on" id="swNav"><span class="slot"><i></i></span><span class="cap">NAV</span></div>
+    </div>
+    <div class="lamps">
+      <span class="lamp"><i class="dot g"></i>主机</span>
+      <span class="lamp"><i class="dot g"></i>导航</span>
+      <span class="lamp"><i class="dot g"></i>氧循环</span>
+      <span class="lamp"><i class="dot r blink"></i>3 号货舱</span>
+    </div>
+    <div class="tcs">
+      <div class="tc"><label>任务日 TASK DAY</label><b id="tday">T+ 1974:06:12</b></div>
+      <div class="tc"><label>跳跃窗口 JUMP</label><b id="jump">00:41:53</b></div>
+    </div>
+  </header>
+
+  <main class="deck">
+    <!-- MOD-01 系统日志 -->
+    <section class="mod">
+      <div class="mh"><span class="plate">SYS · 系统日志</span><span class="no">MOD-01 · REC</span></div>
+      <div class="crt"><div class="scr log" id="log">
+        <div class="ll hd">&gt;&gt; ORION-VII / 航段日志 BOOT SEQUENCE</div>
+        <div class="ll dim">&gt; 等待输入 <span class="cursor"></span></div>
+      </div></div>
+      <div class="crt"><div class="scr"><canvas id="scope" width="380" height="112"></canvas></div><span class="tag">SIG · 载波监测 31dB</span></div>
+    </section>
+
+    <!-- MOD-02 航行与货舱 -->
+    <section class="mod">
+      <div class="mh"><span class="plate">NAV · 航行计划</span><span class="no">MOD-02 · 4 SEG</span></div>
+      <div class="crt"><div class="scr">
+        <table>
+          <tr><th>航段</th><th>目的地</th><th>状态</th><th>剩余</th></tr>
+          <tr><td>NAV-01</td><td>木卫二中继站</td><td class="st-g">▸ 进行中</td><td>41:53</td></tr>
+          <tr><td>NAV-02</td><td>火卫一补给站</td><td class="st-a">待命</td><td>---</td></tr>
+          <tr><td>NAV-03</td><td>小行星带 K-77</td><td class="st-a">待命</td><td>---</td></tr>
+          <tr><td>NAV-04</td><td>土卫六回收坞</td><td class="st-d">已排程</td><td>14 天</td></tr>
+        </table>
+      </div></div>
+      <div class="mh mt"><span class="plate">CRG · 货舱概览</span><span class="no">13 舱 · 12/13 正常</span></div>
+      <div class="bays" id="bays"></div>
+      <div class="brow"><span class="dot g"></span><b>01</b><span class="nm eng">冷藏 · 满载</span><span class="rt">-18.2°C</span></div>
+      <div class="brow"><span class="dot g"></span><b>02</b><span class="nm eng">标准 · 满载</span><span class="rt">+21.0°C</span></div>
+      <div class="brow warn"><span class="dot r blink"></span><b>03</b><span class="nm">冷藏 · 温度异常</span><span class="rt">+6.0°C ▲</span></div>
+      <div class="brow"><span class="dot"></span><b>04</b><span class="nm eng">空舱</span><span class="rt">--</span></div>
+    </section>
+
+    <!-- MOD-03 动力读数 -->
+    <section class="mod">
+      <div class="mh"><span class="plate">PWR · 动力读数</span><span class="no">MOD-03 · 20LED</span></div>
+      <div class="panel">
+        <div class="meter"><div class="ml"><span class="eng">反应堆输出 REACTOR</span><b id="m1v">84%</b></div><div class="segs" id="m1"></div></div>
+        <div class="meter"><div class="ml"><span class="eng">氧循环 OXYGEN</span><b id="m2v">98%</b></div><div class="segs" id="m2"></div></div>
+        <div class="meter"><div class="ml"><span class="eng">燃料储备 FUEL</span><b id="m3v">62%</b></div><div class="segs" id="m3"></div></div>
+        <div class="trow"><span class="eng" style="font-size:11px;font-weight:700;letter-spacing:.12em">3 号货舱温度 BAY-03</span><span class="lim">上限 +2°C</span><b id="m4v">+6°C</b><span class="flag">超限</span></div>
+        <div class="knobs">
+          <div class="knob"><span class="dial"><i></i></span><label>GAIN 增益</label></div>
+          <div class="knob"><span class="dial"><i></i></span><label>SEN 灵敏度</label></div>
+          <div class="knob"><span class="dial"><i></i></span><label>DIM 亮度</label></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="alert">
+    <i class="dot r blink"></i>
+    <b>ALERT · 3 号货舱温度异常</b>
+    <span class="desc">请机械组前往巡检 · 预计影响冷藏货品 2.4 吨</span>
+    <span class="who">值班 机械长 陈北号 · T+1974:06:12</span>
+  </div>
+
+  <footer class="bottom">
+    <div class="keys">
+      <button class="key amber" data-log="RUN 自检启动 · 共 13 项 · 预计 00:02:10">RUN 自检 ▸</button>
+      <button class="key" data-log="LOG 日志缓冲导出 → 磁带 #007341">LOG 导出日志</button>
+      <button class="key" data-log="NAV 航段重算完成 · Δv 修正 +0.4%">NAV 航段重算</button>
+      <button class="key amber" data-log="CRG 巡检工单已派发 → 3 号货舱">CRG 货舱巡检</button>
+      <button class="key" data-log="COM 载波锁定 · 木卫二中继站 EDI-02">COM 呼叫中继站</button>
+      <button class="key" id="dimkey">DIM 夜间模式</button>
+    </div>
+    <div class="tape">
+      <span class="reel"><i></i></span>
+      <span class="reel rev"><i></i></span>
+      <div class="tinfo"><label>DATA REC · 磁带记录</label><b class="cnt" id="tape">007341</b></div>
+      <span class="trec"><i class="dot g blink"></i>REC</span>
+    </div>
+  </footer>
+
+  <div class="nameplate">
+    <span>型号 MK-3 · 序列 1974-0612 · 保修已过期 51 年仍坚挺</span>
+    <span>© 2026 苍穹货运（虚构演示）</span>
+  </div>
+</div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var phosColor=function(){return document.body.classList.contains('night')?'#FFB23E':'#74FF9A'};
+
+/* ── 货舱格：13 舱，12 正常 ── */
+var bayState=['full','full','warn','empty','full','full','empty','full','full','empty','full','full','empty'];
+var baysEl=$('#bays');
+for(var i=0;i<13;i++){var b=document.createElement('b');b.textContent=(i+1<10?'0':'')+(i+1);b.className=bayState[i]==='empty'?'':bayState[i];baysEl.appendChild(b);}
+
+/* ── 条形读数：20 段 LED ── */
+function buildSegs(id,v){var el=$('#'+id);el.innerHTML='';var on=Math.round(v/5);for(var i=0;i<20;i++){var s=document.createElement('i');if(i<on){s.className='on'+(i>=16?' hot':'');}el.appendChild(s);}}
+function setMeter(n,v){$('#m'+n+'v').textContent=v+'%';buildSegs('m'+n,v);}
+buildSegs('m1',84);buildSegs('m2',98);buildSegs('m3',62);
+
+/* ── 打字机日志 ── */
+var logEl=$('#log'),waitLine=logEl.lastElementChild,queue=[],typing=false;
+function pushLog(line,cls){queue.push({t:line,c:cls||''});pump();}
+function pump(){
+  if(typing||!queue.length)return;typing=true;
+  var it=queue.shift(),d=document.createElement('div');d.className='ll '+it.c;
+  logEl.insertBefore(d,waitLine);
+  var done=logEl.querySelectorAll('.ll').length-2;
+  if(done>9){var first=logEl.querySelectorAll('.ll')[1];if(first&&first!==waitLine)first.remove();}
+  var i=0,iv=setInterval(function(){d.textContent=it.t.slice(0,++i);if(i>=it.t.length){clearInterval(iv);typing=false;pump();}},13);
+}
+[['[1974:06:09] 主反应堆点火成功 · 输出 84% ↓','dim'],
+ ['[1974:06:09] 导航锁定：木卫二中继站 EDI-02','dim'],
+ ['[1974:06:10] 货舱自检完成 · 12/13 舱正常','dim'],
+ ['[1974:06:11] 警告：3 号货舱温度 +6°C，请巡检','amb'],
+ ['[1974:06:12] 氧循环 98.2% · 乘员 6/6 在岗','dim'],
+ ['[1974:06:12] 下一跳跃窗口：T+ 00:41:53','dim']
+].forEach(function(l,i){setTimeout(function(){pushLog(l[0],l[1]);},300+i*620);});
+var cycle=['> SYS 心跳正常 · 总线 12/12','> NAV 漂移 +0.003° 已补偿','> PWR 反应堆输出 84% 稳定','> COM 载波 SNR 31dB','> CRG 3 号舱温度 +6.1°C 持续','> 时间同步 · 船内时 06:12:47'];
+var ci=0;setInterval(function(){pushLog(cycle[ci++%cycle.length],'dim');},6500);
+
+/* ── 步进时钟：跳跃窗口倒计 ── */
+var jump=41*60+53;
+setInterval(function(){jump--;if(jump<0)jump=41*60+53;
+  var h=Math.floor(jump/3600),m=Math.floor(jump%3600/60),s=jump%60,p=function(n){return (n<10?'0':'')+n};
+  $('#jump').textContent=p(h)+':'+p(m)+':'+p(s);},1000);
+
+/* ── 读数步进抖动 ── */
+setInterval(function(){
+  setMeter(1,84+Math.floor(Math.random()*3)-1);
+  setMeter(2,Math.random()<.5?98:97);
+  setMeter(3,Math.random()<.7?62:61);
+  $('#m4v').textContent=Math.random()<.5?'+6°C':'+6.1°C';
+},4200);
+
+/* ── 示波器：步进波形 ── */
+var cv=$('#scope'),cx=cv.getContext('2d');
+function scope(){
+  var W=cv.width,H=cv.height;
+  cx.fillStyle='#0B100B';cx.fillRect(0,0,W,H);
+  cx.strokeStyle='rgba(255,255,255,0.07)';cx.lineWidth=1;cx.beginPath();
+  for(var gx=0;gx<=W;gx+=24){cx.moveTo(gx,0);cx.lineTo(gx,H);}
+  for(var gy=0;gy<=H;gy+=24){cx.moveTo(0,gy);cx.lineTo(W,gy);}
+  cx.stroke();
+  var ph=phosColor();
+  cx.strokeStyle=ph;cx.lineWidth=2;cx.shadowColor=ph;cx.shadowBlur=6;
+  cx.beginPath();var y=H/2;cx.moveTo(0,Math.round(y));
+  for(var x=10;x<=W;x+=10){
+    y+=(Math.random()*26-13);
+    if(Math.random()<.12)y=Math.random()<.5?16:H-16;
+    y=Math.max(14,Math.min(H-14,y));cx.lineTo(x,Math.round(y));
+  }
+  cx.stroke();cx.shadowBlur=0;
+}
+scope();setInterval(scope,150);
+
+/* ── 旋钮步进 ── */
+document.querySelectorAll('.knob .dial').forEach(function(d){
+  var step=0;d.addEventListener('click',function(){step=(step+1)%7;d.querySelector('i').style.transform='rotate('+(step*60)+'deg)';});
+});
+
+/* ── 开关 ── */
+[['#swPwr','PWR 主通道'],['#swNav','NAV 自动驾驶']].forEach(function(p){
+  var el=$(p[0]);el.addEventListener('click',function(){el.classList.toggle('on');
+    pushLog('> '+p[1]+(el.classList.contains('on')?' 已接通':' 已切断'),el.classList.contains('on')?'dim':'amb');});
+});
+
+/* ── 实体按键 → 日志 ── */
+document.querySelectorAll('.key[data-log]').forEach(function(k){
+  k.addEventListener('click',function(){pushLog('> '+k.getAttribute('data-log'),'dim');});
+});
+$('#dimkey').addEventListener('click',function(){
+  var night=document.body.classList.toggle('night');
+  pushLog('> DIM 磷光切换 → '+(night?'琥珀 AMBER':'荧光绿 P1'),night?'amb':'dim');
+});
+
+/* ── 磁带计数步进 ── */
+var tape=7341;setInterval(function(){tape++;$('#tape').textContent=('000000'+tape).slice(-6);},2200);
+</script>
+</body>
+</html>

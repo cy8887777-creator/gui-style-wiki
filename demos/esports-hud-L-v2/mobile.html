@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星环竞技场 SRC · 赛况直播 // 电竞 HUD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F1118; --panel:#161A24;
+  --red:#FF4655; --grn:#18E299; --wht:#FFFFFF;
+  --ln:rgba(255,255,255,.16); --ln2:rgba(255,255,255,.09);
+  --tx:rgba(255,255,255,.94); --dim:rgba(255,255,255,.58); --faint:rgba(255,255,255,.30);
+  --redA:rgba(255,70,85,.12); --redB:rgba(255,70,85,.55); --grnA:rgba(24,226,153,.12); --grnB:rgba(24,226,153,.55);
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --disp:'Orbitron','Noto Sans SC',sans-serif;
+  --ui:'Rajdhani','Noto Sans SC',sans-serif;
+  --cn:'Noto Sans SC',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg)}
+body{
+  font-family:var(--cn);color:var(--tx);width:100%;max-width:100vw;overflow-x:hidden;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:36px 36px;
+  padding-bottom:64px;
+}
+::selection{background:rgba(255,70,85,.5)}
+.stage{position:relative;min-height:100vh;display:flex;flex-direction:column;gap:10px;padding:10px 12px 0}
+.stage.shake{animation:shk .28s steps(6,end)}
+@keyframes shk{
+  0%{transform:translate(0,0)}15%{transform:translate(2px,-2px)}30%{transform:translate(-2px,2px)}
+  45%{transform:translate(2px,1px)}60%{transform:translate(-2px,-1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}
+}
+.frame i{position:fixed;width:22px;height:22px;border:2px solid rgba(255,255,255,.20);z-index:40;pointer-events:none}
+.frame i:nth-child(1){top:6px;left:6px;border-right:0;border-bottom:0}
+.frame i:nth-child(2){top:6px;right:6px;border-left:0;border-bottom:0}
+.frame i:nth-child(3){bottom:6px;left:6px;border-right:0;border-top:0}
+.frame i:nth-child(4){bottom:6px;right:6px;border-left:0;border-top:0}
+h4{font:700 11px/1 var(--ui);letter-spacing:.2em;color:var(--dim);display:flex;align-items:center;gap:7px;margin-bottom:10px;text-transform:uppercase}
+h4::before{content:"";width:12px;height:3px;background:var(--wht);transform:skewX(-12deg)}
+.mono{font-family:var(--mono)}
+.card{background:rgba(22,26,36,.92);border:1px solid var(--ln2);padding:12px 14px;position:relative;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--wht);opacity:.22}
+/* 顶条 */
+.topstrip{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--ln2);padding-bottom:9px}
+.brand{display:flex;align-items:center;gap:8px;font:700 13px/1 var(--ui);letter-spacing:.1em}
+.brand b{width:13px;height:13px;background:var(--red);transform:skewX(-12deg);box-shadow:0 0 10px var(--redB)}
+.brand span{color:var(--faint);font-weight:600}
+.chips{display:flex;gap:5px}
+.chip{font:700 10px/1 var(--mono);color:var(--grn);border:1px solid var(--grnB);padding:4px 6px;transform:skewX(-12deg)}
+.chip>span{display:inline-block;transform:skewX(12deg)}
+/* 记分区 */
+.scorezone{display:flex;gap:8px;align-items:stretch}
+.tslab{flex:1;padding:9px 12px;transform:skewX(-12deg);border-top:3px solid;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.tslab>.in{transform:skewX(12deg);min-width:0}
+.tslab.a{background:var(--redA);border-color:var(--red);box-shadow:inset 0 0 0 1px rgba(255,70,85,.28)}
+.tslab.b{background:var(--grnA);border-color:var(--grn);box-shadow:inset 0 0 0 1px rgba(24,226,153,.28);text-align:right}
+.tn{font:900 17px/1.15 var(--cn);letter-spacing:.04em;white-space:nowrap}
+.te{font:700 9px/1 var(--ui);letter-spacing:.18em;color:var(--dim);white-space:nowrap}
+.scorecore{width:118px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.scorebig{display:flex;align-items:baseline;gap:6px;font:800 42px/1 var(--mono)}
+.scorebig .rs{color:var(--red);text-shadow:0 0 18px rgba(255,70,85,.45)}
+.scorebig .gs{color:var(--grn);text-shadow:0 0 18px rgba(24,226,153,.45)}
+.scorebig .colon{color:var(--faint);font-size:26px}
+.timerline{display:flex;flex-direction:column;align-items:center;gap:2px}
+.clock{font:800 16px/1 var(--mono)}
+.clock.low{color:var(--red);animation:blink .5s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.25}}
+.rd{font:600 9px/1 var(--ui);letter-spacing:.12em;color:var(--dim);white-space:nowrap}
+/* 回合胜负格 */
+.pips{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.pips i{width:9px;height:7px;transform:skewX(-12deg);background:rgba(255,255,255,.10)}
+.pips i.r{background:var(--red);box-shadow:0 0 6px rgba(255,70,85,.5)}
+.pips i.g{background:var(--grn);box-shadow:0 0 6px rgba(24,226,153,.5)}
+/* 击杀播报 */
+.frow{display:flex;align-items:center;gap:8px;font:700 12px/1 var(--cn);white-space:nowrap;
+  background:rgba(28,32,44,.9);border:1px solid var(--ln2);border-left:3px solid var(--red);
+  padding:8px 10px;margin-bottom:6px;transform:skewX(-12deg);max-width:100%;overflow:hidden}
+.frow>*{transform:skewX(12deg)}
+.frow.g{border-left-color:var(--grn)}
+.frow .ka{color:var(--red)}.frow .kb{color:var(--grn)}
+.frow .how{font:700 10px/1 var(--ui);letter-spacing:.1em;color:var(--wht);background:rgba(255,255,255,.10);padding:3px 6px;flex:none}
+.frow.new{animation:feedIn .22s cubic-bezier(.2,.9,.1,1)}
+@keyframes feedIn{from{opacity:0;translate:-20px 0}to{opacity:1;translate:0 0}}
+/* 状态 */
+.pname{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.pname b{font:900 17px/1 var(--cn)}
+.pname span{font:700 9px/1 var(--ui);letter-spacing:.16em;color:var(--red)}
+.hpline{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.hpnum{font:800 22px/1 var(--mono);color:var(--red);min-width:74px;text-shadow:0 0 14px rgba(255,70,85,.4)}
+.hpnum small{font-size:10px;color:var(--dim);font-weight:700}
+.seg{display:flex;gap:2px;flex:1}
+.seg i{flex:1;height:10px;background:rgba(255,255,255,.10);transform:skewX(-12deg)}
+.seg.hp i:nth-child(-n+7){background:var(--red);box-shadow:0 0 6px rgba(255,70,85,.5)}
+.seg.ar i{height:7px}
+.seg.ar i:nth-child(-n+3){background:var(--wht);box-shadow:0 0 6px rgba(255,255,255,.45)}
+.arline{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.arnum{font:700 11px/1 var(--mono);min-width:74px}
+.arnum small{color:var(--dim)}
+.econ{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:700 10px/1 var(--mono);padding:5px 8px;transform:skewX(-12deg);white-space:nowrap}
+.tag>span{display:inline-block;transform:skewX(12deg)}
+.tag.r{color:var(--red);background:var(--redA);border:1px solid rgba(255,70,85,.35)}
+.tag.g{color:var(--grn);background:var(--grnA);border:1px solid rgba(24,226,153,.35)}
+.tag.n{color:var(--tx);background:rgba(255,255,255,.05);border:1px solid var(--ln)}
+/* 地图 + 技能 双列 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mmap{position:relative;height:150px;background:#12151E;border:1px solid var(--ln2);overflow:hidden}
+.mmap::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:22px 22px}
+.mmap .mid{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.14)}
+.mlab{position:absolute;font:700 9px/1 var(--ui);letter-spacing:.18em;color:var(--faint)}
+.pdot{position:absolute;width:8px;height:8px;border-radius:50%;translate:-50% -50%}
+.pdot.a{background:var(--red);box-shadow:0 0 7px rgba(255,70,85,.85);animation:jit .9s steps(2,end) infinite}
+.pdot.b{background:var(--grn);box-shadow:0 0 7px rgba(24,226,153,.85)}
+.pdot.me{width:12px;height:12px;background:transparent;border:2px solid var(--wht);box-shadow:0 0 8px rgba(255,255,255,.7)}
+@keyframes jit{50%{translate:-52% -48%}}
+.hot{position:absolute;left:50%;top:52%;width:12px;height:12px;border:1px solid var(--red);translate:-50% -50%;animation:hot 1.6s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes hot{from{opacity:.9;scale:.4}to{opacity:0;scale:3.4}}
+.hexlbl{margin-top:8px;font:700 10px/1.5 var(--cn);letter-spacing:.04em}
+.hexlbl b{color:var(--red)}
+.hexrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hex{position:relative;text-align:center}
+.hexcell{position:relative;width:100%;max-width:52px;height:56px;margin:0 auto;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:rgba(255,70,85,.30);display:flex;align-items:center;justify-content:center}
+.hexcell::before{content:"";position:absolute;inset:2px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#171B26}
+.hexkey{position:relative;font:800 16px/1 var(--mono);color:var(--wht);z-index:2}
+.hexcool{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;font:800 12px/1 var(--mono);color:var(--red)}
+.hexring{position:absolute;inset:4px;z-index:1}
+.hexring circle{fill:none;stroke-width:3}
+.hexring .trk{stroke:rgba(255,255,255,.10)}
+.hexring .prg{stroke:var(--red);stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(255,70,85,.7))}
+.hex.ready .hexcell{background:rgba(255,70,85,.45)}
+.hex.chg .hexring .prg{stroke:var(--wht)}
+.hexsmall{margin-top:5px;font:500 9px/1 var(--cn);color:var(--dim)}
+.hex.cool .hexkey{opacity:.25}
+.gear{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+.gear .tag{font-size:9px}
+.gear .tag b{color:var(--grn);margin-left:3px}
+/* 选手数据 */
+.srow{display:grid;grid-template-columns:6px 76px 58px 1fr;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.srow:last-child{border-bottom:0}
+.srow .bar{height:18px;transform:skewX(-12deg)}
+.srow.a .bar{background:var(--red);box-shadow:0 0 8px rgba(255,70,85,.45)}
+.srow.b .bar{background:var(--grn);box-shadow:0 0 8px rgba(24,226,153,.45)}
+.srow .nm{font:700 13px/1 var(--cn);white-space:nowrap}
+.srow .nm small{display:block;font:600 8px/1 var(--ui);letter-spacing:.14em;color:var(--faint);margin-top:3px}
+.srow .kd{font:800 15px/1 var(--mono)}
+.srow.a .kd{color:var(--red)}.srow.b .kd{color:var(--grn)}
+.adr{display:flex;flex-direction:column;gap:4px;font:700 9px/1 var(--mono);color:var(--dim)}
+.adr .track{height:4px;background:rgba(255,255,255,.08);transform:skewX(-12deg);overflow:hidden}
+.adr .fill{height:100%;background:var(--wht);opacity:.75}
+/* 中央水印 */
+.centerMark{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%) skewX(-12deg);font:900 52px/1 var(--disp);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.05);pointer-events:none;z-index:0;white-space:nowrap}
+/* 底部播报 */
+.ticker{position:fixed;left:0;right:0;bottom:0;height:34px;border-top:1px solid var(--ln2);background:rgba(15,17,24,.94);overflow:hidden;display:flex;align-items:center;z-index:30}
+.tk-live{display:flex;align-items:center;gap:6px;padding:0 10px;height:100%;font:800 10px/1 var(--ui);letter-spacing:.14em;color:var(--red);white-space:nowrap;z-index:2;background:rgba(15,17,24,.96);border-right:1px solid var(--ln2)}
+.tk-live i{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink .8s steps(2,end) infinite;box-shadow:0 0 6px var(--redB)}
+.tk-view{position:absolute;left:104px;font:700 10px/1 var(--mono);color:var(--grn);white-space:nowrap;z-index:2;background:rgba(15,17,24,.96);height:100%;display:flex;align-items:center;padding:0 10px;border-right:1px solid var(--ln2)}
+.tk-in{display:inline-flex;gap:40px;padding-left:200px;white-space:nowrap;animation:mq 26s linear infinite;font:600 11px/1 var(--ui);letter-spacing:.14em;color:var(--dim)}
+.tk-in b{color:var(--tx)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* 中央击杀反馈 */
+.whiteout{position:fixed;inset:0;background:var(--wht);opacity:0;pointer-events:none;z-index:60}
+.whiteout.on{animation:wo .3s steps(3,end)}
+@keyframes wo{0%{opacity:.16}30%{opacity:.05}100%{opacity:0}}
+.flash{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;z-index:55;padding:0 12px}
+.flash.on{display:flex;animation:fout 1.35s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes fout{0%{opacity:0}6%{opacity:1}72%{opacity:1}100%{opacity:0}}
+.fen{font:900 44px/1 var(--disp);letter-spacing:.04em;color:var(--wht);transform:skewX(-12deg);text-align:center;
+  text-shadow:3px 0 rgba(255,70,85,.75),-3px 0 rgba(24,226,153,.75),0 0 30px rgba(255,255,255,.6);
+  animation:fin .34s cubic-bezier(.2,1.4,.3,1)}
+.fcn{font:900 22px/1 var(--cn);letter-spacing:.36em;text-indent:.36em;color:var(--wht);transform:skewX(-12deg);
+  text-shadow:2px 0 rgba(255,70,85,.55),-2px 0 rgba(24,226,153,.55)}
+.fby{font:700 11px/1 var(--ui);letter-spacing:.2em;color:var(--wht);background:rgba(255,70,85,.85);padding:7px 14px;transform:skewX(-12deg);max-width:100%}
+.fby>span{display:inline-block;transform:skewX(12deg)}
+@keyframes fin{0%{scale:1.7}100%{scale:1}}
+.flines{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:ln .5s cubic-bezier(.2,.9,.1,1)}
+@keyframes ln{from{scale:0 1;opacity:1}to{scale:1 1;opacity:0}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="frame"><i></i><i></i><i></i><i></i></div>
+
+  <header class="topstrip">
+    <div class="brand"><b></b>SRC<span>星环冠军联赛 W7</span></div>
+    <div class="chips">
+      <div class="chip"><span>8MS</span></div>
+      <div class="chip"><span>240HZ</span></div>
+    </div>
+  </header>
+
+  <div class="scorezone">
+    <div class="tslab a"><div class="in"><span class="tn">苍雷 CLG</span><span class="te">A 队 // 进攻</span></div></div>
+    <div class="scorecore">
+      <div class="scorebig"><span class="rs">11</span><span class="colon">:</span><span class="gs">9</span></div>
+      <div class="timerline"><span class="clock" id="clock">01:47:23</span><span class="rd">第 21 回合 / BO30</span></div>
+    </div>
+    <div class="tslab b"><div class="in"><span class="tn">白夜 PHN</span><span class="te">B 队 // 防守</span></div></div>
+  </div>
+
+  <div class="pips" id="pips"></div>
+
+  <section class="card">
+    <h4>我方状态 // 苍雷 · 夜刃</h4>
+    <div class="pname"><b>夜刃</b><span>ENTRY // 突击手</span></div>
+    <div class="hpline">
+      <span class="hpnum" id="hpNum">70<small> /100</small></span>
+      <div class="seg hp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="arline">
+      <span class="arnum">护甲 30<small> /50</small></span>
+      <div class="seg ar"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="econ">
+      <div class="tag r"><span>经济 ¥23,400</span></div>
+      <div class="tag g"><span>白夜 ¥18,900</span></div>
+      <div class="tag n"><span>K/D 15 / 3</span></div>
+    </div>
+  </section>
+
+  <div class="duo">
+    <section class="card">
+      <h4>战术地图</h4>
+      <div class="mmap">
+        <span class="mlab" style="left:8px;top:6px">A 区</span>
+        <span class="mlab" style="right:8px;bottom:6px">B 区</span>
+        <div class="mid"></div>
+        <span class="pdot a" style="left:22%;top:30%"></span>
+        <span class="pdot a me" style="left:30%;top:42%"></span>
+        <span class="pdot a" style="left:50%;top:56%"></span>
+        <span class="pdot a" style="left:18%;top:60%"></span>
+        <span class="pdot b" style="left:74%;top:76%"></span>
+        <span class="pdot b" style="left:66%;top:90%"></span>
+        <span class="pdot b" id="patrol" style="left:78%;top:64%"></span>
+        <span class="pdot b" style="left:88%;top:70%"></span>
+        <span class="hot"></span>
+      </div>
+      <div class="hexlbl"><b>▸ A 区已占领</b> · 中路交火</div>
+    </section>
+
+    <section class="card">
+      <h4>技能 // 冷却</h4>
+      <div class="hexrow">
+        <div class="hex ready">
+          <div class="hexcell"><span class="hexkey">Q</span></div>
+          <div class="hexsmall">闪爆</div>
+        </div>
+        <div class="hex chg">
+          <div class="hexcell"><span class="hexkey">X</span>
+            <svg class="hexring" viewBox="0 0 52 56"><circle class="trk" cx="26" cy="28" r="22"/><circle class="prg" cx="26" cy="28" r="22" stroke-dasharray="138.2" stroke-dashoffset="52.5" transform="rotate(-90 26 28)"/></svg>
+          </div>
+          <div class="hexsmall">充能 62%</div>
+        </div>
+        <div class="hex cool" id="cdHex">
+          <div class="hexcell"><span class="hexkey">R</span>
+            <svg class="hexring" viewBox="0 0 52 56"><circle class="trk" cx="26" cy="28" r="22"/><circle class="prg" id="cdRing" cx="26" cy="28" r="22" stroke-dasharray="138.2" stroke-dashoffset="0" transform="rotate(-90 26 28)"/></svg>
+            <span class="hexcool" id="cdNum">4.2</span>
+          </div>
+          <div class="hexsmall" id="cdLbl">雷殛 · 冷却</div>
+        </div>
+      </div>
+      <div class="gear">
+        <div class="tag n"><span>烟雾<b>×2</b></span></div>
+        <div class="tag n"><span>闪爆<b>×1</b></span></div>
+        <div class="tag n"><span>护甲<b>×1</b></span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h4>击杀播报 // KILL FEED</h4>
+    <div id="feedRows"></div>
+  </section>
+
+  <section class="card">
+    <h4>选手数据 // TOP 4</h4>
+    <div class="srow a"><span class="bar"></span><span class="nm">夜刃<small>苍雷</small></span><span class="kd">15 / 3</span><span class="adr">ADR 142<span class="track"><span class="fill" style="width:94%"></span></span></span></div>
+    <div class="srow b"><span class="bar"></span><span class="nm">聆风<small>白夜</small></span><span class="kd">12 / 6</span><span class="adr">ADR 128<span class="track"><span class="fill" style="width:85%"></span></span></span></div>
+    <div class="srow a"><span class="bar"></span><span class="nm">荒火<small>苍雷</small></span><span class="kd">11 / 7</span><span class="adr">ADR 117<span class="track"><span class="fill" style="width:78%"></span></span></span></div>
+    <div class="srow b"><span class="bar"></span><span class="nm">断潮<small>白夜</small></span><span class="kd">9 / 9</span><span class="adr">ADR 104<span class="track"><span class="fill" style="width:69%"></span></span></span></div>
+  </section>
+
+  <div class="centerMark">ROUND 21</div>
+
+  <footer class="ticker">
+    <span class="tk-live"><i></i>LIVE</span>
+    <span class="tk-view">观看 <b id="views">1,284,391</b></span>
+    <div class="tk-in" id="tk"></div>
+  </footer>
+
+  <div class="whiteout" id="whiteout"></div>
+  <div class="flash" id="flash">
+    <div class="flines"></div>
+    <div class="fen" id="fen">TRIPLE KILL</div>
+    <div class="fcn" id="fcn">三连击破</div>
+    <div class="fby" id="fby"><span>击杀者 // 苍雷 · 夜刃</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var seq='RRGRGGRRGRGRRGRGRRGG'.split('');
+  $('pips').innerHTML=seq.map(function(c){return '<i class="'+c.toLowerCase()+'"></i>'}).join('');
+
+  var rem=107230;
+  setInterval(function(){
+    rem-=41; if(rem<=0) rem=115000;
+    var m=Math.floor(rem/60000),s=Math.floor(rem%60000/1000),cs=Math.floor(rem%1000/10);
+    var el=$('clock');
+    el.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s+':'+(cs<10?'0':'')+cs;
+    el.classList.toggle('low',rem<10000);
+  },41);
+
+  var kills=[
+    ['a','苍雷 · 夜刃','爆头','白夜 · 霜鳞'],
+    ['a','苍雷 · 荒火','雷殛','白夜 · 断潮'],
+    ['b','白夜 · 聆风','近战','苍雷 · 石雨'],
+    ['a','苍雷 · 夜刃','雷殛','白夜 · 断潮'],
+    ['b','白夜 · 霜鳞','爆头','苍雷 · 石雨'],
+    ['a','苍雷 · 荒火','爆头','白夜 · 聆风']
+  ];
+  var ki=0;
+  function rowHTML(k,fresh){
+    var a='<span class="'+(k[0]==='a'?'ka':'kb')+'">'+k[1]+'</span>';
+    var b='<span class="'+(k[0]==='a'?'kb':'ka')+'">'+k[3]+'</span>';
+    return '<div class="frow '+k[0]+(fresh?' new':'')+'">'+a+'<span class="how">▸ '+k[2]+'</span>'+b+'</div>';
+  }
+  function renderFeed(){
+    var h='';
+    for(var i=0;i<3;i++){h+=rowHTML(kills[(ki+i)%kills.length],i===0)}
+    $('feedRows').innerHTML=h;
+  }
+  renderFeed();
+  setInterval(function(){ki=(ki+1)%kills.length;renderFeed()},4600);
+
+  var flashes=[
+    ['TRIPLE KILL','三连击破','击杀者 // 苍雷 · 夜刃'],
+    ['DOUBLE KILL','双杀','击杀者 // 苍雷 · 荒火'],
+    ['ACE','团灭','击杀者 // 苍雷 · 夜刃']
+  ];
+  var fi=0,stage=$('stage'),flash=$('flash'),wo=$('whiteout');
+  function playFlash(){
+    var f=flashes[fi%flashes.length]; fi++;
+    $('fen').textContent=f[0]; $('fcn').textContent=f[1]; $('fby').innerHTML='<span>'+f[2]+'</span>';
+    flash.classList.remove('on'); wo.classList.remove('on'); stage.classList.remove('shake');
+    void flash.offsetWidth;
+    flash.classList.add('on'); wo.classList.add('on'); stage.classList.add('shake');
+    setTimeout(function(){flash.classList.remove('on')},1400);
+  }
+  setTimeout(playFlash,900);
+  setInterval(playFlash,7300);
+
+  var CD=4200,GAP=1400,C=138.2,t0=performance.now();
+  var ring=$('cdRing'),num=$('cdNum'),hex=$('cdHex'),lbl=$('cdLbl');
+  function cdTick(t){
+    var ph=(t-t0)%(CD+GAP);
+    if(ph<CD){
+      ring.setAttribute('stroke-dashoffset',(C*ph/CD).toFixed(1));
+      num.textContent=((CD-ph)/1000).toFixed(1);
+      hex.classList.add('cool'); hex.classList.remove('ready');
+      lbl.textContent='雷殛 · 冷却';
+    }else{
+      ring.setAttribute('stroke-dashoffset','0');
+      num.textContent='R';
+      hex.classList.add('ready'); hex.classList.remove('cool');
+      lbl.textContent='雷殛 · 就绪';
+    }
+    requestAnimationFrame(cdTick);
+  }
+  requestAnimationFrame(cdTick);
+
+  var wp=[[78,64],[64,76],[52,64],[58,50],[70,58]],wi=0,pt=$('patrol');
+  var px=78,py=64;
+  function patrol(){
+    var g=wp[wi],dx=g[0]-px,dy=g[1]-py,d=Math.hypot(dx,dy);
+    if(d<.4){wi=(wi+1)%wp.length}else{px+=dx*.012;py+=dy*.012}
+    pt.style.left=px+'%'; pt.style.top=py+'%';
+    requestAnimationFrame(patrol);
+  }
+  requestAnimationFrame(patrol);
+
+  var views=1284391;
+  setInterval(function(){
+    views+=137+Math.floor(Math.random()*806);
+    $('views').textContent=views.toLocaleString('en-US');
+  },1900);
+
+  var tk='SRC 星环冠军联赛 · 常规赛第 7 周 // 解说：远舟 / 栗子 · 当前比分 <b>苍雷 11 : 9 白夜</b> · 第 21 回合 · 为 240Hz 的眼睛设计';
+  $('tk').innerHTML='<span>'+tk+'</span><span>'+tk+'</span>';
+})();
+</script>
+</body>
+</html>

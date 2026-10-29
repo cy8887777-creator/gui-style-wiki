@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深夜面档 · OPEN 24h - 街角霓虹小馆</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍜</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Pacifico&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wall:#17080F;            /* 夜墙暗底 */
+    --pink:#FF2E63;            /* 主灯管 荧光粉红 */
+    --pink-soft:#FF5DA2;       /* 辅助灯色粉 */
+    --teal:#2BE0CE;            /* 对管青（多色霓虹点缀） */
+    --amber:#FFC46B;           /* 暖黄灯珠/价格灯 */
+    --hot:#FFE9F0;             /* 灯芯近白 */
+    --ink:#E3CDD6;             /* 暗处正文 */
+    --ink-dim:#93707D;         /* 次级暗字 */
+    --ink-faint:#6E525D;       /* 最暗小字 */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+    background:var(--wall);
+    color:var(--ink);
+    overflow-x:hidden;
+    position:relative;
+  }
+  ::selection{background:rgba(255,46,99,.4);color:#FFF3F6}
+
+  /* ---------- 夜墙：暗红砖 + 街角环境光 + 暗角 ---------- */
+  .wall{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 480px at 16% 10%, rgba(255,46,99,.055), rgba(255,46,99,0) 65%),
+      radial-gradient(760px 420px at 86% 20%, rgba(43,224,206,.04), rgba(43,224,206,0) 65%),
+      radial-gradient(1100px 700px at 50% 108%, rgba(255,46,99,.05), rgba(255,46,99,0) 60%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.42) 0 2px, rgba(0,0,0,0) 2px 46px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, rgba(0,0,0,0) 2px 112px),
+      #17080F;
+  }
+  .wall::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(125% 95% at 50% 28%, rgba(0,0,0,0) 52%, rgba(5,2,4,.78) 100%);
+  }
+  main,header,footer{position:relative;z-index:1}
+
+  /* ---------- 顶部灯牌导航 ---------- */
+  .topbar{
+    position:absolute;top:0;left:0;right:0;z-index:6;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:24px 52px;
+  }
+  .brand{
+    font-family:'Ma Shan Zheng','Kaiti SC','STKaiti',cursive;
+    font-size:27px;letter-spacing:.08em;color:#FFD9E6;
+    text-shadow:0 0 6px rgba(255,46,99,.9),0 0 18px rgba(255,46,99,.55),0 0 40px rgba(255,46,99,.3);
+    text-decoration:none;
+  }
+  .topnav{display:flex;align-items:center;gap:14px}
+  .topnav a{
+    font-size:13px;letter-spacing:.14em;text-decoration:none;
+    color:#E9B9C9;padding:7px 18px;border-radius:999px;
+    border:1.5px solid rgba(255,93,162,.45);
+    text-shadow:0 0 8px rgba(255,93,162,.4);
+    transition:box-shadow .25s,border-color .25s,color .25s;
+  }
+  .topnav a:hover{
+    color:#FFE9F0;border-color:rgba(255,93,162,.9);
+    box-shadow:0 0 14px rgba(255,46,99,.45),inset 0 0 10px rgba(255,46,99,.25);
+  }
+  .live-dot{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.18em;color:#9FE9E0;
+  }
+  .live-dot i{
+    width:8px;height:8px;border-radius:50%;background:#2BE0CE;
+    box-shadow:0 0 8px rgba(43,224,206,.9),0 0 18px rgba(43,224,206,.5);
+    animation:dotPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes dotPulse{50%{opacity:.45}}
+
+  /* ---------- HERO：主招牌 ---------- */
+  .hero{
+    position:relative;
+    min-height:96vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:130px 40px 150px;
+  }
+  /* 顶部垂落的电线与灯珠 */
+  .wires{position:absolute;top:0;left:0;width:100%;height:150px;pointer-events:none}
+  .wires path{fill:none;stroke:#241019;stroke-width:2.5;stroke-linecap:round}
+  .wires .bulbGlow{opacity:.5}
+  .wires .bulbCore{fill:#FFDFAE}
+  .wires .bulbHalo{fill:rgba(255,196,107,.22)}
+
+  .sign-frame{
+    position:relative;
+    border:3px solid rgba(255,46,99,.85);
+    border-radius:32px;
+    background:
+      radial-gradient(62% 82% at 50% 26%, rgba(255,46,99,.075), rgba(255,46,99,0) 72%),
+      rgba(12,5,9,.42);
+    box-shadow:
+      inset 0 0 18px rgba(255,46,99,.32),
+      inset 0 0 64px rgba(255,46,99,.10),
+      0 0 26px rgba(255,46,99,.36),
+      0 0 96px rgba(255,46,99,.16);
+    padding:66px 92px 60px;
+    text-align:center;
+    max-width:1060px;
+  }
+  /* 墙面固定瓷瓶支架 */
+  .stand{position:absolute;width:11px;height:11px;z-index:3}
+  .stand::before{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:#2A141C;
+    box-shadow:0 1px 2px rgba(0,0,0,.65),inset 0 0 0 2px rgba(255,255,255,.05);
+  }
+  .stand::after{
+    content:"";position:absolute;left:2.5px;top:2.5px;width:6px;height:6px;border-radius:50%;
+    background:linear-gradient(#F4EEF0,#B9AEB4);
+  }
+  .stand.tl{top:-6px;left:34px}.stand.tr{top:-6px;right:34px}
+  .stand.bl{bottom:-6px;left:34px}.stand.br{bottom:-6px;right:34px}
+  .stand.ml{top:46%;left:-6px}.stand.mr{top:46%;right:-6px}
+  .stand.tm{top:-6px;left:50%;margin-left:-6px}.stand.bm{bottom:-6px;left:50%;margin-left:-6px}
+
+  /* 弯管面碗小图标（玻璃管弯曲示范） */
+  .bowl-neon{display:block;margin:0 auto 26px;width:118px;height:86px}
+  .bowl-neon path{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+  .bowl-neon .steam{stroke:#2BE0CE;filter:drop-shadow(0 0 4px rgba(43,224,206,.9)) drop-shadow(0 0 12px rgba(43,224,206,.5))}
+  .bowl-neon .body{stroke:#FF2E63;filter:drop-shadow(0 0 5px rgba(255,46,99,.95)) drop-shadow(0 0 16px rgba(255,46,99,.55))}
+  .bowl-neon .noodle{stroke:#FF5DA2;filter:drop-shadow(0 0 4px rgba(255,93,162,.9)) drop-shadow(0 0 10px rgba(255,93,162,.5))}
+
+  /* 主招牌灯管字 */
+  .sign{
+    display:flex;justify-content:center;gap:.055em;
+    font-family:'Ma Shan Zheng','Kaiti SC','STKaiti',cursive;
+    font-size:158px;line-height:1.08;
+    user-select:none;
+  }
+  .zi{
+    position:relative;display:inline-block;
+    color:var(--hot);
+    text-shadow:
+      0 0 1px rgba(255,255,255,.55),
+      0 0 10px rgba(255,46,99,.9),
+      0 0 24px rgba(255,46,99,.62),
+      0 0 52px rgba(255,46,99,.42),
+      0 0 100px rgba(255,46,99,.28),
+      0 0 170px rgba(255,46,99,.16);
+    animation:breathe 6.5s ease-in-out infinite;
+  }
+  @keyframes breathe{50%{filter:brightness(1.14)}}
+
+  /* OPEN 24h 辅助灯管 */
+  .open-line{margin-top:34px}
+  .open-pill{
+    display:inline-block;
+    font-family:'Pacifico','Ma Shan Zheng',cursive;
+    font-size:31px;line-height:1;
+    color:#FFD9E9;letter-spacing:.05em;
+    border:2px solid rgba(255,93,162,.9);
+    border-radius:999px;
+    padding:14px 38px 18px;
+    text-shadow:0 0 6px rgba(255,93,162,.85),0 0 20px rgba(255,93,162,.5),0 0 48px rgba(255,93,162,.28);
+    box-shadow:0 0 16px rgba(255,93,162,.4),0 0 46px rgba(255,93,162,.16),inset 0 0 14px rgba(255,93,162,.24);
+    animation:breathe 5s ease-in-out infinite;
+  }
+
+  .slogan{
+    margin-top:26px;
+    font-size:16px;letter-spacing:.34em;text-indent:.34em;
+    color:#CBA3B0;
+  }
+  .hero-addr{
+    margin-top:14px;
+    font-size:13px;letter-spacing:.12em;
+    color:var(--ink-dim);
+  }
+  .cta-row{margin-top:38px;display:flex;justify-content:center}
+  .btn-neon{
+    display:inline-block;text-decoration:none;
+    font-size:16px;letter-spacing:.2em;text-indent:.2em;
+    color:#FFE9F0;padding:16px 44px;border-radius:999px;
+    border:2px solid rgba(255,46,99,.9);
+    text-shadow:0 0 8px rgba(255,46,99,.8),0 0 22px rgba(255,46,99,.45);
+    box-shadow:0 0 18px rgba(255,46,99,.4),inset 0 0 12px rgba(255,46,99,.22);
+    background:rgba(255,46,99,.05);
+    transition:box-shadow .25s,background .25s,transform .15s;
+  }
+  .btn-neon:hover{
+    background:rgba(255,46,99,.14);
+    box-shadow:0 0 30px rgba(255,46,99,.65),0 0 70px rgba(255,46,99,.3),inset 0 0 18px rgba(255,46,99,.35);
+  }
+  .btn-neon:active{transform:translateY(1px)}
+
+  .scroll-hint{
+    margin-top:56px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.3em;text-indent:.3em;
+    color:var(--ink-faint);text-decoration:none;
+    transition:color .25s;
+  }
+  .scroll-hint:hover{color:#CBA3B0}
+  .scroll-hint i{
+    width:1.5px;height:34px;
+    background:linear-gradient(rgba(255,93,162,.7),rgba(255,93,162,0));
+    animation:drip 2.2s ease-in-out infinite;
+  }
+  @keyframes drip{0%{transform:scaleY(.2);transform-origin:top;opacity:0}35%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+  /* ---------- 地面反光 ---------- */
+  .ground{
+    position:relative;height:190px;overflow:hidden;
+    background:linear-gradient(rgba(23,8,15,0),rgba(9,4,8,.92) 70%);
+  }
+  .mirror{
+    position:absolute;left:0;right:0;top:-24px;
+    display:flex;justify-content:center;
+    transform:scaleY(-1);
+    opacity:.13;filter:blur(6px) brightness(1.25);
+    -webkit-mask-image:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,0) 78%);
+    mask-image:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,0) 78%);
+    font-family:'Ma Shan Zheng','Kaiti SC','STKaiti',cursive;
+    font-size:118px;line-height:1.1;color:#FF2E63;gap:.055em;
+    pointer-events:none;
+  }
+  .ground .ripple{
+    position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg,rgba(10,4,8,.75) 0 5px,rgba(10,4,8,0) 5px 15px);
+  }
+
+  /* ---------- 通用区块 ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 60px}
+  section{padding:96px 0}
+
+  .sec-head{text-align:center;margin-bottom:64px}
+  .sec-title{
+    font-family:'Ma Shan Zheng','Kaiti SC','STKaiti',cursive;
+    font-size:46px;letter-spacing:.1em;color:var(--hot);
+    text-shadow:
+      0 0 1px rgba(255,255,255,.5),
+      0 0 10px rgba(255,46,99,.85),
+      0 0 26px rgba(255,46,99,.55),
+      0 0 60px rgba(255,46,99,.35),
+      0 0 110px rgba(255,46,99,.2);
+    animation:breathe 7s ease-in-out infinite;
+  }
+  .tube-line{
+    position:relative;width:230px;height:4px;margin:26px auto 0;border-radius:999px;
+    background:linear-gradient(90deg,rgba(43,224,206,0),rgba(43,224,206,.9),rgba(43,224,206,0));
+    box-shadow:0 0 12px rgba(43,224,206,.55),0 0 30px rgba(43,224,206,.2);
+  }
+  .tube-line::before,.tube-line::after{
+    content:"";position:absolute;top:-2.5px;width:9px;height:9px;border-radius:50%;
+    background:#2A141C;box-shadow:inset 0 0 0 2px rgba(255,255,255,.05),0 0 8px rgba(43,224,206,.4);
+  }
+  .tube-line::before{left:-4px}.tube-line::after{right:-4px}
+  .sec-sub{margin-top:20px;font-size:13px;letter-spacing:.22em;color:var(--ink-faint)}
+
+  /* ---------- 菜单 ---------- */
+  .menu-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+    column-gap:72px;row-gap:52px;
+  }
+  .dish{position:relative;padding-left:6px}
+  .dish-head{display:flex;align-items:baseline;gap:14px}
+  .dish-name{
+    font-family:'Ma Shan Zheng','Kaiti SC','STKaiti',cursive;
+    font-size:29px;letter-spacing:.06em;white-space:nowrap;
+    color:#FFD9E6;
+    text-shadow:0 0 8px rgba(255,46,99,.75),0 0 22px rgba(255,46,99,.42);
+    transition:text-shadow .3s;
+  }
+  .dish:hover .dish-name{
+    color:#FFE9F0;
+    text-shadow:0 0 10px rgba(255,46,99,1),0 0 30px rgba(255,46,99,.65),0 0 60px rgba(255,46,99,.4);
+  }
+  .top-badge{
+    flex:none;font-size:11.5px;letter-spacing:.14em;
+    color:#BDF6EF;padding:3px 11px;border-radius:999px;
+    border:1.5px solid rgba(43,224,206,.65);
+    text-shadow:0 0 8px rgba(43,224,206,.7);
+    box-shadow:0 0 10px rgba(43,224,206,.28),inset 0 0 6px rgba(43,224,206,.16);
+    transform:translateY(-3px);
+  }
+  .dots{flex:1;border-bottom:2px dotted rgba(255,93,162,.28);transform:translateY(-5px)}
+  .dish-price{
+    flex:none;font-family:'Pacifico',cursive;font-size:25px;
+    color:#FFE7C2;
+    text-shadow:0 0 8px rgba(255,196,107,.75),0 0 26px rgba(255,196,107,.38);
+  }
+  .dish-desc{margin-top:12px;font-size:14.5px;line-height:1.9;color:var(--ink-dim);letter-spacing:.05em}
+
+  .menu-note{
+    margin-top:64px;text-align:center;
+    font-size:13px;letter-spacing:.2em;color:var(--ink-faint);
+  }
+
+  /* ---------- 营业信息 ---------- */
+  .hours-clock{
+    text-align:center;margin-bottom:40px;
+    font-size:13px;letter-spacing:.2em;color:var(--ink-dim);
+  }
+  .hours-clock b{
+    font-family:'Pacifico',cursive;font-weight:400;font-size:19px;color:#FFE7C2;
+    text-shadow:0 0 8px rgba(255,196,107,.7),0 0 22px rgba(255,196,107,.35);
+  }
+  .hours-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+  .cell{
+    position:relative;border-radius:16px;padding:30px 26px 26px;
+    background:rgba(255,46,99,.045);
+    border:1px solid rgba(255,93,162,.16);
+    box-shadow:inset 0 0 24px rgba(255,46,99,.05);
+  }
+  .cell::before{
+    content:"";position:absolute;top:16px;left:26px;width:36px;height:3.5px;border-radius:999px;
+    background:rgba(255,93,162,.85);
+    box-shadow:0 0 9px rgba(255,93,162,.65),0 0 22px rgba(255,93,162,.25);
+  }
+  .cell b{
+    display:block;margin-top:22px;
+    font-size:19px;letter-spacing:.1em;color:#FFD9E6;
+    text-shadow:0 0 10px rgba(255,93,162,.55),0 0 24px rgba(255,93,162,.3);
+  }
+  .cell span{display:block;margin-top:8px;font-size:13px;line-height:1.8;letter-spacing:.06em;color:var(--ink-dim)}
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    padding:70px 0 60px;text-align:center;
+    border-top:1px solid rgba(255,93,162,.12);
+  }
+  .foot-tube{
+    width:170px;height:3px;margin:0 auto 34px;border-radius:999px;
+    background:linear-gradient(90deg,rgba(255,46,99,0),rgba(255,46,99,.8),rgba(255,46,99,0));
+    box-shadow:0 0 10px rgba(255,46,99,.5);
+  }
+  footer p{font-size:13px;letter-spacing:.12em;color:var(--ink-faint);line-height:2}
+  .foot-slogan{
+    margin-top:8px;
+    font-size:15px;letter-spacing:.18em;color:#FFD9E6;
+    text-shadow:0 0 8px rgba(255,46,99,.7),0 0 22px rgba(255,46,99,.4);
+  }
+  .foot-slogan b{font-weight:600}
+
+  /* ---------- 滋滋闪烁：随机某管接触不良 ---------- */
+  .flicker{animation:breathe 6.5s ease-in-out infinite,buzz var(--buzz-dur,3.2s) steps(1,end) infinite}
+  @keyframes buzz{
+    0%{opacity:1}
+    3%{opacity:.35}
+    4%{opacity:1}
+    7%{opacity:.15}
+    8%{opacity:1}
+    9%{opacity:.55}
+    10%{opacity:1}
+    43%{opacity:1}
+    44%{opacity:.25}
+    46%{opacity:1}
+    47%{opacity:.6}
+    48%{opacity:1}
+    79%{opacity:1}
+    80%{opacity:.1}
+    82%{opacity:.9}
+    83%{opacity:.35}
+    84%{opacity:1}
+    100%{opacity:1}
+  }
+  /* 整牌偶发电压跌落 */
+  .dip{animation:dip .9s steps(2,end) 1}
+  @keyframes dip{
+    0%{filter:brightness(1)}
+    30%{filter:brightness(.66)}
+    55%{filter:brightness(.92)}
+    100%{filter:brightness(1)}
+  }
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top">深夜面档</a>
+  <nav class="topnav">
+    <span class="live-dot"><i></i>正在亮灯</span>
+    <a href="#menu">看菜单</a>
+    <a href="#hours">营业信息</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- 主招牌 -->
+  <section class="hero">
+    <svg class="wires" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 6 C 300 40, 520 96, 716 100 C 900 104, 1180 44, 1460 10"/>
+      <path d="M-20 -6 C 340 10, 560 52, 716 58 C 880 64, 1140 16, 1460 -4"/>
+      <g class="bulbGlow">
+        <circle class="bulbHalo" cx="404" cy="66" r="10"/>
+        <circle class="bulbHalo" cx="716" cy="79" r="12"/>
+        <circle class="bulbHalo" cx="1032" cy="58" r="10"/>
+      </g>
+      <circle class="bulbCore" cx="404" cy="66" r="3.2"/>
+      <circle class="bulbCore" cx="716" cy="79" r="3.6"/>
+      <circle class="bulbCore" cx="1032" cy="58" r="3.2"/>
+    </svg>
+
+    <div class="sign-frame" id="signFrame">
+      <span class="stand tl"></span><span class="stand tr"></span>
+      <span class="stand bl"></span><span class="stand br"></span>
+      <span class="stand ml"></span><span class="stand mr"></span>
+      <span class="stand tm"></span><span class="stand bm"></span>
+
+      <svg class="bowl-neon" viewBox="0 0 120 86" aria-hidden="true">
+        <path class="steam" d="M40 36 C 35 27, 44 22, 39 13"/>
+        <path class="steam" d="M60 32 C 55 22, 65 17, 60 6"/>
+        <path class="steam" d="M80 36 C 75 27, 84 22, 79 13"/>
+        <path class="body" d="M22 48 L98 48 A38 38 0 0 1 60 82 A38 38 0 0 1 22 48 Z"/>
+        <path class="noodle" d="M34 40 C 44 32, 52 44, 60 38 C 68 32, 78 44, 86 38"/>
+      </svg>
+
+      <h1 class="sign" aria-label="深夜面档">
+        <span class="zi" data-tube>深</span><span class="zi" data-tube>夜</span><span class="zi" data-tube>面</span><span class="zi" data-tube>档</span>
+      </h1>
+
+      <div class="open-line">
+        <span class="open-pill" data-tube>OPEN 24h</span>
+      </div>
+
+      <p class="slogan">一碗热汤，等每一个晚归的人</p>
+      <p class="hero-addr">北市 · 永安街 47 号（虚构） · 全年无休 · 微信可订座</p>
+
+      <div class="cta-row">
+        <a class="btn-neon" href="#menu">今晚来一碗 · 看菜单</a>
+      </div>
+    </div>
+
+    <a class="scroll-hint" href="#menu">往下滑，看今晚的菜单<i></i></a>
+  </section>
+
+  <!-- 地面反光 -->
+  <div class="ground" aria-hidden="true">
+    <div class="mirror" id="mirrorSign"><span>深</span><span>夜</span><span>面</span><span>档</span></div>
+    <div class="ripple"></div>
+  </div>
+
+  <!-- 菜单 -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title" data-tube>招牌菜单</h2>
+        <div class="tube-line" aria-hidden="true"></div>
+        <p class="sec-sub">六样东西，夜里现做 · 价格均为虚构</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="dish">
+          <div class="dish-head">
+            <span class="dish-name">雪菜黄鱼面</span>
+            <span class="top-badge">镇店</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="dish-price">¥28</span>
+          </div>
+          <p class="dish-desc">小黄鱼现煎，汤头加雪菜与白胡椒，凌晨三点喝一口就醒了一半。</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-head">
+            <span class="dish-name">葱油拌面</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="dish-price">¥14</span>
+          </div>
+          <p class="dish-desc">酱油熬葱，猪油一勺，拌开的那一下香得整条街都知道。</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-head">
+            <span class="dish-name">溏心卤蛋</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="dish-price">¥4</span>
+          </div>
+          <p class="dish-desc">卤水十八小时，咬开还会流心，加面必点。</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-head">
+            <span class="dish-name">深夜云吞</span>
+            <span class="top-badge">人气</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="dish-price">¥18</span>
+          </div>
+          <p class="dish-desc">十个一只手数得过来的大云吞，虾肉弹牙，汤面飘着韭黄。</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-head">
+            <span class="dish-name">冰镇酸梅汤</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="dish-price">¥6</span>
+          </div>
+          <p class="dish-desc">乌梅桂花冰糖，解辣解腻，老板娘说这是「熄灯前最后一口甜」。</p>
+        </article>
+
+        <article class="dish">
+          <div class="dish-head">
+            <span class="dish-name">宵夜拼盘</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="dish-price">¥22</span>
+          </div>
+          <p class="dish-desc">卤豆干、炸花生、凉拌木耳，适合两三个朋友分着吃慢慢聊。</p>
+        </article>
+      </div>
+
+      <p class="menu-note">加面 +3 元 · 辣度免费选 · 深夜云吞每晚限量三十份</p>
+    </div>
+  </section>
+
+  <!-- 营业信息 -->
+  <section id="hours">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">营业信息</h2>
+        <div class="tube-line" aria-hidden="true"></div>
+      </div>
+      <p class="hours-clock">本店时钟 <b id="clock">--:--</b> · 我们一直亮着</p>
+
+      <div class="hours-grid">
+        <div class="cell">
+          <b>全年无休</b>
+          <span>24 HOURS · 365 DAYS</span>
+        </div>
+        <div class="cell">
+          <b>堂食 / 外带</b>
+          <span>00:00 后只留三张桌</span>
+        </div>
+        <div class="cell">
+          <b>微信订座</b>
+          <span>YEMIANDANG-47（虚构）</span>
+        </div>
+        <div class="cell">
+          <b>雨夜配送</b>
+          <span>3 公里内 · 收 2 元雨费</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-tube" aria-hidden="true"></div>
+  <p>© 深夜面档 · 北市永安街 47 号（虚构店铺演示） · 霓虹修管师傅每周三上门</p>
+  <p class="foot-slogan"><b>本档口不出售白昼</b> · OPEN 24h</p>
+</footer>
+
+<script>
+  // 滋滋闪烁：随机某管接触不良（首管固定「面」，之后随机轮换）
+  (function(){
+    var tubes = Array.prototype.slice.call(document.querySelectorAll('[data-tube]'));
+    var current = null;
+    function spark(first){
+      if (current) current.classList.remove('flicker');
+      var pool = tubes.filter(function(t){ return t !== current; });
+      current = first ? tubes[2] : pool[Math.floor(Math.random() * pool.length)];
+      current.style.setProperty('--buzz-dur', (2.4 + Math.random() * 2.2).toFixed(2) + 's');
+      current.classList.add('flicker');
+      setTimeout(function(){ spark(false); }, 5200 + Math.random() * 4600);
+    }
+    setTimeout(function(){ spark(true); }, 1600);
+  })();
+
+  // 整牌偶发电压跌落
+  (function(){
+    var frame = document.getElementById('signFrame');
+    function dip(){
+      frame.classList.add('dip');
+      setTimeout(function(){ frame.classList.remove('dip'); }, 950);
+      setTimeout(dip, 12000 + Math.random() * 9000);
+    }
+    setTimeout(dip, 9000);
+  })();
+
+  // 地面反光：镜像主招牌字
+  (function(){
+    var mirror = document.getElementById('mirrorSign');
+    var zi = document.querySelectorAll('.sign .zi');
+    if (zi.length) mirror.innerHTML = Array.prototype.map.call(zi, function(z){ return '<span>' + z.textContent + '</span>'; }).join('');
+  })();
+
+  // 本店时钟
+  (function(){
+    var el = document.getElementById('clock');
+    function tick(){
+      var d = new Date();
+      el.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    }
+    tick();
+    setInterval(tick, 15000);
+  })();
+</script>
+</body>
+</html>
