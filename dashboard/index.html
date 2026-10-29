@@ -528,7 +528,33 @@ body.sheet-open,html.sheet-open{overflow:hidden}
 </div></footer>
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=20261029"></script>
+<script src="manifest.js"></script>
+<script>
+/* L2 data layer: manifest always; ondemand fetch (https) or bundle (file://) */
+window.DSW_MODE = (location.protocol === 'file:') ? 'full' : 'ondemand';
+window.DSW_CARD_CACHE = {};
+window.DSW_BUNDLE_READY = (window.DSW_MODE === 'full')
+  ? new Promise(function(res){
+      const s = document.createElement('script');
+      s.src = 'data.bundle.js';
+      s.onload = function(){ res(window.DSW_BUNDLE || {}); };
+      s.onerror = function(){ res({}); };
+      document.head.appendChild(s);
+    })
+  : Promise.resolve({});
+async function getCardFull(id){
+  if (window.DSW_MODE === 'full'){
+    const b = await window.DSW_BUNDLE_READY;
+    return b[id] || (window.DSW_DATA.styles.find(function(x){return x.id===id;}) || null);
+  }
+  if (window.DSW_CARD_CACHE[id]) return window.DSW_CARD_CACHE[id];
+  const r = await fetch('cards/' + id + '/card.json');
+  const j = await r.json();
+  j.id = id;
+  window.DSW_CARD_CACHE[id] = j;
+  return j;
+}
+</script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1492,8 +1518,8 @@ function refsPaneHTML(s){
     <div class="gui-h2">参考图片</div>${casesHTML}
     <div class="gui-h2">参考文献</div>${refsHTML}`;
 }
-function openCard(id,tab){
-  const s=byId[id];if(!s)return;
+async function openCard(id,tab){
+  let s = (window.DSW_MODE==="full") ? (byId[id]||null) : await getCardFull(id);if(!s && byId[id])s=byId[id];if(!s)return;
   curId=id;
   const f=FAM[s.family]||{};
   const badge=s.source==="ref"?'<span class="badge ref">ref · 官方规范</span>':s.source==="known"?'<span class="badge known">待核验</span>':"";
