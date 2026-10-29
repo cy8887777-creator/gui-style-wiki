@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>荒原号 MRV-K7 // 舰务终端 · CRT 战术屏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CRT 战术屏 · 移动端 390 基准（流式重排，非缩放）
+   熄屏黑 #0E0B02 · 琥珀磷光单色 #FFB23E · 坏消息也用单色说
+   ============================================================ */
+:root{
+  --bg:#0E0B02;
+  --bez:#050301;
+  --ph:#FFB23E;
+  --ph-hi:#FFDFA4;
+  --ph-70:rgba(255,178,62,.70);
+  --ph-55:rgba(255,178,62,.55);
+  --ph-34:rgba(255,178,62,.34);
+  --ph-16:rgba(255,178,62,.16);
+  --ph-08:rgba(255,178,62,.08);
+  --ink:#150E03;
+  --ft:'VT323','Courier New',monospace;
+  --fm:'Courier New','SimSun',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bez)}
+body{font-family:var(--fm);color:var(--ph);font-size:12.5px;line-height:1.65;padding:6px;max-width:390px;margin:0 auto}
+::selection{background:var(--ph);color:var(--ink)}
+
+#crt{
+  position:relative;overflow:hidden;width:100%;
+  background:var(--bg);
+  border:1px solid var(--ph-16);border-radius:10px;
+  box-shadow:inset 0 0 80px rgba(0,0,0,.78),0 0 30px rgba(255,178,62,.05);
+}
+#screen{
+  position:relative;z-index:2;padding:14px 14px 10px;
+  background-image:
+    linear-gradient(var(--ph-08) 1px,transparent 1px),
+    linear-gradient(90deg,var(--ph-08) 1px,transparent 1px);
+  background-size:36px 36px;
+  animation:flick 7s steps(1) infinite,jit 11s steps(1) infinite;
+}
+.fx{position:absolute;inset:0;z-index:5;pointer-events:none}
+.fx-scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.fx-band{overflow:hidden}
+.fx-band i{
+  position:absolute;left:0;right:0;height:110px;
+  background:linear-gradient(180deg,transparent,rgba(255,178,62,.05) 50%,transparent);
+  animation:roll 7.5s linear infinite;
+}
+.fx-vig{
+  background:radial-gradient(ellipse 125% 108% at 50% 46%,transparent 56%,rgba(3,2,0,.64) 100%);
+  box-shadow:inset 0 0 44px rgba(3,2,0,.55);
+}
+
+/* 顶栏：竖排 */
+header{border-bottom:1px dashed var(--ph-34);padding-bottom:10px;margin-bottom:12px}
+.ship h1{
+  font-family:var(--ft);font-weight:400;font-size:24px;line-height:1.1;
+  letter-spacing:.04em;color:var(--ph);text-shadow:0 0 10px var(--ph-34);
+}
+.ship .sub{font-size:11px;color:var(--ph-55);letter-spacing:.14em;margin-top:3px}
+.hud{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:9px;flex-wrap:wrap}
+.link{font-size:11px;color:var(--ph-70);letter-spacing:.1em}
+.pip{
+  display:inline-block;width:7px;height:7px;background:var(--ph);margin-right:6px;
+  box-shadow:0 0 7px var(--ph-55);animation:hblink 1.6s steps(1) infinite;
+}
+.clock{
+  font-family:var(--ft);font-size:26px;line-height:1;color:var(--ph-hi);
+  text-shadow:0 0 10px var(--ph-55);
+}
+.clock small{font-size:13px;color:var(--ph-55)}
+.sday{font-size:10.5px;color:var(--ph-55);letter-spacing:.24em;margin-top:3px}
+
+main{display:flex;flex-direction:column;gap:12px}
+
+/* 面板：四角括号框 */
+.panel{
+  position:relative;border:1px solid var(--ph-16);
+  padding:12px 12px 13px;background:rgba(14,11,2,.42);
+  background-image:
+    linear-gradient(var(--ph-55),var(--ph-55)),linear-gradient(var(--ph-55),var(--ph-55)),
+    linear-gradient(var(--ph-55),var(--ph-55)),linear-gradient(var(--ph-55),var(--ph-55)),
+    linear-gradient(var(--ph-55),var(--ph-55)),linear-gradient(var(--ph-55),var(--ph-55)),
+    linear-gradient(var(--ph-55),var(--ph-55)),linear-gradient(var(--ph-55),var(--ph-55));
+  background-repeat:no-repeat;
+  background-size:14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px;
+  background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;
+  background-origin:border-box;
+  animation:appear .5s steps(4) both;
+}
+main .panel:nth-child(2){animation-delay:.1s}
+main .panel:nth-child(3){animation-delay:.18s}
+main .panel:nth-child(4){animation-delay:.26s}
+h2{
+  font-size:11.5px;font-weight:400;color:var(--ph-70);
+  letter-spacing:.22em;text-transform:uppercase;
+  border-bottom:1px dashed var(--ph-16);
+  padding-bottom:7px;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+h2::before{content:"";width:6px;height:6px;background:var(--ph);box-shadow:0 0 6px var(--ph-55)}
+h2 em{font-style:normal;color:var(--ph-55)}
+
+/* 战术图 */
+svg.map{width:100%;height:auto;display:block}
+svg .tag{font-family:var(--ft);font-size:16px;fill:var(--ph-70);letter-spacing:1px}
+svg .lbl{font-family:var(--fm);font-size:12px;fill:var(--ph-55)}
+svg .lblhi{font-family:var(--fm);font-size:12px;fill:var(--ph)}
+svg .ax{font-family:var(--ft);font-size:13px;fill:var(--ph-34)}
+svg .tgt{font-family:var(--ft);font-size:17px;fill:var(--ph-hi);letter-spacing:1px;animation:hblink 1.7s steps(1) infinite}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.15s ease-out .45s forwards}
+.sector{opacity:0;animation:appear .5s steps(4) .15s forwards}
+.sector.d2{animation-delay:.35s}
+.sector.d3{animation-delay:.55s}
+.blip{animation:hblink 1.1s steps(1) infinite}
+.mapnote{margin-top:8px;font-size:11px;color:var(--ph-55);letter-spacing:.06em}
+.mapnote b{color:var(--ph);font-weight:400}
+
+/* 读数 */
+.row{padding:7px 0 8px;border-bottom:1px dashed var(--ph-08)}
+.row:last-child{border-bottom:0;padding-bottom:1px}
+.row .top{display:flex;justify-content:space-between;align-items:baseline}
+.row .top span{color:var(--ph-55);letter-spacing:.08em;font-size:12px}
+.row .top b{
+  font-family:var(--ft);font-weight:400;font-size:24px;line-height:1;
+  color:var(--ph);text-shadow:0 0 9px var(--ph-34);
+}
+.row .top b .up{font-size:16px;margin-left:3px}
+.bar{display:flex;gap:3px;margin-top:5px}
+.bar i{flex:1;height:7px;background:var(--ph-16)}
+.bar i.on{background:var(--ph);box-shadow:0 0 4px var(--ph-34)}
+.warn-row .top b{color:var(--ph-hi);animation:hblink 1.3s steps(1) infinite}
+.warn-row .bar i.on{animation:hblink 1.3s steps(1) infinite}
+
+/* 机组 */
+.crew .row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--ph-08);font-size:12px}
+.crew .row:last-child{border-bottom:0}
+.crew .nm b{font-weight:400;color:var(--ph)}
+.crew .nm span{color:var(--ph-55)}
+.crew .st{color:var(--ph-55);white-space:nowrap}
+.dot{
+  display:inline-block;width:7px;height:7px;background:var(--ph);margin-right:7px;
+  box-shadow:0 0 6px var(--ph-34);animation:pulse 2.6s ease-in-out infinite;
+}
+.dot.off{background:var(--ph-34);box-shadow:none;animation:none}
+
+/* 事件记录 */
+.log p{padding:4px 0;border-bottom:1px dashed var(--ph-08);letter-spacing:.03em;min-height:1.65em}
+.log p:last-of-type{border-bottom:0}
+.log p.warn{
+  background:var(--ph);color:var(--ink);
+  padding:4px 7px;margin-top:7px;border-bottom:0;font-weight:700;
+  animation:wblink 1.15s steps(1) infinite;
+}
+.cur{display:inline-block;width:8px;height:14px;background:var(--ph);vertical-align:-2px;margin-left:5px;animation:hblink .9s steps(1) infinite}
+
+/* 底栏：竖排 */
+footer{
+  border-top:1px dashed var(--ph-34);margin-top:12px;padding-top:9px;
+  display:flex;flex-direction:column;gap:2px;
+  font-size:10.5px;color:var(--ph-55);letter-spacing:.12em;
+}
+
+@keyframes flick{0%,100%{opacity:1}91%{opacity:1}92%{opacity:.84}93%{opacity:1}96.5%{opacity:.92}97%{opacity:1}}
+@keyframes jit{0%,96.8%,100%{transform:translate(0,0)}97.2%{transform:translate(-1px,.5px)}97.8%{transform:translate(1px,-.5px)}98.2%{transform:translate(0,0)}}
+@keyframes roll{0%{top:-110px}100%{top:100%}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@keyframes hblink{0%,55%{opacity:1}56%,100%{opacity:.14}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes wblink{0%,58%{background:var(--ph);color:var(--ink)}59%,100%{background:var(--ph-16);color:var(--ph)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important}
+  .draw{stroke-dashoffset:0}.sector{opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="crt">
+  <div id="screen">
+
+    <header>
+      <div class="ship">
+        <h1>「荒原号」MRV-K7</h1>
+        <div class="sub">深空矿业联合 WY-774 · 舰务终端 // SECTOR 7 巡航段</div>
+      </div>
+      <div class="hud">
+        <div class="clock"><span id="ck">04:41:22</span> <small>舰时</small></div>
+        <div class="link"><span class="pip"></span>MU/TH/UR-6000 · 权限 B</div>
+      </div>
+      <div class="sday">星历 79.214 // 航速 0.14C</div>
+    </header>
+
+    <main>
+      <!-- 扇区扫描 -->
+      <section class="panel">
+        <h2>扇区扫描 <em>// SECTOR SWEEP</em></h2>
+        <svg class="map" viewBox="0 0 640 430" role="img" aria-label="第七扇区战术图">
+          <defs>
+            <pattern id="gp" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M32 0H0V32" fill="none" stroke="rgba(255,178,62,.09)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="640" height="430" fill="url(#gp)"/>
+          <rect x="8" y="8" width="624" height="414" fill="none" stroke="rgba(255,178,62,.16)" stroke-width="1" stroke-dasharray="4 5"/>
+          <text class="ax" x="64" y="24">05</text><text class="ax" x="192" y="24">10</text>
+          <text class="ax" x="320" y="24">15</text><text class="ax" x="448" y="24">20</text>
+          <text class="ax" x="576" y="24">25</text>
+          <text class="ax" x="14" y="100">05</text><text class="ax" x="14" y="228">10</text>
+          <text class="ax" x="14" y="356">15</text>
+          <g transform="translate(606 52)">
+            <polygon points="0,-12 5,0 0,-3 -5,0" fill="rgba(255,178,62,.55)"/>
+            <text class="ax" x="-4" y="14">N</text>
+          </g>
+          <g class="sector">
+            <rect x="48" y="56" width="296" height="224" fill="none" stroke="rgba(255,178,62,.55)" stroke-width="1.4" stroke-dasharray="7 6"/>
+            <text class="tag" x="52" y="46">SECTOR 7 // 已测绘</text>
+          </g>
+          <g class="sector d2">
+            <rect x="384" y="40" width="216" height="188" fill="none" stroke="rgba(255,178,62,.30)" stroke-width="1.2" stroke-dasharray="5 7"/>
+            <text class="lbl" x="388" y="32">SECTOR 8 // 未测绘</text>
+          </g>
+          <g class="sector d3">
+            <path d="M462 278 L606 258 L598 392 L448 390 Z" fill="none" stroke="rgba(255,178,62,.30)" stroke-width="1.2" stroke-dasharray="3 6"/>
+            <text class="lbl" x="466" y="410">碎片区 K-9 // 避让</text>
+          </g>
+          <g transform="translate(150 332)">
+            <g>
+              <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="9s" repeatCount="indefinite"/>
+              <line x1="0" y1="0" x2="0" y2="-196" stroke="rgba(255,178,62,.22)" stroke-width="1.4"/>
+              <line x1="0" y1="0" x2="-34" y2="-40" stroke="rgba(255,178,62,.08)" stroke-width="1"/>
+            </g>
+          </g>
+          <path class="draw" pathLength="1" d="M150 332 L252 262 L330 192 L424 138"
+                fill="none" stroke="#FFDFA4" stroke-width="2"
+                style="filter:drop-shadow(0 0 4px rgba(255,178,62,.6))"/>
+          <g class="sector d3" stroke="rgba(255,178,62,.55)" stroke-width="1.2">
+            <path d="M246 262 H258 M252 256 V268"/>
+            <path d="M324 192 H336 M330 186 V198"/>
+          </g>
+          <g class="sector d2">
+            <g transform="translate(150 332) rotate(-31)">
+              <path d="M-11 9 L0 -9 L11 9" fill="none" stroke="#FFB23E" stroke-width="2.2" stroke-linecap="square"/>
+            </g>
+            <text class="lblhi" x="112" y="366">本舰 MRV-K7</text>
+          </g>
+          <g class="sector d3">
+            <circle class="blip" cx="196" cy="150" r="2.4" fill="rgba(255,178,62,.55)"/>
+            <text class="lbl" x="208" y="154">陨石 M-31</text>
+            <circle cx="356" cy="306" r="2.4" fill="rgba(255,178,62,.40)"/>
+            <text class="lbl" x="368" y="310">浮标 F-12</text>
+            <circle class="blip" cx="540" cy="322" r="2.4" fill="rgba(255,178,62,.55)" style="animation-duration:2.2s"/>
+            <text class="lbl" x="470" y="316">信标 B-77 // 静默</text>
+          </g>
+          <g class="sector d3">
+            <circle cx="424" cy="138" r="5" fill="none" stroke="rgba(255,178,62,.55)" stroke-width="1">
+              <animate attributeName="r" from="5" to="26" dur="1.8s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" from=".8" to="0" dur="1.8s" repeatCount="indefinite"/>
+            </circle>
+            <circle class="blip" cx="424" cy="138" r="4.6" fill="#FFDFA4" style="filter:drop-shadow(0 0 6px rgba(255,178,62,.8))"/>
+            <g stroke="rgba(255,178,62,.75)" stroke-width="1.6" fill="none">
+              <path d="M406 124 V118 H412 M436 118 H442 V124 M442 152 V158 H436 M412 158 H406 V152"/>
+            </g>
+            <text class="tgt" x="452" y="126">SIG-1121 // TGT LOCK</text>
+          </g>
+          <g class="sector d3" stroke="rgba(255,178,62,.45)" stroke-width="1.2">
+            <path d="M48 414 H148 M48 409 V419 M148 409 V419"/>
+            <text class="ax" x="76" y="406">0.5 光秒</text>
+          </g>
+        </svg>
+        <p class="mapnote">推荐航线已描画 · 锁定框为信标 <b>SIG-1121</b> · 航速 <b>0.14C</b></p>
+      </section>
+
+      <!-- 系统读数 -->
+      <section class="panel">
+        <h2>系统读数 <em>// READOUT</em></h2>
+        <div class="row" data-k="o2" data-min="93" data-max="95">
+          <div class="top"><span>氧储备 // O2</span><b data-v="94">94%</b></div>
+          <div class="bar"></div>
+        </div>
+        <div class="row" data-k="hull" data-min="71" data-max="71">
+          <div class="top"><span>船体完整 // HULL</span><b data-v="71">71%</b></div>
+          <div class="bar"></div>
+        </div>
+        <div class="row" data-k="pwr" data-min="61" data-max="63">
+          <div class="top"><span>反应堆输出 // PWR</span><b data-v="62">62%</b></div>
+          <div class="bar"></div>
+        </div>
+        <div class="row" data-k="cargo" data-min="62" data-max="62">
+          <div class="top"><span>货舱载重 // CARGO</span><b>12,400 T</b></div>
+          <div class="bar"></div>
+        </div>
+        <div class="row warn-row" data-k="stress" data-min="26" data-max="29">
+          <div class="top"><span>船体应力 // STRESS</span><b data-v="26">26%<span class="up">↑</span></b></div>
+          <div class="bar"></div>
+        </div>
+      </section>
+
+      <!-- 机组状态 -->
+      <section class="panel crew">
+        <h2>机组状态 <em>// CREW</em></h2>
+        <div class="row"><span class="nm"><span class="dot"></span><b>拉赫玛·奥凯洛</b> <span>// 轮机长</span></span><span class="st">反应堆舱 · 值班</span></div>
+        <div class="row"><span class="nm"><span class="dot"></span><b>德莫斯·杨</b> <span>// 信号员</span></span><span class="st">通讯舱 · 值班</span></div>
+        <div class="row"><span class="nm"><span class="dot"></span><b>塞缪尔·拉姆齐</b> <span>// 货运主管</span></span><span class="st">货舱 · 值班</span></div>
+        <div class="row"><span class="nm"><span class="dot off"></span><b>凯·文斯</b> <span>// 船长</span></span><span class="st">桥舱 · 休眠</span></div>
+        <div class="row"><span class="nm"><span class="dot off"></span><b>伊莲·施特劳斯</b> <span>// 医疗官</span></span><span class="st">医疗舱 · 休眠</span></div>
+      </section>
+
+      <!-- 事件记录 -->
+      <section class="panel log">
+        <h2>事件记录 <em>// EVENT LOG</em></h2>
+        <div id="logbox">
+          <p>&gt; 04:37 拦截未知信标 SIG-1121 · 坐标 SECTOR 7 …… 接近许可申请已提交</p>
+          <p>&gt; 04:39 MU/TH/UR-6000 回复：准许接近 · 与目标保持 0.5 光秒以上距离</p>
+          <p class="warn">!! 警告：信标在循环播放本舰船员语音 · 建议武器保持在线</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>TERMINAL OS 2.79 // 本终端仅限船员权限访问</span>
+      <span>违规接入者移交舰载仲裁单元</span>
+    </footer>
+  </div>
+
+  <div class="fx fx-scan"></div>
+  <div class="fx fx-band"><i></i></div>
+  <div class="fx fx-vig"></div>
+</div>
+
+<script>
+(function(){
+  var t=4*3600+41*60+22, ck=document.getElementById('ck');
+  setInterval(function(){
+    t=(t+1)%86400;
+    var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+    ck.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  },1000);
+
+  var bars=document.querySelectorAll('.row[data-k]');
+  bars.forEach(function(row){
+    var bar=row.querySelector('.bar'),val=row.querySelector('b[data-v]');
+    var cells=[];
+    for(var i=0;i<10;i++){var c=document.createElement('i');bar.appendChild(c);cells.push(c);}
+    row._paint=function(v){
+      var on=Math.round(v/10);
+      cells.forEach(function(c,i){c.className=i<on?'on':'';});
+      if(val){
+        val.setAttribute('data-v',v);
+        if(row.classList.contains('warn-row'))val.innerHTML=v+'%<span class="up">↑</span>';
+        else val.textContent=v+'%';
+      }
+    };
+    row._paint(parseInt(val?val.getAttribute('data-v'):row.getAttribute('data-min'),10));
+  });
+  setInterval(function(){
+    bars.forEach(function(row){
+      var val=row.querySelector('b[data-v]');if(!val)return;
+      var min=+row.getAttribute('data-min'),max=+row.getAttribute('data-max');
+      var cur=parseInt(val.getAttribute('data-v'),10);
+      var nxt=cur+(Math.random()<.5?-1:1);
+      nxt=Math.max(min,Math.min(max,nxt));
+      row._paint(nxt);
+    });
+  },3500);
+
+  var box=document.getElementById('logbox');
+  var lines=[
+    {t:'> 04:37 拦截未知信标 SIG-1121 · 坐标 SECTOR 7 …… 接近许可申请已提交',c:''},
+    {t:'> 04:39 MU/TH/UR-6000 回复：准许接近 · 与目标保持 0.5 光秒以上距离',c:''},
+    {t:'!! 警告：信标在循环播放本舰船员语音 · 建议武器保持在线',c:'warn'}
+  ];
+  try{
+    box.innerHTML='';
+    var li=0;
+    function typeLine(){
+      if(li>=lines.length){
+        var cur=document.createElement('span');cur.className='cur';box.appendChild(cur);return;
+      }
+      var p=document.createElement('p');if(lines[li].c)p.className=lines[li].c;
+      if(lines[li].c==='warn'){p.textContent=lines[li].t;box.appendChild(p);li++;setTimeout(typeLine,420);return;}
+      box.appendChild(p);
+      var s=lines[li].t,i=0;
+      (function tick(){
+        p.textContent=s.slice(0,++i);
+        if(i<s.length)setTimeout(tick,14);
+        else{li++;setTimeout(typeLine,340);}
+      })();
+    }
+    setTimeout(typeLine,1200);
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
