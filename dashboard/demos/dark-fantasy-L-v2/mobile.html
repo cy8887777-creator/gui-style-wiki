@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>烬火 EMBERFALL · 12 年单一麦芽威士忌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tomb:#141210;
+  --pit:#0D0B09;
+  --stone:#8A7A5C;
+  --stone-dim:#655941;
+  --stone-bright:#A6946E;
+  --gold:#C9A85C;
+  --gold-bright:#E3C88B;
+  --ember:#E8A13D;
+  --ember-deep:#B96A22;
+  --blood:#8C3226;
+  --ink:#D8CCB4;
+  --ink-dim:#9A8C6E;
+  --f-inscription:"Cinzel","Noto Serif SC",serif;
+  --f-cn:"Noto Serif SC",serif;
+  --f-italic:"Cormorant Garamond","Noto Serif SC",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--tomb);
+  color:var(--ink);
+  font-family:var(--f-cn);
+  font-size:15px;
+  line-height:1.9;
+  overflow-x:hidden;
+  min-width:0;
+}
+::selection{background:rgba(232,161,61,.28);color:#F5EAD0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+main{position:relative;z-index:10;width:100%;max-width:560px;margin:0 auto}
+
+/* 墓尘 / 石纹 */
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.55'/></svg>");}
+/* 细石柱线 */
+.rail{position:fixed;top:0;bottom:0;width:10px;z-index:40;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0 3px,rgba(138,122,92,.1) 3px 4px,rgba(0,0,0,0) 4px 8px),linear-gradient(90deg,#0B0A08,#1D1812)}
+.rail-l{left:0;border-right:1px solid rgba(138,122,92,.3)}
+.rail-r{right:0;border-left:1px solid rgba(138,122,92,.3)}
+
+/* 石梁导航 + 墓门抽屉 */
+.lintel{position:fixed;top:0;left:0;right:0;z-index:90;height:58px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+  background:linear-gradient(180deg,#1A1510 0%,#141009 70%,#0E0B08 100%);
+  border-bottom:1px solid rgba(138,122,92,.42);
+  box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 -4px 10px rgba(0,0,0,.5)}
+.lintel.scrolled{box-shadow:0 14px 32px rgba(0,0,0,.7),0 0 0 1px rgba(232,161,61,.08),inset 0 -4px 10px rgba(0,0,0,.5)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:31px}
+.brand-cn{font-weight:900;font-size:18px;letter-spacing:.4em;color:var(--ink);
+  text-shadow:0 1px 0 rgba(0,0,0,.9),0 -1px 0 rgba(216,204,180,.14)}
+.menu-btn{width:44px;height:40px;border:1px solid rgba(138,122,92,.5);background:#171209;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.menu-btn span{display:block;width:20px;height:1.5px;background:var(--stone-bright);
+  box-shadow:0 1px 0 rgba(0,0,0,.8);transition:transform .45s,opacity .45s}
+.menu-btn.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.drawer{position:fixed;top:58px;left:0;right:0;z-index:85;padding:10px 26px 26px;
+  background:linear-gradient(180deg,#1B1610 0%,#110D08 100%);
+  border-bottom:1px solid rgba(201,168,92,.4);
+  box-shadow:0 26px 46px rgba(0,0,0,.65),inset 0 6px 18px rgba(0,0,0,.5);
+  transform:translateY(-14px);opacity:0;pointer-events:none;
+  transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.drawer.open{transform:none;opacity:1;pointer-events:auto}
+.drawer a{display:block;padding:15px 4px;text-align:center;font-size:15px;letter-spacing:.44em;text-indent:.44em;
+  color:var(--ink-dim);border-bottom:1px solid rgba(138,122,92,.16);
+  text-shadow:0 1px 0 rgba(0,0,0,.85);transition:color .5s}
+.drawer a:hover{color:var(--ember)}
+.drawer a i{display:block;font-style:normal;font-family:var(--f-inscription);font-size:9px;letter-spacing:.34em;color:var(--stone-dim);padding-top:3px}
+.drawer .drawer-note{margin-top:18px;text-align:center;font-family:var(--f-italic);font-style:italic;
+  font-size:12px;letter-spacing:.22em;color:var(--stone-dim)}
+
+/* 通用刻印标题 */
+.sec-head{text-align:center;padding:0 20px}
+.sec-eng{font-family:var(--f-inscription);font-size:11px;letter-spacing:.5em;text-indent:.5em;color:var(--ember-deep);margin-bottom:12px}
+.sec-cn{font-size:27px;font-weight:900;letter-spacing:.5em;text-indent:.5em;color:var(--ink);
+  text-shadow:0 2px 0 rgba(0,0,0,.9),0 -1px 0 rgba(216,204,180,.12)}
+.sec-rule{display:flex;justify-content:center;margin-top:16px}
+.sec-rule svg{width:170px;height:14px;opacity:.85}
+section{position:relative;padding:76px 22px}
+
+/* 主视觉 */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:96px 18px 0;position:relative;overflow:hidden}
+.hero-back{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-back img{width:100%;height:100%;object-fit:cover;opacity:.13;filter:brightness(.55) saturate(.5);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 50%,transparent 94%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 50%,transparent 94%)}
+.hero-back::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 90% 60% at 50% 40%,rgba(0,0,0,0) 20%,rgba(13,11,9,.88) 100%)}
+.stars{position:absolute;top:96px;left:26px;z-index:2;pointer-events:none}
+.star{position:absolute;animation:twinkle 4.4s ease-in-out infinite}
+.star svg{display:block}
+.star-1{top:0;left:0}
+.star-2{top:56px;left:64px;animation-delay:1.4s}
+.star-3{top:18px;left:122px;animation-delay:2.6s}
+.star-haze{position:absolute;top:-60px;left:-70px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,92,.1),rgba(201,168,92,0) 62%);animation:breathe 7s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.8)}50%{opacity:.95;transform:scale(1.06)}}
+.hero-inner{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.arch{width:min(78vw,300px);height:auto;display:block}
+.arch .arch-outer{fill:rgba(20,18,16,.55);stroke:var(--stone);stroke-width:6}
+.arch .arch-inner{fill:none;stroke:var(--gold);stroke-width:1.4;opacity:.55}
+.arch .glow{animation:breathe 5.5s ease-in-out infinite,sway 8.5s ease-in-out infinite alternate;transform-origin:220px 270px}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes sway{from{transform:translate(-5px,0)}to{transform:translate(5px,2px)}}
+.hero h1{margin-top:24px}
+.hero h1 .cn{display:block;font-size:44px;font-weight:900;letter-spacing:.58em;text-indent:.58em;
+  color:var(--ink);text-shadow:0 3px 0 rgba(0,0,0,.9),0 -1px 0 rgba(216,204,180,.14),0 0 40px rgba(232,161,61,.12)}
+.hero h1 .en{display:block;margin-top:12px;font-family:var(--f-inscription);font-size:11px;letter-spacing:.6em;text-indent:.6em;color:var(--stone)}
+.slogan{margin-top:22px;font-size:16px;letter-spacing:.46em;text-indent:.46em;line-height:2.15;color:var(--ink-dim)}
+.slogan b{color:var(--gold-bright);font-weight:600}
+.lede{margin-top:10px;font-family:var(--f-italic);font-style:italic;font-size:13px;letter-spacing:.2em;color:var(--stone-dim)}
+.scroll-hint{margin-top:32px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:var(--f-inscription);font-size:9.5px;letter-spacing:.44em;text-indent:.44em;color:var(--stone);transition:color .5s}
+.scroll-hint:hover{color:var(--ember)}
+.scroll-hint::after{content:"";width:1px;height:36px;background:linear-gradient(180deg,var(--stone),rgba(138,122,92,0));
+  animation:descend 2.6s ease-in-out infinite}
+@keyframes descend{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.9;transform:translateY(8px)}}
+.plinth{position:relative;z-index:5;width:100%;margin-top:40px;height:58px;
+  display:flex;align-items:center;justify-content:center;padding:0 26px;
+  background:linear-gradient(180deg,#221C13 0%,#171208 58%,#0E0B07 100%);
+  border-top:1px solid rgba(201,168,92,.45);
+  box-shadow:inset 0 8px 18px rgba(0,0,0,.55)}
+.plinth::before{content:"";position:absolute;top:6px;left:7%;right:7%;height:1px;background:rgba(138,122,92,.35)}
+.plinth span{font-family:var(--f-inscription);font-size:9px;letter-spacing:.4em;text-indent:.4em;color:var(--stone);
+  text-shadow:0 1px 0 rgba(0,0,0,.9)}
+.hero-candles{position:absolute;bottom:16px;z-index:6;display:flex;gap:78px;left:50%;transform:translateX(-50%)}
+.candle{position:relative;width:14px}
+.candle::before{content:"";position:absolute;left:50%;top:-44px;transform:translateX(-50%);width:120px;height:120px;
+  background:radial-gradient(circle,rgba(232,161,61,.26),rgba(232,161,61,0) 62%);animation:breathe 4.8s ease-in-out infinite;pointer-events:none}
+.candle .wax{display:block;width:14px;height:var(--h,78px);border-radius:3px 3px 2px 2px;
+  background:linear-gradient(90deg,#2C2519,#4A3D2A 42%,#3A3020 60%,#221C12);
+  box-shadow:inset 0 -8px 12px rgba(0,0,0,.55),inset 2px 0 2px rgba(216,204,180,.1)}
+.candle .wax::after{content:"";position:absolute;top:-5px;left:1px;width:5px;height:15px;border-radius:0 0 5px 5px;
+  background:linear-gradient(180deg,#4A3D2A,#2C2519)}
+.candle .wick{display:block;width:2px;height:8px;margin:0 auto;background:#0A0908}
+.candle .flame{position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:12px;height:24px;
+  border-radius:50% 50% 46% 46%/64% 64% 36% 36%;
+  background:radial-gradient(ellipse at 50% 74%,#F7D98F 0%,#E8A13D 46%,rgba(185,106,34,0) 78%);
+  box-shadow:0 0 22px rgba(232,161,61,.6),0 0 56px rgba(232,161,61,.22);
+  animation:flick 2.7s ease-in-out infinite;transform-origin:50% 100%}
+.candle.slow .flame{animation-duration:3.6s;animation-delay:.8s}
+@keyframes flick{
+  0%,100%{transform:translateX(-50%) scale(1) skewX(0)}
+  22%{transform:translateX(-54%) scale(1.07,.92) skewX(-2deg)}
+  46%{transform:translateX(-46%) scale(.93,1.1) skewX(2deg)}
+  68%{transform:translateX(-51%) scale(1.03,.96) skewX(-1deg)}
+  84%{opacity:.86}}
+
+/* 传世之言 */
+.story{padding-top:66px;text-align:center}
+.story-text{font-size:16px;line-height:2.3;color:var(--ink)}
+.story-text b{color:var(--gold-bright);font-weight:700}
+.story-text .drop{float:left;font-size:54px;line-height:.9;font-weight:900;color:var(--stone);padding:6px 12px 0 0;
+  text-shadow:0 2px 0 rgba(0,0,0,.9)}
+.story-sub{margin:26px 0 0;font-size:14px;color:var(--ink-dim)}
+.story-sub b{color:var(--ember);font-weight:600}
+
+/* 铭文石碑 */
+.spec-grid{margin-top:44px}
+.spec-note{text-align:center;margin-bottom:30px}
+.spec-note h3{font-size:19px;letter-spacing:.34em;text-indent:.34em;color:var(--ink);margin-bottom:14px}
+.spec-note p{font-size:14px;color:var(--ink-dim);text-align:left}
+.spec-mark{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--stone-dim);
+  font-family:var(--f-italic);font-style:italic;font-size:12px;letter-spacing:.18em}
+.spec-mark svg{width:36px;height:36px;flex:none}
+.tablet{position:relative;padding:52px 24px 18px;border:1px solid rgba(138,122,92,.45);
+  background:linear-gradient(180deg,#1E1811 0%,#17120C 60%,#120E09 100%);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.55),0 20px 44px rgba(0,0,0,.4)}
+.tablet::before{content:"";position:absolute;top:-1px;left:20px;right:20px;height:46px;
+  border:1px solid rgba(138,122,92,.45);border-bottom:none;border-radius:200px 200px 0 0}
+.tablet::after{content:"";position:absolute;top:5px;left:27px;right:27px;height:41px;
+  border:1px solid rgba(201,168,92,.4);border-bottom:none;border-radius:190px 190px 0 0}
+.tablet .row{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:baseline;padding:13px 2px;
+  border-bottom:1px solid rgba(138,122,92,.16)}
+.tablet .row:last-child{border-bottom:none}
+.tablet dt{font-size:13.5px;letter-spacing:.3em;color:var(--stone)}
+.tablet dd{font-family:var(--f-inscription);font-size:13.5px;letter-spacing:.1em;color:var(--ink)}
+.tablet dd em{font-style:normal;color:var(--ember)}
+
+/* 品鉴三段火 */
+.rites{display:grid;grid-template-columns:1fr;gap:22px;margin-top:46px}
+.rite{position:relative;padding:60px 24px 30px;border:1px solid rgba(138,122,92,.35);
+  background:linear-gradient(180deg,#1B1610 0%,#14100A 100%);
+  box-shadow:inset 0 0 36px rgba(0,0,0,.5)}
+.rite::before{content:"";position:absolute;top:-1px;left:26px;right:26px;height:44px;
+  border:1px solid rgba(138,122,92,.35);border-bottom:none;border-radius:180px 180px 0 0}
+.rite::after{content:"";position:absolute;top:4px;left:32px;right:32px;height:39px;
+  border:1px solid rgba(201,168,92,.32);border-bottom:none;border-radius:170px 170px 0 0}
+.rite .num{position:absolute;top:16px;left:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+  background:#171209;border:1px solid rgba(201,168,92,.5);transform:translateX(-50%) rotate(45deg);z-index:2}
+.rite .num i{transform:rotate(-45deg);font-style:normal;font-family:var(--f-inscription);font-size:13px;color:var(--ember);
+  text-shadow:0 0 12px rgba(232,161,61,.5)}
+.rite h3{margin-top:4px;font-size:18px;letter-spacing:.28em;text-align:center;color:var(--ink)}
+.rite h4{margin-top:8px;text-align:center;font-family:var(--f-italic);font-style:italic;font-weight:400;
+  font-size:12px;letter-spacing:.2em;color:var(--ember-deep)}
+.rite p{margin-top:14px;font-size:14px;color:var(--ink-dim)}
+
+/* 窖中三瓶 */
+.vault{display:grid;grid-template-columns:1fr;gap:26px;margin-top:50px}
+.vault-card{position:relative;display:flex;flex-direction:column;border:1px solid rgba(138,122,92,.35);
+  background:linear-gradient(180deg,#181310 0%,#100D09 100%);padding:0 0 26px;overflow:hidden}
+.vault-card.featured{border-color:rgba(232,161,61,.5);
+  box-shadow:0 0 0 1px rgba(232,161,61,.12),0 24px 48px rgba(0,0,0,.55)}
+.vault-card .niche{display:block;width:100%;height:auto}
+.vault-card .body{padding:2px 22px 0;text-align:center;display:flex;flex-direction:column;flex:1}
+.vault-card h3{font-size:20px;letter-spacing:.3em;text-indent:.3em;color:var(--ink)}
+.vault-card .en{margin-top:6px;font-family:var(--f-inscription);font-size:10px;letter-spacing:.34em;color:var(--stone)}
+.vault-card p{margin-top:12px;font-size:13.5px;color:var(--ink-dim);flex:1}
+.price-row{margin-top:18px;display:flex;align-items:baseline;justify-content:center;gap:10px}
+.price{font-family:var(--f-inscription);font-size:23px;letter-spacing:.08em;color:var(--gold-bright);
+  text-shadow:0 1px 0 rgba(0,0,0,.9)}
+.price-unit{font-size:11.5px;letter-spacing:.26em;color:var(--stone-dim)}
+.vault-card .btn{margin:18px 22px 0}
+.seal{position:absolute;top:12px;right:12px;z-index:3;width:56px;height:56px}
+.btn{display:block;text-align:center;font-family:var(--f-cn);font-size:13px;letter-spacing:.36em;text-indent:.36em;
+  padding:13px 18px;border:1px solid rgba(201,168,92,.5);color:var(--ink);background:rgba(0,0,0,.2);
+  transition:color .5s,border-color .5s,box-shadow .5s}
+.btn:hover{color:var(--ember);border-color:var(--ember);
+  box-shadow:0 0 18px rgba(232,161,61,.22),inset 0 0 14px rgba(232,161,61,.08)}
+.btn-primary{border-color:rgba(232,161,61,.7);color:#F2D9A6;
+  background:linear-gradient(180deg,#3D2C14 0%,#291D0D 100%);
+  box-shadow:inset 0 1px 0 rgba(232,161,61,.25),0 6px 20px rgba(0,0,0,.4)}
+.btn-primary:hover{color:#FFE3AE;box-shadow:inset 0 1px 0 rgba(232,161,61,.35),0 8px 26px rgba(0,0,0,.5),0 0 26px rgba(232,161,61,.25)}
+
+/* 预约仪式台 */
+.reserve{margin-top:26px;border:1px solid rgba(138,122,92,.4);position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#1B1510 0%,#120E09 100%);text-align:center;padding:70px 22px 150px}
+.reserve-back{position:absolute;inset:0;z-index:0;pointer-events:none}
+.reserve-back img{width:100%;height:100%;object-fit:cover;opacity:.1;filter:brightness(.5) saturate(.55)}
+.reserve-inner{position:relative;z-index:2}
+.reserve .sec-eng{margin-bottom:12px}
+.reserve h2{font-size:26px;font-weight:900;letter-spacing:.44em;text-indent:.44em;
+  color:var(--ink);text-shadow:0 2px 0 rgba(0,0,0,.9)}
+.reserve .time{margin-top:20px;font-size:13.5px;letter-spacing:.22em;color:var(--ink-dim)}
+.reserve .time b{color:var(--ember);font-weight:600}
+.reserve .btn-primary{margin-top:28px;padding:15px 44px;font-size:14px}
+.reserve-note{margin-top:18px;font-size:11.5px;letter-spacing:.2em;color:var(--stone-dim)}
+.altar-candles{position:absolute;bottom:26px;display:flex;gap:20px;z-index:2}
+.altar-candles.l{left:22px}
+.altar-candles.r{right:22px}
+
+/* 墓碑页脚 */
+footer{position:relative;z-index:10;padding:60px 20px 54px;display:flex;justify-content:center}
+.tombstone{position:relative;width:100%;max-width:420px;text-align:center;padding:58px 26px 36px;
+  border:1px solid rgba(138,122,92,.45);
+  background:linear-gradient(180deg,#1D1711 0%,#140F0A 70%,#100C08 100%);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.55),0 24px 48px rgba(0,0,0,.45)}
+.tombstone::before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:78%;height:58px;
+  border:1px solid rgba(138,122,92,.45);border-bottom:none;border-radius:300px 300px 0 0}
+.tombstone::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:71%;height:52px;
+  border:1px solid rgba(201,168,92,.38);border-bottom:none;border-radius:290px 290px 0 0}
+.tombstone .sigil{display:flex;justify-content:center;margin-bottom:14px}
+.tombstone .sigil svg{width:34px;height:41px}
+.tombstone h4{font-size:18px;letter-spacing:.52em;text-indent:.52em;color:var(--ink)}
+.tombstone .en-line{margin-top:8px;font-family:var(--f-inscription);font-size:9.5px;letter-spacing:.42em;text-indent:.42em;color:var(--stone)}
+.tombstone .epitaph{margin-top:22px;font-family:var(--f-italic);font-style:italic;font-size:13px;letter-spacing:.18em;color:var(--ink-dim)}
+.tombstone .legal{margin-top:20px;font-size:11.5px;letter-spacing:.12em;color:var(--stone-dim);line-height:2.1}
+.tombstone .foot-links{margin-top:16px;display:flex;justify-content:center;gap:30px}
+.tombstone .foot-links a{font-size:12.5px;letter-spacing:.28em;color:var(--stone);transition:color .5s}
+.tombstone .foot-links a:hover{color:var(--ember)}
+.tombstone .copy{margin-top:20px;font-family:var(--f-inscription);font-size:9.5px;letter-spacing:.36em;text-indent:.36em;color:var(--stone-dim)}
+
+/* 显现 */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<aside class="rail rail-l" aria-hidden="true"></aside>
+<aside class="rail rail-r" aria-hidden="true"></aside>
+
+<nav class="lintel" id="lintel">
+  <a class="brand" href="#top" aria-label="烬火 EMBERFALL 首页">
+    <svg viewBox="0 0 34 40" aria-hidden="true">
+      <path d="M3 38 L3 16 Q3 6 17 2 Q31 6 31 16 L31 38 Z" fill="none" stroke="#8A7A5C" stroke-width="2"/>
+      <path d="M6.5 38 L6.5 17 Q6.5 9 17 5.5 Q27.5 9 27.5 17 L27.5 38" fill="none" stroke="#C9A85C" stroke-width="0.8" opacity="0.6"/>
+      <path d="M17 32 Q11 26 13.5 19 Q15 15.5 17 12 Q19 15.5 20.5 19 Q23 26 17 32 Z" fill="#E8A13D" opacity="0.92"/>
+      <path d="M17 30 Q14 26.5 15.6 21.5 Q16.4 19.4 17 17.6 Q17.6 19.4 18.4 21.5 Q20 26.5 17 30 Z" fill="#B96A22"/>
+    </svg>
+    <span class="brand-cn">烬火</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="开启墓门" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="drawer" id="drawer">
+  <a href="#spec">铭文<i>SPECIFICATION</i></a>
+  <a href="#tasting">品鉴笔记<i>TASTING NOTES</i></a>
+  <a href="#keep">窖中三瓶<i>THE KEEP</i></a>
+  <a href="#reserve">预约品鉴<i>RESERVATION</i></a>
+  <p class="drawer-note">推开石门 · 请轻声</p>
+</div>
+
+<main>
+  <!-- 墓穴主视觉 -->
+  <header class="hero" id="top">
+    <div class="hero-back" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="" onerror="this.remove()">
+    </div>
+    <div class="stars" aria-hidden="true">
+      <span class="star-haze"></span>
+      <span class="star star-1"><svg width="15" height="15" viewBox="0 0 18 18"><path d="M9 0 L10.6 7.4 L18 9 L10.6 10.6 L9 18 L7.4 10.6 L0 9 L7.4 7.4 Z" fill="#E3C88B"/></svg></span>
+      <span class="star star-2"><svg width="10" height="10" viewBox="0 0 18 18"><path d="M9 0 L10.6 7.4 L18 9 L10.6 10.6 L9 18 L7.4 10.6 L0 9 L7.4 7.4 Z" fill="#C9A85C"/></svg></span>
+      <span class="star star-3"><svg width="8" height="8" viewBox="0 0 18 18"><path d="M9 0 L10.6 7.4 L18 9 L10.6 10.6 L9 18 L7.4 10.6 L0 9 L7.4 7.4 Z" fill="#8A7A5C"/></svg></span>
+    </div>
+
+    <div class="hero-inner">
+      <svg class="arch" viewBox="0 0 440 640" aria-hidden="true">
+        <defs>
+          <radialGradient id="emberGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#E8A13D" stop-opacity="0.85"/>
+            <stop offset="38%" stop-color="#B96A22" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#B96A22" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0B0907"/>
+            <stop offset="0.42" stop-color="#1C1610"/>
+            <stop offset="0.58" stop-color="#262014"/>
+            <stop offset="1" stop-color="#0B0907"/>
+          </linearGradient>
+          <radialGradient id="floorG" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#E8A13D" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#E8A13D" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="220" cy="612" rx="180" ry="26" fill="url(#floorG)"/>
+        <circle class="glow" cx="220" cy="300" r="200" fill="url(#emberGlow)"/>
+        <g>
+          <ellipse cx="220" cy="608" rx="92" ry="10" fill="#000000" opacity="0.55"/>
+          <path d="M174 604 L174 438 C174 408 210 400 210 376 L210 282 L230 282 L230 376 C230 400 266 408 266 438 L266 604 Z"
+                fill="url(#glassG)" stroke="#C9A85C" stroke-width="1.4" stroke-opacity="0.45"/>
+          <path d="M186 438 C186 410 212 402 212 380" fill="none" stroke="#E8A13D" stroke-width="3" stroke-opacity="0.3" stroke-linecap="round"/>
+          <path d="M182 604 L182 486 Q220 470 258 486 L258 604 Z" fill="#E8A13D" opacity="0.14"/>
+          <ellipse cx="220" cy="487" rx="38" ry="7" fill="#E8A13D" opacity="0.22"/>
+          <rect x="204" y="256" width="32" height="28" rx="3" fill="#221B12" stroke="#8A7A5C" stroke-opacity="0.5"/>
+          <path d="M206 268 Q220 246 234 268 Q232 276 236 284 L204 284 Q208 276 206 268 Z" fill="#8C3226" opacity="0.95"/>
+          <rect x="184" y="500" width="72" height="70" fill="#15100A" stroke="#8A7A5C" stroke-opacity="0.55"/>
+          <rect x="189" y="505" width="62" height="60" fill="none" stroke="#C9A85C" stroke-opacity="0.35"/>
+          <text x="220" y="538" text-anchor="middle" font-family="Cinzel, serif" font-size="21" fill="#C9A85C">XII</text>
+          <text x="220" y="556" text-anchor="middle" font-family="Cinzel, serif" font-size="6.5" letter-spacing="2.5" fill="#8A7A5C">EMBERFALL</text>
+        </g>
+        <path class="arch-outer" d="M28 640 L28 312 Q28 130 220 58 Q412 130 412 312 L412 640"/>
+        <path class="arch-inner" d="M40 640 L40 316 Q40 140 220 74 Q400 140 400 316 L400 640"/>
+        <path d="M220 30 L238 56 L220 82 L202 56 Z" fill="#171208" stroke="#8A7A5C" stroke-width="2.5"/>
+        <path d="M220 38 L231 56 L220 74 L209 56 Z" fill="none" stroke="#C9A85C" stroke-width="1" opacity="0.6"/>
+        <path d="M28 312 L12 312 M412 312 L428 312" stroke="#8A7A5C" stroke-width="3"/>
+        <path d="M46 318 L46 336 M394 318 L394 336" stroke="#8A7A5C" stroke-width="2" opacity="0.7"/>
+      </svg>
+
+      <h1><span class="cn">烬火</span><span class="en">EMBERFALL · ANNO XII</span></h1>
+      <p class="slogan">以 火 为 <b>誓</b><br>岁 月 为 <b>柴</b></p>
+      <p class="lede">高地单一麦芽威士忌 · 十二年窖藏 · 余烬未冷</p>
+      <a class="scroll-hint" href="#story">降 入 窖 中</a>
+    </div>
+
+    <div class="hero-candles" aria-hidden="true">
+      <div class="candle" style="--h:72px"><i class="flame"></i><i class="wick"></i><i class="wax"></i></div>
+      <div class="candle slow" style="--h:92px"><i class="flame"></i><i class="wick"></i><i class="wax"></i></div>
+    </div>
+
+    <div class="plinth">
+      <span>EMBERFALL · HIGHLANDS · THE FIRE THAT REMEMBERS</span>
+    </div>
+  </header>
+
+  <!-- 传世之言 -->
+  <section class="story" id="story">
+    <p class="story-text reveal"><span class="drop">烬</span>传说守炉人离开的那晚，酒窖的火没有熄。十二年里它烧得很低，低到只剩一点橙色，像一句没说完的誓言。我们把这点火封进每瓶<b>烬火 12 年</b>——开瓶时你会听见它重新呼吸的声音。</p>
+    <p class="story-sub reveal d1">波本桶初熟九载，再入欧罗罗索雪莉桶三年。装瓶不作冷凝过滤，焦油色，入杯挂壁如蜡。<b>它不甜，也不烈，它只是还没有熄。</b></p>
+  </section>
+
+  <!-- 铭文 · 规格 -->
+  <section id="spec">
+    <header class="sec-head reveal">
+      <p class="sec-eng">SPECIFICATION</p>
+      <h2 class="sec-cn">铭　文</h2>
+      <div class="sec-rule">
+        <svg viewBox="0 0 190 16" aria-hidden="true">
+          <path d="M0 8 L74 8 M116 8 L190 8" stroke="#8A7A5C" stroke-width="1"/>
+          <path d="M95 1 L102 8 L95 15 L88 8 Z" fill="none" stroke="#C9A85C" stroke-width="1.2"/>
+          <circle cx="95" cy="8" r="2" fill="#E8A13D"/>
+          <path d="M80 8 L84 4 L88 8 L84 12 Z M102 8 L106 4 L110 8 L106 12 Z" fill="#8A7A5C" opacity="0.7"/>
+        </svg>
+      </div>
+    </header>
+    <div class="spec-grid">
+      <div class="spec-note reveal">
+        <h3>以石为证</h3>
+        <p>每一项数字皆刻于窖口石碑，如墓志铭般不可更易。十二年的等待没有捷径，火焰也不会说谎。所谓原桶度焦糖色，是不作任何修饰的宣告：把酒窖的光原样封入瓶中。</p>
+        <div class="spec-mark">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <path d="M6 40 L6 18 Q6 8 22 4 Q38 8 38 18 L38 40 Z" fill="none" stroke="#8A7A5C" stroke-width="1.6"/>
+            <path d="M22 30 Q17 25 19 19.5 L22 14 L25 19.5 Q27 25 22 30 Z" fill="#E8A13D" opacity="0.85"/>
+          </svg>
+          <span>SEAL OF THE KEEP · 窖印为凭</span>
+        </div>
+      </div>
+      <dl class="tablet reveal d1">
+        <div class="row"><dt>窖　　龄</dt><dd><em>XII</em> · 12 年</dd></div>
+        <div class="row"><dt>桶　　陈</dt><dd>波本桶 + 欧罗罗索雪莉桶</dd></div>
+        <div class="row"><dt>酒 精 度</dt><dd>43% VOL</dd></div>
+        <div class="row"><dt>容　　量</dt><dd>700 ML</dd></div>
+        <div class="row"><dt>产　　地</dt><dd>苏格兰高地 · 虚构酒厂</dd></div>
+        <div class="row"><dt>装　　瓶</dt><dd>非冷凝过滤 · 原桶度焦糖色</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 品鉴笔记 -->
+  <section id="tasting">
+    <header class="sec-head reveal">
+      <p class="sec-eng">TASTING NOTES</p>
+      <h2 class="sec-cn">品鉴笔记</h2>
+      <div class="sec-rule">
+        <svg viewBox="0 0 190 16" aria-hidden="true">
+          <path d="M0 8 L74 8 M116 8 L190 8" stroke="#8A7A5C" stroke-width="1"/>
+          <path d="M95 1 L102 8 L95 15 L88 8 Z" fill="none" stroke="#C9A85C" stroke-width="1.2"/>
+          <circle cx="95" cy="8" r="2" fill="#E8A13D"/>
+          <path d="M80 8 L84 4 L88 8 L84 12 Z M102 8 L106 4 L110 8 L106 12 Z" fill="#8A7A5C" opacity="0.7"/>
+        </svg>
+      </div>
+    </header>
+    <div class="rites">
+      <article class="rite reveal">
+        <span class="num"><i>I</i></span>
+        <h3>初闻 · 烟熏石楠</h3>
+        <h4>THE FIRST BREATH</h4>
+        <p>湿石板上的泥煤先到，随后是石楠蜜与烤橘皮的暖。摇晃酒杯，火气散开，露出一点旧皮革与教堂木凳的气息。</p>
+      </article>
+      <article class="rite reveal d1">
+        <span class="num"><i>II</i></span>
+        <h3>入口 · 黑蜜与乌梅</h3>
+        <h4>THE DARK HONEY</h4>
+        <p>雪莉桶给出深色果干的重量：乌梅、黑枣、一点海盐焦糖。中段收干，单宁如冷石，压住所有甜腻的退路。</p>
+      </article>
+      <article class="rite reveal d2">
+        <span class="num"><i>III</i></span>
+        <h3>尾韵 · 长烬</h3>
+        <h4>THE LONG EMBER</h4>
+        <p>余韵极长，像篝火过后的灰：烟、铁、微苦可可。三十秒后回甘自舌根升起——那是余烬最后的一口气。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 窖中三瓶 -->
+  <section id="keep">
+    <header class="sec-head reveal">
+      <p class="sec-eng">THE KEEP · LIMITED</p>
+      <h2 class="sec-cn">窖中三瓶</h2>
+      <div class="sec-rule">
+        <svg viewBox="0 0 190 16" aria-hidden="true">
+          <path d="M0 8 L74 8 M116 8 L190 8" stroke="#8A7A5C" stroke-width="1"/>
+          <path d="M95 1 L102 8 L95 15 L88 8 Z" fill="none" stroke="#C9A85C" stroke-width="1.2"/>
+          <circle cx="95" cy="8" r="2" fill="#E8A13D"/>
+          <path d="M80 8 L84 4 L88 8 L84 12 Z M102 8 L106 4 L110 8 L106 12 Z" fill="#8A7A5C" opacity="0.7"/>
+        </svg>
+      </div>
+    </header>
+
+    <div class="vault">
+      <article class="vault-card reveal">
+        <svg class="niche" viewBox="0 0 300 330" aria-hidden="true">
+          <defs>
+            <linearGradient id="niche1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1C1610"/><stop offset="1" stop-color="#0F0C08"/>
+            </linearGradient>
+            <radialGradient id="nglow1" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#E8A13D" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#B96A22" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M18 330 L18 150 Q18 56 150 26 Q282 56 282 150 L282 330 Z" fill="url(#niche1)"/>
+          <path d="M18 330 L18 150 Q18 56 150 26 Q282 56 282 150 L282 330" fill="none" stroke="#8A7A5C" stroke-width="3"/>
+          <path d="M26 330 L26 153 Q26 64 150 36 Q274 64 274 153 L274 330" fill="none" stroke="#C9A85C" stroke-width="1" opacity="0.5"/>
+          <circle cx="150" cy="160" r="105" fill="url(#nglow1)"/>
+          <ellipse cx="150" cy="308" rx="66" ry="7" fill="#000000" opacity="0.5"/>
+          <path d="M126 306 L126 214 C126 198 146 193 146 180 L146 138 L154 138 L154 180 C154 193 174 198 174 214 L174 306 Z"
+                fill="#14100A" stroke="#C9A85C" stroke-opacity="0.45" stroke-width="1.2"/>
+          <rect x="143" y="126" width="14" height="14" rx="2" fill="#221B12" stroke="#8A7A5C" stroke-opacity="0.5"/>
+          <path d="M132 214 C132 199 148 195 148 183" fill="none" stroke="#E8A13D" stroke-width="2" stroke-opacity="0.32" stroke-linecap="round"/>
+          <rect x="131" y="234" width="38" height="40" fill="#15100A" stroke="#8A7A5C" stroke-opacity="0.5"/>
+          <text x="150" y="260" text-anchor="middle" font-family="Cinzel, serif" font-size="13" fill="#C9A85C">XII</text>
+          <text x="150" y="322" text-anchor="middle" font-family="Cinzel, serif" font-size="8" letter-spacing="4" fill="#8A7A5C">EMBERFALL 12</text>
+        </svg>
+        <div class="body">
+          <h3>烬火 12 年</h3>
+          <p class="en">EMBERFALL 12</p>
+          <p>窖藏基本款。泥煤与雪莉的平衡之作，适合在熄灯后独饮的第一杯。</p>
+          <div class="price-row"><span class="price">¥ 688</span><span class="price-unit">每瓶</span></div>
+          <a class="btn" href="#reserve">入窖详录</a>
+        </div>
+      </article>
+
+      <article class="vault-card reveal d1">
+        <svg class="niche" viewBox="0 0 300 330" aria-hidden="true">
+          <defs>
+            <linearGradient id="niche2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1C1610"/><stop offset="1" stop-color="#0F0C08"/>
+            </linearGradient>
+            <radialGradient id="nglow2" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#E8A13D" stop-opacity="0.36"/>
+              <stop offset="100%" stop-color="#B96A22" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M18 330 L18 150 Q18 56 150 26 Q282 56 282 150 L282 330 Z" fill="url(#niche2)"/>
+          <path d="M18 330 L18 150 Q18 56 150 26 Q282 56 282 150 L282 330" fill="none" stroke="#8A7A5C" stroke-width="3"/>
+          <path d="M26 330 L26 153 Q26 64 150 36 Q274 64 274 153 L274 330" fill="none" stroke="#C9A85C" stroke-width="1" opacity="0.5"/>
+          <circle cx="150" cy="160" r="105" fill="url(#nglow2)"/>
+          <ellipse cx="150" cy="308" rx="60" ry="7" fill="#000000" opacity="0.5"/>
+          <path d="M132 306 L132 190 C132 172 145 166 145 152 L145 112 L155 112 L155 152 C155 166 168 172 168 190 L168 306 Z"
+                fill="#14100A" stroke="#C9A85C" stroke-opacity="0.45" stroke-width="1.2"/>
+          <path d="M146 112 L154 112 L154 100 L146 100 Z" fill="#3A2E1C" stroke="#8A7A5C" stroke-opacity="0.5"/>
+          <path d="M137 190 C137 174 147 169 147 155" fill="none" stroke="#E8A13D" stroke-width="2" stroke-opacity="0.32" stroke-linecap="round"/>
+          <rect x="135" y="222" width="30" height="52" fill="#15100A" stroke="#8A7A5C" stroke-opacity="0.5"/>
+          <text x="150" y="244" text-anchor="middle" font-family="Cinzel, serif" font-size="10" fill="#C9A85C">No.</text>
+          <text x="150" y="260" text-anchor="middle" font-family="Cinzel, serif" font-size="10" fill="#8A7A5C">0417</text>
+          <text x="150" y="322" text-anchor="middle" font-family="Cinzel, serif" font-size="8" letter-spacing="3.5" fill="#8A7A5C">ASH PATH · 268</text>
+        </svg>
+        <div class="body">
+          <h3>灰烬之径</h3>
+          <p class="en">ASH PATH · SINGLE CASK</p>
+          <p>单桶 #0417，共 268 瓶。重泥煤、海雾与铁锈味，给走远路的人。</p>
+          <div class="price-row"><span class="price">¥ 1,280</span><span class="price-unit">每瓶</span></div>
+          <a class="btn" href="#reserve">入窖详录</a>
+        </div>
+      </article>
+
+      <article class="vault-card featured reveal d2">
+        <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="26" fill="#8C3226"/>
+          <circle cx="32" cy="32" r="26" fill="none" stroke="#B04A38" stroke-width="2"/>
+          <circle cx="32" cy="32" r="19" fill="none" stroke="#5E1F16" stroke-width="1.4"/>
+          <path d="M32 20 Q26 27 28 34 Q29.5 39 32 42 Q34.5 39 36 34 Q38 27 32 20 Z" fill="#3A130D" opacity="0.85"/>
+          <text x="32" y="52" text-anchor="middle" font-family="Cinzel, serif" font-size="7" letter-spacing="1.5" fill="#E3C88B" opacity="0.8">XXI</text>
+        </svg>
+        <svg class="niche" viewBox="0 0 300 330" aria-hidden="true">
+          <defs>
+            <linearGradient id="niche3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#221A10"/><stop offset="1" stop-color="#0F0C08"/>
+            </linearGradient>
+            <radialGradient id="nglow3" cx="50%" cy="42%" r="58%">
+              <stop offset="0%" stop-color="#E8A13D" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#B96A22" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M18 330 L18 150 Q18 56 150 26 Q282 56 282 150 L282 330 Z" fill="url(#niche3)"/>
+          <path d="M18 330 L18 150 Q18 56 150 26 Q282 56 282 150 L282 330" fill="none" stroke="#C9A85C" stroke-width="3" stroke-opacity="0.85"/>
+          <path d="M26 330 L26 153 Q26 64 150 36 Q274 64 274 153 L274 330" fill="none" stroke="#E8A13D" stroke-width="1" opacity="0.55"/>
+          <circle cx="150" cy="160" r="112" fill="url(#nglow3)"/>
+          <ellipse cx="150" cy="308" rx="74" ry="8" fill="#000000" opacity="0.55"/>
+          <path d="M116 306 L116 212 C116 192 142 186 142 170 L142 128 L158 128 L158 170 C158 186 184 192 184 212 L184 306 Z"
+                fill="#14100A" stroke="#E8A13D" stroke-opacity="0.5" stroke-width="1.3"/>
+          <rect x="138" y="112" width="24" height="18" rx="3" fill="#221B12" stroke="#8A7A5C" stroke-opacity="0.55"/>
+          <path d="M138 122 Q150 102 162 122 Q160 130 164 136 L136 136 Q140 130 138 122 Z" fill="#8C3226" opacity="0.95"/>
+          <path d="M124 212 C124 195 144 190 144 174" fill="none" stroke="#E8A13D" stroke-width="2.6" stroke-opacity="0.38" stroke-linecap="round"/>
+          <path d="M124 306 L124 252 Q150 240 176 252 L176 306 Z" fill="#E8A13D" opacity="0.14"/>
+          <rect x="124" y="228" width="52" height="46" fill="#15100A" stroke="#8A7A5C" stroke-opacity="0.55"/>
+          <text x="150" y="252" text-anchor="middle" font-family="Cinzel, serif" font-size="14" fill="#C9A85C">XXI</text>
+          <text x="150" y="266" text-anchor="middle" font-family="Cinzel, serif" font-size="6" letter-spacing="2" fill="#8A7A5C">THE VIGIL</text>
+          <text x="150" y="322" text-anchor="middle" font-family="Cinzel, serif" font-size="8" letter-spacing="4" fill="#C9A85C">THE VIGIL · LIMITED</text>
+        </svg>
+        <div class="body">
+          <h3>守夜人</h3>
+          <p class="en">THE VIGIL · LIMITED</p>
+          <p>21 年首版，每瓶编号手刻。只向预约者开放，售罄后此配方封炉。</p>
+          <div class="price-row"><span class="price">¥ 2,160</span><span class="price-unit">每瓶</span></div>
+          <a class="btn btn-primary" href="#reserve">预约守夜</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 预约 · 仪式 -->
+  <section class="reserve" id="reserve">
+    <div class="reserve-back" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="" onerror="this.remove()">
+    </div>
+    <div class="altar-candles l" aria-hidden="true">
+      <div class="candle" style="--h:60px"><i class="flame"></i><i class="wick"></i><i class="wax"></i></div>
+      <div class="candle slow" style="--h:42px"><i class="flame"></i><i class="wick"></i><i class="wax"></i></div>
+    </div>
+    <div class="altar-candles r" aria-hidden="true">
+      <div class="candle slow" style="--h:60px"><i class="flame"></i><i class="wick"></i><i class="wax"></i></div>
+      <div class="candle" style="--h:42px"><i class="flame"></i><i class="wick"></i><i class="wax"></i></div>
+    </div>
+    <div class="reserve-inner reveal">
+      <p class="sec-eng">RITUAL · RESERVATION</p>
+      <h2>预约品鉴</h2>
+      <p class="time">每周五 · 晚八点 · 仅<b>六席</b> · 凭预约编号入席</p>
+      <a class="btn btn-primary" href="#top" onclick="return false;">预约入席</a>
+      <p class="reserve-note">烛燃即启席 · 烛尽则闭门 · 迟至者不候</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="tombstone reveal">
+    <div class="sigil">
+      <svg viewBox="0 0 34 40" aria-hidden="true">
+        <path d="M3 38 L3 16 Q3 6 17 2 Q31 6 31 16 L31 38 Z" fill="none" stroke="#8A7A5C" stroke-width="2"/>
+        <path d="M6.5 38 L6.5 17 Q6.5 9 17 5.5 Q27.5 9 27.5 17 L27.5 38" fill="none" stroke="#C9A85C" stroke-width="0.8" opacity="0.6"/>
+        <path d="M17 32 Q11 26 13.5 19 Q15 15.5 17 12 Q19 15.5 20.5 19 Q23 26 17 32 Z" fill="#E8A13D" opacity="0.92"/>
+      </svg>
+    </div>
+    <h4>烬火</h4>
+    <p class="en-line">EMBERFALL DISTILLERY</p>
+    <p class="epitaph">此处长眠着一场未熄的火 —— 它只在开瓶时醒来。</p>
+    <p class="legal">过量饮酒有害健康 · 未成年人请勿饮酒<br>本页面为虚构品牌风格演示</p>
+    <div class="foot-links">
+      <a href="#story">关于守炉人</a>
+      <a href="#reserve">酒厂通讯</a>
+    </div>
+    <p class="copy">EMBERFALL DISTILLERY © 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* 墓门抽屉 */
+  var btn=document.getElementById('menuBtn'),dr=document.getElementById('drawer');
+  btn.addEventListener('click',function(){
+    var open=dr.classList.toggle('open');
+    btn.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'合上墓门':'开启墓门');
+  });
+  dr.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+    dr.classList.remove('open');btn.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');});});
+
+  /* 墓尘上浮 */
+  var cv=document.getElementById('dust'),cx=cv.getContext('2d'),ps=[],W,H,t=0;
+  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    var n=Math.min(48,Math.round(W*H/26000));ps=[];
+    for(var i=0;i<n;i++){ps.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.6,
+      s:.1+Math.random()*.3,ph:Math.random()*6.28,a:.08+Math.random()*.3,
+      g:Math.random()<.72?'232,161,61':'201,168,92'});}}
+  rs();addEventListener('resize',rs);
+  (function loop(){
+    t++;cx.clearRect(0,0,W,H);
+    for(var i=0;i<ps.length;i++){var p=ps[i];
+      p.y-=p.s;p.x+=Math.sin((t/2600)+p.ph)*.16;
+      if(p.y<-12){p.y=H+12;p.x=Math.random()*W;}
+      var tw=.55+.45*Math.sin(t/900+p.ph*3);
+      cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);
+      cx.fillStyle='rgba('+p.g+','+(p.a*tw).toFixed(3)+')';cx.fill();}
+    requestAnimationFrame(loop);})();
+
+  /* 石梁投影 */
+  var li=document.getElementById('lintel');
+  addEventListener('scroll',function(){li.classList.toggle('scrolled',scrollY>12);},{passive:true});
+
+  /* 沉重显现 */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},
+      {threshold:.14,rootMargin:'0px 0px -5% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('on');});}
+})();
+</script>
+</body>
+</html>
