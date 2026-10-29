@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11:47 信号 · TAPE 03 — 模拟恐怖 ARG 事件</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+:root{
+  --tape:#0A0A0A;
+  --phos:#E8E8E8;
+  --rec:#FF3B30;
+  --eas:#FFCC00;
+  --chroma:#59D8D8;
+  --line:rgba(232,232,232,.16);
+  --dim:rgba(232,232,232,.55);
+  --dim2:rgba(232,232,232,.34);
+  --mono:'VT323','Courier New',ui-monospace,monospace;
+  --hei:'Courier New','SimHei','Heiti SC',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--tape);scroll-behavior:smooth}
+body{background:var(--tape);color:var(--phos);font-family:var(--hei);font-size:14px;line-height:1.85;overflow-x:hidden;max-width:100vw}
+::selection{background:var(--rec);color:var(--tape)}
+::-webkit-scrollbar{width:0;height:0}
+a{color:inherit}
+ul{list-style:none}
+.wrap{width:91vw;margin:0 auto}
+
+/* ── 全局信号劣化层 ── */
+.fx{pointer-events:none}
+.noise{position:fixed;inset:0;z-index:70;opacity:.07;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  background-size:130px;animation:noiseShift .34s steps(1) infinite}
+.scan{position:fixed;inset:0;z-index:71;mix-blend-mode:multiply;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.24) 0 1px,transparent 1px 3px)}
+.roll{position:fixed;left:0;right:0;height:100px;z-index:72;
+  background:linear-gradient(180deg,transparent,rgba(232,232,232,.05),transparent);animation:roll 7s linear infinite}
+.vig{position:fixed;inset:0;z-index:73;
+  background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.5) 100%)}
+#glitchband{position:fixed;left:0;right:0;height:56px;z-index:74;display:none;mix-blend-mode:screen;filter:blur(.5px);transform:translateX(2%);
+  background:repeating-linear-gradient(180deg,rgba(232,232,232,.16) 0 2px,rgba(255,59,48,.14) 2px 4px,rgba(89,216,216,.12) 4px 6px,transparent 6px 10px)}
+body.glitch #glitchband{display:block}
+body.glitch main{transform:translate3d(-4px,1px,0) skewX(-.8deg)}
+body.glitch .chroma::before{transform:translate(-5px,1px);opacity:.8}
+body.glitch .chroma::after{transform:translate(5px,-1px);opacity:.8}
+body.glitch .noise{opacity:.16}
+@keyframes noiseShift{0%{background-position:0 0}20%{background-position:-36px 24px}40%{background-position:30px -40px}60%{background-position:-48px -18px}80%{background-position:40px 34px}100%{background-position:0 0}}
+@keyframes roll{from{transform:translateY(-140px)}to{transform:translateY(110vh)}}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:.1}}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ── OSD ── */
+.osd-top{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 14px;font-family:var(--mono);font-size:15px;letter-spacing:.16em;
+  background:linear-gradient(180deg,rgba(10,10,10,.94),rgba(10,10,10,0));pointer-events:none}
+.rec{color:var(--rec);display:flex;align-items:center;gap:7px;font-weight:700;text-shadow:0 0 8px rgba(255,59,48,.6)}
+.rec .dot{width:9px;height:9px;border-radius:50%;background:var(--rec);box-shadow:0 0 10px rgba(255,59,48,.8);animation:blink 1.2s steps(1) infinite}
+.ch{color:var(--dim);font-size:11px;letter-spacing:.14em}
+.tc{text-shadow:0 0 6px rgba(232,232,232,.45)}
+.osd-bottom{position:fixed;bottom:0;left:0;right:0;z-index:80;font-family:var(--mono);max-width:100vw}
+.track{height:38px;position:relative;overflow:hidden;border-top:1px solid rgba(232,232,232,.14);animation:trackjit 2.8s steps(1) infinite;
+  background:repeating-linear-gradient(180deg,rgba(232,232,232,.09) 0 2px,transparent 2px 7px)}
+.track::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55))}
+.track .tl{position:absolute;right:10px;bottom:4px;z-index:2;font-size:11px;letter-spacing:.16em;color:var(--dim2)}
+@keyframes trackjit{0%{background-position:0 0}18%{background-position:-120px 2px}22%{background-position:-120px 2px}40%{background-position:50px -1px}62%{background-position:0 1px}64%{background-position:0 3px}66%{background-position:0 1px}85%{background-position:-50px 0}100%{background-position:0 0}}
+.bar{height:32px;display:flex;align-items:center;gap:18px;padding:0 12px;font-size:14px;letter-spacing:.14em;
+  background:rgba(10,10,10,.94);border-top:1px solid rgba(232,232,232,.2)}
+#playOsd.on{color:var(--rec);animation:blink 1s steps(1) infinite}
+main{padding-bottom:92px}
+
+/* ── 导航 ── */
+.nav{padding-top:52px}
+.brand{font-weight:700;font-size:14px;letter-spacing:.2em}
+.brand small{display:block;font-size:10px;letter-spacing:.28em;color:var(--dim2);margin-top:2px;font-weight:400}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:12px;letter-spacing:.18em}
+.links a{color:var(--dim);text-decoration:none}
+.links a:hover{color:var(--phos);text-shadow:0 0 8px rgba(232,232,232,.5)}
+
+/* ── HERO：单列重排 ── */
+.hero{padding:34px 0 0}
+.tape-label{background:var(--phos);color:var(--tape);padding:12px 16px 10px;width:max-content;max-width:100%;transform:rotate(-1.6deg);
+  box-shadow:5px 5px 0 rgba(0,0,0,.6),0 0 0 1px rgba(232,232,232,.2)}
+.tl-top b{display:block;font-family:var(--mono);font-size:26px;line-height:1.1;letter-spacing:.14em}
+.tl-top .tl-sub{display:block;font-size:10px;letter-spacing:.26em;font-weight:700;color:var(--rec);margin-top:3px}
+.tl-bar{display:flex;align-items:center;gap:10px;margin-top:8px;border-top:2px solid var(--tape);padding-top:7px}
+.bc{width:86px;height:14px;background:repeating-linear-gradient(90deg,var(--tape) 0 2px,transparent 2px 4px,var(--tape) 4px 7px,transparent 7px 9px,var(--tape) 9px 10px,transparent 10px 13px)}
+.tl-note{font-size:9px;letter-spacing:.2em;font-weight:700}
+h1{font-size:clamp(46px,13.5vw,58px);line-height:1.08;letter-spacing:.02em;margin:26px 0 8px;font-weight:700}
+.chroma{position:relative}
+.chroma::before,.chroma::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.5}
+.chroma::before{color:var(--rec);transform:translate(-2px,0)}
+.chroma::after{color:var(--chroma);transform:translate(2px,0)}
+.wrong{color:var(--rec);font-size:18px;font-weight:700;letter-spacing:.3em;text-shadow:0 0 12px rgba(255,59,48,.5)}
+.en-sub{margin-top:12px;font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--dim2);line-height:1.9}
+.cta{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border:1px solid var(--phos);background:transparent;
+  color:var(--phos);font-family:var(--hei);font-size:14px;letter-spacing:.22em;text-decoration:none;transition:transform .08s steps(2),box-shadow .08s steps(2)}
+.btn.solid{background:var(--phos);color:var(--tape);font-weight:700}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 rgba(255,59,48,.55)}
+.btn.solid:hover{box-shadow:4px 4px 0 rgba(232,232,232,.35)}
+.meta{margin-top:20px;font-size:11px;letter-spacing:.16em;color:var(--dim2);line-height:2.1}
+
+/* ── CRT 监视器窗 ── */
+.crt{position:relative;aspect-ratio:4/3;margin-top:30px;border:1px solid var(--line);background:#050505;overflow:hidden;
+  box-shadow:0 0 0 6px rgba(232,232,232,.03),0 20px 50px rgba(0,0,0,.7)}
+.crt::before{content:'';position:absolute;inset:0;z-index:1;opacity:.5;animation:noiseShift .3s steps(1) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");background-size:170px}
+.crt::after{content:'';position:absolute;inset:0;z-index:4;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px),
+             radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.cv{position:absolute;z-index:3;font-family:var(--mono);letter-spacing:.16em;color:var(--phos);text-shadow:0 0 8px rgba(232,232,232,.6)}
+.live{top:10px;left:12px;color:var(--rec);text-shadow:0 0 10px rgba(255,59,48,.6)}
+.live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rec);margin-right:7px;animation:blink 1.4s steps(1) infinite}
+.chx{top:10px;right:12px;font-size:14px}
+.tcv{bottom:8px;right:12px;font-size:17px}
+.src{bottom:10px;left:12px;font-family:var(--hei);font-size:11px;letter-spacing:.16em;color:var(--dim)}
+.fig{position:absolute;bottom:-2px;right:15%;width:92px;height:70%;z-index:2;animation:figflick 9s steps(1) infinite}
+.fig::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:25px;height:25px;border-radius:50%;background:#000;box-shadow:0 0 16px 2px rgba(232,232,232,.12)}
+.fig::after{content:'';position:absolute;top:22px;left:50%;transform:translateX(-50%);width:64px;height:calc(100% - 22px);border-radius:28px 28px 5px 5px;background:#000;box-shadow:0 0 20px 4px rgba(232,232,232,.1)}
+@keyframes figflick{0%{opacity:.9}8%{opacity:0}12%{opacity:.9}47%{opacity:.9}48%{opacity:0}52%{opacity:.9}90%{opacity:.9}93%{opacity:.35}100%{opacity:.9}}
+.crt-cap{margin-top:10px;font-size:10px;letter-spacing:.18em;color:var(--dim2)}
+
+/* ── 本地新闻跑马灯：纵向堆叠 ── */
+.newstick{display:flex;flex-direction:column;margin-top:52px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.newstick .tag{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--phos);color:var(--tape);padding:10px 12px;font-size:12px;font-weight:700;letter-spacing:.14em}
+.newstick .dot{width:8px;height:8px;border-radius:50%;background:var(--rec);animation:blink 1.4s steps(1) infinite}
+.rail{overflow:hidden;display:flex;align-items:center}
+.rail-in{display:flex;align-items:center;width:max-content;animation:marq 34s linear infinite;font-size:12px;letter-spacing:.1em;padding:10px 0}
+.rail-in span{padding:0 20px;white-space:nowrap}
+.sep{color:var(--rec)}
+.bad{color:var(--rec);font-weight:700}
+.rail-in .dim{color:var(--dim2)}
+
+/* ── EAS ── */
+.eas{margin-top:64px}
+.hz{height:8px;background:repeating-linear-gradient(45deg,var(--tape) 0 12px,var(--eas) 12px 24px)}
+.eas-bar{display:flex;flex-direction:column;background:var(--eas);border-top:1px solid var(--tape);border-bottom:1px solid var(--tape)}
+.eas-title{background:var(--tape);color:var(--eas);padding:10px 14px;text-align:center;font-weight:700;font-size:13px;letter-spacing:.3em;line-height:1.8}
+.eas-rail{overflow:hidden;display:flex;align-items:center}
+.eas-in{display:flex;align-items:center;width:max-content;animation:marq 24s linear infinite;color:var(--tape);font-weight:700;font-size:13px;letter-spacing:.14em;padding:11px 0}
+.eas-in span{padding:0 22px;white-space:nowrap}
+.eas-note{margin-top:12px;font-size:11px;letter-spacing:.18em;color:var(--dim2);line-height:2}
+
+/* ── 分区 ── */
+.sect{margin-top:72px}
+.shead{border-bottom:1px solid var(--line);padding-bottom:12px}
+.shead h2{font-size:19px;font-weight:700;letter-spacing:.26em}
+.sl{color:var(--rec);margin-right:10px}
+.no{display:block;margin-top:6px;font-family:var(--mono);font-size:13px;letter-spacing:.26em;color:var(--dim2)}
+
+/* ── 丢失帧 ── */
+.lostframe{position:relative;height:210px;margin-top:24px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  border:1px dashed rgba(232,232,232,.45);background:rgba(232,232,232,.03);cursor:pointer}
+.cover{font-size:11px;letter-spacing:.3em;color:var(--dim);text-align:center;padding:0 20px;transition:opacity .12s steps(2)}
+.lostframe:hover .cover,.lostframe.held .cover,.lostframe:focus .cover{opacity:.06}
+.hidden{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:var(--phos);color:var(--tape);opacity:0;transition:opacity .12s steps(2)}
+.lostframe:hover .hidden,.lostframe.held .hidden,.lostframe:focus .hidden{opacity:1}
+.hidden .msg{position:relative;z-index:3;font-size:26px;font-weight:700;letter-spacing:.32em;text-indent:.32em}
+.lostframe:hover .msg,.lostframe.held .msg,.lostframe:focus .msg{animation:shake .18s steps(2) infinite}
+@keyframes shake{0%{transform:translateX(0)}50%{transform:translateX(2px)}100%{transform:translateX(-2px)}}
+.hidden .sub{position:relative;z-index:3;font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--rec);text-align:center;padding:0 12px}
+.hidden::after{content:'';position:absolute;inset:0;z-index:2;opacity:.2;mix-blend-mode:multiply;animation:noiseShift .4s steps(1) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");background-size:120px}
+.figs{position:absolute;bottom:0;left:0;right:0;z-index:2;display:flex;justify-content:center;gap:64px;opacity:.15}
+.figs i{position:relative;width:34px;height:54px;filter:blur(.6px)}
+.figs i::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--tape)}
+.figs i::after{content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);width:23px;height:44px;border-radius:10px 10px 2px 2px;background:var(--tape)}
+.capt{margin-top:14px;font-size:11px;letter-spacing:.16em;color:var(--dim2);line-height:2}
+
+/* ── 回收档案：卡片堆叠 ── */
+.tapes{margin-top:4px}
+.tapes li{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:20px 2px 22px;border-bottom:1px solid var(--line);cursor:pointer}
+.tapes li:hover{background:rgba(232,232,232,.05)}
+.tapes li.unreg:hover{background:rgba(255,59,48,.06)}
+.thumb{position:relative;grid-column:1/-1;width:100%;height:158px;border:1px solid var(--line);overflow:hidden;background:#000}
+.thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(.55)}
+.thumb .nz{position:absolute;inset:0;z-index:2;opacity:.35;mix-blend-mode:screen;animation:noiseShift .4s steps(1) infinite;
+  box-shadow:inset 3px 0 8px rgba(255,59,48,.25),inset -3px 0 8px rgba(89,216,216,.22);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");background-size:110px}
+.thumb .sp{position:absolute;right:6px;bottom:4px;z-index:3;font-family:var(--mono);font-size:14px;letter-spacing:.2em;color:var(--phos);text-shadow:0 0 6px rgba(232,232,232,.7)}
+.thumb .q{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:44px;color:rgba(232,232,232,.4)}
+.code{grid-column:1;font-family:var(--mono);font-size:20px;letter-spacing:.2em}
+.st{grid-column:2;align-self:center;justify-self:end;font-family:var(--mono);font-size:12px;letter-spacing:.2em;padding:3px 10px;border:1px solid rgba(232,232,232,.4);color:var(--dim);white-space:nowrap}
+.st.warn{border-color:var(--rec);color:var(--rec);animation:blink 1.4s steps(1) infinite}
+.name{grid-column:1/-1;font-size:13px;opacity:.88}
+.meta{grid-column:1/-1;margin:0;font-size:11px;letter-spacing:.16em;color:var(--dim)}
+
+/* ── 入场券：单列 ── */
+.cards{display:flex;flex-direction:column;gap:30px;margin-top:34px}
+.card{position:relative;border:1px solid var(--line);background:rgba(232,232,232,.02);padding:34px 22px 26px}
+.card .tag{position:absolute;top:-12px;left:18px;background:var(--tape);border:1px solid var(--line);padding:3px 12px;font-size:11px;letter-spacing:.22em}
+.amt{font-family:var(--mono);font-size:42px;line-height:1.2;margin:10px 0 4px}
+.amt small{font-size:16px;color:var(--dim)}
+.card ul{margin:10px 0 0}
+.card li{padding:6px 0;font-size:13px}
+.card li::before{content:'▸ ';color:var(--rec)}
+.donot{display:inline-block;margin-top:20px;background:var(--eas);color:var(--tape);font-weight:700;font-size:11px;letter-spacing:.2em;padding:7px 12px}
+.card .btn{margin-top:22px}
+
+/* ── 页脚 ── */
+footer{margin-top:80px;border-top:1px solid rgba(232,232,232,.22);padding:30px 0 24px}
+.frow{display:flex;flex-direction:column;gap:14px;font-size:12px;letter-spacing:.14em;color:var(--dim)}
+.redact{background:var(--phos);color:var(--tape);padding:2px 10px;font-weight:700;user-select:none;cursor:not-allowed}
+.fin{margin-top:24px;font-family:var(--mono);font-size:14px;letter-spacing:.3em;color:rgba(232,232,232,.35)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="fx noise" aria-hidden="true"></div>
+<div class="fx scan" aria-hidden="true"></div>
+<div class="fx roll" aria-hidden="true"></div>
+<div class="fx vig" aria-hidden="true"></div>
+<div class="fx" id="glitchband" aria-hidden="true"></div>
+
+<header class="osd-top" aria-hidden="true">
+  <div class="rec"><span class="dot"></span>REC</div>
+  <div class="ch">CH-04 城市一台 · SP</div>
+  <div class="tc" id="tc">PM 11:47:00</div>
+</header>
+
+<main>
+  <nav class="nav wrap">
+    <div class="brand">▮ 信号档案<small>SIGNAL ARCHIVE · 回收中</small></div>
+    <div class="links">
+      <a href="#tapes">档案 TAPES</a>
+      <a href="#eas">广播 EAS</a>
+      <a href="#lost">丢失帧 LOST</a>
+      <a href="#access">入场 ACCESS</a>
+    </div>
+  </nav>
+
+  <section class="hero wrap">
+    <div class="tape-label">
+      <div class="tl-top"><b>TAPE 03</b><span class="tl-sub">RECOVERED · DO NOT REWIND</span></div>
+      <div class="tl-bar"><span class="bc"></span><span class="tl-note">IF FOUND, DO NOT PLAY</span></div>
+    </div>
+    <h1 class="chroma" data-text="11:47 信号">11:47 信号</h1>
+    <p class="wrong">这不是测试广播</p>
+    <p class="en-sub">ANALOG HORROR · LOCAL BROADCAST GONE WRONG · 2026</p>
+    <div class="cta">
+      <a class="btn solid" href="#tapes">▶ 播放 TAPE 01</a>
+      <a class="btn" href="#lost">查看丢失帧</a>
+    </div>
+    <p class="meta">回收于 1997.04.03 · 信号源 88.3 MHz · 档案帧号 04712 · 入场受限 300 人</p>
+    <div class="crt" role="img" aria-label="CRT 监视器画面：雪噪中出现一个人形剪影">
+      <span class="cv live"><i></i>LIVE</span>
+      <span class="cv chx">CH-04</span>
+      <div class="fig" aria-hidden="true"></div>
+      <span class="cv tcv" id="crtc">PM 11:47:07</span>
+      <span class="cv src">信号源：未知电视台</span>
+    </div>
+    <p class="crt-cap">上图为信号接入前的最后一帧 · 图中人数与到场人数不符</p>
+  </section>
+
+  <section class="newstick" aria-label="本地新闻跑马灯">
+    <div class="tag"><span class="dot"></span>城市一台 · 晚间新闻</div>
+    <div class="rail">
+      <div class="rail-in">
+        <span>今日天气：多云，夜间有雾，能见度低</span><span class="sep">///</span>
+        <span>城西第三小学明日停课一天</span><span class="sep">///</span>
+        <span>本台将于 23:00 进行信号检修，期间画面中断属正常现象</span><span class="sep">///</span>
+        <span class="bad">请各位居民核对自家门牌号 —— 如有变动，无需上报</span><span class="sep">///</span>
+        <span>如果您家的灯还亮着，请把它关掉</span><span class="sep">///</span>
+        <span class="dim">本台感谢您的观看。本台一直都在。</span><span class="sep">///</span>
+        <span>今日天气：多云，夜间有雾，能见度低</span><span class="sep">///</span>
+        <span>城西第三小学明日停课一天</span><span class="sep">///</span>
+        <span>本台将于 23:00 进行信号检修，期间画面中断属正常现象</span><span class="sep">///</span>
+        <span class="bad">请各位居民核对自家门牌号 —— 如有变动，无需上报</span><span class="sep">///</span>
+        <span>如果您家的灯还亮着，请把它关掉</span><span class="sep">///</span>
+        <span class="dim">本台感谢您的观看。本台一直都在。</span><span class="sep">///</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="eas" id="eas">
+    <div class="hz"></div>
+    <div class="eas-bar">
+      <div class="eas-title">EAS 应急警报广播</div>
+      <div class="eas-rail">
+        <div class="eas-in">
+          <span>⚠ 未知信号已接入本地区有线电视网</span>
+          <span>⚠ 请勿调整您的接收器</span>
+          <span>⚠ 23:00 之后请勿单独观看</span>
+          <span>⚠ 如画面中出现您认识的人，请勿应答</span>
+          <span>⚠ 本警报不是测试</span>
+          <span>⚠ 未知信号已接入本地区有线电视网</span>
+          <span>⚠ 请勿调整您的接收器</span>
+          <span>⚠ 23:00 之后请勿单独观看</span>
+          <span>⚠ 如画面中出现您认识的人，请勿应答</span>
+          <span>⚠ 本警报不是测试</span>
+        </div>
+      </div>
+    </div>
+    <div class="hz"></div>
+    <p class="eas-note wrap">EAS 插播 · 来源：未知电视台 · 时间码 PM 11:47:07 · 请勿调整您的接收器</p>
+  </section>
+
+  <section class="sect wrap" id="lost">
+    <div class="shead"><h2><span class="sl">//</span>丢失帧</h2><span class="no">LOST FRAMES // 仅此一帧</span></div>
+    <div class="lostframe" id="lostframe" tabindex="0" role="button" aria-label="此处画面丢失 4 秒，按住查看丢失帧">
+      <div class="cover">▮▮ 此处画面丢失 4 秒 ▮▮ · 按住此处查看丢失帧</div>
+      <div class="hidden" aria-hidden="true">
+        <div class="msg">别 看 镜 子</div>
+        <div class="sub">FRAME 04712 · 11:47:07 · 仅此一帧</div>
+        <div class="figs" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <p class="capt">该帧不存在于任何母带复制本 · 若您截到了它，请勿传播 —— 档案管理员</p>
+  </section>
+
+  <section class="sect wrap" id="tapes">
+    <div class="shead"><h2><span class="sl">//</span>回收档案</h2><span class="no">ARCHIVE // 3 RECOVERED</span></div>
+    <ul class="tapes">
+      <li data-tape="TAPE 01" tabindex="0">
+        <span class="thumb"><img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=640&q=60&fm=jpg" alt="TAPE 01 画面：新闻演播厅观众席" loading="lazy" onerror="this.style.display='none'"><i class="nz" aria-hidden="true"></i><b class="sp">SP</b></span>
+        <span class="code">TAPE 01</span>
+        <span class="st">已回收</span>
+        <span class="name">「晚间新闻 · 完整录像」——第七分钟，主播念出了你家门牌号。</span>
+        <span class="meta">1997.04.03 · 22:00 · 时长 28:44</span>
+      </li>
+      <li data-tape="TAPE 02" tabindex="0">
+        <span class="thumb"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=640&q=60&fm=jpg" alt="TAPE 02 画面：夜间起雾的校外林地" loading="lazy" onerror="this.style.display='none'"><i class="nz" aria-hidden="true"></i><b class="sp">SP</b></span>
+        <span class="code">TAPE 02</span>
+        <span class="st warn">画面异常</span>
+        <span class="name">「少儿节目 · 停播特辑」——最后一分钟只有水声，和一个慢慢转头的背影。</span>
+        <span class="meta">1997.04.03 · 23:12 · 时长 12:03</span>
+      </li>
+      <li class="unreg" data-tape="TAPE 03" tabindex="0">
+        <span class="thumb"><i class="nz" aria-hidden="true"></i><b class="q" aria-hidden="true">?</b><b class="sp">SP</b></span>
+        <span class="code">TAPE 03</span>
+        <span class="st warn">未登记</span>
+        <span class="name">「本盘录像没有标签」——档案管理员坚持称：它从来不在入库单上。</span>
+        <span class="meta">??????.??.?? · 11:47 · 时长 ??:??</span>
+      </li>
+    </ul>
+    <p class="capt">点击任一档案行可在走带机构中加载播放 · 档案仅限本页播放，禁止复制</p>
+  </section>
+
+  <section class="sect wrap" id="access">
+    <div class="shead"><h2><span class="sl">//</span>入场券</h2><span class="no">ACCESS // LIMITED 300</span></div>
+    <div class="cards">
+      <article class="card">
+        <span class="tag">观看券 · TAPE 01-03</span>
+        <div class="amt">¥45<small> / 人</small></div>
+        <ul>
+          <li>三盘录像完整播放权限（72 小时）</li>
+          <li>获得第一层线索：电台频率 88.3 MHz</li>
+          <li>丢失帧高清截图一套</li>
+          <li>不承诺你在播放时是独自一人</li>
+        </ul>
+        <span class="donot">DO NOT REWIND · 请勿倒带</span>
+        <a class="btn solid" href="#access" onclick="return false">立即领取观看券</a>
+      </article>
+      <article class="card">
+        <span class="tag">调查员证 · FULL ACCESS</span>
+        <div class="amt">¥128<small> / 人</small></div>
+        <ul>
+          <li>全部录像 + 未播出彩蛋带 TAPE 00</li>
+          <li>线下信号站坐标（周六 23:00 开放）</li>
+          <li>对讲机呼号一枚，可接入应急广播网</li>
+          <li>通关者将收到第四盘带 · 邮寄到家</li>
+        </ul>
+        <span class="donot">DO NOT PLAY TAPE 00 · 勿单独播放</span>
+        <a class="btn" href="#access" onclick="return false">申请调查员证</a>
+      </article>
+    </div>
+    <p class="capt">限量 300 张 · 目前余 17 · 售出后不退不换 · 因观看产生的一切后续由观看者自行承担</p>
+  </section>
+
+  <footer class="wrap">
+    <div class="frow">
+      <span>应急广播频率：88.3 MHz</span>
+      <span>信号站：<b class="redact">老城纺织厂 3 号仓库</b></span>
+      <span>联络人：<b class="redact">管理员 ████</b></span>
+      <span>母带状态：<b class="redact">已被抹除 4 秒</b></span>
+    </div>
+    <div class="fin">STOP ■ 请在本页离开前倒带 · REWIND BEFORE LEAVING</div>
+  </footer>
+</main>
+
+<div class="osd-bottom" aria-hidden="true">
+  <div class="track"><span class="tl">TRACKING ▼▼</span></div>
+  <div class="bar">
+    <span id="playOsd">▶ PLAY</span>
+    <span id="counter">TAPE 0:00:00</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var tc=document.getElementById('tc'),cnt=document.getElementById('counter'),crtc=document.getElementById('crtc'),play=document.getElementById('playOsd');
+  var s=0;
+  setInterval(function(){
+    s++;
+    var ss=('0'+(s%60)).slice(-2),mm=('0'+(Math.floor(s/60)%60)).slice(-2),hh=('0'+Math.floor(s/3600)).slice(-2);
+    tc.textContent='PM 11:47:'+ss;
+    if(crtc){crtc.textContent='PM 11:47:'+ss;}
+    cnt.textContent='TAPE '+hh+':'+mm+':'+ss;
+  },1000);
+
+  var band=document.getElementById('glitchband');
+  (function glitch(){
+    setTimeout(function(){
+      band.style.top=(6+Math.random()*76)+'%';
+      document.body.classList.add('glitch');
+      setTimeout(function(){document.body.classList.remove('glitch');},110+Math.random()*170);
+      glitch();
+    },4200+Math.random()*8200);
+  })();
+
+  var lf=document.getElementById('lostframe');
+  lf.addEventListener('pointerdown',function(e){e.preventDefault();lf.classList.add('held');});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+    lf.addEventListener(ev,function(){lf.classList.remove('held');});
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tapes li'),function(li){
+    li.addEventListener('click',function(){
+      play.textContent='▶ PLAY '+li.getAttribute('data-tape');
+      play.classList.add('on');
+      setTimeout(function(){play.textContent='▶ PLAY';play.classList.remove('on');},1800);
+    });
+  });
+})();
+</script>
+</body>
+</html>
