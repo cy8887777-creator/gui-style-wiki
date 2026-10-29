@@ -1,42 +1,36 @@
 ---
 id: op-art
-name_zh: 欧普艺术
-name_en: Op Art
+zh: 欧普艺术
+en: Op Art
 family: postmodern-pop
 era: 1960s
 mode: light
 tags: ["高对比", "几何", "渐变"]
 best_for: ["展览视觉", "电子音乐封面", "概念站", "印刷品设计"]
 avoid_for: ["需要放松的阅读场景", "光敏人群慎用"]
-search_terms: ["欧普艺术", "Op Art", "高对比", "几何", "渐变"]
 source: known
-verified: "补写待核验"
-fingerprint:
-  圆角: "无"
-  阴影: "无"
-  色数: "2（黑白）"
-  渐变: "线宽渐变"
-  规律: "系统变形"
-  密度: "高（线）"
+fp: {"圆角": "无", "阴影": "无", "色数": "2（黑白）", "渐变": "线宽渐变", "规律": "系统变形", "密度": "高（线）"}
+colors: [{"h": "#141414", "name": "墨黑", "use": "线条"}, {"h": "#FAFAF8", "name": "纸白", "use": "底"}]
+cover: {"t": "opart", "bg": "#FAFAF8", "fg": "#141414", "ac": "#141414"}
+gui_tier: pers
+heat: 1.5
+demo_pages:
+  - {"label": "Web 演示", "device": "web", "path": "demos/op-art/web.html"}
+  - {"label": "移动演示", "device": "mobile", "path": "demos/op-art/mobile.html"}
 ---
 
 # 欧普艺术（Op Art）
 
-> 家族：postmodern-pop · 年代：1960s
+> 家族：postmodern-pop · 年代：1960s · 通用性：个性
 
 ## 1 一句话
 
 欧普艺术（Op Art）：黑白波浪线骗过视网膜——明明是纸，你却看见了起伏与流动。
 
-**观感**：眩晕、精密、催眠——盯着看三秒纸面开始蠕动。
-
 ## 2 家族层
 
 - **年代**：1960s
 - **来历与演化**：1964-1966 年欧美 Op Art（Optical Art）运动：Bridget Riley《Fall》、Victor Vasarely 的 Vega 系列是坐标；1965 年 MoMA《The Responsive Eye》将其推上顶峰（也被时尚界即时收割）。科学基础是视觉生理学（视网膜残留与错觉）。
-
-**易混淆判别**：
-
 - **vs psychedelic**：迷幻靠色彩震动；欧普只用黑白几何做生理错觉——致幻方式不同
 - **vs swiss-style**：同是黑白几何，瑞士求秩序；欧普求错觉
 
@@ -50,28 +44,39 @@ fingerprint:
 |---|---|---|
 | `#141414` | 墨黑 | 线条 |
 | `#FAFAF8` | 纸白 | 底 |
-
-严格黑白（Riley 后期用彩色但经典期黑白）；多一色都是杂音。
-
-- **排版**：几乎无文字；需要时用极小等宽注释，不与图形争夺。
 - **动效**：极缓慢的线宽波动即可引发流动错觉；或完全静止（错觉自己会动）。
 - **不要**：不要加颜色、不要打破规律、不要小图案破坏整体场。
 - **素材方针**：丝网印刷的均匀平面；无笔触无纹理。
 
 **适用品类**：展览视觉、电子音乐封面、概念站、印刷品设计
+
 **避开品类**：需要放松的阅读场景、光敏人群慎用
 
 ## 4 机器层
 
 指纹速览：圆角 无 · 阴影 无 · 色数 2（黑白） · 渐变 线宽渐变 · 规律 系统变形 · 密度 高（线）
 
-**可复制 AI 提示词**：
+## 5 血统
+
+- 来源状态：`known`
+- 血统说明：Bridget Riley/Victor Vasarely 与 MoMA 1965《The Responsive Eye》；待核验。
+
+## 6 提示词集
+
+### 旧版九槽提示词
 
 ```
 用欧普艺术（Op Art）风格设计：纯白底 #FAFAF8 上黑色 #141414 波浪线系统——12 条线从细到粗渐变线宽，规律中埋一个变形变量制造凸包错觉；严格黑白无第三色；极小等宽注释或完全无字；极缓慢波动即可引发流动感。用几何骗过视网膜。
 ```
 
-## 5 血统
+**负面约束**：不要加颜色、不要打破规律、不要小图案破坏整体场。
 
-- 来源状态：`known`（补写待核验）
-- 血统说明：Bridget Riley/Victor Vasarely 与 MoMA 1965《The Responsive Eye》；待核验。
+## 7 演示与实例
+
+**双端演示**：
+- Web 演示（web）：`demos/op-art/web.html`
+- 移动演示（mobile）：`demos/op-art/mobile.html`
+
+**生成实例**：
+- 实例1 · 旧版提示词：demos/op-art-L-v2/web.html（GLM-5.3-Flash，2026-10-29）
+
