@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星环竞技场 SRC · 赛况直播 // 电竞 HUD</title>
+<style>
+/* 电竞 HUD：赛场黑蓝 #0F1118 · 战队红 #FF4655（A队/爆发）· 对抗绿 #18E299（B队/增益）· 高亮白 #FFFFFF
+   纪律：斜切 -12° / 对抗双色+白 / 禁渐变 / 禁细字重 / 毫秒级动效 / 10 米外可读 */
+:root{--bg:#0F1118;--red:#FF4655;--grn:#18E299;--wht:#FFFFFF;--mono:"JetBrains Mono","Noto Sans SC",monospace;--disp:"ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);overflow-x:hidden}
+body{font-family:var(--mono);color:var(--wht);padding:26px 30px 22px;min-height:100vh}
+.stage{max-width:1380px;margin:0 auto;position:relative;animation:shake 5s steps(2) infinite}
+@keyframes shake{0%,2.8%,100%{transform:translate(0,0)}3%{transform:translate(2px,-2px)}3.3%{transform:translate(-2px,2px)}3.6%{transform:translate(2px,1px)}3.9%{transform:translate(-1px,-1px)}4.3%{transform:translate(0,0)}}
+/* ── 记分板 ── */
+.scorebar{display:flex;justify-content:center;align-items:stretch;margin-bottom:24px}
+.tpanel{transform:skewX(-12deg);padding:14px 34px;display:flex;align-items:center;gap:14px;box-shadow:0 0 26px rgba(0,0,0,.55)}
+.tpanel>*{transform:skewX(12deg)}
+.tpanel.a{background:var(--red)}
+.tpanel.b{background:var(--grn)}
+.tpanel .tn{font-family:var(--disp);font-size:30px;letter-spacing:.1em;color:var(--bg);font-weight:900}
+.tpanel .te{font-size:12px;letter-spacing:.24em;color:rgba(15,17,24,.85);font-weight:700}
+.smid{background:#161A23;border:1px solid rgba(255,255,255,.14);transform:skewX(-12deg);padding:10px 30px;margin:0 -6px;z-index:2;box-shadow:0 0 26px rgba(0,0,0,.6)}
+.smid>*{transform:skewX(12deg)}
+.score{font-size:56px;font-weight:700;letter-spacing:.08em;line-height:1;text-align:center}
+.score .r{color:var(--red)}.score .g{color:var(--grn)}
+.subline{font-size:11.5px;letter-spacing:.28em;text-align:center;margin-top:6px;color:rgba(255,255,255,.75);font-weight:700}
+.timer{font-size:20px;font-weight:700;text-align:center;margin-top:2px}
+.timer i{font-style:normal;animation:blink 1s steps(1) infinite}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:.15}}
+/* ── 四角信息区 ── */
+.corner{position:absolute;width:300px;z-index:3}
+.corner h4{font-size:11px;letter-spacing:.3em;font-weight:700;margin-bottom:8px;color:rgba(255,255,255,.85)}
+.plate{background:#141824;border:1px solid rgba(255,255,255,.14);transform:skewX(-12deg);padding:12px 16px;box-shadow:0 0 20px rgba(0,0,0,.5)}
+.plate>*{transform:skewX(12deg)}
+.tl{top:0;left:0}
+.tr{top:0;right:0}
+.bl{bottom:0;left:0}
+.br{bottom:0;right:0}
+.arena{position:relative;height:390px;margin:6px 0 18px}
+.hpbar{display:flex;gap:3px;margin:5px 0 9px}
+.hpbar i{flex:1;height:13px;background:rgba(255,255,255,.13)}
+.hpbar.hp i:nth-child(-n+7){background:var(--red);box-shadow:0 0 8px rgba(255,70,85,.55)}
+.hpbar.ar i:nth-child(-n+3){background:var(--wht)}
+.tag{font-size:12px;letter-spacing:.14em;font-weight:700}
+.tag.r{color:var(--red)}.tag.g{color:var(--grn)}
+.econ{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-top:4px;letter-spacing:.06em}
+.hist{display:flex;gap:4px;margin-bottom:9px}
+.hist i{width:14px;height:14px}
+.hist i.a{background:var(--red)}.hist i.b{background:var(--grn)}
+/* 小地图 */
+.mmap{background:#0B0D13;border:1px solid rgba(255,255,255,.18);width:230px;height:230px;position:relative;overflow:hidden}
+.mmap svg{position:absolute;inset:0;width:100%;height:100%}
+.pdot{position:absolute;width:9px;height:9px;border-radius:50%}
+.pdot.a{background:var(--red);box-shadow:0 0 8px rgba(255,70,85,.8)}
+.pdot.b{background:var(--grn);box-shadow:0 0 8px rgba(24,226,153,.8)}
+.pdot.me{width:13px;height:13px;border:2px solid #fff}
+.mlab{position:absolute;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.6);font-weight:700}
+/* 六边形技能 */
+.hexes{display:flex;gap:10px;justify-content:flex-start}
+.hex{width:62px;height:70px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hex::before{content:"";position:absolute;inset:0;background:var(--grn);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.hex::after{content:"";position:absolute;inset:2px;background:#141824;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.hex svg{width:26px;height:26px;position:relative;z-index:1;stroke:var(--wht);fill:none;stroke-width:2}
+.hex .cd{position:absolute;inset:0;z-index:1;background:conic-gradient(rgba(6,8,12,.85) 0 58%,transparent 58% 100%);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.hex .t{position:absolute;bottom:8px;z-index:2;font-size:9.5px;font-weight:700}
+.hexlbl{font-size:10.5px;letter-spacing:.2em;margin-top:7px;color:rgba(255,255,255,.65);font-weight:700}
+/* ── 击杀播报 ── */
+.feed{position:absolute;top:132px;right:0;width:300px;z-index:4}
+.frow{background:rgba(11,13,19,.88);border-left:3px solid var(--red);padding:7px 12px;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.06em;transform:skewX(-12deg);animation:fin .16s steps(3) both}
+.frow>*{display:inline-block;transform:skewX(12deg)}
+.frow .a,.frow .b{background:var(--red);color:var(--bg);padding:1px 7px;font-weight:800}
+.frow .b{background:var(--grn)}
+.frow .how{color:rgba(255,255,255,.92);margin:0 8px;font-size:10.5px}
+@keyframes fin{from{transform:skewX(-12deg) translateX(26px);opacity:0}to{opacity:1}}
+/* ── 中央爆闪 ── */
+.flash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:5}
+.flash .en{font-family:var(--disp);font-size:104px;letter-spacing:.06em;color:var(--wht);transform:skewX(-6deg);line-height:1;
+  text-shadow:0 0 28px rgba(255,255,255,.5),0 0 6px rgba(255,255,255,.9);animation:pop 5s steps(1) infinite}
+.flash .zh{font-family:var(--disp);font-size:30px;letter-spacing:.5em;text-indent:.5em;color:var(--red);margin-top:10px;
+  text-shadow:0 0 18px rgba(255,70,85,.6);animation:pop 5s steps(1) infinite .05s}
+@keyframes pop{0%{opacity:0;transform:skewX(-6deg) scale(.6)}2.6%{opacity:1;transform:skewX(-6deg) scale(1.07)}4.2%{transform:skewX(-6deg) scale(1)}72%{opacity:1}80%,100%{opacity:0}}
+/* ── 选手数据 ── */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.srow{display:flex;align-items:center;gap:14px;background:#141824;border:1px solid rgba(255,255,255,.12);padding:10px 16px;transform:skewX(-12deg);transition:background .12s linear}
+.srow:hover{background:#1B2130}
+.srow>*{transform:skewX(12deg)}
+.srow .bar{width:5px;align-self:stretch}
+.srow.a .bar{background:var(--red)}.srow.b .bar{background:var(--grn)}
+.srow .nm{font-family:var(--disp);font-size:19px;letter-spacing:.08em;min-width:96px}
+.srow .kd{font-size:25px;font-weight:700;margin-left:auto;letter-spacing:.04em}
+.srow .st{font-size:11.5px;color:rgba(255,255,255,.65);font-weight:700;letter-spacing:.08em;text-align:right;line-height:1.5}
+/* ── 底部播报条 ── */
+.ticker{margin-top:14px;background:#141824;border:1px solid rgba(255,255,255,.12);padding:10px 18px;font-size:12.5px;letter-spacing:.2em;font-weight:700;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ticker .live{color:var(--red)}
+.pip{display:inline-block;width:9px;height:9px;background:var(--red);margin-right:8px;animation:blink .9s steps(1) infinite;box-shadow:0 0 9px rgba(255,70,85,.9)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="scorebar">
+    <div class="tpanel a"><span class="tn">苍雷 CLG</span><span class="te">A 队 // 进攻方</span></div>
+    <div class="smid">
+      <div class="score"><span class="r">11</span> : <span class="g">9</span></div>
+      <div class="timer">01:47<i>:</i>23 · 第 21 回合 / BO30</div>
+      <div class="subline">星环冠军联赛 · 常规赛 W7</div>
+    </div>
+    <div class="tpanel b"><span class="te">B 队 // 防守方</span><span class="tn">白夜 PHN</span></div>
+  </div>
+
+  <div class="arena">
+  <div class="feed">
+    <div class="frow"><span class="a">苍雷 · 夜刃</span><span class="how">▸ 爆头</span><span class="b">白夜 · 霜鳞</span></div>
+    <div class="frow" style="animation-delay:.9s"><span class="a">苍雷 · 荒火</span><span class="how">▸ 雷殛</span><span class="b">白夜 · 断潮</span></div>
+    <div class="frow" style="border-left-color:var(--grn);animation-delay:1.8s"><span class="b">白夜 · 聆风</span><span class="how">▸ 近战</span><span class="a">苍雷 · 石雨</span></div>
+  </div>
+
+  <div class="corner tl">
+    <div class="plate">
+      <h4>我方状态 // 苍雷 · 夜刃</h4>
+      <div class="tag r">HP 70 / 100</div>
+      <div class="hpbar hp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="tag">护甲 30 / 50</div>
+      <div class="hpbar ar"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <div class="corner tr">
+    <div class="plate">
+      <h4>计分卡 // SCOREBOARD</h4>
+      <div class="hist"><i class="a"></i><i class="a"></i><i class="b"></i><i class="a"></i><i class="b"></i><i class="b"></i><i class="a"></i><i class="a"></i><i class="b"></i><i class="a"></i></div>
+      <div class="econ"><span class="tag r">经济 ¥23,400</span><span class="tag g">¥18,900</span></div>
+    </div>
+  </div>
+
+  <div class="corner bl">
+    <div class="mmap">
+      <svg viewBox="0 0 230 230">
+        <path d="M0 0h230v230H0z" fill="none"/>
+        <path d="M115 0v90M115 140v90M0 115h80M150 115h80" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
+        <path d="M30 30h60v60h-60zM140 140h60v60h-60z" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.22)" stroke-width="1.6"/>
+        <path d="M60 60c40 10 70 40 110 110" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6" stroke-dasharray="5 5"/>
+      </svg>
+      <span class="mlab" style="left:44px;top:20px">A 区</span>
+      <span class="mlab" style="right:44px;bottom:20px">B 区</span>
+      <span class="pdot a" style="left:52px;top:66px"></span>
+      <span class="pdot a" style="left:88px;top:44px"></span>
+      <span class="pdot a me" style="left:70px;top:88px"></span>
+      <span class="pdot a" style="left:120px;top:110px"></span>
+      <span class="pdot a" style="left:40px;top:120px"></span>
+      <span class="pdot b" style="left:168px;top:158px"></span>
+      <span class="pdot b" style="left:186px;top:176px"></span>
+      <span class="pdot b" style="left:150px;top:184px"></span>
+      <span class="pdot b" style="left:178px;top:142px"></span>
+    </div>
+    <div class="hexlbl">A 区已占领 · 中路交火中</div>
+  </div>
+
+  <div class="corner br">
+    <div class="hexes">
+      <div class="hex"><svg viewBox="0 0 24 24"><path d="M3 10c4-6 14-6 18 0-4 6-14 6-18 0z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="cd" style="background:conic-gradient(rgba(6,8,12,.85) 0 0,transparent 0 0)"></span><span class="t"></span></div>
+      <div class="hex"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
+      <div class="hex"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7z"/></svg><span class="cd"></span><span class="t">12s</span></div>
+    </div>
+    <div class="hexlbl">战术装备 // 烟雾 · 闪爆 · 护甲</div>
+  </div>
+  </div><!-- /arena -->
+
+  <div class="flash">
+    <div class="en">TRIPLE KILL</div>
+    <div class="zh">三连击破</div>
+  </div>
+
+  <section class="stats">
+    <div class="srow a"><span class="bar"></span><span class="nm">夜刃</span><span class="kd">15 / 3</span><span class="st">ADR 142<br>爆头率 38%</span></div>
+    <div class="srow b"><span class="bar"></span><span class="nm">聆风</span><span class="kd">12 / 6</span><span class="st">ADR 128<br>爆头率 31%</span></div>
+    <div class="srow a"><span class="bar"></span><span class="nm">荒火</span><span class="kd">11 / 7</span><span class="st">ADR 117<br>爆头率 22%</span></div>
+    <div class="srow b"><span class="bar"></span><span class="nm">断潮</span><span class="kd">9 / 9</span><span class="st">ADR 104<br>爆头率 27%</span></div>
+  </section>
+
+  <div class="ticker">
+    <span><span class="pip"></span><span class="live">LIVE 直播中</span> · 观赛 1,284,391</span>
+    <span>SRC 星环冠军联赛 · 常规赛第 7 周 // 解说：远舟 / 栗子</span>
+  </div>
+</div>
+</body>
+</html>

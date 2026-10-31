@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>云枢 ERP · 订单管理 — Element Plus 风格 B</title>
+<style>
+/* ========== 设计令牌（Element Plus 官方基调） ========== */
+:root{
+  --page:#F2F3F5; --panel:#FFFFFF; --blank:#FFFFFF;
+  --pri:#409EFF; --pri-h:#79BBFF; --pri-a:#337ECC;
+  --pri-light:#ECF5FF; --pri-border:#D9ECFF; --pri-l2:#C6E2FF;
+  --ok:#67C23A; --ok-light:#F0F9EB; --ok-border:#E1F3D8;
+  --warn:#E6A23C; --warn-light:#FDF6EC; --warn-border:#FAECD8;
+  --bad:#F56C6C; --bad-light:#FEF0F0; --bad-border:#FDE2E2;
+  --info:#909399; --info-light:#F4F4F5; --info-border:#E9E9EB;
+  --t1:#303133; --t2:#606266; --t3:#909399; --t4:#A8ABB2;
+  --border:#DCDFE6; --border-l:#E4E7ED; --border-ll:#EBEEF5;
+  --fill:#F0F2F5; --fill-l:#F5F7FA; --fill-ll:#FAFAFC;
+  --shadow-light:0 0 12px rgba(0,0,0,.12);
+  --shadow-pop:0 12px 32px 4px rgba(0,0,0,.04),0 8px 16px -8px rgba(0,0,0,.08);
+  --ease:cubic-bezier(.4,0,.2,1); --ease-fast:cubic-bezier(.2,0,0,1);
+  --t:.3s var(--ease); --tf:.2s var(--ease-fast);
+  --r:4px; --r-s:2px;
+}
+[data-theme="dark"]{
+  --page:#0A0A0A; --panel:#141414; --blank:#141414;
+  --t1:#E5EAF3; --t2:#CFD3DC; --t3:#A3A6AD; --t4:#8D9095;
+  --border:#4C4D4F; --border-l:#414243; --border-ll:#363637;
+  --fill:#303030; --fill-l:#262727; --fill-ll:#1D1D1D;
+  --pri-light:rgba(64,158,255,.14); --pri-l2:rgba(64,158,255,.45);
+}
+/* ========== 基础 ========== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;text-size-adjust:100%}
+body{background:var(--page);color:var(--t1);font-size:14px;line-height:1.5;
+  font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","微软雅黑",Arial,sans-serif;
+  transition:background var(--t),color var(--t)}
+a{text-decoration:none;color:var(--pri);transition:color var(--tf)}
+a:hover{color:var(--pri-h)}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+::placeholder{color:var(--t4)}
+/* ========== 侧边导航 ========== */
+.app{display:flex;min-height:100vh}
+.side{width:220px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--border-ll);
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;transition:background var(--t),border-color var(--t)}
+.brand{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;border-bottom:1px solid var(--border-ll);flex-shrink:0}
+.brand .logo{width:30px;height:30px;border-radius:var(--r);background:var(--pri);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0}
+.brand b{font-size:15px;color:var(--t1);display:block;line-height:1.2}
+.brand span{font-size:11px;color:var(--t3);display:block;line-height:1.4}
+.snav{flex:1;overflow-y:auto;padding:8px 10px}
+.snav::-webkit-scrollbar{width:6px}
+.snav::-webkit-scrollbar-thumb{background:var(--border-l);border-radius:3px}
+.nav-t{font-size:12px;color:var(--t3);padding:14px 10px 6px}
+.nav-i{display:flex;align-items:center;gap:9px;height:36px;padding:0 10px;border-radius:var(--r);
+  color:var(--t2);font-size:14px;margin-bottom:2px;cursor:pointer;transition:background var(--tf),color var(--tf)}
+.nav-i svg{flex-shrink:0}
+.nav-i:hover{background:var(--fill-l);color:var(--t1)}
+.nav-i.on{background:var(--pri-light);color:var(--pri);font-weight:600}
+.nav-i .n{margin-left:auto;font-size:11px;line-height:16px;padding:0 6px;border-radius:9px;
+  background:var(--bad);color:#fff;font-weight:400}
+.side-ft{flex-shrink:0;border-top:1px solid var(--border-ll);padding:10px 16px;font-size:12px;color:var(--t3);
+  display:flex;align-items:center;gap:8px}
+.side-ft .dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+/* ========== 顶栏 ========== */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:56px;background:var(--panel);border-bottom:1px solid var(--border-ll);
+  display:flex;align-items:center;padding:0 24px;position:sticky;top:0;z-index:30;gap:8px;
+  transition:background var(--t),border-color var(--t)}
+.crumb{font-size:13px;color:var(--t3)}
+.crumb b{color:var(--t1);font-weight:600}
+.crumb .sep{margin:0 8px;color:var(--t4)}
+.gb{margin-left:auto;display:flex;align-items:center;gap:16px}
+.dk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);cursor:pointer;user-select:none}
+.sw{width:36px;height:18px;border-radius:9px;background:var(--border);position:relative;transition:background var(--tf)}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;
+  transition:left var(--tf);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.dk input{display:none}
+.dk input:checked + .sw{background:var(--pri)}
+.dk input:checked + .sw::after{left:20px}
+.icbtn{width:32px;height:32px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;
+  color:var(--t2);cursor:pointer;position:relative;transition:background var(--tf),color var(--tf)}
+.icbtn:hover{background:var(--fill-l);color:var(--pri)}
+.icbtn i{position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--bad);border:1px solid var(--panel)}
+.vline{width:1px;height:18px;background:var(--border-l)}
+.user{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 6px;border-radius:var(--r);transition:background var(--tf)}
+.user:hover{background:var(--fill-l)}
+.ava{width:28px;height:28px;border-radius:50%;background:var(--pri-light);color:var(--pri);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.user .nm{font-size:13px;color:var(--t2)}
+.user svg{color:var(--t3)}
+/* ========== 内容区 ========== */
+.content{padding:20px 24px;flex:1}
+.pagehead{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.pagehead h1{font-size:20px;font-weight:700;color:var(--t1)}
+.pagehead .desc{font-size:13px;color:var(--t3)}
+.acts{margin-left:auto;display:flex;gap:12px}
+/* ========== 按钮 / 控件 ========== */
+.btn{height:32px;padding:0 15px;border-radius:var(--r);font-size:14px;display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--border);color:var(--t2);background:var(--blank);
+  transition:color var(--tf),border-color var(--tf),background var(--tf)}
+.btn:hover{color:var(--pri);border-color:var(--pri-l2);background:var(--pri-light)}
+.btn:active{color:var(--pri-a);border-color:var(--pri-a)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{background:var(--pri-h);border-color:var(--pri-h);color:#fff}
+.btn.pri:active{background:var(--pri-a);border-color:var(--pri-a)}
+.btn svg{flex-shrink:0}
+.inp,.sel{height:32px;border:1px solid var(--border);border-radius:var(--r);background:var(--blank);color:var(--t1);
+  font-size:14px;font-family:inherit;padding:0 11px;outline:none;width:100%;
+  transition:border-color var(--tf),background var(--t)}
+.inp:hover,.sel:hover{border-color:var(--t4)}
+.inp:focus,.sel:focus{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri) inset}
+.sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23A8ABB2' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;cursor:pointer}
+.sel option{background:var(--panel);color:var(--t1)}
+input[type="checkbox"]{appearance:none;width:14px;height:14px;border:1px solid var(--border);border-radius:var(--r-s);
+  background:var(--blank);cursor:pointer;vertical-align:-2px;transition:border-color var(--tf),background var(--tf)}
+input[type="checkbox"]:hover{border-color:var(--pri)}
+input[type="checkbox"]:checked{background:var(--pri) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5.2' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat;border-color:var(--pri)}
+/* ========== 卡片 ========== */
+.card{background:var(--panel);border:1px solid var(--border-ll);border-radius:var(--r);
+  transition:background var(--t),border-color var(--t)}
+/* ========== 筛选区 ========== */
+.filter{padding:20px 20px 6px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 24px}
+.fi{display:flex;align-items:center;gap:10px;min-width:0}
+.fi label{font-size:13px;color:var(--t2);flex-shrink:0;width:60px;text-align:right}
+.fi .inp,.fi .sel{flex:1;min-width:0}
+.fops{grid-column:1/-1;display:flex;justify-content:flex-end;gap:12px;padding:2px 0 14px}
+/* ========== 表格 ========== */
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1024px}
+th{background:var(--fill-l);color:var(--t3);font-size:13px;font-weight:600;text-align:left;
+  padding:9px 12px;white-space:nowrap;border-bottom:1px solid var(--border-ll)}
+th:first-child,td:first-child{padding-left:16px}
+th:last-child,td:last-child{padding-right:16px}
+td{padding:11px 12px;font-size:14px;color:var(--t2);border-bottom:1px solid var(--border-ll);white-space:nowrap}
+tbody tr{transition:background var(--tf)}
+tbody tr:hover{background:var(--fill-l)}
+tbody tr.picked{background:var(--pri-light)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td .so{font-weight:500}
+.money{color:var(--t1);font-weight:600;font-variant-numeric:tabular-nums}
+td .ops a{font-size:13px;margin-right:14px}
+td .ops a:last-child{margin-right:0}
+/* 状态标签（语义色只出现在状态件上） */
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:var(--r);
+  font-size:12px;border:1px solid var(--info-border);color:var(--info);background:var(--info-light);line-height:1}
+.tag.ok{color:var(--ok);background:var(--ok-light);border-color:var(--ok-border)}
+.tag.warn{color:var(--warn);background:var(--warn-light);border-color:var(--warn-border)}
+.tag.pri{color:var(--pri);background:var(--pri-light);border-color:var(--pri-border)}
+.tag.bad{color:var(--bad);background:var(--bad-light);border-color:var(--bad-border)}
+[data-theme="dark"] .tag.ok{background:rgba(103,194,58,.15);border-color:rgba(103,194,58,.36);color:#B3E19D}
+[data-theme="dark"] .tag.warn{background:rgba(230,162,60,.15);border-color:rgba(230,162,60,.36);color:#F3D19E}
+[data-theme="dark"] .tag.pri{background:rgba(64,158,255,.15);border-color:rgba(64,158,255,.36);color:#A0CFFF}
+[data-theme="dark"] .tag.bad{background:rgba(245,108,108,.15);border-color:rgba(245,108,108,.36);color:#FAB6B6}
+[data-theme="dark"] .tag{background:rgba(144,147,153,.15);border-color:rgba(144,147,153,.36);color:#C8C9CC}
+/* ========== 分页 ========== */
+.pagebar{display:flex;align-items:center;padding:12px 16px;border-top:1px solid var(--border-ll);gap:12px;flex-wrap:wrap}
+.total{font-size:13px;color:var(--t2)}
+.total b{color:var(--pri);font-weight:600}
+.pgn{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pgn .sel{width:96px;height:28px;font-size:12.5px;padding:0 8px;padding-right:26px;border-radius:var(--r-s)}
+.pg{min-width:28px;height:28px;padding:0 6px;border-radius:var(--r-s);font-size:13px;color:var(--t2);
+  display:inline-flex;align-items:center;justify-content:center;transition:color var(--tf),background var(--tf)}
+.pg:hover{color:var(--pri);background:var(--pri-light)}
+.pg.on{color:var(--pri);font-weight:600;cursor:default;background:none}
+.pg.dis{color:var(--t4);cursor:not-allowed;background:none}
+.pg.dis:hover{color:var(--t4)}
+.pg.ell{cursor:default;color:var(--t3)}
+.pg.ell:hover{background:none;color:var(--t3)}
+/* ========== 下拉菜单 ========== */
+.dd{position:relative;display:inline-block}
+.menu{position:absolute;right:0;top:calc(100% + 6px);min-width:132px;background:var(--panel);border:1px solid var(--border-l);
+  border-radius:var(--r);box-shadow:var(--shadow-light);padding:5px 0;z-index:40;
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity var(--tf),transform var(--tf),visibility var(--tf)}
+.dd.open .menu{opacity:1;visibility:visible;transform:translateY(0)}
+.menu button{display:flex;width:100%;align-items:center;padding:0 15px;height:30px;font-size:13px;color:var(--t2);text-align:left;
+  transition:background var(--tf),color var(--tf)}
+.menu button:hover{background:var(--fill-l);color:var(--pri)}
+.menu button.danger{color:var(--bad)}
+.menu button.danger:hover{background:var(--bad-light);color:var(--bad)}
+[data-theme="dark"] .menu button.danger:hover{background:rgba(245,108,108,.12)}
+/* ========== 弹窗 ========== */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity var(--t),visibility var(--t)}
+.mask.show{opacity:1;visibility:visible}
+.dialog{width:420px;max-width:calc(100vw - 48px);background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow-pop);
+  transform:translateY(14px);transition:transform var(--t)}
+.mask.show .dialog{transform:translateY(0)}
+.dlg-h{display:flex;align-items:center;padding:16px 20px 8px}
+.dlg-h b{font-size:16px;color:var(--t1);font-weight:700}
+.dlg-x{margin-left:auto;color:var(--t3);width:24px;height:24px;border-radius:var(--r-s);display:flex;align-items:center;justify-content:center;transition:color var(--tf),background var(--tf)}
+.dlg-x:hover{color:var(--pri);background:var(--fill-l)}
+.dlg-b{padding:8px 20px 4px;font-size:14px;color:var(--t2);line-height:1.7}
+.dlg-b .hl{color:var(--pri)}
+.dlg-f{display:flex;justify-content:flex-end;gap:12px;padding:18px 20px 16px}
+/* ========== 轻提示 ========== */
+.msg{position:fixed;top:20px;left:50%;transform:translate(-50%,-12px);z-index:200;
+  display:flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:var(--r);font-size:13px;
+  background:var(--ok-light);border:1px solid var(--ok-border);color:var(--ok);box-shadow:var(--shadow-light);
+  opacity:0;visibility:hidden;transition:opacity var(--t),transform var(--t),visibility var(--t)}
+.msg.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.msg.info{background:var(--info-light);border-color:var(--info-border);color:var(--info)}
+[data-theme="dark"] .msg{background:rgba(103,194,58,.12)}
+[data-theme="dark"] .msg.info{background:rgba(144,147,153,.12)}
+/* ========== 页脚说明 ========== */
+.foot-tip{text-align:center;font-size:12px;color:var(--t3);padding:18px 0 6px}
+/* ========== 响应式（992 / 1200） ========== */
+@media (max-width:1200px){
+  .filter{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:992px){
+  .side{width:64px}
+  .side .brand b,.side .brand span,.side .nav-t,.side .nav-i .lb,.side .nav-i .n,.side .side-ft .txt{display:none}
+  .brand{justify-content:center;padding:0}
+  .nav-i{justify-content:center;padding:0}
+  .side-ft{justify-content:center}
+  .filter{grid-template-columns:1fr}
+  .fi label{width:64px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 侧边导航 -->
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">云</div>
+      <div><b>云枢 ERP</b><span>Voltaic Enterprise v3.2</span></div>
+    </div>
+    <nav class="snav">
+      <div class="nav-t">工作台</div>
+      <div class="nav-i" title="首页看板">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+        <span class="lb">首页看板</span>
+      </div>
+      <div class="nav-t">销售中心</div>
+      <div class="nav-i on" title="订单管理">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h10v12H3z"/><path d="M5.5 5h5M5.5 8h5M5.5 11h3"/></svg>
+        <span class="lb">订单管理</span>
+      </div>
+      <div class="nav-i" title="客户列表">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.8-2.6 2.7-4 5-4s4.2 1.4 5 4"/></svg>
+        <span class="lb">客户列表</span>
+      </div>
+      <div class="nav-i" title="商品档案">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11l-1 9h-9z"/><path d="M5.5 4.5a2.5 2.5 0 0 1 5 0"/></svg>
+        <span class="lb">商品档案</span>
+      </div>
+      <div class="nav-i" title="销售报表">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13.5h12M3.5 10.5l3-3.5 2.5 2 3.5-4.5"/></svg>
+        <span class="lb">销售报表</span>
+      </div>
+      <div class="nav-t">履约</div>
+      <div class="nav-i" title="库存调拨">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5 8 2.5l5.5 3v5L8 13.5l-5.5-3z"/><path d="M2.5 5.5 8 8.5l5.5-3M8 8.5v5"/></svg>
+        <span class="lb">库存调拨</span><span class="n">6</span>
+      </div>
+      <div class="nav-i" title="物流跟踪">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="8" rx="1"/><path d="M11 8h2.5l.5 2v3h-3"/><circle cx="5" cy="13" r="1.2"/><circle cx="12" cy="13" r="1.2"/></svg>
+        <span class="lb">物流跟踪</span>
+      </div>
+      <div class="nav-t">系统</div>
+      <div class="nav-i" title="系统配置">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2M3.8 3.8l1.4 1.4M10.8 10.8l1.4 1.4M12.2 3.8l-1.4 1.4M5.2 10.8l-1.4 1.4"/></svg>
+        <span class="lb">系统配置</span>
+      </div>
+    </nav>
+    <div class="side-ft"><span class="dot"></span><span class="txt">服务运行正常 · v3.2</span></div>
+  </aside>
+
+  <div class="main">
+    <!-- 顶栏 -->
+    <header class="topbar">
+      <span class="crumb">销售中心<span class="sep">/</span><b>订单管理</b></span>
+      <div class="gb">
+        <label class="dk"><input type="checkbox" id="dk"><span class="sw"></span>暗色</label>
+        <span class="vline"></span>
+        <span class="icbtn" title="通知">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5a4 4 0 0 1 4 4v3l1.2 2H2.8L4 9.5v-3a4 4 0 0 1 4-4z"/><path d="M6.5 12.5a1.5 1.5 0 0 0 3 0"/></svg>
+          <i></i>
+        </span>
+        <span class="vline"></span>
+        <span class="user">
+          <span class="ava">孟</span><span class="nm">孟晚棠</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5 6 7.5l3-3"/></svg>
+        </span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="pagehead">
+        <h1>订单管理</h1>
+        <span class="desc">含线下渠道手工单，自动单每 5 分钟同步</span>
+        <div class="acts">
+          <button class="btn" id="exp">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 7l3 3 3-3M3 13.5h10"/></svg>
+            导出 Excel
+          </button>
+          <button class="btn pri" id="newso">＋ 新建订单</button>
+        </div>
+      </div>
+
+      <!-- 筛选区 -->
+      <section class="card" style="margin-bottom:14px">
+        <div class="filter">
+          <div class="fi"><label>订单编号</label><input class="inp" id="f-no" placeholder="请输入订单编号或外部单号"></div>
+          <div class="fi"><label>下单时间</label><input class="inp" id="f-date" placeholder="开始日期  →  结束日期"></div>
+          <div class="fi"><label>客户名称</label><input class="inp" id="f-cust" placeholder="支持模糊搜索"></div>
+          <div class="fi"><label>订单状态</label>
+            <select class="sel" id="f-status">
+              <option>全部状态</option><option>待付款</option><option>已付款</option><option>履约中</option><option>已发货</option><option>已完成</option><option>已取消</option>
+            </select>
+          </div>
+          <div class="fi"><label>支付方式</label>
+            <select class="sel" id="f-pay">
+              <option>全部方式</option><option>对公转账</option><option>在线支付</option><option>货到付款</option>
+            </select>
+          </div>
+          <div class="fi"><label>销售负责</label>
+            <select class="sel" id="f-owner">
+              <option>全部成员</option><option>孟晚棠</option><option>顾云帆</option><option>秦朗</option>
+            </select>
+          </div>
+          <div class="fops">
+            <button class="btn" id="reset">重 置</button>
+            <button class="btn pri" id="query">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.6 10.6 3 3"/></svg>
+              查 询
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 表格 -->
+      <section class="card">
+        <div class="tblwrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px"><input type="checkbox" id="ck-all" aria-label="全选"></th>
+                <th>订单编号</th><th>客户名称</th>
+                <th class="num">商品件数</th><th class="num">订单金额</th>
+                <th>支付方式</th><th>下单时间</th><th>状态</th>
+                <th style="width:150px">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" class="ck-row" aria-label="选择"></td>
+                <td><a href="#" class="so">SO-20261025-0081</a></td>
+                <td>杭州沄汐服饰有限公司</td>
+                <td class="num">12</td>
+                <td class="money">¥ 18,640.00</td>
+                <td>对公转账</td>
+                <td>2026-10-25 13:42</td>
+                <td><span class="tag warn">待付款</span></td>
+                <td class="ops"><a href="#">查看</a><a href="#" data-act="cuic">催付</a><span class="dd"><a href="#" class="more">更多</a>
+                  <span class="menu"><button>复制单号</button><button>导出该单明细</button><button class="danger">作废订单</button></span></span>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="ck-row" aria-label="选择"></td>
+                <td><a href="#" class="so">SO-20261025-0080</a></td>
+                <td>成都拾光影业文化传媒</td>
+                <td class="num">3</td>
+                <td class="money">¥ 4,299.00</td>
+                <td>在线支付</td>
+                <td>2026-10-25 11:08</td>
+                <td><span class="tag ok">已付款</span></td>
+                <td class="ops"><a href="#">查看</a><a href="#">发货</a><span class="dd"><a href="#" class="more">更多</a>
+                  <span class="menu"><button>复制单号</button><button>导出该单明细</button><button class="danger">作废订单</button></span></span>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="ck-row" aria-label="选择"></td>
+                <td><a href="#" class="so">SO-20261024-0076</a></td>
+                <td>北京望北科技有限公司</td>
+                <td class="num">27</td>
+                <td class="money">¥ 52,110.00</td>
+                <td>对公转账</td>
+                <td>2026-10-24 17:55</td>
+                <td><span class="tag pri">履约中</span></td>
+                <td class="ops"><a href="#">查看</a><a href="#">物流</a><span class="dd"><a href="#" class="more">更多</a>
+                  <span class="menu"><button>复制单号</button><button>导出该单明细</button><button class="danger">作废订单</button></span></span>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="ck-row" aria-label="选择"></td>
+                <td><a href="#" class="so">SO-20261024-0075</a></td>
+                <td>深圳市铭科精密仪器</td>
+                <td class="num">8</td>
+                <td class="money">¥ 9,876.00</td>
+                <td>货到付款</td>
+                <td>2026-10-24 09:31</td>
+                <td><span class="tag ok">已发货</span></td>
+                <td class="ops"><a href="#">查看</a><a href="#">物流</a><span class="dd"><a href="#" class="more">更多</a>
+                  <span class="menu"><button>复制单号</button><button>导出该单明细</button><button class="danger">作废订单</button></span></span>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="ck-row" aria-label="选择"></td>
+                <td><a href="#" class="so">SO-20261023-0071</a></td>
+                <td>上海临野医疗器械</td>
+                <td class="num">15</td>
+                <td class="money">¥ 23,450.00</td>
+                <td>在线支付</td>
+                <td>2026-10-23 15:20</td>
+                <td><span class="tag">已完成</span></td>
+                <td class="ops"><a href="#">查看</a><a href="#">开票</a><span class="dd"><a href="#" class="more">更多</a>
+                  <span class="menu"><button>复制单号</button><button>导出该单明细</button><button class="danger">作废订单</button></span></span>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="ck-row" aria-label="选择"></td>
+                <td><a href="#" class="so">SO-20261023-0069</a></td>
+                <td>广州市渡口食品贸易</td>
+                <td class="num">40</td>
+                <td class="money">¥ 7,320.00</td>
+                <td>在线支付</td>
+                <td>2026-10-23 10:02</td>
+                <td><span class="tag bad">已取消</span></td>
+                <td class="ops"><a href="#">查看</a><a href="#">原因</a><span class="dd"><a href="#" class="more">更多</a>
+                  <span class="menu"><button>复制单号</button><button>导出该单明细</button><button class="danger">作废订单</button></span></span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagebar">
+          <span class="total">已选 <b id="picked">0</b> 项 · 共 1,286 条</span>
+          <div class="pgn">
+            <select class="sel"><option>10条/页</option><option>20条/页</option><option>50条/页</option></select>
+            <button class="pg dis">‹</button>
+            <button class="pg on">1</button>
+            <button class="pg">2</button>
+            <button class="pg">3</button>
+            <button class="pg">4</button>
+            <button class="pg ell">…</button>
+            <button class="pg">129</button>
+            <button class="pg">›</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="foot-tip">云枢 ERP · 销售中心 · 数据保留 36 个月，导出记录可在审计日志中查询</p>
+    </main>
+  </div>
+</div>
+
+<!-- 催付确认弹窗 -->
+<div class="mask" id="dlg-mask">
+  <div class="dialog" role="dialog" aria-modal="true">
+    <div class="dlg-h">
+      <b>发送催付提醒</b>
+      <button class="dlg-x" id="dlg-x" aria-label="关闭">
+        <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+      </button>
+    </div>
+    <div class="dlg-b">
+      确认向订单 <span class="hl" id="dlg-no">SO-20261025-0081</span>（<span id="dlg-cust">杭州沄汐服饰有限公司</span>）的客户联系人发送催付提醒？系统将通过短信与站内消息同时通知。
+    </div>
+    <div class="dlg-f">
+      <button class="btn" id="dlg-cancel">取 消</button>
+      <button class="btn pri" id="dlg-ok">确认发送</button>
+    </div>
+  </div>
+</div>
+
+<!-- 轻提示 -->
+<div class="msg" id="msg">
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="5.5"/><path d="M4.6 7.2 6.3 8.9 9.4 5.4"/></svg>
+  <span id="msg-t">查询成功</span>
+</div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)},
+      $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  /* 暗色主题（官方暗色变量） */
+  $('#dk').addEventListener('change',function(){document.documentElement.dataset.theme=this.checked?'dark':''});
+  /* 轻提示 */
+  var mt;
+  function toast(t,info){var m=$('#msg');$('#msg-t').textContent=t;m.classList.toggle('info',!!info);
+    m.classList.add('show');clearTimeout(mt);mt=setTimeout(function(){m.classList.remove('show')},2400)}
+  /* 筛选 */
+  $('#query').addEventListener('click',function(){toast('查询成功：共匹配 1,286 条订单')});
+  $('#reset').addEventListener('click',function(){
+    ['f-no','f-date','f-cust'].forEach(function(i){$('#'+i).value=''});
+    ['f-status','f-pay','f-owner'].forEach(function(i){$('#'+i).selectedIndex=0});
+    toast('已重置筛选条件',true)});
+  $('#exp').addEventListener('click',function(){toast('导出任务已创建：可在审计日志中下载')});
+  $('#newso').addEventListener('click',function(){toast('新建订单请在桌面端完成，当前为演示页',true)});
+  /* 勾选 */
+  var all=$('#ck-all');
+  function sync(){
+    var rows=$$('.ck-row'),n=rows.filter(function(c){return c.checked}).length;
+    all.checked=n===rows.length;all.indeterminate=n>0&&n<rows.length;
+    $('#picked').textContent=n;
+    rows.forEach(function(c){c.closest('tr').classList.toggle('picked',c.checked)});
+  }
+  all.addEventListener('change',function(){$$('.ck-row').forEach(function(c){c.checked=all.checked});sync()});
+  $$('.ck-row').forEach(function(c){c.addEventListener('change',sync)});
+  /* 行内下拉 */
+  $$('.more').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var dd=a.parentElement,open=dd.classList.contains('open');
+      $$('.dd.open').forEach(function(d){d.classList.remove('open')});
+      if(!open)dd.classList.add('open');
+    });
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('.dd'))$$('.dd.open').forEach(function(d){d.classList.remove('open')});
+  });
+  $$('.menu button').forEach(function(b){b.addEventListener('click',function(){
+    $$('.dd.open').forEach(function(d){d.classList.remove('open')});
+    toast(b.classList.contains('danger')?'作废申请已提交，待财务审核':'操作已执行：'+b.textContent)})});
+  /* 催付弹窗 */
+  var mask=$('#dlg-mask');
+  $$('[data-act="cuic"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var tr=a.closest('tr');
+      $('#dlg-no').textContent=$('.so',tr).textContent;
+      $('#dlg-cust').textContent=tr.children[2].textContent;
+      mask.classList.add('show');
+    });
+  });
+  function close(){mask.classList.remove('show')}
+  $('#dlg-x').addEventListener('click',close);
+  $('#dlg-cancel').addEventListener('click',close);
+  mask.addEventListener('click',function(e){if(e.target===mask)close()});
+  $('#dlg-ok').addEventListener('click',function(){close();toast('催付提醒已发送至客户联系人')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();$$('.dd.open').forEach(function(d){d.classList.remove('open')})}});
+  /* 空链拦截 */
+  $$('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+})();
+</script>
+</body>
+</html>

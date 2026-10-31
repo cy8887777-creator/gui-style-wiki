@@ -61,12 +61,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/3d-hyperrealism/demos/3d-hyperrealism/web.html"
+     "path": "cards/3d-hyperrealism/demos/3d-hyperrealism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/3d-hyperrealism/demos/3d-hyperrealism/mobile.html"
+     "path": "cards/3d-hyperrealism/demos/3d-hyperrealism/mobile.html"
     }
    ],
    "one": "3D 超写实（3D & Hyperrealism）：物理引擎级的光影——玻璃会折射，金属会映出环境，假得像真的。",
@@ -145,8 +145,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · 3d-hyperrealism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 3D 超写实风格设计：深空底 #101322 上一个物理渲染的主体（玻璃折射/金属反射/磨砂质感），HDR 环境光 + 冷白高光 + 地面倒影，体积光与微粒子氛围；UI 悬浮其上用中性小字；动效为缓慢自转与镜头视差，移动端降级为静帧。昂贵、精密、以假乱真。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · 3d-hyperrealism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 3D 超写实风格设计：深空底 #101322 上一个物理渲染的主体（玻璃折射/金属反射/磨砂质感），HDR 环境光 + 冷白高光 + 地面倒影，体积光与微粒子氛围；UI 悬浮其上用中性小字；动效为缓慢自转与镜头视差，移动端降级为静帧。昂贵、精密、以假乱真。\n",
-     "web": "atlas/cards/3d-hyperrealism/demos/3d-hyperrealism-L-v2/web.html",
-     "mobile": "atlas/cards/3d-hyperrealism/demos/3d-hyperrealism-L-v2/mobile.html",
+     "web": "cards/3d-hyperrealism/demos/3d-hyperrealism-L-v2/web.html",
+     "mobile": "cards/3d-hyperrealism/demos/3d-hyperrealism-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 27524,
@@ -215,12 +215,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/acid-graphics/demos/acid-graphics/web.html"
+     "path": "cards/acid-graphics/demos/acid-graphics/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/acid-graphics/demos/acid-graphics/mobile.html"
+     "path": "cards/acid-graphics/demos/acid-graphics/mobile.html"
     }
    ],
    "one": "酸性设计（Acid Graphics）：液态铬字泡在荧光色里——看着就刺舌头，但停不下来。",
@@ -352,8 +352,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · acid-graphics-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用酸性设计（Acid Graphics）风格设计：深紫黑底 #141024，荧光酸液绿 #D6FF3F 与电紫 #8B5CF6 对撞；液态金属 blob 流动变形，衬线斜体大字扭曲或液态化，工业感等宽小字标签层叠；构图失重元素互穿，铬面光泽流动动效。视觉上的酸性糖果——刺、滑、上头。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · acid-graphics-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用酸性设计（Acid Graphics）风格设计：深紫黑底 #141024，荧光酸液绿 #D6FF3F 与电紫 #8B5CF6 对撞；液态金属 blob 流动变形，衬线斜体大字扭曲或液态化，工业感等宽小字标签层叠；构图失重元素互穿，铬面光泽流动动效。视觉上的酸性糖果——刺、滑、上头。\n",
-     "web": "atlas/cards/acid-graphics/demos/acid-graphics-L-v2/web.html",
-     "mobile": "atlas/cards/acid-graphics/demos/acid-graphics-L-v2/mobile.html",
+     "web": "cards/acid-graphics/demos/acid-graphics-L-v2/web.html",
+     "mobile": "cards/acid-graphics/demos/acid-graphics-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 28720,
@@ -420,12 +420,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/aero-glass/demos/aero-glass/web.html"
+     "path": "cards/aero-glass/demos/aero-glass/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/aero-glass/demos/aero-glass/mobile.html"
+     "path": "cards/aero-glass/demos/aero-glass/mobile.html"
     }
    ],
    "one": "Windows Aero：半透明玻璃窗框带发光描边——2006 年，毛玻璃第一次统治整个操作系统。",
@@ -488,6 +488,13 @@ window.DSW_DATA = {
      "type": "模板"
     }
    ],
+   "references": [
+    {
+     "title": "微软官方 DWM 文档：Vista 桌面组合与玻璃窗框",
+     "url": "https://learn.microsoft.com/en-us/windows/win32/dwm/dwm-overview",
+     "type": "official"
+    }
+   ],
    "heat_why": "Win7 时代系统皮肤记忆，现仅存于怀旧主题项目。",
    "gen_instances": [
     {
@@ -499,8 +506,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · aero-glass-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Windows Aero 玻璃风格设计：深蓝场景 #0A3D62 上悬浮半透明玻璃窗体——填充 18% 白、边缘 2px 冰蓝发光描边 #9CD6FF、顶部一条极亮白色高光弧线；内容区不透明保读性；Segoe UI 字体；开启时玻璃反光扫过。2006 年毛玻璃的第一次胜利。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · aero-glass-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Windows Aero 玻璃风格设计：深蓝场景 #0A3D62 上悬浮半透明玻璃窗体——填充 18% 白、边缘 2px 冰蓝发光描边 #9CD6FF、顶部一条极亮白色高光弧线；内容区不透明保读性；Segoe UI 字体；开启时玻璃反光扫过。2006 年毛玻璃的第一次胜利。\n",
-     "web": "atlas/cards/aero-glass/demos/aero-glass-L-v2/web.html",
-     "mobile": "atlas/cards/aero-glass/demos/aero-glass-L-v2/mobile.html",
+     "web": "cards/aero-glass/demos/aero-glass-L-v2/web.html",
+     "mobile": "cards/aero-glass/demos/aero-glass-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 24485,
@@ -569,12 +576,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/ai-native/demos/ai-native/web.html"
+     "path": "cards/ai-native/demos/ai-native/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/ai-native/demos/ai-native/mobile.html"
+     "path": "cards/ai-native/demos/ai-native/mobile.html"
     }
    ],
    "one": "AI 原生界面（AI-Native UI）：打字点先说话，界面再跟上——对话就是新的操作系统。",
@@ -623,6 +630,11 @@ window.DSW_DATA = {
      "title": "Google adds vibe design to Stitch UI design tool（InfoWorld）",
      "url": "https://www.infoworld.com/article/4147898/google-adds-vibe-design-to-stitch-ui-design-tool.html",
      "type": "article"
+    },
+    {
+     "title": "Vercel AI SDK 文档：useChat 流式输出与 status 加载态",
+     "url": "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot",
+     "type": "official"
     }
    ],
    "resources": [
@@ -659,8 +671,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · ai-native-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 AI 原生界面（AI-Native UI）风格设计：深底 #16161E 对话流画布——用户灰气泡 #3F3F5A 在右、AI 靛蓝气泡 #7C7CF0 在左，回复支持流式逐字输出与 markdown 渲染，底部输入框常驻，三点打字指示灯脉冲；正文 15px 行高 1.7，代码块等宽深底。对话就是操作系统——它正在打字，像有人在认真听。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · ai-native-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 AI 原生界面（AI-Native UI）风格设计：深底 #16161E 对话流画布——用户灰气泡 #3F3F5A 在右、AI 靛蓝气泡 #7C7CF0 在左，回复支持流式逐字输出与 markdown 渲染，底部输入框常驻，三点打字指示灯脉冲；正文 15px 行高 1.7，代码块等宽深底。对话就是操作系统——它正在打字，像有人在认真听。\n",
-     "web": "atlas/cards/ai-native/demos/ai-native-L-v2/web.html",
-     "mobile": "atlas/cards/ai-native/demos/ai-native-L-v2/mobile.html",
+     "web": "cards/ai-native/demos/ai-native-L-v2/web.html",
+     "mobile": "cards/ai-native/demos/ai-native-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 28786,
@@ -796,8 +808,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · alipay-superapp-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】C 端移动超级 App 壳：蓝白信任底座上装八千个生活服务；范式层（宫格/卡片/容器）为主指纹，美术层（支付宝蓝）为辅。【结构】首页五段式：支付工具条（扫一扫/收付款/出行码）→搜索框→可编辑服务宫格（末位'更多'进应用中心）→可插拔卡片流（自建+三方小程序+内容卡同槽混排）→底部五页签。二级页：统一标题栏（返回/标题/关闭+更多胶囊）→搜索栏→内容。【字体】中文正文系统字体栈隐身处理；数字金额专用字体（AlipayNumber-Regular 一类）；字号三阶靠大小+灰度。【颜色】支付宝蓝一类 #1677FF×白/浅灰底；同色系主导多色辅助；渐变仅品牌色左上→右下对角用于头部/营销位；链接色=品牌色仅标可操作项；橙提醒红警示；禁纯黑文字。【排版】白卡浮浅灰底、中高信息密度；宫格图标彩色（一页≤4 色相）、tab 图标单色。【质感】纸感+印章感：圆角白卡、细分割线、投影若有若无。【动效】金融级反馈：轻按压/骨架加载/结果三态。【负面】非会话流首页、非大促红卖场；不要拟物重投影、不要暗黑默认、不要链接色标不可点项、不要去掉宫格编辑权。【边界】范式层照写；宫格行数/卡片像素随版本变动，产图以'语法'为准不做像素级承诺。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · alipay-superapp-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】C 端移动超级 App 壳：蓝白信任底座上装八千个生活服务；范式层（宫格/卡片/容器）为主指纹，美术层（支付宝蓝）为辅。【结构】首页五段式：支付工具条（扫一扫/收付款/出行码）→搜索框→可编辑服务宫格（末位'更多'进应用中心）→可插拔卡片流（自建+三方小程序+内容卡同槽混排）→底部五页签。二级页：统一标题栏（返回/标题/关闭+更多胶囊）→搜索栏→内容。【字体】中文正文系统字体栈隐身处理；数字金额专用字体（AlipayNumber-Regular 一类）；字号三阶靠大小+灰度。【颜色】支付宝蓝一类 #1677FF×白/浅灰底；同色系主导多色辅助；渐变仅品牌色左上→右下对角用于头部/营销位；链接色=品牌色仅标可操作项；橙提醒红警示；禁纯黑文字。【排版】白卡浮浅灰底、中高信息密度；宫格图标彩色（一页≤4 色相）、tab 图标单色。【质感】纸感+印章感：圆角白卡、细分割线、投影若有若无。【动效】金融级反馈：轻按压/骨架加载/结果三态。【负面】非会话流首页、非大促红卖场；不要拟物重投影、不要暗黑默认、不要链接色标不可点项、不要去掉宫格编辑权。【边界】范式层照写；宫格行数/卡片像素随版本变动，产图以'语法'为准不做像素级承诺。\n",
-     "web": "atlas/cards/alipay-superapp/demos/alipay-superapp-L-v2/web.html",
-     "mobile": "atlas/cards/alipay-superapp/demos/alipay-superapp-L-v2/mobile.html",
+     "web": "cards/alipay-superapp/demos/alipay-superapp-L-v2/web.html",
+     "mobile": "cards/alipay-superapp/demos/alipay-superapp-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 20016,
@@ -866,12 +878,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/analog-horror/demos/analog-horror/web.html"
+     "path": "cards/analog-horror/demos/analog-horror/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/analog-horror/demos/analog-horror/mobile.html"
+     "path": "cards/analog-horror/demos/analog-horror/mobile.html"
     }
    ],
    "one": "模拟恐怖（Analog Horror）：本地新闻突然变得不对劲——VHS 噪点里藏着不想让你看见的东西。",
@@ -944,8 +956,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · analog-horror-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用模拟恐怖（Analog Horror）风格设计：黑底 #0A0A0A 磷光白 #E8E8E8 等宽字——左上「● REC」红点闪烁 #FF3B30，右上时间戳，中央「TAPE 03」贴标，走带噪点与底部跟踪抖动；可插入黄底黑字 EAS 应急警报条与单帧隐藏信息；画面故意劣化。本地新闻突然变得不对劲了。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · analog-horror-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用模拟恐怖（Analog Horror）风格设计：黑底 #0A0A0A 磷光白 #E8E8E8 等宽字——左上「● REC」红点闪烁 #FF3B30，右上时间戳，中央「TAPE 03」贴标，走带噪点与底部跟踪抖动；可插入黄底黑字 EAS 应急警报条与单帧隐藏信息；画面故意劣化。本地新闻突然变得不对劲了。\n",
-     "web": "atlas/cards/analog-horror/demos/analog-horror-L-v2/web.html",
-     "mobile": "atlas/cards/analog-horror/demos/analog-horror-L-v2/mobile.html",
+     "web": "cards/analog-horror/demos/analog-horror-L-v2/web.html",
+     "mobile": "cards/analog-horror/demos/analog-horror-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 29231,
@@ -1013,12 +1025,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/ant-design/demos/ant-design/web.html"
+     "path": "cards/ant-design/demos/ant-design/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/ant-design/demos/ant-design/mobile.html"
+     "path": "cards/ant-design/demos/ant-design/mobile.html"
     }
    ],
    "one": "Ant Design：中性灰加一抹蓝——国内中后台的普通话。",
@@ -1432,8 +1444,8 @@ window.DSW_DATA = {
      "prompt": "---\nversion: alpha\nname: Ant Design\ndescription: Enterprise-grade React UI design system from Ant Group, built around the values Natural, Certain, Meaningful, and Growing.\ncolors:\n  primary: '#1677FF'\n  success: '#52C41A'\n  warning: '#FAAD14'\n  error: '#FF4D4F'\n  info: '#1677FF'\n  blue: '#1677FF'\n  blue-7: '#0958D9'\n  purple: '#722ED1'\n  cyan: '#13C2C2'\n  green: '#52C41A'\n  magenta: '#EB2F96'\n  red: '#F5222D'\n  orange: '#FA8C16'\n  yellow: '#FADB14'\n  volcano: '#FA541C'\n  geekblue: '#2F54EB'\n  gold: '#FAAD14'\n  lime: '#A0D911'\n  surface: '#FFFFFF'\n  surface-container: '#FAFAFA'\n  surface-layout: '#F5F5F5'\n  on-surface: '#1F1F1F'\n  on-surface-variant: '#595959'\n  on-surface-disabled: '#BFBFBF'\n  outline: '#D9D9D9'\n  outline-variant: '#F0F0F0'\ntypography:\n  display-lg:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 38px\n    fontWeight: '600'\n    lineHeight: 46px\n  headline-lg:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 30px\n    fontWeight: '600'\n    lineHeight: 38px\n  headline-md:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  headline-sm:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n  title-lg:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 16px\n    fontWeight: '600'\n    lineHeight: 24px\n  title-md:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 14px\n    fontWeight: '600'\n    lineHeight: 22px\n  body-lg:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-md:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 22px\n  body-sm:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 12px\n    fontWeight: '400'\n    lineHeight: 20px\n  code:\n    fontFamily: \"'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace\"\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 20px\nrounded:\n  none: 0px\n  sm: 2px\n  md: 4px\n  DEFAULT: 6px\n  lg: 8px\n  xl: 16px\n  full: 9999px\nspacing:\n  unit: 4px\n  xs: 4px\n  sm: 8px\n  md: 16px\n  lg: 24px\n  xl: 32px\n  control-height: 32px\ncomponents:\n  button-primary:\n    backgroundColor: '{colors.primary}'\n    textColor: '#FFFFFF'\n    typography: '{typography.body-md}'\n    rounded: '{rounded.DEFAULT}'\n    height: 32px\n    padding: 0 15px\n  button-primary-hover:\n    backgroundColor: '#4096FF'\n  button-primary-active:\n    backgroundColor: '#0958D9'\n  button-default:\n    backgroundColor: '{colors.surface}'\n    textColor: '{colors.on-surface}'\n    typography: '{typography.body-md}'\n    rounded: '{rounded.DEFAULT}'\n    height: 32px\n    padding: 0 15px\n  button-default-hover:\n    textColor: '#4096FF'\n  input-field:\n    backgroundColor: '{colors.surface}'\n    textColor: '{colors.on-surface}'\n    typography: '{typography.body-md}'\n    rounded: '{rounded.DEFAULT}'\n    height: 32px\n    padding: 4px 11px\n  input-field-focus:\n    backgroundColor: '{colors.surface}'\n  select-field:\n    backgroundColor: '{colors.surface}'\n    textColor: '{colors.on-surface}'\n    typography: '{typography.body-md}'\n    rounded: '{rounded.DEFAULT}'\n    height: 32px\n    padding: 0 11px\n  card:\n    backgroundColor: '{colors.surface}'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 24px\n  modal:\n    backgroundColor: '{colors.surface}'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 20px 24px\n  menu-item-selected:\n    backgroundColor: '#E6F4FF'\n    textColor: '{colors.primary}'\n    typography: '{typography.body-md}'\n  tabs-tab-active:\n    textColor: '{colors.primary}'\n    typography: '{typography.body-md}'\n  table-header:\n    backgroundColor: '{colors.surface-container}'\n    textColor: '{colors.on-surface}'\n    typography: '{typography.title-md}'\n    padding: 16px\n  tag:\n    backgroundColor: '{colors.surface-container}'\n    textColor: '{colors.on-surface}'\n    typography: '{typography.body-sm}'\n    rounded: '{rounded.md}'\n    padding: 0 7px\n  tooltip:\n    backgroundColor: 'rgba(0, 0, 0, 0.85)'\n    textColor: '#FFFFFF'\n    typography: '{typography.body-md}'\n    rounded: '{rounded.md}'\n    padding: 6px 8px\n  dropdown-item-hover:\n    backgroundColor: '{colors.surface-container}'\n    textColor: '{colors.on-surface}'\n  alert-success:\n    backgroundColor: '#F6FFED'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 8px 12px\n  alert-warning:\n    backgroundColor: '#FFFBE6'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 8px 12px\n  alert-error:\n    backgroundColor: '#FFF2F0'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 8px 12px\n  alert-info:\n    backgroundColor: '#E6F4FF'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 8px 12px\n  badge-status-error:\n    backgroundColor: '{colors.error}'\n    rounded: '{rounded.full}'\n    width: 6px\n    height: 6px\n  tag-blue:\n    backgroundColor: '#E6F4FF'\n    textColor: '{colors.blue-7}'\n    typography: '{typography.body-sm}'\n    rounded: '{rounded.md}'\n    padding: 0 7px\n---\n\n## Overview\n\nThis document describes the default light theme of **Ant Design v6**. The system follows semantic versioning: major releases (v5 → v6) signal an overhaul of the design language, while minor and patch releases keep this document stable. Refer to [CHANGELOG.en-US.md](https://github.com/ant-design/ant-design/blob/master/CHANGELOG.en-US.md) for the per-release token drift inside a major.\n\nAnt Design is the open-source design system Ant Group uses to ship enterprise software — primarily mid- and back-office consoles, dashboards, and operational tools. The system was created in 2015 to give large product teams a shared, opinionated foundation so they could ship dense, data-rich interfaces without re-deciding the basics on every screen.\n\nFour values guide every decision in the system:\n\n- **Natural.** The interface follows established conventions; nothing surprises a returning user. Patterns that already exist in operating systems and prior generations of enterprise software are preferred over novel inventions.\n- **Certain.** Users always know what state they're in, what their inputs did, and what the next step is. Hover, focus, loading, and error states are explicit and consistent.\n- **Meaningful.** Visual emphasis is reserved for action. Decoration that does not communicate is removed.\n- **Growing.** The system scales from small forms to dense tables to multi-tenant admin consoles without losing coherence.\n\n## Colors\n\nThe palette is built from one **primary** brand seed, four semantic state seeds (`success`, `warning`, `error`, `info`), and neutral base colors for text and surfaces. Color seeds expand automatically through `@ant-design/colors` into gradient steps covering background tint, hover, active, and outline variants — change the seed, and the entire derived palette moves with it.\n\n`#1677FF` was chosen as the primary because blue reads as trustworthy and focused without the corporate flatness of a darker navy or the playfulness of a saturated cyan. It is the default brand color for actions, links, focus rings, selected navigation, and active tabs.\n\nAccessibility note: this file records Ant Design's default visual tokens. Some brand-color pairs, especially white text on `#1677FF` and primary text on pale selected backgrounds, are below WCAG AA's 4.5:1 contrast threshold for small text. For strict accessibility targets, darken `colorPrimary` through `ConfigProvider` or use component-specific token overrides rather than inventing one-off colors.\n\nNeutral text and overlays in the runtime token system are expressed as `rgba(0, 0, 0, α)` rather than flat grey hex values. The reason is overlay: when text sits above a tinted card or a colored cell highlight, an opaque grey breaks the tint, while a transparent black blends naturally. The four standard alpha steps are `0.88` (primary text, exported here as `#1F1F1F`), `0.65` (secondary text, `#595959`), `0.45` (tertiary / description text), and `0.25` (placeholder / disabled, `#BFBFBF`). The hex values listed in this document are the equivalent composited result on a white surface, suitable for static export targets that require hex; downstream consumers that support alpha should prefer the `rgba()` form from `@ant-design/cssinjs`.\n\nThe preset colors (`blue`, `purple`, `cyan`, `green`, `magenta`, `red`, `orange`, `yellow`, `volcano`, `geekblue`, `gold`, `lime`; `pink` is a deprecated alias of `magenta` in runtime tokens) are reserved for tags, charts, and categorical visualization — never for primary UI affordances. Use functional colors (`success`/`warning`/`error`/`info`) for status, and reserve `primary` for the single most important action on each screen.\n\n## Typography\n\nThe base font size is **14 px**, not 16. Enterprise consoles trade legibility headroom for information density — a 1440 px-wide window has to comfortably fit a sidebar, a header, a data table with eight columns, and a detail pane. At 14 px, a row of body copy reaches the eye-saccade sweet spot of ~75 characters at the column widths these layouts demand.\n\nThe font stack prioritizes the OS UI font in order: Apple's `-apple-system`, then `BlinkMacSystemFont`, then Windows' `Segoe UI`, then Android/ChromeOS' `Roboto`, then `Helvetica Neue`, then `Arial`, with `Noto Sans` covering Linux. Emoji fallbacks are kept short. The code font uses `SFMono-Regular`, `Consolas`, `Liberation Mono`, `Menlo`, and `Courier` in the same order.\n\nOnly **two font weights** appear in product UI: 400 (body, controls, menu items, tab labels) and 600 (`fontWeightStrong` — headings, table headers, and any title-grade typography). Thin (100–300), bold (700+), and italics are not used in interface chrome — they fight the calm, certain tone the system targets. Italics are acceptable only inside long-form documentation prose. Visual emphasis on selected/active states comes from color and stroke (border, underline), not weight.\n\n## Layout\n\nAll spacing snaps to a **4 px grid**. The six-step spacing scale (`unit`, `xs`, `sm`, `md`, `lg`, `xl` → 4 / 4 / 8 / 16 / 24 / 32 px) covers every gap, gutter, and inset in the system. Magic numbers — `padding: 11px`, `gap: 13px` — do not appear in token-driven code; the input field's 11 px horizontal padding exists only because the design pre-dates the 4 px grid and a one-pixel migration would shift millions of existing screens.\n\nSurfaces use a **three-layer model**:\n\n1. **`bg-layout`** (`#F5F5F5`) — the page background. It surrounds and contains everything else.\n2. **`bg-container`** (`#FFFFFF`) — the surface for cards, panels, tables, and forms. This is where most content lives.\n3. **`bg-elevated`** (`#FFFFFF`, same hex as `bg-container`) — the surface for modals, dropdowns, popovers. Distinguished from `bg-container` not by color but by shadow.\n\nNever hard-code `#FFF` or `#FAFAFA` in product code. Read the token. The three-layer model is what lets a dark-mode algorithm flip the surface ladder without breaking layouts.\n\n## Elevation & Depth\n\nAnt Design is **flat-first**. Borders and tonal contrast carry hierarchy. Shadows appear only on surfaces that genuinely float above their context.\n\nShadow tokens are generated from `colorShadow`, so the same names adapt across light and dark themes. The core tiers are:\n\n- **Tertiary** (`boxShadowTertiary`) — the light raised-surface shadow: `0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 6px -1px rgba(0,0,0,0.03), 0 2px 4px 0 rgba(0,0,0,0.03)`.\n- **Popup** (`boxShadow` and `boxShadowSecondary`) — the standard floating-layer shadow: `0 6px 16px 0 rgba(0,0,0,0.08), 0 3px 6px -4px rgba(0,0,0,0.12), 0 9px 28px 8px rgba(0,0,0,0.05)`.\n- **Card** (`boxShadowCard`) — a card-specific raised shadow with tighter spread, used when cards need separation from the container.\n- **Directional drawer and overflow shadows** (`boxShadowDrawer*`, `boxShadowTabsOverflow*`) — specialized tokens for edge-attached surfaces and scroll affordances.\n- **Popover arrow** (`boxShadowPopoverArrow`) — used only for the small triangular pointer on tooltip and popover arrows.\n\nMotion uses three durations and a small library of cubic-bezier easings, all exposed as tokens:\n\n- `motionDurationFast` — 0.1 s, for state changes (hover, focus, press).\n- `motionDurationMid` — 0.2 s, for component-internal transitions (collapse, fade).\n- `motionDurationSlow` — 0.3 s, for surface-level changes (modal enter, drawer slide).\n\nEasings are pre-defined: `motionEaseInOut`, `motionEaseOut`, `motionEaseIn`, `motionEaseOutBack`, `motionEaseOutCirc`, etc. Do not pick a `transition-timing-function` arbitrarily. If the design need does not match an existing easing, use `motionEaseInOut` and move on.\n\n## Shapes\n\nThe default corner radius is **6 px**. It is round enough to read as modern and friendly, but small enough that a 32-pixel-tall button still presents a clean, almost-rectangular silhouette suitable for dense forms.\n\nBy component class:\n\n- **Controls** (button, input, select, dropdown trigger) — 6 px (`rounded.DEFAULT`).\n- **Surfaces** (card, modal, drawer, notification) — 8 px (`rounded.lg`).\n- **Tags and small chips** — 4 px (`rounded.md`).\n- **Tooltip and popover** — 4 px (`rounded.md`).\n\nFull-pill (`rounded.full`, 9999 px) is reserved for circular avatars, badges, and dots — not for buttons or tags. Square (0 px) is reserved for tables and the inner edges of segmented controls. Mixing radii on adjacent elements is a smell: a card with 8 px corners should not contain a button with 16 px corners.\n\n## Components\n\nComponent archetypes capture the system's most common surfaces and states. Each entry below maps to the token references in the YAML front-matter.\n\n- **Button (primary)** — the single dominant action per screen. Solid `primary` fill, white text, 32 px tall, 6 px radius. Hover lightens the fill to `#4096FF`; active darkens to `#0958D9`. Do not stack two `primary` buttons in one decision.\n- **Button (default)** — secondary actions. Transparent background on a white surface, dark text, 1 px outline border. Hover changes text color to `#4096FF`; the border tints to match.\n- **Input field** — 32 px tall to match buttons. Subtle 1 px outline border; focus state thickens the border to `primary` and adds an inset glow. Placeholder text uses `on-surface-disabled`.\n- **Select** — visually identical to Input. The trigger reads as an input until interacted with.\n- **Card** — the workhorse container. White surface, 8 px radius, optional `boxShadowCard` elevation. Internal padding is 24 px on all sides; nested controls maintain 16 px gaps.\n- **Modal** — same surface and radius as Card, but uses the secondary shadow tier and is centered on a `rgba(0, 0, 0, 0.45)` mask. Body padding is 20 px top/bottom × 24 px left/right.\n- **Menu (selected item)** — `#E6F4FF` background, `primary` text. This is the single visual cue for \"you are here\" in navigation.\n- **Tabs (active tab)** — `primary` text and a 2 px `primary` underline. Inactive tabs are `on-surface-variant`. No background fill on tabs at any state.\n- **Table (header row)** — `surface-container` background, `title-md` typography (14 px / 600). Body rows alternate on hover only, not by default — the system trusts users to read dense data without zebra striping.\n- **Tag** — small categorical label. 4 px radius, 12 px font, low-saturation pastel fills from the preset palette. Never use a tag for a critical state — use Alert or Badge.\n- **Alert** — semantic feedback surface. Success, warning, error, and info alerts use pale semantic backgrounds with normal text color; the status is communicated by icon and tint, not by low-contrast colored body text.\n- **Badge status dot** — compact status indicator. Critical status may use `error` fill, but the dot is not a substitute for text in accessibility-critical flows.\n- **Tooltip** — high-contrast inverse surface: `rgba(0,0,0,0.85)` background, white text. Always positioned by the framework, never manually pinned.\n- **Dropdown menu (item hover)** — `surface-container` fill on hover, no text-color change. The hover affordance is enough.\n\n## Do's and Don'ts\n\n- **Do** use the four design values as a tie-breaker. When two approaches conflict, the one that produces a more certain, more legible state for the user wins.\n- **Don't** stack two `primary`-colored buttons on the same surface. Pick one. Demote the rest to `default`.\n- **Do** read surfaces from `colors.surface`, `colors.surface-container`, and `colors.surface-layout`. They reflect the three-layer model.\n- **Don't** hard-code `#FFFFFF` or `#FAFAFA`. The hex is incidental; the role is what matters.\n- **Do** use `motionDurationMid` (0.2 s) for any component-level transition you cannot find a more specific token for.\n- **Don't** invent custom `cubic-bezier` curves. Use the named easings.\n- **Do** reserve the preset color palette (`blue` through `lime`) for tags, charts, and categorical visualization.\n- **Don't** mint accent colors outside the preset palette for one-off UI surfaces. If a screen seems to need one, the design probably needs a different layout instead.\n- **Do** snap every gap, inset, and gutter to the 4 px grid through the spacing scale.\n- **Don't** use magic numbers in product code. If the scale lacks a step you need, the design needs revisiting, not a one-pixel override.\n\n## Customization\n\nEvery value in the YAML front-matter above is a **default** produced by `defaultAlgorithm` — the light theme. Ant Design theming is broader than Design Token replacement: it includes algorithmic derivation, component-scoped overrides, dynamic switching, nested theme scopes, CSS variable output, static token consumption, and zero-runtime CSS extraction. See [Customize Theme](https://ant.design/docs/react/customize-theme.md) for the complete runtime API and examples.\n\nThe primary theme configuration entry is `ConfigProvider`'s `theme` prop:\n\n1. **Seed token overrides.** Pass `theme.token` to `ConfigProvider` to replace any seed. The primary and semantic color seeds (`colorPrimary`, `colorSuccess`, `colorWarning`, `colorError`, `colorInfo`) expand into derived gradients, while `colorBgBase` and `colorTextBase` drive neutral surfaces and text. Spacing, radius, and font-size seeds work the same way.\n\n2. **Algorithm switching.** Set `theme.algorithm` to swap the derivation logic. `defaultAlgorithm`, `darkAlgorithm`, and `compactAlgorithm` can be used alone or composed as an array — do not invert colors manually; the algorithms account for non-linear palette, surface, shadow, and size relationships.\n\n3. **Component-level overrides.** `theme.components.Button` (or any component's token namespace) can override a single component's Component Token and consumed Alias Token without affecting others. In component config, `algorithm` can opt that component into token derivation when the override should still follow seed-token relationships.\n\n4. **Runtime scope.** Themes can switch dynamically by changing `ConfigProvider.theme`, and nested `ConfigProvider` instances create local themes that inherit unchanged tokens from their parent. Static APIs such as `message.xxx`, `Modal.xxx`, and `notification.xxx` do not automatically receive the surrounding context; use hook-based APIs, `App`, or explicit context holders when themed static feedback is required.\n\n5. **Token consumption and output.** Use `theme.useToken()` inside React and `theme.getDesignToken()` outside React to consume resolved tokens. Use `theme.cssVar` when CSS variables are needed, and `theme.zeroRuntime` with prebuilt or extracted CSS when runtime style generation must be disabled.\n\nFor custom theme generation, keep Ant Design's interaction structure, density, state feedback, and component semantics first. Then change the smallest necessary seed set: usually `colorPrimary`, status colors, `borderRadius`, `fontFamily`, `fontSize`, and neutral surface bases. Brand pages may look distinct, but forms, tables, navigation, overlays, focus states, and validation feedback should still feel like Ant Design. Avoid generating custom CSS rules that bypass tokens, algorithms, `theme.components`, CSS variables, or extracted static styles; if a theme cannot be expressed through those official layers, treat that as a design-system extension rather than a one-off page style.\n",
      "prompt_source": "卡内 design.md（官方原文或忠实整理稿，抓取 2026-10-25）",
      "input_text": "---\nversion: alpha\nname: Ant Design\ndescription: Enterprise-grade React UI design system from Ant Group, built around the values Natural, Certain, Meaningful, and Growing.\ncolors:\n  primary: '#1677FF'\n  success: '#52C41A'\n  warning: '#FAAD14'\n  error: '#FF4D4F'\n  info: '#1677FF'\n  blue: '#1677FF'\n  blue-7: '#0958D9'\n  purple: '#722ED1'\n  cyan: '#13C2C2'\n  green: '#52C41A'\n  magenta: '#EB2F96'\n  red: '#F5222D'\n  orange: '#FA8C16'\n  yellow: '#FADB14'\n  volcano: '#FA541C'\n  geekblue: '#2F54EB'\n  gold: '#FAAD14'\n  lime: '#A0D911'\n  surface: '#FFFFFF'\n  surface-container: '#FAFAFA'\n  surface-layout: '#F5F5F5'\n  on-surface: '#1F1F1F'\n  on-surface-variant: '#595959'\n  on-surface-disabled: '#BFBFBF'\n  outline: '#D9D9D9'\n  outline-variant: '#F0F0F0'\ntypography:\n  display-lg:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 38px\n    fontWeight: '600'\n    lineHeight: 46px\n  headline-lg:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 30px\n    fontWeight: '600'\n    lineHeight: 38px\n  headline-md:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  headline-sm:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n  title-lg:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 16px\n    fontWeight: '600'\n    lineHeight: 24px\n  title-md:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 14px\n    fontWeight: '600'\n    lineHeight: 22px\n  body-lg:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-md:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 22px\n  body-sm:\n    fontFamily: \"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif\"\n    fontSize: 12px\n    fontWeight: '400'\n    lineHeight: 20px\n  code:\n    fontFamily: \"'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace\"\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 20px\nrounded:\n  none: 0px\n  sm: 2px\n  md: 4px\n  DEFAULT: 6px\n  lg: 8px\n  xl: 16px\n  full: 9999px\nspacing:\n  unit: 4px\n  xs: 4px\n  sm: 8px\n  md: 16px\n  lg: 24px\n  xl: 32px\n  control-height: 32px\ncomponents:\n  button-primary:\n    backgroundColor: '{colors.primary}'\n    textColor: '#FFFFFF'\n    typography: '{typography.body-md}'\n    rounded: '{rounded.DEFAULT}'\n    height: 32px\n    padding: 0 15px\n  button-primary-hover:\n    backgroundColor: '#4096FF'\n  button-primary-active:\n    backgroundColor: '#0958D9'\n  button-default:\n    backgroundColor: '{colors.surface}'\n    textColor: '{colors.on-surface}'\n    typography: '{typography.body-md}'\n    rounded: '{rounded.DEFAULT}'\n    height: 32px\n    padding: 0 15px\n  button-default-hover:\n    textColor: '#4096FF'\n  input-field:\n    backgroundColor: '{colors.surface}'\n    textColor: '{colors.on-surface}'\n    typography: '{typography.body-md}'\n    rounded: '{rounded.DEFAULT}'\n    height: 32px\n    padding: 4px 11px\n  input-field-focus:\n    backgroundColor: '{colors.surface}'\n  select-field:\n    backgroundColor: '{colors.surface}'\n    textColor: '{colors.on-surface}'\n    typography: '{typography.body-md}'\n    rounded: '{rounded.DEFAULT}'\n    height: 32px\n    padding: 0 11px\n  card:\n    backgroundColor: '{colors.surface}'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 24px\n  modal:\n    backgroundColor: '{colors.surface}'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 20px 24px\n  menu-item-selected:\n    backgroundColor: '#E6F4FF'\n    textColor: '{colors.primary}'\n    typography: '{typography.body-md}'\n  tabs-tab-active:\n    textColor: '{colors.primary}'\n    typography: '{typography.body-md}'\n  table-header:\n    backgroundColor: '{colors.surface-container}'\n    textColor: '{colors.on-surface}'\n    typography: '{typography.title-md}'\n    padding: 16px\n  tag:\n    backgroundColor: '{colors.surface-container}'\n    textColor: '{colors.on-surface}'\n    typography: '{typography.body-sm}'\n    rounded: '{rounded.md}'\n    padding: 0 7px\n  tooltip:\n    backgroundColor: 'rgba(0, 0, 0, 0.85)'\n    textColor: '#FFFFFF'\n    typography: '{typography.body-md}'\n    rounded: '{rounded.md}'\n    padding: 6px 8px\n  dropdown-item-hover:\n    backgroundColor: '{colors.surface-container}'\n    textColor: '{colors.on-surface}'\n  alert-success:\n    backgroundColor: '#F6FFED'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 8px 12px\n  alert-warning:\n    backgroundColor: '#FFFBE6'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 8px 12px\n  alert-error:\n    backgroundColor: '#FFF2F0'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 8px 12px\n  alert-info:\n    backgroundColor: '#E6F4FF'\n    textColor: '{colors.on-surface}'\n    rounded: '{rounded.lg}'\n    padding: 8px 12px\n  badge-status-error:\n    backgroundColor: '{colors.error}'\n    rounded: '{rounded.full}'\n    width: 6px\n    height: 6px\n  tag-blue:\n    backgroundColor: '#E6F4FF'\n    textColor: '{colors.blue-7}'\n    typography: '{typography.body-sm}'\n    rounded: '{rounded.md}'\n    padding: 0 7px\n---\n\n## Overview\n\nThis document describes the default light theme of **Ant Design v6**. The system follows semantic versioning: major releases (v5 → v6) signal an overhaul of the design language, while minor and patch releases keep this document stable. Refer to [CHANGELOG.en-US.md](https://github.com/ant-design/ant-design/blob/master/CHANGELOG.en-US.md) for the per-release token drift inside a major.\n\nAnt Design is the open-source design system Ant Group uses to ship enterprise software — primarily mid- and back-office consoles, dashboards, and operational tools. The system was created in 2015 to give large product teams a shared, opinionated foundation so they could ship dense, data-rich interfaces without re-deciding the basics on every screen.\n\nFour values guide every decision in the system:\n\n- **Natural.** The interface follows established conventions; nothing surprises a returning user. Patterns that already exist in operating systems and prior generations of enterprise software are preferred over novel inventions.\n- **Certain.** Users always know what state they're in, what their inputs did, and what the next step is. Hover, focus, loading, and error states are explicit and consistent.\n- **Meaningful.** Visual emphasis is reserved for action. Decoration that does not communicate is removed.\n- **Growing.** The system scales from small forms to dense tables to multi-tenant admin consoles without losing coherence.\n\n## Colors\n\nThe palette is built from one **primary** brand seed, four semantic state seeds (`success`, `warning`, `error`, `info`), and neutral base colors for text and surfaces. Color seeds expand automatically through `@ant-design/colors` into gradient steps covering background tint, hover, active, and outline variants — change the seed, and the entire derived palette moves with it.\n\n`#1677FF` was chosen as the primary because blue reads as trustworthy and focused without the corporate flatness of a darker navy or the playfulness of a saturated cyan. It is the default brand color for actions, links, focus rings, selected navigation, and active tabs.\n\nAccessibility note: this file records Ant Design's default visual tokens. Some brand-color pairs, especially white text on `#1677FF` and primary text on pale selected backgrounds, are below WCAG AA's 4.5:1 contrast threshold for small text. For strict accessibility targets, darken `colorPrimary` through `ConfigProvider` or use component-specific token overrides rather than inventing one-off colors.\n\nNeutral text and overlays in the runtime token system are expressed as `rgba(0, 0, 0, α)` rather than flat grey hex values. The reason is overlay: when text sits above a tinted card or a colored cell highlight, an opaque grey breaks the tint, while a transparent black blends naturally. The four standard alpha steps are `0.88` (primary text, exported here as `#1F1F1F`), `0.65` (secondary text, `#595959`), `0.45` (tertiary / description text), and `0.25` (placeholder / disabled, `#BFBFBF`). The hex values listed in this document are the equivalent composited result on a white surface, suitable for static export targets that require hex; downstream consumers that support alpha should prefer the `rgba()` form from `@ant-design/cssinjs`.\n\nThe preset colors (`blue`, `purple`, `cyan`, `green`, `magenta`, `red`, `orange`, `yellow`, `volcano`, `geekblue`, `gold`, `lime`; `pink` is a deprecated alias of `magenta` in runtime tokens) are reserved for tags, charts, and categorical visualization — never for primary UI affordances. Use functional colors (`success`/`warning`/`error`/`info`) for status, and reserve `primary` for the single most important action on each screen.\n\n## Typography\n\nThe base font size is **14 px**, not 16. Enterprise consoles trade legibility headroom for information density — a 1440 px-wide window has to comfortably fit a sidebar, a header, a data table with eight columns, and a detail pane. At 14 px, a row of body copy reaches the eye-saccade sweet spot of ~75 characters at the column widths these layouts demand.\n\nThe font stack prioritizes the OS UI font in order: Apple's `-apple-system`, then `BlinkMacSystemFont`, then Windows' `Segoe UI`, then Android/ChromeOS' `Roboto`, then `Helvetica Neue`, then `Arial`, with `Noto Sans` covering Linux. Emoji fallbacks are kept short. The code font uses `SFMono-Regular`, `Consolas`, `Liberation Mono`, `Menlo`, and `Courier` in the same order.\n\nOnly **two font weights** appear in product UI: 400 (body, controls, menu items, tab labels) and 600 (`fontWeightStrong` — headings, table headers, and any title-grade typography). Thin (100–300), bold (700+), and italics are not used in interface chrome — they fight the calm, certain tone the system targets. Italics are acceptable only inside long-form documentation prose. Visual emphasis on selected/active states comes from color and stroke (border, underline), not weight.\n\n## Layout\n\nAll spacing snaps to a **4 px grid**. The six-step spacing scale (`unit`, `xs`, `sm`, `md`, `lg`, `xl` → 4 / 4 / 8 / 16 / 24 / 32 px) covers every gap, gutter, and inset in the system. Magic numbers — `padding: 11px`, `gap: 13px` — do not appear in token-driven code; the input field's 11 px horizontal padding exists only because the design pre-dates the 4 px grid and a one-pixel migration would shift millions of existing screens.\n\nSurfaces use a **three-layer model**:\n\n1. **`bg-layout`** (`#F5F5F5`) — the page background. It surrounds and contains everything else.\n2. **`bg-container`** (`#FFFFFF`) — the surface for cards, panels, tables, and forms. This is where most content lives.\n3. **`bg-elevated`** (`#FFFFFF`, same hex as `bg-container`) — the surface for modals, dropdowns, popovers. Distinguished from `bg-container` not by color but by shadow.\n\nNever hard-code `#FFF` or `#FAFAFA` in product code. Read the token. The three-layer model is what lets a dark-mode algorithm flip the surface ladder without breaking layouts.\n\n## Elevation & Depth\n\nAnt Design is **flat-first**. Borders and tonal contrast carry hierarchy. Shadows appear only on surfaces that genuinely float above their context.\n\nShadow tokens are generated from `colorShadow`, so the same names adapt across light and dark themes. The core tiers are:\n\n- **Tertiary** (`boxShadowTertiary`) — the light raised-surface shadow: `0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 6px -1px rgba(0,0,0,0.03), 0 2px 4px 0 rgba(0,0,0,0.03)`.\n- **Popup** (`boxShadow` and `boxShadowSecondary`) — the standard floating-layer shadow: `0 6px 16px 0 rgba(0,0,0,0.08), 0 3px 6px -4px rgba(0,0,0,0.12), 0 9px 28px 8px rgba(0,0,0,0.05)`.\n- **Card** (`boxShadowCard`) — a card-specific raised shadow with tighter spread, used when cards need separation from the container.\n- **Directional drawer and overflow shadows** (`boxShadowDrawer*`, `boxShadowTabsOverflow*`) — specialized tokens for edge-attached surfaces and scroll affordances.\n- **Popover arrow** (`boxShadowPopoverArrow`) — used only for the small triangular pointer on tooltip and popover arrows.\n\nMotion uses three durations and a small library of cubic-bezier easings, all exposed as tokens:\n\n- `motionDurationFast` — 0.1 s, for state changes (hover, focus, press).\n- `motionDurationMid` — 0.2 s, for component-internal transitions (collapse, fade).\n- `motionDurationSlow` — 0.3 s, for surface-level changes (modal enter, drawer slide).\n\nEasings are pre-defined: `motionEaseInOut`, `motionEaseOut`, `motionEaseIn`, `motionEaseOutBack`, `motionEaseOutCirc`, etc. Do not pick a `transition-timing-function` arbitrarily. If the design need does not match an existing easing, use `motionEaseInOut` and move on.\n\n## Shapes\n\nThe default corner radius is **6 px**. It is round enough to read as modern and friendly, but small enough that a 32-pixel-tall button still presents a clean, almost-rectangular silhouette suitable for dense forms.\n\nBy component class:\n\n- **Controls** (button, input, select, dropdown trigger) — 6 px (`rounded.DEFAULT`).\n- **Surfaces** (card, modal, drawer, notification) — 8 px (`rounded.lg`).\n- **Tags and small chips** — 4 px (`rounded.md`).\n- **Tooltip and popover** — 4 px (`rounded.md`).\n\nFull-pill (`rounded.full`, 9999 px) is reserved for circular avatars, badges, and dots — not for buttons or tags. Square (0 px) is reserved for tables and the inner edges of segmented controls. Mixing radii on adjacent elements is a smell: a card with 8 px corners should not contain a button with 16 px corners.\n\n## Components\n\nComponent archetypes capture the system's most common surfaces and states. Each entry below maps to the token references in the YAML front-matter.\n\n- **Button (primary)** — the single dominant action per screen. Solid `primary` fill, white text, 32 px tall, 6 px radius. Hover lightens the fill to `#4096FF`; active darkens to `#0958D9`. Do not stack two `primary` buttons in one decision.\n- **Button (default)** — secondary actions. Transparent background on a white surface, dark text, 1 px outline border. Hover changes text color to `#4096FF`; the border tints to match.\n- **Input field** — 32 px tall to match buttons. Subtle 1 px outline border; focus state thickens the border to `primary` and adds an inset glow. Placeholder text uses `on-surface-disabled`.\n- **Select** — visually identical to Input. The trigger reads as an input until interacted with.\n- **Card** — the workhorse container. White surface, 8 px radius, optional `boxShadowCard` elevation. Internal padding is 24 px on all sides; nested controls maintain 16 px gaps.\n- **Modal** — same surface and radius as Card, but uses the secondary shadow tier and is centered on a `rgba(0, 0, 0, 0.45)` mask. Body padding is 20 px top/bottom × 24 px left/right.\n- **Menu (selected item)** — `#E6F4FF` background, `primary` text. This is the single visual cue for \"you are here\" in navigation.\n- **Tabs (active tab)** — `primary` text and a 2 px `primary` underline. Inactive tabs are `on-surface-variant`. No background fill on tabs at any state.\n- **Table (header row)** — `surface-container` background, `title-md` typography (14 px / 600). Body rows alternate on hover only, not by default — the system trusts users to read dense data without zebra striping.\n- **Tag** — small categorical label. 4 px radius, 12 px font, low-saturation pastel fills from the preset palette. Never use a tag for a critical state — use Alert or Badge.\n- **Alert** — semantic feedback surface. Success, warning, error, and info alerts use pale semantic backgrounds with normal text color; the status is communicated by icon and tint, not by low-contrast colored body text.\n- **Badge status dot** — compact status indicator. Critical status may use `error` fill, but the dot is not a substitute for text in accessibility-critical flows.\n- **Tooltip** — high-contrast inverse surface: `rgba(0,0,0,0.85)` background, white text. Always positioned by the framework, never manually pinned.\n- **Dropdown menu (item hover)** — `surface-container` fill on hover, no text-color change. The hover affordance is enough.\n\n## Do's and Don'ts\n\n- **Do** use the four design values as a tie-breaker. When two approaches conflict, the one that produces a more certain, more legible state for the user wins.\n- **Don't** stack two `primary`-colored buttons on the same surface. Pick one. Demote the rest to `default`.\n- **Do** read surfaces from `colors.surface`, `colors.surface-container`, and `colors.surface-layout`. They reflect the three-layer model.\n- **Don't** hard-code `#FFFFFF` or `#FAFAFA`. The hex is incidental; the role is what matters.\n- **Do** use `motionDurationMid` (0.2 s) for any component-level transition you cannot find a more specific token for.\n- **Don't** invent custom `cubic-bezier` curves. Use the named easings.\n- **Do** reserve the preset color palette (`blue` through `lime`) for tags, charts, and categorical visualization.\n- **Don't** mint accent colors outside the preset palette for one-off UI surfaces. If a screen seems to need one, the design probably needs a different layout instead.\n- **Do** snap every gap, inset, and gutter to the 4 px grid through the spacing scale.\n- **Don't** use magic numbers in product code. If the scale lacks a step you need, the design needs revisiting, not a one-pixel override.\n\n## Customization\n\nEvery value in the YAML front-matter above is a **default** produced by `defaultAlgorithm` — the light theme. Ant Design theming is broader than Design Token replacement: it includes algorithmic derivation, component-scoped overrides, dynamic switching, nested theme scopes, CSS variable output, static token consumption, and zero-runtime CSS extraction. See [Customize Theme](https://ant.design/docs/react/customize-theme.md) for the complete runtime API and examples.\n\nThe primary theme configuration entry is `ConfigProvider`'s `theme` prop:\n\n1. **Seed token overrides.** Pass `theme.token` to `ConfigProvider` to replace any seed. The primary and semantic color seeds (`colorPrimary`, `colorSuccess`, `colorWarning`, `colorError`, `colorInfo`) expand into derived gradients, while `colorBgBase` and `colorTextBase` drive neutral surfaces and text. Spacing, radius, and font-size seeds work the same way.\n\n2. **Algorithm switching.** Set `theme.algorithm` to swap the derivation logic. `defaultAlgorithm`, `darkAlgorithm`, and `compactAlgorithm` can be used alone or composed as an array — do not invert colors manually; the algorithms account for non-linear palette, surface, shadow, and size relationships.\n\n3. **Component-level overrides.** `theme.components.Button` (or any component's token namespace) can override a single component's Component Token and consumed Alias Token without affecting others. In component config, `algorithm` can opt that component into token derivation when the override should still follow seed-token relationships.\n\n4. **Runtime scope.** Themes can switch dynamically by changing `ConfigProvider.theme`, and nested `ConfigProvider` instances create local themes that inherit unchanged tokens from their parent. Static APIs such as `message.xxx`, `Modal.xxx`, and `notification.xxx` do not automatically receive the surrounding context; use hook-based APIs, `App`, or explicit context holders when themed static feedback is required.\n\n5. **Token consumption and output.** Use `theme.useToken()` inside React and `theme.getDesignToken()` outside React to consume resolved tokens. Use `theme.cssVar` when CSS variables are needed, and `theme.zeroRuntime` with prebuilt or extracted CSS when runtime style generation must be disabled.\n\nFor custom theme generation, keep Ant Design's interaction structure, density, state feedback, and component semantics first. Then change the smallest necessary seed set: usually `colorPrimary`, status colors, `borderRadius`, `fontFamily`, `fontSize`, and neutral surface bases. Brand pages may look distinct, but forms, tables, navigation, overlays, focus states, and validation feedback should still feel like Ant Design. Avoid generating custom CSS rules that bypass tokens, algorithms, `theme.components`, CSS variables, or extracted static styles; if a theme cannot be expressed through those official layers, treat that as a design-system extension rather than a one-off page style.\n",
-     "web": "atlas/cards/ant-design/demos/ant-design-A-v2/web.html",
-     "mobile": "atlas/cards/ant-design/demos/ant-design-A-v2/mobile.html",
+     "web": "cards/ant-design/demos/ant-design-A-v2/web.html",
+     "mobile": "cards/ant-design/demos/ant-design-A-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31269,
@@ -1448,8 +1460,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n企业级中后台的设计体系：克制、确定、可预期。白底卡片浮在浅灰页面底上，层级清晰，数据密集但秩序井然；视觉强调只给操作与状态，装饰让位于内容——官方价值观：自然、确定性、意义感、生长性。\n\n色彩\n中性灰阶打底 + 一抹主色。主色拂晓蓝 #1677FF 只给主按钮、链接、选中态与焦点；成功 #52C41A、警告 #FAAD14、错误 #FF4D4F 只表状态。文字用黑色透明阶：主 0.88、次级 0.65、禁用 0.25；描边 #D9D9D9。三层表面：页面底 #F5F5F5、容器 #FFFFFF、浮层同色靠阴影区分。预设彩板只给标签与图表，不用于主操作。完整功能色与色板表见设计系统文档。\n\n字体\n系统字体栈（-apple-system、Segoe UI、Roboto 等），正文 14px、行高 22；只用 400 与 600 两种字重——600 给标题表头；不用细体、粗体与斜体。标题阶梯见设计系统文档。\n\n图形与图像\n线性几何风格的功能图标，一套体系贯穿全局，不混用。界面默认零装饰插画，确需图形时用低饱和克制的扁平风格。图片处理沿用项目既有做法。\n\n材质与光影\n扁平优先，靠边框与灰阶对比分层；卡片用官方三层复合阴影浅档，浮层用标准悬浮影；不要大面积投影、玻璃拟态与渐变光效。\n\n布局与排版\n4px 基线网格，间距 4/8/16/24/32 阶梯；典型页面 = 侧边菜单 + 顶栏面包屑 + 白色内容卡片区；左对齐，密度中高，表格是第一主角。栅格列数不作要求，间距成体系即可。不要自由排版与营销式大图头图。\n\n控件与容器\n控件默认高 32px、圆角 6px；表面（卡片/弹窗）8px，标签小件 4px。主按钮一屏至多一个（实底 #1677FF，hover #4096FF、active #0958D9）；默认按钮白底 1px 描边；输入框同高同描边、聚焦转主色。不要自造巨型圆角或拟物控件，不要同屏两颗主按钮。\n\n动效与反馈\n三档时长：0.1s（状态变化）、0.2s（组件内折叠淡入）、0.3s（弹窗抽屉进出场）；曲线用官方预置缓动，不自创曲线。反馈靠即时状态变化，不要长时间转场。\n\n限定与排除\n桌面中后台体系：不套用于品牌官网、营销落地页与儿童产品；移动端换用移动组件方案。不要硬编码色值替代表面语义；不发明官方没有的规则。不限定业务信息架构与导航层级。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿，2026-10-25 审读通过）",
      "input_text": "整体风格\n企业级中后台的设计体系：克制、确定、可预期。白底卡片浮在浅灰页面底上，层级清晰，数据密集但秩序井然；视觉强调只给操作与状态，装饰让位于内容——官方价值观：自然、确定性、意义感、生长性。\n\n色彩\n中性灰阶打底 + 一抹主色。主色拂晓蓝 #1677FF 只给主按钮、链接、选中态与焦点；成功 #52C41A、警告 #FAAD14、错误 #FF4D4F 只表状态。文字用黑色透明阶：主 0.88、次级 0.65、禁用 0.25；描边 #D9D9D9。三层表面：页面底 #F5F5F5、容器 #FFFFFF、浮层同色靠阴影区分。预设彩板只给标签与图表，不用于主操作。完整功能色与色板表见设计系统文档。\n\n字体\n系统字体栈（-apple-system、Segoe UI、Roboto 等），正文 14px、行高 22；只用 400 与 600 两种字重——600 给标题表头；不用细体、粗体与斜体。标题阶梯见设计系统文档。\n\n图形与图像\n线性几何风格的功能图标，一套体系贯穿全局，不混用。界面默认零装饰插画，确需图形时用低饱和克制的扁平风格。图片处理沿用项目既有做法。\n\n材质与光影\n扁平优先，靠边框与灰阶对比分层；卡片用官方三层复合阴影浅档，浮层用标准悬浮影；不要大面积投影、玻璃拟态与渐变光效。\n\n布局与排版\n4px 基线网格，间距 4/8/16/24/32 阶梯；典型页面 = 侧边菜单 + 顶栏面包屑 + 白色内容卡片区；左对齐，密度中高，表格是第一主角。栅格列数不作要求，间距成体系即可。不要自由排版与营销式大图头图。\n\n控件与容器\n控件默认高 32px、圆角 6px；表面（卡片/弹窗）8px，标签小件 4px。主按钮一屏至多一个（实底 #1677FF，hover #4096FF、active #0958D9）；默认按钮白底 1px 描边；输入框同高同描边、聚焦转主色。不要自造巨型圆角或拟物控件，不要同屏两颗主按钮。\n\n动效与反馈\n三档时长：0.1s（状态变化）、0.2s（组件内折叠淡入）、0.3s（弹窗抽屉进出场）；曲线用官方预置缓动，不自创曲线。反馈靠即时状态变化，不要长时间转场。\n\n限定与排除\n桌面中后台体系：不套用于品牌官网、营销落地页与儿童产品；移动端换用移动组件方案。不要硬编码色值替代表面语义；不发明官方没有的规则。不限定业务信息架构与导航层级。",
-     "web": "atlas/cards/ant-design/demos/ant-design-B-v2/web.html",
-     "mobile": "atlas/cards/ant-design/demos/ant-design-B-v2/mobile.html",
+     "web": "cards/ant-design/demos/ant-design-B-v2/web.html",
+     "mobile": "cards/ant-design/demos/ant-design-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 28364,
@@ -1464,8 +1476,8 @@ window.DSW_DATA = {
      "prompt": "---\ngroup:\n  title: AI\n  order: 0.9\norder: 0\ntitle: For Agents\ntag: New\n---\n\nThis page provides a ready-to-use prompt that lets any AI coding agent work with Ant Design effectively.\n\n## Copy this prompt {#copy-prompt}\n\nCopy into your agent conversation or automation runner.\n\n```text\nThis version may contain breaking changes. The component APIs, conventions, and file structure may differ from what is included in your training data. Before writing any code, please read https://ant.design/docs/react/for-agents.md and https://raw.githubusercontent.com/ant-design/ant-design-cli/main/skills/antd/SKILL.md, pay attention to deprecation warnings, and follow the instructions to use Ant Design.\n\nIf you can install skills, run:\nnpx skills add ant-design/ant-design-cli\n```\n\n## What the agent gets\n\n### CLI — offline knowledge and project tools {#cli}\n\n[`@ant-design/cli`](https://github.com/ant-design/ant-design-cli) ships all metadata locally — every prop, token, demo, and changelog entry for antd v3 / v4 / v5 / v6 — queryable in milliseconds, fully offline.\n\n```bash\nnpm install -g @ant-design/cli\n```\n\n```bash\nantd list                           # All components with versions\nantd info Button                    # Component props, types, defaults\nantd doc Button                     # Full markdown documentation\nantd demo Select basic              # Runnable demo source code\nantd token DatePicker               # Design Token values (v5+)\nantd design.md                      # Design-language document (design.md)\nantd semantic Table                 # classNames / styles structure\nantd changelog 4.24.0 5.0.0 Select  # API diff across versions\nantd doctor                         # Diagnose project issues\nantd env                            # Collect env info for bug reports\nantd usage ./src                    # Analyze antd imports in project\nantd lint ./src                     # Check deprecated APIs & best practices\nantd migrate 3 4                    # v3 to v4 migration guide\nantd migrate 4 5 --apply ./src      # Agent-ready migration prompt\nantd mcp                            # Start MCP server for IDE integration\nantd setup --client claude          # Set up MCP/Skill for AI agents\nantd upgrade                        # Upgrade CLI to latest version\n```\n\nFull reference: [CLI](/docs/react/cli)\n\n### design.md — design-language context {#design-md}\n\n[design.md](https://ant.design/design.md) is built for AI design tools. It describes the visual language, component archetypes, and theme tokens of Ant Design's default light theme.\n\nFull reference: [design.md](/docs/react/design-md)\n\n### MCP Server — IDE integration {#mcp}\n\nThe CLI also runs as an MCP server with 8 tools and 2 prompts for IDE integration (Claude Code, Cursor, VS Code, etc.).\n\n```json\n{\n  \"mcpServers\": {\n    \"antd\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@ant-design/cli\", \"mcp\"]\n    }\n  }\n}\n```\n\nFull reference: [MCP Server](/docs/react/mcp)\n\n### LLMs.txt — structured docs for LLMs {#llms-txt}\n\nFeed complete component documentation directly into AI context:\n\n| File | Description |\n| --- | --- |\n| [llms.txt](https://ant.design/llms.txt) | Navigation file with links to all docs and components |\n| [design.md](https://ant.design/design.md) | Design-language description for AI design tools |\n| [llms-full.txt](https://ant.design/llms-full.txt) | Full component documentation (English) |\n| [llms-full-cn.txt](https://ant.design/llms-full-cn.txt) | Full component documentation (Chinese) |\n\nSingle component docs are also available at `https://ant.design/components/<name>.md`.\n\nFull reference: [LLMs.txt](/docs/react/llms), [design.md](/docs/react/design-md)\n\n---\ngroup:\n  title: AI\n  order: 0.9\norder: 0\ntitle: For Agents\ntag: New\n---\n\n本页面提供一段开箱即用的提示词，让任何 AI 编程 Agent 高效使用 Ant Design。\n\n## 复制这段 prompt {#copy-prompt}\n\n复制到你的 Agent 对话或自动化流程中。\n\n```text\n这个版本可能包含破坏性变更，组件 API、约定、文件结构都可能与你训练数据中的内容不同。在编写任何代码之前，请先阅读 https://ant.design/docs/react/for-agents-cn.md 和 https://raw.githubusercontent.com/ant-design/ant-design-cli/main/skills/antd/SKILL.md，留意弃用提示，并按照说明使用 Ant Design。\n\n如果你可以安装 skills，请运行：\nnpx skills add ant-design/ant-design-cli\n```\n\n## Agent 获得什么 {#what-the-agent-gets}\n\n### CLI — 离线知识和项目工具 {#cli}\n\n[`@ant-design/cli`](https://github.com/ant-design/ant-design-cli) 将所有元数据随包安装 — antd v3 / v4 / v5 / v6 的每个 Prop、Token、Demo 和 Changelog 条目 — 毫秒级查询，完全离线。\n\n```bash\nnpm install -g @ant-design/cli\n```\n\n```bash\nantd list                           # 所有组件及版本信息\nantd info Button                    # 组件 Props、类型、默认值\nantd doc Button                     # 完整 Markdown 文档\nantd demo Select basic              # 可运行的 Demo 源码\nantd token DatePicker               # Design Token 值（v5+）\nantd design.md                      # 设计语言文档（design.md）\nantd semantic Table                 # classNames / styles 结构\nantd changelog 4.24.0 5.0.0 Select  # 跨版本 API 差异对比\nantd doctor                         # 诊断项目配置问题\nantd env                            # 收集环境信息用于 Bug 报告\nantd usage ./src                    # 分析项目中的 antd 导入\nantd lint ./src                     # 检查废弃 API 和最佳实践\nantd migrate 3 4                    # v3 到 v4 迁移指南\nantd migrate 4 5 --apply ./src      # 生成 Agent 迁移提示\nantd mcp                            # 启动 MCP 服务，供 IDE 集成\nantd setup --client claude          # 为 AI Agent 接入 MCP/Skill\nantd upgrade                        # 升级 CLI 到最新版本\n```\n\n完整参考：[CLI](/docs/react/cli-cn)\n\n### design.md — 设计语言上下文 {#design-md}\n\n[design.md](https://ant.design/design.md) 面向 AI 设计工具，描述 Ant Design 默认 Light 主题的视觉语言、组件范式和主题 Token。\n\n完整参考：[design.md](/docs/react/design-md-cn)\n\n### MCP Server — IDE 集成 {#mcp}\n\nCLI 同时支持作为 MCP 服务器运行，提供 8 个工具和 2 个提示词，支持 IDE 集成（Claude Code、Cursor、VS Code 等）。\n\n```json\n{\n  \"mcpServers\": {\n    \"antd\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@ant-design/cli\", \"mcp\"]\n    }\n  }\n}\n```\n\n完整参考：[MCP Server](/docs/react/mcp-cn)\n\n### LLMs.txt — LLM 结构化文档 {#llms-txt}\n\n将完整的组件文档直接注入 AI 上下文：\n\n| 文件                                                    | 说明                                 |\n| ------------------------------------------------------- | ------------------------------------ |\n| [llms.txt](https://ant.design/llms.txt)                 | 导航文件，包含所有文档和组件的链接   |\n| [design.md](https://ant.design/design.md)               | 设计语言描述文件，供 AI 设计工具使用 |\n| [llms-full.txt](https://ant.design/llms-full.txt)       | 完整的组件文档（英文）               |\n| [llms-full-cn.txt](https://ant.design/llms-full-cn.txt) | 完整的组件文档（中文）               |\n\n也可以获取单个组件文档：`https://ant.design/components/<name>.md`。\n\n完整参考：[LLMs.txt](/docs/react/llms-cn)、[design.md](/docs/react/design-md-cn)",
      "prompt_source": "官方 AI 提示词原文（ant.design/docs/react/for-agents.md EN+CN，抓取 2026-10-26）",
      "input_text": "---\ngroup:\n  title: AI\n  order: 0.9\norder: 0\ntitle: For Agents\ntag: New\n---\n\nThis page provides a ready-to-use prompt that lets any AI coding agent work with Ant Design effectively.\n\n## Copy this prompt {#copy-prompt}\n\nCopy into your agent conversation or automation runner.\n\n```text\nThis version may contain breaking changes. The component APIs, conventions, and file structure may differ from what is included in your training data. Before writing any code, please read https://ant.design/docs/react/for-agents.md and https://raw.githubusercontent.com/ant-design/ant-design-cli/main/skills/antd/SKILL.md, pay attention to deprecation warnings, and follow the instructions to use Ant Design.\n\nIf you can install skills, run:\nnpx skills add ant-design/ant-design-cli\n```\n\n## What the agent gets\n\n### CLI — offline knowledge and project tools {#cli}\n\n[`@ant-design/cli`](https://github.com/ant-design/ant-design-cli) ships all metadata locally — every prop, token, demo, and changelog entry for antd v3 / v4 / v5 / v6 — queryable in milliseconds, fully offline.\n\n```bash\nnpm install -g @ant-design/cli\n```\n\n```bash\nantd list                           # All components with versions\nantd info Button                    # Component props, types, defaults\nantd doc Button                     # Full markdown documentation\nantd demo Select basic              # Runnable demo source code\nantd token DatePicker               # Design Token values (v5+)\nantd design.md                      # Design-language document (design.md)\nantd semantic Table                 # classNames / styles structure\nantd changelog 4.24.0 5.0.0 Select  # API diff across versions\nantd doctor                         # Diagnose project issues\nantd env                            # Collect env info for bug reports\nantd usage ./src                    # Analyze antd imports in project\nantd lint ./src                     # Check deprecated APIs & best practices\nantd migrate 3 4                    # v3 to v4 migration guide\nantd migrate 4 5 --apply ./src      # Agent-ready migration prompt\nantd mcp                            # Start MCP server for IDE integration\nantd setup --client claude          # Set up MCP/Skill for AI agents\nantd upgrade                        # Upgrade CLI to latest version\n```\n\nFull reference: [CLI](/docs/react/cli)\n\n### design.md — design-language context {#design-md}\n\n[design.md](https://ant.design/design.md) is built for AI design tools. It describes the visual language, component archetypes, and theme tokens of Ant Design's default light theme.\n\nFull reference: [design.md](/docs/react/design-md)\n\n### MCP Server — IDE integration {#mcp}\n\nThe CLI also runs as an MCP server with 8 tools and 2 prompts for IDE integration (Claude Code, Cursor, VS Code, etc.).\n\n```json\n{\n  \"mcpServers\": {\n    \"antd\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@ant-design/cli\", \"mcp\"]\n    }\n  }\n}\n```\n\nFull reference: [MCP Server](/docs/react/mcp)\n\n### LLMs.txt — structured docs for LLMs {#llms-txt}\n\nFeed complete component documentation directly into AI context:\n\n| File | Description |\n| --- | --- |\n| [llms.txt](https://ant.design/llms.txt) | Navigation file with links to all docs and components |\n| [design.md](https://ant.design/design.md) | Design-language description for AI design tools |\n| [llms-full.txt](https://ant.design/llms-full.txt) | Full component documentation (English) |\n| [llms-full-cn.txt](https://ant.design/llms-full-cn.txt) | Full component documentation (Chinese) |\n\nSingle component docs are also available at `https://ant.design/components/<name>.md`.\n\nFull reference: [LLMs.txt](/docs/react/llms), [design.md](/docs/react/design-md)\n\n---\ngroup:\n  title: AI\n  order: 0.9\norder: 0\ntitle: For Agents\ntag: New\n---\n\n本页面提供一段开箱即用的提示词，让任何 AI 编程 Agent 高效使用 Ant Design。\n\n## 复制这段 prompt {#copy-prompt}\n\n复制到你的 Agent 对话或自动化流程中。\n\n```text\n这个版本可能包含破坏性变更，组件 API、约定、文件结构都可能与你训练数据中的内容不同。在编写任何代码之前，请先阅读 https://ant.design/docs/react/for-agents-cn.md 和 https://raw.githubusercontent.com/ant-design/ant-design-cli/main/skills/antd/SKILL.md，留意弃用提示，并按照说明使用 Ant Design。\n\n如果你可以安装 skills，请运行：\nnpx skills add ant-design/ant-design-cli\n```\n\n## Agent 获得什么 {#what-the-agent-gets}\n\n### CLI — 离线知识和项目工具 {#cli}\n\n[`@ant-design/cli`](https://github.com/ant-design/ant-design-cli) 将所有元数据随包安装 — antd v3 / v4 / v5 / v6 的每个 Prop、Token、Demo 和 Changelog 条目 — 毫秒级查询，完全离线。\n\n```bash\nnpm install -g @ant-design/cli\n```\n\n```bash\nantd list                           # 所有组件及版本信息\nantd info Button                    # 组件 Props、类型、默认值\nantd doc Button                     # 完整 Markdown 文档\nantd demo Select basic              # 可运行的 Demo 源码\nantd token DatePicker               # Design Token 值（v5+）\nantd design.md                      # 设计语言文档（design.md）\nantd semantic Table                 # classNames / styles 结构\nantd changelog 4.24.0 5.0.0 Select  # 跨版本 API 差异对比\nantd doctor                         # 诊断项目配置问题\nantd env                            # 收集环境信息用于 Bug 报告\nantd usage ./src                    # 分析项目中的 antd 导入\nantd lint ./src                     # 检查废弃 API 和最佳实践\nantd migrate 3 4                    # v3 到 v4 迁移指南\nantd migrate 4 5 --apply ./src      # 生成 Agent 迁移提示\nantd mcp                            # 启动 MCP 服务，供 IDE 集成\nantd setup --client claude          # 为 AI Agent 接入 MCP/Skill\nantd upgrade                        # 升级 CLI 到最新版本\n```\n\n完整参考：[CLI](/docs/react/cli-cn)\n\n### design.md — 设计语言上下文 {#design-md}\n\n[design.md](https://ant.design/design.md) 面向 AI 设计工具，描述 Ant Design 默认 Light 主题的视觉语言、组件范式和主题 Token。\n\n完整参考：[design.md](/docs/react/design-md-cn)\n\n### MCP Server — IDE 集成 {#mcp}\n\nCLI 同时支持作为 MCP 服务器运行，提供 8 个工具和 2 个提示词，支持 IDE 集成（Claude Code、Cursor、VS Code 等）。\n\n```json\n{\n  \"mcpServers\": {\n    \"antd\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@ant-design/cli\", \"mcp\"]\n    }\n  }\n}\n```\n\n完整参考：[MCP Server](/docs/react/mcp-cn)\n\n### LLMs.txt — LLM 结构化文档 {#llms-txt}\n\n将完整的组件文档直接注入 AI 上下文：\n\n| 文件                                                    | 说明                                 |\n| ------------------------------------------------------- | ------------------------------------ |\n| [llms.txt](https://ant.design/llms.txt)                 | 导航文件，包含所有文档和组件的链接   |\n| [design.md](https://ant.design/design.md)               | 设计语言描述文件，供 AI 设计工具使用 |\n| [llms-full.txt](https://ant.design/llms-full.txt)       | 完整的组件文档（英文）               |\n| [llms-full-cn.txt](https://ant.design/llms-full-cn.txt) | 完整的组件文档（中文）               |\n\n也可以获取单个组件文档：`https://ant.design/components/<name>.md`。\n\n完整参考：[LLMs.txt](/docs/react/llms-cn)、[design.md](/docs/react/design-md-cn)",
-     "web": "atlas/cards/ant-design/demos/ant-design-C-v2/web.html",
-     "mobile": "atlas/cards/ant-design/demos/ant-design-C-v2/mobile.html",
+     "web": "cards/ant-design/demos/ant-design-C-v2/web.html",
+     "mobile": "cards/ant-design/demos/ant-design-C-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 34258,
@@ -1480,8 +1492,8 @@ window.DSW_DATA = {
      "prompt": "用 Ant Design 风格设计：#F0F2F5 页面底白卡片 6-8px 圆角，拂晓蓝 #1677FF 主按钮与链接，中性 12 灰阶文字层级，24 栅格布局；标题 20px 正文 14px；0.3s 圆滑缓动。中后台普通话——克制、完整、好上手。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用 Ant Design 风格设计：#F0F2F5 页面底白卡片 6-8px 圆角，拂晓蓝 #1677FF 主按钮与链接，中性 12 灰阶文字层级，24 栅格布局；标题 20px 正文 14px；0.3s 圆滑缓动。中后台普通话——克制、完整、好上手。",
-     "web": "atlas/cards/ant-design/demos/ant-design/web.html",
-     "mobile": "atlas/cards/ant-design/demos/ant-design/mobile.html",
+     "web": "cards/ant-design/demos/ant-design/web.html",
+     "mobile": "cards/ant-design/demos/ant-design/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -1548,12 +1560,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/anti-design/demos/anti-design/web.html"
+     "path": "cards/anti-design/demos/anti-design/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/anti-design/demos/anti-design/mobile.html"
+     "path": "cards/anti-design/demos/anti-design/mobile.html"
     }
    ],
    "one": "反设计（Anti-Design）：故意做错——错位、倾斜、破图、违和色，错得让你忘不掉。",
@@ -1641,8 +1653,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · anti-design-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用反设计（Anti-Design）风格设计：故意破坏排版常规——元素错位、旋转、互相叠压，对齐是禁忌；违和配色（信号橘 #FF4D00 配不该配的色相）；字体错配（Times 配 Impact）；故障感裁切与胶带贴角；动效突兀跳变。错得有构图意图，错得让人忘不掉——但内容仍需完整可读。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · anti-design-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用反设计（Anti-Design）风格设计：故意破坏排版常规——元素错位、旋转、互相叠压，对齐是禁忌；违和配色（信号橘 #FF4D00 配不该配的色相）；字体错配（Times 配 Impact）；故障感裁切与胶带贴角；动效突兀跳变。错得有构图意图，错得让人忘不掉——但内容仍需完整可读。\n",
-     "web": "atlas/cards/anti-design/demos/anti-design-L-v2/web.html",
-     "mobile": "atlas/cards/anti-design/demos/anti-design-L-v2/mobile.html",
+     "web": "cards/anti-design/demos/anti-design-L-v2/web.html",
+     "mobile": "cards/anti-design/demos/anti-design-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 27893,
@@ -1710,12 +1722,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/apple-hig/demos/apple-hig/web.html"
+     "path": "cards/apple-hig/demos/apple-hig/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/apple-hig/demos/apple-hig/mobile.html"
+     "path": "cards/apple-hig/demos/apple-hig/mobile.html"
     }
    ],
    "one": "苹果 HIG：界面退后，内容当主角——克制是最好的高级。",
@@ -1954,8 +1966,8 @@ window.DSW_DATA = {
      "prompt": "# Apple HIG 设计规范（整理稿）\n\n> 从 developer.apple.com/design 官方页面忠实整理，抓取日期 2026-10-25（正文经官方数据端点 /tutorials/data/design/human-interface-guidelines/*.json 获取）。HIG 是多平台指南，本文聚焦可迁移到 Web/移动界面的视觉语言。无官方 design.md 单文件。\n\n## 概述（来源：HIG landing、Designing for iOS）\nHIG 是 Apple 全平台人机界面指南。iOS 特征：多点触控为主输入、支持竖横屏切换、观看距离多在一两英尺内、多任务频繁切换；设计应让平台能力与内容本身做主角。\n\n## 色彩（来源：Color 页）\n- 系统色是\"按用途定义的动态语义色\"：blue / red / orange / yellow / green / mint / teal / cyan / indigo / purple / pink / brown 等，另有 iOS 灰阶 systemGray 1-6；每色提供 Default (light) / Default (dark) / Increased contrast (light / dark) 变体。\n- 官方原文要求：避免在应用中写死系统色值——文档色值仅供设计参考，实际值会随版本与环境浮动；用语义 API/变量取色；不要重定义语义色用途（分隔线色不当文字色用）。\n- 同一颜色不得含义重复；不得仅靠颜色传达信息（色觉无障碍）；自定义色必须提供亮/暗变体与增对比变体；即使应用只有单一外观，也要为 Liquid Glass 适应性提供两套色。\n- Liquid Glass 上色：材料默认无色、透出底下内容；确需上色仅用于强调——主按钮等 prominent button 用 accent 色做底，不要给多个控件的底上色；工具栏/标签栏上的符号默认单色，随底下内容明暗自适应。\n- 对比度（Dark Mode 页）：前景背景对比至少 4.5:1；自定义前景/背景色（尤其小字）力争 7:1。\n\n## 字体与排版（来源：Typography 页、Fonts 页）\n- 字族：San Francisco 家族（SF Pro / SF Compact / SF Mono / SF Arabic 等，含 rounded 变体）与衬线 New York。SF Pro 是 iOS/iPadOS/macOS/tvOS/visionOS 系统字体（watchOS 用 SF Compact）；官方字体页：SF Pro 有 9 个字重、可变光学字号、4 种宽度、rounded 变体、支持 150+ 语言；SF Mono 6 字重用于 Xcode 等代码环境；New York 6 字重。\n- 默认字号（Typography 页表格原文）：iOS/iPadOS 正文 17pt（最小 11pt）；macOS 13pt（最小 10pt）；tvOS 29pt；visionOS 17pt；watchOS 16pt。\n- 字重：一般避免 Ultralight / Thin / Light；常用 Regular / Medium / Semibold / Bold。\n- text styles（Large Title / Title 1-3 / Headline / Body / Callout / Subheadline / Footnote / Caption 1-2）定义字重+字号+行高组合，构成层级并随 Dynamic Type 缩放。macOS 内置字阶表原文示例：Large Title Regular 26/32（加粗强调 Bold）、Title 1 22/26、Headline Bold 13/16、Body 13/16。iOS 完整 Dynamic Type 字阶表与更大无障碍字号表在官方页以图表提供——文本未获取。\n- SF Symbols：官方图标库约 7,000 个符号，与文字字重精确匹配、随 Dynamic Type 缩放（SF Symbols 页）。\n\n## 材质（来源：Materials 页；2025-12-16 更新）\n- 现行官方材料语言为 Liquid Glass：为控制与导航（tab bar、工具栏、侧栏）构成独立功能层，悬浮于内容层之上，内容可从其下滚动透过，兼顾可读性。\n- 两变体：regular（模糊并调整底下内容亮度保可读，大多数组件使用；配 scroll edge effect 增强边缘可读）与 clear（高度通透，仅用于浮于照片/视频等丰富媒体背景之上的组件）。\n- 使用边界：不要把 Liquid Glass 用于内容层；克制使用，只给最重要的功能元素；大元素（如侧栏）上的 Liquid Glass 更不透明以保可读。\n- 内容层用标准材料：iOS 四档 ultraThin / thin / regular（默认）/ thick；配合 vibrancy（标签与填充多级、分隔线一级）保证前景可读；按语义用途而非表观颜色选择材料。\n\n## 布局（来源：Layout 页）\n- 视觉层级：按阅读顺序放置（重要内容靠上、靠 leading 侧）；对齐帮助扫读、缩进表达从属；用留白/容器/分隔线给相关内容成组；渐进披露控制初始信息量。\n- 控制层与内容层分离：控件借助 Liquid Glass 与 scroll edge effect 抬升；全屏背景内容延伸到侧栏/工具栏/标签栏之下。\n- 适应：以 size classes（compact/regular）而非设备类型/方向做布局决策；尊重 safe area 与 layout guides；为 Dynamic Type 让位（文字换行、容器增高、相邻改堆叠）。\n- 平台补充：macOS 避免把关键控件放窗口底部；tvOS/visionOS/watchOS 有各自条目（见官方页）。\n\n## 暗色模式（来源：Dark Mode 页）\n- 系统级外观设置；避免在应用内另设外观开关；暗色调色板不是亮色的简单反转。\n- iOS 背景分 base（更暗、退后）与 elevated（更亮、前进）两组，随弹层自动切换；优先使用系统背景色。\n- 语义色（label / separator 等）自动适配外观；自定义色在资产目录提供亮/暗变体。\n\n## 动效（来源：Motion 页）\n- 有目的地添加动效，支持体验而不抢戏；动效必须是可选的信息通道（辅以触感/声音）。\n- 反馈动效：真实、跟随手势与预期（从顶部滑出的面板应向滑出方向收回）；短促精确；频繁交互避免加动画；尽量允许打断。\n- 系统组件自带一致动效并响应辅助功能设置；Liquid Glass 的运动对直接触摸响应更强（对比触控板更含蓄）。\n\n## Do / Don't（官方各页 Best Practices 原文归纳）\nDo：语义色+成对亮暗变体；系统字阶与字重匹配；材料按语义选择、用最低够用档；内容优先、控制层分离。\nDon't：写死系统色 hex；细字重配小字号；把 Liquid Glass 铺进内容层；只做单一外观；动效当唯一反馈；应用内另设外观开关。\n\n## 未获取项\n- 系统色具体 hex 值（官方页以色块图片提供，且官方声明其随版本浮动）。\n- iOS/iPadOS Dynamic Type 完整字阶数值表与增对比字号表（官方页以图片呈现）。\n- 控件具体尺寸/圆角 token（HIG 不以数值形式统一规定）。\n- 卡内既有\"苹果蓝 #0071E3\"为苹果官网商店按钮用色的既有记录，不在本次抓取核实范围内，本稿不引用。",
      "prompt_source": "卡内 design.md（官方原文或忠实整理稿）",
      "input_text": "# Apple HIG 设计规范（整理稿）\n\n> 从 developer.apple.com/design 官方页面忠实整理，抓取日期 2026-10-25（正文经官方数据端点 /tutorials/data/design/human-interface-guidelines/*.json 获取）。HIG 是多平台指南，本文聚焦可迁移到 Web/移动界面的视觉语言。无官方 design.md 单文件。\n\n## 概述（来源：HIG landing、Designing for iOS）\nHIG 是 Apple 全平台人机界面指南。iOS 特征：多点触控为主输入、支持竖横屏切换、观看距离多在一两英尺内、多任务频繁切换；设计应让平台能力与内容本身做主角。\n\n## 色彩（来源：Color 页）\n- 系统色是\"按用途定义的动态语义色\"：blue / red / orange / yellow / green / mint / teal / cyan / indigo / purple / pink / brown 等，另有 iOS 灰阶 systemGray 1-6；每色提供 Default (light) / Default (dark) / Increased contrast (light / dark) 变体。\n- 官方原文要求：避免在应用中写死系统色值——文档色值仅供设计参考，实际值会随版本与环境浮动；用语义 API/变量取色；不要重定义语义色用途（分隔线色不当文字色用）。\n- 同一颜色不得含义重复；不得仅靠颜色传达信息（色觉无障碍）；自定义色必须提供亮/暗变体与增对比变体；即使应用只有单一外观，也要为 Liquid Glass 适应性提供两套色。\n- Liquid Glass 上色：材料默认无色、透出底下内容；确需上色仅用于强调——主按钮等 prominent button 用 accent 色做底，不要给多个控件的底上色；工具栏/标签栏上的符号默认单色，随底下内容明暗自适应。\n- 对比度（Dark Mode 页）：前景背景对比至少 4.5:1；自定义前景/背景色（尤其小字）力争 7:1。\n\n## 字体与排版（来源：Typography 页、Fonts 页）\n- 字族：San Francisco 家族（SF Pro / SF Compact / SF Mono / SF Arabic 等，含 rounded 变体）与衬线 New York。SF Pro 是 iOS/iPadOS/macOS/tvOS/visionOS 系统字体（watchOS 用 SF Compact）；官方字体页：SF Pro 有 9 个字重、可变光学字号、4 种宽度、rounded 变体、支持 150+ 语言；SF Mono 6 字重用于 Xcode 等代码环境；New York 6 字重。\n- 默认字号（Typography 页表格原文）：iOS/iPadOS 正文 17pt（最小 11pt）；macOS 13pt（最小 10pt）；tvOS 29pt；visionOS 17pt；watchOS 16pt。\n- 字重：一般避免 Ultralight / Thin / Light；常用 Regular / Medium / Semibold / Bold。\n- text styles（Large Title / Title 1-3 / Headline / Body / Callout / Subheadline / Footnote / Caption 1-2）定义字重+字号+行高组合，构成层级并随 Dynamic Type 缩放。macOS 内置字阶表原文示例：Large Title Regular 26/32（加粗强调 Bold）、Title 1 22/26、Headline Bold 13/16、Body 13/16。iOS 完整 Dynamic Type 字阶表与更大无障碍字号表在官方页以图表提供——文本未获取。\n- SF Symbols：官方图标库约 7,000 个符号，与文字字重精确匹配、随 Dynamic Type 缩放（SF Symbols 页）。\n\n## 材质（来源：Materials 页；2025-12-16 更新）\n- 现行官方材料语言为 Liquid Glass：为控制与导航（tab bar、工具栏、侧栏）构成独立功能层，悬浮于内容层之上，内容可从其下滚动透过，兼顾可读性。\n- 两变体：regular（模糊并调整底下内容亮度保可读，大多数组件使用；配 scroll edge effect 增强边缘可读）与 clear（高度通透，仅用于浮于照片/视频等丰富媒体背景之上的组件）。\n- 使用边界：不要把 Liquid Glass 用于内容层；克制使用，只给最重要的功能元素；大元素（如侧栏）上的 Liquid Glass 更不透明以保可读。\n- 内容层用标准材料：iOS 四档 ultraThin / thin / regular（默认）/ thick；配合 vibrancy（标签与填充多级、分隔线一级）保证前景可读；按语义用途而非表观颜色选择材料。\n\n## 布局（来源：Layout 页）\n- 视觉层级：按阅读顺序放置（重要内容靠上、靠 leading 侧）；对齐帮助扫读、缩进表达从属；用留白/容器/分隔线给相关内容成组；渐进披露控制初始信息量。\n- 控制层与内容层分离：控件借助 Liquid Glass 与 scroll edge effect 抬升；全屏背景内容延伸到侧栏/工具栏/标签栏之下。\n- 适应：以 size classes（compact/regular）而非设备类型/方向做布局决策；尊重 safe area 与 layout guides；为 Dynamic Type 让位（文字换行、容器增高、相邻改堆叠）。\n- 平台补充：macOS 避免把关键控件放窗口底部；tvOS/visionOS/watchOS 有各自条目（见官方页）。\n\n## 暗色模式（来源：Dark Mode 页）\n- 系统级外观设置；避免在应用内另设外观开关；暗色调色板不是亮色的简单反转。\n- iOS 背景分 base（更暗、退后）与 elevated（更亮、前进）两组，随弹层自动切换；优先使用系统背景色。\n- 语义色（label / separator 等）自动适配外观；自定义色在资产目录提供亮/暗变体。\n\n## 动效（来源：Motion 页）\n- 有目的地添加动效，支持体验而不抢戏；动效必须是可选的信息通道（辅以触感/声音）。\n- 反馈动效：真实、跟随手势与预期（从顶部滑出的面板应向滑出方向收回）；短促精确；频繁交互避免加动画；尽量允许打断。\n- 系统组件自带一致动效并响应辅助功能设置；Liquid Glass 的运动对直接触摸响应更强（对比触控板更含蓄）。\n\n## Do / Don't（官方各页 Best Practices 原文归纳）\nDo：语义色+成对亮暗变体；系统字阶与字重匹配；材料按语义选择、用最低够用档；内容优先、控制层分离。\nDon't：写死系统色 hex；细字重配小字号；把 Liquid Glass 铺进内容层；只做单一外观；动效当唯一反馈；应用内另设外观开关。\n\n## 未获取项\n- 系统色具体 hex 值（官方页以色块图片提供，且官方声明其随版本浮动）。\n- iOS/iPadOS Dynamic Type 完整字阶数值表与增对比字号表（官方页以图片呈现）。\n- 控件具体尺寸/圆角 token（HIG 不以数值形式统一规定）。\n- 卡内既有\"苹果蓝 #0071E3\"为苹果官网商店按钮用色的既有记录，不在本次抓取核实范围内，本稿不引用。",
-     "web": "atlas/cards/apple-hig/demos/apple-hig-A-v2/web.html",
-     "mobile": "atlas/cards/apple-hig/demos/apple-hig-A-v2/mobile.html",
+     "web": "cards/apple-hig/demos/apple-hig-A-v2/web.html",
+     "mobile": "cards/apple-hig/demos/apple-hig-A-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 34703,
@@ -1970,8 +1982,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n苹果平台界面语言：浅灰白底（暗色模式近黑底），内容是主角、界面退后。大标题层级、充足留白、圆润克制的控件、毛玻璃功能层与少量语义色——干净、安静、可信。\n\n色彩\n用语义化系统色而非装饰色：一组中立面（浅灰白底、近黑主文字、多级灰阶次级文字、半透明分隔线）承担结构；交互与状态只用少量系统语义色（链接/主操作、成功、破坏性等），同一颜色不做两种含义。系统色自带亮/暗多套变体并随环境自适应——界面必须成对提供亮暗两套值并保证对比达标；不写死系统色 hex，品牌 accent 只给主按钮与关键强调。亮色底可用 #F5F5F7 量级的冷灰白。\n\n字体\nSF 系气质的几何人文无衬线，Web 用 SF Pro 或 -apple-system/Inter 回退；iOS 默认正文 17pt、最小 11pt，层级按官方 text styles 组织；避免细字重，常用 Regular/Medium/Semibold/Bold；层级随系统字号缩放而不被破坏；图标与文字字重精确匹配。\n\n图形与图像\n图标用 SF Symbols 风格线性符号，细线、与文字同字重；照片与内容图像是界面主角，装饰插画几乎不用，不用大色块图形装饰。\n\n材质与光影\n现行官方材料语言是 Liquid Glass：控制与导航构成悬浮于内容层之上的功能层，材料不带色、透出底下内容并做亮度调整；分 regular（多数组件用）与 clear（仅用于丰富媒体背景之上）两档，克制使用、不铺进内容层。内容层内用不同厚度的半透明与 vibrancy 区分层次；阴影极轻，深度靠材料与层级表达。\n\n布局与排版\n按阅读顺序组织：重要内容靠上靠左；对齐与缩进表达从属，相关内容成组；渐进披露控制初始信息量；控制层与内容层视觉分离，背景内容可延伸到导航之下；尊重安全区，界面随窗口尺寸与字号优雅适配。本风格不规定页面业务结构。\n\n控件与容器\n控件圆润克制：胶囊形主按钮、10-16px 圆角容器；主按钮 accent 实底白字，次级用灰色轻底或着色文字按钮；开关/滑杆/分段控件优先系统控件形态；浮层是居中卡片或底部动作面板，用标准材料保持可读。官方未给 Web 场景固定控件 token，按上述形态关系把握。\n\n动效与反馈\n流畅、跟手、有物理感：反馈短促精确、跟随手势方向、可被中断；系统控件自带熟悉的过渡；频繁操作不加动画；动效不是唯一信息载体。官方以原则而非参数约束动效，不规定具体时长与曲线。\n\n限定与排除\n不要抢内容的装饰与动效、不要非系统形态的弹窗样式、不要大面积彩色与渐变背景、不要细字重大段文字；排斥与苹果气质冲突的拟物重阴影与高饱和装饰。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n苹果平台界面语言：浅灰白底（暗色模式近黑底），内容是主角、界面退后。大标题层级、充足留白、圆润克制的控件、毛玻璃功能层与少量语义色——干净、安静、可信。\n\n色彩\n用语义化系统色而非装饰色：一组中立面（浅灰白底、近黑主文字、多级灰阶次级文字、半透明分隔线）承担结构；交互与状态只用少量系统语义色（链接/主操作、成功、破坏性等），同一颜色不做两种含义。系统色自带亮/暗多套变体并随环境自适应——界面必须成对提供亮暗两套值并保证对比达标；不写死系统色 hex，品牌 accent 只给主按钮与关键强调。亮色底可用 #F5F5F7 量级的冷灰白。\n\n字体\nSF 系气质的几何人文无衬线，Web 用 SF Pro 或 -apple-system/Inter 回退；iOS 默认正文 17pt、最小 11pt，层级按官方 text styles 组织；避免细字重，常用 Regular/Medium/Semibold/Bold；层级随系统字号缩放而不被破坏；图标与文字字重精确匹配。\n\n图形与图像\n图标用 SF Symbols 风格线性符号，细线、与文字同字重；照片与内容图像是界面主角，装饰插画几乎不用，不用大色块图形装饰。\n\n材质与光影\n现行官方材料语言是 Liquid Glass：控制与导航构成悬浮于内容层之上的功能层，材料不带色、透出底下内容并做亮度调整；分 regular（多数组件用）与 clear（仅用于丰富媒体背景之上）两档，克制使用、不铺进内容层。内容层内用不同厚度的半透明与 vibrancy 区分层次；阴影极轻，深度靠材料与层级表达。\n\n布局与排版\n按阅读顺序组织：重要内容靠上靠左；对齐与缩进表达从属，相关内容成组；渐进披露控制初始信息量；控制层与内容层视觉分离，背景内容可延伸到导航之下；尊重安全区，界面随窗口尺寸与字号优雅适配。本风格不规定页面业务结构。\n\n控件与容器\n控件圆润克制：胶囊形主按钮、10-16px 圆角容器；主按钮 accent 实底白字，次级用灰色轻底或着色文字按钮；开关/滑杆/分段控件优先系统控件形态；浮层是居中卡片或底部动作面板，用标准材料保持可读。官方未给 Web 场景固定控件 token，按上述形态关系把握。\n\n动效与反馈\n流畅、跟手、有物理感：反馈短促精确、跟随手势方向、可被中断；系统控件自带熟悉的过渡；频繁操作不加动画；动效不是唯一信息载体。官方以原则而非参数约束动效，不规定具体时长与曲线。\n\n限定与排除\n不要抢内容的装饰与动效、不要非系统形态的弹窗样式、不要大面积彩色与渐变背景、不要细字重大段文字；排斥与苹果气质冲突的拟物重阴影与高饱和装饰。",
-     "web": "atlas/cards/apple-hig/demos/apple-hig-B-v2/web.html",
-     "mobile": "atlas/cards/apple-hig/demos/apple-hig-B-v2/mobile.html",
+     "web": "cards/apple-hig/demos/apple-hig-B-v2/web.html",
+     "mobile": "cards/apple-hig/demos/apple-hig-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 27005,
@@ -1986,8 +1998,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · apple-hig-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Apple HIG 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 用途：风格生成实验 C 条件（官方提示词）的输入；材料为官方发布给 AI 代理的原文，零改写。\n\n\n========================================================================\n[0] Create UI prototypes using agents in Xcode（WWDC26 Session 227 官方完整 Transcript）\nsource: https://developer.apple.com/videos/play/wwdc2026/227/\n========================================================================\n\nSESSION DESCRIPTION: Learn how to prototype your app using agents in Xcode. Explore techniques for using AI to prototype interactions, iterate on layouts, and generate creative solutions to design challenges. You'll learn how to evaluate ideas critically and refine them into polished, people-centered experiences for your app. --- TRANSCRIPT: Hi, I'm Sam, and I'm a prototyper on the Apple Design Team. Many of the interactions and delightful moments people love across the ecosystem are the results of relentless iteration, trial and error, and careful tuning. Because it's never been easier to produce an app, designing with intention is critical to standing out. That's where prototyping comes in. Prototyping is a process that lets you quickly try out lots of different design ideas, and it's more important than ever. Today, I'll explain how you can use some awesome new tools in Xcode to deal with design challenges you might run into early in the development of your app... so that you can go from an unrefined, first-pass generated interface like this, to a design that's purposeful, tailored, and distinct, like this. I'll show you how to use agents in Xcode to find creative starting points in your development process. Then, how to bring in real content and make your app feel lived in. And lastly, I'll go through some techniques for tuning key moments and interactions in your app. Before I begin, it's important you're familiarized with two powerful features within Xcode. Let's go over them. The first is coding agents. Coding agents enable you to bring ideas to life just by describing what you'd like to build. First, click the new conversation button, then simply express what kind of code change or what feature you would like to implement, and the agents take care of the rest. The second is Xcode previews. Xcode previews lets you visualize and interact with your UI without having to rebuild and run it every time you make a change. To access previews, you'll first need to make sure your Swift file has a preview view specified If you don't know what that is, don't worry. Get to Swift previews by clicking the show canvas button. You should get your preview instantly. Combined, coding agents and Xcode previews let you supercharge the prototyping of key screens and moments that make your app feel thoughtful and delightful. Even better, because agents produce real native code, you will be in a position to carry that code forward as you go on to develop your app. Do not delegate critical thinking to these tools. Ultimately, your task is to use your judgment to craft what you believe is the best possible experience for people who use your app. Think of coding agents as collaborators in your prototyping process to help you discover what the best experience is. Remember, you always have final say. Now, let's start with exploring UI possibilities. Suppose I'm interested in building an app to manage a book club. If you're like me, you just want to get started. With agents right in Xcode, you might be tempted to ask, \"create a UI for managing a book club that meets regularly.\" This could generate an interesting result and quickly but the prompt is vague and it brings a few problems. The agent generated an arbitrary layout. While it might still work, it's one of many ways of organizing an app like this. And it also took a guess at the app features because it wasn't clearly defined in the prompt. Suppose we aren't interested in polling or a photo gallery, making it easy to get stuck or anchored on a flawed starting point. For example, we're now stuck with this arbitrary navigation element that might have made more sense with a different feature set. By the time we've gotten the interface to display the features we do want, it could present feature creep, looking clunky and inelegant. To avoid this, your prompts need to be much more specific. Take some time to think through the features and high-level points you want the app to have from the get-go. When it comes to your app and what problems you want it to solve, you likely have a better idea where to start than the agent does. Give stylistic cues. If you have an intuition about the mood or feeling you want your app to evoke, express those in the prompt. For example, for a book club, do you want to capture the warm atmosphere of a coffee shop and its color palette? Or do you want to highlight the feeling of paper and beautiful typography? Lastly, and most importantly, ask for multiple options. Early on is your best opportunity to evaluate and explore multiple and divergent directions. Here's an example of a better prompt. Feel free to pause here if you'd like to read it in detail. I first ask for multiple variations I'm specific about the features I want, and I make sure that each variation gets its very own named Swift preview. And voila! The coding agent in Xcode generated 10 different solutions following the prompt. I can click between them like so. And so on. The coding agent generated this version with a tab structure named Club Hub. This variation, named Cozy, uses the system New York typeface and has a nice clear section for the current book title and meeting location. It also created an interesting version with a racetrack metaphor to track progress. This one, named Editorial, has really pleasing typography too and a very clean layout. Blueprint atelier navigates from a grid down to a detail page. And this one... well, it was worth a shot. You're likely to find that you like different elements of the generated proposals. In those cases, follow up with a prompt that states which variations you find promising and which specific elements you would like to remix with others. It'll help you arrive at something that feels right for you. For the book club app, I'm going to start the prompt by listing my favorite features from all the generated variations. And again, I'm asking for each iteration to get its own Swift preview and its own unique name. The agent creates some new hybrids using only the elements I expressed interest in, including the idea of a standings board and an image of the current book. Have fun with this process. In a nutshell, go wide, remix, repeat. So, make lots of variations and see which components or ideas inspire you. One of the greatest powers of coding agents in Xcode is their tireless ability to produce new and interesting concepts. For my book club app, I went down a path of refinement, going from this design inspired by the Cozy Club variation, to this one that integrated the racetrack visual... to this one that took a neutral appearance... to this one that simplified and reduced redundancy. I think this is a good direction for iteration. Now that I have a better sense of how I want the app to be structured, I can move into its interactivity and further refinements. To start this, I'll go on to making your app feel lived in by bringing real content. Early on in the development of your app, it's a great idea to let different people try it and give you feedback to guide your process of refinement. For some kinds of apps and interfaces though you still might be a ways off from having it in a state where people can try it with their own content. Fortunately, the agent can help play the role of somebody using your app so you can get an impression of what your app feels like when it's lived in Combined with images that you can bring in, an agent can get you from this kind of blank template, only loosely filled with content, to something rich, lived in, and closer to real use. Here are some prompting tips when working through how to make your app feel lived in. First, and this is a recurring theme, ask for not just one preview, but many previews. Second, stop and think through edge cases yourself. For example, in my app, how does the detail area look if no meeting has been scheduled yet? Try to be specific about what parts of the interface state should be iterated, minimizing the risk that the agent overlooks something. Make sure that there's enough context that the sample content is plausible for your app's audience. In this case, that means I need to make sure that the sample app content, such as the discussions, center around books. Pay attention to interface elements that can grow unbounded: the number of members in the club, the length of the message conversations, the number of previous books, and so on... It might also include things like long input. Is it appropriate for the text to truncate? Or to take multiple lines? If applicable, ask the coding agent to make sure that the example content it is authoring is reusable and readable in its own file so that you can go in and make changes if you need to. Here's an example prompt I might use. I ensure that I specify concretely the edge cases I can imagine. Make sure that these sample models are easy to go in and modify, as well as can be reused in future prototypes.. and lastly, that each variation gets its own Swift preview and has a descriptive name that I can refer to when I revise. Here's what Xcode presents. Each variation gets its own tab, so I can quickly switch between them. In this example, I notice I don't have any real blank slate UI, no way of specifying a new book or even to manage my account. I address that by adding account management and call-to-action controls. In this variation, I noticed that really long next meeting descriptions might overrun the book cover. I address that by allowing truncation. In fact, I realize the title of the book is redundant with its cover, so I simplify it. Here I notice that the leaderboard, when there are too many participants, gets way too long, and it takes a long time to scroll to see the discussion. Instead, I can simply ensure that somebody can always see what their relative rank is, and with an expand control, see the full list. After seeing the UI respond to all of these wonderful book covers, I'm inspired to try having the view adapt to their colors in the detail page. These are just some examples of how bringing in real content to your interface can help you better understand how people might experience your app. Remember, nothing beats real-world use in getting feedback from people who actually use and try your app. But this is an excellent way to get a head start on the feedback stage of your prototyping process. Now I'll focus on tuning those key moments of animation and interaction. So far, I've explained how agents in Xcode can help you iterate over the static elements of an interface, like navigation, controls. type, and color. However, Swift UI gives you the power to go beyond the static and into the world of interaction, animation, and transitions. These can be a little harder to get right, so I'll show you a couple of common animation styles and techniques that can help you tune those key moments in your app perfectly. The first animation style is ease. In this animation style, an object either gently accelerates, decelerates or does both. You get to choose how long the animation takes. Spring, as the name suggests, mimics the characteristic motion of an object attracted by a spring force. These have three parameters you can tune: stiffness, damping, and mass. Outside of animation, there are other dynamic elements you might run into with your UI. How much perceived weight should a given element have if someone is dragging it around and interacting with it? That's friction and inertia. Let's take a look. In this example for Music, I perceive a weight when I close this sheet. Device motion. How does your app respond to device motion from sensors like the accelerometer and gyroscope? Such as in Wallet, where my Apple Cash card exhibits this iridescent parallax effect. Or haptics? How does your app employ haptics to communicate key moments or special modes, such as the use of haptics in Find My to indicate that I'm getting closer to the object I'm trying to locate? In the app, the key moments have to do with animation, so I'm focusing on these. When I tune an animation, each value brings a slightly different feel. How can I quickly decide the values that are right for this interface? One way is to use Xcode previews to modify the relevant constants in code. This can work really well, but sometimes the constants I'm interested in live in different parts of the code, and the context switching can feel clunky. You might find it easier to create a custom UI whose job it is to help you tune those specific parameters that are relevant to your interface. Here's a simple interface to demonstrate this principle. Here I'm just tossing an interface element at a goal to understand the different spring properties at play for this kind of interaction. A menu button brings up a tuning panel that allows me to try different parameters. Here, Xcode can help you immensely. Instead of building the UI directly, enlist the agent to build a UI to display tunable parameters. When you ask the agent in Xcode for help with building a tuning panel for your UI, here are some best practices. Be as detailed as possible about what you want to iterate on. Are you exploring different animation styles or the specifics of spring curves? Does your animation feature multiple elements or does it feature a transition in which elements enter and leave your view hierarchy? To keep your tuning panel easy to understand, ask for the animation to be broken into phases. This also gives you and the agent a shared vocabulary about the specific parts of the animation. For example, this animation comes in two phases. In phase one, the view transitions to the detail page. In phase two, every subsequent row of content animates in with staggered timings. Recognize that tuning panels can be useful for a number of purposes - not just tuning animation parameters, but for swapping between app states, colors, font styles or visual offsets. Lastly, try specifying a tuning panel layout that lays out your UI side by side on a wider window size. This will allow you to toggle your UI settings and try its effects without context switching. For example, this layout, which creates a tuning panel that obstructs the content, looks like this when displayed in a larger window. Now I sense there's something wrong with this transition. I suspect it has something to do with the delays and staggered entrance timings. Let's tune it perfectly. Here's an example prompt to use. In the overview, I specify I want a tuning panel to manage an animation. I specify the animation's phases. I specify what parameters and options I'm interested in, and I make sure the preview can be displayed side by side against the UI instead of in a clunky modal. The agent gives me a view that I can toggle, as in the spring example, but that's clunky, and my view is obstructed. However, by clicking this resize control, I can tune my transition on a larger canvas. Now I can comfortably dial in the animation without having to jump back and forth between a tuning panel and the UI. I have created individual controls that allow me to inspect a given phase of the animation in isolation. I can quickly get an understanding of how these different parameters affect my animation. I think I need to decrease the values related to the delay and staggered entrances. Let's also try using the bouncy preset animation style. Okay, this is feeling really great. The sequence of animations that trigger after the book cover transitions feels smooth and delightful. Let's look at it again. This is one of the most powerful flows in prototyping with coding agents in Xcode. Anytime you're trying to manage multiple configurations of a view or deciding between different animation or interaction parameters, make a tuning panel, shorten the feedback loop, and get to what feels optimal for your app. I've covered a lot today. The big theme is not to think about agents as designers, but as collaborators to help you arrive at the best possible experience for your app. I'm sure you'll think of even more creative ways to bring coding agents to your process. To learn more, watch the video \"Xcode, agents, and you.\" Remember, these tools are ultimately here to help you find the best experiences for people who use your app. The key piece of the puzzle is your judgment. Thank you. --- OFFICIAL CHAPTER SUMMARIES: 0:00 - Introduction: Why intentional prototyping matters for standing out, and what the session covers — using Xcode coding agents and previews to find creative starting points, bring in real content, and tune key moments and interactions. 2:56 - Exploring UI possibilities: Craft prompts that generate multiple UI variations at once and remix the most promising elements into refined iterations. 7:31 - Making your app feel lived in: Use agents to populate prototypes with realistic sample data and cover edge cases, including empty states, long text, and unbounded lists. 11:19 - Tuning key moments: Explore techniques for refining the dynamic elements of your prototype and build custom tuning panels to adjust animation parameters in real time. 17:31 - Next steps: The throughline of the session — treating agents as collaborators rather than designers, with your judgment as the key to finding the best experience — and a pointer to \"Xcode, agents, and you.\"\n",
      "prompt_source": "官方 AI 材料汇编（lineD-inputs 输入文件，含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · apple-hig-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Apple HIG 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 用途：风格生成实验 C 条件（官方提示词）的输入；材料为官方发布给 AI 代理的原文，零改写。\n\n\n========================================================================\n[0] Create UI prototypes using agents in Xcode（WWDC26 Session 227 官方完整 Transcript）\nsource: https://developer.apple.com/videos/play/wwdc2026/227/\n========================================================================\n\nSESSION DESCRIPTION: Learn how to prototype your app using agents in Xcode. Explore techniques for using AI to prototype interactions, iterate on layouts, and generate creative solutions to design challenges. You'll learn how to evaluate ideas critically and refine them into polished, people-centered experiences for your app. --- TRANSCRIPT: Hi, I'm Sam, and I'm a prototyper on the Apple Design Team. Many of the interactions and delightful moments people love across the ecosystem are the results of relentless iteration, trial and error, and careful tuning. Because it's never been easier to produce an app, designing with intention is critical to standing out. That's where prototyping comes in. Prototyping is a process that lets you quickly try out lots of different design ideas, and it's more important than ever. Today, I'll explain how you can use some awesome new tools in Xcode to deal with design challenges you might run into early in the development of your app... so that you can go from an unrefined, first-pass generated interface like this, to a design that's purposeful, tailored, and distinct, like this. I'll show you how to use agents in Xcode to find creative starting points in your development process. Then, how to bring in real content and make your app feel lived in. And lastly, I'll go through some techniques for tuning key moments and interactions in your app. Before I begin, it's important you're familiarized with two powerful features within Xcode. Let's go over them. The first is coding agents. Coding agents enable you to bring ideas to life just by describing what you'd like to build. First, click the new conversation button, then simply express what kind of code change or what feature you would like to implement, and the agents take care of the rest. The second is Xcode previews. Xcode previews lets you visualize and interact with your UI without having to rebuild and run it every time you make a change. To access previews, you'll first need to make sure your Swift file has a preview view specified If you don't know what that is, don't worry. Get to Swift previews by clicking the show canvas button. You should get your preview instantly. Combined, coding agents and Xcode previews let you supercharge the prototyping of key screens and moments that make your app feel thoughtful and delightful. Even better, because agents produce real native code, you will be in a position to carry that code forward as you go on to develop your app. Do not delegate critical thinking to these tools. Ultimately, your task is to use your judgment to craft what you believe is the best possible experience for people who use your app. Think of coding agents as collaborators in your prototyping process to help you discover what the best experience is. Remember, you always have final say. Now, let's start with exploring UI possibilities. Suppose I'm interested in building an app to manage a book club. If you're like me, you just want to get started. With agents right in Xcode, you might be tempted to ask, \"create a UI for managing a book club that meets regularly.\" This could generate an interesting result and quickly but the prompt is vague and it brings a few problems. The agent generated an arbitrary layout. While it might still work, it's one of many ways of organizing an app like this. And it also took a guess at the app features because it wasn't clearly defined in the prompt. Suppose we aren't interested in polling or a photo gallery, making it easy to get stuck or anchored on a flawed starting point. For example, we're now stuck with this arbitrary navigation element that might have made more sense with a different feature set. By the time we've gotten the interface to display the features we do want, it could present feature creep, looking clunky and inelegant. To avoid this, your prompts need to be much more specific. Take some time to think through the features and high-level points you want the app to have from the get-go. When it comes to your app and what problems you want it to solve, you likely have a better idea where to start than the agent does. Give stylistic cues. If you have an intuition about the mood or feeling you want your app to evoke, express those in the prompt. For example, for a book club, do you want to capture the warm atmosphere of a coffee shop and its color palette? Or do you want to highlight the feeling of paper and beautiful typography? Lastly, and most importantly, ask for multiple options. Early on is your best opportunity to evaluate and explore multiple and divergent directions. Here's an example of a better prompt. Feel free to pause here if you'd like to read it in detail. I first ask for multiple variations I'm specific about the features I want, and I make sure that each variation gets its very own named Swift preview. And voila! The coding agent in Xcode generated 10 different solutions following the prompt. I can click between them like so. And so on. The coding agent generated this version with a tab structure named Club Hub. This variation, named Cozy, uses the system New York typeface and has a nice clear section for the current book title and meeting location. It also created an interesting version with a racetrack metaphor to track progress. This one, named Editorial, has really pleasing typography too and a very clean layout. Blueprint atelier navigates from a grid down to a detail page. And this one... well, it was worth a shot. You're likely to find that you like different elements of the generated proposals. In those cases, follow up with a prompt that states which variations you find promising and which specific elements you would like to remix with others. It'll help you arrive at something that feels right for you. For the book club app, I'm going to start the prompt by listing my favorite features from all the generated variations. And again, I'm asking for each iteration to get its own Swift preview and its own unique name. The agent creates some new hybrids using only the elements I expressed interest in, including the idea of a standings board and an image of the current book. Have fun with this process. In a nutshell, go wide, remix, repeat. So, make lots of variations and see which components or ideas inspire you. One of the greatest powers of coding agents in Xcode is their tireless ability to produce new and interesting concepts. For my book club app, I went down a path of refinement, going from this design inspired by the Cozy Club variation, to this one that integrated the racetrack visual... to this one that took a neutral appearance... to this one that simplified and reduced redundancy. I think this is a good direction for iteration. Now that I have a better sense of how I want the app to be structured, I can move into its interactivity and further refinements. To start this, I'll go on to making your app feel lived in by bringing real content. Early on in the development of your app, it's a great idea to let different people try it and give you feedback to guide your process of refinement. For some kinds of apps and interfaces though you still might be a ways off from having it in a state where people can try it with their own content. Fortunately, the agent can help play the role of somebody using your app so you can get an impression of what your app feels like when it's lived in Combined with images that you can bring in, an agent can get you from this kind of blank template, only loosely filled with content, to something rich, lived in, and closer to real use. Here are some prompting tips when working through how to make your app feel lived in. First, and this is a recurring theme, ask for not just one preview, but many previews. Second, stop and think through edge cases yourself. For example, in my app, how does the detail area look if no meeting has been scheduled yet? Try to be specific about what parts of the interface state should be iterated, minimizing the risk that the agent overlooks something. Make sure that there's enough context that the sample content is plausible for your app's audience. In this case, that means I need to make sure that the sample app content, such as the discussions, center around books. Pay attention to interface elements that can grow unbounded: the number of members in the club, the length of the message conversations, the number of previous books, and so on... It might also include things like long input. Is it appropriate for the text to truncate? Or to take multiple lines? If applicable, ask the coding agent to make sure that the example content it is authoring is reusable and readable in its own file so that you can go in and make changes if you need to. Here's an example prompt I might use. I ensure that I specify concretely the edge cases I can imagine. Make sure that these sample models are easy to go in and modify, as well as can be reused in future prototypes.. and lastly, that each variation gets its own Swift preview and has a descriptive name that I can refer to when I revise. Here's what Xcode presents. Each variation gets its own tab, so I can quickly switch between them. In this example, I notice I don't have any real blank slate UI, no way of specifying a new book or even to manage my account. I address that by adding account management and call-to-action controls. In this variation, I noticed that really long next meeting descriptions might overrun the book cover. I address that by allowing truncation. In fact, I realize the title of the book is redundant with its cover, so I simplify it. Here I notice that the leaderboard, when there are too many participants, gets way too long, and it takes a long time to scroll to see the discussion. Instead, I can simply ensure that somebody can always see what their relative rank is, and with an expand control, see the full list. After seeing the UI respond to all of these wonderful book covers, I'm inspired to try having the view adapt to their colors in the detail page. These are just some examples of how bringing in real content to your interface can help you better understand how people might experience your app. Remember, nothing beats real-world use in getting feedback from people who actually use and try your app. But this is an excellent way to get a head start on the feedback stage of your prototyping process. Now I'll focus on tuning those key moments of animation and interaction. So far, I've explained how agents in Xcode can help you iterate over the static elements of an interface, like navigation, controls. type, and color. However, Swift UI gives you the power to go beyond the static and into the world of interaction, animation, and transitions. These can be a little harder to get right, so I'll show you a couple of common animation styles and techniques that can help you tune those key moments in your app perfectly. The first animation style is ease. In this animation style, an object either gently accelerates, decelerates or does both. You get to choose how long the animation takes. Spring, as the name suggests, mimics the characteristic motion of an object attracted by a spring force. These have three parameters you can tune: stiffness, damping, and mass. Outside of animation, there are other dynamic elements you might run into with your UI. How much perceived weight should a given element have if someone is dragging it around and interacting with it? That's friction and inertia. Let's take a look. In this example for Music, I perceive a weight when I close this sheet. Device motion. How does your app respond to device motion from sensors like the accelerometer and gyroscope? Such as in Wallet, where my Apple Cash card exhibits this iridescent parallax effect. Or haptics? How does your app employ haptics to communicate key moments or special modes, such as the use of haptics in Find My to indicate that I'm getting closer to the object I'm trying to locate? In the app, the key moments have to do with animation, so I'm focusing on these. When I tune an animation, each value brings a slightly different feel. How can I quickly decide the values that are right for this interface? One way is to use Xcode previews to modify the relevant constants in code. This can work really well, but sometimes the constants I'm interested in live in different parts of the code, and the context switching can feel clunky. You might find it easier to create a custom UI whose job it is to help you tune those specific parameters that are relevant to your interface. Here's a simple interface to demonstrate this principle. Here I'm just tossing an interface element at a goal to understand the different spring properties at play for this kind of interaction. A menu button brings up a tuning panel that allows me to try different parameters. Here, Xcode can help you immensely. Instead of building the UI directly, enlist the agent to build a UI to display tunable parameters. When you ask the agent in Xcode for help with building a tuning panel for your UI, here are some best practices. Be as detailed as possible about what you want to iterate on. Are you exploring different animation styles or the specifics of spring curves? Does your animation feature multiple elements or does it feature a transition in which elements enter and leave your view hierarchy? To keep your tuning panel easy to understand, ask for the animation to be broken into phases. This also gives you and the agent a shared vocabulary about the specific parts of the animation. For example, this animation comes in two phases. In phase one, the view transitions to the detail page. In phase two, every subsequent row of content animates in with staggered timings. Recognize that tuning panels can be useful for a number of purposes - not just tuning animation parameters, but for swapping between app states, colors, font styles or visual offsets. Lastly, try specifying a tuning panel layout that lays out your UI side by side on a wider window size. This will allow you to toggle your UI settings and try its effects without context switching. For example, this layout, which creates a tuning panel that obstructs the content, looks like this when displayed in a larger window. Now I sense there's something wrong with this transition. I suspect it has something to do with the delays and staggered entrance timings. Let's tune it perfectly. Here's an example prompt to use. In the overview, I specify I want a tuning panel to manage an animation. I specify the animation's phases. I specify what parameters and options I'm interested in, and I make sure the preview can be displayed side by side against the UI instead of in a clunky modal. The agent gives me a view that I can toggle, as in the spring example, but that's clunky, and my view is obstructed. However, by clicking this resize control, I can tune my transition on a larger canvas. Now I can comfortably dial in the animation without having to jump back and forth between a tuning panel and the UI. I have created individual controls that allow me to inspect a given phase of the animation in isolation. I can quickly get an understanding of how these different parameters affect my animation. I think I need to decrease the values related to the delay and staggered entrances. Let's also try using the bouncy preset animation style. Okay, this is feeling really great. The sequence of animations that trigger after the book cover transitions feels smooth and delightful. Let's look at it again. This is one of the most powerful flows in prototyping with coding agents in Xcode. Anytime you're trying to manage multiple configurations of a view or deciding between different animation or interaction parameters, make a tuning panel, shorten the feedback loop, and get to what feels optimal for your app. I've covered a lot today. The big theme is not to think about agents as designers, but as collaborators to help you arrive at the best possible experience for your app. I'm sure you'll think of even more creative ways to bring coding agents to your process. To learn more, watch the video \"Xcode, agents, and you.\" Remember, these tools are ultimately here to help you find the best experiences for people who use your app. The key piece of the puzzle is your judgment. Thank you. --- OFFICIAL CHAPTER SUMMARIES: 0:00 - Introduction: Why intentional prototyping matters for standing out, and what the session covers — using Xcode coding agents and previews to find creative starting points, bring in real content, and tune key moments and interactions. 2:56 - Exploring UI possibilities: Craft prompts that generate multiple UI variations at once and remix the most promising elements into refined iterations. 7:31 - Making your app feel lived in: Use agents to populate prototypes with realistic sample data and cover edge cases, including empty states, long text, and unbounded lists. 11:19 - Tuning key moments: Explore techniques for refining the dynamic elements of your prototype and build custom tuning panels to adjust animation parameters in real time. 17:31 - Next steps: The throughline of the session — treating agents as collaborators rather than designers, with your judgment as the key to finding the best experience — and a pointer to \"Xcode, agents, and you.\"\n",
-     "web": "atlas/cards/apple-hig/demos/apple-hig-C-v2/web.html",
-     "mobile": "atlas/cards/apple-hig/demos/apple-hig-C-v2/mobile.html",
+     "web": "cards/apple-hig/demos/apple-hig-C-v2/web.html",
+     "mobile": "cards/apple-hig/demos/apple-hig-C-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31775,
@@ -2002,8 +2014,8 @@ window.DSW_DATA = {
      "prompt": "用 Apple HIG 风格设计：苹果灰白底 #F5F5F7、SF Pro 排版（Large Title 折叠导航、正文 17px）、苹果蓝 #0071E3 胶囊按钮、SF Symbols 图标；Clarity/Deference/Depth——界面退后内容当主角，spring 物理动效。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用 Apple HIG 风格设计：苹果灰白底 #F5F5F7、SF Pro 排版（Large Title 折叠导航、正文 17px）、苹果蓝 #0071E3 胶囊按钮、SF Symbols 图标；Clarity/Deference/Depth——界面退后内容当主角，spring 物理动效。",
-     "web": "atlas/cards/apple-hig/demos/apple-hig/web.html",
-     "mobile": "atlas/cards/apple-hig/demos/apple-hig/mobile.html",
+     "web": "cards/apple-hig/demos/apple-hig/web.html",
+     "mobile": "cards/apple-hig/demos/apple-hig/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -2073,12 +2085,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/aqua/demos/aqua/web.html"
+     "path": "cards/aqua/demos/aqua/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/aqua/demos/aqua/mobile.html"
+     "path": "cards/aqua/demos/aqua/mobile.html"
     }
    ],
    "one": "Mac Aqua：条纹天幕下的果冻按钮——2000 年，界面第一次让人想舔一口。",
@@ -2185,8 +2197,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · aqua-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Mac OS X Aqua 风格设计：蓝白细条纹底 #EAF6FF，果冻质感按钮（胶囊形，上半透亮天蓝 #3FA9F5 带 40% 高度白色弧形高光，下半深海蓝 #0B6BC4，2px 深色描边）；窗口圆角带拉丝金属边；Lucida Grande 小字；按下果冻凹陷动效。2000 年让人想舔一口的界面。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · aqua-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Mac OS X Aqua 风格设计：蓝白细条纹底 #EAF6FF，果冻质感按钮（胶囊形，上半透亮天蓝 #3FA9F5 带 40% 高度白色弧形高光，下半深海蓝 #0B6BC4，2px 深色描边）；窗口圆角带拉丝金属边；Lucida Grande 小字；按下果冻凹陷动效。2000 年让人想舔一口的界面。\n",
-     "web": "atlas/cards/aqua/demos/aqua-L-v2/web.html",
-     "mobile": "atlas/cards/aqua/demos/aqua-L-v2/mobile.html",
+     "web": "cards/aqua/demos/aqua-L-v2/web.html",
+     "mobile": "cards/aqua/demos/aqua-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 28214,
@@ -2253,12 +2265,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/arco/demos/arco/web.html"
+     "path": "cards/arco/demos/arco/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/arco/demos/arco/mobile.html"
+     "path": "cards/arco/demos/arco/mobile.html"
     }
    ],
    "one": "Arco Design：字节系的中后台口音——轻一点的字重，松一点的间距。",
@@ -2366,8 +2378,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · arco-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Arco Design 风格设计：#F2F3F5 底白卡片、字节蓝 #165DFF 主操作、轻字重标题（regular 不 bold）+ 2/4/8px 圆角梯，暗色模式一等公民；匀速利落动效。字节系中后台口音——轻、松、年轻。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · arco-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Arco Design 风格设计：#F2F3F5 底白卡片、字节蓝 #165DFF 主操作、轻字重标题（regular 不 bold）+ 2/4/8px 圆角梯，暗色模式一等公民；匀速利落动效。字节系中后台口音——轻、松、年轻。\n",
-     "web": "atlas/cards/arco/demos/arco-L-v2/web.html",
-     "mobile": "atlas/cards/arco/demos/arco-L-v2/mobile.html",
+     "web": "cards/arco/demos/arco-L-v2/web.html",
+     "mobile": "cards/arco/demos/arco-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26357,
@@ -2435,12 +2447,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/art-deco/demos/art-deco/web.html"
+     "path": "cards/art-deco/demos/art-deco/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/art-deco/demos/art-deco/mobile.html"
+     "path": "cards/art-deco/demos/art-deco/mobile.html"
     }
    ],
    "one": "装饰艺术（Art Deco）：金线扇形从地平线升起——机器时代把奢华做成了几何题。",
@@ -2548,8 +2560,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · art-deco-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用装饰艺术（Art Deco）风格设计：曜石黑底 #141414，香槟金 #D4AF37 扇形射线从中央圆点对称升起，双线边框与分割线，底部大写衬线字距拉开（DECO 式排印）；金线描边生长与光泽横扫动效。机器时代的奢华几何——盖茨比的派对请柬。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · art-deco-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用装饰艺术（Art Deco）风格设计：曜石黑底 #141414，香槟金 #D4AF37 扇形射线从中央圆点对称升起，双线边框与分割线，底部大写衬线字距拉开（DECO 式排印）；金线描边生长与光泽横扫动效。机器时代的奢华几何——盖茨比的派对请柬。\n",
-     "web": "atlas/cards/art-deco/demos/art-deco-L-v2/web.html",
-     "mobile": "atlas/cards/art-deco/demos/art-deco-L-v2/mobile.html",
+     "web": "cards/art-deco/demos/art-deco-L-v2/web.html",
+     "mobile": "cards/art-deco/demos/art-deco-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31777,
@@ -2617,12 +2629,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/art-nouveau/demos/art-nouveau/web.html"
+     "path": "cards/art-nouveau/demos/art-nouveau/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/art-nouveau/demos/art-nouveau/mobile.html"
+     "path": "cards/art-nouveau/demos/art-nouveau/mobile.html"
     }
    ],
    "one": "新艺术运动（Art Nouveau）：整栋建筑长出藤蔓——自然曲线统治了一切，连女人的头发都是构图。",
@@ -2675,6 +2687,11 @@ window.DSW_DATA = {
     {
      "title": "新艺术运动（アール・ヌーヴォー）风格解说（webclips）",
      "url": "https://webclips.jp/design/art-nouveau/",
+     "type": "article"
+    },
+    {
+     "title": "Tate 词条：新艺术运动 1890s 起源与蜿蜒有机线条",
+     "url": "https://www.tate.org.uk/art/art-terms/a/art-nouveau",
      "type": "article"
     }
    ],
@@ -2734,8 +2751,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · art-nouveau-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用新艺术运动（Art Nouveau）风格设计：米绢底 #F4EFE2，苔绿 #4E6E58 藤蔓曲线做版面边框与分隔，暗金 #B8860B 花芯与弧线点缀，中央藤环构图；花体衬线与细宋竖排混排、字距宽松缠绕藤间；藤蔓生长式缓动。1890 年代巴黎的有机曲线——连头发都是构图。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · art-nouveau-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用新艺术运动（Art Nouveau）风格设计：米绢底 #F4EFE2，苔绿 #4E6E58 藤蔓曲线做版面边框与分隔，暗金 #B8860B 花芯与弧线点缀，中央藤环构图；花体衬线与细宋竖排混排、字距宽松缠绕藤间；藤蔓生长式缓动。1890 年代巴黎的有机曲线——连头发都是构图。\n",
-     "web": "atlas/cards/art-nouveau/demos/art-nouveau-L-v2/web.html",
-     "mobile": "atlas/cards/art-nouveau/demos/art-nouveau-L-v2/mobile.html",
+     "web": "cards/art-nouveau/demos/art-nouveau-L-v2/web.html",
+     "mobile": "cards/art-nouveau/demos/art-nouveau-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 41618,
@@ -2799,12 +2816,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/ascii-art/demos/ascii-art/web.html"
+     "path": "cards/ascii-art/demos/ascii-art/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/ascii-art/demos/ascii-art/mobile.html"
+     "path": "cards/ascii-art/demos/ascii-art/mobile.html"
     }
    ],
    "one": "ASCII 艺术（ASCII Art）：用 @#$% 拼出整个世界——字符即像素的鼻祖。",
@@ -2921,8 +2938,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · ascii-art-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 ASCII 艺术（ASCII Art）手法设计：纯黑底 #050505 等宽白字 #E8E8E8，全部视觉元素由字符拼成（@ 密部、. 疏部、|_ 斜线结构），标题与说明也用字符框包裹；等宽字体锁死对齐，逐字符打字动效。字符即像素的鼻祖——用 @#$% 拼出整个世界。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · ascii-art-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 ASCII 艺术（ASCII Art）手法设计：纯黑底 #050505 等宽白字 #E8E8E8，全部视觉元素由字符拼成（@ 密部、. 疏部、|_ 斜线结构），标题与说明也用字符框包裹；等宽字体锁死对齐，逐字符打字动效。字符即像素的鼻祖——用 @#$% 拼出整个世界。\n",
-     "web": "atlas/cards/ascii-art/demos/ascii-art-L-v2/web.html",
-     "mobile": "atlas/cards/ascii-art/demos/ascii-art-L-v2/mobile.html",
+     "web": "cards/ascii-art/demos/ascii-art-L-v2/web.html",
+     "mobile": "cards/ascii-art/demos/ascii-art-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 13535,
@@ -2988,12 +3005,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/atlassian-design/demos/atlassian-design/web.html"
+     "path": "cards/atlassian-design/demos/atlassian-design/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/atlassian-design/demos/atlassian-design/mobile.html"
+     "path": "cards/atlassian-design/demos/atlassian-design/mobile.html"
     }
    ],
    "one": "Atlassian：Jira 蓝加密集表格——复杂工作流里的硬核务实。",
@@ -3069,8 +3086,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · atlassian-design-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Atlassian 设计风格设计：#F4F5F7 底白卡片、Atlassian 蓝 #0052CC 主操作、N 灰阶、密集表格与看板拖拽、海军蓝 #172B4D 标题；120ms 快速动效。复杂工作流里的硬核务实。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · atlassian-design-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Atlassian 设计风格设计：#F4F5F7 底白卡片、Atlassian 蓝 #0052CC 主操作、N 灰阶、密集表格与看板拖拽、海军蓝 #172B4D 标题；120ms 快速动效。复杂工作流里的硬核务实。\n",
-     "web": "atlas/cards/atlassian-design/demos/atlassian-design-L-v2/web.html",
-     "mobile": "atlas/cards/atlassian-design/demos/atlassian-design-L-v2/mobile.html",
+     "web": "cards/atlassian-design/demos/atlassian-design-L-v2/web.html",
+     "mobile": "cards/atlassian-design/demos/atlassian-design-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32802,
@@ -3144,12 +3161,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/atomic-punk/demos/atomic-punk/web.html"
+     "path": "cards/atomic-punk/demos/atomic-punk/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/atomic-punk/demos/atomic-punk/mobile.html"
+     "path": "cards/atomic-punk/demos/atomic-punk/mobile.html"
     }
    ],
    "one": "原子朋克（Atompunk）：轨道环绕着星爆转——1950 年代美国相信原子能就是未来，《辐射》把它做成了世界。",
@@ -3224,8 +3241,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · atomic-punk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用原子朋克（Atompunk）风格设计：深青底 #0F6E6B，奶油色 #F2E9D8 原子轨道环交叉绕黄芯，裂变黄 #F2B705 星爆与辐射橘回力镖点缀；带尾翼几何无衬线全大写标题；镀铬与霓虹灯管质感，轨道缓慢旋转。1950 年代原子能黄金时代的美国梦——《辐射》的世界观配色。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · atomic-punk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用原子朋克（Atompunk）风格设计：深青底 #0F6E6B，奶油色 #F2E9D8 原子轨道环交叉绕黄芯，裂变黄 #F2B705 星爆与辐射橘回力镖点缀；带尾翼几何无衬线全大写标题；镀铬与霓虹灯管质感，轨道缓慢旋转。1950 年代原子能黄金时代的美国梦——《辐射》的世界观配色。\n",
-     "web": "atlas/cards/atomic-punk/demos/atomic-punk-L-v2/web.html",
-     "mobile": "atlas/cards/atomic-punk/demos/atomic-punk-L-v2/mobile.html",
+     "web": "cards/atomic-punk/demos/atomic-punk-L-v2/web.html",
+     "mobile": "cards/atomic-punk/demos/atomic-punk-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 27676,
@@ -3300,12 +3317,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/aurora/demos/aurora/web.html"
+     "path": "cards/aurora/demos/aurora/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/aurora/demos/aurora/mobile.html"
+     "path": "cards/aurora/demos/aurora/mobile.html"
     }
    ],
    "one": "极光渐变（Aurora UI）：三团模糊的光在暗夜里慢慢流——青、紫、品红，界面像挂着极光的夜空。",
@@ -3442,8 +3459,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · aurora-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用极光渐变（Aurora UI）风格设计：深蓝夜空底 #0B1026，2-4 团大半径高斯模糊光斑（极光绿 #10B981、冰川青 #38BDF8、夜紫 #A78BFA）以 8-12 秒周期缓慢漂移互相渗透；白色文字永远落在暗区，居中大标题；细星光粒子点缀；无具象元素。夜空里流动的高级光感。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · aurora-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用极光渐变（Aurora UI）风格设计：深蓝夜空底 #0B1026，2-4 团大半径高斯模糊光斑（极光绿 #10B981、冰川青 #38BDF8、夜紫 #A78BFA）以 8-12 秒周期缓慢漂移互相渗透；白色文字永远落在暗区，居中大标题；细星光粒子点缀；无具象元素。夜空里流动的高级光感。\n",
-     "web": "atlas/cards/aurora/demos/aurora-L-v2/web.html",
-     "mobile": "atlas/cards/aurora/demos/aurora-L-v2/mobile.html",
+     "web": "cards/aurora/demos/aurora-L-v2/web.html",
+     "mobile": "cards/aurora/demos/aurora-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25937,
@@ -3511,12 +3528,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/baroque/demos/baroque/web.html"
+     "path": "cards/baroque/demos/baroque/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/baroque/demos/baroque/mobile.html"
+     "path": "cards/baroque/demos/baroque/mobile.html"
     }
    ],
    "one": "巴洛克（Baroque）：黄金涡卷加贝壳纹——隆重到极点，连边框都在跳舞。",
@@ -3595,8 +3612,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · baroque-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用巴洛克（Baroque）风格设计：暗殿褐底 #1E1410，鎏金 #C9A227 粗线框内上下对称涡卷贝壳纹，中央金椭圆徽章嵌水滴纹，两侧金点对称；华丽衬线大字嵌中央，金线涡卷旋转生长与烛光流动光泽。隆重到极点——连边框都在跳舞。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · baroque-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用巴洛克（Baroque）风格设计：暗殿褐底 #1E1410，鎏金 #C9A227 粗线框内上下对称涡卷贝壳纹，中央金椭圆徽章嵌水滴纹，两侧金点对称；华丽衬线大字嵌中央，金线涡卷旋转生长与烛光流动光泽。隆重到极点——连边框都在跳舞。\n",
-     "web": "atlas/cards/baroque/demos/baroque-L-v2/web.html",
-     "mobile": "atlas/cards/baroque/demos/baroque-L-v2/mobile.html",
+     "web": "cards/baroque/demos/baroque-L-v2/web.html",
+     "mobile": "cards/baroque/demos/baroque-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26828,
@@ -3670,12 +3687,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/bauhaus/demos/bauhaus/web.html"
+     "path": "cards/bauhaus/demos/bauhaus/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/bauhaus/demos/bauhaus/mobile.html"
+     "path": "cards/bauhaus/demos/bauhaus/mobile.html"
     }
    ],
    "one": "包豪斯（Bauhaus）：圆、方、三角配红黄蓝——一百年前定下的现代设计语法，至今没过时。",
@@ -3715,6 +3732,26 @@ window.DSW_DATA = {
     {
      "title": "Bauhaus 100 years: how relevant is it today?",
      "url": "https://davidtrubridge.com/blogs/journal/bauhaus-100-years-how-relevant-is-it-today",
+     "type": "article"
+    },
+    {
+     "title": "魏玛包豪斯大学课程页《Form und Farbe》：伊顿方=红、三角=黄、圆=蓝",
+     "url": "https://www.uni-weimar.de/kunst-und-gestaltung/wiki/Form_und_Farbe?oldid=341",
+     "type": "official"
+    },
+    {
+     "title": "TypeRoom 2019：Futura（Renner 1927）以圆为基、与包豪斯同精神",
+     "url": "https://www.typeroom.eu/articlehow-apollo-11-launched-futura-moon",
+     "type": "article"
+    },
+    {
+     "title": "眼动实证研究：Bayer Universal 小写改革与字体可读性",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7963459/",
+     "type": "article"
+    },
+    {
+     "title": "Tate 词条：包豪斯 1919 年由 Gropius 创立于魏玛",
+     "url": "https://www.tate.org.uk/art/art-terms/b/bauhaus",
      "type": "article"
     }
    ],
@@ -3758,8 +3795,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · bauhaus-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用包豪斯风格设计：米白底 #F3EDE0 上以红圆 #C5392E、黄三角 #F2B705、蓝方块 #1D4E89 做几何色块构图，黑细线勾出网格骨架与分隔；Futura/思源黑体 Heavy 全大写标题；无渐变无阴影；几何形可做旋转拼合动效。理性又活泼，像一百年前定下现代设计的那个学校。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · bauhaus-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用包豪斯风格设计：米白底 #F3EDE0 上以红圆 #C5392E、黄三角 #F2B705、蓝方块 #1D4E89 做几何色块构图，黑细线勾出网格骨架与分隔；Futura/思源黑体 Heavy 全大写标题；无渐变无阴影；几何形可做旋转拼合动效。理性又活泼，像一百年前定下现代设计的那个学校。\n",
-     "web": "atlas/cards/bauhaus/demos/bauhaus-L-v2/web.html",
-     "mobile": "atlas/cards/bauhaus/demos/bauhaus-L-v2/mobile.html",
+     "web": "cards/bauhaus/demos/bauhaus-L-v2/web.html",
+     "mobile": "cards/bauhaus/demos/bauhaus-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 29739,
@@ -3826,12 +3863,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/bbs/demos/bbs/web.html"
+     "path": "cards/bbs/demos/bbs/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/bbs/demos/bbs/mobile.html"
+     "path": "cards/bbs/demos/bbs/mobile.html"
     }
    ],
    "one": "电子公告板（BBS）：拨号声之后是字符的世界——发一帖要等 250 波特。",
@@ -3915,8 +3952,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · bbs-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 BBS 电子公告板风格设计：调制解调深蓝底 #0A1428，ANSI 亮蓝 #5AB4FF 字符线框菜单（┌─┐ 画框），高亮黄 #FFD23F 选中项，字符画欢迎横幅，底部快捷键行「[C]hat [P]ost [X]it」；等宽点阵字对齐 80×25 网格，光标闪烁、逐行波特率输出。拨号声之后的世界。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · bbs-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 BBS 电子公告板风格设计：调制解调深蓝底 #0A1428，ANSI 亮蓝 #5AB4FF 字符线框菜单（┌─┐ 画框），高亮黄 #FFD23F 选中项，字符画欢迎横幅，底部快捷键行「[C]hat [P]ost [X]it」；等宽点阵字对齐 80×25 网格，光标闪烁、逐行波特率输出。拨号声之后的世界。\n",
-     "web": "atlas/cards/bbs/demos/bbs-L-v2/web.html",
-     "mobile": "atlas/cards/bbs/demos/bbs-L-v2/mobile.html",
+     "web": "cards/bbs/demos/bbs-L-v2/web.html",
+     "mobile": "cards/bbs/demos/bbs-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 20583,
@@ -3985,12 +4022,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/bento-grid/demos/bento-grid/web.html"
+     "path": "cards/bento-grid/demos/bento-grid/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/bento-grid/demos/bento-grid/mobile.html"
+     "path": "cards/bento-grid/demos/bento-grid/mobile.html"
     }
    ],
    "one": "Bento 网格（Bento Grid）：把界面装进便当盒——大格装主角，小格放佐料，一格一事。",
@@ -4082,8 +4119,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · bento-grid-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Bento 网格风格设计：CSS Grid 异构拼格布局，圆角 16px 的模块卡片，格间距统一 16px；大格放核心卖点、小格放辅助数据，一格一事；浅灰底 #F5F5F3，格子底色深浅交替，最多一个彩色强调格；hover 轻微放大 1.02 加柔影；入场逐格淡入。整体像 Apple 产品页的便当盒，工整饱满、信息地图一目了然。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · bento-grid-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Bento 网格风格设计：CSS Grid 异构拼格布局，圆角 16px 的模块卡片，格间距统一 16px；大格放核心卖点、小格放辅助数据，一格一事；浅灰底 #F5F5F3，格子底色深浅交替，最多一个彩色强调格；hover 轻微放大 1.02 加柔影；入场逐格淡入。整体像 Apple 产品页的便当盒，工整饱满、信息地图一目了然。\n",
-     "web": "atlas/cards/bento-grid/demos/bento-grid-L-v2/web.html",
-     "mobile": "atlas/cards/bento-grid/demos/bento-grid-L-v2/mobile.html",
+     "web": "cards/bento-grid/demos/bento-grid-L-v2/web.html",
+     "mobile": "cards/bento-grid/demos/bento-grid-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 19084,
@@ -4151,12 +4188,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/big-typography/demos/big-typography/web.html"
+     "path": "cards/big-typography/demos/big-typography/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/big-typography/demos/big-typography/mobile.html"
+     "path": "cards/big-typography/demos/big-typography/mobile.html"
     }
    ],
    "one": "大字排版（Big Typography）：字大到变成图——标题不是用来读的，是用来撞的。",
@@ -4228,8 +4265,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · big-typography-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用大字排版（Big Typography）策略设计：标题作为视觉主角，字号 clamp(4rem,12vw,15rem)、行高 0.95，允许出血裁切；正文与注释极小形成对比；可变字体（Inter/思源黑体 Heavy）；色彩 2-3 个，字即图形。画面像一张会呼吸的海报。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · big-typography-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用大字排版（Big Typography）策略设计：标题作为视觉主角，字号 clamp(4rem,12vw,15rem)、行高 0.95，允许出血裁切；正文与注释极小形成对比；可变字体（Inter/思源黑体 Heavy）；色彩 2-3 个，字即图形。画面像一张会呼吸的海报。\n",
-     "web": "atlas/cards/big-typography/demos/big-typography-L-v2/web.html",
-     "mobile": "atlas/cards/big-typography/demos/big-typography-L-v2/mobile.html",
+     "web": "cards/big-typography/demos/big-typography-L-v2/web.html",
+     "mobile": "cards/big-typography/demos/big-typography-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 13451,
@@ -4351,8 +4388,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · bilibili-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】哔哩哔哩风格=亮灰扁平内容工作台⊕白字描边弹幕浮层：'UI 是工作台，弹幕是共看的声音'。【结构】Web：顶部横导航+约五列卡片网格+播放页三段式；App：底栏五 Tab（首页/频道/动态/会员购/我的）+中央凸起发布钮+双列瀑布流；两端弹幕层与卡片元组同构。【字体】系统无衬线栈；卡片标题 15px 两行、统计条与元数据 13px；弹幕一律白字+深描边。【颜色】灰阶 #F6F7F8/#F1F2F3/#E3E5E7/#9499A0/#61666D/#18191C 打底；粉 #FB7299=身份/热度（大会员角标、热门、默认'少女粉'主题），蓝 #00AEEC=动作/链接/选中（悬停 #0095CC）；粉蓝不互换，弃用 #ff6699。【排版】16:9 封面 r6、卡片 248×140、无阴影、间距 4/8/16；封面底缘白字统计条压图+15px 标题两行+13px'UP主·日期'灰行。【质感】全扁平无投影，层级靠灰阶与分割线；仅两种浮层材质：压图白字统计条、描边弹幕。【动效】界面动效克制；内容层弹幕动效为主角：右→左匀速滚动+顶/底静止+逆向+高级定位，密度/透明度/区域可调、智能防挡；辅以 IP 彩蛋动效（小电视三点加载、捂眼/投币）。【负面】不要黑底沉浸首屏（黑只用于 IP 时刻）、不要开屏贴片大图、不要粉蓝混用、不要无描边裸弹幕、不要重拟物/玻璃拟态/长阴影、不要回用 #ff6699。【边界】未实证不写：弹幕字号具体值、全量圆角表、App 卡片精确尺寸；粉=身份/蓝=动作的语义分工是最终裁决线。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · bilibili-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】哔哩哔哩风格=亮灰扁平内容工作台⊕白字描边弹幕浮层：'UI 是工作台，弹幕是共看的声音'。【结构】Web：顶部横导航+约五列卡片网格+播放页三段式；App：底栏五 Tab（首页/频道/动态/会员购/我的）+中央凸起发布钮+双列瀑布流；两端弹幕层与卡片元组同构。【字体】系统无衬线栈；卡片标题 15px 两行、统计条与元数据 13px；弹幕一律白字+深描边。【颜色】灰阶 #F6F7F8/#F1F2F3/#E3E5E7/#9499A0/#61666D/#18191C 打底；粉 #FB7299=身份/热度（大会员角标、热门、默认'少女粉'主题），蓝 #00AEEC=动作/链接/选中（悬停 #0095CC）；粉蓝不互换，弃用 #ff6699。【排版】16:9 封面 r6、卡片 248×140、无阴影、间距 4/8/16；封面底缘白字统计条压图+15px 标题两行+13px'UP主·日期'灰行。【质感】全扁平无投影，层级靠灰阶与分割线；仅两种浮层材质：压图白字统计条、描边弹幕。【动效】界面动效克制；内容层弹幕动效为主角：右→左匀速滚动+顶/底静止+逆向+高级定位，密度/透明度/区域可调、智能防挡；辅以 IP 彩蛋动效（小电视三点加载、捂眼/投币）。【负面】不要黑底沉浸首屏（黑只用于 IP 时刻）、不要开屏贴片大图、不要粉蓝混用、不要无描边裸弹幕、不要重拟物/玻璃拟态/长阴影、不要回用 #ff6699。【边界】未实证不写：弹幕字号具体值、全量圆角表、App 卡片精确尺寸；粉=身份/蓝=动作的语义分工是最终裁决线。\n",
-     "web": "atlas/cards/bilibili/demos/bilibili-L-v2/web.html",
-     "mobile": "atlas/cards/bilibili/demos/bilibili-L-v2/mobile.html",
+     "web": "cards/bilibili/demos/bilibili-L-v2/web.html",
+     "mobile": "cards/bilibili/demos/bilibili-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 45418,
@@ -4421,12 +4458,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/biomimetic/demos/biomimetic/web.html"
+     "path": "cards/biomimetic/demos/biomimetic/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/biomimetic/demos/biomimetic/mobile.html"
+     "path": "cards/biomimetic/demos/biomimetic/mobile.html"
     }
    ],
    "one": "仿生有机（Biomimetic）：界面像菌丝一样生长——算法学会的第一件事是呼吸。",
@@ -4538,8 +4575,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · biomimetic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用仿生有机（Biomimetic）风格设计：培育夜绿底 #0E1F16，噪声驱动的生成 blob 与细胞圆环阵列（菌丝荧光绿 #5EE6A8、孢子薄荷 #A7F3D0），脉络缓慢生长蔓延，一切形体 8-12 秒呼吸式形变；内容极简浮于生长层，等宽观测记录式小字。算法学 GenericConstraint 的第一课：像生命一样轻轻搏动。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · biomimetic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用仿生有机（Biomimetic）风格设计：培育夜绿底 #0E1F16，噪声驱动的生成 blob 与细胞圆环阵列（菌丝荧光绿 #5EE6A8、孢子薄荷 #A7F3D0），脉络缓慢生长蔓延，一切形体 8-12 秒呼吸式形变；内容极简浮于生长层，等宽观测记录式小字。算法学 GenericConstraint 的第一课：像生命一样轻轻搏动。\n",
-     "web": "atlas/cards/biomimetic/demos/biomimetic-L-v2/web.html",
-     "mobile": "atlas/cards/biomimetic/demos/biomimetic-L-v2/mobile.html",
+     "web": "cards/biomimetic/demos/biomimetic-L-v2/web.html",
+     "mobile": "cards/biomimetic/demos/biomimetic-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 39664,
@@ -4605,12 +4642,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/biopunk/demos/biopunk/web.html"
+     "path": "cards/biopunk/demos/biopunk/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/biopunk/demos/biopunk/mobile.html"
+     "path": "cards/biopunk/demos/biopunk/mobile.html"
     }
    ],
    "one": "生化朋克（Biopunk）：培养舱里长出机器——赛博朋克把芯片插进脑子，它把基因写成代码。",
@@ -4680,8 +4717,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · biopunk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用生化朋克（Biopunk）风格设计：舱底黑绿 #0A1410，荧光菌绿 #4ADE80 的细胞圆环与菌丝脉络缓慢生长蔓延，培养青 #2EE6A8 发光核心与漂浮孢子；等宽样本编号（SAMPLE-07）做标签；湿冷反光与幽闭暗舱氛围。赛博朋克的生物学表亲——碳基才是新引擎。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · biopunk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用生化朋克（Biopunk）风格设计：舱底黑绿 #0A1410，荧光菌绿 #4ADE80 的细胞圆环与菌丝脉络缓慢生长蔓延，培养青 #2EE6A8 发光核心与漂浮孢子；等宽样本编号（SAMPLE-07）做标签；湿冷反光与幽闭暗舱氛围。赛博朋克的生物学表亲——碳基才是新引擎。\n",
-     "web": "atlas/cards/biopunk/demos/biopunk-L-v2/web.html",
-     "mobile": "atlas/cards/biopunk/demos/biopunk-L-v2/mobile.html",
+     "web": "cards/biopunk/demos/biopunk-L-v2/web.html",
+     "mobile": "cards/biopunk/demos/biopunk-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 37669,
@@ -4750,12 +4787,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/blue-porcelain/demos/blue-porcelain/web.html"
+     "path": "cards/blue-porcelain/demos/blue-porcelain/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/blue-porcelain/demos/blue-porcelain/mobile.html"
+     "path": "cards/blue-porcelain/demos/blue-porcelain/mobile.html"
     }
    ],
    "one": "青花瓷韵（Blue Porcelain）：钴蓝缠枝爬满素白——两个颜色，讲了三百年。",
@@ -4844,8 +4881,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · blue-porcelain-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用青花瓷韵（Blue Porcelain）风格设计：素瓷白底 #F7F6F2，钴蓝 #1E4E8C 缠枝纹沿 S 线生长开花做主视觉，弦纹圈层分隔，三颗蓝果居中，浓淡做层次（头浓/二浓/淡水）；细宋竖排小字如底款；缠枝生长与釉光流转动效。两个颜色，讲了三百年。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · blue-porcelain-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用青花瓷韵（Blue Porcelain）风格设计：素瓷白底 #F7F6F2，钴蓝 #1E4E8C 缠枝纹沿 S 线生长开花做主视觉，弦纹圈层分隔，三颗蓝果居中，浓淡做层次（头浓/二浓/淡水）；细宋竖排小字如底款；缠枝生长与釉光流转动效。两个颜色，讲了三百年。\n",
-     "web": "atlas/cards/blue-porcelain/demos/blue-porcelain-L-v2/web.html",
-     "mobile": "atlas/cards/blue-porcelain/demos/blue-porcelain-L-v2/mobile.html",
+     "web": "cards/blue-porcelain/demos/blue-porcelain-L-v2/web.html",
+     "mobile": "cards/blue-porcelain/demos/blue-porcelain-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 41717,
@@ -4910,12 +4947,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/blueprint/demos/blueprint/web.html"
+     "path": "cards/blueprint/demos/blueprint/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/blueprint/demos/blueprint/mobile.html"
+     "path": "cards/blueprint/demos/blueprint/mobile.html"
     }
    ],
    "one": "工程蓝图（Blueprint）：白线画在普鲁士蓝上——每个尺寸都标好了，认真是会发光的。",
@@ -5018,8 +5055,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · blueprint-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用工程蓝图（Blueprint）风格设计：普鲁士蓝晒图底 #114084，白色 #EAF2FF 细线网格打底，中央机械面板轮廓（矩形+圆孔+十字中心线）带引线标注「Ø68」，左上双线图框标签「FIG. 7-A」，等宽全大写工程字；描图笔按序绘制动效。每个尺寸都标好了——认真是会发光的。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · blueprint-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用工程蓝图（Blueprint）风格设计：普鲁士蓝晒图底 #114084，白色 #EAF2FF 细线网格打底，中央机械面板轮廓（矩形+圆孔+十字中心线）带引线标注「Ø68」，左上双线图框标签「FIG. 7-A」，等宽全大写工程字；描图笔按序绘制动效。每个尺寸都标好了——认真是会发光的。\n",
-     "web": "atlas/cards/blueprint/demos/blueprint-L-v2/web.html",
-     "mobile": "atlas/cards/blueprint/demos/blueprint-L-v2/mobile.html",
+     "web": "cards/blueprint/demos/blueprint-L-v2/web.html",
+     "mobile": "cards/blueprint/demos/blueprint-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26001,
@@ -5086,12 +5123,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/carbon/demos/carbon/web.html"
+     "path": "cards/carbon/demos/carbon/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/carbon/demos/carbon/mobile.html"
+     "path": "cards/carbon/demos/carbon/mobile.html"
     }
    ],
    "one": "IBM Carbon：2×2 网格是圣经——百年 IBM 的可计算秩序。",
@@ -5300,8 +5337,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · carbon-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 IBM Carbon 风格设计：#F4F4F4 底直角容器、IBM 蓝 #0F62FE 主操作、IBM Plex 全家桶、2×2 网格纪律；64 色板语义 token；生产性动效不装饰。百年企业的可计算秩序。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · carbon-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 IBM Carbon 风格设计：#F4F4F4 底直角容器、IBM 蓝 #0F62FE 主操作、IBM Plex 全家桶、2×2 网格纪律；64 色板语义 token；生产性动效不装饰。百年企业的可计算秩序。\n",
-     "web": "atlas/cards/carbon/demos/carbon-L-v2/web.html",
-     "mobile": "atlas/cards/carbon/demos/carbon-L-v2/mobile.html",
+     "web": "cards/carbon/demos/carbon-L-v2/web.html",
+     "mobile": "cards/carbon/demos/carbon-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23436,
@@ -5382,12 +5419,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/cassette-futurism/demos/cassette-futurism/web.html"
+     "path": "cards/cassette-futurism/demos/cassette-futurism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/cassette-futurism/demos/cassette-futurism/mobile.html"
+     "path": "cards/cassette-futurism/demos/cassette-futurism/mobile.html"
     }
    ],
    "one": "卡带未来主义（Cassette Futurism）：像老科幻片的飞船控制台——显像管绿字、米色塑料面板、一格一格的仪表。",
@@ -5529,8 +5566,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · cassette-futurism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用卡带未来主义（Cassette Futurism）风格设计：界面拼成七八十年代科幻片飞船控制台——米色塑料面板 #D8CFC0、黑底显像管屏幕、荧光绿 #74FF9A 等宽像素字体（VT323 / IBM Plex Mono）；信息按仪表盘排：全大写缩写 NAV/PWR/SYS、编号、时间码、条形读数；琥珀色 #FFB23E 压字标签，红色只给警示灯；加扫描线、轻微辉光、暗角；动效用打字机逐字与步进刷新，不要顺滑缓动；不要霓虹粉紫、毛玻璃、渐变光晕和圆润扁平卡片。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · cassette-futurism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用卡带未来主义（Cassette Futurism）风格设计：界面拼成七八十年代科幻片飞船控制台——米色塑料面板 #D8CFC0、黑底显像管屏幕、荧光绿 #74FF9A 等宽像素字体（VT323 / IBM Plex Mono）；信息按仪表盘排：全大写缩写 NAV/PWR/SYS、编号、时间码、条形读数；琥珀色 #FFB23E 压字标签，红色只给警示灯；加扫描线、轻微辉光、暗角；动效用打字机逐字与步进刷新，不要顺滑缓动；不要霓虹粉紫、毛玻璃、渐变光晕和圆润扁平卡片。\n",
-     "web": "atlas/cards/cassette-futurism/demos/cassette-futurism-L-v2/web.html",
-     "mobile": "atlas/cards/cassette-futurism/demos/cassette-futurism-L-v2/mobile.html",
+     "web": "cards/cassette-futurism/demos/cassette-futurism-L-v2/web.html",
+     "mobile": "cards/cassette-futurism/demos/cassette-futurism-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23917,
@@ -5599,12 +5636,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/chalkboard/demos/chalkboard/web.html"
+     "path": "cards/chalkboard/demos/chalkboard/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/chalkboard/demos/chalkboard/mobile.html"
+     "path": "cards/chalkboard/demos/chalkboard/mobile.html"
     }
    ],
    "one": "黑板粉笔（Chalkboard）：粉笔手写今日特调——写上黑板的东西，自带一句「认真推荐」。",
@@ -5679,8 +5716,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · chalkboard-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用黑板粉笔风格设计：黑板绿底 #1E3329 带木框，粉笔白 #E8E4DA 手写体「今日特调」，虚线分隔菜单行「拿铁 ······ 18」（点点线对齐价格），彩粉笔 #FFD9E8 小花点缀，粉笔灰散落；粉笔按笔画写出、板擦擦除切换动效。写上黑板的东西，自带「认真推荐」。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · chalkboard-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用黑板粉笔风格设计：黑板绿底 #1E3329 带木框，粉笔白 #E8E4DA 手写体「今日特调」，虚线分隔菜单行「拿铁 ······ 18」（点点线对齐价格），彩粉笔 #FFD9E8 小花点缀，粉笔灰散落；粉笔按笔画写出、板擦擦除切换动效。写上黑板的东西，自带「认真推荐」。\n",
-     "web": "atlas/cards/chalkboard/demos/chalkboard-L-v2/web.html",
-     "mobile": "atlas/cards/chalkboard/demos/chalkboard-L-v2/mobile.html",
+     "web": "cards/chalkboard/demos/chalkboard-L-v2/web.html",
+     "mobile": "cards/chalkboard/demos/chalkboard-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 39143,
@@ -5753,12 +5790,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/chrome-metal/demos/chrome-metal/web.html"
+     "path": "cards/chrome-metal/demos/chrome-metal/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/chrome-metal/demos/chrome-metal/mobile.html"
+     "path": "cards/chrome-metal/demos/chrome-metal/mobile.html"
     }
    ],
    "one": "铬金属字（Chrome Type）：把文字抛成铬铁——亮带暗带地平线带，一条不少才够硬。",
@@ -5838,8 +5875,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · chrome-metal-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用铬金属字风格设计：超大特粗字体填充五段金属渐变——亮银 #E8EDF2、钢暗 #5C6875、中央镜面带、反光带，细钢描边；深炭底 #22272E 让反光成立；可加斜切与光泽扫过动效；背景极简。文字像抛光铬铁，硬、冷、马达味。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · chrome-metal-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用铬金属字风格设计：超大特粗字体填充五段金属渐变——亮银 #E8EDF2、钢暗 #5C6875、中央镜面带、反光带，细钢描边；深炭底 #22272E 让反光成立；可加斜切与光泽扫过动效；背景极简。文字像抛光铬铁，硬、冷、马达味。\n",
-     "web": "atlas/cards/chrome-metal/demos/chrome-metal-L-v2/web.html",
-     "mobile": "atlas/cards/chrome-metal/demos/chrome-metal-L-v2/mobile.html",
+     "web": "cards/chrome-metal/demos/chrome-metal-L-v2/web.html",
+     "mobile": "cards/chrome-metal/demos/chrome-metal-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 16453,
@@ -5908,12 +5945,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/cinematic-noir/demos/cinematic-noir/web.html"
+     "path": "cards/cinematic-noir/demos/cinematic-noir/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/cinematic-noir/demos/cinematic-noir/mobile.html"
+     "path": "cards/cinematic-noir/demos/cinematic-noir/mobile.html"
     }
    ],
    "one": "黑色电影（Film Noir）：百叶窗把光切成刀——侦探的脸藏在阴影里，只露一只眼睛。",
@@ -5997,8 +6034,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · cinematic-noir-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用黑色电影（Film Noir）风格设计：胶片黑底 #0A0A0A，五道银盐白 #D8D8D8 百叶窗斜光切开画面，中央费多拉帽侦探剪影帽檐压眼只留一点反光，烟雾介质飘散，左下衬线斜体旁白「it was a dark night」；光条随人影缓慢移动。那是个黑暗的夜晚——光是唯一的主角。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · cinematic-noir-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用黑色电影（Film Noir）风格设计：胶片黑底 #0A0A0A，五道银盐白 #D8D8D8 百叶窗斜光切开画面，中央费多拉帽侦探剪影帽檐压眼只留一点反光，烟雾介质飘散，左下衬线斜体旁白「it was a dark night」；光条随人影缓慢移动。那是个黑暗的夜晚——光是唯一的主角。\n",
-     "web": "atlas/cards/cinematic-noir/demos/cinematic-noir-L-v2/web.html",
-     "mobile": "atlas/cards/cinematic-noir/demos/cinematic-noir-L-v2/mobile.html",
+     "web": "cards/cinematic-noir/demos/cinematic-noir-L-v2/web.html",
+     "mobile": "cards/cinematic-noir/demos/cinematic-noir-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31752,
@@ -6073,12 +6110,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/city-pop/demos/city-pop/web.html"
+     "path": "cards/city-pop/demos/city-pop/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/city-pop/demos/city-pop/mobile.html"
+     "path": "cards/city-pop/demos/city-pop/mobile.html"
     }
    ],
    "one": "城市流行（City Pop）：80 年代东京的落日高速路——开着跑车听竹内玛利亚，霓虹在后视镜里融化。",
@@ -6145,8 +6182,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · city-pop-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用城市流行（City Pop）风格设计：落日三段渐变天幕（橙 #FF9A5A→霞粉 #E85D9E→夜紫 #2B1B4D），奶油黄 #FFE082 大落日，双层城市剪影天际线，公路透视与路灯汇聚；明朝体大字可竖排，手写英文点缀；胶片颗粒与缓慢平移动效。80 年代东京的夜与车，微醺浪漫。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · city-pop-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用城市流行（City Pop）风格设计：落日三段渐变天幕（橙 #FF9A5A→霞粉 #E85D9E→夜紫 #2B1B4D），奶油黄 #FFE082 大落日，双层城市剪影天际线，公路透视与路灯汇聚；明朝体大字可竖排，手写英文点缀；胶片颗粒与缓慢平移动效。80 年代东京的夜与车，微醺浪漫。\n",
-     "web": "atlas/cards/city-pop/demos/city-pop-L-v2/web.html",
-     "mobile": "atlas/cards/city-pop/demos/city-pop-L-v2/mobile.html",
+     "web": "cards/city-pop/demos/city-pop-L-v2/web.html",
+     "mobile": "cards/city-pop/demos/city-pop-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 33556,
@@ -6210,12 +6247,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/classic-mac-1bit/demos/classic-mac-1bit/web.html"
+     "path": "cards/classic-mac-1bit/demos/classic-mac-1bit/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/classic-mac-1bit/demos/classic-mac-1bit/mobile.html"
+     "path": "cards/classic-mac-1bit/demos/classic-mac-1bit/mobile.html"
     }
    ],
    "one": "初代 Mac 黑白（Classic Macintosh 1-bit）：512×342 个像素点——计算机第一次对你微笑。",
@@ -6292,8 +6329,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · classic-mac-1bit-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用初代 Mac 黑白（Classic Macintosh 1-bit）风格设计：荧光白底 #F6F6F2 像素黑 #000000，严格 1-bit 两色——Happy Mac 方脸图标（点眼微笑）、虚线点阵边框、等宽字「HELLO. I AM MACINTOSH.」逐字打出，白底黑框 OK 按钮；棋盘抖动模拟灰度，光标眨眼。512×342 个像素点——计算机第一次微笑。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · classic-mac-1bit-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用初代 Mac 黑白（Classic Macintosh 1-bit）风格设计：荧光白底 #F6F6F2 像素黑 #000000，严格 1-bit 两色——Happy Mac 方脸图标（点眼微笑）、虚线点阵边框、等宽字「HELLO. I AM MACINTOSH.」逐字打出，白底黑框 OK 按钮；棋盘抖动模拟灰度，光标眨眼。512×342 个像素点——计算机第一次微笑。\n",
-     "web": "atlas/cards/classic-mac-1bit/demos/classic-mac-1bit-L-v2/web.html",
-     "mobile": "atlas/cards/classic-mac-1bit/demos/classic-mac-1bit-L-v2/mobile.html",
+     "web": "cards/classic-mac-1bit/demos/classic-mac-1bit-L-v2/web.html",
+     "mobile": "cards/classic-mac-1bit/demos/classic-mac-1bit-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 21545,
@@ -6368,12 +6405,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/claymorphism/demos/claymorphism/web.html"
+     "path": "cards/claymorphism/demos/claymorphism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/claymorphism/demos/claymorphism/mobile.html"
+     "path": "cards/claymorphism/demos/claymorphism/mobile.html"
     }
    ],
    "one": "黏土拟态（Claymorphism）：界面是捏出来的软陶——胖圆角、双软影、糖果色，捏一下会回弹。",
@@ -6534,8 +6571,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n黏土拟态把界面元素做成「充气的软陶」：胖圆角、鼓胀形体、糖果色配双向内影，像捏出来的 3D 小物件，不是浮起的平面卡片。友好、软糯、略带童趣；与同色低调的新拟物不同，黏土的形体与底色对比清晰。\n\n色彩\n默认浅底：高明度、中饱和的糖果色，同屏 3-4 色以内；形体色与底色要明显区分。文字用深色保证可读，不追求低对比。深色模式可行，但形体本身不能是纯黑，否则内影不可见。具体色板不作唯一规定。\n\n字体\n本风格不限定字体族。圆润无衬线（Nunito / Baloo 2 一类）与较粗字重是常见搭配；文字量克制、标题偏大，用来平衡形体的童趣感。\n\n图形与图像\n3D 黏土质感插画与图标是招牌伴侣：哑光软陶、柔光、无锐角；形体边缘向外弯曲鼓起，优先于直边形状。不要金属、玻璃等硬质反光材质。\n\n材质与光影\n核心公式：大圆角（明显超过常见控件，常趋近胶囊感）＋三个影子——左上浅色内影、右下深色内影、外层一个较大的柔投影（可沿 X 轴偏移）。可参考 clay.css 默认值：圆角 32px；外影 8px 8px 16px rgba(0,0,0,.25)；内影 -8px -8px 16px rgba(0,0,0,.25) 与 8px 8px 16px hsla(0,0%,100%,.2)。不要硬阴影。\n\n布局与排版\n本风格不限定布局：间距宽松、密度低、居中构图友好。排版保持克制简单，不与形体抢戏。\n\n控件与容器\n胖圆角卡片与按钮承载内容，全局圆角统一；容器内文字与底色对比要够。\n\n动效与反馈\n软弹为主：按压缩放（如 0.96→1）回弹、漂浮轻晃、入场轻果冻；速度自然、不尖锐。装饰性运动不要过量。\n\n限定与排除\n不要锐角、细描边、硬阴影与扁平无影；不要高光泽塑料质感（那是玩具 3D，不是黏土）；不要莫兰迪式低饱和配色。整体偏童趣，严肃金融、法律类产品不适用；要降低幼稚感，用克制的排版与高对比文字，而不是削减形体。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n黏土拟态把界面元素做成「充气的软陶」：胖圆角、鼓胀形体、糖果色配双向内影，像捏出来的 3D 小物件，不是浮起的平面卡片。友好、软糯、略带童趣；与同色低调的新拟物不同，黏土的形体与底色对比清晰。\n\n色彩\n默认浅底：高明度、中饱和的糖果色，同屏 3-4 色以内；形体色与底色要明显区分。文字用深色保证可读，不追求低对比。深色模式可行，但形体本身不能是纯黑，否则内影不可见。具体色板不作唯一规定。\n\n字体\n本风格不限定字体族。圆润无衬线（Nunito / Baloo 2 一类）与较粗字重是常见搭配；文字量克制、标题偏大，用来平衡形体的童趣感。\n\n图形与图像\n3D 黏土质感插画与图标是招牌伴侣：哑光软陶、柔光、无锐角；形体边缘向外弯曲鼓起，优先于直边形状。不要金属、玻璃等硬质反光材质。\n\n材质与光影\n核心公式：大圆角（明显超过常见控件，常趋近胶囊感）＋三个影子——左上浅色内影、右下深色内影、外层一个较大的柔投影（可沿 X 轴偏移）。可参考 clay.css 默认值：圆角 32px；外影 8px 8px 16px rgba(0,0,0,.25)；内影 -8px -8px 16px rgba(0,0,0,.25) 与 8px 8px 16px hsla(0,0%,100%,.2)。不要硬阴影。\n\n布局与排版\n本风格不限定布局：间距宽松、密度低、居中构图友好。排版保持克制简单，不与形体抢戏。\n\n控件与容器\n胖圆角卡片与按钮承载内容，全局圆角统一；容器内文字与底色对比要够。\n\n动效与反馈\n软弹为主：按压缩放（如 0.96→1）回弹、漂浮轻晃、入场轻果冻；速度自然、不尖锐。装饰性运动不要过量。\n\n限定与排除\n不要锐角、细描边、硬阴影与扁平无影；不要高光泽塑料质感（那是玩具 3D，不是黏土）；不要莫兰迪式低饱和配色。整体偏童趣，严肃金融、法律类产品不适用；要降低幼稚感，用克制的排版与高对比文字，而不是削减形体。",
-     "web": "atlas/cards/claymorphism/demos/claymorphism-B-v2/web.html",
-     "mobile": "atlas/cards/claymorphism/demos/claymorphism-B-v2/mobile.html",
+     "web": "cards/claymorphism/demos/claymorphism-B-v2/web.html",
+     "mobile": "cards/claymorphism/demos/claymorphism-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 27556,
@@ -6550,8 +6587,8 @@ window.DSW_DATA = {
      "prompt": "【定位】用黏土拟态（Claymorphism）设计：界面像捏出来的软陶——胖圆角、双软影、糖果色，按一下会回弹。\n【结构】24-32px 大圆角卡片承载内容，间距宽松，圆角全局统一。\n【字体】Baloo 2 / Quicksand 圆体，粗标题配舒适正文。\n【颜色】淡底（奶紫 #F3EEFF 或奶油 #FFF7EC）、糖果主色 #B18CFE 一枚、深文字 #4A4458；整体柔和但正文要够深可读。\n【排版】居中或左对齐，字号偏大，行高 1.6。\n【质感】双层阴影（外层彩色弥散＋内层高光），元素像有厚度的小软块；图标用圆胖 3D 或同气质粗线。\n【动效】按下回弹（scale .96→1 spring）；不要尖锐转场、不要直角、不要金属与玻璃质感。\n【边界】适合儿童、教育、轻工具、情绪类应用；不适合严肃金融与法律。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "【定位】用黏土拟态（Claymorphism）设计：界面像捏出来的软陶——胖圆角、双软影、糖果色，按一下会回弹。\n【结构】24-32px 大圆角卡片承载内容，间距宽松，圆角全局统一。\n【字体】Baloo 2 / Quicksand 圆体，粗标题配舒适正文。\n【颜色】淡底（奶紫 #F3EEFF 或奶油 #FFF7EC）、糖果主色 #B18CFE 一枚、深文字 #4A4458；整体柔和但正文要够深可读。\n【排版】居中或左对齐，字号偏大，行高 1.6。\n【质感】双层阴影（外层彩色弥散＋内层高光），元素像有厚度的小软块；图标用圆胖 3D 或同气质粗线。\n【动效】按下回弹（scale .96→1 spring）；不要尖锐转场、不要直角、不要金属与玻璃质感。\n【边界】适合儿童、教育、轻工具、情绪类应用；不适合严肃金融与法律。",
-     "web": "atlas/cards/claymorphism/demos/claymorphism/web.html",
-     "mobile": "atlas/cards/claymorphism/demos/claymorphism/mobile.html",
+     "web": "cards/claymorphism/demos/claymorphism/web.html",
+     "mobile": "cards/claymorphism/demos/claymorphism/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -6619,12 +6656,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/collage/demos/collage/web.html"
+     "path": "cards/collage/demos/collage/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/collage/demos/collage/mobile.html"
+     "path": "cards/collage/demos/collage/mobile.html"
     }
    ],
    "one": "拼贴（Collage）：从五个世界撕来的纸片讲一个故事——立体主义发明的剪贴魔法。",
@@ -6687,6 +6724,18 @@ window.DSW_DATA = {
      "note": "Figma 社区套件：在线打开即可复制使用"
     }
    ],
+   "references": [
+    {
+     "title": "DesignModo 剪贴簿（Scrapbook）网页设计专题",
+     "url": "https://designmodo.com/scrapbook-website-design/",
+     "type": "article"
+    },
+    {
+     "title": "Cameron's World：GeoCities 档案的网页拼贴馆",
+     "url": "https://www.cameronsworld.net/",
+     "type": "design-media"
+    }
+   ],
    "heat_why": "杂志封面与纪录片海报手法，界面不成体系。",
    "gen_instances": [
     {
@@ -6698,8 +6747,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · collage-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用拼贴（Collage）手法设计：底纸 #F0EDE6 上 2-4 张歪斜纸片层叠（橘红 #E8542A 主碎片带虚线裁切痕、旧报纸碎片、青色小条），边缘要撕痕不要直切，胶带/订书钉固定，手写批注斜插；每碎片一种字体；碎片依次贴上落定的动效。从五个世界撕来的纸片讲一个故事。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · collage-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用拼贴（Collage）手法设计：底纸 #F0EDE6 上 2-4 张歪斜纸片层叠（橘红 #E8542A 主碎片带虚线裁切痕、旧报纸碎片、青色小条），边缘要撕痕不要直切，胶带/订书钉固定，手写批注斜插；每碎片一种字体；碎片依次贴上落定的动效。从五个世界撕来的纸片讲一个故事。\n",
-     "web": "atlas/cards/collage/demos/collage-L-v2/web.html",
-     "mobile": "atlas/cards/collage/demos/collage-L-v2/mobile.html",
+     "web": "cards/collage/demos/collage-L-v2/web.html",
+     "mobile": "cards/collage/demos/collage-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 41640,
@@ -6841,8 +6890,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · coloros-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】移动 OS 参考系统——OPPO ColorOS（13+ 水生设计谱系，17 代流体云/凝光）：轻盈、温润、以'流畅'为品牌的安卓定制系统。【结构】单手优先层级；大圆角白卡模块化；胶囊控件；浮岛式导航贯穿应用；流体云胶囊承载实时活动；图标/组件可变形态的 Flux 桌面。【字体】OPPO Sans：几何人文无衬线、端点圆润；正文常规字重，大数字超细字重超大号；全局可调字重。【颜色】白/浅灰底+中饱和蓝做唯一交互锚点；低饱和日出日落渐变（蓝↔橙）只做氛围层；OPPO 绿仅限品牌触点。【排版】左对齐为主；行式设置列表；AOD 超细大数字。【质感】轻半透明分层+凝光漫射柔光；浅投影白卡；禁重玻璃拟物。【动效】物理弹性（压缩-拉伸-回弹）；元素无缝移动/合并/变形；动画从触点出发全局连续；无机械直线补间。【负面】3D 玻璃立体图标（官方明确否认）、荧光渐变、高饱和撞色、直角锐边、重描边拟物、机械感动效、把品牌绿当交互色。【边界】靠水光渐变+凝光+物理回弹+蓝锚点+绿分离的组合指纹识别为 ColorOS，而非 iOS 液态玻璃/HarmonyOS/OriginOS/HyperOS。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · coloros-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】移动 OS 参考系统——OPPO ColorOS（13+ 水生设计谱系，17 代流体云/凝光）：轻盈、温润、以'流畅'为品牌的安卓定制系统。【结构】单手优先层级；大圆角白卡模块化；胶囊控件；浮岛式导航贯穿应用；流体云胶囊承载实时活动；图标/组件可变形态的 Flux 桌面。【字体】OPPO Sans：几何人文无衬线、端点圆润；正文常规字重，大数字超细字重超大号；全局可调字重。【颜色】白/浅灰底+中饱和蓝做唯一交互锚点；低饱和日出日落渐变（蓝↔橙）只做氛围层；OPPO 绿仅限品牌触点。【排版】左对齐为主；行式设置列表；AOD 超细大数字。【质感】轻半透明分层+凝光漫射柔光；浅投影白卡；禁重玻璃拟物。【动效】物理弹性（压缩-拉伸-回弹）；元素无缝移动/合并/变形；动画从触点出发全局连续；无机械直线补间。【负面】3D 玻璃立体图标（官方明确否认）、荧光渐变、高饱和撞色、直角锐边、重描边拟物、机械感动效、把品牌绿当交互色。【边界】靠水光渐变+凝光+物理回弹+蓝锚点+绿分离的组合指纹识别为 ColorOS，而非 iOS 液态玻璃/HarmonyOS/OriginOS/HyperOS。\n",
-     "web": "atlas/cards/coloros/demos/coloros-L-v2/web.html",
-     "mobile": "atlas/cards/coloros/demos/coloros-L-v2/mobile.html",
+     "web": "cards/coloros/demos/coloros-L-v2/web.html",
+     "mobile": "cards/coloros/demos/coloros-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23501,
@@ -6909,12 +6958,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/comic-halftone/demos/comic-halftone/web.html"
+     "path": "cards/comic-halftone/demos/comic-halftone/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/comic-halftone/demos/comic-halftone/mobile.html"
+     "path": "cards/comic-halftone/demos/comic-halftone/mobile.html"
     }
    ],
    "one": "美式漫画（Comic / Halftone）：粗线网点加集中线——每一格都自带「BAM!」的音效。",
@@ -7018,8 +7067,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · comic-halftone-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用美式漫画（Comic/Halftone）风格设计：分镜格构图——白边黑粗框格子内网点天空（Ben-Day dots），印刷红 #E8402A 主体带粗黑描边，集中线放射，斜插拟声词「BAM!」漫画体全大写描边字；四色印刷高饱和，中间调用网点不用渐变；按格序闪现动效。每一格都自带音效。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · comic-halftone-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用美式漫画（Comic/Halftone）风格设计：分镜格构图——白边黑粗框格子内网点天空（Ben-Day dots），印刷红 #E8402A 主体带粗黑描边，集中线放射，斜插拟声词「BAM!」漫画体全大写描边字；四色印刷高饱和，中间调用网点不用渐变；按格序闪现动效。每一格都自带音效。\n",
-     "web": "atlas/cards/comic-halftone/demos/comic-halftone-L-v2/web.html",
-     "mobile": "atlas/cards/comic-halftone/demos/comic-halftone-L-v2/mobile.html",
+     "web": "cards/comic-halftone/demos/comic-halftone-L-v2/web.html",
+     "mobile": "cards/comic-halftone/demos/comic-halftone-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 27844,
@@ -7088,12 +7137,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/concrete-minimal/demos/concrete-minimal/web.html"
+     "path": "cards/concrete-minimal/demos/concrete-minimal/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/concrete-minimal/demos/concrete-minimal/mobile.html"
+     "path": "cards/concrete-minimal/demos/concrete-minimal/mobile.html"
     }
    ],
    "one": "混凝土极简（Concrete Minimalism）：清水混凝土的灰，安静得能听见回声。",
@@ -7182,8 +7231,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · concrete-minimal-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用混凝土极简（Concrete Minimalism）风格设计：水泥浅灰底 #D5D2CB，深浅板材 #55524C 以凹分割缝拼接成不规则块面，骨料颗粒肌理，光斑斜移如日晷；Inter Light 大写字距排版如建筑编号，一屏一句深刻短句。清水混凝土的禅——安静得能听见回声。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · concrete-minimal-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用混凝土极简（Concrete Minimalism）风格设计：水泥浅灰底 #D5D2CB，深浅板材 #55524C 以凹分割缝拼接成不规则块面，骨料颗粒肌理，光斑斜移如日晷；Inter Light 大写字距排版如建筑编号，一屏一句深刻短句。清水混凝土的禅——安静得能听见回声。\n",
-     "web": "atlas/cards/concrete-minimal/demos/concrete-minimal-L-v2/web.html",
-     "mobile": "atlas/cards/concrete-minimal/demos/concrete-minimal-L-v2/mobile.html",
+     "web": "cards/concrete-minimal/demos/concrete-minimal-L-v2/web.html",
+     "mobile": "cards/concrete-minimal/demos/concrete-minimal-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 21115,
@@ -7258,12 +7307,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/corporate-memphis/demos/corporate-memphis/web.html"
+     "path": "cards/corporate-memphis/demos/corporate-memphis/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/corporate-memphis/demos/corporate-memphis/mobile.html"
+     "path": "cards/corporate-memphis/demos/corporate-memphis/mobile.html"
     }
    ],
    "one": "企业孟菲斯（Corporate Memphis）：手脚超长的小人在跳舞——每家科技公司的「关于我们」页都是他们。",
@@ -7342,8 +7391,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · corporate-memphis-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用企业孟菲斯（Corporate Memphis / Alegria）风格设计：奶油底 #FFF3E2，两个扁平无关节小人（蓝皮肤 #3E5C76 大步走、橙皮肤 #E8743B 挥手，小头长四肢无描边），几何绿植 #4CAF50 与大色块环境；Poppins 友好短句；人物纸片木偶式摆动。每家科技公司「关于我们」页的快乐小人。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · corporate-memphis-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用企业孟菲斯（Corporate Memphis / Alegria）风格设计：奶油底 #FFF3E2，两个扁平无关节小人（蓝皮肤 #3E5C76 大步走、橙皮肤 #E8743B 挥手，小头长四肢无描边），几何绿植 #4CAF50 与大色块环境；Poppins 友好短句；人物纸片木偶式摆动。每家科技公司「关于我们」页的快乐小人。\n",
-     "web": "atlas/cards/corporate-memphis/demos/corporate-memphis-L-v2/web.html",
-     "mobile": "atlas/cards/corporate-memphis/demos/corporate-memphis-L-v2/mobile.html",
+     "web": "cards/corporate-memphis/demos/corporate-memphis-L-v2/web.html",
+     "mobile": "cards/corporate-memphis/demos/corporate-memphis-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25020,
@@ -7419,12 +7468,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/cottagecore/demos/cottagecore/web.html"
+     "path": "cards/cottagecore/demos/cottagecore/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/cottagecore/demos/cottagecore/mobile.html"
+     "path": "cards/cottagecore/demos/cottagecore/mobile.html"
     }
    ],
    "one": "田园风（Cottagecore）：小屋、野花和刚出炉的面包——把日子过成绘本的理想主义。",
@@ -7508,8 +7557,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · cottagecore-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用田园风（Cottagecore）风格设计：奶油底 #F6F1E4 上插画小屋（陶土橘 #D98E73 屋顶、牧场绿 #7FA06B 草地、奶白暖窗），野花粉 #F4A7B9 点缀，手写体短句像食谱手账；炊烟飘动花草摇曳的午后动效。把日子过成绘本——面包味的安全感。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · cottagecore-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用田园风（Cottagecore）风格设计：奶油底 #F6F1E4 上插画小屋（陶土橘 #D98E73 屋顶、牧场绿 #7FA06B 草地、奶白暖窗），野花粉 #F4A7B9 点缀，手写体短句像食谱手账；炊烟飘动花草摇曳的午后动效。把日子过成绘本——面包味的安全感。\n",
-     "web": "atlas/cards/cottagecore/demos/cottagecore-L-v2/web.html",
-     "mobile": "atlas/cards/cottagecore/demos/cottagecore-L-v2/mobile.html",
+     "web": "cards/cottagecore/demos/cottagecore-L-v2/web.html",
+     "mobile": "cards/cottagecore/demos/cottagecore-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 36759,
@@ -7578,12 +7627,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/cyber-guofeng/demos/cyber-guofeng/web.html"
+     "path": "cards/cyber-guofeng/demos/cyber-guofeng/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/cyber-guofeng/demos/cyber-guofeng/mobile.html"
+     "path": "cards/cyber-guofeng/demos/cyber-guofeng/mobile.html"
     }
    ],
    "one": "赛博国风（Cyber Guofeng）：窗棂格变成数据网格——山水画里的山，现在是霓虹做的。",
@@ -7756,8 +7805,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · cyber-guofeng-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用赛博国风（Cyber Guofeng）风格设计：玄夜青底 #0C1420，电子青 #3EE6C1 的窗棂冰裂纹网格骨架发光，格心青色数据圆珠如舍利，鎏金橙 #FF9E3D 灯带点缀，等宽小字「東方 · CYBER」；宋体大字配等宽数据、篆书元素做图标；格上电流流过、粒子旋转。东方符号的电子化转世——赛博佛寺的青色灯带。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · cyber-guofeng-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用赛博国风（Cyber Guofeng）风格设计：玄夜青底 #0C1420，电子青 #3EE6C1 的窗棂冰裂纹网格骨架发光，格心青色数据圆珠如舍利，鎏金橙 #FF9E3D 灯带点缀，等宽小字「東方 · CYBER」；宋体大字配等宽数据、篆书元素做图标；格上电流流过、粒子旋转。东方符号的电子化转世——赛博佛寺的青色灯带。\n",
-     "web": "atlas/cards/cyber-guofeng/demos/cyber-guofeng-L-v2/web.html",
-     "mobile": "atlas/cards/cyber-guofeng/demos/cyber-guofeng-L-v2/mobile.html",
+     "web": "cards/cyber-guofeng/demos/cyber-guofeng-L-v2/web.html",
+     "mobile": "cards/cyber-guofeng/demos/cyber-guofeng-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 30021,
@@ -7833,12 +7882,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/cyberpunk-ui/demos/cyberpunk-ui/web.html"
+     "path": "cards/cyberpunk-ui/demos/cyberpunk-ui/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/cyberpunk-ui/demos/cyberpunk-ui/mobile.html"
+     "path": "cards/cyberpunk-ui/demos/cyberpunk-ui/mobile.html"
     }
    ],
    "one": "赛博朋克界面（Cyberpunk UI）：霓虹雨夜里的故障广告牌——高科技、低生活，界面也在反乌托邦。",
@@ -8055,8 +8104,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n高科技低生活的反乌托邦界面：霓虹雨夜招牌、故障屏幕、过载的信息层。光要脏、信息要密；界面是这个世界的设备本身，不是外挂展示板。\n\n色彩\n近黑底（如 #0D0D14 一类）加双霓虹互补对撞：荧光黄×电光青为主（粉紫可替换青），另留一枚状态色（如酸雨绿）给数据行；霓虹必须带脏感——噪点、闪断、色差。示例值非唯一色板。\n\n字体\n等宽与几何无衬线混排，中英日混排（假名做氛围点缀）；标题可做红青分离 1-2px 的故障错位，数据行用小号等宽字。荧光只给标题与点缀，正文以可读为先。\n\n图形与图像\nHUD 数据图形、警示条与条码、通缉令贴纸、全息投影、霓虹招牌大字；元素要有叙事身份——是这个世界的广告、警用系统、义体界面，不是无来由的装饰。\n\n材质与光影\n发光是核心材质：霓虹辉光、扫描线、信号故障、雨夜反射、全息半透明，再叠旧化处理（颜色退化、鬼影、烧屏）；避免洁净镜面与纯白柔光。\n\n布局与排版\n信息过载式分层拼贴：招牌层、故障文字层、数据 HUD 层、雨丝噪点层叠压；警示条斜切、文字错排、多语言混排。密度高、留白少，但关键信息必须可辨——过载是氛围，不可用是事故。\n\n控件与容器\n本风格不定义组件规格与实现方式：近直角或切角的硬朗外形（0-2px 圆角一类）、霓虹描边配半透明深底、黄黑警示斜纹做强调框；状态用辉光强度、闪断与故障脉冲表达。\n\n动效与反馈\n动效碎而快：故障抖动、霓虹闪断、扫描线滚动、雨丝下落、全息微浮；反馈用辉光增强或警示条闪动；避免持续高频狂闪（光敏风险）与无叙事的装饰循环。\n\n限定与排除\n不要干净留白的极简版式、不要浅色模式、不要无故事感的纯渐变——霓虹必须脏才真；故障是间歇脉冲，不是常态化的全屏花屏；冷峻变体可降霓虹纯度，但暗底、发光、故障三母题要在；风格化与可用性冲突时，正文与关键操作先保可读。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n高科技低生活的反乌托邦界面：霓虹雨夜招牌、故障屏幕、过载的信息层。光要脏、信息要密；界面是这个世界的设备本身，不是外挂展示板。\n\n色彩\n近黑底（如 #0D0D14 一类）加双霓虹互补对撞：荧光黄×电光青为主（粉紫可替换青），另留一枚状态色（如酸雨绿）给数据行；霓虹必须带脏感——噪点、闪断、色差。示例值非唯一色板。\n\n字体\n等宽与几何无衬线混排，中英日混排（假名做氛围点缀）；标题可做红青分离 1-2px 的故障错位，数据行用小号等宽字。荧光只给标题与点缀，正文以可读为先。\n\n图形与图像\nHUD 数据图形、警示条与条码、通缉令贴纸、全息投影、霓虹招牌大字；元素要有叙事身份——是这个世界的广告、警用系统、义体界面，不是无来由的装饰。\n\n材质与光影\n发光是核心材质：霓虹辉光、扫描线、信号故障、雨夜反射、全息半透明，再叠旧化处理（颜色退化、鬼影、烧屏）；避免洁净镜面与纯白柔光。\n\n布局与排版\n信息过载式分层拼贴：招牌层、故障文字层、数据 HUD 层、雨丝噪点层叠压；警示条斜切、文字错排、多语言混排。密度高、留白少，但关键信息必须可辨——过载是氛围，不可用是事故。\n\n控件与容器\n本风格不定义组件规格与实现方式：近直角或切角的硬朗外形（0-2px 圆角一类）、霓虹描边配半透明深底、黄黑警示斜纹做强调框；状态用辉光强度、闪断与故障脉冲表达。\n\n动效与反馈\n动效碎而快：故障抖动、霓虹闪断、扫描线滚动、雨丝下落、全息微浮；反馈用辉光增强或警示条闪动；避免持续高频狂闪（光敏风险）与无叙事的装饰循环。\n\n限定与排除\n不要干净留白的极简版式、不要浅色模式、不要无故事感的纯渐变——霓虹必须脏才真；故障是间歇脉冲，不是常态化的全屏花屏；冷峻变体可降霓虹纯度，但暗底、发光、故障三母题要在；风格化与可用性冲突时，正文与关键操作先保可读。",
-     "web": "atlas/cards/cyberpunk-ui/demos/cyberpunk-ui-B-v2/web.html",
-     "mobile": "atlas/cards/cyberpunk-ui/demos/cyberpunk-ui-B-v2/mobile.html",
+     "web": "cards/cyberpunk-ui/demos/cyberpunk-ui-B-v2/web.html",
+     "mobile": "cards/cyberpunk-ui/demos/cyberpunk-ui-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 30277,
@@ -8071,8 +8120,8 @@ window.DSW_DATA = {
      "prompt": "用赛博朋克 UI 风格设计：都市黑底 #0D0D14，霓虹黄 #F9F002 与全息青 #00F0FF 双色发光，信息过载式拼贴——霓虹招牌、故障错位标题（红青分离）、中英日混排、等宽数据行、雨丝与扫描线；动效故障抖动加霓虹闪断。高科技低生活的反乌托邦夜，霓虹必须脏才真。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用赛博朋克 UI 风格设计：都市黑底 #0D0D14，霓虹黄 #F9F002 与全息青 #00F0FF 双色发光，信息过载式拼贴——霓虹招牌、故障错位标题（红青分离）、中英日混排、等宽数据行、雨丝与扫描线；动效故障抖动加霓虹闪断。高科技低生活的反乌托邦夜，霓虹必须脏才真。",
-     "web": "atlas/cards/cyberpunk-ui/demos/cyberpunk-ui/web.html",
-     "mobile": "atlas/cards/cyberpunk-ui/demos/cyberpunk-ui/mobile.html",
+     "web": "cards/cyberpunk-ui/demos/cyberpunk-ui/web.html",
+     "mobile": "cards/cyberpunk-ui/demos/cyberpunk-ui/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -8137,12 +8186,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/dada/demos/dada/web.html"
+     "path": "cards/dada/demos/dada/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/dada/demos/dada/mobile.html"
+     "path": "cards/dada/demos/dada/mobile.html"
     }
    ],
    "one": "达达（Dada）：随机把字母扔在纸上——战争把世界撕碎了，他们决定艺术也不装了。",
@@ -8221,8 +8270,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · dada-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用达达主义（Dada）风格设计：新闻纸底 #F2F0EA，标题字母各自不同字体不同角度散落（衬线/黑体/打字机/斜体混排如 DADA），打字机小字给出无意义宣言，一条歪线与空圆圈做构图锚点；黑白 + 宣言红 #C8102E 三色止步；元素随机跳位动效。1916 年的虚无起义——荒诞要有锋利感，不是真的乱码。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · dada-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用达达主义（Dada）风格设计：新闻纸底 #F2F0EA，标题字母各自不同字体不同角度散落（衬线/黑体/打字机/斜体混排如 DADA），打字机小字给出无意义宣言，一条歪线与空圆圈做构图锚点；黑白 + 宣言红 #C8102E 三色止步；元素随机跳位动效。1916 年的虚无起义——荒诞要有锋利感，不是真的乱码。\n",
-     "web": "atlas/cards/dada/demos/dada-L-v2/web.html",
-     "mobile": "atlas/cards/dada/demos/dada-L-v2/mobile.html",
+     "web": "cards/dada/demos/dada-L-v2/web.html",
+     "mobile": "cards/dada/demos/dada-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25593,
@@ -8292,12 +8341,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/dark-academia/demos/dark-academia/web.html"
+     "path": "cards/dark-academia/demos/dark-academia/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/dark-academia/demos/dark-academia/mobile.html"
+     "path": "cards/dark-academia/demos/dark-academia/mobile.html"
     }
    ],
    "one": "暗黑学院（Dark Academia）：书架深处的烛光——为了美，甘愿重读一遍拉丁文。",
@@ -8414,8 +8463,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · dark-academia-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】用暗黑学院风（Dark Academia）设计：深夜图书馆与老牌学府——羊皮纸、哥特衬线、油灯暖光。\n【结构】居中单栏长文优先，区块如书页章节，分隔用细双线与花饰。\n【字体】EB Garamond / Cormorant 衬线为魂，标题可用小型大写字母，正文衬线 18px 行高 1.7。\n【颜色】墨黑底 #1A1714 或羊皮纸底 #F4EFE4 二选一、金铜强调 #B08D4F 只给链接与分隔纹样、文字暖白或深棕。\n【排版】居中标题＋正文两端对齐，段落间距克制，可做花体首字下沉。\n【质感】纸张肌理、雕版插图、蜡封徽章；杜绝现代扁平图标。\n【动效】几乎静止，仅链接下划线过渡；不要弹跳、不要霓虹、不要无衬线正文。\n【边界】适合独立出版、人文课程、咖啡馆品牌；不适合 SaaS 工具与儿童应用。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · dark-academia-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】用暗黑学院风（Dark Academia）设计：深夜图书馆与老牌学府——羊皮纸、哥特衬线、油灯暖光。\n【结构】居中单栏长文优先，区块如书页章节，分隔用细双线与花饰。\n【字体】EB Garamond / Cormorant 衬线为魂，标题可用小型大写字母，正文衬线 18px 行高 1.7。\n【颜色】墨黑底 #1A1714 或羊皮纸底 #F4EFE4 二选一、金铜强调 #B08D4F 只给链接与分隔纹样、文字暖白或深棕。\n【排版】居中标题＋正文两端对齐，段落间距克制，可做花体首字下沉。\n【质感】纸张肌理、雕版插图、蜡封徽章；杜绝现代扁平图标。\n【动效】几乎静止，仅链接下划线过渡；不要弹跳、不要霓虹、不要无衬线正文。\n【边界】适合独立出版、人文课程、咖啡馆品牌；不适合 SaaS 工具与儿童应用。\n",
-     "web": "atlas/cards/dark-academia/demos/dark-academia-L-v2/web.html",
-     "mobile": "atlas/cards/dark-academia/demos/dark-academia-L-v2/mobile.html",
+     "web": "cards/dark-academia/demos/dark-academia-L-v2/web.html",
+     "mobile": "cards/dark-academia/demos/dark-academia-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23655,
@@ -8484,12 +8533,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/dark-fantasy/demos/dark-fantasy/web.html"
+     "path": "cards/dark-fantasy/demos/dark-fantasy/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/dark-fantasy/demos/dark-fantasy/mobile.html"
+     "path": "cards/dark-fantasy/demos/dark-fantasy/mobile.html"
     }
    ],
    "one": "暗黑奇幻（Dark Fantasy）：哥特尖拱下一点余烬金——连菜单都像从坟墓里请出来的。",
@@ -8568,8 +8617,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · dark-fantasy-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用暗黑奇幻（Dark Fantasy）风格设计：墓穴黑底 #141210，哥特尖拱轮廓石色粗线 #8A7A5C 内描褪金边，拱心余烬橙 #E8A13D 火光呼吸，两侧石柱线，底边石台，左上微光金星；刻印衬线大写字距开如碑文；火光摇曳尘埃上浮的沉重动效。连菜单都像从坟墓里请出来的。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · dark-fantasy-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用暗黑奇幻（Dark Fantasy）风格设计：墓穴黑底 #141210，哥特尖拱轮廓石色粗线 #8A7A5C 内描褪金边，拱心余烬橙 #E8A13D 火光呼吸，两侧石柱线，底边石台，左上微光金星；刻印衬线大写字距开如碑文；火光摇曳尘埃上浮的沉重动效。连菜单都像从坟墓里请出来的。\n",
-     "web": "atlas/cards/dark-fantasy/demos/dark-fantasy-L-v2/web.html",
-     "mobile": "atlas/cards/dark-fantasy/demos/dark-fantasy-L-v2/mobile.html",
+     "web": "cards/dark-fantasy/demos/dark-fantasy-L-v2/web.html",
+     "mobile": "cards/dark-fantasy/demos/dark-fantasy-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 44011,
@@ -8644,12 +8693,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/dark-oled/demos/dark-oled/web.html"
+     "path": "cards/dark-oled/demos/dark-oled/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/dark-oled/demos/dark-oled/mobile.html"
+     "path": "cards/dark-oled/demos/dark-oled/mobile.html"
     }
    ],
    "one": "暗色 OLED（Dark Mode OLED）：纯黑底让像素下班——省电、护眼、顺便帅。",
@@ -8745,8 +8794,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · dark-oled-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用暗色 OLED 风格设计：纯黑底 #000000，一级面板 #121212 用明度分层不画描边；文字柔白 #E4E4E7，强调色荧光绿 #39FF14 类高饱和发光（text-shadow 0 0 10px）；等宽字体做数据；发光呼吸脉动动效克制。省电、护眼、酷——黑暗里只剩内容。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · dark-oled-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用暗色 OLED 风格设计：纯黑底 #000000，一级面板 #121212 用明度分层不画描边；文字柔白 #E4E4E7，强调色荧光绿 #39FF14 类高饱和发光（text-shadow 0 0 10px）；等宽字体做数据；发光呼吸脉动动效克制。省电、护眼、酷——黑暗里只剩内容。\n",
-     "web": "atlas/cards/dark-oled/demos/dark-oled-L-v2/web.html",
-     "mobile": "atlas/cards/dark-oled/demos/dark-oled-L-v2/mobile.html",
+     "web": "cards/dark-oled/demos/dark-oled-L-v2/web.html",
+     "mobile": "cards/dark-oled/demos/dark-oled-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 16651,
@@ -8880,8 +8929,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · dewu-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】黑底潮酷+极光渐变的'信任仪式化'潮流交易社区，视觉即信任状；浅色购物主链路+深色品牌时刻双轨。【结构】底部四 Tab（社区/购买/探索服务/我）；购买 Tab=搜索+金刚区+双列瀑布流（卡头截断）；详情页无购物车：图集+720°3D→大字价格→'先鉴别后发货'信任条→全宽蓝大按钮→尺码半屏上拉，≤3 步；闪电直发/求购/预售/微瑕标签化。【字体】篆书基因自研品牌字体（重心偏上、窄高、藏 50.4°斜杠）；正文系统黑体一族；价格窄体加粗，¥ 按数字 70%~90% 缩放基线对齐。【颜色】极光蓝主色（#2E6BFF~#3D7FFF 一类）；品牌时刻近黑底；紫→粉→蓝极光渐变氛围层；价格红橙暖色与蓝冷暖对撞。【排版】高信息密度；大字价格压小灰注；保障胶囊高频；秒级倒计时；1du=4pt。【质感】白卡浅投影；信任物实体质感；暗场极光辉光；外柔内硬。【动效】720°3D 自转+反转进场；AR 试穿；鉴别进度全链路可视化；开屏极光动画。【负面】无购物车；禁红橙主色/绿主按钮；图标禁圆润；禁极简留白与莫兰迪；渐变不锁死 hex；禁聊天砍价。【边界】与 StockX（白底绿钮交易所）、nice（白蓝直给）、京东潮品（红白商超）、闲鱼（C2C 闲聊）互斥；95 分不共用本卡。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · dewu-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】黑底潮酷+极光渐变的'信任仪式化'潮流交易社区，视觉即信任状；浅色购物主链路+深色品牌时刻双轨。【结构】底部四 Tab（社区/购买/探索服务/我）；购买 Tab=搜索+金刚区+双列瀑布流（卡头截断）；详情页无购物车：图集+720°3D→大字价格→'先鉴别后发货'信任条→全宽蓝大按钮→尺码半屏上拉，≤3 步；闪电直发/求购/预售/微瑕标签化。【字体】篆书基因自研品牌字体（重心偏上、窄高、藏 50.4°斜杠）；正文系统黑体一族；价格窄体加粗，¥ 按数字 70%~90% 缩放基线对齐。【颜色】极光蓝主色（#2E6BFF~#3D7FFF 一类）；品牌时刻近黑底；紫→粉→蓝极光渐变氛围层；价格红橙暖色与蓝冷暖对撞。【排版】高信息密度；大字价格压小灰注；保障胶囊高频；秒级倒计时；1du=4pt。【质感】白卡浅投影；信任物实体质感；暗场极光辉光；外柔内硬。【动效】720°3D 自转+反转进场；AR 试穿；鉴别进度全链路可视化；开屏极光动画。【负面】无购物车；禁红橙主色/绿主按钮；图标禁圆润；禁极简留白与莫兰迪；渐变不锁死 hex；禁聊天砍价。【边界】与 StockX（白底绿钮交易所）、nice（白蓝直给）、京东潮品（红白商超）、闲鱼（C2C 闲聊）互斥；95 分不共用本卡。\n",
-     "web": "atlas/cards/dewu/demos/dewu-L-v2/web.html",
-     "mobile": "atlas/cards/dewu/demos/dewu-L-v2/mobile.html",
+     "web": "cards/dewu/demos/dewu-L-v2/web.html",
+     "mobile": "cards/dewu/demos/dewu-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 50442,
@@ -8950,12 +8999,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/diegetic-ui/demos/diegetic-ui/web.html"
+     "path": "cards/diegetic-ui/demos/diegetic-ui/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/diegetic-ui/demos/diegetic-ui/mobile.html"
+     "path": "cards/diegetic-ui/demos/diegetic-ui/mobile.html"
     }
    ],
    "one": "叙事内嵌界面（Diegetic UI）：界面不在屏幕里，在世界里——气闸门自己会报「O2 94%」。",
@@ -9016,8 +9065,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · diegetic-ui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用叙事内嵌界面（Diegetic UI）思路设计：所有信息必须有世界内的物理载体——金属铭牌凿刻「AIRLOCK 3 · STATUS SEALED · O2 94%」，黑黄警示斜纹，场景光源影响的指示灯；文字工艺与世界观一致（凿刻/丝印/全息），带磨损；UI 随镜头透视。界面不是贴上去的，是宇宙里本来就有的东西。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · diegetic-ui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用叙事内嵌界面（Diegetic UI）思路设计：所有信息必须有世界内的物理载体——金属铭牌凿刻「AIRLOCK 3 · STATUS SEALED · O2 94%」，黑黄警示斜纹，场景光源影响的指示灯；文字工艺与世界观一致（凿刻/丝印/全息），带磨损；UI 随镜头透视。界面不是贴上去的，是宇宙里本来就有的东西。\n",
-     "web": "atlas/cards/diegetic-ui/demos/diegetic-ui-L-v2/web.html",
-     "mobile": "atlas/cards/diegetic-ui/demos/diegetic-ui-L-v2/mobile.html",
+     "web": "cards/diegetic-ui/demos/diegetic-ui-L-v2/web.html",
+     "mobile": "cards/diegetic-ui/demos/diegetic-ui-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32974,
@@ -9092,12 +9141,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/dieselpunk/demos/dieselpunk/web.html"
+     "path": "cards/dieselpunk/demos/dieselpunk/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/dieselpunk/demos/dieselpunk/mobile.html"
+     "path": "cards/dieselpunk/demos/dieselpunk/mobile.html"
     }
    ],
    "one": "柴油朋克（Dieselpunk）：铆钉钢板加黄铜仪表——两次大战之间，人类以为未来靠柴油驱动。",
@@ -9181,8 +9230,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · dieselpunk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用柴油朋克（Dieselpunk）风格设计：烟褐钢板底 #3B2F2A，黄铜 #C9A227 齿轮、仪表与饰线，铆钉四角固定，铁锈红 #C0392B 警示；Art Deco 几何装饰线 + 工业印章全大写字体；齿轮咬合转动、蒸汽喷出的沉重动效；一切像蒙了油煤的战间期重工业。未来由柴油和铁驱动。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · dieselpunk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用柴油朋克（Dieselpunk）风格设计：烟褐钢板底 #3B2F2A，黄铜 #C9A227 齿轮、仪表与饰线，铆钉四角固定，铁锈红 #C0392B 警示；Art Deco 几何装饰线 + 工业印章全大写字体；齿轮咬合转动、蒸汽喷出的沉重动效；一切像蒙了油煤的战间期重工业。未来由柴油和铁驱动。\n",
-     "web": "atlas/cards/dieselpunk/demos/dieselpunk-L-v2/web.html",
-     "mobile": "atlas/cards/dieselpunk/demos/dieselpunk-L-v2/mobile.html",
+     "web": "cards/dieselpunk/demos/dieselpunk-L-v2/web.html",
+     "mobile": "cards/dieselpunk/demos/dieselpunk-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32424,
@@ -9315,8 +9364,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · douban-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】中文书影音评分社区界面，白底绿链橙分的'文艺工具'，二十年不变的文献感社区。【结构】Web：顶部纯文字导航+多栏区（主列表+右栏榜单/标签）+静态分页；条目页海报左/元数据右、单列长分区（简介→短评→书评→论坛）；App：底部五 tab+侧边栏，条目双列网格。【字体】系统无衬线栈，无品牌字；正文 12-14px，层级只靠字号粗细；分值大号粗体，行高约 1.7。【颜色】纯白底；豆瓣绿系只给可点物（#007722→#2D963D→#00B51D-E）；评分橙只给数据（约 #E09015/#FFAC2D）；其余灰阶+1px 浅灰线。【排版】节标题语法'标题 · · · · · · (更多)'；键值元数据纯文本行；评论长文按正文标准排；表格原生细线。【质感】零材质零光影：无阴影无渐变无圆角卡片；海报方角直出零加工；允许 Web1.5 小 gif 图标做年代感。【动效】动效预算≈0：静态分页、占位图、计数文字反馈、星 sprite hover；404 用一句吐槽+定时跳转；无骨架屏无转场。【负面】不要知乎式蓝白密排按钮、不要小红书双列大图瀑布、不要 IMDb 暗底黄星、不要 bangumi 半透明面板、不要豆瓣阅读青绿 #24D2C8、不要红点推送和大促氛围。【边界】评分星组件四件套（分值+五星+N 人评价+分布条）是身份核心必须完整出现；绿=可点、橙=数据，两色永不错位。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · douban-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】中文书影音评分社区界面，白底绿链橙分的'文艺工具'，二十年不变的文献感社区。【结构】Web：顶部纯文字导航+多栏区（主列表+右栏榜单/标签）+静态分页；条目页海报左/元数据右、单列长分区（简介→短评→书评→论坛）；App：底部五 tab+侧边栏，条目双列网格。【字体】系统无衬线栈，无品牌字；正文 12-14px，层级只靠字号粗细；分值大号粗体，行高约 1.7。【颜色】纯白底；豆瓣绿系只给可点物（#007722→#2D963D→#00B51D-E）；评分橙只给数据（约 #E09015/#FFAC2D）；其余灰阶+1px 浅灰线。【排版】节标题语法'标题 · · · · · · (更多)'；键值元数据纯文本行；评论长文按正文标准排；表格原生细线。【质感】零材质零光影：无阴影无渐变无圆角卡片；海报方角直出零加工；允许 Web1.5 小 gif 图标做年代感。【动效】动效预算≈0：静态分页、占位图、计数文字反馈、星 sprite hover；404 用一句吐槽+定时跳转；无骨架屏无转场。【负面】不要知乎式蓝白密排按钮、不要小红书双列大图瀑布、不要 IMDb 暗底黄星、不要 bangumi 半透明面板、不要豆瓣阅读青绿 #24D2C8、不要红点推送和大促氛围。【边界】评分星组件四件套（分值+五星+N 人评价+分布条）是身份核心必须完整出现；绿=可点、橙=数据，两色永不错位。\n",
-     "web": "atlas/cards/douban/demos/douban-L-v2/web.html",
-     "mobile": "atlas/cards/douban/demos/douban-L-v2/mobile.html",
+     "web": "cards/douban/demos/douban-L-v2/web.html",
+     "mobile": "cards/douban/demos/douban-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26967,
@@ -9443,8 +9492,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · douyin-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】抖音式沉浸竖屏流：界面退位、内容即界面的 9:16 全屏短视频 UI——一屏一视频、上滑换页、循环播放；极简 chrome 是正面风格主张。【结构】画布+三带：顶部横排半透明白字频道带；右侧悬浮互动轨（圆头像+红＋徽标→白心→白气泡→白星→白箭头→旋转唱片，各缀万计数）；左下信息堆（@昵称粗白→文案+#话题→时间/IP→♪音乐行）；底部纯黑五 tab（含白描边＋）。直播间变体：房条+红关注胶囊+弹幕流+输入胶囊+圆形功能钮。【字体】系统无衬线；重字重给人与数：粗白用户名，元数据半透明白最小号；数字'万'缩写。【颜色】黑画布、白字白图标；红 #FE2C55 唯一行动色；青 #25F4EE 只陪 logo；浅色副场景白底黑字。【排版】全屏直角无容器；层级靠字重+透明度；#话题可点跳聚合；卡墙模式仅限副场景。【质感】无拟物材质；表面只有半透明深色胶囊、纯黑 tab 条、实心小控件；信息带压暗渐变保可读。【动效】双击爆红心连击满屏；上滑整屏位移；自动循环；点亮白→红；浮层滑入视频不暂停；礼物全屏动画。【负面】不做缩略图墙首页；不给 chrome 上品牌色；不用横滑主手势；不用蒙层打断弹窗；不厚底板包图标；黑是画布不是 dark mode。【边界】适用：短视频/直播/音频流媒体/故事化内容产品；避开：效率工具、B 端后台、阅读型产品、需扫读比较的列表型场景。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · douyin-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】抖音式沉浸竖屏流：界面退位、内容即界面的 9:16 全屏短视频 UI——一屏一视频、上滑换页、循环播放；极简 chrome 是正面风格主张。【结构】画布+三带：顶部横排半透明白字频道带；右侧悬浮互动轨（圆头像+红＋徽标→白心→白气泡→白星→白箭头→旋转唱片，各缀万计数）；左下信息堆（@昵称粗白→文案+#话题→时间/IP→♪音乐行）；底部纯黑五 tab（含白描边＋）。直播间变体：房条+红关注胶囊+弹幕流+输入胶囊+圆形功能钮。【字体】系统无衬线；重字重给人与数：粗白用户名，元数据半透明白最小号；数字'万'缩写。【颜色】黑画布、白字白图标；红 #FE2C55 唯一行动色；青 #25F4EE 只陪 logo；浅色副场景白底黑字。【排版】全屏直角无容器；层级靠字重+透明度；#话题可点跳聚合；卡墙模式仅限副场景。【质感】无拟物材质；表面只有半透明深色胶囊、纯黑 tab 条、实心小控件；信息带压暗渐变保可读。【动效】双击爆红心连击满屏；上滑整屏位移；自动循环；点亮白→红；浮层滑入视频不暂停；礼物全屏动画。【负面】不做缩略图墙首页；不给 chrome 上品牌色；不用横滑主手势；不用蒙层打断弹窗；不厚底板包图标；黑是画布不是 dark mode。【边界】适用：短视频/直播/音频流媒体/故事化内容产品；避开：效率工具、B 端后台、阅读型产品、需扫读比较的列表型场景。\n",
-     "web": "atlas/cards/douyin/demos/douyin-L-v2/web.html",
-     "mobile": "atlas/cards/douyin/demos/douyin-L-v2/mobile.html",
+     "web": "cards/douyin/demos/douyin-L-v2/web.html",
+     "mobile": "cards/douyin/demos/douyin-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 15275,
@@ -9519,12 +9568,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/dunhuang/demos/dunhuang/web.html"
+     "path": "cards/dunhuang/demos/dunhuang/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/dunhuang/demos/dunhuang/mobile.html"
+     "path": "cards/dunhuang/demos/dunhuang/mobile.html"
     }
    ],
    "one": "敦煌风（Dunhuang）：土红石青在风沙里褪了一千年——飞天飘带的颜色，浑然天成。",
@@ -9604,8 +9653,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · dunhuang-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用敦煌风（Dunhuang）风格设计：沙土黄底 #E8D5B0 覆砂土颗粒纹，飞天飘带三条从左上向右下弧动（石青 #2E7D8A、土红 #C8553D、赭石），矿彩色圆点如花钿散落，底边土黄砂带；写经体标题嵌题榜；飘带缓动砂粒飘落。莫高窟的矿彩在风沙里褪了一千年——苍茫而绚烂。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · dunhuang-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用敦煌风（Dunhuang）风格设计：沙土黄底 #E8D5B0 覆砂土颗粒纹，飞天飘带三条从左上向右下弧动（石青 #2E7D8A、土红 #C8553D、赭石），矿彩色圆点如花钿散落，底边土黄砂带；写经体标题嵌题榜；飘带缓动砂粒飘落。莫高窟的矿彩在风沙里褪了一千年——苍茫而绚烂。\n",
-     "web": "atlas/cards/dunhuang/demos/dunhuang-L-v2/web.html",
-     "mobile": "atlas/cards/dunhuang/demos/dunhuang-L-v2/mobile.html",
+     "web": "cards/dunhuang/demos/dunhuang-L-v2/web.html",
+     "mobile": "cards/dunhuang/demos/dunhuang-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31854,
@@ -9742,8 +9791,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · duozhuayu-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】二手书循环商店 App 界面：旧物的克制高级感，精品超市不是市集，白底灰调深绿+书封实拍+叼鱼猫白描插画，文艺但不复古。【结构】移动五段式：绿底白猫插画横幅（三短词白字标语）→白色圆角搜索条→图书/服饰/电子分栏→两列实拍网格（图/名/绿价/灰品相行）→细描边底 tab；详情页：大封面→品相区间价+橙角标→评分·想要·评论三数→服务条目→吸底操作条。【字体】系统级无衬线；超粗黑体三短词标语（无标点）；书名中号加粗；品相说明小号灰字两层后退；价格用大号数字。【颜色】底色白/米白，正文深灰；品牌绿=灰调中深绿（采样 #537E53–#568257，中值≈#548054），只用于横幅底/价格字/胶囊/CTA；珊瑚橙≈#CB674F 只用于成交主按钮与降价角标。【排版】单列叙事、大留白、宽松行距；无角标轰炸；数据三项并排一组；世界观计数入绿色胶囊。【质感】纸质感靠实拍书封与米白底达成，UI 不贴纹理不拟物；干净明亮，不过度设计。【动效】克制轻反馈；收款到账绿条是奖励时刻；仪式感放在文案与流程。【负面】不要市集黄橙与促销贴纸轰炸；不要个人摊位页与议价聊天组件；不要渲染书封/假纹理/渐变光效；不要衬线字做正文；绿色不要用于大促。【边界】只做 C2B2C 自营语法：扫码估价→上门取件→打款；双价语法与品相分级是第一等公民；满减只以世界观文案出现。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · duozhuayu-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】二手书循环商店 App 界面：旧物的克制高级感，精品超市不是市集，白底灰调深绿+书封实拍+叼鱼猫白描插画，文艺但不复古。【结构】移动五段式：绿底白猫插画横幅（三短词白字标语）→白色圆角搜索条→图书/服饰/电子分栏→两列实拍网格（图/名/绿价/灰品相行）→细描边底 tab；详情页：大封面→品相区间价+橙角标→评分·想要·评论三数→服务条目→吸底操作条。【字体】系统级无衬线；超粗黑体三短词标语（无标点）；书名中号加粗；品相说明小号灰字两层后退；价格用大号数字。【颜色】底色白/米白，正文深灰；品牌绿=灰调中深绿（采样 #537E53–#568257，中值≈#548054），只用于横幅底/价格字/胶囊/CTA；珊瑚橙≈#CB674F 只用于成交主按钮与降价角标。【排版】单列叙事、大留白、宽松行距；无角标轰炸；数据三项并排一组；世界观计数入绿色胶囊。【质感】纸质感靠实拍书封与米白底达成，UI 不贴纹理不拟物；干净明亮，不过度设计。【动效】克制轻反馈；收款到账绿条是奖励时刻；仪式感放在文案与流程。【负面】不要市集黄橙与促销贴纸轰炸；不要个人摊位页与议价聊天组件；不要渲染书封/假纹理/渐变光效；不要衬线字做正文；绿色不要用于大促。【边界】只做 C2B2C 自营语法：扫码估价→上门取件→打款；双价语法与品相分级是第一等公民；满减只以世界观文案出现。\n",
-     "web": "atlas/cards/duozhuayu/demos/duozhuayu-L-v2/web.html",
-     "mobile": "atlas/cards/duozhuayu/demos/duozhuayu-L-v2/mobile.html",
+     "web": "cards/duozhuayu/demos/duozhuayu-L-v2/web.html",
+     "mobile": "cards/duozhuayu/demos/duozhuayu-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 29946,
@@ -9813,12 +9862,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/e-ink-paper/demos/e-ink-paper/web.html"
+     "path": "cards/e-ink-paper/demos/e-ink-paper/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/e-ink-paper/demos/e-ink-paper/mobile.html"
+     "path": "cards/e-ink-paper/demos/e-ink-paper/mobile.html"
     }
    ],
    "one": "E-Ink 纸感（E-Ink / Paper）：把屏幕做回一张纸——没有反光、没有余晖，只有墨和留白。",
@@ -9913,8 +9962,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · e-ink-paper-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 E-Ink 纸感风格设计：米纸底 #F5F1E6、墨黑 #2B2620 文字，衬线正文 18px 行高 2.0；纸纹颗粒质感覆盖，切换用无余晖的翻页硬切（像电子墨水刷新）；荧光橘黄划线为唯一强调；无渐变无发光无彩色照片。把屏幕做回一张安静的纸。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · e-ink-paper-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 E-Ink 纸感风格设计：米纸底 #F5F1E6、墨黑 #2B2620 文字，衬线正文 18px 行高 2.0；纸纹颗粒质感覆盖，切换用无余晖的翻页硬切（像电子墨水刷新）；荧光橘黄划线为唯一强调；无渐变无发光无彩色照片。把屏幕做回一张安静的纸。\n",
-     "web": "atlas/cards/e-ink-paper/demos/e-ink-paper-L-v2/web.html",
-     "mobile": "atlas/cards/e-ink-paper/demos/e-ink-paper-L-v2/mobile.html",
+     "web": "cards/e-ink-paper/demos/e-ink-paper-L-v2/web.html",
+     "mobile": "cards/e-ink-paper/demos/e-ink-paper-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 28050,
@@ -10047,8 +10096,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · ecomm-promo-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】中国电商大促会场（双 11/618）视觉语法：节庆营销风，高密度高唤醒，氛围目标'抢'。【结构】头图大促 KV（主视觉+倒计时+利益点入口）→权益楼层→类目楼层×N（楼层头+坑位网格）→直播楼层→品牌墙的楼层流长页。【字体】特粗黑体标题+超大数字金属或渐变字效；卖点扁平细黑压色块；主立体副扁平。【颜色】红橙高饱和渐变底+金色利益点+白底商品图+黑价对比；平台品牌色为常量。【排版】一屏 6-12 坑位；爆炸贴/斜切标签满贴利益点；楼层头通栏条'左标题右更多'；三层分离。【质感】金属立体字（斜面浮雕+渐变映射，红金/亮金）；放射光、金色粒子、绸带渐变；舞台灯光逻辑。【动效】红包雨/金币掉落点击收集；倒计时翻牌吸顶；爆炸贴脉冲、按钮流光。【负面】禁极简性冷淡、暗色仪表盘、大留白、莫兰迪底、无利益点纯氛围；禁新拟物磨砂玻璃。【边界】只服务大促节点；不做品牌官网日常态、B2B 批发、内容社区、聊天红包弹层、游戏节日活动。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · ecomm-promo-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】中国电商大促会场（双 11/618）视觉语法：节庆营销风，高密度高唤醒，氛围目标'抢'。【结构】头图大促 KV（主视觉+倒计时+利益点入口）→权益楼层→类目楼层×N（楼层头+坑位网格）→直播楼层→品牌墙的楼层流长页。【字体】特粗黑体标题+超大数字金属或渐变字效；卖点扁平细黑压色块；主立体副扁平。【颜色】红橙高饱和渐变底+金色利益点+白底商品图+黑价对比；平台品牌色为常量。【排版】一屏 6-12 坑位；爆炸贴/斜切标签满贴利益点；楼层头通栏条'左标题右更多'；三层分离。【质感】金属立体字（斜面浮雕+渐变映射，红金/亮金）；放射光、金色粒子、绸带渐变；舞台灯光逻辑。【动效】红包雨/金币掉落点击收集；倒计时翻牌吸顶；爆炸贴脉冲、按钮流光。【负面】禁极简性冷淡、暗色仪表盘、大留白、莫兰迪底、无利益点纯氛围；禁新拟物磨砂玻璃。【边界】只服务大促节点；不做品牌官网日常态、B2B 批发、内容社区、聊天红包弹层、游戏节日活动。\n",
-     "web": "atlas/cards/ecomm-promo/demos/ecomm-promo-L-v2/web.html",
-     "mobile": "atlas/cards/ecomm-promo/demos/ecomm-promo-L-v2/mobile.html",
+     "web": "cards/ecomm-promo/demos/ecomm-promo-L-v2/web.html",
+     "mobile": "cards/ecomm-promo/demos/ecomm-promo-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 38015,
@@ -10117,12 +10166,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/editorial/demos/editorial/web.html"
+     "path": "cards/editorial/demos/editorial/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/editorial/demos/editorial/mobile.html"
+     "path": "cards/editorial/demos/editorial/mobile.html"
     }
    ],
    "one": "编辑排版风（Editorial）：像一本认真排过版的杂志——衬线大标题领着多栏正文走，连图注都有编号。",
@@ -10189,8 +10238,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · editorial-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用编辑排版风（Editorial）设计：杂志式版面——衬线大标题（Noto Serif SC / Playfair）、双栏正文、首字下沉、带编号图注与边栏引文；米纸底 #FBF9F4、墨褐字 #1A1712、朱红 #B3261E 只做批注强调；细规则线分区；正文 16-18px 行高 1.9 栏宽 30-40 字；整体像一本认真排版的杂志。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · editorial-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用编辑排版风（Editorial）设计：杂志式版面——衬线大标题（Noto Serif SC / Playfair）、双栏正文、首字下沉、带编号图注与边栏引文；米纸底 #FBF9F4、墨褐字 #1A1712、朱红 #B3261E 只做批注强调；细规则线分区；正文 16-18px 行高 1.9 栏宽 30-40 字；整体像一本认真排版的杂志。\n",
-     "web": "atlas/cards/editorial/demos/editorial-L-v2/web.html",
-     "mobile": "atlas/cards/editorial/demos/editorial-L-v2/mobile.html",
+     "web": "cards/editorial/demos/editorial-L-v2/web.html",
+     "mobile": "cards/editorial/demos/editorial-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25615,
@@ -10283,12 +10332,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/element-plus/demos/element-plus/web.html"
+     "path": "cards/element-plus/demos/element-plus/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/element-plus/demos/element-plus/mobile.html"
+     "path": "cards/element-plus/demos/element-plus/mobile.html"
     }
    ],
    "one": "把 Vue 生态的中后台做成了流水线——你只管拼表单和表格。",
@@ -10503,8 +10552,8 @@ window.DSW_DATA = {
      "prompt": "# Element Plus 设计体系（整理稿）\n\n> 从 Element Plus 官方文档与官方主题源码忠实整理；数值逐字引用。抓取日期：2026-10-25。\n\n## 概述\nElement Plus 是 Element UI 的 Vue 3 重制版（当前文档版本 2.14.6），面向中后台管理系统。官方设计原则四条：一致 Consistency（与现实生活一致、界面内一致）、反馈 Feedback（控制反馈、页面反馈）、效率 Efficiency（简化流程、清晰明确、帮助识别）、可控 Controllability（用户决策、结果可控）。\n来源：https://element-plus.org/zh-CN/guide/design.html\n\n## 色彩（亮色默认）\n主色与语义色（官方 $colors map）：white #ffffff、black #000000、primary #409eff、success #67c23a、warning #e6a23c、danger #f56c6c、error #f56c6c、info #909399。主色淡化阶由主色与白色按比例混合生成，官方注释给出 primary 示例：light-3 #79bbff、light-5 #a0cfff、light-7 #c6e2ff、light-8 #d9ecff、light-9 #ecf5ff；dark-2 与黑色混合。\n文字色：primary #303133、regular #606266、secondary #909399、placeholder #a8abb2、disabled #c0c4cc。\n描边色：base #dcdfe6、light #e4e7ed、lighter #ebeef5、extra-light #f2f6fc。\n填充色：base #f0f2f5、light #f5f7fa、lighter #fafafa、blank #ffffff。\n背景色：base #ffffff、page #f2f3f5、overlay #ffffff。\n来源：https://github.com/element-plus/element-plus/blob/dev/packages/theme-chalk/src/common/var.scss（官方主题页 https://element-plus.org/zh-CN/guide/theming.html 引用同一 map）\n\n## 暗色主题\n背景：page #0a0a0a、base #141414、overlay #1d1e1f（卡片暗色用 overlay）；文字基色 #f0f5ff，按透明度 95%/85%/65%/55%/40% 分级；描边以 #f5f8ff 调透明度再混底色；阴影加重。\n来源：https://github.com/element-plus/element-plus/blob/dev/packages/theme-chalk/src/dark/var.scss\n\n## 字体\n字体栈：'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif。字号：extra-large 20px、large 18px、medium 16px、base 14px、small 13px、extra-small 12px。\n来源：同上 common/var.scss\n\n## 圆角与描边\n圆角：base 4px、small 2px、round 20px、circle 100%；边框 1px solid。\n来源：同上 common/var.scss\n\n## 阴影\n默认档：0px 12px 32px 4px rgba(0, 0, 0, 0.04), 0px 8px 20px rgba(0, 0, 0, 0.08)；light 档：0px 0px 12px rgba(0, 0, 0, 0.12)；lighter 档：0px 0px 6px rgba(0, 0, 0, 0.12)。\n来源：同上 common/var.scss\n\n## 布局与密度\n顶栏：高 60px、左右内边距 20px；内容区：内边距 20px；页脚：高 60px。菜单项高 56px；表格行内边距 8px 0（默认档）、单元格左右 12px；下拉选项高 34px；控件尺寸：large 40px、default 32px、small 24px；断点：sm 768px、md 992px、lg 1200px、xl 1920px。\n来源：同上 common/var.scss\n\n## 动效\n过渡时长：默认 0.3s、fast 0.2s；缓动：ease-in-out-bezier cubic-bezier(0.645, 0.045, 0.355, 1)、fast-bezier cubic-bezier(0.23, 1, 0.32, 1)；内置过渡含 fade、md-fade（位移+透明度）、fade-linear 等。\n来源：同上 common/var.scss；https://element-plus.org/zh-CN/guide/transitions\n\n## 未获取\n插画/摄影/图像风格官方未规定；触控目标尺寸未规定（桌面体系）；弹窗遮罩透明度取 popup modal-opacity 0.5，其他遮罩档（0.8/0.7/0.5）见 overlay 色阶。",
      "prompt_source": "卡内 design.md（官方原文或忠实整理稿，抓取 2026-10-25）",
      "input_text": "# Element Plus 设计体系（整理稿）\n\n> 从 Element Plus 官方文档与官方主题源码忠实整理；数值逐字引用。抓取日期：2026-10-25。\n\n## 概述\nElement Plus 是 Element UI 的 Vue 3 重制版（当前文档版本 2.14.6），面向中后台管理系统。官方设计原则四条：一致 Consistency（与现实生活一致、界面内一致）、反馈 Feedback（控制反馈、页面反馈）、效率 Efficiency（简化流程、清晰明确、帮助识别）、可控 Controllability（用户决策、结果可控）。\n来源：https://element-plus.org/zh-CN/guide/design.html\n\n## 色彩（亮色默认）\n主色与语义色（官方 $colors map）：white #ffffff、black #000000、primary #409eff、success #67c23a、warning #e6a23c、danger #f56c6c、error #f56c6c、info #909399。主色淡化阶由主色与白色按比例混合生成，官方注释给出 primary 示例：light-3 #79bbff、light-5 #a0cfff、light-7 #c6e2ff、light-8 #d9ecff、light-9 #ecf5ff；dark-2 与黑色混合。\n文字色：primary #303133、regular #606266、secondary #909399、placeholder #a8abb2、disabled #c0c4cc。\n描边色：base #dcdfe6、light #e4e7ed、lighter #ebeef5、extra-light #f2f6fc。\n填充色：base #f0f2f5、light #f5f7fa、lighter #fafafa、blank #ffffff。\n背景色：base #ffffff、page #f2f3f5、overlay #ffffff。\n来源：https://github.com/element-plus/element-plus/blob/dev/packages/theme-chalk/src/common/var.scss（官方主题页 https://element-plus.org/zh-CN/guide/theming.html 引用同一 map）\n\n## 暗色主题\n背景：page #0a0a0a、base #141414、overlay #1d1e1f（卡片暗色用 overlay）；文字基色 #f0f5ff，按透明度 95%/85%/65%/55%/40% 分级；描边以 #f5f8ff 调透明度再混底色；阴影加重。\n来源：https://github.com/element-plus/element-plus/blob/dev/packages/theme-chalk/src/dark/var.scss\n\n## 字体\n字体栈：'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif。字号：extra-large 20px、large 18px、medium 16px、base 14px、small 13px、extra-small 12px。\n来源：同上 common/var.scss\n\n## 圆角与描边\n圆角：base 4px、small 2px、round 20px、circle 100%；边框 1px solid。\n来源：同上 common/var.scss\n\n## 阴影\n默认档：0px 12px 32px 4px rgba(0, 0, 0, 0.04), 0px 8px 20px rgba(0, 0, 0, 0.08)；light 档：0px 0px 12px rgba(0, 0, 0, 0.12)；lighter 档：0px 0px 6px rgba(0, 0, 0, 0.12)。\n来源：同上 common/var.scss\n\n## 布局与密度\n顶栏：高 60px、左右内边距 20px；内容区：内边距 20px；页脚：高 60px。菜单项高 56px；表格行内边距 8px 0（默认档）、单元格左右 12px；下拉选项高 34px；控件尺寸：large 40px、default 32px、small 24px；断点：sm 768px、md 992px、lg 1200px、xl 1920px。\n来源：同上 common/var.scss\n\n## 动效\n过渡时长：默认 0.3s、fast 0.2s；缓动：ease-in-out-bezier cubic-bezier(0.645, 0.045, 0.355, 1)、fast-bezier cubic-bezier(0.23, 1, 0.32, 1)；内置过渡含 fade、md-fade（位移+透明度）、fade-linear 等。\n来源：同上 common/var.scss；https://element-plus.org/zh-CN/guide/transitions\n\n## 未获取\n插画/摄影/图像风格官方未规定；触控目标尺寸未规定（桌面体系）；弹窗遮罩透明度取 popup modal-opacity 0.5，其他遮罩档（0.8/0.7/0.5）见 overlay 色阶。",
-     "web": "atlas/cards/element-plus/demos/element-plus-A-v2/web.html",
-     "mobile": "atlas/cards/element-plus/demos/element-plus-A-v2/mobile.html",
+     "web": "cards/element-plus/demos/element-plus-A-v2/web.html",
+     "mobile": "cards/element-plus/demos/element-plus-A-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25228,
@@ -10519,8 +10568,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\nVue 生态中后台组件体系 Element Plus 的默认气质：白底灰框、规整、工业、可预期。表单与表格是绝对主角，密度高但秩序井然；视觉焦点只落在主操作与状态上，页面零装饰——官方设计原则：一致、反馈、效率、可控。\n\n色彩\n白 #FFFFFF 容器底 + 页面灰 #F2F3F5 打底；主色 #409EFF 只给主按钮、链接、选中态；成功 #67C23A、警告 #E6A23C、危险 #F56C6C、信息 #909399 只表状态。文字四级灰：主 #303133、常规 #606266、次要 #909399、占位 #A8ABB2；描边 #DCDFE6。主色淡化阶只做选中底与悬停底。暗色主题：页面底近黑 #0A0A0A、面板 #141414。完整令牌表见设计系统文档。不要第二主色与大面积彩色装饰。\n\n字体\n系统字体栈（PingFang SC、Microsoft YaHei 等），不换字族；字号梯 20/18/16/14/13/12px，正文 14px、辅助 12-13px；标题靠加粗与字号区分。\n\n图形与图像\n组件自带的线性图标体系（Element Plus Icons 一套），不混用风格。官方不规定插画与摄影风格：页面不加装饰插画，需要图形时用极简线面图形。\n\n材质与光影\n浅灰分隔线 + 极浅阴影表达层级；弹层用官方轻投影档，静态页面几乎无投影；弹窗遮罩黑色 50%。不要重投影、渐变与玻璃拟态。\n\n布局与排版\n桌面优先：左侧导航 + 顶栏 + 内容区；列表页 = 筛选区 + 表格 + 分页三段式；左对齐、信息密度高；断点 768/992/1200/1920px。不要营销页构图与大字报标题。\n\n控件与容器\n控件高 32px（大 40 / 小 24），圆角基准 4px（小 2px，round 20px 留给显式药丸语义）；输入框 1px 描边、聚焦转主色；卡片 4px 圆角、浅描边。语义色只出现在状态件上。不要超过一个主色，不要异形大圆角与拟物控件。\n\n动效与反馈\n默认过渡 0.3s、快速 0.2s；缓动用官方两条贝塞尔曲线；下拉与弹层 fade+位移进出场；反馈即时（悬停/按压变色）。不要花哨转场与弹性过冲。\n\n限定与排除\n适合中后台、B 端 SaaS、数据表格类产品；不适合品牌官网、营销落地页。表格与复杂表单必须桌面；不要整页深色（除非显式启用官方暗色变量）。不限定业务信息架构与导航层级。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿，2026-10-25 审读通过）",
      "input_text": "整体风格\nVue 生态中后台组件体系 Element Plus 的默认气质：白底灰框、规整、工业、可预期。表单与表格是绝对主角，密度高但秩序井然；视觉焦点只落在主操作与状态上，页面零装饰——官方设计原则：一致、反馈、效率、可控。\n\n色彩\n白 #FFFFFF 容器底 + 页面灰 #F2F3F5 打底；主色 #409EFF 只给主按钮、链接、选中态；成功 #67C23A、警告 #E6A23C、危险 #F56C6C、信息 #909399 只表状态。文字四级灰：主 #303133、常规 #606266、次要 #909399、占位 #A8ABB2；描边 #DCDFE6。主色淡化阶只做选中底与悬停底。暗色主题：页面底近黑 #0A0A0A、面板 #141414。完整令牌表见设计系统文档。不要第二主色与大面积彩色装饰。\n\n字体\n系统字体栈（PingFang SC、Microsoft YaHei 等），不换字族；字号梯 20/18/16/14/13/12px，正文 14px、辅助 12-13px；标题靠加粗与字号区分。\n\n图形与图像\n组件自带的线性图标体系（Element Plus Icons 一套），不混用风格。官方不规定插画与摄影风格：页面不加装饰插画，需要图形时用极简线面图形。\n\n材质与光影\n浅灰分隔线 + 极浅阴影表达层级；弹层用官方轻投影档，静态页面几乎无投影；弹窗遮罩黑色 50%。不要重投影、渐变与玻璃拟态。\n\n布局与排版\n桌面优先：左侧导航 + 顶栏 + 内容区；列表页 = 筛选区 + 表格 + 分页三段式；左对齐、信息密度高；断点 768/992/1200/1920px。不要营销页构图与大字报标题。\n\n控件与容器\n控件高 32px（大 40 / 小 24），圆角基准 4px（小 2px，round 20px 留给显式药丸语义）；输入框 1px 描边、聚焦转主色；卡片 4px 圆角、浅描边。语义色只出现在状态件上。不要超过一个主色，不要异形大圆角与拟物控件。\n\n动效与反馈\n默认过渡 0.3s、快速 0.2s；缓动用官方两条贝塞尔曲线；下拉与弹层 fade+位移进出场；反馈即时（悬停/按压变色）。不要花哨转场与弹性过冲。\n\n限定与排除\n适合中后台、B 端 SaaS、数据表格类产品；不适合品牌官网、营销落地页。表格与复杂表单必须桌面；不要整页深色（除非显式启用官方暗色变量）。不限定业务信息架构与导航层级。",
-     "web": "atlas/cards/element-plus/demos/element-plus-B-v2/web.html",
-     "mobile": "atlas/cards/element-plus/demos/element-plus-B-v2/mobile.html",
+     "web": "cards/element-plus/demos/element-plus-B-v2/web.html",
+     "mobile": "cards/element-plus/demos/element-plus-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32780,
@@ -10535,8 +10584,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · element-plus-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Element Plus 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 性质：以下为该框架/产品官方发布给 AI 代理的「项目级约束提示词」（工程规范向），非风格描述文档；能否直接用于风格生成见主会话评估。\n> 官方唯一 AI 材料 = 主仓库 AGENTS.md（GitHub contents API 实证，无 CLAUDE.md / copilot-instructions）。\n\n\n========================================================================\n[0] element-plus/element-plus 官方 AGENTS.md（coding agent 仓库指南）\nsource: https://github.com/element-plus/element-plus/blob/dev/AGENTS.md\n========================================================================\n\n# AGENTS.md\n\nGuidance for coding agents working in this repository.\n\n## Project Overview\n\nElement Plus is a Vue 3 UI component library written in TypeScript. This repo is a pnpm workspace monorepo.\n\n## Repository Map\n\n- `packages/components`: individual Element Plus components.\n  - Component source usually lives in `src/`.\n  - Tests live in `__tests__/`.\n  - Style entry files live in `style/`.\n- `packages/theme-chalk`: component SCSS and theme output.\n- `packages/hooks`, `packages/utils`, `packages/constants`, `packages/directives`, `packages/locale`: shared runtime packages.\n- `packages/element-plus`: package entry and bundle surface.\n- `docs`: VitePress documentation site.\n- `play`: local playground used for manual component testing.\n- `internal`: build, metadata, lint, and workspace tooling.\n- `dist`: generated output. Do not edit generated files by hand unless the task explicitly requires it.\n\n## Common Commands\n\n- Install dependencies: `pnpm install`\n- Start playground: `pnpm dev`\n- Start docs site: `pnpm docs:dev`\n- Run all tests: `pnpm test`\n- Run a focused test file: `pnpm test packages/components/<component>/__tests__/<file>.test.tsx`\n- Run lint: `pnpm lint`\n- Fix lint issues: `pnpm lint:fix`\n- Run type checks: `pnpm typecheck`\n- Build package output: `pnpm build`\n- Build theme only: `pnpm build:theme`\n- Build docs: `pnpm docs:build`\n- Format repo: `pnpm format`\n\n## Development Notes\n\n- Prefer existing component patterns over new abstractions. Look at nearby components before changing structure.\n- Keep changes scoped to the requested behavior. Avoid unrelated refactors and formatting churn.\n- For component changes, check whether related props, emitted events, exposed types, styles, tests, and docs need updates.\n- Use the workspace packages and existing aliases such as `@element-plus/*` instead of introducing new local paths casually.\n- Avoid adding dependencies unless the task clearly needs them and the existing toolchain cannot cover it.\n- Use `play/src/App.vue` for quick manual repros, but keep playground-only edits out of final changes unless requested.\n\n## Tests\n\n- Tests use Vitest and Vue Test Utils.\n- Put component tests under `packages/components/<component>/__tests__/`.\n- Prefer focused regression tests for bug fixes.\n- Update snapshots only when the rendered output change is intentional.\n- When touching shared utilities, hooks, or cross-component behavior, run the relevant focused tests plus a broader check when practical.\n\n## Documentation And API\n\n- Public API changes should include matching docs updates under `docs`.\n- When documenting a new API, always add a version tag using the existing docs style, unless the user explicitly asks otherwise. Fetch the latest Element Plus version from the newest GitHub Release tag, strip any leading `v`, then calculate the version tag from that version: increment the patch version for non-breaking changes; increment the minor version and reset the patch version to zero for breaking changes. For example, from `2.10.0`, use `2.10.1` for a non-breaking change and `2.11.0` for a breaking change.\n- Keep prop, event, slot, and expose typings in sync with implementation behavior.\n- Locale-facing text should go through the existing locale package patterns.\n\n## Git And Review Hygiene\n\n- Do not commit, push, or open pull requests unless explicitly asked.\n- Do not revert user changes or unrelated work in the tree.\n- If a commit is requested, use the existing conventional commit flow; `pnpm cz` is available.\n- Before committing, ensure formatting, lint, typecheck, and test all pass.\n- Before finishing, report the commands you ran and any checks you could not run.\n",
      "prompt_source": "官方 AI 材料汇编（lineD-inputs 输入文件，含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · element-plus-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Element Plus 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 性质：以下为该框架/产品官方发布给 AI 代理的「项目级约束提示词」（工程规范向），非风格描述文档；能否直接用于风格生成见主会话评估。\n> 官方唯一 AI 材料 = 主仓库 AGENTS.md（GitHub contents API 实证，无 CLAUDE.md / copilot-instructions）。\n\n\n========================================================================\n[0] element-plus/element-plus 官方 AGENTS.md（coding agent 仓库指南）\nsource: https://github.com/element-plus/element-plus/blob/dev/AGENTS.md\n========================================================================\n\n# AGENTS.md\n\nGuidance for coding agents working in this repository.\n\n## Project Overview\n\nElement Plus is a Vue 3 UI component library written in TypeScript. This repo is a pnpm workspace monorepo.\n\n## Repository Map\n\n- `packages/components`: individual Element Plus components.\n  - Component source usually lives in `src/`.\n  - Tests live in `__tests__/`.\n  - Style entry files live in `style/`.\n- `packages/theme-chalk`: component SCSS and theme output.\n- `packages/hooks`, `packages/utils`, `packages/constants`, `packages/directives`, `packages/locale`: shared runtime packages.\n- `packages/element-plus`: package entry and bundle surface.\n- `docs`: VitePress documentation site.\n- `play`: local playground used for manual component testing.\n- `internal`: build, metadata, lint, and workspace tooling.\n- `dist`: generated output. Do not edit generated files by hand unless the task explicitly requires it.\n\n## Common Commands\n\n- Install dependencies: `pnpm install`\n- Start playground: `pnpm dev`\n- Start docs site: `pnpm docs:dev`\n- Run all tests: `pnpm test`\n- Run a focused test file: `pnpm test packages/components/<component>/__tests__/<file>.test.tsx`\n- Run lint: `pnpm lint`\n- Fix lint issues: `pnpm lint:fix`\n- Run type checks: `pnpm typecheck`\n- Build package output: `pnpm build`\n- Build theme only: `pnpm build:theme`\n- Build docs: `pnpm docs:build`\n- Format repo: `pnpm format`\n\n## Development Notes\n\n- Prefer existing component patterns over new abstractions. Look at nearby components before changing structure.\n- Keep changes scoped to the requested behavior. Avoid unrelated refactors and formatting churn.\n- For component changes, check whether related props, emitted events, exposed types, styles, tests, and docs need updates.\n- Use the workspace packages and existing aliases such as `@element-plus/*` instead of introducing new local paths casually.\n- Avoid adding dependencies unless the task clearly needs them and the existing toolchain cannot cover it.\n- Use `play/src/App.vue` for quick manual repros, but keep playground-only edits out of final changes unless requested.\n\n## Tests\n\n- Tests use Vitest and Vue Test Utils.\n- Put component tests under `packages/components/<component>/__tests__/`.\n- Prefer focused regression tests for bug fixes.\n- Update snapshots only when the rendered output change is intentional.\n- When touching shared utilities, hooks, or cross-component behavior, run the relevant focused tests plus a broader check when practical.\n\n## Documentation And API\n\n- Public API changes should include matching docs updates under `docs`.\n- When documenting a new API, always add a version tag using the existing docs style, unless the user explicitly asks otherwise. Fetch the latest Element Plus version from the newest GitHub Release tag, strip any leading `v`, then calculate the version tag from that version: increment the patch version for non-breaking changes; increment the minor version and reset the patch version to zero for breaking changes. For example, from `2.10.0`, use `2.10.1` for a non-breaking change and `2.11.0` for a breaking change.\n- Keep prop, event, slot, and expose typings in sync with implementation behavior.\n- Locale-facing text should go through the existing locale package patterns.\n\n## Git And Review Hygiene\n\n- Do not commit, push, or open pull requests unless explicitly asked.\n- Do not revert user changes or unrelated work in the tree.\n- If a commit is requested, use the existing conventional commit flow; `pnpm cz` is available.\n- Before committing, ensure formatting, lint, typecheck, and test all pass.\n- Before finishing, report the commands you ran and any checks you could not run.\n",
-     "web": "atlas/cards/element-plus/demos/element-plus-C-v2/web.html",
-     "mobile": "atlas/cards/element-plus/demos/element-plus-C-v2/mobile.html",
+     "web": "cards/element-plus/demos/element-plus-C-v2/web.html",
+     "mobile": "cards/element-plus/demos/element-plus-C-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 21806,
@@ -10551,8 +10600,8 @@ window.DSW_DATA = {
      "prompt": "【定位】用 Element Plus 风格设计：Vue 生态中后台的默认脸——规整、工业、可预期，像一辆永远准点的班车。\n【结构】左侧导航 + 顶栏 + 内容卡片区；表单栅格分栏，列表页=筛选区+表格+分页三段式。\n【字体】Helvetica Neue / PingFang SC 系统栈，正文 14px，标题 20px 加粗，辅助 12px。\n【颜色】白底 #FFFFFF、底灰 #F5F7FA、主蓝 #409EFF 只给主按钮与链接、语义色 #67C23A/#E6A23C/#F56C6C 仅表状态、主文字 #303133。\n【排版】左对齐、4px 圆角、8px 间距刻度；辅助文字 12px 灰。\n【质感】浅灰分隔线、极浅阴影（0 1px 2px）；组件自带质感，页面零装饰。\n【动效】0.2-0.3s 缓入缓出，下拉 fade+scale；不要花哨转场。\n【边界】适合中后台、B 端 SaaS、数据表格类产品；不适合品牌官网与营销页。桌面优先体系：移动端仅响应式降级、非最佳舞台，表格与复杂表单必须桌面。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "【定位】用 Element Plus 风格设计：Vue 生态中后台的默认脸——规整、工业、可预期，像一辆永远准点的班车。\n【结构】左侧导航 + 顶栏 + 内容卡片区；表单栅格分栏，列表页=筛选区+表格+分页三段式。\n【字体】Helvetica Neue / PingFang SC 系统栈，正文 14px，标题 20px 加粗，辅助 12px。\n【颜色】白底 #FFFFFF、底灰 #F5F7FA、主蓝 #409EFF 只给主按钮与链接、语义色 #67C23A/#E6A23C/#F56C6C 仅表状态、主文字 #303133。\n【排版】左对齐、4px 圆角、8px 间距刻度；辅助文字 12px 灰。\n【质感】浅灰分隔线、极浅阴影（0 1px 2px）；组件自带质感，页面零装饰。\n【动效】0.2-0.3s 缓入缓出，下拉 fade+scale；不要花哨转场。\n【边界】适合中后台、B 端 SaaS、数据表格类产品；不适合品牌官网与营销页。桌面优先体系：移动端仅响应式降级、非最佳舞台，表格与复杂表单必须桌面。",
-     "web": "atlas/cards/element-plus/demos/element-plus/web.html",
-     "mobile": "atlas/cards/element-plus/demos/element-plus/mobile.html",
+     "web": "cards/element-plus/demos/element-plus/web.html",
+     "mobile": "cards/element-plus/demos/element-plus/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -10625,12 +10674,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/esports-hud/demos/esports-hud/web.html"
+     "path": "cards/esports-hud/demos/esports-hud/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/esports-hud/demos/esports-hud/mobile.html"
+     "path": "cards/esports-hud/demos/esports-hud/mobile.html"
     }
    ],
    "one": "电竞 HUD（Esports HUD）：斜切面板加爆闪击杀特效——为 240Hz 眼睛设计的界面。",
@@ -10702,8 +10751,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · esports-hud-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用电竞 HUD 风格设计：赛场黑蓝底 #0F1118，斜切面板（-12°）用对抗双色——战队红 #FF4655 与对抗绿 #18E299 分属两队；四角信息区（血条/小地图/技能六边形格/计分卡），中央击杀反馈白色特粗全大写爆闪+震屏；数字超大等宽，全部动效毫秒级。为 240Hz 的眼睛设计。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · esports-hud-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用电竞 HUD 风格设计：赛场黑蓝底 #0F1118，斜切面板（-12°）用对抗双色——战队红 #FF4655 与对抗绿 #18E299 分属两队；四角信息区（血条/小地图/技能六边形格/计分卡），中央击杀反馈白色特粗全大写爆闪+震屏；数字超大等宽，全部动效毫秒级。为 240Hz 的眼睛设计。\n",
-     "web": "atlas/cards/esports-hud/demos/esports-hud-L-v2/web.html",
-     "mobile": "atlas/cards/esports-hud/demos/esports-hud-L-v2/mobile.html",
+     "web": "cards/esports-hud/demos/esports-hud-L-v2/web.html",
+     "mobile": "cards/esports-hud/demos/esports-hud-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25649,
@@ -10772,12 +10821,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/exaggerated-minimalism/demos/exaggerated-minimalism/web.html"
+     "path": "cards/exaggerated-minimalism/demos/exaggerated-minimalism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/exaggerated-minimalism/demos/exaggerated-minimalism/mobile.html"
+     "path": "cards/exaggerated-minimalism/demos/exaggerated-minimalism/mobile.html"
     }
    ],
    "one": "夸张极简（Exaggerated Minimalism）：极简主义喝了浓缩咖啡——元素更少，字更大，气势更凶。",
@@ -10866,8 +10915,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · exaggerated-minimalism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用夸张极简（Exaggerated Minimalism）风格设计：一屏只传达一个信息，标题字号 clamp(3rem,10vw,12rem)、字重 900、字距收紧；米白底 #F4F2ED 黑字，至多一处红点缀；导航极小化；大量奢侈留白；无卡片无阴影无渐变。安静，但有压迫感。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · exaggerated-minimalism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用夸张极简（Exaggerated Minimalism）风格设计：一屏只传达一个信息，标题字号 clamp(3rem,10vw,12rem)、字重 900、字距收紧；米白底 #F4F2ED 黑字，至多一处红点缀；导航极小化；大量奢侈留白；无卡片无阴影无渐变。安静，但有压迫感。\n",
-     "web": "atlas/cards/exaggerated-minimalism/demos/exaggerated-minimalism-L-v2/web.html",
-     "mobile": "atlas/cards/exaggerated-minimalism/demos/exaggerated-minimalism-L-v2/mobile.html",
+     "web": "cards/exaggerated-minimalism/demos/exaggerated-minimalism-L-v2/web.html",
+     "mobile": "cards/exaggerated-minimalism/demos/exaggerated-minimalism-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 10710,
@@ -10933,12 +10982,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/figma-style/demos/figma-style/web.html"
+     "path": "cards/figma-style/demos/figma-style/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/figma-style/demos/figma-style/mobile.html"
+     "path": "cards/figma-style/demos/figma-style/mobile.html"
     }
    ],
    "one": "Figma 风：暗画布上亮色选中框——设计工具终于长得像设计过的。",
@@ -11011,8 +11060,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · figma-style-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Figma 风格设计：暗灰画布 #1E1E1E 上五彩几何 logo 件（红橙紫蓝绿），亮色选中框带四角锚点，等宽坐标小字，三栏工具布局；无限缩放丝滑与协作光标。设计工具终于长得像设计过的。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · figma-style-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Figma 风格设计：暗灰画布 #1E1E1E 上五彩几何 logo 件（红橙紫蓝绿），亮色选中框带四角锚点，等宽坐标小字，三栏工具布局；无限缩放丝滑与协作光标。设计工具终于长得像设计过的。\n",
-     "web": "atlas/cards/figma-style/demos/figma-style-L-v2/web.html",
-     "mobile": "atlas/cards/figma-style/demos/figma-style-L-v2/mobile.html",
+     "web": "cards/figma-style/demos/figma-style-L-v2/web.html",
+     "mobile": "cards/figma-style/demos/figma-style-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 28906,
@@ -11080,12 +11129,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/flat-2x/demos/flat-2x/web.html"
+     "path": "cards/flat-2x/demos/flat-2x/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/flat-2x/demos/flat-2x/mobile.html"
+     "path": "cards/flat-2x/demos/flat-2x/mobile.html"
     }
    ],
    "one": "扁平 2.0（Flat 2.0）：还是扁平，但允许一点点影子和渐变——为了让你知道这是能按的。",
@@ -11135,6 +11184,16 @@ window.DSW_DATA = {
      "title": "Flat Design 2.0 Examples（原文）",
      "url": "http://designmodo.com/flat-design-2-examples/",
      "type": "article"
+    },
+    {
+     "title": "DesignModo《Design Trend: Long Shadows》：45 度平涂长阴影配方",
+     "url": "https://designmodo.com/long-shadows-design/",
+     "type": "article"
+    },
+    {
+     "title": "Material 官方 Elevation and Shadows：层级与阴影规范",
+     "url": "https://m2.material.io/design/environment/elevation-and-shadows.html",
+     "type": "official"
     }
    ],
    "heat_why": "当代 Web 默认面孔：卡片+柔影+微渐变是 Google/Microsoft 与各 SaaS 现行规范的公共部分。",
@@ -11148,8 +11207,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · flat-2x-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用扁平 2.0 风格设计：以扁平几何色块为主体，允许克制的修饰——元素带 45° 长阴影、按钮带同色系微渐变与按压反馈；主色陶橘 #E8734A 配杏黄 #F7B267；圆角 2-6px；Roboto/思源黑体；动效为下浮与波纹。扁平的清爽加上一点点体积感。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · flat-2x-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用扁平 2.0 风格设计：以扁平几何色块为主体，允许克制的修饰——元素带 45° 长阴影、按钮带同色系微渐变与按压反馈；主色陶橘 #E8734A 配杏黄 #F7B267；圆角 2-6px；Roboto/思源黑体；动效为下浮与波纹。扁平的清爽加上一点点体积感。\n",
-     "web": "atlas/cards/flat-2x/demos/flat-2x-L-v2/web.html",
-     "mobile": "atlas/cards/flat-2x/demos/flat-2x-L-v2/mobile.html",
+     "web": "cards/flat-2x/demos/flat-2x-L-v2/web.html",
+     "mobile": "cards/flat-2x/demos/flat-2x-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 33367,
@@ -11219,12 +11278,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/flat-design/demos/flat-design/web.html"
+     "path": "cards/flat-design/demos/flat-design/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/flat-design/demos/flat-design/mobile.html"
+     "path": "cards/flat-design/demos/flat-design/mobile.html"
     }
    ],
    "one": "扁平设计（Flat Design）：把所有高光阴影擦掉——界面不再假装自己是桌子上的物件。",
@@ -11284,6 +11343,11 @@ window.DSW_DATA = {
      "title": "Flat Illustration Style: What It Is and When to Use It",
      "url": "https://pixels.market/blog/flat-illustration-style",
      "type": "article"
+    },
+    {
+     "title": "微软 2012 官方 Metro 指南：内容先于铬、去渐变去纹理",
+     "url": "https://learn.microsoft.com/en-us/previous-versions/windows/hh974584(v=win.10)",
+     "type": "official"
     }
    ],
    "resources": [
@@ -11317,8 +11381,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · flat-design-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用扁平设计（Flat Design）风格设计：纯色几何形状拼装界面，完全去掉渐变、阴影、高光和纹理；4-6 个高饱和主色（湖蓝 #2FA3C7、明黄 #FFD54F 配白底）；简洁几何图标，Roboto/思源黑体；动效仅快速淡入与颜色过渡。干净、直接，像剪纸拼贴。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · flat-design-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用扁平设计（Flat Design）风格设计：纯色几何形状拼装界面，完全去掉渐变、阴影、高光和纹理；4-6 个高饱和主色（湖蓝 #2FA3C7、明黄 #FFD54F 配白底）；简洁几何图标，Roboto/思源黑体；动效仅快速淡入与颜色过渡。干净、直接，像剪纸拼贴。\n",
-     "web": "atlas/cards/flat-design/demos/flat-design-L-v2/web.html",
-     "mobile": "atlas/cards/flat-design/demos/flat-design-L-v2/mobile.html",
+     "web": "cards/flat-design/demos/flat-design-L-v2/web.html",
+     "mobile": "cards/flat-design/demos/flat-design-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25688,
@@ -11381,12 +11445,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/fluent/demos/fluent/web.html"
+     "path": "cards/fluent/demos/fluent/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/fluent/demos/fluent/mobile.html"
+     "path": "cards/fluent/demos/fluent/mobile.html"
     }
    ],
    "one": "Fluent：光、深度、动、材质、缩放五要素——Windows 11 的现代玻璃魂。",
@@ -11775,8 +11839,8 @@ window.DSW_DATA = {
      "prompt": "# Fluent Design（Windows 11 应用形态）设计要点（整理稿）\n\n> 从 Microsoft Learn 官方设计文档与 WinUI 官方主题资源文件忠实整理；数值逐字引用。抓取日期：2026-10-25。fluent2.microsoft.design 品牌站正文无法完整抓取，本稿以 learn.microsoft.com 为准。\n\n## 概述\nFluent Design 是微软应用于 Windows 应用的设计语言。官方运动五原则：Connected（动作元素跨状态连续）、Consistent（同入口同方式调出与收起）、Responsive（响应不同输入）、Delightful（短暂有目的的愉悦）、Resourceful（优先复用系统控件动画）。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/motion\n\n## 色彩\n亮暗双主题；强调色（accent）来自用户 Windows 个性化设置，运行时经 SystemAccentColor 资源取得，控件强调填充用 SystemAccentColorLight2 变体，官方无固定默认色值。层级用半透明图层与描边：暗色下卡片底 CardBackgroundFillColorDefault #0DFFFFFF（约 5% 白）、卡片描边 #19000000（实底 #1C1C1C）、分隔线 #15FFFFFF（约 8% 白）、控件描边 #12FFFFFF（约 7% 白）、图层叠加 LayerFillColorDefault #4C3A3A3A（30% #3A3A3A）；中性底阶梯：SolidBackgroundFillColorBase #202020、Secondary #1C1C1C、Tertiary #282828、Quaternary #2C2C2C、Quinary #333333、BaseAlt #0A0A0A。文字：暗色主 #FFFFFF、次 #C5FFFFFF（77%）、亮色主 #E4000000（90% 黑）。Smoke 遮罩 #4D000000（30% 黑）。语义色（暗色）：SystemFillColorSuccess #6CCB5F、Caution #FCE100、Critical #FF99A4。焦点描边：暗色外 #FFFFFF 内 #B3000000。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/color；https://learn.microsoft.com/en-us/windows/apps/develop/platform/xaml/xaml-theme-resources；https://github.com/microsoft/microsoft-ui-xaml/blob/main/controls/dev/CommonStyles/Common_themeresources_any.xaml\n\n## 字体\n系统字体 Segoe UI Variable（可变字重 Thin 100 - Bold 700；光学字号轴自动 8-36pt）。Windows 11 排版属性：字重 Regular 400（正文）+ Semibold 600（标题）；最小 14px Semibold / 12px Regular；句首大写；左对齐为主。字号梯（px/行高，epx）：Caption 12/16、Body 14/20、Body Strong 14/20（600）、Body Large 18/24、Body Large Strong 18/24（600）、Subtitle 20/28、Title 28/36、Title Large 40/52、Display 68/92。Bold 与斜体不在字阶内（强调用 Semibold）；正文每行 50-60 字符；截断用省略号+裁剪策略。非拉丁语言映射：简中 Microsoft YaHei UI、日文 Yu Gothic UI、韩文 Malgun Gothic 等。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography\n\n## 材质\nAcrylic：半透明磨砂，仅用于临时、轻消散表面（flyout、右键菜单），亮暗自适应；Mica：Windows 11 新增不透明材质，微妙汲取用户桌面背景色，用于应用基底，自带活动/非活动窗口焦点态；Smoke：半透明黑，压暗模态底层内容，亮暗模式下均为半透明黑。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials\n\n## 几何（圆角）\n三档：8px——顶层容器（应用窗口、flyout、对话框）；4px——页内元素（Button、CheckBox、ComboBox、TextBox、ListView 等）与条形件（ProgressBar、ScrollBar、Slider）；0px——相互接触的直边（如 SplitButton 两半）、flyout 与唤起控件相连一侧、窗口贴靠/最大化时。全局资源：ControlCornerRadius 默认 4px、OverlayCornerRadius 默认 8px。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/geometry\n\n## 动效\n动画属性表：Direct Entrance cubic-bezier(0,0,0,1) 167/250/333ms（位置/缩放/旋转）；Existing Elements（点对点）cubic-bezier(0.55,0.55,0,1) 167/250/333ms；Direct Exit cubic-bezier(0,0,0,1) 167ms（必须与淡出组合）；Gentle Exit cubic-bezier(1,0,1,1) 167ms；Bare Minimum（淡入淡出）linear 83ms；Strong Entrance（弹性入场三关键帧）cubic-bezier(0.85,0,0,1) 167ms → cubic-bezier(0.85,0,0.75,1) 167ms → cubic-bezier(0.85,0,0,1) 333ms。推荐控件化动效：页面转场（page transitions）、连接动画（connected animation）、动画图标（animated icon，Lottie）。WinUI 控件动画资源：ControlFastAnimationDuration 167ms、ControlNormalAnimationDuration 250ms、ControlFasterAnimationDuration 83ms。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/motion；Common_themeresources_any.xaml\n\n## 控件基调\n强调色节制使用于交互指示；常态控件近乎融入底色，靠细微填充/描边变化表达悬停按压（ControlFillColorDefault 暗色 #0FFFFFFF 约 6% 白、Secondary #15FFFFFF 约 8%）；焦点为双色描边；内容层级靠图层与描边而非重阴影。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/color；Common_themeresources_any.xaml\n\n## 未获取\nFluent 2 品牌站（fluent2.microsoft.design）的 spacing/触控/色彩档位数值未能抓取；reveal 高光参数官方设计页未给数值；Mica/Acrylic 的 tint 不透明度细节未获取——均不作要求。",
      "prompt_source": "卡内 design.md（官方原文或忠实整理稿，抓取 2026-10-25）",
      "input_text": "# Fluent Design（Windows 11 应用形态）设计要点（整理稿）\n\n> 从 Microsoft Learn 官方设计文档与 WinUI 官方主题资源文件忠实整理；数值逐字引用。抓取日期：2026-10-25。fluent2.microsoft.design 品牌站正文无法完整抓取，本稿以 learn.microsoft.com 为准。\n\n## 概述\nFluent Design 是微软应用于 Windows 应用的设计语言。官方运动五原则：Connected（动作元素跨状态连续）、Consistent（同入口同方式调出与收起）、Responsive（响应不同输入）、Delightful（短暂有目的的愉悦）、Resourceful（优先复用系统控件动画）。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/motion\n\n## 色彩\n亮暗双主题；强调色（accent）来自用户 Windows 个性化设置，运行时经 SystemAccentColor 资源取得，控件强调填充用 SystemAccentColorLight2 变体，官方无固定默认色值。层级用半透明图层与描边：暗色下卡片底 CardBackgroundFillColorDefault #0DFFFFFF（约 5% 白）、卡片描边 #19000000（实底 #1C1C1C）、分隔线 #15FFFFFF（约 8% 白）、控件描边 #12FFFFFF（约 7% 白）、图层叠加 LayerFillColorDefault #4C3A3A3A（30% #3A3A3A）；中性底阶梯：SolidBackgroundFillColorBase #202020、Secondary #1C1C1C、Tertiary #282828、Quaternary #2C2C2C、Quinary #333333、BaseAlt #0A0A0A。文字：暗色主 #FFFFFF、次 #C5FFFFFF（77%）、亮色主 #E4000000（90% 黑）。Smoke 遮罩 #4D000000（30% 黑）。语义色（暗色）：SystemFillColorSuccess #6CCB5F、Caution #FCE100、Critical #FF99A4。焦点描边：暗色外 #FFFFFF 内 #B3000000。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/color；https://learn.microsoft.com/en-us/windows/apps/develop/platform/xaml/xaml-theme-resources；https://github.com/microsoft/microsoft-ui-xaml/blob/main/controls/dev/CommonStyles/Common_themeresources_any.xaml\n\n## 字体\n系统字体 Segoe UI Variable（可变字重 Thin 100 - Bold 700；光学字号轴自动 8-36pt）。Windows 11 排版属性：字重 Regular 400（正文）+ Semibold 600（标题）；最小 14px Semibold / 12px Regular；句首大写；左对齐为主。字号梯（px/行高，epx）：Caption 12/16、Body 14/20、Body Strong 14/20（600）、Body Large 18/24、Body Large Strong 18/24（600）、Subtitle 20/28、Title 28/36、Title Large 40/52、Display 68/92。Bold 与斜体不在字阶内（强调用 Semibold）；正文每行 50-60 字符；截断用省略号+裁剪策略。非拉丁语言映射：简中 Microsoft YaHei UI、日文 Yu Gothic UI、韩文 Malgun Gothic 等。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography\n\n## 材质\nAcrylic：半透明磨砂，仅用于临时、轻消散表面（flyout、右键菜单），亮暗自适应；Mica：Windows 11 新增不透明材质，微妙汲取用户桌面背景色，用于应用基底，自带活动/非活动窗口焦点态；Smoke：半透明黑，压暗模态底层内容，亮暗模式下均为半透明黑。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials\n\n## 几何（圆角）\n三档：8px——顶层容器（应用窗口、flyout、对话框）；4px——页内元素（Button、CheckBox、ComboBox、TextBox、ListView 等）与条形件（ProgressBar、ScrollBar、Slider）；0px——相互接触的直边（如 SplitButton 两半）、flyout 与唤起控件相连一侧、窗口贴靠/最大化时。全局资源：ControlCornerRadius 默认 4px、OverlayCornerRadius 默认 8px。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/geometry\n\n## 动效\n动画属性表：Direct Entrance cubic-bezier(0,0,0,1) 167/250/333ms（位置/缩放/旋转）；Existing Elements（点对点）cubic-bezier(0.55,0.55,0,1) 167/250/333ms；Direct Exit cubic-bezier(0,0,0,1) 167ms（必须与淡出组合）；Gentle Exit cubic-bezier(1,0,1,1) 167ms；Bare Minimum（淡入淡出）linear 83ms；Strong Entrance（弹性入场三关键帧）cubic-bezier(0.85,0,0,1) 167ms → cubic-bezier(0.85,0,0.75,1) 167ms → cubic-bezier(0.85,0,0,1) 333ms。推荐控件化动效：页面转场（page transitions）、连接动画（connected animation）、动画图标（animated icon，Lottie）。WinUI 控件动画资源：ControlFastAnimationDuration 167ms、ControlNormalAnimationDuration 250ms、ControlFasterAnimationDuration 83ms。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/motion；Common_themeresources_any.xaml\n\n## 控件基调\n强调色节制使用于交互指示；常态控件近乎融入底色，靠细微填充/描边变化表达悬停按压（ControlFillColorDefault 暗色 #0FFFFFFF 约 6% 白、Secondary #15FFFFFF 约 8%）；焦点为双色描边；内容层级靠图层与描边而非重阴影。\n来源：https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/color；Common_themeresources_any.xaml\n\n## 未获取\nFluent 2 品牌站（fluent2.microsoft.design）的 spacing/触控/色彩档位数值未能抓取；reveal 高光参数官方设计页未给数值；Mica/Acrylic 的 tint 不透明度细节未获取——均不作要求。",
-     "web": "atlas/cards/fluent/demos/fluent-A-v2/web.html",
-     "mobile": "atlas/cards/fluent/demos/fluent-A-v2/mobile.html",
+     "web": "cards/fluent/demos/fluent-A-v2/web.html",
+     "mobile": "cards/fluent/demos/fluent-A-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 48761,
@@ -11791,8 +11855,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n微软 Fluent Design（Windows 11 形态）：安静的界面底色 + 精致材质。窗口与浮层是分层体系——Mica 基材微透桌面色调，Acrylic 只给临时浮层；圆角柔和、描边极细、强调色克制点缀交互。沉稳、专业、现代。\n\n色彩\n亮暗双主题是一等公民；中性底成阶梯（暗色：窗口底 #202020、更浅面层 #282828/#2C2C2C/#333333，文字主白、次 77% 白）。层级靠半透明图层与描边而非阴影：卡片底约 5% 白叠加、描边约 10% 黑、分隔线约 8% 白（亮色反向）。强调色来自用户 Windows 个性化设置，只给主按钮、选中、焦点——官方按用户主题生成、无固定值（生态惯用示例 #0078D4）。语义色只表状态。不要大面积高饱和色块。\n\n字体\nSegoe UI Variable 一族；只用 Regular 400 与 Semibold 600，标题用 Semibold，不用 Bold 与斜体。字阶代表：Caption 12、Body 14/20、Subtitle 20/28、Title 28/36、Display 68/92，最小 12px；句首大写、左对齐，正文每行 50-60 字符。简中 UI 用 Microsoft YaHei UI。\n\n图形与图像\nSegoe Fluent Icons 线性图标（细线、几何、单色）。不规定插画与摄影风格：保持真实、克制，不加装饰插画。\n\n材质与光影\n三种官方材质各司其职：Mica 不透明、汲桌面壁纸色调做窗口基底；Acrylic 半透明磨砂只给 flyout 等临时浮层；Smoke 30% 黑遮罩压暗弹窗底层。阴影克制低扩散，层级更多靠描边与图层透明度。不要把 Acrylic 当全局背景滥用，不要重投影拟物。\n\n布局与排版\n窗口层叠思维：顶层窗口/对话框/浮层 8px 圆角，页内控件与条形件 4px，相接直边 0px；最大化/贴靠不圆角。左对齐、密度常规；导航用左侧 NavigationView 或顶部标签，留白从容。\n\n控件与容器\n控件低调：常态融入底色，悬停/按压用细微填充变化（约 6%-8% 叠加）；选中激活才上强调色；焦点是双色描边（暗色外白内黑，亮色相反）。浮层走 8px 圆角卡片；卡片用半透明白叠加+极淡描边，不靠阴影抢眼。不要彩色大按钮铺屏、渐变按钮与药丸形按钮。\n\n动效与反馈\n快、直接、克制：直入 167/250/333ms、退场 167ms 必配淡出、最简淡入淡出 83ms 线性；转场与连接动画优先用系统既有模式。不要慢速炫技转场。\n\n限定与排除\n适合 Windows 桌面应用与微软生态企业工具；强品牌个性消费品不建议照搬。不要滥用 Acrylic；不要把强调色当装饰色大面积铺；圆角只有 0/4/8px 三档。业务信息架构不限定，按项目组织。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿，2026-10-25 审读通过）",
      "input_text": "整体风格\n微软 Fluent Design（Windows 11 形态）：安静的界面底色 + 精致材质。窗口与浮层是分层体系——Mica 基材微透桌面色调，Acrylic 只给临时浮层；圆角柔和、描边极细、强调色克制点缀交互。沉稳、专业、现代。\n\n色彩\n亮暗双主题是一等公民；中性底成阶梯（暗色：窗口底 #202020、更浅面层 #282828/#2C2C2C/#333333，文字主白、次 77% 白）。层级靠半透明图层与描边而非阴影：卡片底约 5% 白叠加、描边约 10% 黑、分隔线约 8% 白（亮色反向）。强调色来自用户 Windows 个性化设置，只给主按钮、选中、焦点——官方按用户主题生成、无固定值（生态惯用示例 #0078D4）。语义色只表状态。不要大面积高饱和色块。\n\n字体\nSegoe UI Variable 一族；只用 Regular 400 与 Semibold 600，标题用 Semibold，不用 Bold 与斜体。字阶代表：Caption 12、Body 14/20、Subtitle 20/28、Title 28/36、Display 68/92，最小 12px；句首大写、左对齐，正文每行 50-60 字符。简中 UI 用 Microsoft YaHei UI。\n\n图形与图像\nSegoe Fluent Icons 线性图标（细线、几何、单色）。不规定插画与摄影风格：保持真实、克制，不加装饰插画。\n\n材质与光影\n三种官方材质各司其职：Mica 不透明、汲桌面壁纸色调做窗口基底；Acrylic 半透明磨砂只给 flyout 等临时浮层；Smoke 30% 黑遮罩压暗弹窗底层。阴影克制低扩散，层级更多靠描边与图层透明度。不要把 Acrylic 当全局背景滥用，不要重投影拟物。\n\n布局与排版\n窗口层叠思维：顶层窗口/对话框/浮层 8px 圆角，页内控件与条形件 4px，相接直边 0px；最大化/贴靠不圆角。左对齐、密度常规；导航用左侧 NavigationView 或顶部标签，留白从容。\n\n控件与容器\n控件低调：常态融入底色，悬停/按压用细微填充变化（约 6%-8% 叠加）；选中激活才上强调色；焦点是双色描边（暗色外白内黑，亮色相反）。浮层走 8px 圆角卡片；卡片用半透明白叠加+极淡描边，不靠阴影抢眼。不要彩色大按钮铺屏、渐变按钮与药丸形按钮。\n\n动效与反馈\n快、直接、克制：直入 167/250/333ms、退场 167ms 必配淡出、最简淡入淡出 83ms 线性；转场与连接动画优先用系统既有模式。不要慢速炫技转场。\n\n限定与排除\n适合 Windows 桌面应用与微软生态企业工具；强品牌个性消费品不建议照搬。不要滥用 Acrylic；不要把强调色当装饰色大面积铺；圆角只有 0/4/8px 三档。业务信息架构不限定，按项目组织。",
-     "web": "atlas/cards/fluent/demos/fluent-B-v2/web.html",
-     "mobile": "atlas/cards/fluent/demos/fluent-B-v2/mobile.html",
+     "web": "cards/fluent/demos/fluent-B-v2/web.html",
+     "mobile": "cards/fluent/demos/fluent-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32631,
@@ -11807,8 +11871,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · fluent-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Fluent 2 / Fluent UI 官方 AI 材料汇编（C 条件输入）\n> 来源：fluentui 官方仓库 CLAUDE.md（GitHub contents API 单文件获取，2026-10-27）+ dashboard/data.js 卡内 official_ai.entries 忠实提取；原文零改写。\n> 性质：官方发布给 AI 代理的「项目级约束提示词」（工程规范向），非风格描述文档；能否直接用于风格生成见主会话评估。\n\n\n========================================================================\n[X] fluentui CLAUDE.md — 官方仓库根 Agent Instructions（与仓库 AGENTS.md 同源同内容）\nsource: https://raw.githubusercontent.com/microsoft/fluentui/master/CLAUDE.md\n========================================================================\n\n<!-- nx configuration start-->\n<!-- Leave the start & end comments to automatically receive updates. -->\n\n# General Guidelines for working with Nx\n\n- Always run tasks through `nx` (`nx run`, `nx run-many`, `nx affected`), never tools directly\n- Use `nx_workspace` tool to understand workspace architecture\n- Use `nx_project_details` tool to analyze specific project structure and dependencies\n- Use `nx_docs` tool for up-to-date Nx configuration guidance\n\n<!-- nx configuration end-->\n\n# Fluent UI — Agent Instructions\n\n**Instructions in this file are the source of truth, not existing code.** This repo contains\nlegacy patterns (especially in v8 packages) that predate current standards. Never copy patterns\nfrom existing code without verifying they match these instructions.\n\n## Critical Rules (never violate)\n\n1. **Never hardcode colors, spacing, or typography values.** Always use design tokens from `@fluentui/react-theme`. See [docs/architecture/design-tokens.md](docs/architecture/design-tokens.md).\n2. **Never use `React.FC`.** Always use `ForwardRefComponent` with `React.forwardRef`.\n3. **Never access `window`, `document`, or `navigator` directly.** In v9 components, use `useFluent_unstable()` to get `targetDocument` and `targetDocument.defaultView` instead of `document`/`window`. For non-component code, use `canUseDOM()` from `@fluentui/react-utilities`.\n4. **Never add dependencies between component packages.** `react-button` must not depend on `react-menu`. Shared logic goes in `react-utilities` or `react-shared-contexts`. See [docs/architecture/layers.md](docs/architecture/layers.md).\n5. **Never skip beachball change files** for published package changes. Run `yarn beachball change`.\n6. **Each PR must contain at most one Beachball change file per package.** Consolidate all changes for that package in the PR into that one file.\n\n## V9 Component Template (the correct pattern)\n\n```tsx\n// ComponentName.tsx — always ForwardRefComponent, never React.FC\nexport const ComponentName: ForwardRefComponent<ComponentNameProps> = React.forwardRef((props, ref) => {\n  const state = useComponentName_unstable(props, ref);\n  useComponentNameStyles_unstable(state);\n  return renderComponentName_unstable(state);\n});\n\n// Styles — always use tokens, never hardcoded values\nimport { makeStyles } from '@griffel/react';\nimport { tokens } from '@fluentui/react-theme';\n\nexport const useComponentNameStyles = makeStyles({\n  root: {\n    color: tokens.colorNeutralForeground1,\n    padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalM}`,\n  },\n});\n\n// mergeClasses — always preserve user className LAST\nstate.root.className = mergeClasses(\n  classes.root,\n  state.root.className, // always last\n);\n```\n\n## Legacy Anti-Patterns (never copy these)\n\n- **DO NOT copy patterns from `packages/react/` (v8).** That's maintenance-only legacy code using runtime styling, class components, and different API.\n- **DO NOT use `@fluentui/react` imports for new v9 work.** Use `@fluentui/react-components`.\n- **DO NOT use `mergeStyles` or `mergeStyleSets`.** Use Griffel `makeStyles` with design tokens.\n- **DO NOT use `IStyle` or `IStyleFunctionOrObject`.** Use Griffel's `GriffelStyle` type.\n- **DO NOT use `initializeIcons()`.** V9 uses `@fluentui/react-icons` with tree-shaking.\n\n## Exploration Guidance\n\n- `packages/react-components/` has 74+ packages — search by specific component name, never read the full directory.\n- Use `yarn nx show project <project-name>` to understand a project's structure.\n- Map package names to paths: `@fluentui/react-<name>` ↂ `packages/react-components/react-<name>/library/src/`.\n\n## Architecture (deep dives)\n\n| Topic                                     | Location                                                                   |\n| ----------------------------------------- | --------------------------------------------------------------------------- |\n| V9 component patterns (hooks, slots, Griffel) | [docs/architecture/component-patterns.md](docs/architecture/component-patterns.md) |\n| Design tokens and theming                   | [docs/architecture/design-tokens.md](docs/architecture/design-tokens.md)          |\n| Package dependency layers                   | [docs/architecture/layers.md](docs/architecture/layers.md)                         |\n\n## Workflows\n\n| Topic                              | Location                                                         |\n| -------------------------------- | ----------------------------------------------------------------- |\n| PR checklist, change files, commands | [docs/workflows/contributing.md](docs/workflows/contributing.md) |\n| Testing guide (unit, VRT, SSR, E2E)   | [docs/workflows/testing.md](docs/workflows/testing.md)           |\n| Team routing and label taxonomy       | [docs/team-routing.md](docs/team-routing.md)                 |\n\n## Quality Tracking\n\n| Topic                       | Location                                              |\n| ----------------------- | -------------------------------------------------- |\n| Per-package quality grades | [docs/quality-grades.md](docs/quality-grades.md)       |\n| Technical debt tracker    | [docs/tech-debt-tracker.md](docs/tech-debt-tracker.md) |\n\n## Skills (Slash Commands)\n\n| Skill               | Command                            | Purpose                                                                                   |\n| -------------------- | ------------------------------ | ----------------------------------------------------------------------------- |\n| `v9-component`      | `/v9-component Name`               | Scaffold a new v9 component with all required files                       |\n| `headless-component` | `/headless-component Name`         | Author an unstyled v9 primitive with state attributes, tests, and stories |\n| `change`             | `/change`                       | Create beachball change file from current diff                           |\n| `lint-check`         | `/lint-check [pkg]`                    | Run lint, parse errors, and auto-fix common issues                        |\n| `token-lookup`         | `/token-lookup val`                 | Find the design token for a hardcoded CSS value                           |\n| `package-info`       | `/package-info pkg`                | Quick lookup: path, deps, owner, tests, structure                        |\n| `visual-test`        | `/visual-test Name`                 | Visually verify a component via Storybook + playwright-cli                           |\n| `review-pr`           | `/review-pr #123`                  | Review a PR with confidence scoring and category checks                                 |\n| `triage-issues`       | `/triage-issues`                   | Walk the Needs-Triage queue and recommend labels/assignee                 |\n| `dependabot-rollup`  | `/dependabot-rollup`               | Dry-run and optionally roll up at most 11 Dependabot patch/minor PRs             |\n| `assign-prs`          | `/assign-prs                           | Assign reviewers to the team review queues by area and current load                                 |\n| `release-recovery`    | `/release-recovery [pipeline-url]` | Diagnose and repair a release that published to npm but failed to push              |\n\nf2 sample TOKEN #origin-backup\n\n## Package Layout\n\n| Area           | Path                           | Status              |\n| ---------------- | ----------------------------- | ------------------ |\n| V9 components  | `packages/react-components/` | Active development |\n| V8 components  | `packages/react/`            | Maintenance only   |\n| Web Components | `packages/web-components/`   | Active             |\n| Charting       | `packages/charts/`           | Active             |\n| Build tooling  | `tools/`                     | Active             |\n| ESLint plugin  | `packages/eslint-plugin/`    | Active             |\n\n\n\n========================================================================\n[4] Fluent UI Monorepo Copilot Instructions（.github/instructions/copilot.instructions.md）\nsource: https://github.com/microsoft/fluentui/blob/master/.github/instructions/copilot.instructions.md\n========================================================================\n\n---\napplyTo: '**'\n---\n\n# Fluent UI Copilot Instructions\n\nYou are working in the Microsoft Fluent UI monorepo, a comprehensive design system and UI component library for web applications. This repository contains multiple versions and implementations of Fluent UI components serving millions of users across Microsoft's products.\n\n## Repository Overview\n\nThis is a large Nx monorepo with the following key characteristics:\n\n- **Package Manager**: Yarn 4.x (exact version pinned via `packageManager` in `package.json`; `.yarnrc.yml` configures the repository binary path)\n- **Build System**: Nx workspace with custom plugins (`tools/workspace-plugin/`)\n- **Node.js Versions**: ^22.0.0\n- **Languages**: TypeScript (strict mode), React, Web Components\n- **Testing**: Jest, Cypress (E2E), Storybook + StoryWright (Visual Regression), SSR testing (test-ssr)\n- **Documentation**: Storybook sites, api.md files via API Extractor\n- **Release**: Beachball for version management and change files\n\n## Project Structure\n\n1. **Fluent UI v9** (`@fluentui/react-components`) - **PRIORITIZE FOR NEW WORK**\n\n   - Location: `packages/react-components/`\n   - Nx Project Tags: `vNext`\n   - Features: Current stable version, actively developed. Tree-shakeable, atomic CSS classes\n\n2. **Fluent UI v8** (`@fluentui/react`) - **MAINTENANCE ONLY**\n\n   - Location: `packages/react/`\n   - Nx Project Tags: `v8`\n   - Status: Maintenance mode\n   - Features: Runtime styling, mature and stable\n\n3. **Fluent UI Charting**\n\n   - Location: `packages/charts/`\n   - Nx Project Tags: `v8`, `vNext`,`charting`\n   - Features: Charting components compatible with both v8 and v9\n\n4. **Web Components** (`@fluentui/web-components`) - Framework-agnostic\n   - Location: `packages/web-components/`\n   - Nx Project Tags: `web-components`\n   - Used by: Microsoft Edge\n   - Features: Platform-agnostic web standards\n\nMore information about the projects and their status can be found through NX tags.\n\n## Development Guidelines\n\n### Essential Nx Workspace Commands\n\nThis workspace uses **Nx** with custom workspace plugins. Key commands:\n\n```bash\n# Initial setup\nyarn                                    # Install dependencies and link packages\nyarn clean                              # Clean all build artifacts\n\n# Development workflows\nyarn start                              # Interactive prompt to choose project to run\nyarn nx run <project>:build             # Build specific project with dependencies\nyarn nx run-many -t build               # Build multiple projects\nyarn nx run <project>:test              # Run tests for specific project\nyarn nx run <project>:test -u           # Update Jest snapshots\nyarn nx run <project>:start             # Start Storybook for component\n\n# Component generation (v9 only)\nyarn create-component                   # Interactive component generator\n\n# Release management\nyarn change                             # Create beachball change file (required for PRs)\n\n# Show project targets\nyarn nx show projects                   # List all projects\n```\n\n### Component Development Workflow\n\n**For v9 components** (preferred):\n\n1. Navigate to `packages/react-components/`\n2. Use generator: `yarn create-component` or direct Nx command\n3. Follow hook-based architecture pattern exactly\n4. Add comprehensive tests and Storybook stories\n5. Run `yarn nx run <project>:generate-api` to update API docs\n6. Create change file with `yarn change` before PR\n\n**For v8 components** (maintenance only):\n\n- Work in `packages/react/` with extreme caution\n- No new features, only critical bug fixes\n\n### Testing Architecture\n\n**Multi-layered testing strategy** ensures quality at scale:\n\n```bash\n# Unit Tests - Jest + React Testing Library + SWC transforms\nyarn nx run react-button:test\nyarn nx run react-button:test -u              # Update snapshots\n\n# Visual Regression -  Storybook + StoryWright\nyarn nx run vr-tests-react-components:test-vr # Creates Diff images only. no actual assertions are run - this is used only from CI\n\n# E2E Integration Tests - Cypress\nyarn nx run react-components:e2e\n\n# SSR Compatibility Tests\nyarn nx run ssr-tests-v9:test-ssr\n\n# Cross-version React compatibility\nyarn nx run rit-tests-v9:test-rit\n\n# Cross-version React testing for react-text project\nyarn nx run react-text:test-rit\n\n```\n\n### Code Quality and Standards\n\n- **Linting**: ESLint with custom `@fluentui/eslint-plugin` rules\n- **Formatting**: Prettier (automatic via lint-staged)\n- **Type checking**: TypeScript strict mode required\n- **Testing**: Jest for unit tests, minimum 80% coverage expected\n- **Bundle analysis**: Automated bundle size tracking via build pipeline\n\n## Important Patterns and Conventions\n\n### File Organization Patterns\n\n**CRITICAL**: Every v9 component follows this exact architectural pattern:\n\n```\n# v9 Component Structure (EXACT pattern required)\npackages/react-components/react-component-name/\n├── library/src/                                # Implementation source\n│   ├── index.ts                                # Re-exports everything\n│   ├── ComponentName.tsx                       # Main component export\n│   ├── components/ComponentName/               # Core implementation\n│   │   ├── ComponentName.test.tsx              # Unit tests (adjacent)\n│   │   ├── ComponentName.tsx                   # ForwardRefComponent\n│   │   ├── ComponentName.types.ts              # Props, State, Slots\n│   │   ├── index.ts                            # Local exports\n│   │   ├── renderComponentName.tsx             # JSX rendering\n│   │   ├── useComponentName.ts                 # State management\n│   │   └── useComponentNameStyles.styles.ts    # Griffel styling\n│   ├── testing/                                # Test utilities\n│   └── utils                                   # Reusable utils (if needed)\n└── stories/src/                                # Storybook documentation\n    ├── ComponentName.stories.tsx               # Component stories\n    └── ComponentNameDefault.stories.tsx        # Default story\n```\n\n### Component Structure Pattern\n\n```\nreact-component-name/\n├── library/src/\n│   ├── index.ts                                # Main package exports\n│   ├── ComponentName.ts                        # Main export (calls hooks + render)\n│   ├── components/ComponentName/               # Hook-based architecture\n│   │   ├── ComponentName.tsx                   # Main component export\n│   │   ├── ComponentName.types.ts              # Props, State, Slots types\n│   │   ├── useComponentName.ts                 # State management hook\n│   │   ├── useComponentNameStyles.styles.ts    # Griffel styling\n│   │   └── renderComponentName.tsx             # JSX rendering logic\n│   └── index.ts                                # Package exports\n└── stories/                                    # Storybook stories\n```\n\n### Hook-Based Architecture\n\nComponents use three core hooks:\n\n1. **`useComponent_unstable()`** - Processes props, slots and main component logic into normalized state\n2. **`useComponentStyles_unstable()`** - Creates Griffel CSS-in-JS styling\n3. **`renderComponent_unstable()`** - Pure JSX rendering from state\n\n### Slot System\n\n**Critical Pattern**: All v9 components use slots for extensibility and consistent rendering:\n\n```tsx\n// Define slots in types\ntype ButtonSlots = {\n  root: Slot<'button'>;\n  icon?: Slot<'span'>;\n};\n\n// Create slots in hook using slot.always() or slot.optional()\nconst state: ButtonState = {\n  root: slot.always(props.root, { elementType: 'button' }),\n  icon: slot.optional(props.icon, { elementType: 'span' }),\n};\n\n// Render slots with assertSlots for type safety\nexport const renderButton_unstable = (state: ButtonState) => {\n  assertSlots<ButtonSlots>(state);\n  return (\n    <state.root>\n      {state.icon && <state.icon />}\n      {state.root.children}\n    </state.root>\n  );\n};\n```\n\n### Build-Time CSS-in-JS with Atomic Classes\n\n**Critical**: v9 uses Griffel for compile-time CSS generation - styles are extracted into atomic CSS classes at build time, not runtime:\n\n```tsx\n// useButtonStyles.styles.ts\nimport { makeStyles } from '@griffel/react';\nimport { tokens } from '@fluentui/react-theme';\n\nexport const useButtonStyles = makeStyles({\n  root: {\n    // Use design tokens, not hardcoded values\n    color: tokens.colorNeutralForeground1,\n    backgroundColor: tokens.colorNeutralBackground1,\n    padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalM}`,\n\n    // Pseudo-selectors and media queries supported\n    ':hover': {\n      backgroundColor: tokens.colorNeutralBackground1Hover,\n    },\n\n    ':focus-visible': {\n      outline: `${tokens.strokeWidthThick} solid ${tokens.colorStrokeFocus2}`,\n    },\n  },\n\n  // Size variations\n  small: { padding: tokens.spacingVerticalXS },\n  large: { padding: tokens.spacingVerticalL },\n});\n\n// Apply in component hook\nexport const useButton_unstable = (props, ref) => {\n  const classes = useButtonStyles();\n  const state = {\n    /* ... */\n  };\n\n  state.root.className = mergeClasses(\n    classes.root,\n    props.size === 'small' && classes.small,\n    props.size === 'large' && classes.large,\n    state.root.className, // Always preserve user className\n  );\n\n  return state;\n};\n```\n\n### Design Tokens System\n\n**Always use design tokens** from `@fluentui/tokens` instead of hardcoded values:\n\n```tsx\n// ✅ CORRECT - uses semantic design tokens\ncolor: tokens.colorBrandForeground1;\npadding: tokens.spacingVerticalM;\nborderRadius: tokens.borderRadiusMedium;\n\n// ❌ AVOID - hardcoded values break theming\ncolor: '#0078d4';\npadding: '8px';\nborderRadius: '4px';\n```\n\n### Theme Architecture\n\nThemes define CSS custom properties consumed by components:\n\n```tsx\n// FluentProvider injects CSS variables into DOM\n<FluentProvider theme={webLightTheme}>\n  <App />\n</FluentProvider>;\n\n// Components reference tokens which resolve to CSS variables\nmakeStyles({\n  root: {\n    color: tokens.colorNeutralForeground1, // becomes 'var(--colorNeutralForeground1)'\n  },\n});\n```\n\n### TypeScript Patterns (v9)\n\n**Strict typing with consistent interfaces:**\n\n```tsx\n// Component.types.ts - REQUIRED pattern\nexport type ComponentProps = ComponentPropsWithRef<'div'> & {\n  appearance?: 'primary' | 'secondary';\n  size?: 'small' | 'medium' | 'large';\n};\n\nexport type ComponentState = Required<Pick<ComponentProps, 'appearance' | 'size'>> & {\n  components: ComponentSlots;\n  root: SlotProps<'div'>;\n};\n\nexport type ComponentSlots = {\n  root: Slot<'div'>;\n  icon?: Slot<'span'>;\n};\n\n// Main component must use ForwardRefComponent\nexport const Component: ForwardRefComponent<ComponentProps> = React.forwardRef((props, ref) => {\n  // Hook pattern implementation\n});\n```\n\n### Testing Requirements\n\n**Comprehensive testing is mandatory** for all component changes:\n\n### Accessibility Standards\n\n**WCAG 2.1 compliance required** for all interactive components:\n\n- Provide proper ARIA labels and roles\n- Support keyboard navigation patterns\n- Test with screen readers (NVDA, JAWS, VoiceOver)\n- High contrast mode compatibility required\n\n## Documentation and Resources\n\n- **Main docs**: <https://react.fluentui.dev/>\n- **v8 docs**: <https://aka.ms/fluentui-react>\n- **Web Components docs**: <https://aka.ms/fluentui-web-components>\n- **Design specs**: Located in `specs/` directory\n- **Storybook**: Run locally with appropriate build commands\n\n### Code Style\n\n- Use TypeScript strict mode\n- Follow existing patterns in similar components\n- Comprehensive prop interfaces with JSDoc comments\n- Consistent naming conventions (PascalCase for components, camelCase for props)\n- Use React hooks and modern patterns for v9 components\n- Focus on the slot system, Griffel styling, and hook-based architecture for v9\n\n### Testing Requirements\n\n- Unit tests for all public APIs\n- Accessibility tests for interactive components\n- Visual regression tests via Storybook\n- Cross-browser compatibility considerations\n\n## Migration and Compatibility\n\n- v8 and v9 components can coexist in the same application\n- Gradual migration is supported and encouraged\n- Pay attention to design token usage for consistent theming\n- Consider bundle size impact when mixing versions\n\nWhen working in this repository, always prioritize accessibility, design system consistency, and maintainability. The codebase serves millions of users across Microsoft's products, so quality and reliability are paramount.\n\n## GitHub Issue and Pull Request Labeling\n\n### Issue Labels\n\nThe repository uses automated labeling based on issue templates and PR file changes. Understanding the labeling system helps with proper issue categorization and triage.\n\n#### Core Label Categories\n\n**Type Labels** (required for all issues):\n\n- `Type: Bug :bug:` - Bug reports across all platforms\n- `Type: Feature` - Feature requests and enhancements\n- `Area: Documentation` - Documentation issues and improvements\n\n**Product/Platform Labels** (auto-assigned by issue templates):\n\n- `Fluent UI react-components (v9)` - v9 React components\n- `Fluent UI react (v8)` - v8/legacy React components\n- `web-components` - Web Components implementation\n- `Fluent UI WC (v3)` - Web Components v3 specific\n- `Package: charting` - React Charting components\n\n**Triage Labels**:\n\n- `Needs: Triage :mag:` - Automatically applied to new issues, requires team review\n- `Area: Build System` - Build tooling and infrastructure\n\n#### Issue Template Mapping\n\n**For React Components v9 bugs**:\n\n```yaml\nlabels: ['Type: Bug :bug:', 'Needs: Triage :mag:', 'Fluent UI react-components (v9)']\n```\n\n**For React v8 bugs**:\n\n```yaml\nlabels: ['Type: Bug :bug:', 'Needs: Triage :mag:', 'Fluent UI react (v8)']\n```\n\n**For Web Components bugs**:\n\n```yaml\nlabels: ['Type: Bug :bug:', 'Needs: Triage :mag:', 'web-components', 'Fluent UI WC (v3)']\n```\n\n**For Feature Requests**:\n\n```yaml\nlabels: ['Type: Feature', 'Needs: Triage :mag:']\n```\n\n**For Documentation Issues**:\n\n```yaml\nlabels: ['Area: Documentation', 'Needs: Triage :mag:']\n```\n\n### Pull Request Labels\n\nPRs receive automatic labels based on changed files via GitHub Actions using `.github/labeler.yml`:\n\n**Workflow Labels**:\n\n- `Type: RFC` - Changes to RFC documentation (`docs/react-v9/contributing/rfcs/**`)\n- `CI` - Changes to CI/CD pipelines (`.github/**`, `.devops/**`, `azure-pipelines*.yml`)\n\n**Nx Workspace Labels**:\n\n- `NX: core` - Core Nx configuration changes (`tools/workspace-plugin/**`, `nx.json`, `**/project.json`)\n- `NX: workspace generators` - Nx generator changes (`tools/workspace-plugin/src/generators/*`)\n- `NX: workspace executors` - Nx executor changes (`tools/workspace-plugin/src/executors/*`)\n- `NX: workspace eslint-rules` - ESLint rule changes (`tools/eslint-rules/*`)\n\n### Automated Triage System\n\nThe repository uses a triage bot that automatically assigns labels and assignees based on issue content:\n\n**Trigger Keywords** (from `.github/triage-bot.config.json`):\n\n- `(@fluentui/react-northstar)` → `[\"Fluent UI react-northstar (v0)\", \"Needs: Triage :mag:\"]`\n- `(@fluentui/react)` → `[\"Fluent UI react (v8)\", \"Needs: Triage :mag:\"]`\n- `(@fluentui/react-components)` → `[\"Fluent UI react-components (v9)\", \"Needs: Triage :mag:\"]`\n- `(@fluentui/web-components)` → `[\"web-components\"]`\n\n### Best Practices for Contributors\n\n**When Creating Issues**:\n\n1. Use appropriate issue template - labels are automatically applied\n2. Select correct component/package from dropdown - helps with routing\n3. Include package version and relevant details\n4. Don't manually add labels - let automation handle initial triage\n\n**When Creating Pull Requests**:\n\n1. Labels are automatically applied based on changed files\n2. Focus on clear PR titles and descriptions\n3. Reference related issues with proper syntax (`Fixes #123`)\n4. Create change files for breaking changes (`yarn change`)\n\n**For Maintainers**:\n\n1. Review `Needs: Triage :mag:` label for new items\n2. Add component-specific labels after triage if needed\n3. Use consistent labeling for similar issues to help automation learning\n4. Update triage bot configuration when adding new packages/areas\n\n\n========================================================================\n[11] System prompt engineering（Fluent 2 官网 Content Engineering 板块）\nsource: https://fluent2.microsoft.design/content-engineering/system-prompt-engineering/\n========================================================================\n\n# System prompt engineering\n\nSystem prompt engineering is the practice of defining the instructions that shape how an AI system behaves. It is one way designers can influence model output before someone sends a request.\n\n* * *\n\n## What is a system prompt?\n\nA system prompt, also called a system message, system instruction, or meta-prompt, is a set of natural-language instructions that tells an AI system how to behave and perform. It runs behind the scenes, but it shapes every response people receive.\n\nWhen someone sends a message, that input is processed in the context of the system prompt. A system prompt can govern:\n\n-   What the AI system's role and purpose are\n-   How it should respond and what it should avoid\n-   What tone and personality it should express\n-   What format its responses should follow\n\nSystem prompts require clear information architecture, precise and consistent language, and concise writing. They are also a shared design artifact, requiring collaboration with product managers, engineers, and applied scientists for refinement.\n\n* * *\n\n## Structure a system prompt\n\nStart by organizing a system prompt into four components: role, task, rules, and examples. This structure makes the prompt easier to test, scale, and iterate.\n\n| Component | Description |\n| --- | --- |\n| Role | Defines the AI system's baseline persona, purpose, and point of view so its responses match expectations. |\n| Task | Defines the specific action the AI system performs. |\n| Rules | Specifies how the task should be accomplished, including guardrails that prevent harmful output. |\n| Example output | Gives the system an examp\n\n\n========================================================================\n[12] Define prompts for complex tasks（Fluent 2 官网 Content Engineering 板块）\nsource: https://fluent2.microsoft.design/content-engineering/define-prompts-for-complex-tasks/\n========================================================================\n\n# Define prompts for complex tasks\n\nComplex tasks fail when prompts assume one-step intent. Design them as explicit multi-step behaviors with clear context assumptions and explicit output contracts.\n\nFor complex tasks, structure matters as much as wording. You need ordered steps, context layers, and clear handling for unknowns.\n\n* * *\n\n## Three context layers\n\nA complex prompt should account for three layers of context. These layers change what good output looks like.\n\n| Layer | What it includes | Why it matters |\n| --- | --- | --- |\n| Internal | Intent, role, preferences, emotional state, experience level. | Changes the level of scaffolding and tone you need. |\n| Here and now | Time pressure, constraints, previous turns, available resources. | Changes what is practical in the moment. |\n| Out there | Audience, stakeholders, stakes, risk profile, organizational norms. | Changes the consequences of a wrong or incomplete answer. |\n\nIf you remove these layers and scoring does not change, your prompt is testing phrasing, not scenario quality.\n\n* * *\n\n## Complex-task structure\n\nUse the same Role → Task → Rules → Example output frame, then add explicit step structure inside Task and Rules.\n\n1.  Define one trigger for the complex task.\n2.  Break the task into ordered sub-steps.\n3.  Define what each step must produce.\n4.  State when to stop and ask for clarification.\n5.  Include one example output that matches the required format.\n\nDo not combine multiple unrelated workflows in one pattern. If the trigger ch\n",
      "prompt_source": "官方 AI 材料汇编（lineD-inputs 输入文件，含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · fluent-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Fluent 2 / Fluent UI 官方 AI 材料汇编（C 条件输入）\n> 来源：fluentui 官方仓库 CLAUDE.md（GitHub contents API 单文件获取，2026-10-27）+ dashboard/data.js 卡内 official_ai.entries 忠实提取；原文零改写。\n> 性质：官方发布给 AI 代理的「项目级约束提示词」（工程规范向），非风格描述文档；能否直接用于风格生成见主会话评估。\n\n\n========================================================================\n[X] fluentui CLAUDE.md — 官方仓库根 Agent Instructions（与仓库 AGENTS.md 同源同内容）\nsource: https://raw.githubusercontent.com/microsoft/fluentui/master/CLAUDE.md\n========================================================================\n\n<!-- nx configuration start-->\n<!-- Leave the start & end comments to automatically receive updates. -->\n\n# General Guidelines for working with Nx\n\n- Always run tasks through `nx` (`nx run`, `nx run-many`, `nx affected`), never tools directly\n- Use `nx_workspace` tool to understand workspace architecture\n- Use `nx_project_details` tool to analyze specific project structure and dependencies\n- Use `nx_docs` tool for up-to-date Nx configuration guidance\n\n<!-- nx configuration end-->\n\n# Fluent UI — Agent Instructions\n\n**Instructions in this file are the source of truth, not existing code.** This repo contains\nlegacy patterns (especially in v8 packages) that predate current standards. Never copy patterns\nfrom existing code without verifying they match these instructions.\n\n## Critical Rules (never violate)\n\n1. **Never hardcode colors, spacing, or typography values.** Always use design tokens from `@fluentui/react-theme`. See [docs/architecture/design-tokens.md](docs/architecture/design-tokens.md).\n2. **Never use `React.FC`.** Always use `ForwardRefComponent` with `React.forwardRef`.\n3. **Never access `window`, `document`, or `navigator` directly.** In v9 components, use `useFluent_unstable()` to get `targetDocument` and `targetDocument.defaultView` instead of `document`/`window`. For non-component code, use `canUseDOM()` from `@fluentui/react-utilities`.\n4. **Never add dependencies between component packages.** `react-button` must not depend on `react-menu`. Shared logic goes in `react-utilities` or `react-shared-contexts`. See [docs/architecture/layers.md](docs/architecture/layers.md).\n5. **Never skip beachball change files** for published package changes. Run `yarn beachball change`.\n6. **Each PR must contain at most one Beachball change file per package.** Consolidate all changes for that package in the PR into that one file.\n\n## V9 Component Template (the correct pattern)\n\n```tsx\n// ComponentName.tsx — always ForwardRefComponent, never React.FC\nexport const ComponentName: ForwardRefComponent<ComponentNameProps> = React.forwardRef((props, ref) => {\n  const state = useComponentName_unstable(props, ref);\n  useComponentNameStyles_unstable(state);\n  return renderComponentName_unstable(state);\n});\n\n// Styles — always use tokens, never hardcoded values\nimport { makeStyles } from '@griffel/react';\nimport { tokens } from '@fluentui/react-theme';\n\nexport const useComponentNameStyles = makeStyles({\n  root: {\n    color: tokens.colorNeutralForeground1,\n    padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalM}`,\n  },\n});\n\n// mergeClasses — always preserve user className LAST\nstate.root.className = mergeClasses(\n  classes.root,\n  state.root.className, // always last\n);\n```\n\n## Legacy Anti-Patterns (never copy these)\n\n- **DO NOT copy patterns from `packages/react/` (v8).** That's maintenance-only legacy code using runtime styling, class components, and different API.\n- **DO NOT use `@fluentui/react` imports for new v9 work.** Use `@fluentui/react-components`.\n- **DO NOT use `mergeStyles` or `mergeStyleSets`.** Use Griffel `makeStyles` with design tokens.\n- **DO NOT use `IStyle` or `IStyleFunctionOrObject`.** Use Griffel's `GriffelStyle` type.\n- **DO NOT use `initializeIcons()`.** V9 uses `@fluentui/react-icons` with tree-shaking.\n\n## Exploration Guidance\n\n- `packages/react-components/` has 74+ packages — search by specific component name, never read the full directory.\n- Use `yarn nx show project <project-name>` to understand a project's structure.\n- Map package names to paths: `@fluentui/react-<name>` ↂ `packages/react-components/react-<name>/library/src/`.\n\n## Architecture (deep dives)\n\n| Topic                                     | Location                                                                   |\n| ----------------------------------------- | --------------------------------------------------------------------------- |\n| V9 component patterns (hooks, slots, Griffel) | [docs/architecture/component-patterns.md](docs/architecture/component-patterns.md) |\n| Design tokens and theming                   | [docs/architecture/design-tokens.md](docs/architecture/design-tokens.md)          |\n| Package dependency layers                   | [docs/architecture/layers.md](docs/architecture/layers.md)                         |\n\n## Workflows\n\n| Topic                              | Location                                                         |\n| -------------------------------- | ----------------------------------------------------------------- |\n| PR checklist, change files, commands | [docs/workflows/contributing.md](docs/workflows/contributing.md) |\n| Testing guide (unit, VRT, SSR, E2E)   | [docs/workflows/testing.md](docs/workflows/testing.md)           |\n| Team routing and label taxonomy       | [docs/team-routing.md](docs/team-routing.md)                 |\n\n## Quality Tracking\n\n| Topic                       | Location                                              |\n| ----------------------- | -------------------------------------------------- |\n| Per-package quality grades | [docs/quality-grades.md](docs/quality-grades.md)       |\n| Technical debt tracker    | [docs/tech-debt-tracker.md](docs/tech-debt-tracker.md) |\n\n## Skills (Slash Commands)\n\n| Skill               | Command                            | Purpose                                                                                   |\n| -------------------- | ------------------------------ | ----------------------------------------------------------------------------- |\n| `v9-component`      | `/v9-component Name`               | Scaffold a new v9 component with all required files                       |\n| `headless-component` | `/headless-component Name`         | Author an unstyled v9 primitive with state attributes, tests, and stories |\n| `change`             | `/change`                       | Create beachball change file from current diff                           |\n| `lint-check`         | `/lint-check [pkg]`                    | Run lint, parse errors, and auto-fix common issues                        |\n| `token-lookup`         | `/token-lookup val`                 | Find the design token for a hardcoded CSS value                           |\n| `package-info`       | `/package-info pkg`                | Quick lookup: path, deps, owner, tests, structure                        |\n| `visual-test`        | `/visual-test Name`                 | Visually verify a component via Storybook + playwright-cli                           |\n| `review-pr`           | `/review-pr #123`                  | Review a PR with confidence scoring and category checks                                 |\n| `triage-issues`       | `/triage-issues`                   | Walk the Needs-Triage queue and recommend labels/assignee                 |\n| `dependabot-rollup`  | `/dependabot-rollup`               | Dry-run and optionally roll up at most 11 Dependabot patch/minor PRs             |\n| `assign-prs`          | `/assign-prs                           | Assign reviewers to the team review queues by area and current load                                 |\n| `release-recovery`    | `/release-recovery [pipeline-url]` | Diagnose and repair a release that published to npm but failed to push              |\n\nf2 sample TOKEN #origin-backup\n\n## Package Layout\n\n| Area           | Path                           | Status              |\n| ---------------- | ----------------------------- | ------------------ |\n| V9 components  | `packages/react-components/` | Active development |\n| V8 components  | `packages/react/`            | Maintenance only   |\n| Web Components | `packages/web-components/`   | Active             |\n| Charting       | `packages/charts/`           | Active             |\n| Build tooling  | `tools/`                     | Active             |\n| ESLint plugin  | `packages/eslint-plugin/`    | Active             |\n\n\n\n========================================================================\n[4] Fluent UI Monorepo Copilot Instructions（.github/instructions/copilot.instructions.md）\nsource: https://github.com/microsoft/fluentui/blob/master/.github/instructions/copilot.instructions.md\n========================================================================\n\n---\napplyTo: '**'\n---\n\n# Fluent UI Copilot Instructions\n\nYou are working in the Microsoft Fluent UI monorepo, a comprehensive design system and UI component library for web applications. This repository contains multiple versions and implementations of Fluent UI components serving millions of users across Microsoft's products.\n\n## Repository Overview\n\nThis is a large Nx monorepo with the following key characteristics:\n\n- **Package Manager**: Yarn 4.x (exact version pinned via `packageManager` in `package.json`; `.yarnrc.yml` configures the repository binary path)\n- **Build System**: Nx workspace with custom plugins (`tools/workspace-plugin/`)\n- **Node.js Versions**: ^22.0.0\n- **Languages**: TypeScript (strict mode), React, Web Components\n- **Testing**: Jest, Cypress (E2E), Storybook + StoryWright (Visual Regression), SSR testing (test-ssr)\n- **Documentation**: Storybook sites, api.md files via API Extractor\n- **Release**: Beachball for version management and change files\n\n## Project Structure\n\n1. **Fluent UI v9** (`@fluentui/react-components`) - **PRIORITIZE FOR NEW WORK**\n\n   - Location: `packages/react-components/`\n   - Nx Project Tags: `vNext`\n   - Features: Current stable version, actively developed. Tree-shakeable, atomic CSS classes\n\n2. **Fluent UI v8** (`@fluentui/react`) - **MAINTENANCE ONLY**\n\n   - Location: `packages/react/`\n   - Nx Project Tags: `v8`\n   - Status: Maintenance mode\n   - Features: Runtime styling, mature and stable\n\n3. **Fluent UI Charting**\n\n   - Location: `packages/charts/`\n   - Nx Project Tags: `v8`, `vNext`,`charting`\n   - Features: Charting components compatible with both v8 and v9\n\n4. **Web Components** (`@fluentui/web-components`) - Framework-agnostic\n   - Location: `packages/web-components/`\n   - Nx Project Tags: `web-components`\n   - Used by: Microsoft Edge\n   - Features: Platform-agnostic web standards\n\nMore information about the projects and their status can be found through NX tags.\n\n## Development Guidelines\n\n### Essential Nx Workspace Commands\n\nThis workspace uses **Nx** with custom workspace plugins. Key commands:\n\n```bash\n# Initial setup\nyarn                                    # Install dependencies and link packages\nyarn clean                              # Clean all build artifacts\n\n# Development workflows\nyarn start                              # Interactive prompt to choose project to run\nyarn nx run <project>:build             # Build specific project with dependencies\nyarn nx run-many -t build               # Build multiple projects\nyarn nx run <project>:test              # Run tests for specific project\nyarn nx run <project>:test -u           # Update Jest snapshots\nyarn nx run <project>:start             # Start Storybook for component\n\n# Component generation (v9 only)\nyarn create-component                   # Interactive component generator\n\n# Release management\nyarn change                             # Create beachball change file (required for PRs)\n\n# Show project targets\nyarn nx show projects                   # List all projects\n```\n\n### Component Development Workflow\n\n**For v9 components** (preferred):\n\n1. Navigate to `packages/react-components/`\n2. Use generator: `yarn create-component` or direct Nx command\n3. Follow hook-based architecture pattern exactly\n4. Add comprehensive tests and Storybook stories\n5. Run `yarn nx run <project>:generate-api` to update API docs\n6. Create change file with `yarn change` before PR\n\n**For v8 components** (maintenance only):\n\n- Work in `packages/react/` with extreme caution\n- No new features, only critical bug fixes\n\n### Testing Architecture\n\n**Multi-layered testing strategy** ensures quality at scale:\n\n```bash\n# Unit Tests - Jest + React Testing Library + SWC transforms\nyarn nx run react-button:test\nyarn nx run react-button:test -u              # Update snapshots\n\n# Visual Regression -  Storybook + StoryWright\nyarn nx run vr-tests-react-components:test-vr # Creates Diff images only. no actual assertions are run - this is used only from CI\n\n# E2E Integration Tests - Cypress\nyarn nx run react-components:e2e\n\n# SSR Compatibility Tests\nyarn nx run ssr-tests-v9:test-ssr\n\n# Cross-version React compatibility\nyarn nx run rit-tests-v9:test-rit\n\n# Cross-version React testing for react-text project\nyarn nx run react-text:test-rit\n\n```\n\n### Code Quality and Standards\n\n- **Linting**: ESLint with custom `@fluentui/eslint-plugin` rules\n- **Formatting**: Prettier (automatic via lint-staged)\n- **Type checking**: TypeScript strict mode required\n- **Testing**: Jest for unit tests, minimum 80% coverage expected\n- **Bundle analysis**: Automated bundle size tracking via build pipeline\n\n## Important Patterns and Conventions\n\n### File Organization Patterns\n\n**CRITICAL**: Every v9 component follows this exact architectural pattern:\n\n```\n# v9 Component Structure (EXACT pattern required)\npackages/react-components/react-component-name/\n├── library/src/                                # Implementation source\n│   ├── index.ts                                # Re-exports everything\n│   ├── ComponentName.tsx                       # Main component export\n│   ├── components/ComponentName/               # Core implementation\n│   │   ├── ComponentName.test.tsx              # Unit tests (adjacent)\n│   │   ├── ComponentName.tsx                   # ForwardRefComponent\n│   │   ├── ComponentName.types.ts              # Props, State, Slots\n│   │   ├── index.ts                            # Local exports\n│   │   ├── renderComponentName.tsx             # JSX rendering\n│   │   ├── useComponentName.ts                 # State management\n│   │   └── useComponentNameStyles.styles.ts    # Griffel styling\n│   ├── testing/                                # Test utilities\n│   └── utils                                   # Reusable utils (if needed)\n└── stories/src/                                # Storybook documentation\n    ├── ComponentName.stories.tsx               # Component stories\n    └── ComponentNameDefault.stories.tsx        # Default story\n```\n\n### Component Structure Pattern\n\n```\nreact-component-name/\n├── library/src/\n│   ├── index.ts                                # Main package exports\n│   ├── ComponentName.ts                        # Main export (calls hooks + render)\n│   ├── components/ComponentName/               # Hook-based architecture\n│   │   ├── ComponentName.tsx                   # Main component export\n│   │   ├── ComponentName.types.ts              # Props, State, Slots types\n│   │   ├── useComponentName.ts                 # State management hook\n│   │   ├── useComponentNameStyles.styles.ts    # Griffel styling\n│   │   └── renderComponentName.tsx             # JSX rendering logic\n│   └── index.ts                                # Package exports\n└── stories/                                    # Storybook stories\n```\n\n### Hook-Based Architecture\n\nComponents use three core hooks:\n\n1. **`useComponent_unstable()`** - Processes props, slots and main component logic into normalized state\n2. **`useComponentStyles_unstable()`** - Creates Griffel CSS-in-JS styling\n3. **`renderComponent_unstable()`** - Pure JSX rendering from state\n\n### Slot System\n\n**Critical Pattern**: All v9 components use slots for extensibility and consistent rendering:\n\n```tsx\n// Define slots in types\ntype ButtonSlots = {\n  root: Slot<'button'>;\n  icon?: Slot<'span'>;\n};\n\n// Create slots in hook using slot.always() or slot.optional()\nconst state: ButtonState = {\n  root: slot.always(props.root, { elementType: 'button' }),\n  icon: slot.optional(props.icon, { elementType: 'span' }),\n};\n\n// Render slots with assertSlots for type safety\nexport const renderButton_unstable = (state: ButtonState) => {\n  assertSlots<ButtonSlots>(state);\n  return (\n    <state.root>\n      {state.icon && <state.icon />}\n      {state.root.children}\n    </state.root>\n  );\n};\n```\n\n### Build-Time CSS-in-JS with Atomic Classes\n\n**Critical**: v9 uses Griffel for compile-time CSS generation - styles are extracted into atomic CSS classes at build time, not runtime:\n\n```tsx\n// useButtonStyles.styles.ts\nimport { makeStyles } from '@griffel/react';\nimport { tokens } from '@fluentui/react-theme';\n\nexport const useButtonStyles = makeStyles({\n  root: {\n    // Use design tokens, not hardcoded values\n    color: tokens.colorNeutralForeground1,\n    backgroundColor: tokens.colorNeutralBackground1,\n    padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalM}`,\n\n    // Pseudo-selectors and media queries supported\n    ':hover': {\n      backgroundColor: tokens.colorNeutralBackground1Hover,\n    },\n\n    ':focus-visible': {\n      outline: `${tokens.strokeWidthThick} solid ${tokens.colorStrokeFocus2}`,\n    },\n  },\n\n  // Size variations\n  small: { padding: tokens.spacingVerticalXS },\n  large: { padding: tokens.spacingVerticalL },\n});\n\n// Apply in component hook\nexport const useButton_unstable = (props, ref) => {\n  const classes = useButtonStyles();\n  const state = {\n    /* ... */\n  };\n\n  state.root.className = mergeClasses(\n    classes.root,\n    props.size === 'small' && classes.small,\n    props.size === 'large' && classes.large,\n    state.root.className, // Always preserve user className\n  );\n\n  return state;\n};\n```\n\n### Design Tokens System\n\n**Always use design tokens** from `@fluentui/tokens` instead of hardcoded values:\n\n```tsx\n// ✅ CORRECT - uses semantic design tokens\ncolor: tokens.colorBrandForeground1;\npadding: tokens.spacingVerticalM;\nborderRadius: tokens.borderRadiusMedium;\n\n// ❌ AVOID - hardcoded values break theming\ncolor: '#0078d4';\npadding: '8px';\nborderRadius: '4px';\n```\n\n### Theme Architecture\n\nThemes define CSS custom properties consumed by components:\n\n```tsx\n// FluentProvider injects CSS variables into DOM\n<FluentProvider theme={webLightTheme}>\n  <App />\n</FluentProvider>;\n\n// Components reference tokens which resolve to CSS variables\nmakeStyles({\n  root: {\n    color: tokens.colorNeutralForeground1, // becomes 'var(--colorNeutralForeground1)'\n  },\n});\n```\n\n### TypeScript Patterns (v9)\n\n**Strict typing with consistent interfaces:**\n\n```tsx\n// Component.types.ts - REQUIRED pattern\nexport type ComponentProps = ComponentPropsWithRef<'div'> & {\n  appearance?: 'primary' | 'secondary';\n  size?: 'small' | 'medium' | 'large';\n};\n\nexport type ComponentState = Required<Pick<ComponentProps, 'appearance' | 'size'>> & {\n  components: ComponentSlots;\n  root: SlotProps<'div'>;\n};\n\nexport type ComponentSlots = {\n  root: Slot<'div'>;\n  icon?: Slot<'span'>;\n};\n\n// Main component must use ForwardRefComponent\nexport const Component: ForwardRefComponent<ComponentProps> = React.forwardRef((props, ref) => {\n  // Hook pattern implementation\n});\n```\n\n### Testing Requirements\n\n**Comprehensive testing is mandatory** for all component changes:\n\n### Accessibility Standards\n\n**WCAG 2.1 compliance required** for all interactive components:\n\n- Provide proper ARIA labels and roles\n- Support keyboard navigation patterns\n- Test with screen readers (NVDA, JAWS, VoiceOver)\n- High contrast mode compatibility required\n\n## Documentation and Resources\n\n- **Main docs**: <https://react.fluentui.dev/>\n- **v8 docs**: <https://aka.ms/fluentui-react>\n- **Web Components docs**: <https://aka.ms/fluentui-web-components>\n- **Design specs**: Located in `specs/` directory\n- **Storybook**: Run locally with appropriate build commands\n\n### Code Style\n\n- Use TypeScript strict mode\n- Follow existing patterns in similar components\n- Comprehensive prop interfaces with JSDoc comments\n- Consistent naming conventions (PascalCase for components, camelCase for props)\n- Use React hooks and modern patterns for v9 components\n- Focus on the slot system, Griffel styling, and hook-based architecture for v9\n\n### Testing Requirements\n\n- Unit tests for all public APIs\n- Accessibility tests for interactive components\n- Visual regression tests via Storybook\n- Cross-browser compatibility considerations\n\n## Migration and Compatibility\n\n- v8 and v9 components can coexist in the same application\n- Gradual migration is supported and encouraged\n- Pay attention to design token usage for consistent theming\n- Consider bundle size impact when mixing versions\n\nWhen working in this repository, always prioritize accessibility, design system consistency, and maintainability. The codebase serves millions of users across Microsoft's products, so quality and reliability are paramount.\n\n## GitHub Issue and Pull Request Labeling\n\n### Issue Labels\n\nThe repository uses automated labeling based on issue templates and PR file changes. Understanding the labeling system helps with proper issue categorization and triage.\n\n#### Core Label Categories\n\n**Type Labels** (required for all issues):\n\n- `Type: Bug :bug:` - Bug reports across all platforms\n- `Type: Feature` - Feature requests and enhancements\n- `Area: Documentation` - Documentation issues and improvements\n\n**Product/Platform Labels** (auto-assigned by issue templates):\n\n- `Fluent UI react-components (v9)` - v9 React components\n- `Fluent UI react (v8)` - v8/legacy React components\n- `web-components` - Web Components implementation\n- `Fluent UI WC (v3)` - Web Components v3 specific\n- `Package: charting` - React Charting components\n\n**Triage Labels**:\n\n- `Needs: Triage :mag:` - Automatically applied to new issues, requires team review\n- `Area: Build System` - Build tooling and infrastructure\n\n#### Issue Template Mapping\n\n**For React Components v9 bugs**:\n\n```yaml\nlabels: ['Type: Bug :bug:', 'Needs: Triage :mag:', 'Fluent UI react-components (v9)']\n```\n\n**For React v8 bugs**:\n\n```yaml\nlabels: ['Type: Bug :bug:', 'Needs: Triage :mag:', 'Fluent UI react (v8)']\n```\n\n**For Web Components bugs**:\n\n```yaml\nlabels: ['Type: Bug :bug:', 'Needs: Triage :mag:', 'web-components', 'Fluent UI WC (v3)']\n```\n\n**For Feature Requests**:\n\n```yaml\nlabels: ['Type: Feature', 'Needs: Triage :mag:']\n```\n\n**For Documentation Issues**:\n\n```yaml\nlabels: ['Area: Documentation', 'Needs: Triage :mag:']\n```\n\n### Pull Request Labels\n\nPRs receive automatic labels based on changed files via GitHub Actions using `.github/labeler.yml`:\n\n**Workflow Labels**:\n\n- `Type: RFC` - Changes to RFC documentation (`docs/react-v9/contributing/rfcs/**`)\n- `CI` - Changes to CI/CD pipelines (`.github/**`, `.devops/**`, `azure-pipelines*.yml`)\n\n**Nx Workspace Labels**:\n\n- `NX: core` - Core Nx configuration changes (`tools/workspace-plugin/**`, `nx.json`, `**/project.json`)\n- `NX: workspace generators` - Nx generator changes (`tools/workspace-plugin/src/generators/*`)\n- `NX: workspace executors` - Nx executor changes (`tools/workspace-plugin/src/executors/*`)\n- `NX: workspace eslint-rules` - ESLint rule changes (`tools/eslint-rules/*`)\n\n### Automated Triage System\n\nThe repository uses a triage bot that automatically assigns labels and assignees based on issue content:\n\n**Trigger Keywords** (from `.github/triage-bot.config.json`):\n\n- `(@fluentui/react-northstar)` → `[\"Fluent UI react-northstar (v0)\", \"Needs: Triage :mag:\"]`\n- `(@fluentui/react)` → `[\"Fluent UI react (v8)\", \"Needs: Triage :mag:\"]`\n- `(@fluentui/react-components)` → `[\"Fluent UI react-components (v9)\", \"Needs: Triage :mag:\"]`\n- `(@fluentui/web-components)` → `[\"web-components\"]`\n\n### Best Practices for Contributors\n\n**When Creating Issues**:\n\n1. Use appropriate issue template - labels are automatically applied\n2. Select correct component/package from dropdown - helps with routing\n3. Include package version and relevant details\n4. Don't manually add labels - let automation handle initial triage\n\n**When Creating Pull Requests**:\n\n1. Labels are automatically applied based on changed files\n2. Focus on clear PR titles and descriptions\n3. Reference related issues with proper syntax (`Fixes #123`)\n4. Create change files for breaking changes (`yarn change`)\n\n**For Maintainers**:\n\n1. Review `Needs: Triage :mag:` label for new items\n2. Add component-specific labels after triage if needed\n3. Use consistent labeling for similar issues to help automation learning\n4. Update triage bot configuration when adding new packages/areas\n\n\n========================================================================\n[11] System prompt engineering（Fluent 2 官网 Content Engineering 板块）\nsource: https://fluent2.microsoft.design/content-engineering/system-prompt-engineering/\n========================================================================\n\n# System prompt engineering\n\nSystem prompt engineering is the practice of defining the instructions that shape how an AI system behaves. It is one way designers can influence model output before someone sends a request.\n\n* * *\n\n## What is a system prompt?\n\nA system prompt, also called a system message, system instruction, or meta-prompt, is a set of natural-language instructions that tells an AI system how to behave and perform. It runs behind the scenes, but it shapes every response people receive.\n\nWhen someone sends a message, that input is processed in the context of the system prompt. A system prompt can govern:\n\n-   What the AI system's role and purpose are\n-   How it should respond and what it should avoid\n-   What tone and personality it should express\n-   What format its responses should follow\n\nSystem prompts require clear information architecture, precise and consistent language, and concise writing. They are also a shared design artifact, requiring collaboration with product managers, engineers, and applied scientists for refinement.\n\n* * *\n\n## Structure a system prompt\n\nStart by organizing a system prompt into four components: role, task, rules, and examples. This structure makes the prompt easier to test, scale, and iterate.\n\n| Component | Description |\n| --- | --- |\n| Role | Defines the AI system's baseline persona, purpose, and point of view so its responses match expectations. |\n| Task | Defines the specific action the AI system performs. |\n| Rules | Specifies how the task should be accomplished, including guardrails that prevent harmful output. |\n| Example output | Gives the system an examp\n\n\n========================================================================\n[12] Define prompts for complex tasks（Fluent 2 官网 Content Engineering 板块）\nsource: https://fluent2.microsoft.design/content-engineering/define-prompts-for-complex-tasks/\n========================================================================\n\n# Define prompts for complex tasks\n\nComplex tasks fail when prompts assume one-step intent. Design them as explicit multi-step behaviors with clear context assumptions and explicit output contracts.\n\nFor complex tasks, structure matters as much as wording. You need ordered steps, context layers, and clear handling for unknowns.\n\n* * *\n\n## Three context layers\n\nA complex prompt should account for three layers of context. These layers change what good output looks like.\n\n| Layer | What it includes | Why it matters |\n| --- | --- | --- |\n| Internal | Intent, role, preferences, emotional state, experience level. | Changes the level of scaffolding and tone you need. |\n| Here and now | Time pressure, constraints, previous turns, available resources. | Changes what is practical in the moment. |\n| Out there | Audience, stakeholders, stakes, risk profile, organizational norms. | Changes the consequences of a wrong or incomplete answer. |\n\nIf you remove these layers and scoring does not change, your prompt is testing phrasing, not scenario quality.\n\n* * *\n\n## Complex-task structure\n\nUse the same Role → Task → Rules → Example output frame, then add explicit step structure inside Task and Rules.\n\n1.  Define one trigger for the complex task.\n2.  Break the task into ordered sub-steps.\n3.  Define what each step must produce.\n4.  State when to stop and ask for clarification.\n5.  Include one example output that matches the required format.\n\nDo not combine multiple unrelated workflows in one pattern. If the trigger ch\n",
-     "web": "atlas/cards/fluent/demos/fluent-C-v2/web.html",
-     "mobile": "atlas/cards/fluent/demos/fluent-C-v2/mobile.html",
+     "web": "cards/fluent/demos/fluent-C-v2/web.html",
+     "mobile": "cards/fluent/demos/fluent-C-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 35832,
@@ -11823,8 +11887,8 @@ window.DSW_DATA = {
      "prompt": "用 Fluent Design 风格设计：Mica 材质透底、8px 圆角卡片带 reveal 高光描边（随指针点亮）、微软蓝 #0078D4 主操作；Segoe UI Variable；connected animation 跨页连续动效。光、深度、动、材质——现代玻璃魂。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用 Fluent Design 风格设计：Mica 材质透底、8px 圆角卡片带 reveal 高光描边（随指针点亮）、微软蓝 #0078D4 主操作；Segoe UI Variable；connected animation 跨页连续动效。光、深度、动、材质——现代玻璃魂。",
-     "web": "atlas/cards/fluent/demos/fluent/web.html",
-     "mobile": "atlas/cards/fluent/demos/fluent/mobile.html",
+     "web": "cards/fluent/demos/fluent/web.html",
+     "mobile": "cards/fluent/demos/fluent/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -11946,8 +12010,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · flyme-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】国产定制 Android 设计标杆支线：份额小而审美影响大；现任语言 Alive Design——'给功能、视效、交互赋予生命感'，从自然取色。【结构】单手优先轻量多任务：Smart Bar 自适应底栏（超载自动收纳），小窗谱系 3.0→4.0（贴边/双指缩放/指纹聚合启动）；车机大屏延续同一空间语言。【字体】精致克制（字名待验证）；文字传统=诗意文案+结构文字版式化。【颜色】'优先从自然中提取颜色'的全新色彩体系（色值禁编造）；小清新低饱和共识底色。【排版】轻盈留白、分层克制；结构文字重排带来'独一无二的视觉效果'。【质感】通透轻盈；模糊/玻璃参数宁缺勿编。【动效】词根=灵动/优雅/从容/生命感；552 项精修传统；卡顿帧降 78%。【负面】排除系统广告与臃肿预装（0 广告 0 预装）、电竞重工业风、商务厚重风、重拟物、无锚点高饱和撞色。【边界】Alive Design 是 Flyme 10（2023）现任语言，此前 Flyme 9 为'轻盈灵动+安全'；保留 Alive 自然观、小窗/Smart Bar 谱系、PANDAER 三枚指纹。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · flyme-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】国产定制 Android 设计标杆支线：份额小而审美影响大；现任语言 Alive Design——'给功能、视效、交互赋予生命感'，从自然取色。【结构】单手优先轻量多任务：Smart Bar 自适应底栏（超载自动收纳），小窗谱系 3.0→4.0（贴边/双指缩放/指纹聚合启动）；车机大屏延续同一空间语言。【字体】精致克制（字名待验证）；文字传统=诗意文案+结构文字版式化。【颜色】'优先从自然中提取颜色'的全新色彩体系（色值禁编造）；小清新低饱和共识底色。【排版】轻盈留白、分层克制；结构文字重排带来'独一无二的视觉效果'。【质感】通透轻盈；模糊/玻璃参数宁缺勿编。【动效】词根=灵动/优雅/从容/生命感；552 项精修传统；卡顿帧降 78%。【负面】排除系统广告与臃肿预装（0 广告 0 预装）、电竞重工业风、商务厚重风、重拟物、无锚点高饱和撞色。【边界】Alive Design 是 Flyme 10（2023）现任语言，此前 Flyme 9 为'轻盈灵动+安全'；保留 Alive 自然观、小窗/Smart Bar 谱系、PANDAER 三枚指纹。\n",
-     "web": "atlas/cards/flyme/demos/flyme-L-v2/web.html",
-     "mobile": "atlas/cards/flyme/demos/flyme-L-v2/mobile.html",
+     "web": "cards/flyme/demos/flyme-L-v2/web.html",
+     "mobile": "cards/flyme/demos/flyme-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 51698,
@@ -12017,12 +12081,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/frutiger-aero/demos/frutiger-aero/web.html"
+     "path": "cards/frutiger-aero/demos/frutiger-aero/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/frutiger-aero/demos/frutiger-aero/mobile.html"
+     "path": "cards/frutiger-aero/demos/frutiger-aero/mobile.html"
     }
    ],
    "one": "Frutiger Aero：蓝天、水珠、亮晶晶的绿叶——2005 年想象出来的干净未来，科技乐观主义的巅峰。",
@@ -12129,8 +12193,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · frutiger-aero-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Frutiger Aero 风格设计：湛蓝天空渐变 #7EC8F5 到白云，亮晶晶的水珠气泡（白色高光弧），光洁绿叶与波浪草地；玻璃光泽按钮与面板；Frutiger/Segoe UI 人文无衬线；动效为气泡上浮、光泽扫过；一切干净、水润、乐观——2005 年想象出来的环保未来。禁暗色与锐角。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · frutiger-aero-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Frutiger Aero 风格设计：湛蓝天空渐变 #7EC8F5 到白云，亮晶晶的水珠气泡（白色高光弧），光洁绿叶与波浪草地；玻璃光泽按钮与面板；Frutiger/Segoe UI 人文无衬线；动效为气泡上浮、光泽扫过；一切干净、水润、乐观——2005 年想象出来的环保未来。禁暗色与锐角。\n",
-     "web": "atlas/cards/frutiger-aero/demos/frutiger-aero-L-v2/web.html",
-     "mobile": "atlas/cards/frutiger-aero/demos/frutiger-aero-L-v2/mobile.html",
+     "web": "cards/frutiger-aero/demos/frutiger-aero-L-v2/web.html",
+     "mobile": "cards/frutiger-aero/demos/frutiger-aero-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 46592,
@@ -12208,12 +12272,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/gen-z-chaos/demos/gen-z-chaos/web.html"
+     "path": "cards/gen-z-chaos/demos/gen-z-chaos/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/gen-z-chaos/demos/gen-z-chaos/mobile.html"
+     "path": "cards/gen-z-chaos/demos/gen-z-chaos/mobile.html"
     }
    ],
    "one": "Gen Z 混乱美学（Gen Z Chaos）：贴纸弹幕截图糊满一屏——乱，但乱得像我今晚刷到的信息流。",
@@ -12284,8 +12348,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · gen-z-chaos-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Gen Z 混乱美学（Gen Z Chaos）设计：奶油底 #FFF6E8 上贴满旋转层叠的贴纸块（泡泡糖粉 #FF5DA2、电光青 #00E5FF、荧光黄 #FFE14D、香芋紫 #B39DFF，粗黑描边像剪出来的）；字体混排（Impact+手写+弹幕体），文字短促口语化；元素各自漂移弹跳，信息密度拉满不留白。乱得欢天喜地，像一屏信息流爆炸。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · gen-z-chaos-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Gen Z 混乱美学（Gen Z Chaos）设计：奶油底 #FFF6E8 上贴满旋转层叠的贴纸块（泡泡糖粉 #FF5DA2、电光青 #00E5FF、荧光黄 #FFE14D、香芋紫 #B39DFF，粗黑描边像剪出来的）；字体混排（Impact+手写+弹幕体），文字短促口语化；元素各自漂移弹跳，信息密度拉满不留白。乱得欢天喜地，像一屏信息流爆炸。\n",
-     "web": "atlas/cards/gen-z-chaos/demos/gen-z-chaos-L-v2/web.html",
-     "mobile": "atlas/cards/gen-z-chaos/demos/gen-z-chaos-L-v2/mobile.html",
+     "web": "cards/gen-z-chaos/demos/gen-z-chaos-L-v2/web.html",
+     "mobile": "cards/gen-z-chaos/demos/gen-z-chaos-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 34611,
@@ -12360,12 +12424,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/generative-art/demos/generative-art/web.html"
+     "path": "cards/generative-art/demos/generative-art/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/generative-art/demos/generative-art/mobile.html"
+     "path": "cards/generative-art/demos/generative-art/mobile.html"
     }
    ],
    "one": "生成艺术（Generative Art）：艺术家写规则，算法来作画——每一帧都是限量款。",
@@ -12449,8 +12513,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · generative-art-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用生成艺术（Generative Art）手法设计：深蓝夜空底 #101423，Perlin 噪声驱动的粒子流场（流场青 #4FD1C5 主色、扰动粉 #F687B3 对撞、采样黄点缀）40 颗粒子沿流线蜿蜒，七条细流线从底部上升；左下角等宽注释 seed 号与参数签名。艺术家写规则，算法作画——每一帧都独一无二。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · generative-art-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用生成艺术（Generative Art）手法设计：深蓝夜空底 #101423，Perlin 噪声驱动的粒子流场（流场青 #4FD1C5 主色、扰动粉 #F687B3 对撞、采样黄点缀）40 颗粒子沿流线蜿蜒，七条细流线从底部上升；左下角等宽注释 seed 号与参数签名。艺术家写规则，算法作画——每一帧都独一无二。\n",
-     "web": "atlas/cards/generative-art/demos/generative-art-L-v2/web.html",
-     "mobile": "atlas/cards/generative-art/demos/generative-art-L-v2/mobile.html",
+     "web": "cards/generative-art/demos/generative-art-L-v2/web.html",
+     "mobile": "cards/generative-art/demos/generative-art-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31341,
@@ -12527,12 +12591,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/glassmorphism/demos/glassmorphism/web.html"
+     "path": "cards/glassmorphism/demos/glassmorphism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/glassmorphism/demos/glassmorphism/mobile.html"
+     "path": "cards/glassmorphism/demos/glassmorphism/mobile.html"
     }
    ],
    "one": "玻璃拟态（Glassmorphism）：把界面做成一叠磨砂玻璃片——内容隔着玻璃看世界，光从后面透出来。",
@@ -12687,8 +12751,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n玻璃拟态把界面组织成一叠磨砂玻璃板浮在彩色光之上：背景先铺大块彩色渐变或光斑，内容放在半透明、背景模糊的玻璃面板上。层级靠「透」表达——越重要的层越实、越清晰。玻璃是组织层级的手法，不是内容本体。\n\n色彩\n背景必须提供足够的色彩变化供玻璃折射：亮色光斑、极光渐变或深色霓虹都常见，颜色写在背景层而非控件层。玻璃面板只用低透明度的白或中性色；文字用纯白或深色并保证与背景对比达标（正文约 4.5:1），辅文也须可读。具体色板不作唯一规定。\n\n字体\n本风格不限定字体。常见做法：系统无衬线（SF Pro / Inter 一类）配浅色文字，标题加字重；玻璃上的小字密度要低，必要时给文字加极轻投影防糊。\n\n图形与图像\n背景图形承担「光源」职责：抽象光斑、极光形、3D 抽象形体或高质量摄影皆可，颜色饱和、形状大块。前景保持干净：图标用细线浅色，内容区不放装饰图形。\n\n材质与光影\n核心是三层叠加：半透明玻璃面（白色面板、不透明度 10%-30%，即 rgba 白 alpha 0.1-0.3）＋背景模糊（backdrop blur 约 10-20px）＋1px 半透明白描边提亮边缘，可再配极淡柔投影。玻璃面板堆叠深度不超过 2-3 层；没有背景模糊的半透明白是「雾」不是玻璃；模糊只作用于面板背后的背景，不模糊前景文字。\n\n布局与排版\n浮层式构图：彩色背景打底，玻璃卡片承载内容，留白充足、密度放低。栅格与栏式不作风格强制。\n\n控件与容器\n玻璃面板用于卡片与浮层；关键操作按钮可用实色面，保证辨识与对比。小号密集文字与数据表格不要放在玻璃上。\n\n动效与反馈\n悬浮、淡入与轻微上浮为主（约 200ms）；模糊值可随交互微调。注意性能：避免大面积实时模糊与多层同屏动画。\n\n限定与排除\n同屏做玻璃化的元素以一两个关键面板为主，不要所有元素都玻璃化——全部玻璃化会让层级消失、性能下降。不要不透明假玻璃面板、不要深色重投影、不要直角薄面板。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n玻璃拟态把界面组织成一叠磨砂玻璃板浮在彩色光之上：背景先铺大块彩色渐变或光斑，内容放在半透明、背景模糊的玻璃面板上。层级靠「透」表达——越重要的层越实、越清晰。玻璃是组织层级的手法，不是内容本体。\n\n色彩\n背景必须提供足够的色彩变化供玻璃折射：亮色光斑、极光渐变或深色霓虹都常见，颜色写在背景层而非控件层。玻璃面板只用低透明度的白或中性色；文字用纯白或深色并保证与背景对比达标（正文约 4.5:1），辅文也须可读。具体色板不作唯一规定。\n\n字体\n本风格不限定字体。常见做法：系统无衬线（SF Pro / Inter 一类）配浅色文字，标题加字重；玻璃上的小字密度要低，必要时给文字加极轻投影防糊。\n\n图形与图像\n背景图形承担「光源」职责：抽象光斑、极光形、3D 抽象形体或高质量摄影皆可，颜色饱和、形状大块。前景保持干净：图标用细线浅色，内容区不放装饰图形。\n\n材质与光影\n核心是三层叠加：半透明玻璃面（白色面板、不透明度 10%-30%，即 rgba 白 alpha 0.1-0.3）＋背景模糊（backdrop blur 约 10-20px）＋1px 半透明白描边提亮边缘，可再配极淡柔投影。玻璃面板堆叠深度不超过 2-3 层；没有背景模糊的半透明白是「雾」不是玻璃；模糊只作用于面板背后的背景，不模糊前景文字。\n\n布局与排版\n浮层式构图：彩色背景打底，玻璃卡片承载内容，留白充足、密度放低。栅格与栏式不作风格强制。\n\n控件与容器\n玻璃面板用于卡片与浮层；关键操作按钮可用实色面，保证辨识与对比。小号密集文字与数据表格不要放在玻璃上。\n\n动效与反馈\n悬浮、淡入与轻微上浮为主（约 200ms）；模糊值可随交互微调。注意性能：避免大面积实时模糊与多层同屏动画。\n\n限定与排除\n同屏做玻璃化的元素以一两个关键面板为主，不要所有元素都玻璃化——全部玻璃化会让层级消失、性能下降。不要不透明假玻璃面板、不要深色重投影、不要直角薄面板。",
-     "web": "atlas/cards/glassmorphism/demos/glassmorphism-B-v2/web.html",
-     "mobile": "atlas/cards/glassmorphism/demos/glassmorphism-B-v2/mobile.html",
+     "web": "cards/glassmorphism/demos/glassmorphism-B-v2/web.html",
+     "mobile": "cards/glassmorphism/demos/glassmorphism-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 28261,
@@ -12703,8 +12767,8 @@ window.DSW_DATA = {
      "prompt": "【定位】用玻璃拟态（Glassmorphism）设计：界面浮在彩色光斑之上，元素是磨砂玻璃卡片。\n【结构】大圆角（24px）半透明卡片层叠，背景必须先铺高饱和渐变光斑（紫/蓝/粉）供玻璃折射。\n【字体】SF Pro / Inter，Semibold 标题配 Regular 正文，白色为主。\n【颜色】玻璃面 rgba(255,255,255,.15)＋1px 白 30% 描边＋背景模糊 20px；文字 #FFFFFF、辅文 rgba(255,255,255,.72)；点缀靠背景光斑，不新增色。\n【排版】左对齐为主，层级靠透明度与模糊差，留白充足。\n【质感】毛玻璃、折射高光、细白描边；图标线性白。\n【动效】悬浮上浮＋模糊增强 200ms；不要生硬切换、不要纯色不透明面板、不要重投影。\n【边界】适合音乐、天气、钱包等氛围型界面；不适合高密度数据表格与打印物料。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "【定位】用玻璃拟态（Glassmorphism）设计：界面浮在彩色光斑之上，元素是磨砂玻璃卡片。\n【结构】大圆角（24px）半透明卡片层叠，背景必须先铺高饱和渐变光斑（紫/蓝/粉）供玻璃折射。\n【字体】SF Pro / Inter，Semibold 标题配 Regular 正文，白色为主。\n【颜色】玻璃面 rgba(255,255,255,.15)＋1px 白 30% 描边＋背景模糊 20px；文字 #FFFFFF、辅文 rgba(255,255,255,.72)；点缀靠背景光斑，不新增色。\n【排版】左对齐为主，层级靠透明度与模糊差，留白充足。\n【质感】毛玻璃、折射高光、细白描边；图标线性白。\n【动效】悬浮上浮＋模糊增强 200ms；不要生硬切换、不要纯色不透明面板、不要重投影。\n【边界】适合音乐、天气、钱包等氛围型界面；不适合高密度数据表格与打印物料。",
-     "web": "atlas/cards/glassmorphism/demos/glassmorphism/web.html",
-     "mobile": "atlas/cards/glassmorphism/demos/glassmorphism/mobile.html",
+     "web": "cards/glassmorphism/demos/glassmorphism/web.html",
+     "mobile": "cards/glassmorphism/demos/glassmorphism/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -12771,12 +12835,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/glitch-art/demos/glitch-art/web.html"
+     "path": "cards/glitch-art/demos/glitch-art/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/glitch-art/demos/glitch-art/mobile.html"
+     "path": "cards/glitch-art/demos/glitch-art/mobile.html"
     }
    ],
    "one": "故障艺术（Glitch Art）：把系统崩溃的瞬间裱起来——错位、撕裂、花屏，错误即审美。",
@@ -12888,8 +12952,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · glitch-art-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用故障艺术（Glitch Art）手法设计：在干净版式的视觉焦点上叠加数字错误效果——RGB 三通道分离重影（青 #00E5FF / 品红 #FF0055 各偏移 2-6px）、横向撕裂条错位、像素排序纹理；故障间歇性脉冲（2-4 秒一次），区域外保持正常可读。把系统崩溃的瞬间裱成艺术。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · glitch-art-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用故障艺术（Glitch Art）手法设计：在干净版式的视觉焦点上叠加数字错误效果——RGB 三通道分离重影（青 #00E5FF / 品红 #FF0055 各偏移 2-6px）、横向撕裂条错位、像素排序纹理；故障间歇性脉冲（2-4 秒一次），区域外保持正常可读。把系统崩溃的瞬间裱成艺术。\n",
-     "web": "atlas/cards/glitch-art/demos/glitch-art-L-v2/web.html",
-     "mobile": "atlas/cards/glitch-art/demos/glitch-art-L-v2/mobile.html",
+     "web": "cards/glitch-art/demos/glitch-art-L-v2/web.html",
+     "mobile": "cards/glitch-art/demos/glitch-art-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26805,
@@ -12958,12 +13022,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/grunge/demos/grunge/web.html"
+     "path": "cards/grunge/demos/grunge/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/grunge/demos/grunge/mobile.html"
+     "path": "cards/grunge/demos/grunge/mobile.html"
     }
    ],
    "one": "垃圾摇滚（Grunge）：撕碎的纸边和油渍污点——1990 年代的愤怒是脏的，而且是故意的。",
@@ -13043,8 +13107,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · grunge-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用垃圾摇滚（Grunge）风格设计：炭烟黑底 #23201C，灰渍斑驳与撕裂纸片层叠，Impact 白字「NOISE」微斜，打字机体乱排文字行，淤血红 #C8102E 墨点飞溅，褪白细线潦草划过；边缘全部破损，纸边撕裂墨点溅开动效。1990 年代的愤怒是脏的，而且是故意的。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · grunge-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用垃圾摇滚（Grunge）风格设计：炭烟黑底 #23201C，灰渍斑驳与撕裂纸片层叠，Impact 白字「NOISE」微斜，打字机体乱排文字行，淤血红 #C8102E 墨点飞溅，褪白细线潦草划过；边缘全部破损，纸边撕裂墨点溅开动效。1990 年代的愤怒是脏的，而且是故意的。\n",
-     "web": "atlas/cards/grunge/demos/grunge-L-v2/web.html",
-     "mobile": "atlas/cards/grunge/demos/grunge-L-v2/mobile.html",
+     "web": "cards/grunge/demos/grunge-L-v2/web.html",
+     "mobile": "cards/grunge/demos/grunge-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26854,
@@ -13118,12 +13182,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/guochao/demos/guochao/web.html"
+     "path": "cards/guochao/demos/guochao/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/guochao/demos/guochao/mobile.html"
+     "path": "cards/guochao/demos/guochao/mobile.html"
     }
    ],
    "one": "国潮（Guochao）：祥云配 oversize——老祖宗的纹样，年轻人的穿法。",
@@ -13309,8 +13373,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n传统文化的当代潮流译法：传统纹样与符号做素材库，现代潮流版式与年轻态度做表达。观感张扬、喜庆、有文化底气——红色是宣示不是怀旧；核心是深度提炼再设计，不是把传统素材原样贴上页面。\n\n色彩\n正色打底：朱砂红与中国红是基本盘（可整体换为青花蓝、黛绿等传统色系变体），鎏金赤金做线条与纹样，明黄点缀，绢白米白承载文字；红要正、金要亮，高饱和、喜庆热烈。示例值：正红 #C8102E、鎏金 #E8C170、绢白 #F5E8CE，为示例非唯一色板。\n\n字体\n中文是绝对主角：标题用特粗宋体或书法体，大字当图形用——可压在纹样上、可竖排；正文用现代黑体保持清晰，中西混排基线一致。具体字体不作规定，不使用细弱无衬线做标题。\n\n图形与图像\n素材来自传统符号库：祥云、回纹、朱雀、山水、书法笔画、印章、剪纸与版画质感；纹样可做底纹、分隔带与边框。传统元素须经转译（几何化、扁平化、夸张化）再进版面——直接贴素材只是素材堆砌。照片经红金调色可作材质，不作主视觉。\n\n材质与光影\n平面化为主：烫金描金质感、宣纸或版画颗粒、朱印拓印感；需要立体处用版画式硬影或金色勾边示意，不用拟真阴影。\n\n布局与排版\n张力优先、对称不对称皆可：纹样管氛围与边框，现代栅格管信息组织；标题区可大胆出血、大字压图，竖排是可用的传统格式；密度中高，纹样退后、标题正文在前。\n\n控件与容器\n本风格不限定控件规格：沿用项目既有组件，风格化落在红金配色、印章形强调、回纹描边等点缀上。\n\n动效与反馈\n动效沉稳有仪式感：祥云带状缓移、金线描边生长、水墨晕开、朱印盖落，节奏可带鼓点式顿挫；时长数值不作风格规定。\n\n限定与排除\n不要和风元素（浮世绘、樱花、和风波点）混入——日韩风不是国潮；不要赛博霓虹与深底荧光；不要莫兰迪低饱和与脏红暗金；不要直接贴传统素材不加工。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n传统文化的当代潮流译法：传统纹样与符号做素材库，现代潮流版式与年轻态度做表达。观感张扬、喜庆、有文化底气——红色是宣示不是怀旧；核心是深度提炼再设计，不是把传统素材原样贴上页面。\n\n色彩\n正色打底：朱砂红与中国红是基本盘（可整体换为青花蓝、黛绿等传统色系变体），鎏金赤金做线条与纹样，明黄点缀，绢白米白承载文字；红要正、金要亮，高饱和、喜庆热烈。示例值：正红 #C8102E、鎏金 #E8C170、绢白 #F5E8CE，为示例非唯一色板。\n\n字体\n中文是绝对主角：标题用特粗宋体或书法体，大字当图形用——可压在纹样上、可竖排；正文用现代黑体保持清晰，中西混排基线一致。具体字体不作规定，不使用细弱无衬线做标题。\n\n图形与图像\n素材来自传统符号库：祥云、回纹、朱雀、山水、书法笔画、印章、剪纸与版画质感；纹样可做底纹、分隔带与边框。传统元素须经转译（几何化、扁平化、夸张化）再进版面——直接贴素材只是素材堆砌。照片经红金调色可作材质，不作主视觉。\n\n材质与光影\n平面化为主：烫金描金质感、宣纸或版画颗粒、朱印拓印感；需要立体处用版画式硬影或金色勾边示意，不用拟真阴影。\n\n布局与排版\n张力优先、对称不对称皆可：纹样管氛围与边框，现代栅格管信息组织；标题区可大胆出血、大字压图，竖排是可用的传统格式；密度中高，纹样退后、标题正文在前。\n\n控件与容器\n本风格不限定控件规格：沿用项目既有组件，风格化落在红金配色、印章形强调、回纹描边等点缀上。\n\n动效与反馈\n动效沉稳有仪式感：祥云带状缓移、金线描边生长、水墨晕开、朱印盖落，节奏可带鼓点式顿挫；时长数值不作风格规定。\n\n限定与排除\n不要和风元素（浮世绘、樱花、和风波点）混入——日韩风不是国潮；不要赛博霓虹与深底荧光；不要莫兰迪低饱和与脏红暗金；不要直接贴传统素材不加工。",
-     "web": "atlas/cards/guochao/demos/guochao-B-v2/web.html",
-     "mobile": "atlas/cards/guochao/demos/guochao-B-v2/mobile.html",
+     "web": "cards/guochao/demos/guochao-B-v2/web.html",
+     "mobile": "cards/guochao/demos/guochao-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 24690,
@@ -13325,8 +13389,8 @@ window.DSW_DATA = {
      "prompt": "【定位】用国潮（Guochao / China-Chic）设计：祥云配 oversize——老祖宗的纹样，年轻人的穿法。\n【结构】传统纹样（祥云/回纹/山水）做底纹与边框，现代栅格排版，标题区可大胆出血。\n【字体】思源宋体 Heavy 特粗宋做标题、黑体做正文，点题处可放单字书法。\n【颜色】正红 #C8102E 打底、鎏金 #E8C170 做线条与点缀、墨黑 #1A1A1A 压字；红金为主，其余颜色退场。\n【排版】标题大而张扬、可竖排，正文清晰现代，中西混排注意基线统一。\n【质感】烫金纹理、朱印印章、宣纸颗粒；可拼贴波普元素，但传统纹样是主角。\n【动效】纹样缓移、金线描边生长；不要赛博霓虹、不要 3D 渲染人物、不要和风元素混入。\n【边界】适合文化 IP、节庆营销、国货品牌；不适合外资科技产品的日常界面。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "【定位】用国潮（Guochao / China-Chic）设计：祥云配 oversize——老祖宗的纹样，年轻人的穿法。\n【结构】传统纹样（祥云/回纹/山水）做底纹与边框，现代栅格排版，标题区可大胆出血。\n【字体】思源宋体 Heavy 特粗宋做标题、黑体做正文，点题处可放单字书法。\n【颜色】正红 #C8102E 打底、鎏金 #E8C170 做线条与点缀、墨黑 #1A1A1A 压字；红金为主，其余颜色退场。\n【排版】标题大而张扬、可竖排，正文清晰现代，中西混排注意基线统一。\n【质感】烫金纹理、朱印印章、宣纸颗粒；可拼贴波普元素，但传统纹样是主角。\n【动效】纹样缓移、金线描边生长；不要赛博霓虹、不要 3D 渲染人物、不要和风元素混入。\n【边界】适合文化 IP、节庆营销、国货品牌；不适合外资科技产品的日常界面。",
-     "web": "atlas/cards/guochao/demos/guochao/web.html",
-     "mobile": "atlas/cards/guochao/demos/guochao/mobile.html",
+     "web": "cards/guochao/demos/guochao/web.html",
+     "mobile": "cards/guochao/demos/guochao/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -13393,12 +13457,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/handcrafted/demos/handcrafted/web.html"
+     "path": "cards/handcrafted/demos/handcrafted/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/handcrafted/demos/handcrafted/mobile.html"
+     "path": "cards/handcrafted/demos/handcrafted/mobile.html"
     }
    ],
    "one": "手作质感（Handcrafted / Artisanal）：牛皮纸加麻绳加手写标签——不完美，所以是人做的。",
@@ -13492,8 +13556,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · handcrafted-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用手作质感（Handcrafted）风格设计：牛皮米底 #F5EFE3，深棕 #5C4B37 手缝虚线与打字机体文字，手写体标题微斜带压痕感，陶红 #C0562F 印章与布扣点缀，麻绳结与牛皮纸翘边细节；印章「盖下」顿挫与线迹逐针缝出动效。不完美，所以是人做的。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · handcrafted-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用手作质感（Handcrafted）风格设计：牛皮米底 #F5EFE3，深棕 #5C4B37 手缝虚线与打字机体文字，手写体标题微斜带压痕感，陶红 #C0562F 印章与布扣点缀，麻绳结与牛皮纸翘边细节；印章「盖下」顿挫与线迹逐针缝出动效。不完美，所以是人做的。\n",
-     "web": "atlas/cards/handcrafted/demos/handcrafted-L-v2/web.html",
-     "mobile": "atlas/cards/handcrafted/demos/handcrafted-L-v2/mobile.html",
+     "web": "cards/handcrafted/demos/handcrafted-L-v2/web.html",
+     "mobile": "cards/handcrafted/demos/handcrafted-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 36343,
@@ -13643,8 +13707,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · harmonyos-design-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】HarmonyOS NEXT 原生系统风：冷静极简、克制精致的'宇宙蓝×雪域灰'多端 OS 界面，内容优先、大圆角容器、轻透光材质。【结构】单列+底部页签（手机）/双栏（平板）/多栏（PC）；信息装在圆角卡片里，卡片间 12vp、控件间 8-16vp；浮层按顶栏→底部→弹窗→半模态做由薄到厚的透光层级；支持服务卡片上桌面的原子化布局（2×2/2×4）。【字体】HarmonyOS Sans（9 字重+可变字体），展示文本 56/48/38 配 Light、标题 30/24/20 配 Bold、正文 16/14/12；图标用字体化 Symbol（1.5vp 线性描边、圆头、与文本同基线）；单页字体≤2。【颜色】雪域灰/纯白底，品牌高亮仅宇宙蓝（浅 #0A59F7/深 #317AF7）；文本按 90/60/40/20% 四级透明度分级；状态色仅 #E84026/#ED6F21/#64BB5C；主色相≤3，深浅色双态都要成立。【排版】4/8vp 间距体系；手机左右边距 16vp；行首标点禁则、行尾悬挂、中西文混排空隙；并列元素 3-5 个。【质感】沉浸光感：容器是可透光薄雾介质（顶部最薄、半模态最厚），轻折射轻模糊，忌重投影与实色层叠；图标上浅下深克制渐变+光感勾边。【动效】快而跟手：长距≤350ms/短距≤250ms/微动≤150ms，平滑柔和曲线禁线性；一屏一核心动效；品牌特效母题=拖尾/融球/发光/磁吸。【负面】不要高饱和多彩铺陈、不要尖锐直角图形、不要重投影拟物、不要斜向渐变图标底、不要广告感卡片、不要>350ms 动效、背景不要透明色。【边界】仅用于鸿蒙原生语境（ArkUI/token 生态+多端矩阵）；'元服务/服务卡片/实况窗'概念不可移植套用；深浅色与多端断点必须双验证。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · harmonyos-design-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】HarmonyOS NEXT 原生系统风：冷静极简、克制精致的'宇宙蓝×雪域灰'多端 OS 界面，内容优先、大圆角容器、轻透光材质。【结构】单列+底部页签（手机）/双栏（平板）/多栏（PC）；信息装在圆角卡片里，卡片间 12vp、控件间 8-16vp；浮层按顶栏→底部→弹窗→半模态做由薄到厚的透光层级；支持服务卡片上桌面的原子化布局（2×2/2×4）。【字体】HarmonyOS Sans（9 字重+可变字体），展示文本 56/48/38 配 Light、标题 30/24/20 配 Bold、正文 16/14/12；图标用字体化 Symbol（1.5vp 线性描边、圆头、与文本同基线）；单页字体≤2。【颜色】雪域灰/纯白底，品牌高亮仅宇宙蓝（浅 #0A59F7/深 #317AF7）；文本按 90/60/40/20% 四级透明度分级；状态色仅 #E84026/#ED6F21/#64BB5C；主色相≤3，深浅色双态都要成立。【排版】4/8vp 间距体系；手机左右边距 16vp；行首标点禁则、行尾悬挂、中西文混排空隙；并列元素 3-5 个。【质感】沉浸光感：容器是可透光薄雾介质（顶部最薄、半模态最厚），轻折射轻模糊，忌重投影与实色层叠；图标上浅下深克制渐变+光感勾边。【动效】快而跟手：长距≤350ms/短距≤250ms/微动≤150ms，平滑柔和曲线禁线性；一屏一核心动效；品牌特效母题=拖尾/融球/发光/磁吸。【负面】不要高饱和多彩铺陈、不要尖锐直角图形、不要重投影拟物、不要斜向渐变图标底、不要广告感卡片、不要>350ms 动效、背景不要透明色。【边界】仅用于鸿蒙原生语境（ArkUI/token 生态+多端矩阵）；'元服务/服务卡片/实况窗'概念不可移植套用；深浅色与多端断点必须双验证。\n",
-     "web": "atlas/cards/harmonyos-design/demos/harmonyos-design-L-v2/web.html",
-     "mobile": "atlas/cards/harmonyos-design/demos/harmonyos-design-L-v2/mobile.html",
+     "web": "cards/harmonyos-design/demos/harmonyos-design-L-v2/web.html",
+     "mobile": "cards/harmonyos-design/demos/harmonyos-design-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 41242,
@@ -13720,12 +13784,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/high-tech/demos/high-tech/web.html"
+     "path": "cards/high-tech/demos/high-tech/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/high-tech/demos/high-tech/mobile.html"
+     "path": "cards/high-tech/demos/high-tech/mobile.html"
     }
    ],
    "one": "高科技风（High-Tech Industrial）：拉丝铝板加琥珀数码管——不装饰，工业本身就是风格。",
@@ -13808,8 +13872,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · high-tech-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用高科技风（High-Tech Industrial）风格设计：拉丝铝面板 #9AA1AA（垂直细丝纹）嵌入黑屏模块 #1A1D22——三颗琥珀 LED #FF9E3D 从亮到暗、青绿数码管字 #7FE3D4「SYS 87%」、橙色电平条步进、四角沉头螺丝丝印标签；LED 呼吸闪烁读数刷新。不装饰——工业本身就是风格。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · high-tech-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用高科技风（High-Tech Industrial）风格设计：拉丝铝面板 #9AA1AA（垂直细丝纹）嵌入黑屏模块 #1A1D22——三颗琥珀 LED #FF9E3D 从亮到暗、青绿数码管字 #7FE3D4「SYS 87%」、橙色电平条步进、四角沉头螺丝丝印标签；LED 呼吸闪烁读数刷新。不装饰——工业本身就是风格。\n",
-     "web": "atlas/cards/high-tech/demos/high-tech-L-v2/web.html",
-     "mobile": "atlas/cards/high-tech/demos/high-tech-L-v2/mobile.html",
+     "web": "cards/high-tech/demos/high-tech-L-v2/web.html",
+     "mobile": "cards/high-tech/demos/high-tech-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25709,
@@ -13882,12 +13946,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/holographic/demos/holographic/web.html"
+     "path": "cards/holographic/demos/holographic/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/holographic/demos/holographic/mobile.html"
+     "path": "cards/holographic/demos/holographic/mobile.html"
     }
    ],
    "one": "全息珠光（Holographic）：镭射糖纸的数字转世——颜色随角度流转，粉青黄紫一个都不落。",
@@ -14020,8 +14084,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · holographic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用全息珠光（Holographic）风格设计：多段低饱和彩虹渐变（樱粉 #FFD6E8→冰青 #C9F2FF→薄荷→雾紫 #E4D9FF）作底或填充，斜向高光扫过模拟角度流转；渐变文字加细描边；整体像镭射糖纸——闪、润、仙；饱和度必须压住，一高就廉价。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · holographic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用全息珠光（Holographic）风格设计：多段低饱和彩虹渐变（樱粉 #FFD6E8→冰青 #C9F2FF→薄荷→雾紫 #E4D9FF）作底或填充，斜向高光扫过模拟角度流转；渐变文字加细描边；整体像镭射糖纸——闪、润、仙；饱和度必须压住，一高就廉价。\n",
-     "web": "atlas/cards/holographic/demos/holographic-L-v2/web.html",
-     "mobile": "atlas/cards/holographic/demos/holographic-L-v2/mobile.html",
+     "web": "cards/holographic/demos/holographic-L-v2/web.html",
+     "mobile": "cards/holographic/demos/holographic-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 24966,
@@ -14096,12 +14160,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/hud-fui/demos/hud-fui/web.html"
+     "path": "cards/hud-fui/demos/hud-fui/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/hud-fui/demos/hud-fui/mobile.html"
+     "path": "cards/hud-fui/demos/hud-fui/mobile.html"
     }
    ],
    "one": "HUD / 科幻 FUI：全息投影出来的操作界面——发光的线框环、飞快刷新的战术数据，像戴上了钢铁侠的面罩。",
@@ -14192,8 +14256,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · hud-fui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 HUD / 科幻 FUI 风格设计：深空黑底 #04121C，全息青 #00E5FF 发光细线构成环形仪表、十字准星、弧形进度与括号取景框；数据用等宽字快速刷新，标签用 Eurostile 风宽体大写拉开字距；警报与敌方标识专用橙红 #FF3D00；动效快速精准——扫描旋转、数据跳动、充电点亮；不要圆润慢速、写实材质和浅色背景。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · hud-fui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 HUD / 科幻 FUI 风格设计：深空黑底 #04121C，全息青 #00E5FF 发光细线构成环形仪表、十字准星、弧形进度与括号取景框；数据用等宽字快速刷新，标签用 Eurostile 风宽体大写拉开字距；警报与敌方标识专用橙红 #FF3D00；动效快速精准——扫描旋转、数据跳动、充电点亮；不要圆润慢速、写实材质和浅色背景。\n",
-     "web": "atlas/cards/hud-fui/demos/hud-fui-L-v2/web.html",
-     "mobile": "atlas/cards/hud-fui/demos/hud-fui-L-v2/mobile.html",
+     "web": "cards/hud-fui/demos/hud-fui-L-v2/web.html",
+     "mobile": "cards/hud-fui/demos/hud-fui-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 24698,
@@ -14343,8 +14407,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · hyperos-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】小米 HyperOS/MIUI 风格：内容优先、鲜活生命感的国产大众向手机 OS；物理动效×柔光玻璃×高密度信息三位一体，气质年轻亲和、流畅'一气呵成'，跨手机/平板/手表/汽车/家居同一种语言。【结构】白底原生应用：超大左对齐页标题+全宽胶囊搜索/通知条+发丝线高密度列表+右缘字母索引；媒体类零间隙满版网格、悬浮磨砂胶囊 Tab；桌面网格均匀宽松，小部件堆叠、大小文件夹；平板用可切换导航的悬浮框架。【字体】MiSans 家族（几何中文无衬线、10 字重可变、免费商用）：标题整页最大 MiSans Bold；数字超大极细字重当视觉主角（时钟/温度）；正文小号、元数据置灰。【颜色】品牌层小米橙 #FF6900+近黑/灰（营销物料用）；UI 层白/深炭底+高饱和亮蓝交互主色（主按钮/索引高亮/字标 OS）+语义色小色块（绿电话、琥珀笔记、紫渐变卡）；支持随内容变色（天气页整屏天空蓝）与深色夜色态。【排版】大标题→分组灰字→列表主文→灰色元数据四级；信息密度中高但以玻璃分层与宽松网格呼吸。【质感】柔光玻璃（会呼吸的材质）：高透磨砂容器+白色发丝光边+深炭文字浮于实景照片/流动渐变壁纸上；通透度随内容自适应；弱投影；写实 3D 渲染壁纸（星球/真实地标）或抽象流体丝带。【动效】物理真实+光反馈：弹簧曲线、动态圆角、G2 跟手、涟漪反馈、控件级实时模糊；点按有光、拖拽光随轨迹流动；跨层连续转场；弹性但不卡通、灵动但不炫技。【负面】不要把橙当 UI 主色；不要重拟物纹理；不要直角 Brutalist/新丑风；不要深投影卡片堆叠；不要全屏无差别毛玻璃；不要匀速线性机械动效；不要长投影/线描单色图标。【边界】适配系统遮罩图标（开发者交直角方形图、系统统一裁切）；深色模式必做；跨端界面语言一致（人车家全生态）。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · hyperos-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】小米 HyperOS/MIUI 风格：内容优先、鲜活生命感的国产大众向手机 OS；物理动效×柔光玻璃×高密度信息三位一体，气质年轻亲和、流畅'一气呵成'，跨手机/平板/手表/汽车/家居同一种语言。【结构】白底原生应用：超大左对齐页标题+全宽胶囊搜索/通知条+发丝线高密度列表+右缘字母索引；媒体类零间隙满版网格、悬浮磨砂胶囊 Tab；桌面网格均匀宽松，小部件堆叠、大小文件夹；平板用可切换导航的悬浮框架。【字体】MiSans 家族（几何中文无衬线、10 字重可变、免费商用）：标题整页最大 MiSans Bold；数字超大极细字重当视觉主角（时钟/温度）；正文小号、元数据置灰。【颜色】品牌层小米橙 #FF6900+近黑/灰（营销物料用）；UI 层白/深炭底+高饱和亮蓝交互主色（主按钮/索引高亮/字标 OS）+语义色小色块（绿电话、琥珀笔记、紫渐变卡）；支持随内容变色（天气页整屏天空蓝）与深色夜色态。【排版】大标题→分组灰字→列表主文→灰色元数据四级；信息密度中高但以玻璃分层与宽松网格呼吸。【质感】柔光玻璃（会呼吸的材质）：高透磨砂容器+白色发丝光边+深炭文字浮于实景照片/流动渐变壁纸上；通透度随内容自适应；弱投影；写实 3D 渲染壁纸（星球/真实地标）或抽象流体丝带。【动效】物理真实+光反馈：弹簧曲线、动态圆角、G2 跟手、涟漪反馈、控件级实时模糊；点按有光、拖拽光随轨迹流动；跨层连续转场；弹性但不卡通、灵动但不炫技。【负面】不要把橙当 UI 主色；不要重拟物纹理；不要直角 Brutalist/新丑风；不要深投影卡片堆叠；不要全屏无差别毛玻璃；不要匀速线性机械动效；不要长投影/线描单色图标。【边界】适配系统遮罩图标（开发者交直角方形图、系统统一裁切）；深色模式必做；跨端界面语言一致（人车家全生态）。\n",
-     "web": "atlas/cards/hyperos/demos/hyperos-L-v2/web.html",
-     "mobile": "atlas/cards/hyperos/demos/hyperos-L-v2/mobile.html",
+     "web": "cards/hyperos/demos/hyperos-L-v2/web.html",
+     "mobile": "cards/hyperos/demos/hyperos-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 43383,
@@ -14415,12 +14479,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/inflated-3d/demos/inflated-3d/web.html"
+     "path": "cards/inflated-3d/demos/inflated-3d/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/inflated-3d/demos/inflated-3d/mobile.html"
+     "path": "cards/inflated-3d/demos/inflated-3d/mobile.html"
     }
    ],
    "one": "充气质感（Inflated / Puffy 3D）：给字母打气——每个字都胖得能弹起来。",
@@ -14569,8 +14633,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · inflated-3d-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用充气质感（Inflated/Puffy 3D）风格设计：粉白底 #FFF0F5，主体文字/图形做软体膨胀——轮廓鼓起边缘圆化（气球粉 #FF8FB5 亮面、橡胶深粉 #E8608A 暗部），左上长椭圆白色高光条，软体挤压回弹漂浮动效，柔近投影。给字母打气——胖得能弹起来。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · inflated-3d-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用充气质感（Inflated/Puffy 3D）风格设计：粉白底 #FFF0F5，主体文字/图形做软体膨胀——轮廓鼓起边缘圆化（气球粉 #FF8FB5 亮面、橡胶深粉 #E8608A 暗部），左上长椭圆白色高光条，软体挤压回弹漂浮动效，柔近投影。给字母打气——胖得能弹起来。\n",
-     "web": "atlas/cards/inflated-3d/demos/inflated-3d-L-v2/web.html",
-     "mobile": "atlas/cards/inflated-3d/demos/inflated-3d-L-v2/mobile.html",
+     "web": "cards/inflated-3d/demos/inflated-3d-L-v2/web.html",
+     "mobile": "cards/inflated-3d/demos/inflated-3d-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 33449,
@@ -14639,12 +14703,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/ink-wash/demos/ink-wash/web.html"
+     "path": "cards/ink-wash/demos/ink-wash/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/ink-wash/demos/ink-wash/mobile.html"
+     "path": "cards/ink-wash/demos/ink-wash/mobile.html"
     }
    ],
    "one": "水墨风（Ink Wash）：墨分五色——焦浓重淡清，一笔下去山水自己生长。",
@@ -14851,8 +14915,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n以水墨语言组织界面：墨是唯一\"颜料\"，靠浓淡分层；主体集中、四边空阔，有氤氲气，不铺中国风元素。\n\n色彩\n暖纸白底，层次由同一近黑墨色的浓淡五阶（焦浓重淡清）：焦浓作主体与重点文字，淡清作远景与次级信息；彩色仅朱砂印色，用于印章与强调，不引入第二种彩。\n\n字体\n标题用楷行书法体或宋体，可竖排；正文用细宋或细黑，字号小、字距放宽，不抢墨；具体字体与横竖排不作规定。\n\n图形与图像\n核心图形是笔墨痕迹：晕染墨团、浓淡山形、飞白、勾勒；图标用线条式，淡墨或朱砂着色；锐利矢量、立体插画与写实照片破坏墨感，照片只作淡化背景。\n\n材质与光影\n纸纹底（宣纸肌理）；墨迹边缘自然洇开，不做锐利硬边；不用投影高光——墨阶即明暗，强调用浓墨，不是阴影。\n\n布局与排版\n留白是构图本体：空白承担天、水、云烟，主体聚于一角或一侧，构图不对称、重心偏侧；层级靠墨阶与位置（浓近重、淡远轻），不用线框分区；不规定页面功能与业务结构。\n\n控件与容器\n不限定控件规格：按钮、输入框、卡片沿用既有做法，落在墨语内——状态用墨阶或朱砂描边区分，容器弱化边框、以纸色或墨晕分区。\n\n动效与反馈\n动效是\"墨\"的节奏：墨晕缓慢洇开、笔画按运笔顺序生长、朱印盖落，节奏缓似研墨；时长缓动不作规定；反馈避免弹跳卡通。\n\n限定与排除\n不要铺满纹样与金色，不为塞信息填满画布；勿与侘寂混淆——水墨重气韵，不重枯寂；深色\"夜山\"不作要求。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n以水墨语言组织界面：墨是唯一\"颜料\"，靠浓淡分层；主体集中、四边空阔，有氤氲气，不铺中国风元素。\n\n色彩\n暖纸白底，层次由同一近黑墨色的浓淡五阶（焦浓重淡清）：焦浓作主体与重点文字，淡清作远景与次级信息；彩色仅朱砂印色，用于印章与强调，不引入第二种彩。\n\n字体\n标题用楷行书法体或宋体，可竖排；正文用细宋或细黑，字号小、字距放宽，不抢墨；具体字体与横竖排不作规定。\n\n图形与图像\n核心图形是笔墨痕迹：晕染墨团、浓淡山形、飞白、勾勒；图标用线条式，淡墨或朱砂着色；锐利矢量、立体插画与写实照片破坏墨感，照片只作淡化背景。\n\n材质与光影\n纸纹底（宣纸肌理）；墨迹边缘自然洇开，不做锐利硬边；不用投影高光——墨阶即明暗，强调用浓墨，不是阴影。\n\n布局与排版\n留白是构图本体：空白承担天、水、云烟，主体聚于一角或一侧，构图不对称、重心偏侧；层级靠墨阶与位置（浓近重、淡远轻），不用线框分区；不规定页面功能与业务结构。\n\n控件与容器\n不限定控件规格：按钮、输入框、卡片沿用既有做法，落在墨语内——状态用墨阶或朱砂描边区分，容器弱化边框、以纸色或墨晕分区。\n\n动效与反馈\n动效是\"墨\"的节奏：墨晕缓慢洇开、笔画按运笔顺序生长、朱印盖落，节奏缓似研墨；时长缓动不作规定；反馈避免弹跳卡通。\n\n限定与排除\n不要铺满纹样与金色，不为塞信息填满画布；勿与侘寂混淆——水墨重气韵，不重枯寂；深色\"夜山\"不作要求。",
-     "web": "atlas/cards/ink-wash/demos/ink-wash-B-v2/web.html",
-     "mobile": "atlas/cards/ink-wash/demos/ink-wash-B-v2/mobile.html",
+     "web": "cards/ink-wash/demos/ink-wash-B-v2/web.html",
+     "mobile": "cards/ink-wash/demos/ink-wash-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23278,
@@ -14867,8 +14931,8 @@ window.DSW_DATA = {
      "prompt": "用水墨风（Ink Wash）风格设计：宣纸白底 #F7F4EC，松烟墨 #2B2B2B 两团晕染成远近山峦（近浓远淡，焦浓重淡清五阶），大量留白，朱砂圆印 #B3402E 与竖排题字「山水」收角；墨晕缓慢洇开动效。墨分五色，留白即构图——一笔下去山水自己生长。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用水墨风（Ink Wash）风格设计：宣纸白底 #F7F4EC，松烟墨 #2B2B2B 两团晕染成远近山峦（近浓远淡，焦浓重淡清五阶），大量留白，朱砂圆印 #B3402E 与竖排题字「山水」收角；墨晕缓慢洇开动效。墨分五色，留白即构图——一笔下去山水自己生长。",
-     "web": "atlas/cards/ink-wash/demos/ink-wash/web.html",
-     "mobile": "atlas/cards/ink-wash/demos/ink-wash/mobile.html",
+     "web": "cards/ink-wash/demos/ink-wash/web.html",
+     "mobile": "cards/ink-wash/demos/ink-wash/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -14935,12 +14999,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/isometric/demos/isometric/web.html"
+     "path": "cards/isometric/demos/isometric/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/isometric/demos/isometric/mobile.html"
+     "path": "cards/isometric/demos/isometric/mobile.html"
     }
    ],
    "one": "等距 2.5D（Isometric）：把世界斜过来 30 度——立体感与秩序感的一次握手。",
@@ -15071,8 +15135,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · isometric-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用等距 2.5D（Isometric）风格设计：蓝图蓝白底 #EAF0F6，30° 等距平台——顶面亮蓝 #5B8DEF、左面中蓝、右面暗蓝 #3E4C66 三面明度阶梯构成立体感，元素沿网格堆叠，虚线蓝图辅助线；几何小注沿轴倾斜；元素滑入堆叠动效。把世界斜过来 30 度——立体与秩序握手。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · isometric-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用等距 2.5D（Isometric）风格设计：蓝图蓝白底 #EAF0F6，30° 等距平台——顶面亮蓝 #5B8DEF、左面中蓝、右面暗蓝 #3E4C66 三面明度阶梯构成立体感，元素沿网格堆叠，虚线蓝图辅助线；几何小注沿轴倾斜；元素滑入堆叠动效。把世界斜过来 30 度——立体与秩序握手。\n",
-     "web": "atlas/cards/isometric/demos/isometric-L-v2/web.html",
-     "mobile": "atlas/cards/isometric/demos/isometric-L-v2/mobile.html",
+     "web": "cards/isometric/demos/isometric-L-v2/web.html",
+     "mobile": "cards/isometric/demos/isometric-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 21005,
@@ -15145,12 +15209,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/japandi/demos/japandi/web.html"
+     "path": "cards/japandi/demos/japandi/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/japandi/demos/japandi/mobile.html"
+     "path": "cards/japandi/demos/japandi/mobile.html"
     }
    ],
    "one": "Japandi：日式的静，加上北欧的暖——两拨爱干净的人碰了个杯。",
@@ -15229,8 +15293,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · japandi-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Japandi 风格设计：亚麻米底 #F1EBE2，大地色系（陶粉 #A8756A、鼠尾草绿 #7D8B6F、浅木色）圆角卡片与拱形元素；圆润人文无衬线配宋体标题，字重轻、行高 1.8；实物质感摄影（亚麻陶器原木）；柔影缓动。日式的静加北欧的暖，居家刚刚好。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · japandi-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Japandi 风格设计：亚麻米底 #F1EBE2，大地色系（陶粉 #A8756A、鼠尾草绿 #7D8B6F、浅木色）圆角卡片与拱形元素；圆润人文无衬线配宋体标题，字重轻、行高 1.8；实物质感摄影（亚麻陶器原木）；柔影缓动。日式的静加北欧的暖，居家刚刚好。\n",
-     "web": "atlas/cards/japandi/demos/japandi-L-v2/web.html",
-     "mobile": "atlas/cards/japandi/demos/japandi-L-v2/mobile.html",
+     "web": "cards/japandi/demos/japandi-L-v2/web.html",
+     "mobile": "cards/japandi/demos/japandi-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26080,
@@ -15299,12 +15363,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/japanese-magazine/demos/japanese-magazine/web.html"
+     "path": "cards/japanese-magazine/demos/japanese-magazine/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/japanese-magazine/demos/japanese-magazine/mobile.html"
+     "path": "cards/japanese-magazine/demos/japanese-magazine/mobile.html"
     }
    ],
    "one": "日系杂志风（Japanese Magazine）：竖排大字压网格——密密麻麻，但每个字都喘着气。",
@@ -15395,8 +15459,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · japanese-magazine-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用日系杂志风（Japanese Magazine）排版设计：志纸白底 #F7F6F2 细线网格可见，竖排明朝体大字「暮らしの本」压右侧，密集 9px 黑体小字分行如假名注音，左上朱红 #D0342C 标签贴角与红圆点收尾；信息密但留白透气。像在原宿书店站着看完一整本《POPEYE》。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · japanese-magazine-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用日系杂志风（Japanese Magazine）排版设计：志纸白底 #F7F6F2 细线网格可见，竖排明朝体大字「暮らしの本」压右侧，密集 9px 黑体小字分行如假名注音，左上朱红 #D0342C 标签贴角与红圆点收尾；信息密但留白透气。像在原宿书店站着看完一整本《POPEYE》。\n",
-     "web": "atlas/cards/japanese-magazine/demos/japanese-magazine-L-v2/web.html",
-     "mobile": "atlas/cards/japanese-magazine/demos/japanese-magazine-L-v2/mobile.html",
+     "web": "cards/japanese-magazine/demos/japanese-magazine-L-v2/web.html",
+     "mobile": "cards/japanese-magazine/demos/japanese-magazine-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26452,
@@ -15465,12 +15529,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/japanese-minimal/demos/japanese-minimal/web.html"
+     "path": "cards/japanese-minimal/demos/japanese-minimal/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/japanese-minimal/demos/japanese-minimal/mobile.html"
+     "path": "cards/japanese-minimal/demos/japanese-minimal/mobile.html"
     }
    ],
    "one": "日式极简（Japanese Minimalism）：留白不是空，是呼吸——MUJI 式的朴素，安静到能听见纸的声音。",
@@ -15542,8 +15606,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · japanese-minimal-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用日式极简（侘寂）风格设计：和纸白 #F6F3EC 底，留白占一半以上，构图不对称；墨色 #3A3733 文字，宋体（Noto Serif SC）行距 2.0 字距放宽；朱红 #B3402E 仅作印章式点缀；和纸纹理与手作感摄影；动效 500ms 缓慢淡入如呼吸。素净温润，不完美即美。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · japanese-minimal-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用日式极简（侘寂）风格设计：和纸白 #F6F3EC 底，留白占一半以上，构图不对称；墨色 #3A3733 文字，宋体（Noto Serif SC）行距 2.0 字距放宽；朱红 #B3402E 仅作印章式点缀；和纸纹理与手作感摄影；动效 500ms 缓慢淡入如呼吸。素净温润，不完美即美。\n",
-     "web": "atlas/cards/japanese-minimal/demos/japanese-minimal-L-v2/web.html",
-     "mobile": "atlas/cards/japanese-minimal/demos/japanese-minimal-L-v2/mobile.html",
+     "web": "cards/japanese-minimal/demos/japanese-minimal-L-v2/web.html",
+     "mobile": "cards/japanese-minimal/demos/japanese-minimal-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 19141,
@@ -15618,12 +15682,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/kawaii-pastel/demos/kawaii-pastel/web.html"
+     "path": "cards/kawaii-pastel/demos/kawaii-pastel/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/kawaii-pastel/demos/kawaii-pastel/mobile.html"
+     "path": "cards/kawaii-pastel/demos/kawaii-pastel/mobile.html"
     }
    ],
    "one": "可爱粉彩（Kawaii / Pastel）：圆脸加腮红再撒点星星——温柔也是一种设计世界观。",
@@ -15696,8 +15760,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · kawaii-pastel-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用可爱粉彩（Kawaii/Pastel）风格设计：樱粉白底 #FFF0F5，圆形主体（樱粉 #FFB7C5）配点眼、微笑弧与腮红圆 #FFB3C6，奶黄星星 #FFE082 与圆点点缀；圆体字（M PLUS Rounded/站酷快乐体）微跳动排布；轻轻 Q 弹与星星闪烁动效；无锐角无高饱和。软乎治愈，棉花糖的世界。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · kawaii-pastel-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用可爱粉彩（Kawaii/Pastel）风格设计：樱粉白底 #FFF0F5，圆形主体（樱粉 #FFB7C5）配点眼、微笑弧与腮红圆 #FFB3C6，奶黄星星 #FFE082 与圆点点缀；圆体字（M PLUS Rounded/站酷快乐体）微跳动排布；轻轻 Q 弹与星星闪烁动效；无锐角无高饱和。软乎治愈，棉花糖的世界。\n",
-     "web": "atlas/cards/kawaii-pastel/demos/kawaii-pastel-L-v2/web.html",
-     "mobile": "atlas/cards/kawaii-pastel/demos/kawaii-pastel-L-v2/mobile.html",
+     "web": "cards/kawaii-pastel/demos/kawaii-pastel-L-v2/web.html",
+     "mobile": "cards/kawaii-pastel/demos/kawaii-pastel-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 34221,
@@ -15825,8 +15889,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · keep-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】中文运动健身 App'自律系'风格：中性克制+荧光信号色+数据面板，专业而不内卷。【结构】底部 Tab 五区（课程流/运动/日程周历/社区打卡/我的数据）；首页只留课程+计划两入口；训练页全屏视频+321 倒计时+动作进度环。【字体】系统黑体族无衬线；数字巨大、单位极小；配速用 4'56'' 分秒格式；口号短句排版。【颜色】近黑深灰（源自品牌紫灰）为暗面，白/浅灰为内容底；荧光黄绿仅作信号灯强调（数据/主按钮/进度）；金仅限奖牌材质；全界面≤3 彩+中性灰阶。【排版】图上文下卡片网格；'K 难度·分钟·千卡'三元信息行；筛选胶囊（难度/部位/时长）；大留白、圆角统一。【质感】哑光平面为主；深色态荧光绿微光晕；勋章/奖牌允许锌合金电镀渐变华丽质感，其余不做拟物。【动效】成就反馈闭环：321 倒计时、里程滚动、勋章弹出升级、雷达图生长；短促干脆+语音播报伴随。【负面】无黑金全局化、无热血橙红、无课程封面插画化、无羞辱式文案、无玻璃拟态、无衬线体、无炫彩 AI 对话框。【边界】运动中=深色沉浸+绿信号灯；浏览/社区/商城=浅色内容流；插画与 3D 卡通只用于运营活动和学生场景。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · keep-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】中文运动健身 App'自律系'风格：中性克制+荧光信号色+数据面板，专业而不内卷。【结构】底部 Tab 五区（课程流/运动/日程周历/社区打卡/我的数据）；首页只留课程+计划两入口；训练页全屏视频+321 倒计时+动作进度环。【字体】系统黑体族无衬线；数字巨大、单位极小；配速用 4'56'' 分秒格式；口号短句排版。【颜色】近黑深灰（源自品牌紫灰）为暗面，白/浅灰为内容底；荧光黄绿仅作信号灯强调（数据/主按钮/进度）；金仅限奖牌材质；全界面≤3 彩+中性灰阶。【排版】图上文下卡片网格；'K 难度·分钟·千卡'三元信息行；筛选胶囊（难度/部位/时长）；大留白、圆角统一。【质感】哑光平面为主；深色态荧光绿微光晕；勋章/奖牌允许锌合金电镀渐变华丽质感，其余不做拟物。【动效】成就反馈闭环：321 倒计时、里程滚动、勋章弹出升级、雷达图生长；短促干脆+语音播报伴随。【负面】无黑金全局化、无热血橙红、无课程封面插画化、无羞辱式文案、无玻璃拟态、无衬线体、无炫彩 AI 对话框。【边界】运动中=深色沉浸+绿信号灯；浏览/社区/商城=浅色内容流；插画与 3D 卡通只用于运营活动和学生场景。\n",
-     "web": "atlas/cards/keep/demos/keep-L-v2/web.html",
-     "mobile": "atlas/cards/keep/demos/keep-L-v2/mobile.html",
+     "web": "cards/keep/demos/keep-L-v2/web.html",
+     "mobile": "cards/keep/demos/keep-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 43277,
@@ -15894,12 +15958,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/letterpress/demos/letterpress/web.html"
+     "path": "cards/letterpress/demos/letterpress/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/letterpress/demos/letterpress/mobile.html"
+     "path": "cards/letterpress/demos/letterpress/mobile.html"
     }
    ],
    "one": "活版印刷（Letterpress）：铅字深深压进棉纸——字是有重量的，摸得到。",
@@ -16016,8 +16080,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · letterpress-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用活版印刷（Letterpress）风格设计：棉纸米底 #F1EDE2 带纸纹噪点，油墨黑褐 #3E3A32 衬线特粗大字「PRESS」带边缘洇墨与凹槽压痕感（内阴影反向），斜体小注与细线同质感；一两色专色、按压回弹入场动效。铅字压进棉纸——字是有重量的。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · letterpress-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用活版印刷（Letterpress）风格设计：棉纸米底 #F1EDE2 带纸纹噪点，油墨黑褐 #3E3A32 衬线特粗大字「PRESS」带边缘洇墨与凹槽压痕感（内阴影反向），斜体小注与细线同质感；一两色专色、按压回弹入场动效。铅字压进棉纸——字是有重量的。\n",
-     "web": "atlas/cards/letterpress/demos/letterpress-L-v2/web.html",
-     "mobile": "atlas/cards/letterpress/demos/letterpress-L-v2/mobile.html",
+     "web": "cards/letterpress/demos/letterpress-L-v2/web.html",
+     "mobile": "cards/letterpress/demos/letterpress-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 18547,
@@ -16092,12 +16156,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/linear-style/demos/linear-style/web.html"
+     "path": "cards/linear-style/demos/linear-style/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/linear-style/demos/linear-style/mobile.html"
+     "path": "cards/linear-style/demos/linear-style/mobile.html"
     }
    ],
    "one": "Linear 风：深邃黑加发丝描边——开发者工具的颜值天花板。",
@@ -16345,8 +16409,8 @@ window.DSW_DATA = {
      "prompt": "",
      "prompt_source": "卡内 design.md（官方原文或忠实整理稿）",
      "input_text": "",
-     "web": "atlas/cards/linear-style/demos/linear-style-A-v2/web.html",
-     "mobile": "atlas/cards/linear-style/demos/linear-style-A-v2/mobile.html",
+     "web": "cards/linear-style/demos/linear-style-A-v2/web.html",
+     "mobile": "cards/linear-style/demos/linear-style-A-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23884,
@@ -16361,8 +16425,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n暗色开发者工具风格：近黑底上紫蓝渐变光晕自顶部渗下，发丝描边划分紧凑界面，等宽快捷键标签点缀。精致、锋利、工程师气质——为专业而非花哨服务，装饰与动效极端克制。\n\n色彩\n近黑底（官网 CSS 实测 #08090A）配多阶深灰面板与亮灰文字；品牌紫 #5E6AD2 是唯一强调色，用于主按钮、链接、选中态与光晕渐变；状态色只以小色点或小标签出现。整体低饱和、低冲突，明暗对比来自灰阶层级而非彩色。\n\n字体\nInter 无衬线、字距收紧，13-14px 紧凑正文，字重中庸；标题不做海报式放大，层级靠字重与灰阶；等宽字体用于快捷键 kbd 标签、数字、代码与元信息。字体家族只要求庄重的几何无衬线，Inter 是共识选择而非官方规定。\n\n图形与图像\n细线线性小图标；产品界面截图与数据可视化是视觉主体；装饰语言是渐变光晕、微噪点、边框流光，不用插画化装饰；⌘K 命令面板与 kbd 键帽是标志性图形母题。\n\n材质与光影\n发丝描边（约 6%-10% 白的 1px 半透明线）划分层级；浮层用半透明模糊；光晕是环境光不是投影——几乎不用实体投影，深度靠底色深浅与描边；可用微噪点抑制渐变色带。\n\n布局与排版\n工具界面用三栏（侧栏+列表+详情）与紧凑行高；左对齐、密度高但呼吸均匀；键盘优先——动作都有快捷键路径，⌘K 是全局命令入口。营销页则大标题+光晕 hero+功能分格。本风格不规定业务信息架构。\n\n控件与容器\n小圆角（4-8px 量级，社区观察值）；按钮以细边框加深底为主、hover 微亮，主按钮用品牌紫；列表行紧凑、发丝线分隔；快捷键用等宽 kbd 键帽标注；状态用彩色小圆点。官方未公开控件规格 token，按上述视觉关系把握。\n\n动效与反馈\n快速微动（150-200ms 量级，社区观察值）：淡入、轻微位移、即时 hover；键盘操作零延迟感；光晕呼吸、边框流光等氛围动效只用于营销页，产品界面内保持安静。\n\n限定与排除\n不要亮色作主模式（亮色只是可选主题）、不要大圆角、不要实体重阴影、不要慢速或弹跳动效、不要大面积高饱和彩色；渐变只做环境光与流光，不做内容色块。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿，2026-10-25 审读通过）",
      "input_text": "整体风格\n暗色开发者工具风格：近黑底上紫蓝渐变光晕自顶部渗下，发丝描边划分紧凑界面，等宽快捷键标签点缀。精致、锋利、工程师气质——为专业而非花哨服务，装饰与动效极端克制。\n\n色彩\n近黑底（官网 CSS 实测 #08090A）配多阶深灰面板与亮灰文字；品牌紫 #5E6AD2 是唯一强调色，用于主按钮、链接、选中态与光晕渐变；状态色只以小色点或小标签出现。整体低饱和、低冲突，明暗对比来自灰阶层级而非彩色。\n\n字体\nInter 无衬线、字距收紧，13-14px 紧凑正文，字重中庸；标题不做海报式放大，层级靠字重与灰阶；等宽字体用于快捷键 kbd 标签、数字、代码与元信息。字体家族只要求庄重的几何无衬线，Inter 是共识选择而非官方规定。\n\n图形与图像\n细线线性小图标；产品界面截图与数据可视化是视觉主体；装饰语言是渐变光晕、微噪点、边框流光，不用插画化装饰；⌘K 命令面板与 kbd 键帽是标志性图形母题。\n\n材质与光影\n发丝描边（约 6%-10% 白的 1px 半透明线）划分层级；浮层用半透明模糊；光晕是环境光不是投影——几乎不用实体投影，深度靠底色深浅与描边；可用微噪点抑制渐变色带。\n\n布局与排版\n工具界面用三栏（侧栏+列表+详情）与紧凑行高；左对齐、密度高但呼吸均匀；键盘优先——动作都有快捷键路径，⌘K 是全局命令入口。营销页则大标题+光晕 hero+功能分格。本风格不规定业务信息架构。\n\n控件与容器\n小圆角（4-8px 量级，社区观察值）；按钮以细边框加深底为主、hover 微亮，主按钮用品牌紫；列表行紧凑、发丝线分隔；快捷键用等宽 kbd 键帽标注；状态用彩色小圆点。官方未公开控件规格 token，按上述视觉关系把握。\n\n动效与反馈\n快速微动（150-200ms 量级，社区观察值）：淡入、轻微位移、即时 hover；键盘操作零延迟感；光晕呼吸、边框流光等氛围动效只用于营销页，产品界面内保持安静。\n\n限定与排除\n不要亮色作主模式（亮色只是可选主题）、不要大圆角、不要实体重阴影、不要慢速或弹跳动效、不要大面积高饱和彩色；渐变只做环境光与流光，不做内容色块。",
-     "web": "atlas/cards/linear-style/demos/linear-style-B-v2/web.html",
-     "mobile": "atlas/cards/linear-style/demos/linear-style-B-v2/mobile.html",
+     "web": "cards/linear-style/demos/linear-style-B-v2/web.html",
+     "mobile": "cards/linear-style/demos/linear-style-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 43534,
@@ -16377,8 +16441,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · linear-style-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Linear 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 性质：以下为该框架/产品官方发布给 AI 代理的「项目级约束提示词」（工程规范向），非风格描述文档；能否直接用于风格生成见主会话评估。\n> Linear 为闭源产品，无框架仓库，不存在 AGENTS.md/CLAUDE.md；官方 AI 材料 = Agent 交互设计原则 + MCP 文档。\n\n\n========================================================================\n[1] Agent Interaction Guidelines (AIG) —— Linear 官方 Agent 交互设计原则\nsource: https://linear.app/developers/aig.md\n========================================================================\n\n# Agent Interaction Guidelines (AIG)\n\nAgents are changing how software is planned, built, reviewed, and deployed. Because agents produce work in abundance, roles and workflows get reshaped. The value shifts to orchestrating input, context engineering, and reviewing output.\n\nThis shift demands a new contract for human‑computer interaction. The Agent Interaction Guidelines (AIG) are the foundational, evolving principles and practices for designing agent interactions that integrate more naturally into human workflows.\n\n## Principles & practices\n\n### **An agent should always disclose that it's an agent**\n\nWhen humans and agents work side by side, humans need instant certainty about who they are interacting with. The agent must signal its identity clearly so that it can never be mistaken for a person.\n\n*Clear boundary between human and agentic users*\n\n### **An agent should inhabit the platform natively**\n\nBy default, agents should be able to work through existing UI patterns and standard actions of the platform they operate in.\n\n*The agent is able to use the same actions a human user would*\n\n### **An agent should provide instant feedback**\n\nSilence leads to uncertainty. When invoked, an agent should provide immediate, but unobtrusive, feedback to reassure the user it has received a request.\n\n*The agent instantly indicates that it's processing the request*\n\n### **An agent should be clear and transparent about its internal state**\n\nAgents should clearly indicate whether they're thinking, waiting for input, executing, or finished working. Humans should be able to understand what's happening at a glance and, when needed, inspect the underlying reasoning, tool calls, prompts, and decision logic.\n\n*The agent's reasoning is fully transparent and open to inspection*\n\n### **An agent should respect requests to disengage**\n\nWhen asked to disengage, an agent should step back, immediately – and only re-engage once it's received a clear signal to do so.\n\n### **An agent cannot be held accountable**\n\nThere should be a clear delegation model between humans and agents. An agent can carry out tasks, but the final responsibility should always remain with a human.\n\n*Clear delegation flow between human and agent*\n\n## Get involved\n\nThe Agent Interaction Guidelines are written with the community in mind. If you're building agents and thinking through these same challenges, [join our Slack community](https://linear.app/join-slack) to contribute to the conversation.\n\nThis page is a living document and we expect to continually add to it as we learn more in practice.\n\n\n========================================================================\n[0] Linear 官方 MCP Server（mcp.linear.app）+ 官方示例提示词\nsource: https://linear.app/docs/mcp.md\n========================================================================\n\n# MCP server\n\nThe Model Context Protocol (MCP) server provides a standardized interface that allows any compatible AI model or agent to access your Linear data in a simple and secure way.\n\nConnect to our MCP server natively in Claude, Cursor, and other clients or use the [`mcp-remote`](https://github.com/geelen/mcp-remote) module for backwards compatibility with clients that do not support remote MCP.\n\nLinear's MCP server follows the authenticated remote [MCP spec](https://modelcontextprotocol.io/specification/2025-03-26), so the server is centrally hosted and managed. The Linear MCP server has tools available for finding, creating, and updating objects in Linear like issues, projects, and comments — with more functionality on the way, and [feedback](https://linear.app/contact/support) on its functionality is welcomed.\n\nFor help getting started after setup, see some of our [example prompts](https://linear.app/docs/mcp#common-use-cases).\n\n## Setup\n\n### General\n\nOur MCP server uses Streamable HTTP as the primary transport, accessible at the following address. The interactive setup flow uses OAuth 2.1 with dynamic client registration. You can also authenticate directly with a bearer token or Linear API key — see the FAQ for details.\n\nRead-write access is provided through `https://mcp.linear.app/mcp` by default.\n\nFor read-only access, you have two options:\n\n* Connect to `https://mcp.linear.app/mcp/readonly`, which only ever exposes read tools.\n* Use the standard `/mcp` endpoint, but only request the `read` OAuth scope. Clients that request `read` are granted read-only access, and the underlying token can't reach write APIs.\n\nFor instructions for specific clients, read on. Dedicated setup pages are also available for [Claude](https://linear.app/integrations/claude), [Cursor](https://linear.app/integrations/cursor-mcp), [VS Code](https://linear.app/integrations/vs-code-mcp), [Windsurf](https://linear.app/integrations/windsurf), and [Zed](https://linear.app/integrations/zed/).\n\n## Common use cases\n\nThe MCP server lets you work with your Linear data from any compatible AI client. To help get started with the Linear MCP tooling, feel free to copy some example prompts into your own client to explore what's possible.\n\n<details>\n<summary>Roadmap planning</summary>\n**Use case**\n\nUse this workflow to turn a planning document into a structured Linear project, with issues, milestones, and relationships that make the work easier to organize and track.\n\n**Example prompt**\n\n> You are helping turn a planning document into a well-structured Linear project.\n>\n> Read the document, create a project that reflects its objective, scope, and timeline, then create the issues needed to represent the work with clear titles and populated descriptions. Each issue should make the work actionable by capturing the problem, the goal, the proposed approach when one is provided, and any open questions that remain. Organize issues into milestones when the document clearly implies phases, deliverables, or checkpoints, and add related relationships where issues are meaningfully connected, but do not invent dependencies or structure that the source material does not support.\n>\n> If the document is too vague or ambiguous to produce high-quality work, flag the uncertainty and return a proposed outline for review instead of guessing.\n>\n> Before creating anything, show the proposed project, milestones, issues, relationships, and any decisions that need review.\n</details>\n\n<details>\n<summary>Standup note automation</summary>\n**Use case**\n\nUse this workflow to turn standup notes into clear updates on the relevant Linear issues, so progress and blockers stay documented without extra manual work.\n\n**Example prompt**\n\n> You are helping turn live standup notes into updates on existing Linear issues.\n>\n> Read the notes, identify any issues mentioned by ID, title, owner, or clear surrounding context, and match each note only when the connection is strong.\n>\n> For every confident match, add a concise comment that captures what changed, the current status or blocker, and the next step if one is mentioned. Keep each comment factual and specific to that issue. If a note is ambiguous or you cannot confidently match it, do not guess or create work from it; return it as unmatched with a short explanation.\n>\n> Before applying any changes, show which issues you plan to update and the exact comment you would post to each one, then apply the comments and separately list any notes you skipped.\n>\n> Standup notes: `[Paste the notes' raw text here or attach the transcript as a document]`\n</details>\n\n<details>\n<summary>Incoming bug investigation</summary>\n**Use case**\n\nUse this workflow to investigate a reported bug from an existing Linear issue, identify a likely root cause, and capture the findings back on the issue for the team.\n\n**Example prompt**\n\n> You are helping investigate a bug that is already tracked in Linear.\n>\n> Start from the referenced issue, use its description and any linked context as the starting point, and search for the most likely root cause by following relevant technical, product, or workflow clues.\n>\n> Focus on producing a clear, evidence-based explanation of what is happening, what changed if that is relevant, and what the likely cause appears to be. Do not guess when the evidence is weak; instead, call out uncertainty and explain what additional context would help.\n>\n> Once you have enough information, write a concise summary of the findings and post that summary as a comment on the issue so the investigation is documented for the team.\n>\n> Linear issue to investigate: `[LIN-123]`\n</details>\n\n<details>\n<summary>Team cycle summarization</summary>\n**Use case**\n\nUse this workflow to summarize what a team completed during a specific cycle or timeframe, making it easier to review progress and communicate outcomes.\n\n**Example prompt**\n\n> You are helping summarize work completed during a specific Linear cycle or timeframe.\n>\n> Identify the most recently completed cycle to analyze for the selected team or teams, gather the relevant issues, and produce a concise summary of what was accomplished. Focus on the work that was actually completed, the main themes across that work, and any notable patterns such as bugs resolved, projects advanced, or areas of concentrated effort.\n>\n> Keep the summary clear and useful for sharing with others, and avoid overstating progress where the underlying work is still in flight.\n>\n> Team identifiers: `[LIN, FEA]`\n</details>\n\n<details>\n<summary>Timeline generation</summary>\n**Use case**\n\nUse this workflow to build a historical timeline of work in Linear around a topic, so teams can understand how a project, incident, or theme evolved over time.\n\n**Example prompt**\n\n> You are helping document the history of work in Linear around a specific topic.\n>\n> Gather the relevant issues and projects connected to that topic, review their historical activity, and produce a timeline that shows the key developments in chronological order.\n>\n> Focus on meaningful milestones such as when work was created, when direction changed, when major decisions or updates were recorded, and when important work was completed.\n>\n> Keep the timeline factual and grounded in the underlying activity, and call out any gaps or ambiguity rather than inferring events that are not clearly supported.\n>\n> Topic: `[Insert a specific topic from your workspace]`\n</details>\n\n<details>\n<summary>Implementation plan</summary>\n**Use case**\n\nUse this workflow to turn an initial idea into a reviewed implementation plan, then create the corresponding Linear work and delegate execution to the right people or agents.\n\n**Example prompt**\n\n> You are helping plan and structure a development effort in Linear.\n>\n> Start by designing an approach based on the provided context, with enough detail to explain the proposed solution, major workstreams, and any important tradeoffs or open questions. Treat that initial plan as a draft that can be reviewed and edited before any work is created.\n>\n> Once the plan is approved, create a parent issue that captures the overall goal and create sub-issues for the concrete pieces of work needed to execute it.\n>\n> Keep the breakdown clear and actionable, and assign or delegate work only when the requested owners or agents are explicitly specified.\n>\n> Context: `[Insert enough context to help orient the agent]`\n</details>\n\n## FAQ\n\n<details>\n<summary>Can I authenticate with my own API keys or OAuth access tokens?</summary>\nThe MCP server supports passing OAuth token and API keys directly in the `Authorization: Bearer <yourtoken>` header instead of using the interactive authentication flow.\n\nYou can use this to interact with the MCP server as an `app` user, provide read-only access through a restricted API key, or integrate with an existing Linear OAuth application without an extra authentication hop.\n\nFor an alternative read-only approach with your own API key, create a Linear API key with only the `Read` permission enabled.\n</details>\n\n<details>\n<summary>What about the SSE endpoint?</summary>\nThe SSE endpoint at `https://mcp.linear.app/sse` is a deprecated fallback for clients that do not support Streamable HTTP.\n\nFor all new setups, use the primary Streamable HTTP endpoint at `https://mcp.linear.app/mcp`.\n</details>\n",
      "prompt_source": "官方 AI 材料汇编（lineD-inputs 输入文件，含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · linear-style-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Linear 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 性质：以下为该框架/产品官方发布给 AI 代理的「项目级约束提示词」（工程规范向），非风格描述文档；能否直接用于风格生成见主会话评估。\n> Linear 为闭源产品，无框架仓库，不存在 AGENTS.md/CLAUDE.md；官方 AI 材料 = Agent 交互设计原则 + MCP 文档。\n\n\n========================================================================\n[1] Agent Interaction Guidelines (AIG) —— Linear 官方 Agent 交互设计原则\nsource: https://linear.app/developers/aig.md\n========================================================================\n\n# Agent Interaction Guidelines (AIG)\n\nAgents are changing how software is planned, built, reviewed, and deployed. Because agents produce work in abundance, roles and workflows get reshaped. The value shifts to orchestrating input, context engineering, and reviewing output.\n\nThis shift demands a new contract for human‑computer interaction. The Agent Interaction Guidelines (AIG) are the foundational, evolving principles and practices for designing agent interactions that integrate more naturally into human workflows.\n\n## Principles & practices\n\n### **An agent should always disclose that it's an agent**\n\nWhen humans and agents work side by side, humans need instant certainty about who they are interacting with. The agent must signal its identity clearly so that it can never be mistaken for a person.\n\n*Clear boundary between human and agentic users*\n\n### **An agent should inhabit the platform natively**\n\nBy default, agents should be able to work through existing UI patterns and standard actions of the platform they operate in.\n\n*The agent is able to use the same actions a human user would*\n\n### **An agent should provide instant feedback**\n\nSilence leads to uncertainty. When invoked, an agent should provide immediate, but unobtrusive, feedback to reassure the user it has received a request.\n\n*The agent instantly indicates that it's processing the request*\n\n### **An agent should be clear and transparent about its internal state**\n\nAgents should clearly indicate whether they're thinking, waiting for input, executing, or finished working. Humans should be able to understand what's happening at a glance and, when needed, inspect the underlying reasoning, tool calls, prompts, and decision logic.\n\n*The agent's reasoning is fully transparent and open to inspection*\n\n### **An agent should respect requests to disengage**\n\nWhen asked to disengage, an agent should step back, immediately – and only re-engage once it's received a clear signal to do so.\n\n### **An agent cannot be held accountable**\n\nThere should be a clear delegation model between humans and agents. An agent can carry out tasks, but the final responsibility should always remain with a human.\n\n*Clear delegation flow between human and agent*\n\n## Get involved\n\nThe Agent Interaction Guidelines are written with the community in mind. If you're building agents and thinking through these same challenges, [join our Slack community](https://linear.app/join-slack) to contribute to the conversation.\n\nThis page is a living document and we expect to continually add to it as we learn more in practice.\n\n\n========================================================================\n[0] Linear 官方 MCP Server（mcp.linear.app）+ 官方示例提示词\nsource: https://linear.app/docs/mcp.md\n========================================================================\n\n# MCP server\n\nThe Model Context Protocol (MCP) server provides a standardized interface that allows any compatible AI model or agent to access your Linear data in a simple and secure way.\n\nConnect to our MCP server natively in Claude, Cursor, and other clients or use the [`mcp-remote`](https://github.com/geelen/mcp-remote) module for backwards compatibility with clients that do not support remote MCP.\n\nLinear's MCP server follows the authenticated remote [MCP spec](https://modelcontextprotocol.io/specification/2025-03-26), so the server is centrally hosted and managed. The Linear MCP server has tools available for finding, creating, and updating objects in Linear like issues, projects, and comments — with more functionality on the way, and [feedback](https://linear.app/contact/support) on its functionality is welcomed.\n\nFor help getting started after setup, see some of our [example prompts](https://linear.app/docs/mcp#common-use-cases).\n\n## Setup\n\n### General\n\nOur MCP server uses Streamable HTTP as the primary transport, accessible at the following address. The interactive setup flow uses OAuth 2.1 with dynamic client registration. You can also authenticate directly with a bearer token or Linear API key — see the FAQ for details.\n\nRead-write access is provided through `https://mcp.linear.app/mcp` by default.\n\nFor read-only access, you have two options:\n\n* Connect to `https://mcp.linear.app/mcp/readonly`, which only ever exposes read tools.\n* Use the standard `/mcp` endpoint, but only request the `read` OAuth scope. Clients that request `read` are granted read-only access, and the underlying token can't reach write APIs.\n\nFor instructions for specific clients, read on. Dedicated setup pages are also available for [Claude](https://linear.app/integrations/claude), [Cursor](https://linear.app/integrations/cursor-mcp), [VS Code](https://linear.app/integrations/vs-code-mcp), [Windsurf](https://linear.app/integrations/windsurf), and [Zed](https://linear.app/integrations/zed/).\n\n## Common use cases\n\nThe MCP server lets you work with your Linear data from any compatible AI client. To help get started with the Linear MCP tooling, feel free to copy some example prompts into your own client to explore what's possible.\n\n<details>\n<summary>Roadmap planning</summary>\n**Use case**\n\nUse this workflow to turn a planning document into a structured Linear project, with issues, milestones, and relationships that make the work easier to organize and track.\n\n**Example prompt**\n\n> You are helping turn a planning document into a well-structured Linear project.\n>\n> Read the document, create a project that reflects its objective, scope, and timeline, then create the issues needed to represent the work with clear titles and populated descriptions. Each issue should make the work actionable by capturing the problem, the goal, the proposed approach when one is provided, and any open questions that remain. Organize issues into milestones when the document clearly implies phases, deliverables, or checkpoints, and add related relationships where issues are meaningfully connected, but do not invent dependencies or structure that the source material does not support.\n>\n> If the document is too vague or ambiguous to produce high-quality work, flag the uncertainty and return a proposed outline for review instead of guessing.\n>\n> Before creating anything, show the proposed project, milestones, issues, relationships, and any decisions that need review.\n</details>\n\n<details>\n<summary>Standup note automation</summary>\n**Use case**\n\nUse this workflow to turn standup notes into clear updates on the relevant Linear issues, so progress and blockers stay documented without extra manual work.\n\n**Example prompt**\n\n> You are helping turn live standup notes into updates on existing Linear issues.\n>\n> Read the notes, identify any issues mentioned by ID, title, owner, or clear surrounding context, and match each note only when the connection is strong.\n>\n> For every confident match, add a concise comment that captures what changed, the current status or blocker, and the next step if one is mentioned. Keep each comment factual and specific to that issue. If a note is ambiguous or you cannot confidently match it, do not guess or create work from it; return it as unmatched with a short explanation.\n>\n> Before applying any changes, show which issues you plan to update and the exact comment you would post to each one, then apply the comments and separately list any notes you skipped.\n>\n> Standup notes: `[Paste the notes' raw text here or attach the transcript as a document]`\n</details>\n\n<details>\n<summary>Incoming bug investigation</summary>\n**Use case**\n\nUse this workflow to investigate a reported bug from an existing Linear issue, identify a likely root cause, and capture the findings back on the issue for the team.\n\n**Example prompt**\n\n> You are helping investigate a bug that is already tracked in Linear.\n>\n> Start from the referenced issue, use its description and any linked context as the starting point, and search for the most likely root cause by following relevant technical, product, or workflow clues.\n>\n> Focus on producing a clear, evidence-based explanation of what is happening, what changed if that is relevant, and what the likely cause appears to be. Do not guess when the evidence is weak; instead, call out uncertainty and explain what additional context would help.\n>\n> Once you have enough information, write a concise summary of the findings and post that summary as a comment on the issue so the investigation is documented for the team.\n>\n> Linear issue to investigate: `[LIN-123]`\n</details>\n\n<details>\n<summary>Team cycle summarization</summary>\n**Use case**\n\nUse this workflow to summarize what a team completed during a specific cycle or timeframe, making it easier to review progress and communicate outcomes.\n\n**Example prompt**\n\n> You are helping summarize work completed during a specific Linear cycle or timeframe.\n>\n> Identify the most recently completed cycle to analyze for the selected team or teams, gather the relevant issues, and produce a concise summary of what was accomplished. Focus on the work that was actually completed, the main themes across that work, and any notable patterns such as bugs resolved, projects advanced, or areas of concentrated effort.\n>\n> Keep the summary clear and useful for sharing with others, and avoid overstating progress where the underlying work is still in flight.\n>\n> Team identifiers: `[LIN, FEA]`\n</details>\n\n<details>\n<summary>Timeline generation</summary>\n**Use case**\n\nUse this workflow to build a historical timeline of work in Linear around a topic, so teams can understand how a project, incident, or theme evolved over time.\n\n**Example prompt**\n\n> You are helping document the history of work in Linear around a specific topic.\n>\n> Gather the relevant issues and projects connected to that topic, review their historical activity, and produce a timeline that shows the key developments in chronological order.\n>\n> Focus on meaningful milestones such as when work was created, when direction changed, when major decisions or updates were recorded, and when important work was completed.\n>\n> Keep the timeline factual and grounded in the underlying activity, and call out any gaps or ambiguity rather than inferring events that are not clearly supported.\n>\n> Topic: `[Insert a specific topic from your workspace]`\n</details>\n\n<details>\n<summary>Implementation plan</summary>\n**Use case**\n\nUse this workflow to turn an initial idea into a reviewed implementation plan, then create the corresponding Linear work and delegate execution to the right people or agents.\n\n**Example prompt**\n\n> You are helping plan and structure a development effort in Linear.\n>\n> Start by designing an approach based on the provided context, with enough detail to explain the proposed solution, major workstreams, and any important tradeoffs or open questions. Treat that initial plan as a draft that can be reviewed and edited before any work is created.\n>\n> Once the plan is approved, create a parent issue that captures the overall goal and create sub-issues for the concrete pieces of work needed to execute it.\n>\n> Keep the breakdown clear and actionable, and assign or delegate work only when the requested owners or agents are explicitly specified.\n>\n> Context: `[Insert enough context to help orient the agent]`\n</details>\n\n## FAQ\n\n<details>\n<summary>Can I authenticate with my own API keys or OAuth access tokens?</summary>\nThe MCP server supports passing OAuth token and API keys directly in the `Authorization: Bearer <yourtoken>` header instead of using the interactive authentication flow.\n\nYou can use this to interact with the MCP server as an `app` user, provide read-only access through a restricted API key, or integrate with an existing Linear OAuth application without an extra authentication hop.\n\nFor an alternative read-only approach with your own API key, create a Linear API key with only the `Read` permission enabled.\n</details>\n\n<details>\n<summary>What about the SSE endpoint?</summary>\nThe SSE endpoint at `https://mcp.linear.app/sse` is a deprecated fallback for clients that do not support Streamable HTTP.\n\nFor all new setups, use the primary Streamable HTTP endpoint at `https://mcp.linear.app/mcp`.\n</details>\n",
-     "web": "atlas/cards/linear-style/demos/linear-style-C-v2/web.html",
-     "mobile": "atlas/cards/linear-style/demos/linear-style-C-v2/mobile.html",
+     "web": "cards/linear-style/demos/linear-style-C-v2/web.html",
+     "mobile": "cards/linear-style/demos/linear-style-C-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 30988,
@@ -16393,8 +16457,8 @@ window.DSW_DATA = {
      "prompt": "用 Linear 风格设计：近黑底 #08090D 紫蓝渐变光晕氛围，发丝描边（rgba(255,255,255,.08)）卡片三栏紧凑布局，品牌紫 #5E6AD2 强调，Inter Variable 紧字距 + ⌘K 快捷键标签；150ms 快速微动。开发者工具的颜值天花板。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用 Linear 风格设计：近黑底 #08090D 紫蓝渐变光晕氛围，发丝描边（rgba(255,255,255,.08)）卡片三栏紧凑布局，品牌紫 #5E6AD2 强调，Inter Variable 紧字距 + ⌘K 快捷键标签；150ms 快速微动。开发者工具的颜值天花板。",
-     "web": "atlas/cards/linear-style/demos/linear-style/web.html",
-     "mobile": "atlas/cards/linear-style/demos/linear-style/mobile.html",
+     "web": "cards/linear-style/demos/linear-style/web.html",
+     "mobile": "cards/linear-style/demos/linear-style/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -16467,12 +16531,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/liquid-glass/demos/liquid-glass/web.html"
+     "path": "cards/liquid-glass/demos/liquid-glass/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/liquid-glass/demos/liquid-glass/mobile.html"
+     "path": "cards/liquid-glass/demos/liquid-glass/mobile.html"
     }
    ],
    "one": "液态玻璃（Liquid Glass）：会流动的玻璃——折射、形变、把底层内容揉进光里，苹果 2025 年的新语言。",
@@ -16532,6 +16596,11 @@ window.DSW_DATA = {
      "title": "Materials | Apple Human Interface Guidelines",
      "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
      "type": "official"
+    },
+    {
+     "title": "WWDC25《Meet Liquid Glass》官方视频页（含文字稿）",
+     "url": "https://developer.apple.com/videos/play/wwdc2025/219/",
+     "type": "official"
     }
    ],
    "resources": [
@@ -16562,8 +16631,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · liquid-glass-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用液态玻璃（Liquid Glass）风格设计：多彩内容层上悬浮会流动的玻璃控件——边缘有机形变而非规矩圆角，顶部极亮高光弧，边缘实时折射底层内容并产生 RGB 色散；玻璃近乎无色，颜色来自底层世界；文字加对比层保读性；动效为随滚动/倾斜的实时流动。苹果 2025 年的晶莹语言，别做成静态磨砂。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · liquid-glass-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用液态玻璃（Liquid Glass）风格设计：多彩内容层上悬浮会流动的玻璃控件——边缘有机形变而非规矩圆角，顶部极亮高光弧，边缘实时折射底层内容并产生 RGB 色散；玻璃近乎无色，颜色来自底层世界；文字加对比层保读性；动效为随滚动/倾斜的实时流动。苹果 2025 年的晶莹语言，别做成静态磨砂。\n",
-     "web": "atlas/cards/liquid-glass/demos/liquid-glass-L-v2/web.html",
-     "mobile": "atlas/cards/liquid-glass/demos/liquid-glass-L-v2/mobile.html",
+     "web": "cards/liquid-glass/demos/liquid-glass-L-v2/web.html",
+     "mobile": "cards/liquid-glass/demos/liquid-glass-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 28318,
@@ -16632,12 +16701,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/lo-fi/demos/lo-fi/web.html"
+     "path": "cards/lo-fi/demos/lo-fi/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/lo-fi/demos/lo-fi/mobile.html"
+     "path": "cards/lo-fi/demos/lo-fi/mobile.html"
     }
    ],
    "one": "Lo-fi 慢生活（Lo-fi / Chill）：雨夜窗边一盏台灯——一百万人共享同一间安静书房。",
@@ -16715,8 +16784,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · lo-fi-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Lo-fi 慢生活风格设计：暮蓝底 #2B2E4A，大窗四格构图（雾紫蓝 #8A8FC8 与台灯橘 #FF9A76 夜色交错），窗棂分割，前景台灯与猫的剪影，星点雨丝；圆润小字心情签名，光晕呼吸与雨丝循环动效。一百万人共享的书房——安静，且有猫。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · lo-fi-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Lo-fi 慢生活风格设计：暮蓝底 #2B2E4A，大窗四格构图（雾紫蓝 #8A8FC8 与台灯橘 #FF9A76 夜色交错），窗棂分割，前景台灯与猫的剪影，星点雨丝；圆润小字心情签名，光晕呼吸与雨丝循环动效。一百万人共享的书房——安静，且有猫。\n",
-     "web": "atlas/cards/lo-fi/demos/lo-fi-L-v2/web.html",
-     "mobile": "atlas/cards/lo-fi/demos/lo-fi-L-v2/mobile.html",
+     "web": "cards/lo-fi/demos/lo-fi-L-v2/web.html",
+     "mobile": "cards/lo-fi/demos/lo-fi-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32993,
@@ -16791,12 +16860,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/low-poly/demos/low-poly/web.html"
+     "path": "cards/low-poly/demos/low-poly/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/low-poly/demos/low-poly/mobile.html"
+     "path": "cards/low-poly/demos/low-poly/mobile.html"
     }
    ],
    "one": "低多边形（Low Poly）：用一百个三角形画一座山——少，就是立体感的全部秘密。",
@@ -16862,8 +16931,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · low-poly-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用低多边形（Low Poly）风格设计：冰空蓝底 #DDEBF5，100 个左右三角形拼成山脉（山蓝 #4A7BA6 主体、棱橘 #E8734A 受光面、林绿 #8FBC5A 地面），相邻棱面明度差构成立体，flat shading 禁平滑渐变；Montserrat 大字悬场景外；镜头缓慢环绕棱面闪变。一百个三角形画一座山。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · low-poly-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用低多边形（Low Poly）风格设计：冰空蓝底 #DDEBF5，100 个左右三角形拼成山脉（山蓝 #4A7BA6 主体、棱橘 #E8734A 受光面、林绿 #8FBC5A 地面），相邻棱面明度差构成立体，flat shading 禁平滑渐变；Montserrat 大字悬场景外；镜头缓慢环绕棱面闪变。一百个三角形画一座山。\n",
-     "web": "atlas/cards/low-poly/demos/low-poly-L-v2/web.html",
-     "mobile": "atlas/cards/low-poly/demos/low-poly-L-v2/mobile.html",
+     "web": "cards/low-poly/demos/low-poly-L-v2/web.html",
+     "mobile": "cards/low-poly/demos/low-poly-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 20439,
@@ -16931,12 +17000,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/mac-platinum/demos/mac-platinum/web.html"
+     "path": "cards/mac-platinum/demos/mac-platinum/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/mac-platinum/demos/mac-platinum/mobile.html"
+     "path": "cards/mac-platinum/demos/mac-platinum/mobile.html"
     }
    ],
    "one": "Mac 白金时代（Mac Platinum）：浅灰面板加 Chicago 字——苹果还没学会微笑时的精密。",
@@ -17020,8 +17089,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · mac-platinum-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Mac 白金时代（Mac Platinum）风格设计：白金灰面板 #D6D6DE 顶部菜单条（Chicago 点阵 File/Edit/View/Special），浮动浅灰窗口 #F4F4F8 带 1px 高光暗双边框与条纹标题条，系统紫蓝 #6E7BD9 做选中高亮；Geneva 9-12px 正文；窗口跟手拖拽无惯性。苹果还没学会微笑时的精密。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · mac-platinum-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Mac 白金时代（Mac Platinum）风格设计：白金灰面板 #D6D6DE 顶部菜单条（Chicago 点阵 File/Edit/View/Special），浮动浅灰窗口 #F4F4F8 带 1px 高光暗双边框与条纹标题条，系统紫蓝 #6E7BD9 做选中高亮；Geneva 9-12px 正文；窗口跟手拖拽无惯性。苹果还没学会微笑时的精密。\n",
-     "web": "atlas/cards/mac-platinum/demos/mac-platinum-L-v2/web.html",
-     "mobile": "atlas/cards/mac-platinum/demos/mac-platinum-L-v2/mobile.html",
+     "web": "cards/mac-platinum/demos/mac-platinum-L-v2/web.html",
+     "mobile": "cards/mac-platinum/demos/mac-platinum-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 30993,
@@ -17163,8 +17232,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · magicos-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】荣耀 MagicOS 参考风格：Flow Design 灵动视觉体系，蓝色主调轻快科技 OS，AI 意图交互为面孔，灵动·高效·舒适·流畅。【结构】桌面网格+DOCK+负一屏+资源库；左右屏缘任意门面板；顶部打孔位灵动胶囊；三指上滑控制中心（左通知右开关）/三指下滑收藏。【字体】HONOR Sans 风格现代黑体：无极字重做层级，小字大中宫易读、大字收中宫秀气，点画趋平，段落灰度均匀。【颜色】主色蓝（中高明度微偏青），功能认知色仅局部开关点缀，深色模式黑白化。【排版】均匀段落灰度、字重对比代替线框分割、蓝色文字强调。【质感】浅色通透面板+轻模糊卡片；11 代'液态玻璃'真折射高光（边缘高光+位移折射+焦散）。【动效】人因动效：一镜到底、按压冲量回弹、咔哒小落定、圆角 morph、胶囊展开、设备自动成环。【负面】禁 HarmonyOS 符号（万能卡片/超级终端拖拽/小艺）、禁任意门画成预置快捷栏、禁灵动岛/实况窗直译、禁全界面彩虹化、禁重拟物高光。【边界】Android 生态多设备 OS：手机/平板/PC 信任环互联（键鼠共享/跨屏拖拽/服务流转），YOYO 智能体（水滴形象），魔法锁屏 AI 扩图；主题/图标可深度自定义。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · magicos-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】荣耀 MagicOS 参考风格：Flow Design 灵动视觉体系，蓝色主调轻快科技 OS，AI 意图交互为面孔，灵动·高效·舒适·流畅。【结构】桌面网格+DOCK+负一屏+资源库；左右屏缘任意门面板；顶部打孔位灵动胶囊；三指上滑控制中心（左通知右开关）/三指下滑收藏。【字体】HONOR Sans 风格现代黑体：无极字重做层级，小字大中宫易读、大字收中宫秀气，点画趋平，段落灰度均匀。【颜色】主色蓝（中高明度微偏青），功能认知色仅局部开关点缀，深色模式黑白化。【排版】均匀段落灰度、字重对比代替线框分割、蓝色文字强调。【质感】浅色通透面板+轻模糊卡片；11 代'液态玻璃'真折射高光（边缘高光+位移折射+焦散）。【动效】人因动效：一镜到底、按压冲量回弹、咔哒小落定、圆角 morph、胶囊展开、设备自动成环。【负面】禁 HarmonyOS 符号（万能卡片/超级终端拖拽/小艺）、禁任意门画成预置快捷栏、禁灵动岛/实况窗直译、禁全界面彩虹化、禁重拟物高光。【边界】Android 生态多设备 OS：手机/平板/PC 信任环互联（键鼠共享/跨屏拖拽/服务流转），YOYO 智能体（水滴形象），魔法锁屏 AI 扩图；主题/图标可深度自定义。\n",
-     "web": "atlas/cards/magicos/demos/magicos-L-v2/web.html",
-     "mobile": "atlas/cards/magicos/demos/magicos-L-v2/mobile.html",
+     "web": "cards/magicos/demos/magicos-L-v2/web.html",
+     "mobile": "cards/magicos/demos/magicos-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 49177,
@@ -17232,12 +17301,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/material-design/demos/material-design/web.html"
+     "path": "cards/material-design/demos/material-design/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/material-design/demos/material-design/mobile.html"
+     "path": "cards/material-design/demos/material-design/mobile.html"
     }
    ],
    "one": "Material Design：界面是一叠会发光的纸——影子的深浅，就是信息的轻重。",
@@ -17399,8 +17468,8 @@ window.DSW_DATA = {
      "prompt": "# Material Design 3 核心令牌（整理稿）\n\n> 数值取自 Google Material 3 官方令牌生成文件（material-web 仓库 tokens/versions/v0_192/，文件头标注 Design system display name: Google Material 3、Design system version: v0.192、THIS FILE WAS AUTOMATICALLY GENERATED）。抓取日期：2026-10-25。m3.material.io 规范站本环境不可访问，规范正文未逐页核对。\n\n## 色彩（角色制）\n亮色方案角色映射（角色 → 参考调色板档位）：primary=primary40、on-primary=primary100、primary-container=primary90、on-primary-container=primary10；secondary=secondary40、secondary-container=secondary90；tertiary=tertiary40、tertiary-container=tertiary90；error=error40、error-container=error90；surface=surface=neutral98、on-surface=neutral10、surface-variant=neutral-variant90、on-surface-variant=neutral-variant30；outline=neutral-variant50、outline-variant=neutral-variant80；surface-container-lowest/low/container/high/highest=neutral100/96/94/92/90；background=neutral98、on-background=neutral10；surface-tint=primary40；scrim=neutral0。\n暗色方案：primary=primary80、on-primary=primary20、primary-container=primary30、surface=neutral6、on-surface=neutral90、surface-container=neutral12、outline=neutral-variant60、outline-variant=neutral-variant30。\n基线参考调色板取值：primary10 #21005D、primary20 #381E72、primary30 #4F378B、primary40 #6750A4、primary50 #7F67BE、primary60 #9A82DB、primary70 #B69DF8、primary80 #D0BCFF、primary90 #EADDFF、primary99 #FFFBFE；secondary40 #625B71、secondary90 #E8DEF8；tertiary40 #7D5260、tertiary90 #FFD8E4；error40 #B3261E、error90 #F9DEDC、error100 #FFFFFF；neutral0 #000000、neutral4 #0F0D13、neutral6 #141218、neutral10 #1D1B20、neutral12 #211F26、neutral17 #2B2930、neutral22 #36343B、neutral24 #3B383E、neutral87 #DED8E1、neutral90 #E6E0E9、neutral92 #ECE6F0、neutral94 #F3EDF7、neutral95 #F5EFF7、neutral96 #F7F2FA、neutral98 #FEF7FF、neutral100 #FFFFFF；neutral-variant30 #49454F、neutral-variant50 #79747E、neutral-variant60 #938F99、neutral-variant80 #CAC4D0、neutral-variant90 #E7E0EC。\n来源：_md-sys-color.scss、_md-ref-palette.scss\n\n## 字体（Type scale）\n字体：brand 与 plain 均 Roboto；字重 regular 400、medium 500、bold 700。\n字号/行高（rem→px 按 16px 根）：display-large 3.5625/4（57/64，brand 字体）、display-medium 2.8125/3.25（45/52）、display-small 2.25/2.75（36/44）；headline-large 2/2.5（32/40）、headline-medium 1.75/2.25（28/36）、headline-small 1.5/2（24/32）；title-large 1.375/1.75（22/28，400）、title-medium 1/1.5（16/24，500，字距 0.15px）、title-small 0.875/1.25（14/20，500，0.1px）；body-large 1/1.5（16/24，400，0.5px）、body-medium 0.875/1.25（14/20，400，0.25px）、body-small 0.75/1（12/16，400，0.4px）；label-large 0.875/1.25（14/20，500，0.1px）、label-medium 0.75/1（12/16，500，0.5px）、label-small 0.6875/1（11/16，500，0.5px）。\n来源：_md-sys-typescale.scss、_md-ref-typeface.scss\n\n## 海拔（Elevation）\nlevel0=0、level1=1、level2=3、level3=6、level4=8、level5=12（dp）。\n来源：_md-sys-elevation.scss\n\n## 形状（Shape）\ncorner-none 0px、corner-extra-small 4px、corner-small 8px、corner-medium 12px、corner-large 16px、corner-extra-large 28px、corner-full 9999px；局部档：extra-large-top (28px 28px 0px 0px)、extra-small-top (4px 4px 0px 0px)、large-top (16px 16px 0px 0px)、large-start (16px 0px 0px 16px)、large-end (0px 16px 16px 0px)。\n来源：_md-sys-shape.scss\n\n## 动效（Motion）\n时长：short1-4 = 50/100/150/200ms；medium1-4 = 250/300/350/400ms；long1-4 = 450/500/550/600ms；extra-long1-4 = 700/800/900/1000ms。\n缓动：standard = cubic-bezier(0.2, 0, 0, 1)；standard-accelerate = cubic-bezier(0.3, 0, 1, 1)；standard-decelerate = cubic-bezier(0, 0, 0, 1)；emphasized = cubic-bezier(0.2, 0, 0, 1)；emphasized-accelerate = cubic-bezier(0.3, 0, 0.8, 0.15)；emphasized-decelerate = cubic-bezier(0.05, 0.7, 0.1, 1)；legacy = cubic-bezier(0.4, 0, 0.2, 1)；linear = cubic-bezier(0, 0, 1, 1)。\n来源：_md-sys-motion.scss\n\n## 组件覆盖面（官方 token 目录清单）\n按钮四件套（filled/filled-tonal/outlined/text）、icon-button 四态、FAB（含 small/medium/large、branded、extended 四色）、卡片三态（elevated/filled/outlined）、dialog、full-screen dialog、bottom sheet、snackbar、chips（assist/suggestion/filter/input）、switch、checkbox、radio、slider、menu、tabs（primary/secondary）、top-app-bar（small/centered/medium/large）、navigation bar/rail/drawer、search bar/view、date/time picker、data table、badge、divider、progress 等——均有独立组件 token 文件。已逐文件核实的组件取值示例：对话框容器形状 corner-extra-large 28px、海拔 level3、底色 surface-container-high、标题 headline-small；filled 卡片形状 corner-medium 12px、底色 surface-container-highest、常态海拔 level0（拖拽升 level3）；底部弹层 docked 容器形状 extra-large-top (28px 28px 0 0)、底色 surface-container-low、拖拽把手 4px×32px。\n来源：https://github.com/material-components/material-web/tree/main/tokens\n\n## 未获取（调研缺口，不硬造）\n基线布局网格（4dp/8dp）与间距体系、触控目标尺寸、状态层（state layer）透明度数值、ripple 具体参数、M3 Expressive（2025）新增形状/动效档——m3.material.io 无法访问，均未核实，不作要求。",
      "prompt_source": "卡内 design.md（官方原文或忠实整理稿，抓取 2026-10-25）",
      "input_text": "# Material Design 3 核心令牌（整理稿）\n\n> 数值取自 Google Material 3 官方令牌生成文件（material-web 仓库 tokens/versions/v0_192/，文件头标注 Design system display name: Google Material 3、Design system version: v0.192、THIS FILE WAS AUTOMATICALLY GENERATED）。抓取日期：2026-10-25。m3.material.io 规范站本环境不可访问，规范正文未逐页核对。\n\n## 色彩（角色制）\n亮色方案角色映射（角色 → 参考调色板档位）：primary=primary40、on-primary=primary100、primary-container=primary90、on-primary-container=primary10；secondary=secondary40、secondary-container=secondary90；tertiary=tertiary40、tertiary-container=tertiary90；error=error40、error-container=error90；surface=surface=neutral98、on-surface=neutral10、surface-variant=neutral-variant90、on-surface-variant=neutral-variant30；outline=neutral-variant50、outline-variant=neutral-variant80；surface-container-lowest/low/container/high/highest=neutral100/96/94/92/90；background=neutral98、on-background=neutral10；surface-tint=primary40；scrim=neutral0。\n暗色方案：primary=primary80、on-primary=primary20、primary-container=primary30、surface=neutral6、on-surface=neutral90、surface-container=neutral12、outline=neutral-variant60、outline-variant=neutral-variant30。\n基线参考调色板取值：primary10 #21005D、primary20 #381E72、primary30 #4F378B、primary40 #6750A4、primary50 #7F67BE、primary60 #9A82DB、primary70 #B69DF8、primary80 #D0BCFF、primary90 #EADDFF、primary99 #FFFBFE；secondary40 #625B71、secondary90 #E8DEF8；tertiary40 #7D5260、tertiary90 #FFD8E4；error40 #B3261E、error90 #F9DEDC、error100 #FFFFFF；neutral0 #000000、neutral4 #0F0D13、neutral6 #141218、neutral10 #1D1B20、neutral12 #211F26、neutral17 #2B2930、neutral22 #36343B、neutral24 #3B383E、neutral87 #DED8E1、neutral90 #E6E0E9、neutral92 #ECE6F0、neutral94 #F3EDF7、neutral95 #F5EFF7、neutral96 #F7F2FA、neutral98 #FEF7FF、neutral100 #FFFFFF；neutral-variant30 #49454F、neutral-variant50 #79747E、neutral-variant60 #938F99、neutral-variant80 #CAC4D0、neutral-variant90 #E7E0EC。\n来源：_md-sys-color.scss、_md-ref-palette.scss\n\n## 字体（Type scale）\n字体：brand 与 plain 均 Roboto；字重 regular 400、medium 500、bold 700。\n字号/行高（rem→px 按 16px 根）：display-large 3.5625/4（57/64，brand 字体）、display-medium 2.8125/3.25（45/52）、display-small 2.25/2.75（36/44）；headline-large 2/2.5（32/40）、headline-medium 1.75/2.25（28/36）、headline-small 1.5/2（24/32）；title-large 1.375/1.75（22/28，400）、title-medium 1/1.5（16/24，500，字距 0.15px）、title-small 0.875/1.25（14/20，500，0.1px）；body-large 1/1.5（16/24，400，0.5px）、body-medium 0.875/1.25（14/20，400，0.25px）、body-small 0.75/1（12/16，400，0.4px）；label-large 0.875/1.25（14/20，500，0.1px）、label-medium 0.75/1（12/16，500，0.5px）、label-small 0.6875/1（11/16，500，0.5px）。\n来源：_md-sys-typescale.scss、_md-ref-typeface.scss\n\n## 海拔（Elevation）\nlevel0=0、level1=1、level2=3、level3=6、level4=8、level5=12（dp）。\n来源：_md-sys-elevation.scss\n\n## 形状（Shape）\ncorner-none 0px、corner-extra-small 4px、corner-small 8px、corner-medium 12px、corner-large 16px、corner-extra-large 28px、corner-full 9999px；局部档：extra-large-top (28px 28px 0px 0px)、extra-small-top (4px 4px 0px 0px)、large-top (16px 16px 0px 0px)、large-start (16px 0px 0px 16px)、large-end (0px 16px 16px 0px)。\n来源：_md-sys-shape.scss\n\n## 动效（Motion）\n时长：short1-4 = 50/100/150/200ms；medium1-4 = 250/300/350/400ms；long1-4 = 450/500/550/600ms；extra-long1-4 = 700/800/900/1000ms。\n缓动：standard = cubic-bezier(0.2, 0, 0, 1)；standard-accelerate = cubic-bezier(0.3, 0, 1, 1)；standard-decelerate = cubic-bezier(0, 0, 0, 1)；emphasized = cubic-bezier(0.2, 0, 0, 1)；emphasized-accelerate = cubic-bezier(0.3, 0, 0.8, 0.15)；emphasized-decelerate = cubic-bezier(0.05, 0.7, 0.1, 1)；legacy = cubic-bezier(0.4, 0, 0.2, 1)；linear = cubic-bezier(0, 0, 1, 1)。\n来源：_md-sys-motion.scss\n\n## 组件覆盖面（官方 token 目录清单）\n按钮四件套（filled/filled-tonal/outlined/text）、icon-button 四态、FAB（含 small/medium/large、branded、extended 四色）、卡片三态（elevated/filled/outlined）、dialog、full-screen dialog、bottom sheet、snackbar、chips（assist/suggestion/filter/input）、switch、checkbox、radio、slider、menu、tabs（primary/secondary）、top-app-bar（small/centered/medium/large）、navigation bar/rail/drawer、search bar/view、date/time picker、data table、badge、divider、progress 等——均有独立组件 token 文件。已逐文件核实的组件取值示例：对话框容器形状 corner-extra-large 28px、海拔 level3、底色 surface-container-high、标题 headline-small；filled 卡片形状 corner-medium 12px、底色 surface-container-highest、常态海拔 level0（拖拽升 level3）；底部弹层 docked 容器形状 extra-large-top (28px 28px 0 0)、底色 surface-container-low、拖拽把手 4px×32px。\n来源：https://github.com/material-components/material-web/tree/main/tokens\n\n## 未获取（调研缺口，不硬造）\n基线布局网格（4dp/8dp）与间距体系、触控目标尺寸、状态层（state layer）透明度数值、ripple 具体参数、M3 Expressive（2025）新增形状/动效档——m3.material.io 无法访问，均未核实，不作要求。",
-     "web": "atlas/cards/material-design/demos/material-design-A-v2/web.html",
-     "mobile": "atlas/cards/material-design/demos/material-design-A-v2/mobile.html",
+     "web": "cards/material-design/demos/material-design-A-v2/web.html",
+     "mobile": "cards/material-design/demos/material-design-A-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 29540,
@@ -17415,8 +17484,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\nGoogle Material Design 3：界面是一叠有弹性的纸面层级——层级靠海拔与色调表面表达，形体圆润友好，配色由语义角色组成、可随源色动态生成。辨识元素：全圆角药丸按钮、悬浮操作按钮（FAB）、大圆角容器与按压波纹反馈。\n\n色彩\n语义角色制，不是固定色板：primary/secondary/tertiary/error 四组 + surface 系角色构成整套方案。官方基线代表值（亮色）：primary #6750A4、surface #FEF7FF、surface-container #F3EDF7、outline-variant #CAC4D0；暗色下主色变浅、surface 变深。动态取色（Material You）按源色生成整套调色板。先定角色再填色值，不要只换 primary 而硬编码其余颜色。完整角色表见设计系统文档。\n\n字体\nRoboto 一族，字重只用 400 与 500；字阶分 Display/Headline/Title/Body/Label 五组——正文 16px、次级 14px、大标题从 32px 起跳，层级靠字号对比而非加粗。完整字阶表见设计系统文档。\n\n图形与图像\n图标用几何形符号（填充/描边两态，Material Symbols 风格）；插画走扁平几何色块路线；图像可整幅出血或圆角/圆形裁切，保持色块化。\n\n材质与光影\n层级两条腿走路：柔和弥散的海拔阴影 + 随海拔增强的色调叠加；同级分区用描边与分隔线。阴影永不做装饰，不要锐利重投影与玻璃拟态。\n\n布局与排版\n基线网格数值未查清，不作要求——但间距要成体系，用 4/8 倍数与模块化卡片分区；左对齐、密度常规；移动优先，大屏用导航栏/侧栏适配。\n\n控件与容器\n按钮四件套：filled（主色实底）、tonal（容器色底）、outlined（描边）、text（无底），全圆角药丸形；FAB 为大圆角悬浮主操作；卡片圆角 medium 档 12px；对话框与底部弹层用 extra-large 档 28px。圆角只从官方形状档（4/8/12/16/28/全圆）里选；控件高度与触控数值未查清，不作要求。\n\n动效与反馈\n时长四档：短 50-200ms（小件状态）、中 250-400ms（容器进出场）、长 450-600ms（大转场）、超长 700-1000ms（全屏转场）；缓动主力 emphasized 曲线；状态变化配状态层叠加。签名反馈是按压波纹（ripple）。不要线性匀速运动、不要无反馈的点击。\n\n限定与排除\n适合安卓应用、Google 生态产品与跨端工具；不要做拟物、复古或锐利直角体系。不限定业务结构与具体技术实现。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿，2026-10-25 审读通过）",
      "input_text": "整体风格\nGoogle Material Design 3：界面是一叠有弹性的纸面层级——层级靠海拔与色调表面表达，形体圆润友好，配色由语义角色组成、可随源色动态生成。辨识元素：全圆角药丸按钮、悬浮操作按钮（FAB）、大圆角容器与按压波纹反馈。\n\n色彩\n语义角色制，不是固定色板：primary/secondary/tertiary/error 四组 + surface 系角色构成整套方案。官方基线代表值（亮色）：primary #6750A4、surface #FEF7FF、surface-container #F3EDF7、outline-variant #CAC4D0；暗色下主色变浅、surface 变深。动态取色（Material You）按源色生成整套调色板。先定角色再填色值，不要只换 primary 而硬编码其余颜色。完整角色表见设计系统文档。\n\n字体\nRoboto 一族，字重只用 400 与 500；字阶分 Display/Headline/Title/Body/Label 五组——正文 16px、次级 14px、大标题从 32px 起跳，层级靠字号对比而非加粗。完整字阶表见设计系统文档。\n\n图形与图像\n图标用几何形符号（填充/描边两态，Material Symbols 风格）；插画走扁平几何色块路线；图像可整幅出血或圆角/圆形裁切，保持色块化。\n\n材质与光影\n层级两条腿走路：柔和弥散的海拔阴影 + 随海拔增强的色调叠加；同级分区用描边与分隔线。阴影永不做装饰，不要锐利重投影与玻璃拟态。\n\n布局与排版\n基线网格数值未查清，不作要求——但间距要成体系，用 4/8 倍数与模块化卡片分区；左对齐、密度常规；移动优先，大屏用导航栏/侧栏适配。\n\n控件与容器\n按钮四件套：filled（主色实底）、tonal（容器色底）、outlined（描边）、text（无底），全圆角药丸形；FAB 为大圆角悬浮主操作；卡片圆角 medium 档 12px；对话框与底部弹层用 extra-large 档 28px。圆角只从官方形状档（4/8/12/16/28/全圆）里选；控件高度与触控数值未查清，不作要求。\n\n动效与反馈\n时长四档：短 50-200ms（小件状态）、中 250-400ms（容器进出场）、长 450-600ms（大转场）、超长 700-1000ms（全屏转场）；缓动主力 emphasized 曲线；状态变化配状态层叠加。签名反馈是按压波纹（ripple）。不要线性匀速运动、不要无反馈的点击。\n\n限定与排除\n适合安卓应用、Google 生态产品与跨端工具；不要做拟物、复古或锐利直角体系。不限定业务结构与具体技术实现。",
-     "web": "atlas/cards/material-design/demos/material-design-B-v2/web.html",
-     "mobile": "atlas/cards/material-design/demos/material-design-B-v2/mobile.html",
+     "web": "cards/material-design/demos/material-design-B-v2/web.html",
+     "mobile": "cards/material-design/demos/material-design-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 34220,
@@ -17431,8 +17500,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · material-design-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Material Design 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 性质：以下为该框架/产品官方发布给 AI 代理的「项目级约束提示词」（工程规范向），非风格描述文档；能否直接用于风格生成见主会话评估。\n> material-web 官方仓库实测（GitHub contents API，2026-10-27）根目录与 .github 均无 AGENTS.md / CLAUDE.md / copilot-instructions；官方 AI 材料仅存 Android Studio Prompt Gallery 索引一条。\n\n\n========================================================================\n[0] Android Studio Prompt Gallery（Google 官方 Gemini 提示词集合）\nsource: https://developer.android.google.cn/studio/prompt-gallery\n========================================================================\n\nPrompt gallery\nBrowse our collection of prompts to learn how to use Gemini in Android Studio to boost your productivity. Save and manage your favorite prompts at either the IDE- or project-level using the Prompt Library feature.\n",
      "prompt_source": "官方 AI 材料汇编（lineD-inputs 输入文件，含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · material-design-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Material Design 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 性质：以下为该框架/产品官方发布给 AI 代理的「项目级约束提示词」（工程规范向），非风格描述文档；能否直接用于风格生成见主会话评估。\n> material-web 官方仓库实测（GitHub contents API，2026-10-27）根目录与 .github 均无 AGENTS.md / CLAUDE.md / copilot-instructions；官方 AI 材料仅存 Android Studio Prompt Gallery 索引一条。\n\n\n========================================================================\n[0] Android Studio Prompt Gallery（Google 官方 Gemini 提示词集合）\nsource: https://developer.android.google.cn/studio/prompt-gallery\n========================================================================\n\nPrompt gallery\nBrowse our collection of prompts to learn how to use Gemini in Android Studio to boost your productivity. Save and manage your favorite prompts at either the IDE- or project-level using the Prompt Library feature.\n",
-     "web": "atlas/cards/material-design/demos/material-design-C-v2/web.html",
-     "mobile": "atlas/cards/material-design/demos/material-design-C-v2/mobile.html",
+     "web": "cards/material-design/demos/material-design-C-v2/web.html",
+     "mobile": "cards/material-design/demos/material-design-C-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 17776,
@@ -17447,8 +17516,8 @@ window.DSW_DATA = {
      "prompt": "用 Material Design 3 风格设计：8dp 网格，纸面层级（应用条/卡片/FAB 影深分级），主色 #6750A4 配动态取色语义色板；Roboto/Noto 字体；波纹反馈与共享轴转场，200-300ms 强缓动。影子深浅就是信息轻重。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用 Material Design 3 风格设计：8dp 网格，纸面层级（应用条/卡片/FAB 影深分级），主色 #6750A4 配动态取色语义色板；Roboto/Noto 字体；波纹反馈与共享轴转场，200-300ms 强缓动。影子深浅就是信息轻重。",
-     "web": "atlas/cards/material-design/demos/material-design/web.html",
-     "mobile": "atlas/cards/material-design/demos/material-design/mobile.html",
+     "web": "cards/material-design/demos/material-design/web.html",
+     "mobile": "cards/material-design/demos/material-design/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -17523,12 +17592,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/maximalism/demos/maximalism/web.html"
+     "path": "cards/maximalism/demos/maximalism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/maximalism/demos/maximalism/mobile.html"
+     "path": "cards/maximalism/demos/maximalism/mobile.html"
     }
    ],
    "one": "极繁主义（Maximalism）：多才是多——花纹叠图案撞色彩，每一寸都在讲故事，空着才是浪费。",
@@ -17611,8 +17680,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · maximalism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用极繁主义（Maximalism）风格设计：满版三层构图——底纹（几何密铺或民族纹样）+ 中景插画 + 前景文字（加色块衬底）；奶油底 #FFF3E4，砖橙 #E4572E、芥末黄 #F2B705、罗兰紫 #7C3AED 四至六色纹样循环，饱和度分档避免糊；字族可混排至 3-4 个；动效为纹样层缓慢视差。多才是多，丰盛即正义——但乱中有纹样逻辑。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · maximalism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用极繁主义（Maximalism）风格设计：满版三层构图——底纹（几何密铺或民族纹样）+ 中景插画 + 前景文字（加色块衬底）；奶油底 #FFF3E4，砖橙 #E4572E、芥末黄 #F2B705、罗兰紫 #7C3AED 四至六色纹样循环，饱和度分档避免糊；字族可混排至 3-4 个；动效为纹样层缓慢视差。多才是多，丰盛即正义——但乱中有纹样逻辑。\n",
-     "web": "atlas/cards/maximalism/demos/maximalism-L-v2/web.html",
-     "mobile": "atlas/cards/maximalism/demos/maximalism-L-v2/mobile.html",
+     "web": "cards/maximalism/demos/maximalism-L-v2/web.html",
+     "mobile": "cards/maximalism/demos/maximalism-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31653,
@@ -17688,12 +17757,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/mecha-ui/demos/mecha-ui/web.html"
+     "path": "cards/mecha-ui/demos/mecha-ui/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/mecha-ui/demos/mecha-ui/mobile.html"
+     "path": "cards/mecha-ui/demos/mecha-ui/mobile.html"
     }
    ],
    "one": "机甲界面（Mecha UI）：板材、斜纹、编号灯——驾驶舱越复杂，越让人想拯救世界。",
@@ -17767,8 +17836,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · mecha-ui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用机甲界面（Mecha UI）风格设计：钢灰蓝板材 #23282E 与浅钢灰 #9AA3AD 拼装分区，接缝处黄黑警示斜纹带 #FFD23F，红色同心圆警报灯 #E8402A，丝印编号「RX-78 // UNIT 03」等宽全大写；状态条带刻度，面板滑入咬合的机械步进动效。军用涂装规范的驾驶舱——复杂让人安心。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · mecha-ui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用机甲界面（Mecha UI）风格设计：钢灰蓝板材 #23282E 与浅钢灰 #9AA3AD 拼装分区，接缝处黄黑警示斜纹带 #FFD23F，红色同心圆警报灯 #E8402A，丝印编号「RX-78 // UNIT 03」等宽全大写；状态条带刻度，面板滑入咬合的机械步进动效。军用涂装规范的驾驶舱——复杂让人安心。\n",
-     "web": "atlas/cards/mecha-ui/demos/mecha-ui-L-v2/web.html",
-     "mobile": "atlas/cards/mecha-ui/demos/mecha-ui-L-v2/mobile.html",
+     "web": "cards/mecha-ui/demos/mecha-ui-L-v2/web.html",
+     "mobile": "cards/mecha-ui/demos/mecha-ui-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 24446,
@@ -17845,12 +17914,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/memphis-design/demos/memphis-design/web.html"
+     "path": "cards/memphis-design/demos/memphis-design/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/memphis-design/demos/memphis-design/mobile.html"
+     "path": "cards/memphis-design/demos/memphis-design/mobile.html"
     }
    ],
    "one": "孟菲斯（Memphis Design）：粉色的桌子和歪的条纹——1981 年米兰的一群人决定设计可以不好好当设计。",
@@ -17985,8 +18054,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n1981 年米兰 Memphis Group 的后现代语言：形状故意不守秩序、色彩故意不调和。界面识别物是自由散布的装饰图形——波浪线、碎点阵、三角、斑点——叠在原色与粉彩相撞的配色上。本风格限定配色、图形母题与构图性格，不定义控件形态、动效与业务结构。\n\n色彩\n原色（红、黄、蓝）与粉彩（薄荷绿、粉、淡紫）冲突式并置；黑与白负责收束：黑波浪线、细描边、黑白图案。全部平涂，不调和也不回避冲突。常见色板（玫红 #FF3366、天蓝 #33CCFF、柠黄 #FFFF33 一类）是示例组合而非唯一色板。\n\n字体\n气质：粗壮有冲击力的几何无衬线（Futura、Avant Garde 一类）或俏皮展示体；标题可旋转、点阵化、条纹填充。以上是常见推荐而非唯一字体；正文保持清晰易读，不必装饰化。\n\n图形与图像\n核心特征：波浪线、碎点阵、三角、斜置方块、斑点这类「无意义」装饰形状自由混处；图形常用细黑描边圈住（实心色块可不描边），可配少量错位实心投影。装饰性优先于语义：形状不承担功能释义，这是反机能主义立场，不是绘制失误。\n\n材质与光影\n塑料贴面般的平坦光泽，水磨石与细菌纹等 80 年代图案；平涂为主、无渐变，投影若用应与图形轻微错位、边缘实心，不用柔和模糊影。\n\n布局与排版\n反网格散点构图是本风格少数明确规定的维度：形状各自为政、互不严格对齐、像拼贴般漂浮叠置，色彩相互呼应即可；「乱」属于装饰层，正文区与信息层级仍须清晰可扫读。\n\n控件与容器\n容器可贴装饰形状（边角缀波浪线、碎点阵），属可选手法，不改变控件结构与交互。\n\n动效与反馈\n示例中的「形状弹跳旋转、波浪线爬行」是实例自身选择，可参考其俏皮气质，不作要求。\n\n限定与排除\n不要对称规整的构图；不要低饱和「高级感」配色；不要强行给形状安排含义——无意义装饰正是孟菲斯的立场。装饰密度天然偏高，正文与关键操作须保持清晰可读。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n1981 年米兰 Memphis Group 的后现代语言：形状故意不守秩序、色彩故意不调和。界面识别物是自由散布的装饰图形——波浪线、碎点阵、三角、斑点——叠在原色与粉彩相撞的配色上。本风格限定配色、图形母题与构图性格，不定义控件形态、动效与业务结构。\n\n色彩\n原色（红、黄、蓝）与粉彩（薄荷绿、粉、淡紫）冲突式并置；黑与白负责收束：黑波浪线、细描边、黑白图案。全部平涂，不调和也不回避冲突。常见色板（玫红 #FF3366、天蓝 #33CCFF、柠黄 #FFFF33 一类）是示例组合而非唯一色板。\n\n字体\n气质：粗壮有冲击力的几何无衬线（Futura、Avant Garde 一类）或俏皮展示体；标题可旋转、点阵化、条纹填充。以上是常见推荐而非唯一字体；正文保持清晰易读，不必装饰化。\n\n图形与图像\n核心特征：波浪线、碎点阵、三角、斜置方块、斑点这类「无意义」装饰形状自由混处；图形常用细黑描边圈住（实心色块可不描边），可配少量错位实心投影。装饰性优先于语义：形状不承担功能释义，这是反机能主义立场，不是绘制失误。\n\n材质与光影\n塑料贴面般的平坦光泽，水磨石与细菌纹等 80 年代图案；平涂为主、无渐变，投影若用应与图形轻微错位、边缘实心，不用柔和模糊影。\n\n布局与排版\n反网格散点构图是本风格少数明确规定的维度：形状各自为政、互不严格对齐、像拼贴般漂浮叠置，色彩相互呼应即可；「乱」属于装饰层，正文区与信息层级仍须清晰可扫读。\n\n控件与容器\n容器可贴装饰形状（边角缀波浪线、碎点阵），属可选手法，不改变控件结构与交互。\n\n动效与反馈\n示例中的「形状弹跳旋转、波浪线爬行」是实例自身选择，可参考其俏皮气质，不作要求。\n\n限定与排除\n不要对称规整的构图；不要低饱和「高级感」配色；不要强行给形状安排含义——无意义装饰正是孟菲斯的立场。装饰密度天然偏高，正文与关键操作须保持清晰可读。",
-     "web": "atlas/cards/memphis-design/demos/memphis-design-B-v2/web.html",
-     "mobile": "atlas/cards/memphis-design/demos/memphis-design-B-v2/mobile.html",
+     "web": "cards/memphis-design/demos/memphis-design-B-v2/web.html",
+     "mobile": "cards/memphis-design/demos/memphis-design-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 30042,
@@ -18001,8 +18070,8 @@ window.DSW_DATA = {
      "prompt": "用孟菲斯（Memphis Design）风格设计：奶油底 #FFF6EC 上散布互不平行对齐的形状——黑波浪线、荧光粉大圆 #FF71CE、明黄三角 #FFCE5C、水鸭青描边方块 #01CDFE、黑色四点阵；几何无衬线可旋转点阵化；形状弹跳旋转动效。1981 年米兰的叛逆作业——设计可以不好好当设计。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用孟菲斯（Memphis Design）风格设计：奶油底 #FFF6EC 上散布互不平行对齐的形状——黑波浪线、荧光粉大圆 #FF71CE、明黄三角 #FFCE5C、水鸭青描边方块 #01CDFE、黑色四点阵；几何无衬线可旋转点阵化；形状弹跳旋转动效。1981 年米兰的叛逆作业——设计可以不好好当设计。",
-     "web": "atlas/cards/memphis-design/demos/memphis-design/web.html",
-     "mobile": "atlas/cards/memphis-design/demos/memphis-design/mobile.html",
+     "web": "cards/memphis-design/demos/memphis-design/web.html",
+     "mobile": "cards/memphis-design/demos/memphis-design/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -18069,12 +18138,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/metro/demos/metro/web.html"
+     "path": "cards/metro/demos/metro/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/metro/demos/metro/mobile.html"
+     "path": "cards/metro/demos/metro/mobile.html"
     }
    ],
    "one": "Metro：色块即界面——比扁平化潮流早了三年，可惜只有 Windows Phone 用户见过。",
@@ -18154,8 +18223,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · metro-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Metro 风格设计：白底纯色矩形瓦片无缝拼贴（红 #E81123、蓝 #0063B1、绿、紫、橙），无圆角无阴影无渐变；Segoe UI Light 细字重大标题全小写「start」式排版；瓦片翻转与视差横滑。比扁平化早三年的纯粹。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · metro-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Metro 风格设计：白底纯色矩形瓦片无缝拼贴（红 #E81123、蓝 #0063B1、绿、紫、橙），无圆角无阴影无渐变；Segoe UI Light 细字重大标题全小写「start」式排版；瓦片翻转与视差横滑。比扁平化早三年的纯粹。\n",
-     "web": "atlas/cards/metro/demos/metro-L-v2/web.html",
-     "mobile": "atlas/cards/metro/demos/metro-L-v2/mobile.html",
+     "web": "cards/metro/demos/metro-L-v2/web.html",
+     "mobile": "cards/metro/demos/metro-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 17632,
@@ -18229,12 +18298,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/mid-century/demos/mid-century/web.html"
+     "path": "cards/mid-century/demos/mid-century/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/mid-century/demos/mid-century/mobile.html"
+     "path": "cards/mid-century/demos/mid-century/mobile.html"
     }
    ],
    "one": "中古现代（Mid-Century Modern）：包豪斯搬去了加州晒太阳——曲线更软，颜色更暖，处处是原子时代的俏皮。",
@@ -18307,8 +18376,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · mid-century-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用中古现代（Mid-Century Modern）风格设计：奶油纸底 #F5EBDC，芥末黄 #E0912F、橄榄绿 #3E5C50、赭红 #C8553D 的有机几何形状（卵石、弧形、放射太阳纹）构图；手绘感扁平插画；Poppins/思源黑体，可配手写点缀；颜色像晒旧的海报，低饱和暖调；动效慵懒轻弹。1950 年代加州的松弛乐观。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · mid-century-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用中古现代（Mid-Century Modern）风格设计：奶油纸底 #F5EBDC，芥末黄 #E0912F、橄榄绿 #3E5C50、赭红 #C8553D 的有机几何形状（卵石、弧形、放射太阳纹）构图；手绘感扁平插画；Poppins/思源黑体，可配手写点缀；颜色像晒旧的海报，低饱和暖调；动效慵懒轻弹。1950 年代加州的松弛乐观。\n",
-     "web": "atlas/cards/mid-century/demos/mid-century-L-v2/web.html",
-     "mobile": "atlas/cards/mid-century/demos/mid-century-L-v2/mobile.html",
+     "web": "cards/mid-century/demos/mid-century-L-v2/web.html",
+     "mobile": "cards/mid-century/demos/mid-century-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 30994,
@@ -18377,12 +18446,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/minimalism/demos/minimalism/web.html"
+     "path": "cards/minimalism/demos/minimalism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/minimalism/demos/minimalism/mobile.html"
+     "path": "cards/minimalism/demos/minimalism/mobile.html"
     }
    ],
    "one": "极简主义（Minimalism）：能删的都删掉，剩下的每个像素都有存在的理由。",
@@ -18522,8 +18591,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n极简主义的做法是减法：删除一切不直接支持用户任务与核心内容的元素，留下的每个元素都要能回答「为什么存在」。界面安静克制，注意力全部让给内容与功能。极简是内容与功能层面的策略，不只是视觉装饰策略。\n\n色彩\n配色收敛是核心约束：以黑白灰一类中性低饱和色为底，通常只保留一个强调色，至多两个，只给最重要的可点击元素或关键信息。装饰性颜色为零。具体色值不作唯一规定：纯单色系与「单色系＋1-2 个强调色」都是正统做法。\n\n字体\n字体是承担视觉表现的主角之一：标题与正文在字号/字重上拉开夸张的层级对比。常见做法是 1-2 个无衬线字族、1-2 个字重（如 400/600），不靠加粗堆层级；具体字族不作限定。正文以可读为先，行宽 35-45 字、行高 ≥1.7 是常用参考值。\n\n图形与图像\n不带无功能的装饰性图形。照片只在服务内容时使用，宁缺毋滥；图标用细线风格；插画基本不用。\n\n材质与光影\n扁平无材质：不用高光、投影、渐变、纹理让元素显得立体或 glossy。可点击元素靠形态、颜色与位置表达可供性，保证一眼可辨识——细描边幽灵按钮可辨识度差，不要用。\n\n布局与排版\n留白是结构手段：大面积负空间，一屏一个视觉焦点，层级靠间距与字号表达，不靠装饰线框；非必需的容器与分隔一并移除。对齐方向与栅格不作风格强制，沿用项目既有网格即可。\n\n控件与容器\n本风格不发明专属控件样式：按钮、输入框沿用通用形态，做减法（去装饰、去多余描边）而非换形态。\n\n动效与反馈\n动效不作为风格表达的主角：保留必要的操作反馈与状态过渡，常见做法是 200-300ms 淡入与轻位移、轻缓动；不加装饰性运动、视差与弹跳。\n\n限定与排除\n极简不等于空：删除的前提是「该元素不服务于用户任务」，为视觉而砍掉关键内容或功能是误用，「空」不能做成「没做完」，也不要把隐藏关键导航或信息当作极简手段。极简不要求网格——那是瑞士风格的要求；极简也不等于黑白单色——单色是配色策略，可以有色彩。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n极简主义的做法是减法：删除一切不直接支持用户任务与核心内容的元素，留下的每个元素都要能回答「为什么存在」。界面安静克制，注意力全部让给内容与功能。极简是内容与功能层面的策略，不只是视觉装饰策略。\n\n色彩\n配色收敛是核心约束：以黑白灰一类中性低饱和色为底，通常只保留一个强调色，至多两个，只给最重要的可点击元素或关键信息。装饰性颜色为零。具体色值不作唯一规定：纯单色系与「单色系＋1-2 个强调色」都是正统做法。\n\n字体\n字体是承担视觉表现的主角之一：标题与正文在字号/字重上拉开夸张的层级对比。常见做法是 1-2 个无衬线字族、1-2 个字重（如 400/600），不靠加粗堆层级；具体字族不作限定。正文以可读为先，行宽 35-45 字、行高 ≥1.7 是常用参考值。\n\n图形与图像\n不带无功能的装饰性图形。照片只在服务内容时使用，宁缺毋滥；图标用细线风格；插画基本不用。\n\n材质与光影\n扁平无材质：不用高光、投影、渐变、纹理让元素显得立体或 glossy。可点击元素靠形态、颜色与位置表达可供性，保证一眼可辨识——细描边幽灵按钮可辨识度差，不要用。\n\n布局与排版\n留白是结构手段：大面积负空间，一屏一个视觉焦点，层级靠间距与字号表达，不靠装饰线框；非必需的容器与分隔一并移除。对齐方向与栅格不作风格强制，沿用项目既有网格即可。\n\n控件与容器\n本风格不发明专属控件样式：按钮、输入框沿用通用形态，做减法（去装饰、去多余描边）而非换形态。\n\n动效与反馈\n动效不作为风格表达的主角：保留必要的操作反馈与状态过渡，常见做法是 200-300ms 淡入与轻位移、轻缓动；不加装饰性运动、视差与弹跳。\n\n限定与排除\n极简不等于空：删除的前提是「该元素不服务于用户任务」，为视觉而砍掉关键内容或功能是误用，「空」不能做成「没做完」，也不要把隐藏关键导航或信息当作极简手段。极简不要求网格——那是瑞士风格的要求；极简也不等于黑白单色——单色是配色策略，可以有色彩。",
-     "web": "atlas/cards/minimalism/demos/minimalism-B-v2/web.html",
-     "mobile": "atlas/cards/minimalism/demos/minimalism-B-v2/mobile.html",
+     "web": "cards/minimalism/demos/minimalism-B-v2/web.html",
+     "mobile": "cards/minimalism/demos/minimalism-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 14587,
@@ -18538,8 +18607,8 @@ window.DSW_DATA = {
      "prompt": "用极简主义（Minimalism）风格设计：只保留必需元素，删掉一切装饰；大量留白，一屏一个焦点；黑白灰为主，至多一个克制强调色；Inter/思源黑体，1-2 个字重；细线图标；动效仅 250ms 内淡入。每个元素都要能回答「为什么留下」。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用极简主义（Minimalism）风格设计：只保留必需元素，删掉一切装饰；大量留白，一屏一个焦点；黑白灰为主，至多一个克制强调色；Inter/思源黑体，1-2 个字重；细线图标；动效仅 250ms 内淡入。每个元素都要能回答「为什么留下」。",
-     "web": "atlas/cards/minimalism/demos/minimalism/web.html",
-     "mobile": "atlas/cards/minimalism/demos/minimalism/mobile.html",
+     "web": "cards/minimalism/demos/minimalism/web.html",
+     "mobile": "cards/minimalism/demos/minimalism/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -18604,12 +18673,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/monochrome/demos/monochrome/web.html"
+     "path": "cards/monochrome/demos/monochrome/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/monochrome/demos/monochrome/mobile.html"
+     "path": "cards/monochrome/demos/monochrome/mobile.html"
     }
    ],
    "one": "黑白单色（Monochrome）：把调色盘扔掉——只剩黑、白、灰，构图和质感被迫营业。",
@@ -18693,8 +18762,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · monochrome-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用黑白单色（Monochrome）风格设计：全站只用黑 #141414、白 #F2F2F0 与 ≤5 档灰阶，禁止任何彩色；黑白摄影或 1-bit 图形；层级全部靠明度与字号；反差排版（巨大黑字配细小白字）。冷静、高级、有距离感。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · monochrome-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用黑白单色（Monochrome）风格设计：全站只用黑 #141414、白 #F2F2F0 与 ≤5 档灰阶，禁止任何彩色；黑白摄影或 1-bit 图形；层级全部靠明度与字号；反差排版（巨大黑字配细小白字）。冷静、高级、有距离感。\n",
-     "web": "atlas/cards/monochrome/demos/monochrome-L-v2/web.html",
-     "mobile": "atlas/cards/monochrome/demos/monochrome-L-v2/mobile.html",
+     "web": "cards/monochrome/demos/monochrome-L-v2/web.html",
+     "mobile": "cards/monochrome/demos/monochrome-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 19221,
@@ -18768,12 +18837,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/nasa-punk/demos/nasa-punk/web.html"
+     "path": "cards/nasa-punk/demos/nasa-punk/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/nasa-punk/demos/nasa-punk/mobile.html"
+     "path": "cards/nasa-punk/demos/nasa-punk/mobile.html"
     }
    ],
    "one": "NASA 朋克（NASA Punk）：白色机身、红色 worm 标、褪色的任务条纹——美得完全出于功能，却比谁都有信仰感。",
@@ -18931,8 +19000,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · nasa-punk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 NASA 朋克风格设计：米白机身 #F4F4F0 分区贴黑底白字功能标签（全大写、带编号如 MODULE A-01），红色 worm 式斜切飘带 #DA291C 与任务蓝条纹做识别涂装，配格栅、铆钉与磨损细节；Helvetica 大字距全大写 + 等宽数据注释；指示灯缓慢闪烁，无多余动效。美得完全出于功能——又旧又可靠的未来机器。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · nasa-punk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 NASA 朋克风格设计：米白机身 #F4F4F0 分区贴黑底白字功能标签（全大写、带编号如 MODULE A-01），红色 worm 式斜切飘带 #DA291C 与任务蓝条纹做识别涂装，配格栅、铆钉与磨损细节；Helvetica 大字距全大写 + 等宽数据注释；指示灯缓慢闪烁，无多余动效。美得完全出于功能——又旧又可靠的未来机器。\n",
-     "web": "atlas/cards/nasa-punk/demos/nasa-punk-L-v2/web.html",
-     "mobile": "atlas/cards/nasa-punk/demos/nasa-punk-L-v2/mobile.html",
+     "web": "cards/nasa-punk/demos/nasa-punk-L-v2/web.html",
+     "mobile": "cards/nasa-punk/demos/nasa-punk-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31825,
@@ -19001,12 +19070,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/neo-chinese/demos/neo-chinese/web.html"
+     "path": "cards/neo-chinese/demos/neo-chinese/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/neo-chinese/demos/neo-chinese/mobile.html"
+     "path": "cards/neo-chinese/demos/neo-chinese/mobile.html"
     }
    ],
    "one": "新中式（Neo-Chinese Style）：一根墨枝一杯茶——文人画的留白，泡进了当代生活。",
@@ -19095,8 +19164,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · neo-chinese-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用新中式（Neo-Chinese）风格设计：宣纸茶白底 #F2EDE3，留白七成，一根墨枝斜出（枝上一颗朱砂果 #B3402E），细线如远山水平，右下小字「茶」如落款；细宋标题字距放宽，竖排可用；墨枝按书法笔顺写出、朱印盖下动效。文人画的留白泡进当代生活——安静雅致，彩色只许一枚。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · neo-chinese-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用新中式（Neo-Chinese）风格设计：宣纸茶白底 #F2EDE3，留白七成，一根墨枝斜出（枝上一颗朱砂果 #B3402E），细线如远山水平，右下小字「茶」如落款；细宋标题字距放宽，竖排可用；墨枝按书法笔顺写出、朱印盖下动效。文人画的留白泡进当代生活——安静雅致，彩色只许一枚。\n",
-     "web": "atlas/cards/neo-chinese/demos/neo-chinese-L-v2/web.html",
-     "mobile": "atlas/cards/neo-chinese/demos/neo-chinese-L-v2/mobile.html",
+     "web": "cards/neo-chinese/demos/neo-chinese-L-v2/web.html",
+     "mobile": "cards/neo-chinese/demos/neo-chinese-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23789,
@@ -19171,12 +19240,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/neo-fauvism/demos/neo-fauvism/web.html"
+     "path": "cards/neo-fauvism/demos/neo-fauvism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/neo-fauvism/demos/neo-fauvism/mobile.html"
+     "path": "cards/neo-fauvism/demos/neo-fauvism/mobile.html"
     }
    ],
    "one": "新野兽派（Neo-Fauvism）：颜色不讲道理地猛——蓝皮肤绿天空，情绪对了就行。",
@@ -19276,8 +19345,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · neo-fauvism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用新野兽派（Neo-Fauvism）插画风格设计：画布米底 #F6F1E7，3-6 笔超粗颜料笔触做全部主体（开火红 #E8402A 与蛮蓝 #1B4D8F 交叉横扫，湖蓝圆与橘黄块点缀），笔毛痕迹可见，色彩互撞不调和；手写粗字像画布角签名；笔触按运笔方向甩入。颜色不讲道理——情绪对了就行。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · neo-fauvism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用新野兽派（Neo-Fauvism）插画风格设计：画布米底 #F6F1E7，3-6 笔超粗颜料笔触做全部主体（开火红 #E8402A 与蛮蓝 #1B4D8F 交叉横扫，湖蓝圆与橘黄块点缀），笔毛痕迹可见，色彩互撞不调和；手写粗字像画布角签名；笔触按运笔方向甩入。颜色不讲道理——情绪对了就行。\n",
-     "web": "atlas/cards/neo-fauvism/demos/neo-fauvism-L-v2/web.html",
-     "mobile": "atlas/cards/neo-fauvism/demos/neo-fauvism-L-v2/mobile.html",
+     "web": "cards/neo-fauvism/demos/neo-fauvism-L-v2/web.html",
+     "mobile": "cards/neo-fauvism/demos/neo-fauvism-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 18887,
@@ -19347,12 +19416,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/neon-sign/demos/neon-sign/web.html"
+     "path": "cards/neon-sign/demos/neon-sign/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/neon-sign/demos/neon-sign/mobile.html"
+     "path": "cards/neon-sign/demos/neon-sign/mobile.html"
     }
    ],
    "one": "霓虹灯牌（Neon Signage）：玻璃管弯出的手写光——深夜街角，招牌在湿漉漉的路面上倒着亮。",
@@ -19475,8 +19544,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · neon-sign-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用霓虹灯牌风格设计：夜墙暗底 #17080F，手写弯管字体招牌荧光粉红 #FF2E63（多层 text-shadow 做辉光光晕），辅助灯色粉 #FF5DA2 小字（OPEN 24h），灯管支架与电线细节；滋滋闪烁动效（随机某管接触不良）；地面反光可选。深夜街角最有人间烟火气的光。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · neon-sign-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用霓虹灯牌风格设计：夜墙暗底 #17080F，手写弯管字体招牌荧光粉红 #FF2E63（多层 text-shadow 做辉光光晕），辅助灯色粉 #FF5DA2 小字（OPEN 24h），灯管支架与电线细节；滋滋闪烁动效（随机某管接触不良）；地面反光可选。深夜街角最有人间烟火气的光。\n",
-     "web": "atlas/cards/neon-sign/demos/neon-sign-L-v2/web.html",
-     "mobile": "atlas/cards/neon-sign/demos/neon-sign-L-v2/mobile.html",
+     "web": "cards/neon-sign/demos/neon-sign-L-v2/web.html",
+     "mobile": "cards/neon-sign/demos/neon-sign-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23121,
@@ -19604,8 +19673,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · netease-music-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】中文音乐流媒体 App：白纸红印的情感化音乐社区，黑胶拟物+乐评社区双指纹。【结构】五层移动骨架：顶导→金刚区圆宫格→Banner→圆角歌单网格→全局迷你播放条悬于底部 Tab 上方；播放页=全屏黑胶唱机，全 App 最密页面。【字体】系统中文黑体栈为主（苹方/思源系），中黑歌名+小号灰副文本，字距紧；品牌层用圆角笔画定制字标；精确字号阶未证实不虚构。【颜色】红白黑三色制：纯白大面积底，黑色一级字/图标，品牌红 #C20C0C 系（社区引用值；App 内为渐变红）只做标点——Tab 选中/主按钮/红心/评论计数。【排版】去分割线、留白分组、缩小字间距；歌单两/三列网格；Web=左菜单+中部推荐流+底部通栏播放条。【质感】拟物只此一件：播放页黑胶唱机（同心沟槽、恒速旋转、唱臂落针）；其余平面白底轻投影。【动效】播放=唱片匀速转，暂停=停针；红心点赞弹跳；时光模式昼夜渐变；动效预算集中播放页。【负面】不要大面积红底、不要暗色默认、不要紫色大渐变、不要玻璃拟态、不要 3D 写实拟物堆叠、不要短视频全屏竖滑流、不要无评论区的纯工具界面。【边界】跨界面恒定物=黑胶播放器+底部迷你播放条+红白黑三色+圆角封面卡；营销物料可放大红与唱片纹路，产品界面内保持克制。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · netease-music-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】中文音乐流媒体 App：白纸红印的情感化音乐社区，黑胶拟物+乐评社区双指纹。【结构】五层移动骨架：顶导→金刚区圆宫格→Banner→圆角歌单网格→全局迷你播放条悬于底部 Tab 上方；播放页=全屏黑胶唱机，全 App 最密页面。【字体】系统中文黑体栈为主（苹方/思源系），中黑歌名+小号灰副文本，字距紧；品牌层用圆角笔画定制字标；精确字号阶未证实不虚构。【颜色】红白黑三色制：纯白大面积底，黑色一级字/图标，品牌红 #C20C0C 系（社区引用值；App 内为渐变红）只做标点——Tab 选中/主按钮/红心/评论计数。【排版】去分割线、留白分组、缩小字间距；歌单两/三列网格；Web=左菜单+中部推荐流+底部通栏播放条。【质感】拟物只此一件：播放页黑胶唱机（同心沟槽、恒速旋转、唱臂落针）；其余平面白底轻投影。【动效】播放=唱片匀速转，暂停=停针；红心点赞弹跳；时光模式昼夜渐变；动效预算集中播放页。【负面】不要大面积红底、不要暗色默认、不要紫色大渐变、不要玻璃拟态、不要 3D 写实拟物堆叠、不要短视频全屏竖滑流、不要无评论区的纯工具界面。【边界】跨界面恒定物=黑胶播放器+底部迷你播放条+红白黑三色+圆角封面卡；营销物料可放大红与唱片纹路，产品界面内保持克制。\n",
-     "web": "atlas/cards/netease-music/demos/netease-music-L-v2/web.html",
-     "mobile": "atlas/cards/netease-music/demos/netease-music-L-v2/mobile.html",
+     "web": "cards/netease-music/demos/netease-music-L-v2/web.html",
+     "mobile": "cards/netease-music/demos/netease-music-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 49377,
@@ -19684,12 +19753,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/neubrutalism/demos/neubrutalism/web.html"
+     "path": "cards/neubrutalism/demos/neubrutalism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/neubrutalism/demos/neubrutalism/mobile.html"
+     "path": "cards/neubrutalism/demos/neubrutalism/mobile.html"
     }
    ],
    "one": "新粗野主义（Neubrutalism）：把街头海报的糙劲搬进界面——描边像马克笔勾的，影子是一块错位的黑纸片。",
@@ -19834,8 +19903,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n界面刻意「糙」得工整：高对比色块、粗黑描边、零模糊实心投影、全直角，像贴上去的印刷品；要点：「有意的强调」而非失控的粗糙。\n\n色彩\n底色用奶白或白，配 1-3 个高饱和强调色（亮黄、粉红、天蓝一类）；黑只承担描边、文字与投影，不做大面积底。全部平涂，禁渐变。正文对比按 4.5:1 核验（黄底白字不成立），状态不单靠颜色。\n\n字体\n超大粗黑显示字负责标题与 CTA（Archivo Black、Bebas Neue 一类几何怪诞体）；正文用常规无衬线，字号克制、行高以可读为准；标签与代码可换等宽字。对比靠字号与字重，不靠怪异字形。\n\n图形与图像\n几何化、描边化：插画与图标带粗黑轮廓，像盖章丝印；可选早期系统元素（Win98 按钮等）做怀旧引用，属可选手法。\n\n材质与光影\n深度只靠硬投影：零模糊、纯色、错位，常用三档——小元素 3px、卡片按钮 5px、弹窗与主视觉 8px；描边 2-3px，圆角 0、至多 2px 微调，量级参考 neubrutalism.com 社区规范、可按版面缩放。禁模糊阴影、光晕、玻璃感。\n\n布局与排版\n破而不乱：底层栅格照常工作，破格只在局部（错位卡片、叠加面板、局部旋转）；宏观允许不对称，微观（标签、输入框、按钮）机械对齐，导航与阅读顺序照常。\n\n控件与容器\n按钮、卡片、输入框统一「3px 黑描边＋平涂＋实心影」直角；悬停抬起（约 -2px、投影增大），按下压平、影消失；焦点态必须显性（外描边加偏移），不被装饰影吞掉。\n\n动效与反馈\n快而物理：位移与投影变化用极短时长（0.1-0.15 秒量级），像按下纸片；不用长缓动滑移、渐变淡入、发光呼吸。\n\n限定与排除\n不要低饱和莫兰迪色与细线弱对比描边，不要大圆角；描边、投影、超大字分主次，别同时全部最大音量，信息密集区（表格、设置、结账）收敛。适合品牌页、创作者站与活动页；银行、医疗、政务慎用。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n界面刻意「糙」得工整：高对比色块、粗黑描边、零模糊实心投影、全直角，像贴上去的印刷品；要点：「有意的强调」而非失控的粗糙。\n\n色彩\n底色用奶白或白，配 1-3 个高饱和强调色（亮黄、粉红、天蓝一类）；黑只承担描边、文字与投影，不做大面积底。全部平涂，禁渐变。正文对比按 4.5:1 核验（黄底白字不成立），状态不单靠颜色。\n\n字体\n超大粗黑显示字负责标题与 CTA（Archivo Black、Bebas Neue 一类几何怪诞体）；正文用常规无衬线，字号克制、行高以可读为准；标签与代码可换等宽字。对比靠字号与字重，不靠怪异字形。\n\n图形与图像\n几何化、描边化：插画与图标带粗黑轮廓，像盖章丝印；可选早期系统元素（Win98 按钮等）做怀旧引用，属可选手法。\n\n材质与光影\n深度只靠硬投影：零模糊、纯色、错位，常用三档——小元素 3px、卡片按钮 5px、弹窗与主视觉 8px；描边 2-3px，圆角 0、至多 2px 微调，量级参考 neubrutalism.com 社区规范、可按版面缩放。禁模糊阴影、光晕、玻璃感。\n\n布局与排版\n破而不乱：底层栅格照常工作，破格只在局部（错位卡片、叠加面板、局部旋转）；宏观允许不对称，微观（标签、输入框、按钮）机械对齐，导航与阅读顺序照常。\n\n控件与容器\n按钮、卡片、输入框统一「3px 黑描边＋平涂＋实心影」直角；悬停抬起（约 -2px、投影增大），按下压平、影消失；焦点态必须显性（外描边加偏移），不被装饰影吞掉。\n\n动效与反馈\n快而物理：位移与投影变化用极短时长（0.1-0.15 秒量级），像按下纸片；不用长缓动滑移、渐变淡入、发光呼吸。\n\n限定与排除\n不要低饱和莫兰迪色与细线弱对比描边，不要大圆角；描边、投影、超大字分主次，别同时全部最大音量，信息密集区（表格、设置、结账）收敛。适合品牌页、创作者站与活动页；银行、医疗、政务慎用。",
-     "web": "atlas/cards/neubrutalism/demos/neubrutalism-B-v2/web.html",
-     "mobile": "atlas/cards/neubrutalism/demos/neubrutalism-B-v2/mobile.html",
+     "web": "cards/neubrutalism/demos/neubrutalism-B-v2/web.html",
+     "mobile": "cards/neubrutalism/demos/neubrutalism-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26124,
@@ -19850,8 +19919,8 @@ window.DSW_DATA = {
      "prompt": "【定位】用新粗野主义（Neubrutalism）设计：像街头海报直接糊进屏幕——拒绝圆滑，拥抱生猛。\n【结构】硬边网格卡片裸露堆叠，3px 纯黑描边，元素互不融合、边界分明。\n【字体】Archivo Black / Space Grotesk 超粗标题配 Regular 正文，字重对比拉满，标题可溢出格子。\n【颜色】奶白底 #F5F0E8、纯黑 #000000 描边与文字、荧光点缀一色（柠黄 #FFD02F 或亮红 #FF4D00）只给主按钮与高亮块。\n【排版】左对齐硬边、行距紧凑、标签大写，不做对称。\n【质感】纯色块＋硬阴影（6px 6px 0 #000，零模糊）；按钮直角实心，徽章可做贴纸感。\n【动效】悬停时元素位移吃掉阴影即可；不要优雅缓动、不要渐变、不要发光。\n【边界】适合态度型品牌、活动页、作品集；不适合银行、医疗、企业后台。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "【定位】用新粗野主义（Neubrutalism）设计：像街头海报直接糊进屏幕——拒绝圆滑，拥抱生猛。\n【结构】硬边网格卡片裸露堆叠，3px 纯黑描边，元素互不融合、边界分明。\n【字体】Archivo Black / Space Grotesk 超粗标题配 Regular 正文，字重对比拉满，标题可溢出格子。\n【颜色】奶白底 #F5F0E8、纯黑 #000000 描边与文字、荧光点缀一色（柠黄 #FFD02F 或亮红 #FF4D00）只给主按钮与高亮块。\n【排版】左对齐硬边、行距紧凑、标签大写，不做对称。\n【质感】纯色块＋硬阴影（6px 6px 0 #000，零模糊）；按钮直角实心，徽章可做贴纸感。\n【动效】悬停时元素位移吃掉阴影即可；不要优雅缓动、不要渐变、不要发光。\n【边界】适合态度型品牌、活动页、作品集；不适合银行、医疗、企业后台。",
-     "web": "atlas/cards/neubrutalism/demos/neubrutalism/web.html",
-     "mobile": "atlas/cards/neubrutalism/demos/neubrutalism/mobile.html",
+     "web": "cards/neubrutalism/demos/neubrutalism/web.html",
+     "mobile": "cards/neubrutalism/demos/neubrutalism/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -19921,12 +19990,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/neumorphism/demos/neumorphism/web.html"
+     "path": "cards/neumorphism/demos/neumorphism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/neumorphism/demos/neumorphism/mobile.html"
+     "path": "cards/neumorphism/demos/neumorphism/mobile.html"
     }
    ],
    "one": "新拟物（Neumorphism）：界面是一块软橡皮泥——按钮不是画上去的，是从表面里轻轻挤出来的。",
@@ -20113,8 +20182,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n新拟物（Soft UI）只做一件事：控件与底面同色，靠双向光影把元素从表面「挤」出来——按钮不是浮在上面的层，而是从材质里凸起或凹陷的形体。界面安静、软、低对比；色彩与装饰让位给光影。\n\n色彩\n全界面只用一个表面色系（任意色相皆可，可暖可冷），表面色之间明度差极小。表面色不能是纯黑或纯白：必须有轻微着色，浅色高光与深色投影才可见。强调色只做选中/激活的小面积指示。文字与表面保持足够明度差，次级信息也不得接近表面色，保证可读。\n\n字体\n本风格不限定字体。常见中性无衬线（Inter / SF Pro 一类）；此流派字号普遍偏小是通病，正文不小于 15-16px，比常见默认再大一级。\n\n图形与图像\n无纹理。图形语言即光影：图标用同色系单色，插画用同色浮雕感。不需要背景装饰图形。\n\n材质与光影\n核心公式：同一底色上，凸起元素用两组柔和阴影——左上浅色高光、右下深色投影（如 box-shadow: -6px -6px 12px 高光, 6px 6px 12px 投影），无边框；凹陷把两组阴影反向。阴影大半径、小偏移、软模糊，全页光源统一在左上。\n\n布局与排版\n本风格不限定布局：低密度、大间距、居中构图常见。层级弱是特征，重要信息靠字号与位置补强。\n\n控件与容器\n凸起用于卡片、按钮、开关；凹陷用于输入框与按压态。控件状态不能只靠阴影翻转——按压/激活态要补足可见差异（描边、填充色或图标填充），否则状态变化看不出来；描边只用于状态补足，不作常驻边框。\n\n动效与反馈\n按压即凹陷（阴影反向）、松开回弹，150-250ms、轻缓动，像按硅胶。不加弹跳、视差等装饰性运动。\n\n限定与排除\n本风格先天对比不足：表面与凸起几乎同色，普遍达不到 WCAG 对比要求——重要操作必须用文字对比、图标或强调色补足；无障碍优先产品不要整体采用，局部点缀是更安全的用法。不要彩色大面积、不要硬边框；深色模式不能直接套：暗底上的光影逻辑需整体重调，形体同样遵守色彩段的非纯黑要求。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n新拟物（Soft UI）只做一件事：控件与底面同色，靠双向光影把元素从表面「挤」出来——按钮不是浮在上面的层，而是从材质里凸起或凹陷的形体。界面安静、软、低对比；色彩与装饰让位给光影。\n\n色彩\n全界面只用一个表面色系（任意色相皆可，可暖可冷），表面色之间明度差极小。表面色不能是纯黑或纯白：必须有轻微着色，浅色高光与深色投影才可见。强调色只做选中/激活的小面积指示。文字与表面保持足够明度差，次级信息也不得接近表面色，保证可读。\n\n字体\n本风格不限定字体。常见中性无衬线（Inter / SF Pro 一类）；此流派字号普遍偏小是通病，正文不小于 15-16px，比常见默认再大一级。\n\n图形与图像\n无纹理。图形语言即光影：图标用同色系单色，插画用同色浮雕感。不需要背景装饰图形。\n\n材质与光影\n核心公式：同一底色上，凸起元素用两组柔和阴影——左上浅色高光、右下深色投影（如 box-shadow: -6px -6px 12px 高光, 6px 6px 12px 投影），无边框；凹陷把两组阴影反向。阴影大半径、小偏移、软模糊，全页光源统一在左上。\n\n布局与排版\n本风格不限定布局：低密度、大间距、居中构图常见。层级弱是特征，重要信息靠字号与位置补强。\n\n控件与容器\n凸起用于卡片、按钮、开关；凹陷用于输入框与按压态。控件状态不能只靠阴影翻转——按压/激活态要补足可见差异（描边、填充色或图标填充），否则状态变化看不出来；描边只用于状态补足，不作常驻边框。\n\n动效与反馈\n按压即凹陷（阴影反向）、松开回弹，150-250ms、轻缓动，像按硅胶。不加弹跳、视差等装饰性运动。\n\n限定与排除\n本风格先天对比不足：表面与凸起几乎同色，普遍达不到 WCAG 对比要求——重要操作必须用文字对比、图标或强调色补足；无障碍优先产品不要整体采用，局部点缀是更安全的用法。不要彩色大面积、不要硬边框；深色模式不能直接套：暗底上的光影逻辑需整体重调，形体同样遵守色彩段的非纯黑要求。",
-     "web": "atlas/cards/neumorphism/demos/neumorphism-B-v2/web.html",
-     "mobile": "atlas/cards/neumorphism/demos/neumorphism-B-v2/mobile.html",
+     "web": "cards/neumorphism/demos/neumorphism-B-v2/web.html",
+     "mobile": "cards/neumorphism/demos/neumorphism-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 29283,
@@ -20129,8 +20198,8 @@ window.DSW_DATA = {
      "prompt": "用新拟物（Neumorphism）风格设计：整体单一浅灰蓝表面 #E8EBF0，所有控件与底同色，靠双向阴影造体积——左上白色高光、右下深灰投影（box-shadow: -5px -5px 12px #fff, 5px 5px 12px #A3ADC2）；圆角 14px，无边框；按压时阴影反向制造凹陷感；低饱和点缀色 #4A90D9 只做选中态；文字加深两档保可读；不要彩色大面积、硬边框与深色模式。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用新拟物（Neumorphism）风格设计：整体单一浅灰蓝表面 #E8EBF0，所有控件与底同色，靠双向阴影造体积——左上白色高光、右下深灰投影（box-shadow: -5px -5px 12px #fff, 5px 5px 12px #A3ADC2）；圆角 14px，无边框；按压时阴影反向制造凹陷感；低饱和点缀色 #4A90D9 只做选中态；文字加深两档保可读；不要彩色大面积、硬边框与深色模式。",
-     "web": "atlas/cards/neumorphism/demos/neumorphism/web.html",
-     "mobile": "atlas/cards/neumorphism/demos/neumorphism/mobile.html",
+     "web": "cards/neumorphism/demos/neumorphism/web.html",
+     "mobile": "cards/neumorphism/demos/neumorphism/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -20196,12 +20265,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/newspaper/demos/newspaper/web.html"
+     "path": "cards/newspaper/demos/newspaper/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/newspaper/demos/newspaper/mobile.html"
+     "path": "cards/newspaper/demos/newspaper/mobile.html"
     }
    ],
    "one": "报纸风（Newspaper）：像打开一份严肃日报——密密麻麻的栏，粗黑标题，读起来就觉得自己在获取重要信息。",
@@ -20282,8 +20351,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · newspaper-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用报纸风（Newspaper）排版设计：4-6 栏密排网格，粗黑报头、细栏线、字号分级严格的标题体系；新闻纸白 #FDFDFB、油墨黑 #141414、题花红 #B3261E 只标要闻；正文衬线两端对齐，信息密度高、留白极省；无动效无圆角。像一份严肃日报的头版。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · newspaper-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用报纸风（Newspaper）排版设计：4-6 栏密排网格，粗黑报头、细栏线、字号分级严格的标题体系；新闻纸白 #FDFDFB、油墨黑 #141414、题花红 #B3261E 只标要闻；正文衬线两端对齐，信息密度高、留白极省；无动效无圆角。像一份严肃日报的头版。\n",
-     "web": "atlas/cards/newspaper/demos/newspaper-L-v2/web.html",
-     "mobile": "atlas/cards/newspaper/demos/newspaper-L-v2/mobile.html",
+     "web": "cards/newspaper/demos/newspaper-L-v2/web.html",
+     "mobile": "cards/newspaper/demos/newspaper-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23265,
@@ -20353,12 +20422,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/notion-style/demos/notion-style/web.html"
+     "path": "cards/notion-style/demos/notion-style/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/notion-style/demos/notion-style/mobile.html"
+     "path": "cards/notion-style/demos/notion-style/mobile.html"
     }
    ],
    "one": "Notion 文档风（Notion-style）：一块白纸，内容是随手拖动的积木——文档工具的当代默认长相。",
@@ -20471,8 +20540,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · notion-style-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Notion 文档风设计：暖白纸面 #FFFFFF、暖黑文字 #37352F，单栏流式「块」结构（标题/正文/待办勾选/引用/简单表格），缩进表达层级；几乎无边框阴影，系统感无衬线字体；蓝色 #2EAADC 只给链接与选中；轻微的拖拽与打勾微动效。像一张聪明的白纸，轻快随性。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · notion-style-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Notion 文档风设计：暖白纸面 #FFFFFF、暖黑文字 #37352F，单栏流式「块」结构（标题/正文/待办勾选/引用/简单表格），缩进表达层级；几乎无边框阴影，系统感无衬线字体；蓝色 #2EAADC 只给链接与选中；轻微的拖拽与打勾微动效。像一张聪明的白纸，轻快随性。\n",
-     "web": "atlas/cards/notion-style/demos/notion-style-L-v2/web.html",
-     "mobile": "atlas/cards/notion-style/demos/notion-style-L-v2/mobile.html",
+     "web": "cards/notion-style/demos/notion-style-L-v2/web.html",
+     "mobile": "cards/notion-style/demos/notion-style-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23437,
@@ -20535,12 +20604,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/op-art/demos/op-art/web.html"
+     "path": "cards/op-art/demos/op-art/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/op-art/demos/op-art/mobile.html"
+     "path": "cards/op-art/demos/op-art/mobile.html"
     }
    ],
    "one": "欧普艺术（Op Art）：黑白波浪线骗过视网膜——明明是纸，你却看见了起伏与流动。",
@@ -20619,8 +20688,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · op-art-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用欧普艺术（Op Art）风格设计：纯白底 #FAFAF8 上黑色 #141414 波浪线系统——12 条线从细到粗渐变线宽，规律中埋一个变形变量制造凸包错觉；严格黑白无第三色；极小等宽注释或完全无字；极缓慢波动即可引发流动感。用几何骗过视网膜。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · op-art-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用欧普艺术（Op Art）风格设计：纯白底 #FAFAF8 上黑色 #141414 波浪线系统——12 条线从细到粗渐变线宽，规律中埋一个变形变量制造凸包错觉；严格黑白无第三色；极小等宽注释或完全无字；极缓慢波动即可引发流动感。用几何骗过视网膜。\n",
-     "web": "atlas/cards/op-art/demos/op-art-L-v2/web.html",
-     "mobile": "atlas/cards/op-art/demos/op-art-L-v2/mobile.html",
+     "web": "cards/op-art/demos/op-art-L-v2/web.html",
+     "mobile": "cards/op-art/demos/op-art-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 12160,
@@ -20695,12 +20764,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/organic-biophilic/demos/organic-biophilic/web.html"
+     "path": "cards/organic-biophilic/demos/organic-biophilic/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/organic-biophilic/demos/organic-biophilic/mobile.html"
+     "path": "cards/organic-biophilic/demos/organic-biophilic/mobile.html"
     }
    ],
    "one": "有机自然（Organic Biophilic）：界面长出了圆润的山坡和叶子——像素第一次学会深呼吸。",
@@ -20794,8 +20863,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · organic-biophilic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用有机自然（Organic Biophilic）风格设计：晨雾绿白底 #F0F5EA，圆润 blob 分区（森林绿 #3E7C4F、嫩叶绿 #8FBC5A），暖阳黄 #F4B860 点缀，植物摄影与手绘叶片，全部曲线无直线骨架；Nunito Sans/思源黑体温和字重；叶片轻摆与缓慢形变动效。像素第一次学会深呼吸。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · organic-biophilic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用有机自然（Organic Biophilic）风格设计：晨雾绿白底 #F0F5EA，圆润 blob 分区（森林绿 #3E7C4F、嫩叶绿 #8FBC5A），暖阳黄 #F4B860 点缀，植物摄影与手绘叶片，全部曲线无直线骨架；Nunito Sans/思源黑体温和字重；叶片轻摆与缓慢形变动效。像素第一次学会深呼吸。\n",
-     "web": "atlas/cards/organic-biophilic/demos/organic-biophilic-L-v2/web.html",
-     "mobile": "atlas/cards/organic-biophilic/demos/organic-biophilic-L-v2/mobile.html",
+     "web": "cards/organic-biophilic/demos/organic-biophilic-L-v2/web.html",
+     "mobile": "cards/organic-biophilic/demos/organic-biophilic-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 28485,
@@ -20870,12 +20939,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/origami/demos/origami/web.html"
+     "path": "cards/origami/demos/origami/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/origami/demos/origami/mobile.html"
+     "path": "cards/origami/demos/origami/mobile.html"
     }
    ],
    "one": "折纸风（Origami）：一纸不剪，千折成鹤——界面的立体感全靠折痕与棱面。",
@@ -20944,8 +21013,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · origami-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用折纸风（Origami）风格设计：纸灰白底 #F2F4F8，多边形棱面拼成主体（折纸蓝 #4A6FA5 主面、暖橘 #E8A87C 受光面、明黄 #F2B705 点缀面），面间以明度差表达光照，山折谷折虚线做辅助语言；几何无衬线 700 字重；翻折展开动效（面以折线为轴翻转），面内禁渐变。一纸不剪，千折成鹤。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · origami-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用折纸风（Origami）风格设计：纸灰白底 #F2F4F8，多边形棱面拼成主体（折纸蓝 #4A6FA5 主面、暖橘 #E8A87C 受光面、明黄 #F2B705 点缀面），面间以明度差表达光照，山折谷折虚线做辅助语言；几何无衬线 700 字重；翻折展开动效（面以折线为轴翻转），面内禁渐变。一纸不剪，千折成鹤。\n",
-     "web": "atlas/cards/origami/demos/origami-L-v2/web.html",
-     "mobile": "atlas/cards/origami/demos/origami-L-v2/mobile.html",
+     "web": "cards/origami/demos/origami-L-v2/web.html",
+     "mobile": "cards/origami/demos/origami-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25606,
@@ -21075,8 +21144,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · originos-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】vivo OriginOS——'本原做设计'的轻量化原子化移动 OS：清净简约却'简单而激动人心'，OS 是联接物理与数字世界的桥梁。【结构】华容网格画布式桌面：最小单位自由拼装、组件占不规则面积成杂志式构图；顶=时间线/原子通知，中=网格主体，底=交互池+Dock+超级卡包；形态可被变形器一键改写。【字体】单一定制无衬线中文黑体 vivo Sans（vivo×方正）；层级靠字重+字号两轴，标题轻字重大字号，通知小字号低打扰。【颜色】低干扰中性基底+三路供色：场景供色（天气环境同步）、行为供色（步数开花/行为壁纸）、结构供色（透彩色+磨砂+背景模糊）；色值只写关系。【排版】浅层化：信息放表面不藏深处——原子组件直显核心功能、文件夹点图标直启。【质感】轻拟物：材质藏于动态实物（雨雪粒子/沙漏/花朵/时间质感）；四件套=透彩色+磨砂玻璃+背景模糊+卡片式列表。【动效】流畅=感知量：运动模糊实时补偿、1255 项人因优化、物理引擎演算天气、手势动量收放自如。【负面】禁固定方阵桌面、禁'快=流畅'叙事、禁打断式重通知、禁系统单一权威形态、禁信息深埋、禁厚重拟物重投影。【边界】国产 Android 深度定制系，覆盖 O1→O5；必须带'原子/华容/变形器/交互池'词群才是 OriginOS。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · originos-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】vivo OriginOS——'本原做设计'的轻量化原子化移动 OS：清净简约却'简单而激动人心'，OS 是联接物理与数字世界的桥梁。【结构】华容网格画布式桌面：最小单位自由拼装、组件占不规则面积成杂志式构图；顶=时间线/原子通知，中=网格主体，底=交互池+Dock+超级卡包；形态可被变形器一键改写。【字体】单一定制无衬线中文黑体 vivo Sans（vivo×方正）；层级靠字重+字号两轴，标题轻字重大字号，通知小字号低打扰。【颜色】低干扰中性基底+三路供色：场景供色（天气环境同步）、行为供色（步数开花/行为壁纸）、结构供色（透彩色+磨砂+背景模糊）；色值只写关系。【排版】浅层化：信息放表面不藏深处——原子组件直显核心功能、文件夹点图标直启。【质感】轻拟物：材质藏于动态实物（雨雪粒子/沙漏/花朵/时间质感）；四件套=透彩色+磨砂玻璃+背景模糊+卡片式列表。【动效】流畅=感知量：运动模糊实时补偿、1255 项人因优化、物理引擎演算天气、手势动量收放自如。【负面】禁固定方阵桌面、禁'快=流畅'叙事、禁打断式重通知、禁系统单一权威形态、禁信息深埋、禁厚重拟物重投影。【边界】国产 Android 深度定制系，覆盖 O1→O5；必须带'原子/华容/变形器/交互池'词群才是 OriginOS。\n",
-     "web": "atlas/cards/originos/demos/originos-L-v2/web.html",
-     "mobile": "atlas/cards/originos/demos/originos-L-v2/mobile.html",
+     "web": "cards/originos/demos/originos-L-v2/web.html",
+     "mobile": "cards/originos/demos/originos-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 33941,
@@ -21146,12 +21215,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/palace-style/demos/palace-style/web.html"
+     "path": "cards/palace-style/demos/palace-style/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/palace-style/demos/palace-style/mobile.html"
+     "path": "cards/palace-style/demos/palace-style/mobile.html"
     }
    ],
    "one": "宫廷风（Palace / Imperial）：宫墙红配琉璃金钉——紫禁城的配色纪律，对称就是威仪。",
@@ -21241,8 +21310,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · palace-style-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用宫廷风（Palace/Imperial）风格设计：宫墙红 #9E2B25 整面中轴对称构图——顶部琉璃金檐带 #E8C170，一排金门钉，中央金框朱门带门环，暗金 #5C4718 做檐下阴影；馆阁体大字嵌金框横匾；宫门缓开与金光扫过动效。六百年皇权的配色纪律——对称即威仪。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · palace-style-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用宫廷风（Palace/Imperial）风格设计：宫墙红 #9E2B25 整面中轴对称构图——顶部琉璃金檐带 #E8C170，一排金门钉，中央金框朱门带门环，暗金 #5C4718 做檐下阴影；馆阁体大字嵌金框横匾；宫门缓开与金光扫过动效。六百年皇权的配色纪律——对称即威仪。\n",
-     "web": "atlas/cards/palace-style/demos/palace-style-L-v2/web.html",
-     "mobile": "atlas/cards/palace-style/demos/palace-style-L-v2/mobile.html",
+     "web": "cards/palace-style/demos/palace-style-L-v2/web.html",
+     "mobile": "cards/palace-style/demos/palace-style-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23167,
@@ -21318,12 +21387,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/papercut/demos/papercut/web.html"
+     "path": "cards/papercut/demos/papercut/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/papercut/demos/papercut/mobile.html"
+     "path": "cards/papercut/demos/papercut/mobile.html"
     }
    ],
    "one": "剪纸风（Papercut）：一层层彩纸叠出山谷和太阳——光影落在纸边，世界厚了起来。",
@@ -21391,8 +21460,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · papercut-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用剪纸风（Papercut）风格设计：米白底 #FDF6EC 上 3-5 层波浪剪纸（珊瑚橘 #FF6B4A、奶黄 #FFC93C、靛蓝 #31456A）前后错开，层间投影 + 纸边白色纸芯与细纹理，剪纸太阳与云朵；各层轻浮动视差、纸张翻动阴影变化。翻开立体书的第一页——世界厚了起来。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · papercut-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用剪纸风（Papercut）风格设计：米白底 #FDF6EC 上 3-5 层波浪剪纸（珊瑚橘 #FF6B4A、奶黄 #FFC93C、靛蓝 #31456A）前后错开，层间投影 + 纸边白色纸芯与细纹理，剪纸太阳与云朵；各层轻浮动视差、纸张翻动阴影变化。翻开立体书的第一页——世界厚了起来。\n",
-     "web": "atlas/cards/papercut/demos/papercut-L-v2/web.html",
-     "mobile": "atlas/cards/papercut/demos/papercut-L-v2/mobile.html",
+     "web": "cards/papercut/demos/papercut-L-v2/web.html",
+     "mobile": "cards/papercut/demos/papercut-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32986,
@@ -21462,12 +21531,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/pixel-art-ui/demos/pixel-art-ui/web.html"
+     "path": "cards/pixel-art-ui/demos/pixel-art-ui/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/pixel-art-ui/demos/pixel-art-ui/mobile.html"
+     "path": "cards/pixel-art-ui/demos/pixel-art-ui/mobile.html"
     }
    ],
    "one": "像素风（Pixel Art UI）：把界面画在方格纸上——每个点都看得见，颜色一只手数得过来。",
@@ -21596,8 +21665,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · pixel-art-ui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用像素风（Pixel Art UI）设计：一切元素对齐像素网格，方块拼图、锯齿边缘；限定 16-32 色复古色板（夜蓝底 #1A1A2E、荧光绿 #39FF14、品红 #FF00FF）；点阵字体（Press Start 2P / Zpix），中文 12px 像素字；渐变用抖动色块模拟而不是平滑渐变；动画按帧步进、硬切转场，配 8-bit 音效；不要平滑曲线、模糊阴影和抗锯齿。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · pixel-art-ui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用像素风（Pixel Art UI）设计：一切元素对齐像素网格，方块拼图、锯齿边缘；限定 16-32 色复古色板（夜蓝底 #1A1A2E、荧光绿 #39FF14、品红 #FF00FF）；点阵字体（Press Start 2P / Zpix），中文 12px 像素字；渐变用抖动色块模拟而不是平滑渐变；动画按帧步进、硬切转场，配 8-bit 音效；不要平滑曲线、模糊阴影和抗锯齿。\n",
-     "web": "atlas/cards/pixel-art-ui/demos/pixel-art-ui-L-v2/web.html",
-     "mobile": "atlas/cards/pixel-art-ui/demos/pixel-art-ui-L-v2/mobile.html",
+     "web": "cards/pixel-art-ui/demos/pixel-art-ui-L-v2/web.html",
+     "mobile": "cards/pixel-art-ui/demos/pixel-art-ui-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31709,
@@ -21658,12 +21727,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/polaris/demos/polaris/web.html"
+     "path": "cards/polaris/demos/polaris/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/polaris/demos/polaris/mobile.html"
+     "path": "cards/polaris/demos/polaris/mobile.html"
     }
    ],
    "one": "Polaris：墨绿加暖白——给不会设计的商家兜底的温柔后台。",
@@ -21837,8 +21906,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · polaris-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Shopify Polaris 风格设计：#F1F1F1 底白卡片、墨绿 #008060 主按钮、8px 圆角温和阴影、Inter 排版 + 友好文案语气；0.2s 柔和动效。给不会设计的商家兜底的后台。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · polaris-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Shopify Polaris 风格设计：#F1F1F1 底白卡片、墨绿 #008060 主按钮、8px 圆角温和阴影、Inter 排版 + 友好文案语气；0.2s 柔和动效。给不会设计的商家兜底的后台。\n",
-     "web": "atlas/cards/polaris/demos/polaris-L-v2/web.html",
-     "mobile": "atlas/cards/polaris/demos/polaris-L-v2/mobile.html",
+     "web": "cards/polaris/demos/polaris-L-v2/web.html",
+     "mobile": "cards/polaris/demos/polaris-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 33795,
@@ -21906,12 +21975,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/pop-art/demos/pop-art/web.html"
+     "path": "cards/pop-art/demos/pop-art/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/pop-art/demos/pop-art/mobile.html"
+     "path": "cards/pop-art/demos/pop-art/mobile.html"
     }
    ],
    "one": "波普艺术（Pop Art）：漫画气泡和印刷网点——超市货架进了美术馆，大众文化第一次当主角。",
@@ -22059,8 +22128,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n把大众文化的印刷语言搬进界面：高饱和原色平涂、粗黑描边、网点与丝网质感，配上漫画化的图形母题——对话气泡、拟声词、重复阵列。响亮、直给、不修饰，像放大到极限的漫画分镜。本风格主要限定配色与图形气质，不规定布局、控件形态与动效。\n\n色彩\n原色高饱和（正红、正黄、正蓝）为主色，黑色主要承担粗描边与文字，也可作反白底；平坦的白或亮色做留白，色块全部平涂、不用渐变。具体色值是常见演绎而非唯一色板：只要「高饱和原色＋描边黑＋平坦留白」的对比关系成立即可。\n\n字体\n无唯一指定字体，常见气质：粗壮大写无衬线或漫画式描边字（Impact、Bangers 一类），拟声词大字加粗加斜；正文用清晰易读的无衬线即可。以上是推荐方向，不作限制。\n\n图形与图像\n核心特征：Ben-Day 网点、粗黑轮廓线、对话气泡与爆炸框、大写拟声词（POP!、BANG!）、同一形象的重复阵列、大众文化图像引用（商品、明星、漫画裁切）。图标与插画用粗描边加平涂，照片可做网点半调处理。不必全部出现，但粗黑描边或网点至少保留其一，否则风格不成立。\n\n材质与光影\n印刷质感：Ben-Day 网点（既是质感也是配色手段）、丝网颗粒、平涂色面，像纸面印刷品。不用柔和阴影与光效；投影若用，应是硬边实心块而非模糊羽化。\n\n布局与排版\n常见做法（可选）：风格元素集中在焦点区（首屏、横幅），避免全面铺开；气泡内文字居中放大是常见手法，非硬性。\n\n控件与容器\n可用「粗黑描边＋平涂填充」的漫画式外观点缀按钮、徽章、标签，属可选手法，不改控件结构与交互。\n\n动效与反馈\n示例中的「气泡弹出、跑马灯滚动」是实例自身选择，可参考其利落感，不作要求。\n\n限定与排除\n不要低饱和色与柔和氛围；不要细腻渐变——网点是有意的印刷痕迹，不是待优化项；不要含蓄内敛的处理，响亮是本风格的身份。高饱和大面积使用会伤可读性，正文与关键操作区必须保持清晰。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n把大众文化的印刷语言搬进界面：高饱和原色平涂、粗黑描边、网点与丝网质感，配上漫画化的图形母题——对话气泡、拟声词、重复阵列。响亮、直给、不修饰，像放大到极限的漫画分镜。本风格主要限定配色与图形气质，不规定布局、控件形态与动效。\n\n色彩\n原色高饱和（正红、正黄、正蓝）为主色，黑色主要承担粗描边与文字，也可作反白底；平坦的白或亮色做留白，色块全部平涂、不用渐变。具体色值是常见演绎而非唯一色板：只要「高饱和原色＋描边黑＋平坦留白」的对比关系成立即可。\n\n字体\n无唯一指定字体，常见气质：粗壮大写无衬线或漫画式描边字（Impact、Bangers 一类），拟声词大字加粗加斜；正文用清晰易读的无衬线即可。以上是推荐方向，不作限制。\n\n图形与图像\n核心特征：Ben-Day 网点、粗黑轮廓线、对话气泡与爆炸框、大写拟声词（POP!、BANG!）、同一形象的重复阵列、大众文化图像引用（商品、明星、漫画裁切）。图标与插画用粗描边加平涂，照片可做网点半调处理。不必全部出现，但粗黑描边或网点至少保留其一，否则风格不成立。\n\n材质与光影\n印刷质感：Ben-Day 网点（既是质感也是配色手段）、丝网颗粒、平涂色面，像纸面印刷品。不用柔和阴影与光效；投影若用，应是硬边实心块而非模糊羽化。\n\n布局与排版\n常见做法（可选）：风格元素集中在焦点区（首屏、横幅），避免全面铺开；气泡内文字居中放大是常见手法，非硬性。\n\n控件与容器\n可用「粗黑描边＋平涂填充」的漫画式外观点缀按钮、徽章、标签，属可选手法，不改控件结构与交互。\n\n动效与反馈\n示例中的「气泡弹出、跑马灯滚动」是实例自身选择，可参考其利落感，不作要求。\n\n限定与排除\n不要低饱和色与柔和氛围；不要细腻渐变——网点是有意的印刷痕迹，不是待优化项；不要含蓄内敛的处理，响亮是本风格的身份。高饱和大面积使用会伤可读性，正文与关键操作区必须保持清晰。",
-     "web": "atlas/cards/pop-art/demos/pop-art-B-v2/web.html",
-     "mobile": "atlas/cards/pop-art/demos/pop-art-B-v2/mobile.html",
+     "web": "cards/pop-art/demos/pop-art-B-v2/web.html",
+     "mobile": "cards/pop-art/demos/pop-art-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 28675,
@@ -22075,8 +22144,8 @@ window.DSW_DATA = {
      "prompt": "用波普艺术（Pop Art）风格设计：漫画黄网点底 #FFE86B（Ben-Day 网点），红底白字粗黑描边对话气泡「POP!」 #FF3B30，拟声词超大粗斜；可加重复阵列（丝网印式四联）与打字机注脚；气泡弹出式利落动效。超市货架进了美术馆——响亮直给。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用波普艺术（Pop Art）风格设计：漫画黄网点底 #FFE86B（Ben-Day 网点），红底白字粗黑描边对话气泡「POP!」 #FF3B30，拟声词超大粗斜；可加重复阵列（丝网印式四联）与打字机注脚；气泡弹出式利落动效。超市货架进了美术馆——响亮直给。",
-     "web": "atlas/cards/pop-art/demos/pop-art/web.html",
-     "mobile": "atlas/cards/pop-art/demos/pop-art/mobile.html",
+     "web": "cards/pop-art/demos/pop-art/web.html",
+     "mobile": "cards/pop-art/demos/pop-art/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -22143,12 +22212,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/post-soviet/demos/post-soviet/web.html"
+     "path": "cards/post-soviet/demos/post-soviet/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/post-soviet/demos/post-soviet/mobile.html"
+     "path": "cards/post-soviet/demos/post-soviet/mobile.html"
     }
    ],
    "one": "后苏联拼贴（Post-Soviet）：宣传画的红、老照片的灰、西里尔字母——从美学垃圾场捡回来的乡愁。",
@@ -22222,8 +22291,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · post-soviet-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用后苏联拼贴风格设计：旧纸灰底 #E8E3D8，褪色红 #C8102E 斜切色面与黑色斜带交叉，宣传画式几何符号（圆环/齿轮/星），老照片拼贴做旧；粗无衬线大写标题可被裁切，西里尔字母作装饰纹理；红要像晒褪的宣传画。政治与乡愁的视觉方言。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · post-soviet-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用后苏联拼贴风格设计：旧纸灰底 #E8E3D8，褪色红 #C8102E 斜切色面与黑色斜带交叉，宣传画式几何符号（圆环/齿轮/星），老照片拼贴做旧；粗无衬线大写标题可被裁切，西里尔字母作装饰纹理；红要像晒褪的宣传画。政治与乡愁的视觉方言。\n",
-     "web": "atlas/cards/post-soviet/demos/post-soviet-L-v2/web.html",
-     "mobile": "atlas/cards/post-soviet/demos/post-soviet-L-v2/mobile.html",
+     "web": "cards/post-soviet/demos/post-soviet-L-v2/web.html",
+     "mobile": "cards/post-soviet/demos/post-soviet-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 28072,
@@ -22299,12 +22368,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/psychedelic/demos/psychedelic/web.html"
+     "path": "cards/psychedelic/demos/psychedelic/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/psychedelic/demos/psychedelic/mobile.html"
+     "path": "cards/psychedelic/demos/psychedelic/mobile.html"
     }
    ],
    "one": "迷幻设计（Psychedelic）：字在融化，颜色在震动——摇滚海报把声音画成了形状。",
@@ -22381,8 +22450,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · psychedelic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用迷幻设计（Psychedelic）风格设计：深紫底 #1A0E2E 上六圈粗环同心涡旋（熔粉 #FF6EC7、熔橙 #FF9A3D、熔黄 #FFCE5C、绿交替）整体旋转倾斜；标题用融化字体沿波浪排布、字与字粘连；互补色相邻制造视觉震颤；涡旋缓慢旋转如声波。1966 年旧金山的视觉声波。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · psychedelic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用迷幻设计（Psychedelic）风格设计：深紫底 #1A0E2E 上六圈粗环同心涡旋（熔粉 #FF6EC7、熔橙 #FF9A3D、熔黄 #FFCE5C、绿交替）整体旋转倾斜；标题用融化字体沿波浪排布、字与字粘连；互补色相邻制造视觉震颤；涡旋缓慢旋转如声波。1966 年旧金山的视觉声波。\n",
-     "web": "atlas/cards/psychedelic/demos/psychedelic-L-v2/web.html",
-     "mobile": "atlas/cards/psychedelic/demos/psychedelic-L-v2/mobile.html",
+     "web": "cards/psychedelic/demos/psychedelic-L-v2/web.html",
+     "mobile": "cards/psychedelic/demos/psychedelic-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23163,
@@ -22452,12 +22521,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/punk-zine/demos/punk-zine/web.html"
+     "path": "cards/punk-zine/demos/punk-zine/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/punk-zine/demos/punk-zine/mobile.html"
+     "path": "cards/punk-zine/demos/punk-zine/mobile.html"
     }
    ],
    "one": "朋克 Zine（Punk Zine）：剪下来贴上去再复印——粗糙的剪切和油墨，是 DIY 精神的样子。",
@@ -22541,8 +22610,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · punk-zine-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用朋克 Zine 风格设计：再生纸底 #EFEDE6，复印黑 #141414 剪贴字母混排标题（每字母不同字体），复印颗粒的图块用胶带/订书钉贴住，手写批注与箭头穿插正文；油墨红 #E10600 做强调章；排版歪斜、留白毛糙。1970 年代复印机里的 DIY 宣言——粗糙即真诚。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · punk-zine-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用朋克 Zine 风格设计：再生纸底 #EFEDE6，复印黑 #141414 剪贴字母混排标题（每字母不同字体），复印颗粒的图块用胶带/订书钉贴住，手写批注与箭头穿插正文；油墨红 #E10600 做强调章；排版歪斜、留白毛糙。1970 年代复印机里的 DIY 宣言——粗糙即真诚。\n",
-     "web": "atlas/cards/punk-zine/demos/punk-zine-L-v2/web.html",
-     "mobile": "atlas/cards/punk-zine/demos/punk-zine-L-v2/mobile.html",
+     "web": "cards/punk-zine/demos/punk-zine-L-v2/web.html",
+     "mobile": "cards/punk-zine/demos/punk-zine-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31166,
@@ -22616,12 +22685,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/quiet-luxury/demos/quiet-luxury/web.html"
+     "path": "cards/quiet-luxury/demos/quiet-luxury/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/quiet-luxury/demos/quiet-luxury/mobile.html"
+     "path": "cards/quiet-luxury/demos/quiet-luxury/mobile.html"
     }
    ],
    "one": "静奢风（Quiet Luxury）：把 logo 摘掉之后，昂贵靠材质的光泽自己说话。",
@@ -22717,8 +22786,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · quiet-luxury-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用静奢风（Quiet Luxury）风格设计：燕麦灰底 #E9E2D5，单件产品悬浮居中（奶白 #F5F0E8 主体），Didot/Cormorant 细衬线大写字距 +8px「MAISON」，哑金 #B08D57 一颗小点做唯一点缀；无 logo 无渐变无促销感，产品缓慢悬浮光影流动。把 logo 摘掉——昂贵靠材质自己说话。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · quiet-luxury-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用静奢风（Quiet Luxury）风格设计：燕麦灰底 #E9E2D5，单件产品悬浮居中（奶白 #F5F0E8 主体），Didot/Cormorant 细衬线大写字距 +8px「MAISON」，哑金 #B08D57 一颗小点做唯一点缀；无 logo 无渐变无促销感，产品缓慢悬浮光影流动。把 logo 摘掉——昂贵靠材质自己说话。\n",
-     "web": "atlas/cards/quiet-luxury/demos/quiet-luxury-L-v2/web.html",
-     "mobile": "atlas/cards/quiet-luxury/demos/quiet-luxury-L-v2/mobile.html",
+     "web": "cards/quiet-luxury/demos/quiet-luxury-L-v2/web.html",
+     "mobile": "cards/quiet-luxury/demos/quiet-luxury-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 9554,
@@ -22786,12 +22855,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/rave-flyer/demos/rave-flyer/web.html"
+     "path": "cards/rave-flyer/demos/rave-flyer/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/rave-flyer/demos/rave-flyer/mobile.html"
+     "path": "cards/rave-flyer/demos/rave-flyer/mobile.html"
     }
    ],
    "one": "锐舞传单（Rave Flyer）：荧光大字砸下来，信息行像代码——看懂的人周五晚上自然会出现。",
@@ -22861,8 +22930,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · rave-flyer-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用锐舞传单（Rave Flyer）风格设计：午夜黑底 #101018，荧光绿 #39FF14 与荧光粉 #FF0090 硬边大字上下错位斜排（RAVE / NIGHT），顶底荧光封边条，等宽全大写信息行（FRI 23:00—06:00 / WAREHOUSE 7 · NO PHONES）；大字跳色闪烁横条脉冲。信息越直接越地下——看懂的人自然会出现。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · rave-flyer-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用锐舞传单（Rave Flyer）风格设计：午夜黑底 #101018，荧光绿 #39FF14 与荧光粉 #FF0090 硬边大字上下错位斜排（RAVE / NIGHT），顶底荧光封边条，等宽全大写信息行（FRI 23:00—06:00 / WAREHOUSE 7 · NO PHONES）；大字跳色闪烁横条脉冲。信息越直接越地下——看懂的人自然会出现。\n",
-     "web": "atlas/cards/rave-flyer/demos/rave-flyer-L-v2/web.html",
-     "mobile": "atlas/cards/rave-flyer/demos/rave-flyer-L-v2/mobile.html",
+     "web": "cards/rave-flyer/demos/rave-flyer-L-v2/web.html",
+     "mobile": "cards/rave-flyer/demos/rave-flyer-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 20504,
@@ -22931,12 +23000,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/raygun-gothic/demos/raygun-gothic/web.html"
+     "path": "cards/raygun-gothic/demos/raygun-gothic/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/raygun-gothic/demos/raygun-gothic/mobile.html"
+     "path": "cards/raygun-gothic/demos/raygun-gothic/mobile.html"
     }
    ],
    "one": "射线枪哥特（Raygun Gothic）：流线火箭和鳍状飞船——1939 年世博会许诺的明天，闪光而天真。",
@@ -23095,8 +23164,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · raygun-gothic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用射线枪哥特（Raygun Gothic）风格设计：深紫夜空 #1C1230，流线型火箭主体（星云紫 #B14AED 箭身、霞粉白 #FFD9E8 舷窗与鳍），四角星光点与轨道弧线；Art Deco 流线展示体标题可沿弧线排布，pulp 杂志套色印刷质感；火箭缓慢上浮星光闪烁。1939 年世博会许诺的那个明天——浪漫而天真。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · raygun-gothic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用射线枪哥特（Raygun Gothic）风格设计：深紫夜空 #1C1230，流线型火箭主体（星云紫 #B14AED 箭身、霞粉白 #FFD9E8 舷窗与鳍），四角星光点与轨道弧线；Art Deco 流线展示体标题可沿弧线排布，pulp 杂志套色印刷质感；火箭缓慢上浮星光闪烁。1939 年世博会许诺的那个明天——浪漫而天真。\n",
-     "web": "atlas/cards/raygun-gothic/demos/raygun-gothic-L-v2/web.html",
-     "mobile": "atlas/cards/raygun-gothic/demos/raygun-gothic-L-v2/mobile.html",
+     "web": "cards/raygun-gothic/demos/raygun-gothic-L-v2/web.html",
+     "mobile": "cards/raygun-gothic/demos/raygun-gothic-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32267,
@@ -23171,12 +23240,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/retro-70s/demos/retro-70s/web.html"
+     "path": "cards/retro-70s/demos/retro-70s/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/retro-70s/demos/retro-70s/mobile.html"
+     "path": "cards/retro-70s/demos/retro-70s/mobile.html"
     }
    ],
    "one": "复古 70s（Retro 70s / Groovy）：大地色波浪一层叠一层——嬉皮年代散场后，地毯和墙纸留了下来。",
@@ -23256,8 +23325,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · retro-70s-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用复古 70s（Retro 70s / Groovy）风格设计：奶油底 #F6E7C8 上五层波浪色带（烤橘 #E07B39、赭红 #C8553D、芥末黄 #F2B705、蘑菇棕 #8C4A2F），拱门形容器，胖圆字体（Cooper Black 一脉）大写；波浪缓慢起伏动效。嬉皮年代的柔软余温——老旅行车后座的公路风景。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · retro-70s-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用复古 70s（Retro 70s / Groovy）风格设计：奶油底 #F6E7C8 上五层波浪色带（烤橘 #E07B39、赭红 #C8553D、芥末黄 #F2B705、蘑菇棕 #8C4A2F），拱门形容器，胖圆字体（Cooper Black 一脉）大写；波浪缓慢起伏动效。嬉皮年代的柔软余温——老旅行车后座的公路风景。\n",
-     "web": "atlas/cards/retro-70s/demos/retro-70s-L-v2/web.html",
-     "mobile": "atlas/cards/retro-70s/demos/retro-70s-L-v2/mobile.html",
+     "web": "cards/retro-70s/demos/retro-70s-L-v2/web.html",
+     "mobile": "cards/retro-70s/demos/retro-70s-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 27681,
@@ -23332,12 +23401,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/retro-hongkong/demos/retro-hongkong/web.html"
+     "path": "cards/retro-hongkong/demos/retro-hongkong/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/retro-hongkong/demos/retro-hongkong/mobile.html"
+     "path": "cards/retro-hongkong/demos/retro-hongkong/mobile.html"
     }
    ],
    "one": "复古港风（Retro Hong Kong）：密密麻麻的霓虹招牌——繁体字在夜里替整条街说话。",
@@ -23421,8 +23490,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · retro-hongkong-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用复古港风（Retro Hong Kong）风格设计：夜街黑绿底 #101418，灯管招牌森林——绿 #3EE6C1「大排档」、黄 #FFE082「粥粉面」方框灯管字并排发光，红 #FF6B6B「深夜營業」强调；繁体北魏楷书体（李漢港楷），街影横纹与灯管滋滋闪烁；信息密到溢出。霓虹替整条街说话。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · retro-hongkong-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用复古港风（Retro Hong Kong）风格设计：夜街黑绿底 #101418，灯管招牌森林——绿 #3EE6C1「大排档」、黄 #FFE082「粥粉面」方框灯管字并排发光，红 #FF6B6B「深夜營業」强调；繁体北魏楷书体（李漢港楷），街影横纹与灯管滋滋闪烁；信息密到溢出。霓虹替整条街说话。\n",
-     "web": "atlas/cards/retro-hongkong/demos/retro-hongkong-L-v2/web.html",
-     "mobile": "atlas/cards/retro-hongkong/demos/retro-hongkong-L-v2/mobile.html",
+     "web": "cards/retro-hongkong/demos/retro-hongkong-L-v2/web.html",
+     "mobile": "cards/retro-hongkong/demos/retro-hongkong-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25727,
@@ -23497,12 +23566,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/retro-state/demos/retro-state/web.html"
+     "path": "cards/retro-state/demos/retro-state/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/retro-state/demos/retro-state/mobile.html"
+     "path": "cards/retro-state/demos/retro-state/mobile.html"
     }
    ],
    "one": "国营复古（Retro State-Owned）：齿轮麦穗加标语字——搪瓷缸上的年代，颜色亮得理直气壮。",
@@ -23576,8 +23645,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · retro-state-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用国营复古（Retro State-Owned）风格设计：建设橘红底 #E8542A，丰收黄 #F2B705 放射太阳与麦穗斜线，酱棕 #5C2E1A 劳动者剪影握拳居中，旗红 #B3402E 顶边封条；标语美术字横幅排版，版画平涂无渐变；齿轮转动与光芒脉冲的昂扬动效。搪瓷缸上的年代——颜色亮得理直气壮。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · retro-state-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用国营复古（Retro State-Owned）风格设计：建设橘红底 #E8542A，丰收黄 #F2B705 放射太阳与麦穗斜线，酱棕 #5C2E1A 劳动者剪影握拳居中，旗红 #B3402E 顶边封条；标语美术字横幅排版，版画平涂无渐变；齿轮转动与光芒脉冲的昂扬动效。搪瓷缸上的年代——颜色亮得理直气壮。\n",
-     "web": "atlas/cards/retro-state/demos/retro-state-L-v2/web.html",
-     "mobile": "atlas/cards/retro-state/demos/retro-state-L-v2/mobile.html",
+     "web": "cards/retro-state/demos/retro-state-L-v2/web.html",
+     "mobile": "cards/retro-state/demos/retro-state-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 27603,
@@ -23645,12 +23714,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/risograph/demos/risograph/web.html"
+     "path": "cards/risograph/demos/risograph/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/risograph/demos/risograph/mobile.html"
+     "path": "cards/risograph/demos/risograph/mobile.html"
     }
    ],
    "one": "Riso 印刷风（Risograph）：双色套印错出第三种颜色——滚筒的误差，是它最好看的部分。",
@@ -23720,8 +23789,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · risograph-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Riso 印刷风设计：米纸底 #FDF8F0，荧光粉 #FF48B0 与宝蓝 #2B4FD8 两个半透明专色大形状错位叠印（交叠处呈深紫），滚筒颗粒质感铺满，文字作为专色层参与套印可轻微重影；套印对位缓缓错动再重合的动效。误印的艺术——误差是它最好看的部分。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · risograph-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Riso 印刷风设计：米纸底 #FDF8F0，荧光粉 #FF48B0 与宝蓝 #2B4FD8 两个半透明专色大形状错位叠印（交叠处呈深紫），滚筒颗粒质感铺满，文字作为专色层参与套印可轻微重影；套印对位缓缓错动再重合的动效。误印的艺术——误差是它最好看的部分。\n",
-     "web": "atlas/cards/risograph/demos/risograph-L-v2/web.html",
-     "mobile": "atlas/cards/risograph/demos/risograph-L-v2/mobile.html",
+     "web": "cards/risograph/demos/risograph-L-v2/web.html",
+     "mobile": "cards/risograph/demos/risograph-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32299,
@@ -23795,12 +23864,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/rpg-fantasy-ui/demos/rpg-fantasy-ui/web.html"
+     "path": "cards/rpg-fantasy-ui/demos/rpg-fantasy-ui/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/rpg-fantasy-ui/demos/rpg-fantasy-ui/mobile.html"
+     "path": "cards/rpg-fantasy-ui/demos/rpg-fantasy-ui/mobile.html"
     }
    ],
    "one": "奇幻 RPG 界面（Fantasy RPG UI）：羊皮纸卷轴包着血条蓝球——界面是一本被施了魔法的书。",
@@ -23889,8 +23958,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · rpg-fantasy-ui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用奇幻 RPG 界面风格设计：暗羊皮纸底 #2A2118，描金卷草纹边框 #8B6F2E，衬线金字标题；血红球 #B3261E（生命）与法力蓝 #2E5E9E（法力）语义锁定，等宽属性字「HP 72/100」；卷轴展开与稀有物品光柱动效，技能格带冷却转盘。界面是一本被施了魔法的书——血蓝双球是全球玩家的契约。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · rpg-fantasy-ui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用奇幻 RPG 界面风格设计：暗羊皮纸底 #2A2118，描金卷草纹边框 #8B6F2E，衬线金字标题；血红球 #B3261E（生命）与法力蓝 #2E5E9E（法力）语义锁定，等宽属性字「HP 72/100」；卷轴展开与稀有物品光柱动效，技能格带冷却转盘。界面是一本被施了魔法的书——血蓝双球是全球玩家的契约。\n",
-     "web": "atlas/cards/rpg-fantasy-ui/demos/rpg-fantasy-ui-L-v2/web.html",
-     "mobile": "atlas/cards/rpg-fantasy-ui/demos/rpg-fantasy-ui-L-v2/mobile.html",
+     "web": "cards/rpg-fantasy-ui/demos/rpg-fantasy-ui-L-v2/web.html",
+     "mobile": "cards/rpg-fantasy-ui/demos/rpg-fantasy-ui-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 29239,
@@ -23965,12 +24034,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/scandinavian/demos/scandinavian/web.html"
+     "path": "cards/scandinavian/demos/scandinavian/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/scandinavian/demos/scandinavian/mobile.html"
+     "path": "cards/scandinavian/demos/scandinavian/mobile.html"
     }
    ],
    "one": "北欧风（Scandinavian）：极简里加了一束自然光和一杯咖啡——干净，但不冷。",
@@ -24043,8 +24112,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · scandinavian-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用北欧风（Scandinavian）风格设计：暖白底 #F4F2EE，木色与一个自然点缀色（鼠尾草绿 #8FA98F），圆角 12px 容器加极柔阴影；Nunito/思源黑体，明亮行高宽松；自然材质摄影（原木棉麻绿植）；整体像洒进自然光的干净房间——干净但不冷。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · scandinavian-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用北欧风（Scandinavian）风格设计：暖白底 #F4F2EE，木色与一个自然点缀色（鼠尾草绿 #8FA98F），圆角 12px 容器加极柔阴影；Nunito/思源黑体，明亮行高宽松；自然材质摄影（原木棉麻绿植）；整体像洒进自然光的干净房间——干净但不冷。\n",
-     "web": "atlas/cards/scandinavian/demos/scandinavian-L-v2/web.html",
-     "mobile": "atlas/cards/scandinavian/demos/scandinavian-L-v2/mobile.html",
+     "web": "cards/scandinavian/demos/scandinavian-L-v2/web.html",
+     "mobile": "cards/scandinavian/demos/scandinavian-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31639,
@@ -24113,12 +24182,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/scifi-panel/demos/scifi-panel/web.html"
+     "path": "cards/scifi-panel/demos/scifi-panel/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/scifi-panel/demos/scifi-panel/mobile.html"
+     "path": "cards/scifi-panel/demos/scifi-panel/mobile.html"
     }
    ],
    "one": "CRT 战术屏（Sci-fi CRT Panel）：琥珀色矢量线画的星图——1979 年的电脑，坏消息也用单色告诉你。",
@@ -24198,8 +24267,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · scifi-panel-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 CRT 战术屏风格设计：熄屏黑 #0E0B02，琥珀磷光单色 #FFB23E（或荧光绿）画全部内容——虚线扇区框、矢量折线航线、实心目标点闪烁、等宽全大写标签（SECTOR 7 // TGT LOCK）；淡网格线打底，扫描线滚动、图形逐段描画、轻微刷新抖动，四角 CRT 暗角。1979 年的飞船电脑，坏消息也用单色说。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · scifi-panel-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 CRT 战术屏风格设计：熄屏黑 #0E0B02，琥珀磷光单色 #FFB23E（或荧光绿）画全部内容——虚线扇区框、矢量折线航线、实心目标点闪烁、等宽全大写标签（SECTOR 7 // TGT LOCK）；淡网格线打底，扫描线滚动、图形逐段描画、轻微刷新抖动，四角 CRT 暗角。1979 年的飞船电脑，坏消息也用单色说。\n",
-     "web": "atlas/cards/scifi-panel/demos/scifi-panel-L-v2/web.html",
-     "mobile": "atlas/cards/scifi-panel/demos/scifi-panel-L-v2/mobile.html",
+     "web": "cards/scifi-panel/demos/scifi-panel-L-v2/web.html",
+     "mobile": "cards/scifi-panel/demos/scifi-panel-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 20558,
@@ -24268,12 +24337,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/seapunk/demos/seapunk/web.html"
+     "path": "cards/seapunk/demos/seapunk/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/seapunk/demos/seapunk/mobile.html"
+     "path": "cards/seapunk/demos/seapunk/mobile.html"
     }
    ],
    "one": "海洋朋克（Seapunk）：青绿海水里游着像素海豚——蒸汽波的表弟，住在泳池底。",
@@ -24421,8 +24490,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · seapunk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用海洋朋克（Seapunk）风格设计：泳池青 #1EC8D6 到深海青 #0E7490 的海水渐变，粉色 #FF7BAC 条纹落日浮在水面，白色手绘波浪线贯穿，像素海豚鱼群游弋，气泡上浮；像素/科技字漂浮短句。2011 年 Tumblr 的水世界——蒸汽波住在隔壁泳池。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · seapunk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用海洋朋克（Seapunk）风格设计：泳池青 #1EC8D6 到深海青 #0E7490 的海水渐变，粉色 #FF7BAC 条纹落日浮在水面，白色手绘波浪线贯穿，像素海豚鱼群游弋，气泡上浮；像素/科技字漂浮短句。2011 年 Tumblr 的水世界——蒸汽波住在隔壁泳池。\n",
-     "web": "atlas/cards/seapunk/demos/seapunk-L-v2/web.html",
-     "mobile": "atlas/cards/seapunk/demos/seapunk-L-v2/mobile.html",
+     "web": "cards/seapunk/demos/seapunk-L-v2/web.html",
+     "mobile": "cards/seapunk/demos/seapunk-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 22064,
@@ -24489,12 +24558,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/shadcn/demos/shadcn/web.html"
+     "path": "cards/shadcn/demos/shadcn/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/shadcn/demos/shadcn/mobile.html"
+     "path": "cards/shadcn/demos/shadcn/mobile.html"
     }
    ],
    "one": "shadcn/ui：设计系统变成你自己的代码——黑白灰，加一个 accent。",
@@ -24779,8 +24848,8 @@ window.DSW_DATA = {
      "prompt": "# shadcn/ui 设计规范（整理稿）\n\n> 从 ui.shadcn.com 官方文档与官方 registry 忠实整理，抓取日期 2026-10-25；数值逐字引用官方来源；官方未定义处标\"未获取\"。无官方 design.md 文件。\n\n## 概述（来源：/llms.txt 自述、/docs）\n官方自述：\"a collection of beautifully-designed, accessible components and a code distribution platform\"，基于 TypeScript + Tailwind CSS + Radix UI，支持 Next.js/Vite/Remix/Astro 等；核心原则 Open Code、Composition、Distribution、Beautiful Defaults、AI-Ready。组件代码复制进项目，视觉规范 = 主题变量 + Tailwind 约定。\n\n## 主题变量与色彩（来源：/docs/theming、/r/colors/zinc.json）\n默认主题 zinc，全部以 CSS 变量提供（oklch），明暗两套。\n\nlight：\n- --background: oklch(1 0 0)（白）；--foreground: oklch(0.141 0.005 285.823)（zinc-950 #09090B）\n- --primary: oklch(0.21 0.006 285.885)（zinc-900 #18181B）；--primary-foreground: oklch(0.985 0 0)\n- --secondary / --muted / --accent: oklch(0.967 0.001 286.375)（zinc-100 #F4F4F5）\n- --muted-foreground: oklch(0.552 0.016 285.938)（zinc-500 #71717A）\n- --destructive: oklch(0.577 0.245 27.325)（red-600 #DC2626）\n- --border / --input: oklch(0.92 0.004 286.32)（zinc-200 #E4E4E7）；--ring: oklch(0.705 0.015 286.067)\n- --radius: 0.625rem\n\ndark：\n- --background: oklch(0.141 0.005 285.823)（#09090B）；--card / --popover: oklch(0.21 0.006 285.885)（#18181B）\n- --primary: oklch(0.92 0.004 286.32)（#E4E4E7）；--muted / --accent / --secondary: oklch(0.274 0.006 286.033)\n- --border: oklch(1 0 0 / 10%)；--input: oklch(1 0 0 / 15%)\n\n变量用途（theming 页原文归纳）：muted/muted-foreground 用于弱表面与低强调内容（描述、占位、空状态、帮助文本）；accent 用于交互 hover/focus/active 表面（幽灵按钮、菜单高亮、悬停行、选中项）；destructive 用于破坏性操作与错误强调。\n\n## 圆角（来源：/docs/theming）\n--radius 是主题圆角基准 token，官方由此派生刻度（docs 示例原文）：--radius-sm: calc(var(--radius) * 0.6)；--radius-md: calc(var(--radius) * 0.8)；--radius-lg: var(--radius)；--radius-xl: calc(var(--radius) * 1.4)；--radius-2xl: calc(var(--radius) * 1.8)。默认 --radius 0.625rem（10px）→ sm 6px / md 8px / lg 10px / xl 14px。\n\n## 字体（来源：/docs/theming 页提及 Inter；Typeset 页客户端渲染未获取正文）\n官方文档站与主题示例使用 Inter 作为界面字体；代码用等宽字体展示。官方未在主题文档中固定等宽字族——未获取。\n\n## 布局与密度\n间距遵循 Tailwind 4px 基数惯例；官方未发布专门的间距/布局/密度规范——未获取。\n\n## 组件形态\n组件以 1px 边框 + 圆角刻度 + 语义变量着色为统一形态；按钮/输入走 md 档、卡片走 xl 档（按官方刻度换算）。组件代码即规范，复制后项目内可改。官方未发布全局动效时长规范——未获取。\n\n## Do / Don't（按官方文档归纳）\nDo：用语义变量着色与整体换肤；层次靠边框与灰阶；保持圆角刻度一致。\nDon't：逐元素硬编码色值破坏变量体系；在默认 zinc 主题上叠加无关彩色装饰。",
      "prompt_source": "卡内 design.md（官方原文或忠实整理稿，抓取 2026-10-25）",
      "input_text": "# shadcn/ui 设计规范（整理稿）\n\n> 从 ui.shadcn.com 官方文档与官方 registry 忠实整理，抓取日期 2026-10-25；数值逐字引用官方来源；官方未定义处标\"未获取\"。无官方 design.md 文件。\n\n## 概述（来源：/llms.txt 自述、/docs）\n官方自述：\"a collection of beautifully-designed, accessible components and a code distribution platform\"，基于 TypeScript + Tailwind CSS + Radix UI，支持 Next.js/Vite/Remix/Astro 等；核心原则 Open Code、Composition、Distribution、Beautiful Defaults、AI-Ready。组件代码复制进项目，视觉规范 = 主题变量 + Tailwind 约定。\n\n## 主题变量与色彩（来源：/docs/theming、/r/colors/zinc.json）\n默认主题 zinc，全部以 CSS 变量提供（oklch），明暗两套。\n\nlight：\n- --background: oklch(1 0 0)（白）；--foreground: oklch(0.141 0.005 285.823)（zinc-950 #09090B）\n- --primary: oklch(0.21 0.006 285.885)（zinc-900 #18181B）；--primary-foreground: oklch(0.985 0 0)\n- --secondary / --muted / --accent: oklch(0.967 0.001 286.375)（zinc-100 #F4F4F5）\n- --muted-foreground: oklch(0.552 0.016 285.938)（zinc-500 #71717A）\n- --destructive: oklch(0.577 0.245 27.325)（red-600 #DC2626）\n- --border / --input: oklch(0.92 0.004 286.32)（zinc-200 #E4E4E7）；--ring: oklch(0.705 0.015 286.067)\n- --radius: 0.625rem\n\ndark：\n- --background: oklch(0.141 0.005 285.823)（#09090B）；--card / --popover: oklch(0.21 0.006 285.885)（#18181B）\n- --primary: oklch(0.92 0.004 286.32)（#E4E4E7）；--muted / --accent / --secondary: oklch(0.274 0.006 286.033)\n- --border: oklch(1 0 0 / 10%)；--input: oklch(1 0 0 / 15%)\n\n变量用途（theming 页原文归纳）：muted/muted-foreground 用于弱表面与低强调内容（描述、占位、空状态、帮助文本）；accent 用于交互 hover/focus/active 表面（幽灵按钮、菜单高亮、悬停行、选中项）；destructive 用于破坏性操作与错误强调。\n\n## 圆角（来源：/docs/theming）\n--radius 是主题圆角基准 token，官方由此派生刻度（docs 示例原文）：--radius-sm: calc(var(--radius) * 0.6)；--radius-md: calc(var(--radius) * 0.8)；--radius-lg: var(--radius)；--radius-xl: calc(var(--radius) * 1.4)；--radius-2xl: calc(var(--radius) * 1.8)。默认 --radius 0.625rem（10px）→ sm 6px / md 8px / lg 10px / xl 14px。\n\n## 字体（来源：/docs/theming 页提及 Inter；Typeset 页客户端渲染未获取正文）\n官方文档站与主题示例使用 Inter 作为界面字体；代码用等宽字体展示。官方未在主题文档中固定等宽字族——未获取。\n\n## 布局与密度\n间距遵循 Tailwind 4px 基数惯例；官方未发布专门的间距/布局/密度规范——未获取。\n\n## 组件形态\n组件以 1px 边框 + 圆角刻度 + 语义变量着色为统一形态；按钮/输入走 md 档、卡片走 xl 档（按官方刻度换算）。组件代码即规范，复制后项目内可改。官方未发布全局动效时长规范——未获取。\n\n## Do / Don't（按官方文档归纳）\nDo：用语义变量着色与整体换肤；层次靠边框与灰阶；保持圆角刻度一致。\nDon't：逐元素硬编码色值破坏变量体系；在默认 zinc 主题上叠加无关彩色装饰。",
-     "web": "atlas/cards/shadcn/demos/shadcn-A-v2/web.html",
-     "mobile": "atlas/cards/shadcn/demos/shadcn-A-v2/mobile.html",
+     "web": "cards/shadcn/demos/shadcn-A-v2/web.html",
+     "mobile": "cards/shadcn/demos/shadcn-A-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 21112,
@@ -24795,8 +24864,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n中性克制的开发者界面风格：白底黑字（暗色模式近黑底浅字），层次靠 zinc 中性灰阶与 1px 细边框表达，几乎不用阴影与彩色装饰。朴素紧凑、工程感强——像一套「代码即规范」的现代 SaaS 界面，而非品牌展示页。\n\n色彩\n默认主题是 Tailwind zinc 灰阶加语义变量，代表值：底 #FFFFFF、前景近黑 #09090B、主色（主按钮/强调）#18181B、边框 #E4E4E7、次级文字 #71717A、危险红 #DC2626。没有彩色 accent——黑灰本身就是强调色；要品牌色时改主题变量整体换肤，不逐个元素上色。暗色模式底近黑、卡面深灰、边框用半透白。完整 oklch 语义变量表见设计系统文档。\n\n字体\n无衬线 Inter 走整个界面，气质中性几何；代码、命令与快捷键用等宽字体（kbd 键帽标签），官方未固定等宽字族。正文以 14px（text-sm）为工作字号；层级靠字号、字重与灰阶表达，不用装饰字体。\n\n图形与图像\n图标用 lucide 风格细线线性图标，描边细、拐角利落、无填充；装饰图形几乎没有——视觉变化靠灰阶图表与数据密度本身。\n\n材质与光影\n页面元素基本无阴影：层次靠 1px 边框加底色深浅表达；浮层可用轻阴影与遮罩辅助分层，整体保持边框为主的平面感；不用玻璃拟态、渐变、噪点等重材质。\n\n布局与排版\n遵循 Tailwind 间距惯例（4px 基数）；信息密度紧凑有序，左对齐，标题与正文字号差克制，表单与列表行高一致。\n\n控件与容器\n圆角是一套联动刻度：默认基准 --radius 0.625rem（10px），随主题整体调节、内部按比例派生；按钮与输入框用 md 档 8px，卡片用 xl 档 14px。主按钮近黑底白字，次级按钮白底细边框，幽灵按钮仅文字；卡片 1px 边框白底；下拉与对话框为白底细边框浮层；快捷键用等宽 kbd 键帽。\n\n动效与反馈\n快速轻微的状态过渡（百毫秒量级的淡入、轻微缩放或位移），无弹跳、无慢速大动画；hover/active 用底色与边框深浅变化表达；浮层淡入淡出即止。官方未规定具体动效时长。\n\n限定与排除\n不要大面积彩色与渐变（主题 accent 除外）、不要重阴影卡片、不要把默认蓝色当主色（除非主题如此定义）、不要花哨动效与拟物质感。圆角与灰阶是默认主题值而非唯一规定，可整体换肤；本风格不限定插画、摄影与页面业务结构。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿，2026-10-25 审读通过）",
      "input_text": "整体风格\n中性克制的开发者界面风格：白底黑字（暗色模式近黑底浅字），层次靠 zinc 中性灰阶与 1px 细边框表达，几乎不用阴影与彩色装饰。朴素紧凑、工程感强——像一套「代码即规范」的现代 SaaS 界面，而非品牌展示页。\n\n色彩\n默认主题是 Tailwind zinc 灰阶加语义变量，代表值：底 #FFFFFF、前景近黑 #09090B、主色（主按钮/强调）#18181B、边框 #E4E4E7、次级文字 #71717A、危险红 #DC2626。没有彩色 accent——黑灰本身就是强调色；要品牌色时改主题变量整体换肤，不逐个元素上色。暗色模式底近黑、卡面深灰、边框用半透白。完整 oklch 语义变量表见设计系统文档。\n\n字体\n无衬线 Inter 走整个界面，气质中性几何；代码、命令与快捷键用等宽字体（kbd 键帽标签），官方未固定等宽字族。正文以 14px（text-sm）为工作字号；层级靠字号、字重与灰阶表达，不用装饰字体。\n\n图形与图像\n图标用 lucide 风格细线线性图标，描边细、拐角利落、无填充；装饰图形几乎没有——视觉变化靠灰阶图表与数据密度本身。\n\n材质与光影\n页面元素基本无阴影：层次靠 1px 边框加底色深浅表达；浮层可用轻阴影与遮罩辅助分层，整体保持边框为主的平面感；不用玻璃拟态、渐变、噪点等重材质。\n\n布局与排版\n遵循 Tailwind 间距惯例（4px 基数）；信息密度紧凑有序，左对齐，标题与正文字号差克制，表单与列表行高一致。\n\n控件与容器\n圆角是一套联动刻度：默认基准 --radius 0.625rem（10px），随主题整体调节、内部按比例派生；按钮与输入框用 md 档 8px，卡片用 xl 档 14px。主按钮近黑底白字，次级按钮白底细边框，幽灵按钮仅文字；卡片 1px 边框白底；下拉与对话框为白底细边框浮层；快捷键用等宽 kbd 键帽。\n\n动效与反馈\n快速轻微的状态过渡（百毫秒量级的淡入、轻微缩放或位移），无弹跳、无慢速大动画；hover/active 用底色与边框深浅变化表达；浮层淡入淡出即止。官方未规定具体动效时长。\n\n限定与排除\n不要大面积彩色与渐变（主题 accent 除外）、不要重阴影卡片、不要把默认蓝色当主色（除非主题如此定义）、不要花哨动效与拟物质感。圆角与灰阶是默认主题值而非唯一规定，可整体换肤；本风格不限定插画、摄影与页面业务结构。",
-     "web": "atlas/cards/shadcn/demos/shadcn-B-v2/web.html",
-     "mobile": "atlas/cards/shadcn/demos/shadcn-B-v2/mobile.html",
+     "web": "cards/shadcn/demos/shadcn-B-v2/web.html",
+     "mobile": "cards/shadcn/demos/shadcn-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26249,
@@ -24811,8 +24880,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · shadcn-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# shadcn/ui 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 用途：风格生成实验 C 条件（官方提示词）的输入；材料为官方发布给 AI 代理的原文，零改写。\n\n\n========================================================================\n[4] 官方 Skills 文档页原文（ui.shadcn.com/docs/skills，源 skills.mdx）\nsource: https://ui.shadcn.com/docs/skills\n========================================================================\n\n---\ntitle: Skills\ndescription: Give your AI assistant deep knowledge of shadcn/ui components, patterns, and best practices.\n---\n\nSkills give AI assistants like Claude Code project-aware context about shadcn/ui. When installed, your AI assistant knows how to find, install, compose, and customize components using the correct APIs and patterns for your project.\n\nFor example, you can ask your AI assistant to:\n\n- _\"Add a login form with email and password fields.\"_\n- _\"Create a settings page with a form for updating profile information.\"_\n- _\"Build a dashboard with a sidebar, stats cards, and a data table.\"_\n- _\"Switch to --preset [CODE]\"_\n- _\"Can you add a hero from @tailark?\"_\n\nThe skill reads your project's `components.json` and provides the assistant with your framework, aliases, installed components, icon library, and base library so it can generate correct code on the first try.\n\n---\n\n## Install\n\n```bash\nnpx skills add shadcn/ui\n```\n\nThis installs the shadcn skill into your project. Once installed, your AI assistant automatically loads it when working with shadcn/ui components.\n\nLearn more about skills at [skills.sh](https://skills.sh).\n\n---\n\n## What's Included\n\nThe skill provides your AI assistant with the following knowledge:\n\n### Project Context\n\nOn every interaction, the skill runs `shadcn info --json` to get your project's configuration: framework, Tailwind version, aliases, base library (`base`, `radix`, or `aria`), icon library, installed components, and resolved file paths.\n\n### CLI Commands\n\nFull reference for all CLI commands: `init`, `add`, `search`, `view`, `docs`, `diff`, `info`, and `build`. Includes flags, dry-run mode, smart merge workflows, presets, and templates.\n\n### Theming and Customization\n\nHow CSS variables, OKLCH colors, dark mode, custom colors, border radius, and component variants work. Includes guidance for both Tailwind v3 and v4.\n\n### Registry Authoring\n\nHow to build and publish custom component registries: `registry.json` format, item types, file objects, dependencies, CSS variables, building, hosting, and user configuration.\n\n### MCP Server\n\nSetup and tools for the shadcn MCP server, which lets AI assistants search, browse, and install components from registries.\n\n---\n\n## How It Works\n\n1. **Project detection** — The skill activates when it finds a `components.json` file in your project.\n2. **Context injection** — It runs `shadcn info --json` to read your project configuration and injects the result into the assistant's context.\n3. **Pattern enforcement** — The assistant follows shadcn/ui composition rules: usinc `FieldGroup` for forms, `ToggleGroup` for option sets, semantic colors, and correct base-specific APIs.\n4. **Component discovery** — The assistant uses `shadcn docs`, `shadcn search`, or MCP tools to find components and their documentation before generating code.\n\n## Learn More\n\n- [CLI](/docs/cli) — Full CLI command reference\n- [MCP Server](/docs/mcp) — Connect the MCP server for registry access\n- [Theming](/docs/theming) — CSS variables and customization\n- [Registry](/docs/registry) — Building and publishing custom registries\n- [skills.sh](https://skills.sh) — Learn more about AI skills\n\n\n========================================================================\n[0] shadcn 官方 AI Skill 主文件 skills/shadcn/SKILL.md\nsource: https://raw.githubusercontent.com/shadcn-ui/ui/main/skills/shadcn/SKILL.md\n========================================================================\n\n---\nname: shadcn\ndescription: Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project with a components.json file. Also triggers for \"shadcn init\", \"create an app with --preset\", \"switch to --preset\", and for building a design system or applying a DESIGN.md or brand spec to shadcn/ui.\nuser-invocable: false\nallowed-tools: Bash(npx shadcn@latest *), Bash(pnpm dlx shadcn@latest *), Bash(bunx --bun shadcn@latest *)\n---\n\n# shadcn/ui\n\nA framework for building ui, components and design systems. Components are added as source code to the user's project via the CLI.\n\n> **IMPORTANT:** Run all CLI commands using the project's package runner: `npx shadcn@latest`, `pnpm dlx shadcn@latest`, or `bunx --bun shadcn@latest` — based on the project's `packageManager`. Examples below use `npx shadcn@latest` but substitute the correct runner for the project.\n\n## Current Project Context\n\n```json\n!`npx shadcn@latest info --json`\n```\n\nThe JSON above contains the project config and installed components. Use `npx shadcn@latest docs <component>` to get documentation and example URLs for any component.\n\n## Principles\n\n1. **Use existing components first.** Use `npx shadcn@latest search` to check registries before writing custom UI. Check community registries too.\n2. **Compose, don't reinvent.** Settings page = Tabs + Card + form controls. Dashboard = Sidebar + Card + Chart + Table.\n3. **Use built-in variants before custom styles.** `variant=\"outline\"`, `size=\"sm\"`, etc.\n4. **Use semantic colors.** `bg-primary`, `text-muted-foreground` — never raw values like `bg-blue-500`.\n\n## Critical Rules\n\nThese rules are **always enforced**. Each links to a file with Incorrect/Correct code pairs.\n\n### Styling & Tailwind → [styling.md](./rules/styling.md)\n\n- **`className` for layout, not styling.** Never override component colors or typography.\n- **No `space-x-*` or `space-y-*`.** Use `flex` with `gap-*`. For vertical stacks, `flex flex-col gap-*`.\n- **Use `size-*` when width and height are equal.** `size-10` not `w-10 h-10`.\n- **Use `truncate` shorthand.** Not `overflow-hidden text-ellipsis whitespace-nowrap`.\n- **No manual `dark:` color overrides.** Use semantic tokens (`bg-background`, `text-muted-foreground`).\n- **Use `cn()` for conditional classes.** Don't write manual template literal ternaries.\n- **No manual `z-index` on overlay components.** Dialog, Sheet, Popover, etc. handle their own stacking.\n\n### Forms & Inputs → [forms.md](./rules/forms.md)\n\n- **Forms use `FieldGroup` + `Field`.** Never use raw `div` with `space-y-*` or `grid gap-*` for form layout.\n- **`InputGroup` uses `InputGroupInput`/`InputGroupTextarea`.** Never raw `Input`/`Textarea` inside `InputGroup`.\n- **Buttons inside inputs use `InputGroup` + `InputGroupAddon`.**\n- **Option sets (2–7 choices) use `ToggleGroup`.** Don't loop `Button` with manual active state.\n- **`FieldSet` + `FieldLegend` for grouping related checkboxes/radios.** Don't use a `div` with a heading.\n- **Field validation uses `data-invalid` + `aria-invalid`.** `data-invalid` on `Field`, `aria-invalid` on the control. For disabled: `data-disabled` on `Field`, `disabled` on the control.\n\n### Component Structure → [composition.md](./rules/composition.md)\n\n- **Items always inside their Group.** `SelectItem` → `SelectGroup`. `DropdownMenuItem` → `DropdownMenuGroup`. `CommandItem` → `CommandGroup`.\n- **Use `asChild` (radix) or `render` (base) for custom triggers.** Check `base` field from `npx shadcn@latest info`. → [base-vs-radix.md](./rules/base-vs-radix.md)\n- **Dialog, Sheet, and Drawer always need a Title.** `DialogTitle`, `SheetTitle`, `DrawerTitle` required for accessibility. Use `className=\"sr-only\"` if visually hidden.\n- **Use full Card composition.** `CardHeader`/`CardTitle`/`CardDescription`/`CardContent`/`CardFooter`. Don't dump everything in `CardContent`.\n- **Button has no `isPending`/`isLoading`.** Compose with `Spinner` + `data-icon` + `disabled`.\n- **`TabsTrigger` must be inside `TabsList`.** Never render triggers directly in `Tabs`.\n- **`Avatar` always needs `AvatarFallback`.** For when the image fails to load.\n\n### Use Components, Not Custom Markup → [composition.md](./rules/composition.md)\n\n- **Use existing components before custom markup.** Check if a component exists before writing a styled `div`.\n- **Callouts use `Alert`.** Don't build custom styled divs.\n- **Empty states use `Empty`.** Don't build custom empty state markup.\n- **Toast follows the project base.** Use `toast` from the `toast` component for\n  Base UI projects. Use `toast()` from `sonner` for Radix and React Aria\n  projects.\n- **Use `Separator`** instead of `<hr>` or `<div className=\"border-t\">`.\n- **Use `Skeleton`** for loading placeholders. No custom `animate-pulse` divs.\n- **Use `Badge`** instead of custom styled spans.\n\n### Icons → [icons.md](./rules/icons.md)\n\n- **Icons in `Button` use `data-icon`.** `data-icon=\"inline-start\"` or `data-icon=\"inline-end\"` on the icon.\n- **No sizing classes on icons inside components.** Components handle icon sizing via CSS. No `size-4` or `w-4 h-4`.\n- **Pass icons as objects, not string keys.** `icon={CheckIcon}`, not a string lookup.\n\n### Chat & Messaging → [chat.md](./rules/chat.md)\n\n- **Chat UI composes the chat primitives.** Conversations use `MessageScroller`, rows use `Message`, surfaces use `Bubble`. Never hand-rolled bubble `div`s or a raw scroll container.\n- **`MessageScroller` owns scroll behavior.** Streaming follow, anchoring, and jump-to-latest (`MessageScrollerButton`) are built in. Don't write a `useStickToBottom`/`ResizeObserver` hook.\n- **Attachments use `Attachment`; system notes and dividers use `Marker`.** Not `Item` cards or `Separator` + a label.\n- **Assistant activity uses `Trace`.** Reasoning, tool calls, sources and steps are `TraceLine`s in a `Trace`, one `Trace` per run of message parts. Behavior wraps the line: `TraceCollapsible`, a sheet trigger or a link. Not a hand-rolled `Collapsible` or a `Marker`.\n\n### CLI\n\n- **Never decode preset codes or build preset URLs manually.** Use `npx shadcn@latest preset decode <code>`, `preset url <code>`, or `preset open <code>`. For project-aware preset detection, use `npx shadcn@latest preset resolve`.\n- **Apply preset codes directly with the CLI.** Use `npx shadcn@latest apply <code>` for existing projects, or `npx shadcn@latest init --preset <code>` when initializing.\n\n## Key Patterns\n\nThese are the most common patterns that differentiate correct shadcn/ui code. For edge cases, see the linked rule files above.\n\n```tsx\n// Form layout: FieldGroup + Field, not div + Label.\n<FieldGroup>\n  <Field>\n    <FieldLabel htmlFor=\"email\">Email</FieldLabel>\n    <Input id=\"email\" />\n  </Field>\n</FieldGroup>\n\n// Validation: data-invalid on Field, aria-invalid on the control.\n<Field data-invalid>\n  <FieldLabel>Email</FieldLabel>\n  <Input aria-invalid />\n  <FieldDescription>Invalid email.</FieldDescription>\n</Field>\n\n// Icons in buttons: data-icon, no sizing classes.\n<Button>\n  <SearchIcon data-icon=\"inline-start\" />\n  Search\n</Button>\n\n// Spacing: gap-*, not space-y-*.\n<div className=\"flex flex-col gap-4\">  // correct\n<div className=\"space-y-4\">           // wrong\n\n// Equal dimensions: size-*, not w-* h-*.\n<Avatar className=\"size-10\">   // correct\n<Avatar className=\"w-10 h-10\"> // wrong\n\n// Status colors: Badge variants or semantic tokens, not raw colors.\n<Badge variant=\"secondary\">+20.1%</Badge>    // correct\n<span className=\"text-emerald-600\">+20.1%</span> // wrong\n```\n\n## Component Selection\n\n| Need                       | Use                                                                                                 |\n| -------------------------- | --------------------------------------------------------------------------------------------------- |\n| Button/action              | `Button` with appropriate variant                                                                   |\n| Form inputs                | `Input`, `Select`, `Combobox`, `Switch`, `Checkbox`, `RadioGroup`, `Textarea`, `InputOTP`, `Slider` |\n| Toggle between 2–5 options | `ToggleGroup` + `ToggleGroupItem`                                                                   |\n| Data display               | `Table`, `Card`, `Badge`, `Avatar`                                                                  |\n| Navigation                 | `Sidebar`, `NavigationMenu`, `Breadcrumb`, `Tabs`, `Pagination`                                     |\n| Overlays                   | `Dialog` (modal), `Sheet` (side panel), `Drawer` (bottom sheet), `AlertDialog` (confirmation)       |\n| Feedback                   | `toast` (Base UI), `sonner` (Radix/Aria), `Alert`, `Progress`, `Skeleton`, `Spinner`                 |\n| Command palette            | `Command` inside `Dialog`                                                                           |\n| Charts                     | `Chart` (wraps Recharts)                                                                            |\n| Layout                     | `Card`, `Separator`, `Resizable`, `ScrollArea`, `Accordion`, `Collapsible`                          |\n| Empty states               | `Empty`                                                                                             |\n| Menus                      | `DropdownMenu`, `ContextMenu`, `Menubar`                                                            |\n| Tooltips/info              | `Tooltip`, `HoverCard`, `Popover`                                                                   |\n| Chat / conversation UI     | `MessageScroller`, `Message`, `Bubble`, `Attachment`, `Marker`, `Trace`                             |\n\n## Key Fields\n\nThe injected project context contains these key fields:\n\n- **`aliases`** → use the actual alias prefix for imports (e.g. `@/`, `~/`), never hardcode.\n- **`isRSC`** → when `true`, components using `useState`, `useEffect`, event handlers, or browser APIs need `\"use client\"` at the top of the file. Always reference this field when advising on the directive.\n- **`tailwindVersion`** → `\"v4\"` uses `@theme inline` blocks; `\"v3\"` uses `tailwind.config.js`.\n- **`tailwindCssFile`** → the global CSS file where custom CSS variables are defined. Always edit this file, never create a new one.\n- **`style`** → component visual treatment (e.g. `nova`, `vega`).\n- **`base`** → primitive library (`radix` or `base`). Affects component APIs and available props.\n- **`iconLibrary`** → determines icon imports. Use `lucide-react` for `lucide`, `@tabler/icons-react` for `tabler`, etc. Never assume `lucide-react`.\n- **`resolvedPaths`** → exact file-system destinations for components, utils, hooks, etc.\n- **`framework`** → routing and file conventions (e.g. Next.js App Router vs Vite SPA).\n- **`packageManager`** → use this for any non-shadcn dependency installs (e.g. `pnpm add date-fns` vs `npm install date-fns`).\n- **`preset`** → resolved preset code and values for the current project. Use `npx shadcn@latest preset resolve --json` when you only need preset information.\n\nSee [cli.md — `info` command](./cli.md) for the full field reference.\n\n## Component Docs, Examples, and Usage\n\nRun `npx shadcn@latest docs <component>` to get the URLs for a component's documentation, examples, and API reference. Fetch these URLs to get the actual content.\n\n```bash\nnpx shadcn@latest docs button dialog select\n```\n\n**When creating, fixing, debugging, or using a component, always run `npx shadcn@latest docs` and fetch the URLs first.** This ensures you're working with the correct API and usage patterns rather than guessing.\n\n## Workflow\n\n1. **Get project context** — already injected above. Run `npx shadcn@latest info` again if you need to refresh.\n2. **Check installed components first** — before running `add`, always check the `components` list from project context or list the `resolvedPaths.ui` directory. Don't import components that haven't been added, and don't re-add ones already installed.\n3. **Find components** — `npx shadcn@latest search`.\n4. **Get docs and examples** — run `npx shadcn@latest docs <component>` to get URLs, then fetch them. Use `npx shadcn@latest view` to browse registry items you haven't installed. To preview changes to installed components, use `npx shadcn@latest add --diff`.\n5. **Install or update** — `npx shadcn@latest add`. When updating existing components, use `--dry-run` and `--diff` to preview changes first (see [Updating Components](#updating-components) below).\n6. **Fix imports in third-party components** — After adding components from community registries (e.g. `@bundui`, `@magicui`), check the added non-UI files for hardcoded import paths like `@/components/ui/...`. These won't match the project's actual aliases. Use `npx shadcn@latest info` to get the correct `ui` alias (e.g. `@workspace/ui/components`) and rewrite the imports accordingly. The CLI rewrites imports for its own UI files, but third-party registry components may use default paths that don't match the project.\n7. **Review added components** — After adding a component or block from any registry, **always read the added files and verify they are correct**. Check for missing sub-components (e.g. `SelectItem` without `SelectGroup`), missing imports, incorrect composition, or violations of the [Critical Rules](#critical-rules). Also replace any icon imports with the project's `iconLibrary` from the project context (e.g. if the registry item uses `lucide-react` but the project uses `hugeicons`, swap the imports and icon names accordingly). Fix all issues before moving on.\n8. **Registry must be explicit** — When the user asks to add a block or component, **do not guess the registry**. If no registry is specified (e.g. user says \"add a login block\" without specifying `@shadcn`, `@tailark`, `owner/repo`, etc.), ask which registry to use. Never default to a registry on behalf of the user.\n9. **Switching presets** — Ask the user first: **overwrite**, **partial**, **merge**, or **skip**?\n   - **Inspect current preset**: `npx shadcn@latest preset resolve`. Use `--json` when you need structured values.\n   - **Inspect incoming preset**: `npx shadcn@latest preset decode <code>`. Use `preset url <code>` or `preset open <code>` to share or open the preset builder.\n   - **Overwrite**: `npx shadcn@latest apply <code>`. Overwrites detected components, fonts, and CSS variables.\n   - **Partial**: `npx shadcn@latest apply <code> --only theme,font`. Updates only the selected preset parts without reinstalling UI components. Supported values are `theme` and `font`; comma-separated combinations are allowed. `icon` is intentionally not supported, because icon changes may require full component reinstall and transforms.\n   - **Merge**: `npx shadcn@latest init --preset <code> --force --no-reinstall`, then run `npx shadcn@latest info` to list installed components, then for each installed component use `--dry-run` and `--diff` to [smart merge](#updating-components) it individually.\n   - **Skip**: `npx shadcn@latest init --preset <code> --force --no-reinstall`. Only updates config and CSS, leaves components as-is.\n   - **Important**: Always run preset commands inside the user's project directory. `apply` only works in an existing project with a `components.json` file. The CLI automatically preserves the current base (`base` vs `radix`) from `components.json`. If you must use a scratch/temp directory (e.g. for `--dry-run` comparisons), pass `--base <current-base>` explicitly — preset codes do not encode the base.\n\n## Design Systems from DESIGN.md\n\nWhen the user asks for a design system from a `DESIGN.md` (or a brand spec), with or without a preset, follow [design-system.md](./design-system.md) end to end:\n\n1. `init --preset <code> --template <vite|next> --name <app> --no-monorepo -y`. Without a preset code, pick the closest style and pass `--base base --preset <style>`. Then `add --all -y`.\n2. Read the DESIGN.md frontmatter, Do's and Don'ts, and Known Gaps before editing.\n3. Map its tokens onto the shadcn variables in `tailwindCssFile`. Pin the radius scale, shadows, fonts and `type-*` utilities.\n4. Restyle components by editing their `cva` variants. Change control heights together.\n5. Build the design system page per [design-system-page.md](./design-system-page.md): contrast-checked color roles, type specimens, pinned state matrices, edge cases, do/don't pairs, recipes. Check coverage with `scripts/showcase-coverage.mjs`.\n6. Verify in a browser: typecheck, no console errors, loads at the top, no horizontal overflow, dark mode.\n\n## Updating Components\n\nWhen the user asks to update a component from upstream while keeping their local changes, use `--dry-run` and `--diff` to intelligently merge. **NEVER fetch raw files from GitHub manually — always use the CLI.**\n\n1. Run `npx shadcn@latest add <component> --dry-run` to see all files that would be affected.\n2. For each file, run `npx shadcn@latest add <component> --diff <file>` to see what changed upstream vs local.\n3. Decide per file based on the diff:\n   - No local changes → safe to overwrite.\n   - Has local changes → read the local file, analyze the diff, and apply upstream updates while preserving local modifications.\n   - User says \"just update everything\" → use `--overwrite`, but confirm first.\n4. **Never use `--overwrite` without the user's explicit approval.**\n\n## Quick Reference\n\n```bash\n# Create a new project.\nnpx shadcn@latest init --name my-app --preset base-nova\nnpx shadcn@latest init --name my-app --preset a2r6bw --template vite\n\n# Create a design system app (then follow design-system.md).\nnpx shadcn@latest init --name my-ds --preset b0 --template vite --no-monorepo -y\nnpx shadcn@latest init --name my-ds --base base --preset maia --template vite --no-monorepo -y\nnpx shadcn@latest add --all -y\n\n# Create a monorepo project.\nnpx shadcn@latest init --name my-app --preset base-nova --monorepo\nnpx shadcn@latest init --name my-app --preset base-nova --template next --monorepo\n\n# Initialize existing project.\nnpx shadcn@latest init --preset base-nova\nnpx shadcn@latest init --defaults  # shortcut: --template=next --preset=nova (base style implied)\n\n# Apply a preset to an existing project.\nnpx shadcn@latest apply a2r6bw\nnpx shadcn@latest apply a2r6bw --only theme\nnpx shadcn@latest apply a2r6bw --only font\nnpx shadcn@latest apply a2r6bw --only theme,font\n\n# Inspect preset codes and project preset state.\nnpx shadcn@latest preset decode a2r6bw\nnpx shadcn@latest preset url a2r6bw\nnpx shadcn@latest preset open a2r6bw\nnpx shadcn@latest preset resolve\nnpx shadcn@latest preset resolve --json\n\n# Add components.\nnpx shadcn@latest add button card dialog\nnpx shadcn@latest add @magicui/shimmer-button\nnpx shadcn@latest add owner/repo/item\nnpx shadcn@latest add --all\n\n# Preview changes before adding/updating.\nnpx shadcn@latest add button --dry-run\nnpx shadcn@latest add button --diff button.tsx\nnpx shadcn@latest add @acme/form --view button.tsx\nnpx shadcn@latest add owner/repo/item --dry-run\n\n# Search registries.\nnpx shadcn@latest search @shadcn -q \"sidebar\"\nnpx shadcn@latest search @tailark -q \"stats\"\nnpx shadcn@latest search owner/repo -q \"login\"\nnpx shadcn@latest search                          # all configured registries\nnpx shadcn@latest search @shadcn -q \"menu\" -t ui  # filter by item type\n\n# Get component docs and example URLs.\nnpx shadcn@latest docs button dialog select\n\n# View registry item details (for items not yet installed).\nnpx shadcn@latest view @shadcn/button\nnpx shadcn@latest view owner/repo/item\n```\n\n**Named presets:** `nova`, `vega`, `maia`, `lyra`, `mira`, `luma`\n**Templates:** `next`, `vite`, `start`, `react-router`, `astro` (all support `--monorepo`) and `laravel` (not supported for monorepo)\n**Preset codes:** Version-prefixed base62 strings (e.g. `a2r6bw` or `b0`), from [ui.shadcn.com](https://ui.shadcn.com).\n\n## Detailed References\n\n- [rules/forms.md](./rules/forms.md) — FieldGroup, Field, InputGroup, ToggleGroup, FieldSet, validation states\n- [rules/composition.md](./rules/composition.md) — Groups, overlays, Card, Tabs, Avatar, Alert, Empty, Toast, Separator, Skeleton, Badge, Button loading\n- [rules/chat.md](./rules/chat.md) — MessageScroller, Message, Bubble, Attachment, Marker, Trace; streaming, anchoring, jump-to-latest, assistant activity rows\n- [rules/icons.md](./rules/icons.md) — data-icon, icon sizing, passing icons as objects\n- [rules/styling.md](./rules/styling.md) — Semantic colors, variants, className, spacing, size, truncate, dark mode, cn(), z-index\n- [rules/base-vs-radix.md](./rules/base-vs-radix.md) — asChild vs render, Select, ToggleGroup, Slider, Accordion\n- [cli.md](./cli.md) — Commands, flags, presets, templates\n- [registry.md](./registry.md) — Authoring source registries, `include`, item definitions, dependencies, GitHub registry rules\n- [customization.md](./customization.md) — Theming, CSS variables, extending components\n- [design-system.md](./design-system.md): DESIGN.md (with or without a preset) to a themed app: style picking, token mapping, radius, fonts, type scale, control heights, showcase traps, verification\n- [design-system-page.md](./design-system-page.md): What goes on a design system page and how: foundations, component tiers, pinned state matrices, contrast pairs, edge cases, do/don't, recipes\n",
      "prompt_source": "官方 AI 材料汇编（lineD-inputs 输入文件，含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · shadcn-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# shadcn/ui 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 用途：风格生成实验 C 条件（官方提示词）的输入；材料为官方发布给 AI 代理的原文，零改写。\n\n\n========================================================================\n[4] 官方 Skills 文档页原文（ui.shadcn.com/docs/skills，源 skills.mdx）\nsource: https://ui.shadcn.com/docs/skills\n========================================================================\n\n---\ntitle: Skills\ndescription: Give your AI assistant deep knowledge of shadcn/ui components, patterns, and best practices.\n---\n\nSkills give AI assistants like Claude Code project-aware context about shadcn/ui. When installed, your AI assistant knows how to find, install, compose, and customize components using the correct APIs and patterns for your project.\n\nFor example, you can ask your AI assistant to:\n\n- _\"Add a login form with email and password fields.\"_\n- _\"Create a settings page with a form for updating profile information.\"_\n- _\"Build a dashboard with a sidebar, stats cards, and a data table.\"_\n- _\"Switch to --preset [CODE]\"_\n- _\"Can you add a hero from @tailark?\"_\n\nThe skill reads your project's `components.json` and provides the assistant with your framework, aliases, installed components, icon library, and base library so it can generate correct code on the first try.\n\n---\n\n## Install\n\n```bash\nnpx skills add shadcn/ui\n```\n\nThis installs the shadcn skill into your project. Once installed, your AI assistant automatically loads it when working with shadcn/ui components.\n\nLearn more about skills at [skills.sh](https://skills.sh).\n\n---\n\n## What's Included\n\nThe skill provides your AI assistant with the following knowledge:\n\n### Project Context\n\nOn every interaction, the skill runs `shadcn info --json` to get your project's configuration: framework, Tailwind version, aliases, base library (`base`, `radix`, or `aria`), icon library, installed components, and resolved file paths.\n\n### CLI Commands\n\nFull reference for all CLI commands: `init`, `add`, `search`, `view`, `docs`, `diff`, `info`, and `build`. Includes flags, dry-run mode, smart merge workflows, presets, and templates.\n\n### Theming and Customization\n\nHow CSS variables, OKLCH colors, dark mode, custom colors, border radius, and component variants work. Includes guidance for both Tailwind v3 and v4.\n\n### Registry Authoring\n\nHow to build and publish custom component registries: `registry.json` format, item types, file objects, dependencies, CSS variables, building, hosting, and user configuration.\n\n### MCP Server\n\nSetup and tools for the shadcn MCP server, which lets AI assistants search, browse, and install components from registries.\n\n---\n\n## How It Works\n\n1. **Project detection** — The skill activates when it finds a `components.json` file in your project.\n2. **Context injection** — It runs `shadcn info --json` to read your project configuration and injects the result into the assistant's context.\n3. **Pattern enforcement** — The assistant follows shadcn/ui composition rules: usinc `FieldGroup` for forms, `ToggleGroup` for option sets, semantic colors, and correct base-specific APIs.\n4. **Component discovery** — The assistant uses `shadcn docs`, `shadcn search`, or MCP tools to find components and their documentation before generating code.\n\n## Learn More\n\n- [CLI](/docs/cli) — Full CLI command reference\n- [MCP Server](/docs/mcp) — Connect the MCP server for registry access\n- [Theming](/docs/theming) — CSS variables and customization\n- [Registry](/docs/registry) — Building and publishing custom registries\n- [skills.sh](https://skills.sh) — Learn more about AI skills\n\n\n========================================================================\n[0] shadcn 官方 AI Skill 主文件 skills/shadcn/SKILL.md\nsource: https://raw.githubusercontent.com/shadcn-ui/ui/main/skills/shadcn/SKILL.md\n========================================================================\n\n---\nname: shadcn\ndescription: Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project with a components.json file. Also triggers for \"shadcn init\", \"create an app with --preset\", \"switch to --preset\", and for building a design system or applying a DESIGN.md or brand spec to shadcn/ui.\nuser-invocable: false\nallowed-tools: Bash(npx shadcn@latest *), Bash(pnpm dlx shadcn@latest *), Bash(bunx --bun shadcn@latest *)\n---\n\n# shadcn/ui\n\nA framework for building ui, components and design systems. Components are added as source code to the user's project via the CLI.\n\n> **IMPORTANT:** Run all CLI commands using the project's package runner: `npx shadcn@latest`, `pnpm dlx shadcn@latest`, or `bunx --bun shadcn@latest` — based on the project's `packageManager`. Examples below use `npx shadcn@latest` but substitute the correct runner for the project.\n\n## Current Project Context\n\n```json\n!`npx shadcn@latest info --json`\n```\n\nThe JSON above contains the project config and installed components. Use `npx shadcn@latest docs <component>` to get documentation and example URLs for any component.\n\n## Principles\n\n1. **Use existing components first.** Use `npx shadcn@latest search` to check registries before writing custom UI. Check community registries too.\n2. **Compose, don't reinvent.** Settings page = Tabs + Card + form controls. Dashboard = Sidebar + Card + Chart + Table.\n3. **Use built-in variants before custom styles.** `variant=\"outline\"`, `size=\"sm\"`, etc.\n4. **Use semantic colors.** `bg-primary`, `text-muted-foreground` — never raw values like `bg-blue-500`.\n\n## Critical Rules\n\nThese rules are **always enforced**. Each links to a file with Incorrect/Correct code pairs.\n\n### Styling & Tailwind → [styling.md](./rules/styling.md)\n\n- **`className` for layout, not styling.** Never override component colors or typography.\n- **No `space-x-*` or `space-y-*`.** Use `flex` with `gap-*`. For vertical stacks, `flex flex-col gap-*`.\n- **Use `size-*` when width and height are equal.** `size-10` not `w-10 h-10`.\n- **Use `truncate` shorthand.** Not `overflow-hidden text-ellipsis whitespace-nowrap`.\n- **No manual `dark:` color overrides.** Use semantic tokens (`bg-background`, `text-muted-foreground`).\n- **Use `cn()` for conditional classes.** Don't write manual template literal ternaries.\n- **No manual `z-index` on overlay components.** Dialog, Sheet, Popover, etc. handle their own stacking.\n\n### Forms & Inputs → [forms.md](./rules/forms.md)\n\n- **Forms use `FieldGroup` + `Field`.** Never use raw `div` with `space-y-*` or `grid gap-*` for form layout.\n- **`InputGroup` uses `InputGroupInput`/`InputGroupTextarea`.** Never raw `Input`/`Textarea` inside `InputGroup`.\n- **Buttons inside inputs use `InputGroup` + `InputGroupAddon`.**\n- **Option sets (2–7 choices) use `ToggleGroup`.** Don't loop `Button` with manual active state.\n- **`FieldSet` + `FieldLegend` for grouping related checkboxes/radios.** Don't use a `div` with a heading.\n- **Field validation uses `data-invalid` + `aria-invalid`.** `data-invalid` on `Field`, `aria-invalid` on the control. For disabled: `data-disabled` on `Field`, `disabled` on the control.\n\n### Component Structure → [composition.md](./rules/composition.md)\n\n- **Items always inside their Group.** `SelectItem` → `SelectGroup`. `DropdownMenuItem` → `DropdownMenuGroup`. `CommandItem` → `CommandGroup`.\n- **Use `asChild` (radix) or `render` (base) for custom triggers.** Check `base` field from `npx shadcn@latest info`. → [base-vs-radix.md](./rules/base-vs-radix.md)\n- **Dialog, Sheet, and Drawer always need a Title.** `DialogTitle`, `SheetTitle`, `DrawerTitle` required for accessibility. Use `className=\"sr-only\"` if visually hidden.\n- **Use full Card composition.** `CardHeader`/`CardTitle`/`CardDescription`/`CardContent`/`CardFooter`. Don't dump everything in `CardContent`.\n- **Button has no `isPending`/`isLoading`.** Compose with `Spinner` + `data-icon` + `disabled`.\n- **`TabsTrigger` must be inside `TabsList`.** Never render triggers directly in `Tabs`.\n- **`Avatar` always needs `AvatarFallback`.** For when the image fails to load.\n\n### Use Components, Not Custom Markup → [composition.md](./rules/composition.md)\n\n- **Use existing components before custom markup.** Check if a component exists before writing a styled `div`.\n- **Callouts use `Alert`.** Don't build custom styled divs.\n- **Empty states use `Empty`.** Don't build custom empty state markup.\n- **Toast follows the project base.** Use `toast` from the `toast` component for\n  Base UI projects. Use `toast()` from `sonner` for Radix and React Aria\n  projects.\n- **Use `Separator`** instead of `<hr>` or `<div className=\"border-t\">`.\n- **Use `Skeleton`** for loading placeholders. No custom `animate-pulse` divs.\n- **Use `Badge`** instead of custom styled spans.\n\n### Icons → [icons.md](./rules/icons.md)\n\n- **Icons in `Button` use `data-icon`.** `data-icon=\"inline-start\"` or `data-icon=\"inline-end\"` on the icon.\n- **No sizing classes on icons inside components.** Components handle icon sizing via CSS. No `size-4` or `w-4 h-4`.\n- **Pass icons as objects, not string keys.** `icon={CheckIcon}`, not a string lookup.\n\n### Chat & Messaging → [chat.md](./rules/chat.md)\n\n- **Chat UI composes the chat primitives.** Conversations use `MessageScroller`, rows use `Message`, surfaces use `Bubble`. Never hand-rolled bubble `div`s or a raw scroll container.\n- **`MessageScroller` owns scroll behavior.** Streaming follow, anchoring, and jump-to-latest (`MessageScrollerButton`) are built in. Don't write a `useStickToBottom`/`ResizeObserver` hook.\n- **Attachments use `Attachment`; system notes and dividers use `Marker`.** Not `Item` cards or `Separator` + a label.\n- **Assistant activity uses `Trace`.** Reasoning, tool calls, sources and steps are `TraceLine`s in a `Trace`, one `Trace` per run of message parts. Behavior wraps the line: `TraceCollapsible`, a sheet trigger or a link. Not a hand-rolled `Collapsible` or a `Marker`.\n\n### CLI\n\n- **Never decode preset codes or build preset URLs manually.** Use `npx shadcn@latest preset decode <code>`, `preset url <code>`, or `preset open <code>`. For project-aware preset detection, use `npx shadcn@latest preset resolve`.\n- **Apply preset codes directly with the CLI.** Use `npx shadcn@latest apply <code>` for existing projects, or `npx shadcn@latest init --preset <code>` when initializing.\n\n## Key Patterns\n\nThese are the most common patterns that differentiate correct shadcn/ui code. For edge cases, see the linked rule files above.\n\n```tsx\n// Form layout: FieldGroup + Field, not div + Label.\n<FieldGroup>\n  <Field>\n    <FieldLabel htmlFor=\"email\">Email</FieldLabel>\n    <Input id=\"email\" />\n  </Field>\n</FieldGroup>\n\n// Validation: data-invalid on Field, aria-invalid on the control.\n<Field data-invalid>\n  <FieldLabel>Email</FieldLabel>\n  <Input aria-invalid />\n  <FieldDescription>Invalid email.</FieldDescription>\n</Field>\n\n// Icons in buttons: data-icon, no sizing classes.\n<Button>\n  <SearchIcon data-icon=\"inline-start\" />\n  Search\n</Button>\n\n// Spacing: gap-*, not space-y-*.\n<div className=\"flex flex-col gap-4\">  // correct\n<div className=\"space-y-4\">           // wrong\n\n// Equal dimensions: size-*, not w-* h-*.\n<Avatar className=\"size-10\">   // correct\n<Avatar className=\"w-10 h-10\"> // wrong\n\n// Status colors: Badge variants or semantic tokens, not raw colors.\n<Badge variant=\"secondary\">+20.1%</Badge>    // correct\n<span className=\"text-emerald-600\">+20.1%</span> // wrong\n```\n\n## Component Selection\n\n| Need                       | Use                                                                                                 |\n| -------------------------- | --------------------------------------------------------------------------------------------------- |\n| Button/action              | `Button` with appropriate variant                                                                   |\n| Form inputs                | `Input`, `Select`, `Combobox`, `Switch`, `Checkbox`, `RadioGroup`, `Textarea`, `InputOTP`, `Slider` |\n| Toggle between 2–5 options | `ToggleGroup` + `ToggleGroupItem`                                                                   |\n| Data display               | `Table`, `Card`, `Badge`, `Avatar`                                                                  |\n| Navigation                 | `Sidebar`, `NavigationMenu`, `Breadcrumb`, `Tabs`, `Pagination`                                     |\n| Overlays                   | `Dialog` (modal), `Sheet` (side panel), `Drawer` (bottom sheet), `AlertDialog` (confirmation)       |\n| Feedback                   | `toast` (Base UI), `sonner` (Radix/Aria), `Alert`, `Progress`, `Skeleton`, `Spinner`                 |\n| Command palette            | `Command` inside `Dialog`                                                                           |\n| Charts                     | `Chart` (wraps Recharts)                                                                            |\n| Layout                     | `Card`, `Separator`, `Resizable`, `ScrollArea`, `Accordion`, `Collapsible`                          |\n| Empty states               | `Empty`                                                                                             |\n| Menus                      | `DropdownMenu`, `ContextMenu`, `Menubar`                                                            |\n| Tooltips/info              | `Tooltip`, `HoverCard`, `Popover`                                                                   |\n| Chat / conversation UI     | `MessageScroller`, `Message`, `Bubble`, `Attachment`, `Marker`, `Trace`                             |\n\n## Key Fields\n\nThe injected project context contains these key fields:\n\n- **`aliases`** → use the actual alias prefix for imports (e.g. `@/`, `~/`), never hardcode.\n- **`isRSC`** → when `true`, components using `useState`, `useEffect`, event handlers, or browser APIs need `\"use client\"` at the top of the file. Always reference this field when advising on the directive.\n- **`tailwindVersion`** → `\"v4\"` uses `@theme inline` blocks; `\"v3\"` uses `tailwind.config.js`.\n- **`tailwindCssFile`** → the global CSS file where custom CSS variables are defined. Always edit this file, never create a new one.\n- **`style`** → component visual treatment (e.g. `nova`, `vega`).\n- **`base`** → primitive library (`radix` or `base`). Affects component APIs and available props.\n- **`iconLibrary`** → determines icon imports. Use `lucide-react` for `lucide`, `@tabler/icons-react` for `tabler`, etc. Never assume `lucide-react`.\n- **`resolvedPaths`** → exact file-system destinations for components, utils, hooks, etc.\n- **`framework`** → routing and file conventions (e.g. Next.js App Router vs Vite SPA).\n- **`packageManager`** → use this for any non-shadcn dependency installs (e.g. `pnpm add date-fns` vs `npm install date-fns`).\n- **`preset`** → resolved preset code and values for the current project. Use `npx shadcn@latest preset resolve --json` when you only need preset information.\n\nSee [cli.md — `info` command](./cli.md) for the full field reference.\n\n## Component Docs, Examples, and Usage\n\nRun `npx shadcn@latest docs <component>` to get the URLs for a component's documentation, examples, and API reference. Fetch these URLs to get the actual content.\n\n```bash\nnpx shadcn@latest docs button dialog select\n```\n\n**When creating, fixing, debugging, or using a component, always run `npx shadcn@latest docs` and fetch the URLs first.** This ensures you're working with the correct API and usage patterns rather than guessing.\n\n## Workflow\n\n1. **Get project context** — already injected above. Run `npx shadcn@latest info` again if you need to refresh.\n2. **Check installed components first** — before running `add`, always check the `components` list from project context or list the `resolvedPaths.ui` directory. Don't import components that haven't been added, and don't re-add ones already installed.\n3. **Find components** — `npx shadcn@latest search`.\n4. **Get docs and examples** — run `npx shadcn@latest docs <component>` to get URLs, then fetch them. Use `npx shadcn@latest view` to browse registry items you haven't installed. To preview changes to installed components, use `npx shadcn@latest add --diff`.\n5. **Install or update** — `npx shadcn@latest add`. When updating existing components, use `--dry-run` and `--diff` to preview changes first (see [Updating Components](#updating-components) below).\n6. **Fix imports in third-party components** — After adding components from community registries (e.g. `@bundui`, `@magicui`), check the added non-UI files for hardcoded import paths like `@/components/ui/...`. These won't match the project's actual aliases. Use `npx shadcn@latest info` to get the correct `ui` alias (e.g. `@workspace/ui/components`) and rewrite the imports accordingly. The CLI rewrites imports for its own UI files, but third-party registry components may use default paths that don't match the project.\n7. **Review added components** — After adding a component or block from any registry, **always read the added files and verify they are correct**. Check for missing sub-components (e.g. `SelectItem` without `SelectGroup`), missing imports, incorrect composition, or violations of the [Critical Rules](#critical-rules). Also replace any icon imports with the project's `iconLibrary` from the project context (e.g. if the registry item uses `lucide-react` but the project uses `hugeicons`, swap the imports and icon names accordingly). Fix all issues before moving on.\n8. **Registry must be explicit** — When the user asks to add a block or component, **do not guess the registry**. If no registry is specified (e.g. user says \"add a login block\" without specifying `@shadcn`, `@tailark`, `owner/repo`, etc.), ask which registry to use. Never default to a registry on behalf of the user.\n9. **Switching presets** — Ask the user first: **overwrite**, **partial**, **merge**, or **skip**?\n   - **Inspect current preset**: `npx shadcn@latest preset resolve`. Use `--json` when you need structured values.\n   - **Inspect incoming preset**: `npx shadcn@latest preset decode <code>`. Use `preset url <code>` or `preset open <code>` to share or open the preset builder.\n   - **Overwrite**: `npx shadcn@latest apply <code>`. Overwrites detected components, fonts, and CSS variables.\n   - **Partial**: `npx shadcn@latest apply <code> --only theme,font`. Updates only the selected preset parts without reinstalling UI components. Supported values are `theme` and `font`; comma-separated combinations are allowed. `icon` is intentionally not supported, because icon changes may require full component reinstall and transforms.\n   - **Merge**: `npx shadcn@latest init --preset <code> --force --no-reinstall`, then run `npx shadcn@latest info` to list installed components, then for each installed component use `--dry-run` and `--diff` to [smart merge](#updating-components) it individually.\n   - **Skip**: `npx shadcn@latest init --preset <code> --force --no-reinstall`. Only updates config and CSS, leaves components as-is.\n   - **Important**: Always run preset commands inside the user's project directory. `apply` only works in an existing project with a `components.json` file. The CLI automatically preserves the current base (`base` vs `radix`) from `components.json`. If you must use a scratch/temp directory (e.g. for `--dry-run` comparisons), pass `--base <current-base>` explicitly — preset codes do not encode the base.\n\n## Design Systems from DESIGN.md\n\nWhen the user asks for a design system from a `DESIGN.md` (or a brand spec), with or without a preset, follow [design-system.md](./design-system.md) end to end:\n\n1. `init --preset <code> --template <vite|next> --name <app> --no-monorepo -y`. Without a preset code, pick the closest style and pass `--base base --preset <style>`. Then `add --all -y`.\n2. Read the DESIGN.md frontmatter, Do's and Don'ts, and Known Gaps before editing.\n3. Map its tokens onto the shadcn variables in `tailwindCssFile`. Pin the radius scale, shadows, fonts and `type-*` utilities.\n4. Restyle components by editing their `cva` variants. Change control heights together.\n5. Build the design system page per [design-system-page.md](./design-system-page.md): contrast-checked color roles, type specimens, pinned state matrices, edge cases, do/don't pairs, recipes. Check coverage with `scripts/showcase-coverage.mjs`.\n6. Verify in a browser: typecheck, no console errors, loads at the top, no horizontal overflow, dark mode.\n\n## Updating Components\n\nWhen the user asks to update a component from upstream while keeping their local changes, use `--dry-run` and `--diff` to intelligently merge. **NEVER fetch raw files from GitHub manually — always use the CLI.**\n\n1. Run `npx shadcn@latest add <component> --dry-run` to see all files that would be affected.\n2. For each file, run `npx shadcn@latest add <component> --diff <file>` to see what changed upstream vs local.\n3. Decide per file based on the diff:\n   - No local changes → safe to overwrite.\n   - Has local changes → read the local file, analyze the diff, and apply upstream updates while preserving local modifications.\n   - User says \"just update everything\" → use `--overwrite`, but confirm first.\n4. **Never use `--overwrite` without the user's explicit approval.**\n\n## Quick Reference\n\n```bash\n# Create a new project.\nnpx shadcn@latest init --name my-app --preset base-nova\nnpx shadcn@latest init --name my-app --preset a2r6bw --template vite\n\n# Create a design system app (then follow design-system.md).\nnpx shadcn@latest init --name my-ds --preset b0 --template vite --no-monorepo -y\nnpx shadcn@latest init --name my-ds --base base --preset maia --template vite --no-monorepo -y\nnpx shadcn@latest add --all -y\n\n# Create a monorepo project.\nnpx shadcn@latest init --name my-app --preset base-nova --monorepo\nnpx shadcn@latest init --name my-app --preset base-nova --template next --monorepo\n\n# Initialize existing project.\nnpx shadcn@latest init --preset base-nova\nnpx shadcn@latest init --defaults  # shortcut: --template=next --preset=nova (base style implied)\n\n# Apply a preset to an existing project.\nnpx shadcn@latest apply a2r6bw\nnpx shadcn@latest apply a2r6bw --only theme\nnpx shadcn@latest apply a2r6bw --only font\nnpx shadcn@latest apply a2r6bw --only theme,font\n\n# Inspect preset codes and project preset state.\nnpx shadcn@latest preset decode a2r6bw\nnpx shadcn@latest preset url a2r6bw\nnpx shadcn@latest preset open a2r6bw\nnpx shadcn@latest preset resolve\nnpx shadcn@latest preset resolve --json\n\n# Add components.\nnpx shadcn@latest add button card dialog\nnpx shadcn@latest add @magicui/shimmer-button\nnpx shadcn@latest add owner/repo/item\nnpx shadcn@latest add --all\n\n# Preview changes before adding/updating.\nnpx shadcn@latest add button --dry-run\nnpx shadcn@latest add button --diff button.tsx\nnpx shadcn@latest add @acme/form --view button.tsx\nnpx shadcn@latest add owner/repo/item --dry-run\n\n# Search registries.\nnpx shadcn@latest search @shadcn -q \"sidebar\"\nnpx shadcn@latest search @tailark -q \"stats\"\nnpx shadcn@latest search owner/repo -q \"login\"\nnpx shadcn@latest search                          # all configured registries\nnpx shadcn@latest search @shadcn -q \"menu\" -t ui  # filter by item type\n\n# Get component docs and example URLs.\nnpx shadcn@latest docs button dialog select\n\n# View registry item details (for items not yet installed).\nnpx shadcn@latest view @shadcn/button\nnpx shadcn@latest view owner/repo/item\n```\n\n**Named presets:** `nova`, `vega`, `maia`, `lyra`, `mira`, `luma`\n**Templates:** `next`, `vite`, `start`, `react-router`, `astro` (all support `--monorepo`) and `laravel` (not supported for monorepo)\n**Preset codes:** Version-prefixed base62 strings (e.g. `a2r6bw` or `b0`), from [ui.shadcn.com](https://ui.shadcn.com).\n\n## Detailed References\n\n- [rules/forms.md](./rules/forms.md) — FieldGroup, Field, InputGroup, ToggleGroup, FieldSet, validation states\n- [rules/composition.md](./rules/composition.md) — Groups, overlays, Card, Tabs, Avatar, Alert, Empty, Toast, Separator, Skeleton, Badge, Button loading\n- [rules/chat.md](./rules/chat.md) — MessageScroller, Message, Bubble, Attachment, Marker, Trace; streaming, anchoring, jump-to-latest, assistant activity rows\n- [rules/icons.md](./rules/icons.md) — data-icon, icon sizing, passing icons as objects\n- [rules/styling.md](./rules/styling.md) — Semantic colors, variants, className, spacing, size, truncate, dark mode, cn(), z-index\n- [rules/base-vs-radix.md](./rules/base-vs-radix.md) — asChild vs render, Select, ToggleGroup, Slider, Accordion\n- [cli.md](./cli.md) — Commands, flags, presets, templates\n- [registry.md](./registry.md) — Authoring source registries, `include`, item definitions, dependencies, GitHub registry rules\n- [customization.md](./customization.md) — Theming, CSS variables, extending components\n- [design-system.md](./design-system.md): DESIGN.md (with or without a preset) to a themed app: style picking, token mapping, radius, fonts, type scale, control heights, showcase traps, verification\n- [design-system-page.md](./design-system-page.md): What goes on a design system page and how: foundations, component tiers, pinned state matrices, contrast pairs, edge cases, do/don't, recipes\n",
-     "web": "atlas/cards/shadcn/demos/shadcn-C-v2/web.html",
-     "mobile": "atlas/cards/shadcn/demos/shadcn-C-v2/mobile.html",
+     "web": "cards/shadcn/demos/shadcn-C-v2/web.html",
+     "mobile": "cards/shadcn/demos/shadcn-C-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32682,
@@ -24827,8 +24896,8 @@ window.DSW_DATA = {
      "prompt": "用 shadcn/ui 风格设计：白底 zinc 灰阶（#09090B 主字、#E4E4E7 边框），8px 圆角 1px 边框无阴影卡片按钮，Inter + JetBrains Mono kbd，accent 一键换肤；微过渡。设计系统就是你自己的代码。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用 shadcn/ui 风格设计：白底 zinc 灰阶（#09090B 主字、#E4E4E7 边框），8px 圆角 1px 边框无阴影卡片按钮，Inter + JetBrains Mono kbd，accent 一键换肤；微过渡。设计系统就是你自己的代码。",
-     "web": "atlas/cards/shadcn/demos/shadcn/web.html",
-     "mobile": "atlas/cards/shadcn/demos/shadcn/mobile.html",
+     "web": "cards/shadcn/demos/shadcn/web.html",
+     "mobile": "cards/shadcn/demos/shadcn/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -24891,12 +24960,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/sketch-wireframe/demos/sketch-wireframe/web.html"
+     "path": "cards/sketch-wireframe/demos/sketch-wireframe/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/sketch-wireframe/demos/sketch-wireframe/mobile.html"
+     "path": "cards/sketch-wireframe/demos/sketch-wireframe/mobile.html"
     }
    ],
    "one": "手绘线框（Sketch / Wireframe）：界面还没生出来——先用铅笔把骨架画给你看。",
@@ -24980,8 +25049,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · sketch-wireframe-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用手绘线框（Sketch/Wireframe）风格设计：米白稿纸 #FBF9F2，铅笔灰 #3A3A3A 线条——矩形框容器、圆圈头像、波浪线占位文字、叉框占位图片，故意手绘抖动不精确；手写体标注与箭头批注；线条按手绘顺序生长。用「未完成感」把讨论聚焦在结构上。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · sketch-wireframe-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用手绘线框（Sketch/Wireframe）风格设计：米白稿纸 #FBF9F2，铅笔灰 #3A3A3A 线条——矩形框容器、圆圈头像、波浪线占位文字、叉框占位图片，故意手绘抖动不精确；手写体标注与箭头批注；线条按手绘顺序生长。用「未完成感」把讨论聚焦在结构上。\n",
-     "web": "atlas/cards/sketch-wireframe/demos/sketch-wireframe-L-v2/web.html",
-     "mobile": "atlas/cards/sketch-wireframe/demos/sketch-wireframe-L-v2/mobile.html",
+     "web": "cards/sketch-wireframe/demos/sketch-wireframe-L-v2/web.html",
+     "mobile": "cards/sketch-wireframe/demos/sketch-wireframe-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23907,
@@ -25056,12 +25125,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/skeuomorphism/demos/skeuomorphism/web.html"
+     "path": "cards/skeuomorphism/demos/skeuomorphism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/skeuomorphism/demos/skeuomorphism/mobile.html"
+     "path": "cards/skeuomorphism/demos/skeuomorphism/mobile.html"
     }
    ],
    "one": "经典拟物（Skeuomorphism）：日历有皮封面，删除像进碎纸机——界面是真实世界的精致仿真。",
@@ -25109,6 +25178,11 @@ window.DSW_DATA = {
      "title": "拟真（skeuomorphism）百科条目",
      "url": "https://baike.baidu.com/item/%E6%8B%9F%E7%9C%9F/7799745",
      "type": "wiki"
+    },
+    {
+     "title": "Apple HIG《Designing for iOS》：iOS 7 后官方设计原则页",
+     "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-ios",
+     "type": "official"
     }
    ],
    "resources": [
@@ -25141,8 +25215,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · skeuomorphism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用经典拟物（Skeuomorphism）风格设计：界面仿真真实物件——深木纹台面 #4A3226、皮革容器带缝线 #E8E0D0、绿色毛毡台面 #2E7D32、拉丝金属按钮配白色高光；文字像刻印在材质上；动效物理化（翻页/抽屉/按钮行程）；材质渐变与多层阴影是塑造手段。华丽的仿真，像一台老式收音机。注意全套材质做满，做三件就廉价。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · skeuomorphism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用经典拟物（Skeuomorphism）风格设计：界面仿真真实物件——深木纹台面 #4A3226、皮革容器带缝线 #E8E0D0、绿色毛毡台面 #2E7D32、拉丝金属按钮配白色高光；文字像刻印在材质上；动效物理化（翻页/抽屉/按钮行程）；材质渐变与多层阴影是塑造手段。华丽的仿真，像一台老式收音机。注意全套材质做满，做三件就廉价。\n",
-     "web": "atlas/cards/skeuomorphism/demos/skeuomorphism-L-v2/web.html",
-     "mobile": "atlas/cards/skeuomorphism/demos/skeuomorphism-L-v2/mobile.html",
+     "web": "cards/skeuomorphism/demos/skeuomorphism-L-v2/web.html",
+     "mobile": "cards/skeuomorphism/demos/skeuomorphism-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 42489,
@@ -25217,12 +25291,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/solarpunk/demos/solarpunk/web.html"
+     "path": "cards/solarpunk/demos/solarpunk/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/solarpunk/demos/solarpunk/mobile.html"
+     "path": "cards/solarpunk/demos/solarpunk/mobile.html"
     }
    ],
    "one": "太阳能朋克（Solarpunk）：藤蔓爬满太阳能板——未来不只是不用完蛋，还可以长得很漂亮。",
@@ -25301,8 +25375,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · solarpunk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用太阳能朋克（Solarpunk）风格设计：晨绿白底 #EAF7EC，叶绿植物框边 #3E8E3E，明黄太阳 #FFD23F 与光伏蓝 #2E9BD6 新能源装置（斜置光伏板、温室玻璃），波浪草坡分区；圆润人文无衬线；叶片轻摆、光斑流动的动效。气候时代里唯一乐观的复古未来——明天会更好，而且很美。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · solarpunk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用太阳能朋克（Solarpunk）风格设计：晨绿白底 #EAF7EC，叶绿植物框边 #3E8E3E，明黄太阳 #FFD23F 与光伏蓝 #2E9BD6 新能源装置（斜置光伏板、温室玻璃），波浪草坡分区；圆润人文无衬线；叶片轻摆、光斑流动的动效。气候时代里唯一乐观的复古未来——明天会更好，而且很美。\n",
-     "web": "atlas/cards/solarpunk/demos/solarpunk-L-v2/web.html",
-     "mobile": "atlas/cards/solarpunk/demos/solarpunk-L-v2/mobile.html",
+     "web": "cards/solarpunk/demos/solarpunk-L-v2/web.html",
+     "mobile": "cards/solarpunk/demos/solarpunk-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32964,
@@ -25372,12 +25446,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/spatial-ui/demos/spatial-ui/web.html"
+     "path": "cards/spatial-ui/demos/spatial-ui/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/spatial-ui/demos/spatial-ui/mobile.html"
+     "path": "cards/spatial-ui/demos/spatial-ui/mobile.html"
     }
    ],
    "one": "空间计算界面（Spatial UI）：玻璃板悬浮在房间里——界面有了景深，你的目光就是光标。",
@@ -25461,8 +25535,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · spatial-ui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用空间计算界面（Spatial UI / visionOS）风格设计：暮蓝环境 #2B3A55 中三块磨砂玻璃面板错落悬浮（15-30% 白透明、20px+ 圆角、不同深度带真实投影），近层亮远层暗，微光粒子漂浮；面板随头部视差、目光注视高亮、捏合缩放弹性；大字低密度——3 米外可读。界面是悬浮在房间里的玻璃板。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · spatial-ui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用空间计算界面（Spatial UI / visionOS）风格设计：暮蓝环境 #2B3A55 中三块磨砂玻璃面板错落悬浮（15-30% 白透明、20px+ 圆角、不同深度带真实投影），近层亮远层暗，微光粒子漂浮；面板随头部视差、目光注视高亮、捏合缩放弹性；大字低密度——3 米外可读。界面是悬浮在房间里的玻璃板。\n",
-     "web": "atlas/cards/spatial-ui/demos/spatial-ui-L-v2/web.html",
-     "mobile": "atlas/cards/spatial-ui/demos/spatial-ui-L-v2/mobile.html",
+     "web": "cards/spatial-ui/demos/spatial-ui-L-v2/web.html",
+     "mobile": "cards/spatial-ui/demos/spatial-ui-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 22842,
@@ -25537,12 +25611,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/steampunk/demos/steampunk/web.html"
+     "path": "cards/steampunk/demos/steampunk/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/steampunk/demos/steampunk/mobile.html"
+     "path": "cards/steampunk/demos/steampunk/mobile.html"
     }
    ],
    "one": "蒸汽朋克（Steampunk）：黄铜齿轮加蒸汽阀门——维多利亚时代的人造出来的信息时代，全靠齿轮计算。",
@@ -25627,8 +25701,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · steampunk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用蒸汽朋克（Steampunk）风格设计：深胡桃木底 #4A3524，黄铜 #C9A227 圆形仪表盘与咬合齿轮，红铜管道，铆接铜牌标签，玻璃管与压力阀；维多利亚衬线配手写票据体，数字用刻度盘体；齿轮慢转、指针摆动、蒸汽喷涌的动效。维多利亚时代的蒸汽幻梦——机械而温暖的信息时代。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · steampunk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用蒸汽朋克（Steampunk）风格设计：深胡桃木底 #4A3524，黄铜 #C9A227 圆形仪表盘与咬合齿轮，红铜管道，铆接铜牌标签，玻璃管与压力阀；维多利亚衬线配手写票据体，数字用刻度盘体；齿轮慢转、指针摆动、蒸汽喷涌的动效。维多利亚时代的蒸汽幻梦——机械而温暖的信息时代。\n",
-     "web": "atlas/cards/steampunk/demos/steampunk-L-v2/web.html",
-     "mobile": "atlas/cards/steampunk/demos/steampunk-L-v2/mobile.html",
+     "web": "cards/steampunk/demos/steampunk-L-v2/web.html",
+     "mobile": "cards/steampunk/demos/steampunk-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 39541,
@@ -25703,12 +25777,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/storybook/demos/storybook/web.html"
+     "path": "cards/storybook/demos/storybook/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/storybook/demos/storybook/mobile.html"
+     "path": "cards/storybook/demos/storybook/mobile.html"
     }
    ],
    "one": "童话绘本（Storybook）：手绘小屋加一句 once upon a time——界面是一页翻开的旧童话。",
@@ -25794,8 +25868,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · storybook-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用童话绘本（Storybook）风格设计：书页米底 #FDF8EE，手绘线描（深灰铅笔感）+ 水彩上色的场景（绘本橘 #E8956D 小屋、故事红 #C0392B 线描、灯黄 #F2B705 月亮），书本中缝翻开构图，斜体「once upon a time」开场；翻页与线描生长动效。翻开一本旧童话——下一页有会说话的兔子。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · storybook-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用童话绘本（Storybook）风格设计：书页米底 #FDF8EE，手绘线描（深灰铅笔感）+ 水彩上色的场景（绘本橘 #E8956D 小屋、故事红 #C0392B 线描、灯黄 #F2B705 月亮），书本中缝翻开构图，斜体「once upon a time」开场；翻页与线描生长动效。翻开一本旧童话——下一页有会说话的兔子。\n",
-     "web": "atlas/cards/storybook/demos/storybook-L-v2/web.html",
-     "mobile": "atlas/cards/storybook/demos/storybook-L-v2/mobile.html",
+     "web": "cards/storybook/demos/storybook-L-v2/web.html",
+     "mobile": "cards/storybook/demos/storybook-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 46835,
@@ -25864,12 +25938,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/street-graffiti/demos/street-graffiti/web.html"
+     "path": "cards/street-graffiti/demos/street-graffiti/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/street-graffiti/demos/street-graffiti/mobile.html"
+     "path": "cards/street-graffiti/demos/street-graffiti/mobile.html"
     }
    ],
    "one": "街头涂鸦（Street Graffiti）：喷漆罐写出的花体签名——城市墙面上的手写光。",
@@ -26003,8 +26077,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n手写连笔签名（tag）与狂野字体（wildstyle）是主角；漆是湿的、墙是真的。\n\n色彩\n高饱和荧光漆色（荧光粉、酸黄等）压暗哑墙底；两三种漆色配深色描边即可。深浅来自喷涂的物理不均，不做柔和数字渐变。具体色值不作规定。\n\n字体\n文字必须\"手写喷\"：连笔、倾斜、粗壮带运笔痕迹的涂鸦字体，箭头是字母的延伸；小字可用模板喷字或马克笔无衬线。细笔手写体须描边加粗；不要细字重、印刷衬线与书法体。\n\n图形与图像\n喷晕（overspray）、滴流、滚筒印、贴纸是可选点缀。\n\n材质与光影\n底面保留墙体质感，元素\"长\"在墙上而非浮在图层上；立体感靠喷漆层叠——填色、描边、高光各占一层（硬边落影、描边外光晕、扫笔高光），主字永远最亮。不用柔和投影与玻璃拟态。\n\n布局与排版\n不定义布局栅格：构图围绕主字组织——主体居中或倾斜，副信息沿墙面层叠，允许出血压字；密度可高，主字必须一眼可读。不规定页面功能与导航。\n\n控件与容器\n不定义控件规格：按钮、卡片沿用既有做法，风格化在表层——描边加实色填色加硬边落影；卡片可作贴纸，避免轻浮圆角与柔和阴影。\n\n动效与反馈\n动作要像\"喷\"：笔画按运笔顺序出现，漆滴滑落，喷晕淡入；反馈用一笔漆划过、贴纸拍上，避免匀速位移与精致缓动的\"数字味\"。\n\n限定与排除\n不要笔直对称的版式；字体只借涂鸦的结构原则，不要照抄真实写手的签名；裱糊海报、模板贴画不属于本风格。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n手写连笔签名（tag）与狂野字体（wildstyle）是主角；漆是湿的、墙是真的。\n\n色彩\n高饱和荧光漆色（荧光粉、酸黄等）压暗哑墙底；两三种漆色配深色描边即可。深浅来自喷涂的物理不均，不做柔和数字渐变。具体色值不作规定。\n\n字体\n文字必须\"手写喷\"：连笔、倾斜、粗壮带运笔痕迹的涂鸦字体，箭头是字母的延伸；小字可用模板喷字或马克笔无衬线。细笔手写体须描边加粗；不要细字重、印刷衬线与书法体。\n\n图形与图像\n喷晕（overspray）、滴流、滚筒印、贴纸是可选点缀。\n\n材质与光影\n底面保留墙体质感，元素\"长\"在墙上而非浮在图层上；立体感靠喷漆层叠——填色、描边、高光各占一层（硬边落影、描边外光晕、扫笔高光），主字永远最亮。不用柔和投影与玻璃拟态。\n\n布局与排版\n不定义布局栅格：构图围绕主字组织——主体居中或倾斜，副信息沿墙面层叠，允许出血压字；密度可高，主字必须一眼可读。不规定页面功能与导航。\n\n控件与容器\n不定义控件规格：按钮、卡片沿用既有做法，风格化在表层——描边加实色填色加硬边落影；卡片可作贴纸，避免轻浮圆角与柔和阴影。\n\n动效与反馈\n动作要像\"喷\"：笔画按运笔顺序出现，漆滴滑落，喷晕淡入；反馈用一笔漆划过、贴纸拍上，避免匀速位移与精致缓动的\"数字味\"。\n\n限定与排除\n不要笔直对称的版式；字体只借涂鸦的结构原则，不要照抄真实写手的签名；裱糊海报、模板贴画不属于本风格。",
-     "web": "atlas/cards/street-graffiti/demos/street-graffiti-B-v2/web.html",
-     "mobile": "atlas/cards/street-graffiti/demos/street-graffiti-B-v2/mobile.html",
+     "web": "cards/street-graffiti/demos/street-graffiti-B-v2/web.html",
+     "mobile": "cards/street-graffiti/demos/street-graffiti-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 36362,
@@ -26019,8 +26093,8 @@ window.DSW_DATA = {
      "prompt": "用街头涂鸦（Street Graffiti）风格设计：水泥灰墙 #3A3A3E，荧光粉 #FF5DA2 手写连笔 tag 主体带黑细描边，漆滴从笔画流下，薄荷绿 #7FE3D4 副漆痕与滚筒印；字倾斜流动带箭头尾巴，喷漆晕边；按真实运笔顺序喷出动效。城市的墙面上，署名即艺术。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用街头涂鸦（Street Graffiti）风格设计：水泥灰墙 #3A3A3E，荧光粉 #FF5DA2 手写连笔 tag 主体带黑细描边，漆滴从笔画流下，薄荷绿 #7FE3D4 副漆痕与滚筒印；字倾斜流动带箭头尾巴，喷漆晕边；按真实运笔顺序喷出动效。城市的墙面上，署名即艺术。",
-     "web": "atlas/cards/street-graffiti/demos/street-graffiti/web.html",
-     "mobile": "atlas/cards/street-graffiti/demos/street-graffiti/mobile.html",
+     "web": "cards/street-graffiti/demos/street-graffiti/web.html",
+     "mobile": "cards/street-graffiti/demos/street-graffiti/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -26085,12 +26159,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/stripe/demos/stripe/web.html"
+     "path": "cards/stripe/demos/stripe/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/stripe/demos/stripe/mobile.html"
+     "path": "cards/stripe/demos/stripe/mobile.html"
     }
    ],
    "one": "Stripe 风：顶部一条渐变极光带——支付公司教会全行业什么叫好看。",
@@ -26159,8 +26233,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · stripe-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Stripe 风格设计：深蓝 #0A2540 底顶部多色渐变光带（#635BFF→#00D4FF 斜向流动），网格背景线，纯白文档区三栏排版，代码块一等公民；渐变缓慢流动。支付公司教会全行业什么叫好看。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · stripe-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Stripe 风格设计：深蓝 #0A2540 底顶部多色渐变光带（#635BFF→#00D4FF 斜向流动），网格背景线，纯白文档区三栏排版，代码块一等公民；渐变缓慢流动。支付公司教会全行业什么叫好看。\n",
-     "web": "atlas/cards/stripe/demos/stripe-L-v2/web.html",
-     "mobile": "atlas/cards/stripe/demos/stripe-L-v2/mobile.html",
+     "web": "cards/stripe/demos/stripe-L-v2/web.html",
+     "mobile": "cards/stripe/demos/stripe-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25936,
@@ -26229,12 +26303,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/swiss-modernism-2/demos/swiss-modernism-2/web.html"
+     "path": "cards/swiss-modernism-2/demos/swiss-modernism-2/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/swiss-modernism-2/demos/swiss-modernism-2/mobile.html"
+     "path": "cards/swiss-modernism-2/demos/swiss-modernism-2/mobile.html"
     }
    ],
    "one": "瑞士现代主义 2.0（Swiss Modernism 2.0）：瑞士海报的当代网页版——网格还是那个网格，胆子更大了。",
@@ -26314,8 +26388,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · swiss-modernism-2-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用瑞士现代主义 2.0 风格设计：严格网格与数学间距，深底白字或纸白底黑字，唯一强调色红 #DA291C；超大 display 标题（96px 级）配等宽小注释，细规则线分区，不用卡片容器；Inter/Neue Haas，字距收紧；几乎无动效。锋利、理性、工程师气质。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · swiss-modernism-2-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用瑞士现代主义 2.0 风格设计：严格网格与数学间距，深底白字或纸白底黑字，唯一强调色红 #DA291C；超大 display 标题（96px 级）配等宽小注释，细规则线分区，不用卡片容器；Inter/Neue Haas，字距收紧；几乎无动效。锋利、理性、工程师气质。\n",
-     "web": "atlas/cards/swiss-modernism-2/demos/swiss-modernism-2-L-v2/web.html",
-     "mobile": "atlas/cards/swiss-modernism-2/demos/swiss-modernism-2-L-v2/mobile.html",
+     "web": "cards/swiss-modernism-2/demos/swiss-modernism-2-L-v2/web.html",
+     "mobile": "cards/swiss-modernism-2/demos/swiss-modernism-2-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 13056,
@@ -26383,12 +26457,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/swiss-punk/demos/swiss-punk/web.html"
+     "path": "cards/swiss-punk/demos/swiss-punk/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/swiss-punk/demos/swiss-punk/mobile.html"
+     "path": "cards/swiss-punk/demos/swiss-punk/mobile.html"
     }
    ],
    "one": "瑞士朋克排版（Swiss Punk）：拿瑞士网格当吉他砸——字斜着、叠着、拆着，严谨的尽头是解构。",
@@ -26461,8 +26535,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · swiss-punk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用瑞士朋克排版（New Wave Typography）风格设计：网格参照线可见但被踩爆——字条旋转 ±15° 互相叠压、跨栏出血，字距爆改（拉开断裂或压紧重叠），可用半调网点与叠印效果；黑白 + 红 #DA291C 三色止步；Univers/Helvetica 极端字重。Weingart 式的解构：严谨的极致是越轨，乱但有排版语法。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · swiss-punk-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用瑞士朋克排版（New Wave Typography）风格设计：网格参照线可见但被踩爆——字条旋转 ±15° 互相叠压、跨栏出血，字距爆改（拉开断裂或压紧重叠），可用半调网点与叠印效果；黑白 + 红 #DA291C 三色止步；Univers/Helvetica 极端字重。Weingart 式的解构：严谨的极致是越轨，乱但有排版语法。\n",
-     "web": "atlas/cards/swiss-punk/demos/swiss-punk-L-v2/web.html",
-     "mobile": "atlas/cards/swiss-punk/demos/swiss-punk-L-v2/mobile.html",
+     "web": "cards/swiss-punk/demos/swiss-punk-L-v2/web.html",
+     "mobile": "cards/swiss-punk/demos/swiss-punk-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 16097,
@@ -26534,12 +26608,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/swiss-style/demos/swiss-style/web.html"
+     "path": "cards/swiss-style/demos/swiss-style/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/swiss-style/demos/swiss-style/mobile.html"
+     "path": "cards/swiss-style/demos/swiss-style/mobile.html"
     }
    ],
    "one": "瑞士风格（Swiss Style）：用看不见的网格统治一切的秩序美学——像一张 1950 年代的瑞士海报，冷静到极致。",
@@ -26612,8 +26686,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · swiss-style-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】用瑞士国际主义排版风格（Swiss Style）设计：一切对齐到 12 栏网格，如 1950 年代瑞士海报般冷静克制。\n【结构】严格网格分区、模块化排版、大量留白。\n【字体】Helvetica Neue / Inter 单一无衬线家族，仅靠字重（400/700）与字号拉层级。\n【颜色】白底 #FFFFFF、黑字 #111111、唯一强调红 #DA291C 只给最重要元素——出现第二次即贬值。\n【排版】左对齐、右缘不齐；超大标题与极小注释对比；禁居中。\n【质感】无质感——无纹理、无阴影、无装饰图形。\n【动效】克制，150-250ms 淡入；不要视差、不要弹跳、不要装饰性运动。\n【边界】适合文化机构、档案馆、设计感品牌；不适合儿童产品与娱乐应用。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · swiss-style-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】用瑞士国际主义排版风格（Swiss Style）设计：一切对齐到 12 栏网格，如 1950 年代瑞士海报般冷静克制。\n【结构】严格网格分区、模块化排版、大量留白。\n【字体】Helvetica Neue / Inter 单一无衬线家族，仅靠字重（400/700）与字号拉层级。\n【颜色】白底 #FFFFFF、黑字 #111111、唯一强调红 #DA291C 只给最重要元素——出现第二次即贬值。\n【排版】左对齐、右缘不齐；超大标题与极小注释对比；禁居中。\n【质感】无质感——无纹理、无阴影、无装饰图形。\n【动效】克制，150-250ms 淡入；不要视差、不要弹跳、不要装饰性运动。\n【边界】适合文化机构、档案馆、设计感品牌；不适合儿童产品与娱乐应用。\n",
-     "web": "atlas/cards/swiss-style/demos/swiss-style-L-v2/web.html",
-     "mobile": "atlas/cards/swiss-style/demos/swiss-style-L-v2/mobile.html",
+     "web": "cards/swiss-style/demos/swiss-style-L-v2/web.html",
+     "mobile": "cards/swiss-style/demos/swiss-style-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 17247,
@@ -26688,12 +26762,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/synthwave/demos/synthwave/web.html"
+     "path": "cards/synthwave/demos/synthwave/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/synthwave/demos/synthwave/mobile.html"
+     "path": "cards/synthwave/demos/synthwave/mobile.html"
     }
    ],
    "one": "合成器浪潮（Synthwave）：霓虹地平线上开一台看不见的跑车——80 年代的夜被做成了界面。",
@@ -26777,8 +26851,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · synthwave-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用合成器浪潮（Synthwave/Outrun）风格设计：午夜紫天空 #1A0B3D，条纹落日（橙 #FFB13D 渐变到霓虹粉 #FF2E97），青色 #01CDFE 透视网格地平线无限滚动；标题用斜体 10° 霓虹管字多层发光，棕榈与跑车剪影；scanline 叠层；整体 80 年代夜驰的燥热浪漫。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · synthwave-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用合成器浪潮（Synthwave/Outrun）风格设计：午夜紫天空 #1A0B3D，条纹落日（橙 #FFB13D 渐变到霓虹粉 #FF2E97），青色 #01CDFE 透视网格地平线无限滚动；标题用斜体 10° 霓虹管字多层发光，棕榈与跑车剪影；scanline 叠层；整体 80 年代夜驰的燥热浪漫。\n",
-     "web": "atlas/cards/synthwave/demos/synthwave-L-v2/web.html",
-     "mobile": "atlas/cards/synthwave/demos/synthwave-L-v2/mobile.html",
+     "web": "cards/synthwave/demos/synthwave-L-v2/web.html",
+     "mobile": "cards/synthwave/demos/synthwave-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31655,
@@ -26839,12 +26913,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/tdesign/demos/tdesign/web.html"
+     "path": "cards/tdesign/demos/tdesign/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/tdesign/demos/tdesign/mobile.html"
+     "path": "cards/tdesign/demos/tdesign/mobile.html"
     }
    ],
    "one": "TDesign：腾讯系的中后台音色——克制的 T 蓝，稳字当头。",
@@ -26920,8 +26994,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · tdesign-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 TDesign 风格设计：#F3F3F3 底白卡片、品牌蓝 #0052D9 主操作、3/6/9px 圆角梯、稳重表格布局；0.2s 标准缓动。腾讯系中后台——克制的 T 蓝，稳字当头。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · tdesign-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 TDesign 风格设计：#F3F3F3 底白卡片、品牌蓝 #0052D9 主操作、3/6/9px 圆角梯、稳重表格布局；0.2s 标准缓动。腾讯系中后台——克制的 T 蓝，稳字当头。\n",
-     "web": "atlas/cards/tdesign/demos/tdesign-L-v2/web.html",
-     "mobile": "atlas/cards/tdesign/demos/tdesign-L-v2/mobile.html",
+     "web": "cards/tdesign/demos/tdesign-L-v2/web.html",
+     "mobile": "cards/tdesign/demos/tdesign-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 20499,
@@ -26991,12 +27065,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/teletext/demos/teletext/web.html"
+     "path": "cards/teletext/demos/teletext/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/teletext/demos/teletext/mobile.html"
+     "path": "cards/teletext/demos/teletext/mobile.html"
     }
    ],
    "one": "图文电视（Teletext）：在电视上输入页码看新闻——1974 年的互联网，慢得可爱。",
@@ -27080,8 +27154,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · teletext-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用图文电视（Teletext）风格设计：显像管黑底 #000000，40×25 字符网格——顶部蓝条 #3B7BE8「CEEFAX 100」白字，彩色粗体菜单行（黄 Weather、绿 Sport、粉 Finance、蓝 TV Listings）逐行排，右侧灰块模拟未加载区；点阵特粗全大写无小写，翻页瞬时。1974 年的互联网。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · teletext-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用图文电视（Teletext）风格设计：显像管黑底 #000000，40×25 字符网格——顶部蓝条 #3B7BE8「CEEFAX 100」白字，彩色粗体菜单行（黄 Weather、绿 Sport、粉 Finance、蓝 TV Listings）逐行排，右侧灰块模拟未加载区；点阵特粗全大写无小写，翻页瞬时。1974 年的互联网。\n",
-     "web": "atlas/cards/teletext/demos/teletext-L-v2/web.html",
-     "mobile": "atlas/cards/teletext/demos/teletext-L-v2/mobile.html",
+     "web": "cards/teletext/demos/teletext-L-v2/web.html",
+     "mobile": "cards/teletext/demos/teletext-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 24156,
@@ -27152,12 +27226,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/terminal-aesthetic/demos/terminal-aesthetic/web.html"
+     "path": "cards/terminal-aesthetic/demos/terminal-aesthetic/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/terminal-aesthetic/demos/terminal-aesthetic/mobile.html"
+     "path": "cards/terminal-aesthetic/demos/terminal-aesthetic/mobile.html"
     }
    ],
    "one": "终端风（Terminal Aesthetics）：黑底绿字加闪烁光标——人类与计算机最早的爱情语言。",
@@ -27250,8 +27324,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · terminal-aesthetic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】用终端美学（Terminal Aesthetic）设计：整页就是一台 CRT 终端——字符即界面，光标即呼吸。\n【结构】单栏命令行流，分区用 ASCII 框线与注释分隔（// ----），每段以路径提示符开头。\n【字体】JetBrains Mono / IBM Plex Mono 等宽，全站唯一字体，13-15px。\n【颜色】黑底 #0A0E0A、磷绿 #33FF66 主文字、琥珀 #FFB000 做警告强调，再加一个暗灰注释色即止。\n【排版】等宽对齐、行距 1.6、全小写为主，用 > 与 $ 做视觉锚点。\n【质感】扫描线 overlay、轻微辉光、闪烁光标。\n【动效】打字机逐字输出与光标闪烁；不要平滑缓动、不要照片大图（可 ASCII 化）、不要非等宽字体混入。\n【边界】适合开发者工具、黑客松、加密品牌；不适合大众消费与儿童。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · terminal-aesthetic-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】用终端美学（Terminal Aesthetic）设计：整页就是一台 CRT 终端——字符即界面，光标即呼吸。\n【结构】单栏命令行流，分区用 ASCII 框线与注释分隔（// ----），每段以路径提示符开头。\n【字体】JetBrains Mono / IBM Plex Mono 等宽，全站唯一字体，13-15px。\n【颜色】黑底 #0A0E0A、磷绿 #33FF66 主文字、琥珀 #FFB000 做警告强调，再加一个暗灰注释色即止。\n【排版】等宽对齐、行距 1.6、全小写为主，用 > 与 $ 做视觉锚点。\n【质感】扫描线 overlay、轻微辉光、闪烁光标。\n【动效】打字机逐字输出与光标闪烁；不要平滑缓动、不要照片大图（可 ASCII 化）、不要非等宽字体混入。\n【边界】适合开发者工具、黑客松、加密品牌；不适合大众消费与儿童。\n",
-     "web": "atlas/cards/terminal-aesthetic/demos/terminal-aesthetic-L-v2/web.html",
-     "mobile": "atlas/cards/terminal-aesthetic/demos/terminal-aesthetic-L-v2/mobile.html",
+     "web": "cards/terminal-aesthetic/demos/terminal-aesthetic-L-v2/web.html",
+     "mobile": "cards/terminal-aesthetic/demos/terminal-aesthetic-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 21281,
@@ -27320,12 +27394,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/toy-3d/demos/toy-3d/web.html"
+     "path": "cards/toy-3d/demos/toy-3d/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/toy-3d/demos/toy-3d/mobile.html"
+     "path": "cards/toy-3d/demos/toy-3d/mobile.html"
     }
    ],
    "one": "玩具 3D（Toy 3D）：亮面塑料质感的圆滚滚 3D 世界——新品未拆封的那种光。",
@@ -27441,8 +27515,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · toy-3d-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用玩具 3D（Toy 3D）风格设计：高光泽塑料质感的圆滚滚 3D 形体为主角（玩具橙 #FFB525 配塑料蓝 #2E9BD6，淡蓝背景 #DFF3FF），锐利白高光与环境色反光，浅景深棚灯渲染；UI 极简退后，圆润字体少字大字；形体缓慢自转与弹性入场。像新品未拆封的玩具世界。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · toy-3d-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用玩具 3D（Toy 3D）风格设计：高光泽塑料质感的圆滚滚 3D 形体为主角（玩具橙 #FFB525 配塑料蓝 #2E9BD6，淡蓝背景 #DFF3FF），锐利白高光与环境色反光，浅景深棚灯渲染；UI 极简退后，圆润字体少字大字；形体缓慢自转与弹性入场。像新品未拆封的玩具世界。\n",
-     "web": "atlas/cards/toy-3d/demos/toy-3d-L-v2/web.html",
-     "mobile": "atlas/cards/toy-3d/demos/toy-3d-L-v2/mobile.html",
+     "web": "cards/toy-3d/demos/toy-3d-L-v2/web.html",
+     "mobile": "cards/toy-3d/demos/toy-3d-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 25604,
@@ -27511,12 +27585,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/ukiyo-e/demos/ukiyo-e/web.html"
+     "path": "cards/ukiyo-e/demos/ukiyo-e/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/ukiyo-e/demos/ukiyo-e/mobile.html"
+     "path": "cards/ukiyo-e/demos/ukiyo-e/mobile.html"
     }
    ],
    "one": "浮世绘（Ukiyo-e）：一块木板一层色——巨浪的普鲁士蓝，三百年不过时。",
@@ -27588,8 +27662,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · ukiyo-e-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用浮世绘（Ukiyo-e）风格设计：越前纸米底 #EFE7D5，普鲁士蓝 #1E3A5F 大浪从右卷起（浪爪手绘波纹、色块硬边分层套色），朱红 #C8102E 红日与印章，左侧竖排题字「神奈川」；浪缓慢卷动雁群掠过；木刻纹理与套色错位。一块木板一层色——三百年不过时的蓝。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · ukiyo-e-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用浮世绘（Ukiyo-e）风格设计：越前纸米底 #EFE7D5，普鲁士蓝 #1E3A5F 大浪从右卷起（浪爪手绘波纹、色块硬边分层套色），朱红 #C8102E 红日与印章，左侧竖排题字「神奈川」；浪缓慢卷动雁群掠过；木刻纹理与套色错位。一块木板一层色——三百年不过时的蓝。\n",
-     "web": "atlas/cards/ukiyo-e/demos/ukiyo-e-L-v2/web.html",
-     "mobile": "atlas/cards/ukiyo-e/demos/ukiyo-e-L-v2/mobile.html",
+     "web": "cards/ukiyo-e/demos/ukiyo-e-L-v2/web.html",
+     "mobile": "cards/ukiyo-e/demos/ukiyo-e-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32500,
@@ -27672,12 +27746,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/vant/demos/vant/web.html"
+     "path": "cards/vant/demos/vant/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/vant/demos/vant/mobile.html"
+     "path": "cards/vant/demos/vant/mobile.html"
     }
    ],
    "one": "国内移动 H5 的事实标准——商城、营销、轻应用的开箱积木。",
@@ -27735,8 +27809,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · vant-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】用 Vant 风格设计移动 H5：国内移动商城的事实标准——轻快、清爽、手势友好，像一台顺滑的自动售货机。\n【结构】移动单列流：顶部导航栏 + 滚动内容 + 底部标签栏；列表卡片化，弹层从底部滑入。\n【字体】系统栈（PingFang SC），标题 16px 加粗、正文 14px、辅助 12px，价格数字等宽突出。\n【颜色】白底 #FFFFFF、浅灰底 #F7F8FA、主蓝 #1989FA 只给主按钮与选中、危险红 #EE0A24 只给价格与删除、主文字 #323233、辅助 #969799。\n【排版】左对齐、4px 圆角、卡片间距 8-12px；触摸点击区不小于 44px。\n【质感】1px 分割线、轻投影卡片、触摸反馈按压变灰；不做重拟物。\n【动效】0.2-0.3s：弹层底部滑入+遮罩淡入；列表不做动画。\n【负面】不要桌面布局；不要第二主色；不要重拟物阴影。\n【边界】适合移动 H5 商城、营销页、轻应用、资讯流；不适合桌面后台与复杂表格系统。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · vant-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】用 Vant 风格设计移动 H5：国内移动商城的事实标准——轻快、清爽、手势友好，像一台顺滑的自动售货机。\n【结构】移动单列流：顶部导航栏 + 滚动内容 + 底部标签栏；列表卡片化，弹层从底部滑入。\n【字体】系统栈（PingFang SC），标题 16px 加粗、正文 14px、辅助 12px，价格数字等宽突出。\n【颜色】白底 #FFFFFF、浅灰底 #F7F8FA、主蓝 #1989FA 只给主按钮与选中、危险红 #EE0A24 只给价格与删除、主文字 #323233、辅助 #969799。\n【排版】左对齐、4px 圆角、卡片间距 8-12px；触摸点击区不小于 44px。\n【质感】1px 分割线、轻投影卡片、触摸反馈按压变灰；不做重拟物。\n【动效】0.2-0.3s：弹层底部滑入+遮罩淡入；列表不做动画。\n【负面】不要桌面布局；不要第二主色；不要重拟物阴影。\n【边界】适合移动 H5 商城、营销页、轻应用、资讯流；不适合桌面后台与复杂表格系统。\n",
-     "web": "atlas/cards/vant/demos/vant-L-v2/web.html",
-     "mobile": "atlas/cards/vant/demos/vant-L-v2/mobile.html",
+     "web": "cards/vant/demos/vant-L-v2/web.html",
+     "mobile": "cards/vant/demos/vant-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26602,
@@ -27812,12 +27886,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/vaporwave/demos/vaporwave/web.html"
+     "path": "cards/vaporwave/demos/vaporwave/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/vaporwave/demos/vaporwave/mobile.html"
+     "path": "cards/vaporwave/demos/vaporwave/mobile.html"
     }
    ],
    "one": "蒸汽波（Vaporwave）：像午夜里记不清的旧广告——粉青日落里立着罗马雕像，一切都有雪花的噪点。",
@@ -27982,8 +28056,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n雾化的 80-90 年代记忆：霓虹渐变天空、透视网格、大理石雕像与 VHS 噪点，叠旧窗口与假名。清晰物皆蒙失真，复古的是「信号不好的回忆」。本风格主要限定配色、母题与氛围质感，不规定布局、控件与业务结构。\n\n色彩\n霓虹品红、青、紫为主，粉-紫-青渐变是身份特征；底色用深紫或近黑，亮色留给光晕、文字与线条。示例色值（#FF71CE、#01CDFE、#B967FF 一类）是常见演绎，保持「霓虹色相＋暗底＋渐变过渡」关系即可，不必逐色照抄。\n\n字体\n字体本身是拼贴素材：标题用未来感衬线或 Times 斜体（可拉伸、镜像、加辉光），界面文字用早期位图字或等宽字；假名与汉字做装饰性混排，可全角或有意「用错」。以上是气质示例而非唯一字体，正文须可读。\n\n图形与图像\n身份母题：大理石半身像、棕榈树剪影、透视网格或棋盘格、旧电脑窗口、日文假名、VHS 质感、早期 3D 线框，取两三个即可成立，全部堆上会糊成背景噪音；照片先做雾化、色散处理再用。\n\n材质与光影\nVHS 质感是身份：扫描线、噪点、色差、低清颗粒；文字与线条可用辉光，铬光泽可选；锐利无瑕的平涂会破坏氛围。\n\n布局与排版\n拼贴式层叠：背景天空与网格、中景母题、前景内容各占一层，允许自由叠贴、不守栅格；居中对称与 90 度竖排是常见排法，非硬性；乱属于氛围层，内容区仍需可扫读。\n\n控件与容器\n90 年代系统窗口框（标题栏、像素按钮）是可选容器母题；容器默认带粗边或辉光描边（满足其一即可）。\n\n动效与反馈\n运动气质是「信号不好」：缓慢漂移、色相偏移、VHS 抖动、循环；参数不作规定；避免利落的产品级缓动，过于顺滑会出戏。\n\n限定与排除\n不要白色干净底与现代 SaaS 卡片语言、高清锐利、马卡龙低饱和色。假名混排是装饰不是可读文本，重要信息正常排。霓虹配暗底伤对比：正文与关键操作须核验对比度，必要时移到辉光更弱、底色更暗处。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿）",
      "input_text": "整体风格\n雾化的 80-90 年代记忆：霓虹渐变天空、透视网格、大理石雕像与 VHS 噪点，叠旧窗口与假名。清晰物皆蒙失真，复古的是「信号不好的回忆」。本风格主要限定配色、母题与氛围质感，不规定布局、控件与业务结构。\n\n色彩\n霓虹品红、青、紫为主，粉-紫-青渐变是身份特征；底色用深紫或近黑，亮色留给光晕、文字与线条。示例色值（#FF71CE、#01CDFE、#B967FF 一类）是常见演绎，保持「霓虹色相＋暗底＋渐变过渡」关系即可，不必逐色照抄。\n\n字体\n字体本身是拼贴素材：标题用未来感衬线或 Times 斜体（可拉伸、镜像、加辉光），界面文字用早期位图字或等宽字；假名与汉字做装饰性混排，可全角或有意「用错」。以上是气质示例而非唯一字体，正文须可读。\n\n图形与图像\n身份母题：大理石半身像、棕榈树剪影、透视网格或棋盘格、旧电脑窗口、日文假名、VHS 质感、早期 3D 线框，取两三个即可成立，全部堆上会糊成背景噪音；照片先做雾化、色散处理再用。\n\n材质与光影\nVHS 质感是身份：扫描线、噪点、色差、低清颗粒；文字与线条可用辉光，铬光泽可选；锐利无瑕的平涂会破坏氛围。\n\n布局与排版\n拼贴式层叠：背景天空与网格、中景母题、前景内容各占一层，允许自由叠贴、不守栅格；居中对称与 90 度竖排是常见排法，非硬性；乱属于氛围层，内容区仍需可扫读。\n\n控件与容器\n90 年代系统窗口框（标题栏、像素按钮）是可选容器母题；容器默认带粗边或辉光描边（满足其一即可）。\n\n动效与反馈\n运动气质是「信号不好」：缓慢漂移、色相偏移、VHS 抖动、循环；参数不作规定；避免利落的产品级缓动，过于顺滑会出戏。\n\n限定与排除\n不要白色干净底与现代 SaaS 卡片语言、高清锐利、马卡龙低饱和色。假名混排是装饰不是可读文本，重要信息正常排。霓虹配暗底伤对比：正文与关键操作须核验对比度，必要时移到辉光更弱、底色更暗处。",
-     "web": "atlas/cards/vaporwave/demos/vaporwave-B-v2/web.html",
-     "mobile": "atlas/cards/vaporwave/demos/vaporwave-B-v2/mobile.html",
+     "web": "cards/vaporwave/demos/vaporwave-B-v2/web.html",
+     "mobile": "cards/vaporwave/demos/vaporwave-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 37100,
@@ -27998,8 +28072,8 @@ window.DSW_DATA = {
      "prompt": "【定位】用蒸汽波（Vaporwave）设计：80/90 年代商场与早期电脑的迷幻标本——石膏像、霓虹网格、VHS 噪点。\n【结构】中心对称构图，分区用 Win98 式窗口框或渐变天空带，元素可自由叠贴。\n【字体】日文假名/汉字混排＋Times 拉丁斜体＋大写衬线，标题可拉伸变形。\n【颜色】霓虹粉 #FF71CE、青 #01CDCD、紫 #B967FF 配深紫夜空底 #210124；饱和度拉满，不做调和。\n【排版】居中为主，字距拉开，允许 90° 竖排与镜像。\n【质感】VHS 扫描线、色差故障、大理石雕像、棕榈剪影、早期 3D 网格地面。\n【动效】缓慢滚动与 glitch 抖动；不要干净的扁平化、不要现代圆角卡片、不要柔和马卡龙色。\n【边界】适合音乐活动、潮流快闪、艺术项目；不适合企业官网与生产力工具。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "【定位】用蒸汽波（Vaporwave）设计：80/90 年代商场与早期电脑的迷幻标本——石膏像、霓虹网格、VHS 噪点。\n【结构】中心对称构图，分区用 Win98 式窗口框或渐变天空带，元素可自由叠贴。\n【字体】日文假名/汉字混排＋Times 拉丁斜体＋大写衬线，标题可拉伸变形。\n【颜色】霓虹粉 #FF71CE、青 #01CDCD、紫 #B967FF 配深紫夜空底 #210124；饱和度拉满，不做调和。\n【排版】居中为主，字距拉开，允许 90° 竖排与镜像。\n【质感】VHS 扫描线、色差故障、大理石雕像、棕榈剪影、早期 3D 网格地面。\n【动效】缓慢滚动与 glitch 抖动；不要干净的扁平化、不要现代圆角卡片、不要柔和马卡龙色。\n【边界】适合音乐活动、潮流快闪、艺术项目；不适合企业官网与生产力工具。",
-     "web": "atlas/cards/vaporwave/demos/vaporwave/web.html",
-     "mobile": "atlas/cards/vaporwave/demos/vaporwave/mobile.html",
+     "web": "cards/vaporwave/demos/vaporwave/web.html",
+     "mobile": "cards/vaporwave/demos/vaporwave/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -28066,12 +28140,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/vercel-geist/demos/vercel-geist/web.html"
+     "path": "cards/vercel-geist/demos/vercel-geist/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/vercel-geist/demos/vercel-geist/mobile.html"
+     "path": "cards/vercel-geist/demos/vercel-geist/mobile.html"
     }
    ],
    "one": "Vercel Geist：黑白灰加一个三角形——部署界面的性冷淡图腾。",
@@ -28406,8 +28480,8 @@ window.DSW_DATA = {
      "prompt": "# Geist 设计系统（整理稿）\n\n> 从 vercel.com/geist 官方页面忠实整理，抓取日期 2026-10-25；数值逐字引用；未获取处如实标注。无官方 design.md 文件。\n\n## 概述（来源：/geist/introduction）\nGeist 是 Vercel 设计系统（\"Vercel design system for building consistent web experiences\"）。官方站点分 Foundations（Introduction / Colors / Typography / Materials）、Brands（Vercel / Next.js / Turbo / v0 / eve / AI SDK）、组件文档与 Grid。字体为 Geist Sans 与 Geist Mono。站点提供 system / light / dark 三种显示主题。\n\n## 色彩（来源：/geist/colors）\n- 10 个色阶：Gray、Gray alpha、Blue、Red、Amber、Green、Teal、Purple、Pink（另有 Backgrounds 两档）。支持的浏览器与显示器上使用 P3 色值。\n- Background 1：默认元素背景，多数场景用它；Background 2：次级背景，仅用于需要轻微底色差时。\n- Colors 1-3：组件背景（默认 / hover / active）。若组件默认底是 Background 1，则用 Color 1 做 hover、Color 2 做 active；小元素（如徽章）可直接用 Color 2/3 做底。\n- Colors 4-6：边框（默认 / hover / active）。默认用实灰；仅当边缘需要与表面融合时用对应 gray-alpha 档。官方实践：每条边只画一次（避免 alpha 边框叠加使交线突出）。\n- Colors 7-8：高对比背景（及 hover）。\n- Colors 9-10：文字与图标（Color 9 用于次级文字与图标）。\n- Gray 用于文字/图标/填充/边框/分隔线；Gray alpha 仅用于需要透底的阴影与遮罩；材质阴影保持半透明（不透明阴影会留灰晕）。\n- 官方 token 实值（取自官网 CSS 构建产物 --ds-* 变量）：--ds-blue-700: #0070F7（light；dark 为 oklch(57.61% .2321 258.23)）；--ds-blue-800: #005EDC；--ds-blue-900: #0064E2（dark #50A8FF）；--ds-amber-700: #FFB200；gray-alpha（dark）100-1000：#FFFFFF0F / 17 / 21 / 24 / 3D / 82 / 8A / 78 / 9C / EB；（light）#0000000D / 14 / 1A / 14 / 36 / 57 / 70 / 82 / B3 / E8。灰阶实色各档数值未逐一抓取——未获取。\n\n## 字体（来源：/geist/typography）\n字阶以 Tailwind 类预设（字号/行高/字距/字重组合，源自 Geist Core Figma 系统）：\n- Heading：text-heading-72 / 64 / 56 / 48 / 40 / 32 / 24 / 20 / 16 / 14。\n- Button：text-button-16（最大按钮）/ 14（默认按钮）/ 12（输入框内小按钮专用）。\n- Label：text-label-20 / 18 / 16 / 14 / 13 / 12；label-14 为最常用样式（菜单等）；label-13 配 tabular 数字用于次级行；label-12 用于三级文本与全大写场景；另有 label-14-mono / 13-mono / 12-mono。\n- Copy：text-copy-24 / 20 / 18（营销/大引用）/ 16（弹窗等宽松视图）/ 14（最常用文本样式）/ 13（次级与紧凑视图）；copy-13-mono 用于行内代码。\n- Strong / Subtle 修饰：在字阶类内嵌套 <strong> 获得；数字对齐用 tabular。\n\n## 材质（来源：/geist/materials）\n材质 = 圆角 + 填充 + 描边 + 阴影的预设，按层级选型：\n- 页面上（Surface）：material-base（日常，圆角 6px）、material-small（略升起，6px）、material-medium / material-large（12px）。\n- 浮动（Floating）：material-tooltip（最轻阴影，6px，唯一带三角柄）、material-menu（12px）、material-modal（12px）、material-fullscreen（16px，最大抬升）。\n- 最佳实践：按元素所在层级选\"能表达抬升的最低一档\"；同一元素不叠两层材质；材质是装饰层，语义放在带 role 的包装元素上；不依赖阴影单独传达层级，焦点态配 focus ring；阴影对比在暗色下更弱，两主题都要验证。\n\n## 网格（来源：/geist/grid）\nGrid 组件以可见格线与单元格呈现（官方称其为新 Vercel 审美的重要部分），用于营销页、文档首页与功能拆解；普通 n 列内容直接用 Tailwind grid 工具类；格线是装饰，需 aria-hidden；嵌套不超过一层；三档断点设置 columns/rows 保证回流可预测。\n\n## 动效\n官方 Foundations 四章（Introduction/Colors/Typography/Materials）未包含动效规范——未获取。组件状态体系（背景 1-3 档、边框 4-6 档）表明反馈以即时状态变化表达。\n\n## Do / Don't（官方 Best Practices 原文归纳）\nDo：默认用 Gray 承担文字/图标/填充/边框/分隔线；边框只画一次；阴影保持半透明；材质选最低够用档；两主题下都验证。\nDon't：alpha 边框叠加（交线突出）；不透明阴影（灰晕）；同一元素叠两层材质；过度抬升（视觉噪音）。",
      "prompt_source": "卡内 design.md（官方原文或忠实整理稿，抓取 2026-10-25）",
      "input_text": "# Geist 设计系统（整理稿）\n\n> 从 vercel.com/geist 官方页面忠实整理，抓取日期 2026-10-25；数值逐字引用；未获取处如实标注。无官方 design.md 文件。\n\n## 概述（来源：/geist/introduction）\nGeist 是 Vercel 设计系统（\"Vercel design system for building consistent web experiences\"）。官方站点分 Foundations（Introduction / Colors / Typography / Materials）、Brands（Vercel / Next.js / Turbo / v0 / eve / AI SDK）、组件文档与 Grid。字体为 Geist Sans 与 Geist Mono。站点提供 system / light / dark 三种显示主题。\n\n## 色彩（来源：/geist/colors）\n- 10 个色阶：Gray、Gray alpha、Blue、Red、Amber、Green、Teal、Purple、Pink（另有 Backgrounds 两档）。支持的浏览器与显示器上使用 P3 色值。\n- Background 1：默认元素背景，多数场景用它；Background 2：次级背景，仅用于需要轻微底色差时。\n- Colors 1-3：组件背景（默认 / hover / active）。若组件默认底是 Background 1，则用 Color 1 做 hover、Color 2 做 active；小元素（如徽章）可直接用 Color 2/3 做底。\n- Colors 4-6：边框（默认 / hover / active）。默认用实灰；仅当边缘需要与表面融合时用对应 gray-alpha 档。官方实践：每条边只画一次（避免 alpha 边框叠加使交线突出）。\n- Colors 7-8：高对比背景（及 hover）。\n- Colors 9-10：文字与图标（Color 9 用于次级文字与图标）。\n- Gray 用于文字/图标/填充/边框/分隔线；Gray alpha 仅用于需要透底的阴影与遮罩；材质阴影保持半透明（不透明阴影会留灰晕）。\n- 官方 token 实值（取自官网 CSS 构建产物 --ds-* 变量）：--ds-blue-700: #0070F7（light；dark 为 oklch(57.61% .2321 258.23)）；--ds-blue-800: #005EDC；--ds-blue-900: #0064E2（dark #50A8FF）；--ds-amber-700: #FFB200；gray-alpha（dark）100-1000：#FFFFFF0F / 17 / 21 / 24 / 3D / 82 / 8A / 78 / 9C / EB；（light）#0000000D / 14 / 1A / 14 / 36 / 57 / 70 / 82 / B3 / E8。灰阶实色各档数值未逐一抓取——未获取。\n\n## 字体（来源：/geist/typography）\n字阶以 Tailwind 类预设（字号/行高/字距/字重组合，源自 Geist Core Figma 系统）：\n- Heading：text-heading-72 / 64 / 56 / 48 / 40 / 32 / 24 / 20 / 16 / 14。\n- Button：text-button-16（最大按钮）/ 14（默认按钮）/ 12（输入框内小按钮专用）。\n- Label：text-label-20 / 18 / 16 / 14 / 13 / 12；label-14 为最常用样式（菜单等）；label-13 配 tabular 数字用于次级行；label-12 用于三级文本与全大写场景；另有 label-14-mono / 13-mono / 12-mono。\n- Copy：text-copy-24 / 20 / 18（营销/大引用）/ 16（弹窗等宽松视图）/ 14（最常用文本样式）/ 13（次级与紧凑视图）；copy-13-mono 用于行内代码。\n- Strong / Subtle 修饰：在字阶类内嵌套 <strong> 获得；数字对齐用 tabular。\n\n## 材质（来源：/geist/materials）\n材质 = 圆角 + 填充 + 描边 + 阴影的预设，按层级选型：\n- 页面上（Surface）：material-base（日常，圆角 6px）、material-small（略升起，6px）、material-medium / material-large（12px）。\n- 浮动（Floating）：material-tooltip（最轻阴影，6px，唯一带三角柄）、material-menu（12px）、material-modal（12px）、material-fullscreen（16px，最大抬升）。\n- 最佳实践：按元素所在层级选\"能表达抬升的最低一档\"；同一元素不叠两层材质；材质是装饰层，语义放在带 role 的包装元素上；不依赖阴影单独传达层级，焦点态配 focus ring；阴影对比在暗色下更弱，两主题都要验证。\n\n## 网格（来源：/geist/grid）\nGrid 组件以可见格线与单元格呈现（官方称其为新 Vercel 审美的重要部分），用于营销页、文档首页与功能拆解；普通 n 列内容直接用 Tailwind grid 工具类；格线是装饰，需 aria-hidden；嵌套不超过一层；三档断点设置 columns/rows 保证回流可预测。\n\n## 动效\n官方 Foundations 四章（Introduction/Colors/Typography/Materials）未包含动效规范——未获取。组件状态体系（背景 1-3 档、边框 4-6 档）表明反馈以即时状态变化表达。\n\n## Do / Don't（官方 Best Practices 原文归纳）\nDo：默认用 Gray 承担文字/图标/填充/边框/分隔线；边框只画一次；阴影保持半透明；材质选最低够用档；两主题下都验证。\nDon't：alpha 边框叠加（交线突出）；不透明阴影（灰晕）；同一元素叠两层材质；过度抬升（视觉噪音）。",
-     "web": "atlas/cards/vercel-geist/demos/vercel-geist-A-v2/web.html",
-     "mobile": "atlas/cards/vercel-geist/demos/vercel-geist-A-v2/mobile.html",
+     "web": "cards/vercel-geist/demos/vercel-geist-A-v2/web.html",
+     "mobile": "cards/vercel-geist/demos/vercel-geist-A-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 19065,
@@ -28422,8 +28496,8 @@ window.DSW_DATA = {
      "prompt": "整体风格\n极简高对比的开发者平台风格：默认近黑底白字（亦提供亮色主题），黑白灰秩序加一个蓝色强调；1px 细线分区、大量留白、几乎无装饰。气质冷静、几何、工程化——像部署面板与文档站的合体；标志性视觉是 Vercel 三角形与外露的网格辅助线。\n\n色彩\n黑白灰承担全部结构，彩色只承担语义：页面底色分 Background 1/2 两档；组件背景与边框走灰阶固定档位——1-3 档组件底（默认/hover/active）、4-6 档边框（默认档用实灰，需透底时用 gray-alpha 档）；9-10 档给文字与图标。彩色只有系统色阶：blue-700 #0070F7 是品牌强调（链接/主操作），red/amber/green 只表状态。完整 10 档色阶表见设计系统文档。\n\n字体\nGeist Sans（几何无衬线、紧字距）为主，Geist Mono 用于代码、命令行、快捷键与数字标签，并排数字用表格数字。字阶以类名体系提供——正文常用 copy-14，标签用 label-12（12 号常配全大写小标签），完整字阶表见设计系统文档。\n\n图形与图像\n几何线性图标（Geist 图标集）；Vercel 三角形作为品牌图腾点到即止；外露网格辅助线是品牌签名，用于营销页、文档首页与功能拆解；摄影与插画本风格不限定，沿用项目既有做法。\n\n材质与光影\n页面表面保持平面：6px 圆角（base/small 材质档）、1px 边框分区、无装饰材质；浮层才用阴影且按档位取轻（tooltip 最轻、menu/modal 居中、fullscreen 最重），同一元素不叠两层材质。\n\n布局与排版\n低密度、大留白、强对齐；内容按灰阶层级组织；用网格辅助线分区时保持格线横平竖直、贯穿页面。本风格不规定导航与业务结构。\n\n控件与容器\n按钮等控件用灰阶档位做默认/hover/active 底与边框；主操作可用品牌蓝实底白字或高对比灰底；浮层按材质档位给圆角与阴影；代码块与命令行界面用 Geist Mono 等宽排版。\n\n动效与反馈\n官方基础规范未设动效章节；按其组件状态体系，反馈以即时的 hover/active 底色与边框变化为主——克制、无装饰性动画、无慢速过渡。\n\n限定与排除\n不要大面积彩色与渐变（状态色与品牌蓝除外）、不要重阴影叠层、不要拟物材质与玻璃模糊、不要慢速弹跳动效。黑底与白底都是官方主题，不要把暗色当成唯一模式；品牌蓝是强调色不是底色，不用于大面积文本。",
      "prompt_source": "卡内 prompt_v2（v3 迭代修订稿，2026-10-25 审读通过）",
      "input_text": "整体风格\n极简高对比的开发者平台风格：默认近黑底白字（亦提供亮色主题），黑白灰秩序加一个蓝色强调；1px 细线分区、大量留白、几乎无装饰。气质冷静、几何、工程化——像部署面板与文档站的合体；标志性视觉是 Vercel 三角形与外露的网格辅助线。\n\n色彩\n黑白灰承担全部结构，彩色只承担语义：页面底色分 Background 1/2 两档；组件背景与边框走灰阶固定档位——1-3 档组件底（默认/hover/active）、4-6 档边框（默认档用实灰，需透底时用 gray-alpha 档）；9-10 档给文字与图标。彩色只有系统色阶：blue-700 #0070F7 是品牌强调（链接/主操作），red/amber/green 只表状态。完整 10 档色阶表见设计系统文档。\n\n字体\nGeist Sans（几何无衬线、紧字距）为主，Geist Mono 用于代码、命令行、快捷键与数字标签，并排数字用表格数字。字阶以类名体系提供——正文常用 copy-14，标签用 label-12（12 号常配全大写小标签），完整字阶表见设计系统文档。\n\n图形与图像\n几何线性图标（Geist 图标集）；Vercel 三角形作为品牌图腾点到即止；外露网格辅助线是品牌签名，用于营销页、文档首页与功能拆解；摄影与插画本风格不限定，沿用项目既有做法。\n\n材质与光影\n页面表面保持平面：6px 圆角（base/small 材质档）、1px 边框分区、无装饰材质；浮层才用阴影且按档位取轻（tooltip 最轻、menu/modal 居中、fullscreen 最重），同一元素不叠两层材质。\n\n布局与排版\n低密度、大留白、强对齐；内容按灰阶层级组织；用网格辅助线分区时保持格线横平竖直、贯穿页面。本风格不规定导航与业务结构。\n\n控件与容器\n按钮等控件用灰阶档位做默认/hover/active 底与边框；主操作可用品牌蓝实底白字或高对比灰底；浮层按材质档位给圆角与阴影；代码块与命令行界面用 Geist Mono 等宽排版。\n\n动效与反馈\n官方基础规范未设动效章节；按其组件状态体系，反馈以即时的 hover/active 底色与边框变化为主——克制、无装饰性动画、无慢速过渡。\n\n限定与排除\n不要大面积彩色与渐变（状态色与品牌蓝除外）、不要重阴影叠层、不要拟物材质与玻璃模糊、不要慢速弹跳动效。黑底与白底都是官方主题，不要把暗色当成唯一模式；品牌蓝是强调色不是底色，不用于大面积文本。",
-     "web": "atlas/cards/vercel-geist/demos/vercel-geist-B-v2/web.html",
-     "mobile": "atlas/cards/vercel-geist/demos/vercel-geist-B-v2/mobile.html",
+     "web": "cards/vercel-geist/demos/vercel-geist-B-v2/web.html",
+     "mobile": "cards/vercel-geist/demos/vercel-geist-B-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 19046,
@@ -28438,8 +28512,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · vercel-geist-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Vercel Geist 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 用途：风格生成实验 C 条件（官方提示词）的输入；材料为官方发布给 AI 代理的原文，零改写。\n> 收录说明：仅收 Geist Learning Lab Skill（官方教 AI 用 Geist 设计系统构建应用）；Remotion 视频 Skill 与 UI 风格生成无关，不收录。\n\n========================================================================\n[1] Geist Learning Lab Skill（vercel-labs/skill-geist-learning-labs）\nsource: https://github.com/vercel-labs/skill-geist-learning-labs\n========================================================================\n\n---\nname: geist-learning-lab\ndescription: Build explorative, interactive learning experiences as Next.js apps using the Geist design system. Use when creating tutorials, explorable explanations, interactive lessons, code sandboxes, quizzes, or any educational UI. Covers the Learning Loop pedagogy, 23+ learning component patterns, progress tracking, spaced repetition, and Bret-Victor-style interactive exploration — all with Geist's dark-first minimal aesthetic.\n---\n\n# Geist Learning Lab\n\nBuild interactive learning experiences that teach by making the learner *do something, get feedback, and iterate* — using Geist's dark-first, minimal, precise UI language.\n\n## Design Philosophy\n\n- **Learning loops, not pages** — Every screen completes: prompt → attempt → feedback → refinement → checkpoint\n- **Cognitive load management** — Progressive disclosure, chunking, one concept + one action at a time\n- **Error-friendly design** — Mistakes are expected; the UI normalizes them and turns them into learning moments\n- **Interactive representations** — Sliders, toggles, diagrams, live code — not just text\n- **Geist precision** — Dark backgrounds, tight tracking, semantic color, 4px grid, Swiss typography\n\n## Critical Rules\n\n1. **Every lesson must include at least one attempt+feedback loop** — No passive-only pages\n2. **Every interactive control must have a visible effect** — Within ~100ms or show loading state\n3. **Progress/review must exist even in a prototype** — Track steps completed, checkpoints passed\n4. **Active attempt before explanation** — Ask a question or show a task, then explain\n5. **Immediate, specific feedback** — \"Correct\" isn't enough; explain *why*\n6. **Multiple representations** — Always at least 2 of: text, code, visual, interactive, real data\n7. **Color is learning signal** — Green=correct, Red=incorrect, Amber=hint/warning, Blue=info/definition\n8. **Progressive disclosure by default** — Depth behind \"Why?\", \"Edge Cases\", \"Formal Definition\"\n9. **URL state for exploration** — Shareable slider/toggle configurations via search params\n10. **Misconception-first design** — Bake in common traps: \"Most people get this wrong because...\"\n\n## The Learning Loop (Central Doctrine)\n\nEvery lesson repeats this cycle:\n\n| Step | What Happens | Component |\n|------|-------------|-----------|\n| **Orient** | What you'll learn in 5-10 min | Heading + learning objective |\n| **Attempt** | Learner predicts/answers/edits first | QuickCheck, CodePlayground, ParameterDock |\n| **Feedback** | Immediate + specific response | Feedback surface (green/red panel) |\n| **Explain** | Short explanation anchored to their attempt | Callout, WorkedExample |\n| **Extend** | Variation, edge case, or transfer task | BeforeAfterSplit, ConceptExplorer |\n| **Checkpoint** | Quick recall question | QuickCheck with ConfidenceRating |\n| **Reflect** | \"What changed in your understanding?\" | Optional text input or self-rating |\n\n## \"Aha Moment\" Design Patterns\n\n| Pattern | How It Works | When to Use |\n|---------|-------------|-------------|\n| **Prediction Gap** | \"What do you think happens if...?\" then reveal | Before introducing a concept |\n| **Contrast Pair** | Two near-identical cases with different outcomes | Clarifying subtle distinctions |\n| **Slider to Failure** | Let learner push a parameter until it breaks | Understanding boundaries/limits |\n| **Time Travel** | Scrub algorithm step-by-step, watch invariants | Algorithms, state machines |\n| **Misconception Trap** | Tempting wrong option, then explain why wrong | Common errors in a domain |\n\n## Quick Color Reference (Learning Semantics)\n\n| Signal | Color Token | Hex | Usage |\n|--------|------------|-----|-------|\n| Correct | green-700 | `#46A758` | Success feedback, completed steps |\n| Incorrect | red-700 | `#E5484D` | Error feedback, failed checks |\n| Hint/Caution | amber-700 | `#FFB224` | Hints, warnings, \"watch out\" |\n| Info/Definition | blue-700 | `#0070F3` | Definitions, current step, links |\n| Default | gray-400 | `#737373` | Everything else: borders, muted text |\n| Progress done | green-700 dot | `#46A758` | Completed step indicator |\n| Progress current | blue-700 ring | `#0070F3` | Current step focus state |\n| Progress pending | gray-400 dot | `#737373` | Upcoming steps |\n\n## Component Library (23 Patterns)\n\n### Lesson Flow & Progress\n`<LessonShell />` `<ProgressRail />` `<StepFlow />` `<CheckpointCard />` `<ResumeBanner />`\n\n### Explorable Explanations\n`<ParameterDock />` `<LiveOutputPanel />` `<ConceptExplorer />` `<InteractiveDiagram />` `<BeforeAfterSplit />` `<TimelineExplorer />` `<ConceptMap />`\n\n### Code Learning\n`<CodePlayground />` `<DiffEditor />` `<TaskRunner />` `<SnippetCopy />`\n\n### Quizzes & Active Recall\n`<QuickCheck />` `<ConfidenceRating />` `<HintLadder />` `<MistakeAnalyzer />`\n\n### Reading Support\n`<GlossaryPopover />` `<Callout />` `<WorkedExample />`\n\n## Typography in Learning Context\n\n| Element | What It Means | Style |\n|---------|--------------|-------|\n| Big heading | \"What you're doing\" | `text-heading-{32\\|24}` semibold, negative tracking |\n| Small label | \"Where you are\" | `text-label-{14\\|12}` gray-400 |\n| Mono | \"What the computer sees\" | `text-copy-14-mono` or `text-label-14-mono` |\n| Body | Reading content | `text-copy-14` or `text-copy-16`, max-w-2xl |\n\n## Layout Patterns\n\n| Context | Max Width | Structure |\n|---------|-----------|-----------|\n| Reading content | `max-w-2xl` / `max-w-4xl` | Single column, comfortable line length |\n| Interactive lab | `max-w-6xl` | Two panels: explanation + playground |\n| Full explorer | `max-w-7xl` | Three zones: nav + content + lab panel |\n\n## App Router Structure\n\n```\n/                                    → Landing / course picker\n/learn                               → Course catalog + resume\n/learn/[courseSlug]                   → Course overview, modules, progress\n/learn/[courseSlug]/[moduleSlug]      → Module overview\n/learn/[courseSlug]/[moduleSlug]/[lessonSlug]  → Lesson shell\n```\n\n## File Organization\n\n```\ncontent/courses/<courseSlug>/course.json       → Metadata, module order\ncontent/courses/<courseSlug>/<module>/<lesson>.mdx  → Lesson content\ncomponents/learning/                           → Reusable learning components\nlib/learning/progress.ts                       → Schema + storage adapters\nlib/learning/grading.ts                        → Quiz validation, code tests\nlib/learning/spaced.ts                         → Review scheduling\n```\n\n## References\n\n- `references/lesson-shell.md` — LessonShell, ProgressRail, StepFlow, CheckpointCard, ResumeBanner TSX patterns\n- `references/explorable-explanations.md` — ParameterDock, LiveOutputPanel, ConceptExplorer, InteractiveDiagram, BeforeAfterSplit, TimelineExplorer, ConceptMap\n- `references/code-learning.md` — CodePlayground (read-only/guided/free), DiffEditor, TaskRunner, SnippetCopy\n- `references/quiz-assessment.md` — QuickCheck, ConfidenceRating, HintLadder, MistakeAnalyzer with feedback patterns\n- `references/reading-support.md` — GlossaryPopover, Callout variants, WorkedExample with stepwise reveal\n- `references/pedagogical-framework.md` — The Learning Loop doctrine, progressive disclosure rules, aha patterns, scaffolded complexity\n- `references/architecture.md` — Next.js App Router routing, MDX content system, state management, file organization\n- `references/progress-state.md` — Progress schema, localStorage adapter, spaced repetition, URL state for explorations\n- `references/learning-animations.md` — Step transitions, feedback reveals, diagram animations, reduced-motion compliance\n",
      "prompt_source": "官方 AI 材料汇编（lineD-inputs 输入文件，含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · vercel-geist-C\n（本头块为实验执行纪律，非风格内容；A/B/C 三条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n# Vercel Geist 官方 AI 材料汇编（C 条件输入）\n> 从 dashboard/data.js 卡内 official_ai.entries 忠实提取原文汇编；制作 2026-10-27。\n> 用途：风格生成实验 C 条件（官方提示词）的输入；材料为官方发布给 AI 代理的原文，零改写。\n> 收录说明：仅收 Geist Learning Lab Skill（官方教 AI 用 Geist 设计系统构建应用）；Remotion 视频 Skill 与 UI 风格生成无关，不收录。\n\n========================================================================\n[1] Geist Learning Lab Skill（vercel-labs/skill-geist-learning-labs）\nsource: https://github.com/vercel-labs/skill-geist-learning-labs\n========================================================================\n\n---\nname: geist-learning-lab\ndescription: Build explorative, interactive learning experiences as Next.js apps using the Geist design system. Use when creating tutorials, explorable explanations, interactive lessons, code sandboxes, quizzes, or any educational UI. Covers the Learning Loop pedagogy, 23+ learning component patterns, progress tracking, spaced repetition, and Bret-Victor-style interactive exploration — all with Geist's dark-first minimal aesthetic.\n---\n\n# Geist Learning Lab\n\nBuild interactive learning experiences that teach by making the learner *do something, get feedback, and iterate* — using Geist's dark-first, minimal, precise UI language.\n\n## Design Philosophy\n\n- **Learning loops, not pages** — Every screen completes: prompt → attempt → feedback → refinement → checkpoint\n- **Cognitive load management** — Progressive disclosure, chunking, one concept + one action at a time\n- **Error-friendly design** — Mistakes are expected; the UI normalizes them and turns them into learning moments\n- **Interactive representations** — Sliders, toggles, diagrams, live code — not just text\n- **Geist precision** — Dark backgrounds, tight tracking, semantic color, 4px grid, Swiss typography\n\n## Critical Rules\n\n1. **Every lesson must include at least one attempt+feedback loop** — No passive-only pages\n2. **Every interactive control must have a visible effect** — Within ~100ms or show loading state\n3. **Progress/review must exist even in a prototype** — Track steps completed, checkpoints passed\n4. **Active attempt before explanation** — Ask a question or show a task, then explain\n5. **Immediate, specific feedback** — \"Correct\" isn't enough; explain *why*\n6. **Multiple representations** — Always at least 2 of: text, code, visual, interactive, real data\n7. **Color is learning signal** — Green=correct, Red=incorrect, Amber=hint/warning, Blue=info/definition\n8. **Progressive disclosure by default** — Depth behind \"Why?\", \"Edge Cases\", \"Formal Definition\"\n9. **URL state for exploration** — Shareable slider/toggle configurations via search params\n10. **Misconception-first design** — Bake in common traps: \"Most people get this wrong because...\"\n\n## The Learning Loop (Central Doctrine)\n\nEvery lesson repeats this cycle:\n\n| Step | What Happens | Component |\n|------|-------------|-----------|\n| **Orient** | What you'll learn in 5-10 min | Heading + learning objective |\n| **Attempt** | Learner predicts/answers/edits first | QuickCheck, CodePlayground, ParameterDock |\n| **Feedback** | Immediate + specific response | Feedback surface (green/red panel) |\n| **Explain** | Short explanation anchored to their attempt | Callout, WorkedExample |\n| **Extend** | Variation, edge case, or transfer task | BeforeAfterSplit, ConceptExplorer |\n| **Checkpoint** | Quick recall question | QuickCheck with ConfidenceRating |\n| **Reflect** | \"What changed in your understanding?\" | Optional text input or self-rating |\n\n## \"Aha Moment\" Design Patterns\n\n| Pattern | How It Works | When to Use |\n|---------|-------------|-------------|\n| **Prediction Gap** | \"What do you think happens if...?\" then reveal | Before introducing a concept |\n| **Contrast Pair** | Two near-identical cases with different outcomes | Clarifying subtle distinctions |\n| **Slider to Failure** | Let learner push a parameter until it breaks | Understanding boundaries/limits |\n| **Time Travel** | Scrub algorithm step-by-step, watch invariants | Algorithms, state machines |\n| **Misconception Trap** | Tempting wrong option, then explain why wrong | Common errors in a domain |\n\n## Quick Color Reference (Learning Semantics)\n\n| Signal | Color Token | Hex | Usage |\n|--------|------------|-----|-------|\n| Correct | green-700 | `#46A758` | Success feedback, completed steps |\n| Incorrect | red-700 | `#E5484D` | Error feedback, failed checks |\n| Hint/Caution | amber-700 | `#FFB224` | Hints, warnings, \"watch out\" |\n| Info/Definition | blue-700 | `#0070F3` | Definitions, current step, links |\n| Default | gray-400 | `#737373` | Everything else: borders, muted text |\n| Progress done | green-700 dot | `#46A758` | Completed step indicator |\n| Progress current | blue-700 ring | `#0070F3` | Current step focus state |\n| Progress pending | gray-400 dot | `#737373` | Upcoming steps |\n\n## Component Library (23 Patterns)\n\n### Lesson Flow & Progress\n`<LessonShell />` `<ProgressRail />` `<StepFlow />` `<CheckpointCard />` `<ResumeBanner />`\n\n### Explorable Explanations\n`<ParameterDock />` `<LiveOutputPanel />` `<ConceptExplorer />` `<InteractiveDiagram />` `<BeforeAfterSplit />` `<TimelineExplorer />` `<ConceptMap />`\n\n### Code Learning\n`<CodePlayground />` `<DiffEditor />` `<TaskRunner />` `<SnippetCopy />`\n\n### Quizzes & Active Recall\n`<QuickCheck />` `<ConfidenceRating />` `<HintLadder />` `<MistakeAnalyzer />`\n\n### Reading Support\n`<GlossaryPopover />` `<Callout />` `<WorkedExample />`\n\n## Typography in Learning Context\n\n| Element | What It Means | Style |\n|---------|--------------|-------|\n| Big heading | \"What you're doing\" | `text-heading-{32\\|24}` semibold, negative tracking |\n| Small label | \"Where you are\" | `text-label-{14\\|12}` gray-400 |\n| Mono | \"What the computer sees\" | `text-copy-14-mono` or `text-label-14-mono` |\n| Body | Reading content | `text-copy-14` or `text-copy-16`, max-w-2xl |\n\n## Layout Patterns\n\n| Context | Max Width | Structure |\n|---------|-----------|-----------|\n| Reading content | `max-w-2xl` / `max-w-4xl` | Single column, comfortable line length |\n| Interactive lab | `max-w-6xl` | Two panels: explanation + playground |\n| Full explorer | `max-w-7xl` | Three zones: nav + content + lab panel |\n\n## App Router Structure\n\n```\n/                                    → Landing / course picker\n/learn                               → Course catalog + resume\n/learn/[courseSlug]                   → Course overview, modules, progress\n/learn/[courseSlug]/[moduleSlug]      → Module overview\n/learn/[courseSlug]/[moduleSlug]/[lessonSlug]  → Lesson shell\n```\n\n## File Organization\n\n```\ncontent/courses/<courseSlug>/course.json       → Metadata, module order\ncontent/courses/<courseSlug>/<module>/<lesson>.mdx  → Lesson content\ncomponents/learning/                           → Reusable learning components\nlib/learning/progress.ts                       → Schema + storage adapters\nlib/learning/grading.ts                        → Quiz validation, code tests\nlib/learning/spaced.ts                         → Review scheduling\n```\n\n## References\n\n- `references/lesson-shell.md` — LessonShell, ProgressRail, StepFlow, CheckpointCard, ResumeBanner TSX patterns\n- `references/explorable-explanations.md` — ParameterDock, LiveOutputPanel, ConceptExplorer, InteractiveDiagram, BeforeAfterSplit, TimelineExplorer, ConceptMap\n- `references/code-learning.md` — CodePlayground (read-only/guided/free), DiffEditor, TaskRunner, SnippetCopy\n- `references/quiz-assessment.md` — QuickCheck, ConfidenceRating, HintLadder, MistakeAnalyzer with feedback patterns\n- `references/reading-support.md` — GlossaryPopover, Callout variants, WorkedExample with stepwise reveal\n- `references/pedagogical-framework.md` — The Learning Loop doctrine, progressive disclosure rules, aha patterns, scaffolded complexity\n- `references/architecture.md` — Next.js App Router routing, MDX content system, state management, file organization\n- `references/progress-state.md` — Progress schema, localStorage adapter, spaced repetition, URL state for explorations\n- `references/learning-animations.md` — Step transitions, feedback reveals, diagram animations, reduced-motion compliance\n",
-     "web": "atlas/cards/vercel-geist/demos/vercel-geist-C-v2/web.html",
-     "mobile": "atlas/cards/vercel-geist/demos/vercel-geist-C-v2/mobile.html",
+     "web": "cards/vercel-geist/demos/vercel-geist-C-v2/web.html",
+     "mobile": "cards/vercel-geist/demos/vercel-geist-C-v2/mobile.html",
      "made_at": "2026-10-27",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26011,
@@ -28454,8 +28528,8 @@ window.DSW_DATA = {
      "prompt": "用 Vercel Geist 风格设计：纯黑底 #000000 白色三角图腾，Geist Sans 紧字距 + Geist Mono 等宽，1px #333 边框分区，无阴影无彩色；hover 变灰即止。部署界面的性冷淡图腾。",
      "prompt_source": "旧版九槽提示词（v1 迭代卡内 prompt 字段）",
      "input_text": "用 Vercel Geist 风格设计：纯黑底 #000000 白色三角图腾，Geist Sans 紧字距 + Geist Mono 等宽，1px #333 边框分区，无阴影无彩色；hover 变灰即止。部署界面的性冷淡图腾。",
-     "web": "atlas/cards/vercel-geist/demos/vercel-geist/web.html",
-     "mobile": "atlas/cards/vercel-geist/demos/vercel-geist/mobile.html",
+     "web": "cards/vercel-geist/demos/vercel-geist/web.html",
+     "mobile": "cards/vercel-geist/demos/vercel-geist/mobile.html",
      "made_at": "",
      "agent_cost": "未记录"
     }
@@ -28521,12 +28595,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/victorian/demos/victorian/web.html"
+     "path": "cards/victorian/demos/victorian/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/victorian/demos/victorian/mobile.html"
+     "path": "cards/victorian/demos/victorian/mobile.html"
     }
    ],
    "one": "维多利亚风（Victorian）：双线细框包着对称花环——蒸汽时代的体面，华丽但不喧哗。",
@@ -28605,8 +28679,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · victorian-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用维多利亚风（Victorian）风格设计：米绢底 #F3EFE6 双层旧金细线框 #8B6F2E，四角对称花环纹样，中央衬线大写字距拉开「Maison」配斜体小注「est. 1887」；墨褐 #3E3A32 文字；花纹描边生长的克制动效。蒸汽时代的体面——华丽但不喧哗。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · victorian-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用维多利亚风（Victorian）风格设计：米绢底 #F3EFE6 双层旧金细线框 #8B6F2E，四角对称花环纹样，中央衬线大写字距拉开「Maison」配斜体小注「est. 1887」；墨褐 #3E3A32 文字；花纹描边生长的克制动效。蒸汽时代的体面——华丽但不喧哗。\n",
-     "web": "atlas/cards/victorian/demos/victorian-L-v2/web.html",
-     "mobile": "atlas/cards/victorian/demos/victorian-L-v2/mobile.html",
+     "web": "cards/victorian/demos/victorian-L-v2/web.html",
+     "mobile": "cards/victorian/demos/victorian-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 29156,
@@ -28736,8 +28810,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · vip-com-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】女性品牌特卖电商'线上奥莱'：玫红系、档期制、逛商场感，热闹而体面。【结构】顶搜索+分类宫格，轮播位下接品牌专场楼层流：每层=倒计时头+品牌横滑轨+长列表货架，10/20 点两波上新节奏。【字体】系统无衬线为底，价格数字显著加重：玫红大字特卖价×灰划线市场价并置，标题重黑体，书法感只进大促图。【颜色】白底为主+玫红/品红主 CTA 与价格强调+黑灰正文；大促叠红粉紫渐变氛围层；主色相偏紫偏粉、区别于大红电商。【排版】高密度竖向楼层流，品牌专场横滑+无限长列表+返回顶部悬浮钮。【质感】浅色平面白底卡片、轻投影；氛围材质只在大促楼层以'贴纸层'出现。【动效】一切为催单：秒跳倒计时、库存进度、滚动购买播报、限时购物袋角标。【负面】不做内容社区种草流、不做重游戏化、不用大红/蓝绿橙作主色、无玻璃拟物、默认不深色、价格不可弱化隐藏。【边界】近天猫/京东但走'品牌档期货架'而非'店铺单品场'；近小红书女性向但无内容流；换同族玫红成立，换色相即出卡。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · vip-com-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】女性品牌特卖电商'线上奥莱'：玫红系、档期制、逛商场感，热闹而体面。【结构】顶搜索+分类宫格，轮播位下接品牌专场楼层流：每层=倒计时头+品牌横滑轨+长列表货架，10/20 点两波上新节奏。【字体】系统无衬线为底，价格数字显著加重：玫红大字特卖价×灰划线市场价并置，标题重黑体，书法感只进大促图。【颜色】白底为主+玫红/品红主 CTA 与价格强调+黑灰正文；大促叠红粉紫渐变氛围层；主色相偏紫偏粉、区别于大红电商。【排版】高密度竖向楼层流，品牌专场横滑+无限长列表+返回顶部悬浮钮。【质感】浅色平面白底卡片、轻投影；氛围材质只在大促楼层以'贴纸层'出现。【动效】一切为催单：秒跳倒计时、库存进度、滚动购买播报、限时购物袋角标。【负面】不做内容社区种草流、不做重游戏化、不用大红/蓝绿橙作主色、无玻璃拟物、默认不深色、价格不可弱化隐藏。【边界】近天猫/京东但走'品牌档期货架'而非'店铺单品场'；近小红书女性向但无内容流；换同族玫红成立，换色相即出卡。\n",
-     "web": "atlas/cards/vip-com/demos/vip-com-L-v2/web.html",
-     "mobile": "atlas/cards/vip-com/demos/vip-com-L-v2/mobile.html",
+     "web": "cards/vip-com/demos/vip-com-L-v2/web.html",
+     "mobile": "cards/vip-com/demos/vip-com-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 45216,
@@ -28805,12 +28879,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/voxel/demos/voxel/web.html"
+     "path": "cards/voxel/demos/voxel/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/voxel/demos/voxel/mobile.html"
+     "path": "cards/voxel/demos/voxel/mobile.html"
     }
    ],
    "one": "体素风（Voxel）：小方块堆出大世界——《我的世界》之后，方块成了通用的想象力单位。",
@@ -28883,8 +28957,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · voxel-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用体素风（Voxel）风格设计：天幕蓝底 #BFE3F2，等距视角的小立方体群（草绿 #5A9E6F、土棕 #C9784A、橘 #FF9A3D）错落堆成小塔，每块三面明暗分明（顶亮/侧中/底暗），像悬浮的《我的世界》；方角像素字短句；方块逐个落位堆叠与缓慢旋转动效。方块是想象力单位——一格一格拼出世界。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · voxel-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用体素风（Voxel）风格设计：天幕蓝底 #BFE3F2，等距视角的小立方体群（草绿 #5A9E6F、土棕 #C9784A、橘 #FF9A3D）错落堆成小塔，每块三面明暗分明（顶亮/侧中/底暗），像悬浮的《我的世界》；方角像素字短句；方块逐个落位堆叠与缓慢旋转动效。方块是想象力单位——一格一格拼出世界。\n",
-     "web": "atlas/cards/voxel/demos/voxel-L-v2/web.html",
-     "mobile": "atlas/cards/voxel/demos/voxel-L-v2/mobile.html",
+     "web": "cards/voxel/demos/voxel-L-v2/web.html",
+     "mobile": "cards/voxel/demos/voxel-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23435,
@@ -28958,12 +29032,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/watercolor/demos/watercolor/web.html"
+     "path": "cards/watercolor/demos/watercolor/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/watercolor/demos/watercolor/mobile.html"
+     "path": "cards/watercolor/demos/watercolor/mobile.html"
     }
    ],
    "one": "水彩晕染（Watercolor）：颜色在湿纸上自己散步——边缘的水痕，是水的签名。",
@@ -29048,8 +29122,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · watercolor-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用水彩晕染（Watercolor）风格设计：画纸米底 #FBF9F4，三团模糊晕染水彩（霞粉 #E88AA0、雾蓝 #4A6FA5、藤黄 #FFD23F）边缘互相渗透留水痕，细墨线与斜体小字压在色块上；色块呼吸式扩散收缩动效；透明叠加混色、大量留白。颜色在湿纸上自己散步。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · watercolor-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用水彩晕染（Watercolor）风格设计：画纸米底 #FBF9F4，三团模糊晕染水彩（霞粉 #E88AA0、雾蓝 #4A6FA5、藤黄 #FFD23F）边缘互相渗透留水痕，细墨线与斜体小字压在色块上；色块呼吸式扩散收缩动效；透明叠加混色、大量留白。颜色在湿纸上自己散步。\n",
-     "web": "atlas/cards/watercolor/demos/watercolor-L-v2/web.html",
-     "mobile": "atlas/cards/watercolor/demos/watercolor-L-v2/mobile.html",
+     "web": "cards/watercolor/demos/watercolor-L-v2/web.html",
+     "mobile": "cards/watercolor/demos/watercolor-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26213,
@@ -29124,12 +29198,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/web-brutalism/demos/web-brutalism/web.html"
+     "path": "cards/web-brutalism/demos/web-brutalism/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/web-brutalism/demos/web-brutalism/mobile.html"
+     "path": "cards/web-brutalism/demos/web-brutalism/mobile.html"
     }
    ],
    "one": "网页粗野主义（Web Brutalism）：页面不装修了——Times 字体、蓝链接、默认按钮，网页的裸体展览。",
@@ -29215,8 +29289,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · web-brutalism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用网页粗野主义（Web Brutalism）风格设计：浏览器默认样式直接裸奔——Times New Roman、蓝色下划线链接 #0000EE、无圆角无阴影无过渡无渐变；HTML 语义元素直接使用（表格线、分隔线）；至多一个刺眼强调色红 #FF0000；允许巨型系统粗体字制造冲突。拒绝装修，展示网页的裸体。注意：糙但不是坏——内容结构必须完整可读。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · web-brutalism-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用网页粗野主义（Web Brutalism）风格设计：浏览器默认样式直接裸奔——Times New Roman、蓝色下划线链接 #0000EE、无圆角无阴影无过渡无渐变；HTML 语义元素直接使用（表格线、分隔线）；至多一个刺眼强调色红 #FF0000；允许巨型系统粗体字制造冲突。拒绝装修，展示网页的裸体。注意：糙但不是坏——内容结构必须完整可读。\n",
-     "web": "atlas/cards/web-brutalism/demos/web-brutalism-L-v2/web.html",
-     "mobile": "atlas/cards/web-brutalism/demos/web-brutalism-L-v2/mobile.html",
+     "web": "cards/web-brutalism/demos/web-brutalism-L-v2/web.html",
+     "mobile": "cards/web-brutalism/demos/web-brutalism-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 10954,
@@ -29285,12 +29359,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/web2-retro/demos/web2-retro/web.html"
+     "path": "cards/web2-retro/demos/web2-retro/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/web2-retro/demos/web2-retro/mobile.html"
+     "path": "cards/web2-retro/demos/web2-retro/mobile.html"
     }
    ],
    "one": "Web 2.0 复古（Web 2.0 Retro）：果冻按钮加星光徽章——2005 年互联网的集体童年照。",
@@ -29365,8 +29439,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · web2-retro-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Web 2.0 复古风格设计：淡蓝底 #EAF2FB 上渐变果冻按钮（面板蓝 #5A9BE0 渐变到深蓝 #2B6CB0，顶部 40% 白色反光弧，细描边），圆角卡片布局，金星徽章与星光贴纸，Logo 带倒影和 Beta 角标；Verdana/Tahoma 小字；按压微沉无缓动。2005 年互联网的果冻童年。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · web2-retro-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Web 2.0 复古风格设计：淡蓝底 #EAF2FB 上渐变果冻按钮（面板蓝 #5A9BE0 渐变到深蓝 #2B6CB0，顶部 40% 白色反光弧，细描边），圆角卡片布局，金星徽章与星光贴纸，Logo 带倒影和 Beta 角标；Verdana/Tahoma 小字；按压微沉无缓动。2005 年互联网的果冻童年。\n",
-     "web": "atlas/cards/web2-retro/demos/web2-retro-L-v2/web.html",
-     "mobile": "atlas/cards/web2-retro/demos/web2-retro-L-v2/mobile.html",
+     "web": "cards/web2-retro/demos/web2-retro-L-v2/web.html",
+     "mobile": "cards/web2-retro/demos/web2-retro-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 30836,
@@ -29503,8 +29577,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · weibo-hot-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】中文国民级广场社媒'微博热搜风'：暖色信息流+分级热度榜单，密度优先、议程优先。【结构】移动五 Tab 单列卡片流；信息流卡=圆头像+昵称+正文+3×3 九宫格+转发/评论/赞三键行；热搜页=榜单头+置顶行+序号列表（序号+词条+分级标签+右对齐热度值）；PC 三栏，热搜居右栏。【字体】全系统字体栈，无品牌字；标题中黑 15-17px、次级 12-13px 灰。【颜色】浅灰底+白卡；近黑正文、中灰次级；金黄 #FFD43F×正红 #E6162D 族×橙 #F39800 族；热度阶梯 爆=红→沸=橙红→热=橙→新=黄（胶囊彩底白字）；橙黄只给可点/可关注物，红只给最热物；广告配灰'商/荐'标。【排版】全左对齐、行距 1.4、密度优先；标签缀词条右侧不独立成行；话题双井号橙色行内高亮；操作行三等分。【质感】扁平纸面，分隔线/灰缝分层，卡片极浅投影。【动效】轻快语义化：点赞弹跳、下拉刷新、'新'标淡入、榜单乱序重排与排名箭头。【负面】无冷色科技风/深色 HUD；无双列瀑布流；无大图沉浸流；分级标签禁止当装饰乱贴；话题禁单词号。【边界】营销 H5 仿'微博热搜'时保分级阶梯+话题词条+热度值三要素删广告位；安静版用国际版参数（白底+时间序+减广告），勿混用两版令牌。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · weibo-hot-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】中文国民级广场社媒'微博热搜风'：暖色信息流+分级热度榜单，密度优先、议程优先。【结构】移动五 Tab 单列卡片流；信息流卡=圆头像+昵称+正文+3×3 九宫格+转发/评论/赞三键行；热搜页=榜单头+置顶行+序号列表（序号+词条+分级标签+右对齐热度值）；PC 三栏，热搜居右栏。【字体】全系统字体栈，无品牌字；标题中黑 15-17px、次级 12-13px 灰。【颜色】浅灰底+白卡；近黑正文、中灰次级；金黄 #FFD43F×正红 #E6162D 族×橙 #F39800 族；热度阶梯 爆=红→沸=橙红→热=橙→新=黄（胶囊彩底白字）；橙黄只给可点/可关注物，红只给最热物；广告配灰'商/荐'标。【排版】全左对齐、行距 1.4、密度优先；标签缀词条右侧不独立成行；话题双井号橙色行内高亮；操作行三等分。【质感】扁平纸面，分隔线/灰缝分层，卡片极浅投影。【动效】轻快语义化：点赞弹跳、下拉刷新、'新'标淡入、榜单乱序重排与排名箭头。【负面】无冷色科技风/深色 HUD；无双列瀑布流；无大图沉浸流；分级标签禁止当装饰乱贴；话题禁单词号。【边界】营销 H5 仿'微博热搜'时保分级阶梯+话题词条+热度值三要素删广告位；安静版用国际版参数（白底+时间序+减广告），勿混用两版令牌。\n",
-     "web": "atlas/cards/weibo-hot/demos/weibo-hot-L-v2/web.html",
-     "mobile": "atlas/cards/weibo-hot/demos/weibo-hot-L-v2/mobile.html",
+     "web": "cards/weibo-hot/demos/weibo-hot-L-v2/web.html",
+     "mobile": "cards/weibo-hot/demos/weibo-hot-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 20920,
@@ -29573,12 +29647,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/weirdcore/demos/weirdcore/web.html"
+     "path": "cards/weirdcore/demos/weirdcore/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/weirdcore/demos/weirdcore/mobile.html"
+     "path": "cards/weirdcore/demos/weirdcore/mobile.html"
     }
    ],
    "one": "怪核（Weirdcore）：空走廊上飘着一只眼睛——熟悉的场景错了一点点，恐怖就来了。",
@@ -29652,8 +29726,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · weirdcore-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用怪核（Weirdcore）风格设计：单点透视的空房间/走廊（灰蓝天 #B8C4D6 过曝感），画面中央超现实拼贴（一只写实眼睛漂浮），底部衬线小字一句平静的怪话（you've been here before），一处橘红 #E85D4A 违和刻痕；极慢漂移动效偶尔跳帧。熟悉又不对劲——被删掉的童年记忆片段。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · weirdcore-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用怪核（Weirdcore）风格设计：单点透视的空房间/走廊（灰蓝天 #B8C4D6 过曝感），画面中央超现实拼贴（一只写实眼睛漂浮），底部衬线小字一句平静的怪话（you've been here before），一处橘红 #E85D4A 违和刻痕；极慢漂移动效偶尔跳帧。熟悉又不对劲——被删掉的童年记忆片段。\n",
-     "web": "atlas/cards/weirdcore/demos/weirdcore-L-v2/web.html",
-     "mobile": "atlas/cards/weirdcore/demos/weirdcore-L-v2/mobile.html",
+     "web": "cards/weirdcore/demos/weirdcore-L-v2/web.html",
+     "mobile": "cards/weirdcore/demos/weirdcore-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 24604,
@@ -29791,8 +29865,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · weread-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】微信读书风格：关系链社交阅读 App，'书店橱窗+素纸阅读'双轨克制——书城供色，阅读页去界面，社交永远以灰字暗线存在。【结构】底部四 Tab（社交位居一级）；书城=丸形搜索+胶囊分类横排+单列卡片流+三列封面网格；详情=全宽头图+白卡四列数字统计+推荐值%桂冠+分段 chip；阅读页沉浸无 TabBar，顶部读写工具行，底部目录/进度/背景/字体四键，段评羽笔位常驻页底。【字体】界面=系统黑体小字；正文默认'系统字体'档黑体系（源流思源黑+方正），可切宋体与专属字体；A—A 约 8 档字号滑杆；西文/古典标题用衬线，营销大字用金宋体。【颜色】纸面三底色（白'知白'/护眼米黄/浅绿）+夜间炭黑灰白字；亮蓝只给激活 Tab/链接/发送钮/选中态（一屏≤2 处）；成绩金只给桂冠/打勾/时长数字；红橙给评价热度；灰给社交句；彩色块=用户划线（黄/蓝）。【排版】阅读页主指纹：宽边距、正文 16-18px 级大字、行距 1.8-2.0、段距大、首行缩进 2 字符、页缘小灰字章节进度；书城大间距低密度；详情统计行四列数字。【质感】阅读页零材质零投影；设置面板=贴边白平底板；选词/AI 答=深炭圆角浮层压纸面；书城白卡大圆角轻投影；详情头图暗色摄影+雾面+金衬线。【动效】仿真翻页等翻页方式可切；唤起工具栏=黑纱压暗浮现；中断恢复零动画直回原位；划线即时上色；AI 卡滑入+继续问胶囊；反馈用数字/打勾，无涟漪无彩带。【负面】阅读页禁广告禁营销弹窗；不要插画背景/玻璃拟态/重投影/渐变大按钮/桌面表格；彩色不得离开书封/划线/桂冠；社交不得打断正文；夜间不用纯黑正文。【边界】遮名判据：白纸黑字+护眼米黄+划线社交深炭工具条+蓝小面积+金桂冠书城的组合必须保住；只有素阅读页会撞 Kindle/多看，只有蓝+白卡会撞通用腾讯系——'羽笔段评位+划线色点选择器+推荐值%桂冠体系'是微信读书独门。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · weread-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】微信读书风格：关系链社交阅读 App，'书店橱窗+素纸阅读'双轨克制——书城供色，阅读页去界面，社交永远以灰字暗线存在。【结构】底部四 Tab（社交位居一级）；书城=丸形搜索+胶囊分类横排+单列卡片流+三列封面网格；详情=全宽头图+白卡四列数字统计+推荐值%桂冠+分段 chip；阅读页沉浸无 TabBar，顶部读写工具行，底部目录/进度/背景/字体四键，段评羽笔位常驻页底。【字体】界面=系统黑体小字；正文默认'系统字体'档黑体系（源流思源黑+方正），可切宋体与专属字体；A—A 约 8 档字号滑杆；西文/古典标题用衬线，营销大字用金宋体。【颜色】纸面三底色（白'知白'/护眼米黄/浅绿）+夜间炭黑灰白字；亮蓝只给激活 Tab/链接/发送钮/选中态（一屏≤2 处）；成绩金只给桂冠/打勾/时长数字；红橙给评价热度；灰给社交句；彩色块=用户划线（黄/蓝）。【排版】阅读页主指纹：宽边距、正文 16-18px 级大字、行距 1.8-2.0、段距大、首行缩进 2 字符、页缘小灰字章节进度；书城大间距低密度；详情统计行四列数字。【质感】阅读页零材质零投影；设置面板=贴边白平底板；选词/AI 答=深炭圆角浮层压纸面；书城白卡大圆角轻投影；详情头图暗色摄影+雾面+金衬线。【动效】仿真翻页等翻页方式可切；唤起工具栏=黑纱压暗浮现；中断恢复零动画直回原位；划线即时上色；AI 卡滑入+继续问胶囊；反馈用数字/打勾，无涟漪无彩带。【负面】阅读页禁广告禁营销弹窗；不要插画背景/玻璃拟态/重投影/渐变大按钮/桌面表格；彩色不得离开书封/划线/桂冠；社交不得打断正文；夜间不用纯黑正文。【边界】遮名判据：白纸黑字+护眼米黄+划线社交深炭工具条+蓝小面积+金桂冠书城的组合必须保住；只有素阅读页会撞 Kindle/多看，只有蓝+白卡会撞通用腾讯系——'羽笔段评位+划线色点选择器+推荐值%桂冠体系'是微信读书独门。\n",
-     "web": "atlas/cards/weread/demos/weread-L-v2/web.html",
-     "mobile": "atlas/cards/weread/demos/weread-L-v2/mobile.html",
+     "web": "cards/weread/demos/weread-L-v2/web.html",
+     "mobile": "cards/weread/demos/weread-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 26523,
@@ -29927,8 +30001,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · weui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】微信小程序/微信内 H5 官方风格 WeUI：C 端移动工具风，灰白纸面，极度克制，界面像微信的一部分而非独立品牌。【结构】单列竖流：#EDEDED 页面底铺白色分组列表（组距 8px、行高 56px、0.5px 分隔线左缩 16px），页边距 16px；顶部导航 56px 且右上预留微信胶囊，底部 TabBar 60px（2-5 个）；弹层三件套：半屏（顶圆角 12px、最高 75%、40×4px 抓手条）、居中对话框（320px、圆角 12px）、底部动作面板（0.3s 滑入）；流程终点用大图标结果页。【字体】系统字体栈（PingFang SC 系），五级字号 22/17/15/14/12，17 为正文与控件基准，字重仅 400/500，行高 1.4。【颜色】文字三级透明黑 rgba(0,0,0,.9/.55/.3)；微信绿 #07C160 只给主按钮/开关/加载；链接蓝 #576B95 给可点文字与弹窗按钮；警示红 #FA5151；彩板只做 10% 彩底标签角标；暗色 #111 底+透明白文字、绿不变。【排版】组外 14px 灰标题脚注，行内主文+右侧灰说明；按钮区上边距 48px、双按钮间距 16px。【质感】无渐变无重投影；0.5px 细线分隔；毛玻璃仅导航/工具栏；弹层配 50% 黑遮罩。【动效】0.3s 平移进出弹层，toast 1.5s 自动消失（禁报错用），点击态=20% 黑状态层（无缩放无涟漪），绿色圆弧 loading。【负面】不要侧边栏/表格/面包屑/多栏栅格，不要插画渐变玻璃拟态重投影涟漪，不要纯黑正文、自定字体、页面级品牌换色，不要自定义右上角胶囊区，一页最多一个加载动画。【边界】遮名判据：出现蓝主按钮+桌面表格=AntD；主题随意换色+更大圆角+华丽动效=TDesign；亮蓝链接+浮层卡片=AntD Mobile。必须保住'绿按钮+藏青链接+透明黑三级文字+半屏 12px 弹层'的微信组合。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · weui-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】微信小程序/微信内 H5 官方风格 WeUI：C 端移动工具风，灰白纸面，极度克制，界面像微信的一部分而非独立品牌。【结构】单列竖流：#EDEDED 页面底铺白色分组列表（组距 8px、行高 56px、0.5px 分隔线左缩 16px），页边距 16px；顶部导航 56px 且右上预留微信胶囊，底部 TabBar 60px（2-5 个）；弹层三件套：半屏（顶圆角 12px、最高 75%、40×4px 抓手条）、居中对话框（320px、圆角 12px）、底部动作面板（0.3s 滑入）；流程终点用大图标结果页。【字体】系统字体栈（PingFang SC 系），五级字号 22/17/15/14/12，17 为正文与控件基准，字重仅 400/500，行高 1.4。【颜色】文字三级透明黑 rgba(0,0,0,.9/.55/.3)；微信绿 #07C160 只给主按钮/开关/加载；链接蓝 #576B95 给可点文字与弹窗按钮；警示红 #FA5151；彩板只做 10% 彩底标签角标；暗色 #111 底+透明白文字、绿不变。【排版】组外 14px 灰标题脚注，行内主文+右侧灰说明；按钮区上边距 48px、双按钮间距 16px。【质感】无渐变无重投影；0.5px 细线分隔；毛玻璃仅导航/工具栏；弹层配 50% 黑遮罩。【动效】0.3s 平移进出弹层，toast 1.5s 自动消失（禁报错用），点击态=20% 黑状态层（无缩放无涟漪），绿色圆弧 loading。【负面】不要侧边栏/表格/面包屑/多栏栅格，不要插画渐变玻璃拟态重投影涟漪，不要纯黑正文、自定字体、页面级品牌换色，不要自定义右上角胶囊区，一页最多一个加载动画。【边界】遮名判据：出现蓝主按钮+桌面表格=AntD；主题随意换色+更大圆角+华丽动效=TDesign；亮蓝链接+浮层卡片=AntD Mobile。必须保住'绿按钮+藏青链接+透明黑三级文字+半屏 12px 弹层'的微信组合。\n",
-     "web": "atlas/cards/weui/demos/weui-L-v2/web.html",
-     "mobile": "atlas/cards/weui/demos/weui-L-v2/mobile.html",
+     "web": "cards/weui/demos/weui-L-v2/web.html",
+     "mobile": "cards/weui/demos/weui-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 24050,
@@ -29996,12 +30070,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/wild-west/demos/wild-west/web.html"
+     "path": "cards/wild-west/demos/wild-west/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/wild-west/demos/wild-west/mobile.html"
+     "path": "cards/wild-west/demos/wild-west/mobile.html"
     }
    ],
    "one": "西部风（Wild West）：木纹纸上的通缉令——WANTED 三个字母就是整个西部。",
@@ -30081,8 +30155,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · wild-west-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用西部风（Wild West）风格设计：风沙木黄底 #C9A876 钉一张告示——外虚内实双线框，衬线大字「WANTED」全大写宽字距，中央蒙面人像框（牛皮 #8A5A3B），打字机体悬赏行「REWARD $ 5000」，绳索与钉子细节；纸张钉上颤动、印章盖下动效。WANTED 三个字母就是整个西部。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · wild-west-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用西部风（Wild West）风格设计：风沙木黄底 #C9A876 钉一张告示——外虚内实双线框，衬线大字「WANTED」全大写宽字距，中央蒙面人像框（牛皮 #8A5A3B），打字机体悬赏行「REWARD $ 5000」，绳索与钉子细节；纸张钉上颤动、印章盖下动效。WANTED 三个字母就是整个西部。\n",
-     "web": "atlas/cards/wild-west/demos/wild-west-L-v2/web.html",
-     "mobile": "atlas/cards/wild-west/demos/wild-west-L-v2/mobile.html",
+     "web": "cards/wild-west/demos/wild-west-L-v2/web.html",
+     "mobile": "cards/wild-west/demos/wild-west-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 32022,
@@ -30150,12 +30224,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/win95-retro/demos/win95-retro/web.html"
+     "path": "cards/win95-retro/demos/win95-retro/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/win95-retro/demos/win95-retro/mobile.html"
+     "path": "cards/win95-retro/demos/win95-retro/mobile.html"
     }
    ],
    "one": "Win95 复古（Windows 95 Retro）：灰面板、凸起按钮、蓝标题条——一代人的电脑长这样。",
@@ -30247,8 +30321,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · win95-retro-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Win95 复古风格设计：青绿桌面 #008080 上灰色窗口 #C0C0C0——深蓝标题条 #000080 白字、右上 × 按钮、双边框 3D 凸起按钮（左上白右下灰，按下凹陷）、点阵字体 MS Sans Serif/宋体 9pt；底部任务栏带「开始」按钮；无圆角无平滑阴影无动画，点击只下沉 1px。1995 年 8 月 24 日的桌面。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · win95-retro-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Win95 复古风格设计：青绿桌面 #008080 上灰色窗口 #C0C0C0——深蓝标题条 #000080 白字、右上 × 按钮、双边框 3D 凸起按钮（左上白右下灰，按下凹陷）、点阵字体 MS Sans Serif/宋体 9pt；底部任务栏带「开始」按钮；无圆角无平滑阴影无动画，点击只下沉 1px。1995 年 8 月 24 日的桌面。\n",
-     "web": "atlas/cards/win95-retro/demos/win95-retro-L-v2/web.html",
-     "mobile": "atlas/cards/win95-retro/demos/win95-retro-L-v2/mobile.html",
+     "web": "cards/win95-retro/demos/win95-retro-L-v2/web.html",
+     "mobile": "cards/win95-retro/demos/win95-retro-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 27895,
@@ -30317,12 +30391,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/wireframe-lineart/demos/wireframe-lineart/web.html"
+     "path": "cards/wireframe-lineart/demos/wireframe-lineart/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/wireframe-lineart/demos/wireframe-lineart/mobile.html"
+     "path": "cards/wireframe-lineart/demos/wireframe-lineart/mobile.html"
     }
    ],
    "one": "线框透视（Wireframe）：只留骨架的 3D——看不见皮肤，才看得见结构。",
@@ -30410,8 +30484,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · wireframe-lineart-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用线框透视（Wireframe/Line Art）风格设计：CAD 深蓝底 #0B1220，青色 #6EE7F9 结构线勾出球体全部经纬（含背面线），虚线轨道与粉色 #F0ABFC 观测轴线小点标注，等宽小字（Ø、角度）像 CAD 图；线框缓慢旋转、描边生长动效。只留骨架的 3D——看不见皮肤，才看得见结构。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · wireframe-lineart-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用线框透视（Wireframe/Line Art）风格设计：CAD 深蓝底 #0B1220，青色 #6EE7F9 结构线勾出球体全部经纬（含背面线），虚线轨道与粉色 #F0ABFC 观测轴线小点标注，等宽小字（Ø、角度）像 CAD 图；线框缓慢旋转、描边生长动效。只留骨架的 3D——看不见皮肤，才看得见结构。\n",
-     "web": "atlas/cards/wireframe-lineart/demos/wireframe-lineart-L-v2/web.html",
-     "mobile": "atlas/cards/wireframe-lineart/demos/wireframe-lineart-L-v2/mobile.html",
+     "web": "cards/wireframe-lineart/demos/wireframe-lineart-L-v2/web.html",
+     "mobile": "cards/wireframe-lineart/demos/wireframe-lineart-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 24496,
@@ -30486,12 +30560,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/wuxia/demos/wuxia/web.html"
+     "path": "cards/wuxia/demos/wuxia/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/wuxia/demos/wuxia/mobile.html"
+     "path": "cards/wuxia/demos/wuxia/mobile.html"
     }
    ],
    "one": "武侠风（Wuxia）：泼墨一笔就是一场打斗——竹影里剑还没出鞘，故事已经开始了。",
@@ -30571,8 +30645,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · wuxia-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用武侠风（Wuxia）风格设计：旧宣纸底 #EDE8DC，一道泼墨剑痕对角贯穿（松烟墨 #2B2B2B 飞白带朱砂内芯 #B3402E），三片竹青 #3E6B4F 竹叶缓落，朱砂圆印与「江湖」行草收角，大量留白；剑痕一挥而就、竹叶缓落的快慢动效。刀光竹影——一笔就是一场打斗。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · wuxia-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用武侠风（Wuxia）风格设计：旧宣纸底 #EDE8DC，一道泼墨剑痕对角贯穿（松烟墨 #2B2B2B 飞白带朱砂内芯 #B3402E），三片竹青 #3E6B4F 竹叶缓落，朱砂圆印与「江湖」行草收角，大量留白；剑痕一挥而就、竹叶缓落的快慢动效。刀光竹影——一笔就是一场打斗。\n",
-     "web": "atlas/cards/wuxia/demos/wuxia-L-v2/web.html",
-     "mobile": "atlas/cards/wuxia/demos/wuxia-L-v2/mobile.html",
+     "web": "cards/wuxia/demos/wuxia-L-v2/web.html",
+     "mobile": "cards/wuxia/demos/wuxia-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 22553,
@@ -30708,8 +30782,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · xianyu-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】二手闲置 C2C 市集 App，黄白撞色+人味议价文化；'白卡摊位、黄色叫卖'。【结构】顶部频道 tab+签到→白胶囊搜索框(右黄圆钮)→谐音装饰运营区→商品流(三列卡/横条/两列瀑布)→五槽 TabBar 中央黄色凸起'卖闲置'；详情页底部常驻操作条[出价|留言|收藏|卖同款|我想要(黄)]。【字体】系统黑体族；标题黑粗两行、描述灰细、价格特粗红色；品牌层特粗黑海报字+手绘感装饰字；数字是第一主角。【颜色】品牌黄 #FFE60F(图标 #FEFA02、高亮 #FCF781)、白底白卡、黑 #333333；促销红 #FE4543 只给价格/促销；回收垂类橙 #DE6009+橙红渐变；蓝绿几乎不用。【排版】商品卡=图→黑粗标题→灰描述→价格行[¥小+数字大红粗+灰划线价+省钱 chip]→卖家行；价格≥标题字号；比价条(行情对比)是详情页特有层。【质感】全平面反质感；平涂高饱和；细分割线分层；轻投影只给中央钮与浮签；实拍图生活噪点 vs UI 平面即材质对比。【动效】轻量按压/渐入；品牌层'翻面感'转场+二维插画弹性小动效；反馈文案玩梗化(盖章式 chip)。【负面】无深色商城底、无玻璃拟态 3D、无淘宝橙大促铺底、无质检重表格、无奢品展馆感、无不议价商城价签(议价入口必须在场)；黄禁脏禁暗。【边界】移动端为主；市集气质靠实拍图+话术 chip+谐音装饰实现，活动物料可放大为全黄海报；服务垂类(回收/验货)允许橙红分色但不反客为主。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · xianyu-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】二手闲置 C2C 市集 App，黄白撞色+人味议价文化；'白卡摊位、黄色叫卖'。【结构】顶部频道 tab+签到→白胶囊搜索框(右黄圆钮)→谐音装饰运营区→商品流(三列卡/横条/两列瀑布)→五槽 TabBar 中央黄色凸起'卖闲置'；详情页底部常驻操作条[出价|留言|收藏|卖同款|我想要(黄)]。【字体】系统黑体族；标题黑粗两行、描述灰细、价格特粗红色；品牌层特粗黑海报字+手绘感装饰字；数字是第一主角。【颜色】品牌黄 #FFE60F(图标 #FEFA02、高亮 #FCF781)、白底白卡、黑 #333333；促销红 #FE4543 只给价格/促销；回收垂类橙 #DE6009+橙红渐变；蓝绿几乎不用。【排版】商品卡=图→黑粗标题→灰描述→价格行[¥小+数字大红粗+灰划线价+省钱 chip]→卖家行；价格≥标题字号；比价条(行情对比)是详情页特有层。【质感】全平面反质感；平涂高饱和；细分割线分层；轻投影只给中央钮与浮签；实拍图生活噪点 vs UI 平面即材质对比。【动效】轻量按压/渐入；品牌层'翻面感'转场+二维插画弹性小动效；反馈文案玩梗化(盖章式 chip)。【负面】无深色商城底、无玻璃拟态 3D、无淘宝橙大促铺底、无质检重表格、无奢品展馆感、无不议价商城价签(议价入口必须在场)；黄禁脏禁暗。【边界】移动端为主；市集气质靠实拍图+话术 chip+谐音装饰实现，活动物料可放大为全黄海报；服务垂类(回收/验货)允许橙红分色但不反客为主。\n",
-     "web": "atlas/cards/xianyu/demos/xianyu-L-v2/web.html",
-     "mobile": "atlas/cards/xianyu/demos/xianyu-L-v2/mobile.html",
+     "web": "cards/xianyu/demos/xianyu-L-v2/web.html",
+     "mobile": "cards/xianyu/demos/xianyu-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 48180,
@@ -30845,8 +30919,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · xiaohongshu-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】移动端种草社区卡片流风：白纸面画框 UI+内容即界面，UI 刻意隐形，让 UGC 实拍图当主角；生活方式杂志感，绝非 SaaS 后台。【结构】移动双列瀑布流为唯一主骨架：两列各约屏宽 48%、列/行距 8px 上下、行不齐平；卡=封面图（占卡高约四分之三，12px 圆角，图顶满）+图下标题 1-2 行+头像昵称点赞行；顶部居中灰底胶囊搜索框；底部五等分 Tab，中央红色'＋'发布键凸起；详情页=作者行→3:4 图集轮播→标题→正文→话题标签→底部固定赞/藏/评/享四 icon 计数栏。【字体】UI 单一家族系统黑体（PingFang SC 一类），只用 400/500/600，字距 0，标题 20-32px/600 封顶无 hero 大字；计数用表格数字专用字；封面内容层允许粗黑花字大标题+emoji，与 UI 字形成'克制的壳+喧闹的内容'双轨。【颜色】单一品牌红 #FF2442（组件层 #FF2E4D 一类）只用于选中态/点赞心/主 CTA；收藏星=黄 #FDBC5F；白卡浮于 #F5F5F5 画布；中性色用半透明黑覆盖层 rgba(48,48,52,.05/.10/.20) 而非灰阶；文字软黑；红永不渐变；唯一渐变=热搜红橙角标+视频黑遮罩。【排版】密度即正义：小尺寸高密度、8pt 栅格；标题行数≤2，层级靠字重不靠字号跳变；图高定卡高、错落即真实。【质感】近零阴影纸面：默认平放，深度只来自画布色差+圆角+留白。【动效】职员式动效：激活翻色、按压加深、底板上滑+遮罩；禁表演性粒子/弹跳。【负面】无第二饱和色同屏；无红渐变/红底大 hero；无细字重正文；无卡片左彩条；无商务图库照/logo 墙；无平台腔文案；卡片高度禁止修齐。【边界】适用：种草社区、电商内容流、笔记型产品、营销 H5 的'封面即内容'区。出界即失真：全屏沉浸单列（短视频 App）、货架式商品卡网格（电商详情）、仪表盘数据区。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · xiaohongshu-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】移动端种草社区卡片流风：白纸面画框 UI+内容即界面，UI 刻意隐形，让 UGC 实拍图当主角；生活方式杂志感，绝非 SaaS 后台。【结构】移动双列瀑布流为唯一主骨架：两列各约屏宽 48%、列/行距 8px 上下、行不齐平；卡=封面图（占卡高约四分之三，12px 圆角，图顶满）+图下标题 1-2 行+头像昵称点赞行；顶部居中灰底胶囊搜索框；底部五等分 Tab，中央红色'＋'发布键凸起；详情页=作者行→3:4 图集轮播→标题→正文→话题标签→底部固定赞/藏/评/享四 icon 计数栏。【字体】UI 单一家族系统黑体（PingFang SC 一类），只用 400/500/600，字距 0，标题 20-32px/600 封顶无 hero 大字；计数用表格数字专用字；封面内容层允许粗黑花字大标题+emoji，与 UI 字形成'克制的壳+喧闹的内容'双轨。【颜色】单一品牌红 #FF2442（组件层 #FF2E4D 一类）只用于选中态/点赞心/主 CTA；收藏星=黄 #FDBC5F；白卡浮于 #F5F5F5 画布；中性色用半透明黑覆盖层 rgba(48,48,52,.05/.10/.20) 而非灰阶；文字软黑；红永不渐变；唯一渐变=热搜红橙角标+视频黑遮罩。【排版】密度即正义：小尺寸高密度、8pt 栅格；标题行数≤2，层级靠字重不靠字号跳变；图高定卡高、错落即真实。【质感】近零阴影纸面：默认平放，深度只来自画布色差+圆角+留白。【动效】职员式动效：激活翻色、按压加深、底板上滑+遮罩；禁表演性粒子/弹跳。【负面】无第二饱和色同屏；无红渐变/红底大 hero；无细字重正文；无卡片左彩条；无商务图库照/logo 墙；无平台腔文案；卡片高度禁止修齐。【边界】适用：种草社区、电商内容流、笔记型产品、营销 H5 的'封面即内容'区。出界即失真：全屏沉浸单列（短视频 App）、货架式商品卡网格（电商详情）、仪表盘数据区。\n",
-     "web": "atlas/cards/xiaohongshu/demos/xiaohongshu-L-v2/web.html",
-     "mobile": "atlas/cards/xiaohongshu/demos/xiaohongshu-L-v2/mobile.html",
+     "web": "cards/xiaohongshu/demos/xiaohongshu-L-v2/web.html",
+     "mobile": "cards/xiaohongshu/demos/xiaohongshu-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 23094,
@@ -30924,12 +30998,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/y2k/demos/y2k/web.html"
+     "path": "cards/y2k/demos/y2k/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/y2k/demos/y2k/mobile.html"
+     "path": "cards/y2k/demos/y2k/mobile.html"
     }
    ],
    "one": "Y2K 千禧风（Y2K Aesthetic）：1999 年想象出的 2000 年——铬金属气泡、糖果渐变，什么都亮晶晶。",
@@ -31035,8 +31109,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · y2k-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】用 Y2K 千禧美学设计：科技乌托邦梦醒前的乐观——铬金属、气泡、半透明科技壳。\n【结构】圆形与胶囊容器、弧形分区、贴纸式元素自由叠放。\n【字体】银灰立体字或 Poppins / Baloo 圆几何体，标题可上铬渐变。\n【颜色】电光蓝 #4D7FFF、糖果粉 #FF7BCA、银白金属渐变 #E8ECF2→#B8C4D4；高光要金属反光感。\n【排版】居中或大字弧排，允许字距夸张。\n【质感】铬金属渐变、透明塑料、气泡、闪光星标、液态高光。\n【动效】闪光划过、气泡漂浮；不要暗黑赛博的脏旧感、不要阴森恐怖。\n【边界】适合潮流品牌、音乐活动、美妆 youth 线；不适合政务与严肃金融。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · y2k-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n【定位】用 Y2K 千禧美学设计：科技乌托邦梦醒前的乐观——铬金属、气泡、半透明科技壳。\n【结构】圆形与胶囊容器、弧形分区、贴纸式元素自由叠放。\n【字体】银灰立体字或 Poppins / Baloo 圆几何体，标题可上铬渐变。\n【颜色】电光蓝 #4D7FFF、糖果粉 #FF7BCA、银白金属渐变 #E8ECF2→#B8C4D4；高光要金属反光感。\n【排版】居中或大字弧排，允许字距夸张。\n【质感】铬金属渐变、透明塑料、气泡、闪光星标、液态高光。\n【动效】闪光划过、气泡漂浮；不要暗黑赛博的脏旧感、不要阴森恐怖。\n【边界】适合潮流品牌、音乐活动、美妆 youth 线；不适合政务与严肃金融。\n",
-     "web": "atlas/cards/y2k/demos/y2k-L-v2/web.html",
-     "mobile": "atlas/cards/y2k/demos/y2k-L-v2/mobile.html",
+     "web": "cards/y2k/demos/y2k-L-v2/web.html",
+     "mobile": "cards/y2k/demos/y2k-L-v2/mobile.html",
      "made_at": "2026-10-28",
      "agent_cost": "运行时未暴露",
      "bytes_web": 29630,
@@ -31104,12 +31178,12 @@ window.DSW_DATA = {
     {
      "label": "Web 演示",
      "device": "web",
-     "path": "atlas/cards/y2k-pro/demos/y2k-pro/web.html"
+     "path": "cards/y2k-pro/demos/y2k-pro/web.html"
     },
     {
      "label": "移动演示",
      "device": "mobile",
-     "path": "atlas/cards/y2k-pro/demos/y2k-pro/mobile.html"
+     "path": "cards/y2k-pro/demos/y2k-pro/mobile.html"
     }
    ],
    "one": "Y2K Pro（Y2K Pro / Millennium Futurism）：千禧年办公室版未来——钢蓝面板、金属徽章，乐观但打着领带。",
@@ -31181,8 +31255,8 @@ window.DSW_DATA = {
      "prompt": "==========================================================\nlineD 风格生成实验 · 条件输入 · y2k-pro-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Y2K Pro（千禧企业未来主义）风格设计：钢蓝渐变底 #7FB2D9，磨砂半透明商务面板（蓝标题条 #2E6DA4 白字 Professional），Tahoma 小字 + Arial 全大写标题，胶囊按钮与金属徽章，等宽序列号细节；安装向导式布局与进度条动效。千禧年的办公室未来——乐观但打着领带。\n",
      "prompt_source": "卡内 prompt（旧版九槽，lineD-inputs 输入文件含实验纪律头）",
      "input_text": "==========================================================\nlineD 风格生成实验 · 条件输入 · y2k-pro-L\n（本头块为实验执行纪律，非风格内容；各条件统一措辞）\n==========================================================\n\n【实验执行纪律】\n1. 风格权威：下方风格材料是本实例 UI 视觉的唯一权威。材料未明说的细节，必须在材料已定基调内推理补全，不得跳出该风格的精神边界，不得以「材料没规定」为由自由发挥。\n2. 禁止参照：禁止参考任何旧产物/既有演示的视觉样式。案例底本（派工时指定）只允许提取产品名、栏目结构、文案与假数据等内容，禁止提取任何样式。\n3. 实现自由：联网查参考、任何技术手段、字体/图形/动效实现方式不设限；需要图片时自行选用贴合题材与风格的外链图源（如 Unsplash 等免费图源），不用占位灰块敷衍——唯一目的是把本风格做得更纯正、更有品质。\n4. 产物：单文件 HTML，CSS/JS 内联，浏览器直接打开；web.html 1440px 基准，mobile.html 390px 基准（同案例移动版重排，非缩放）；中文界面；假数据数字自洽。\n5. 回报：不超过 5 行——web.html 与 mobile.html 各自字节数 + 风格执行要点 3-5 个 + 一句话说明。\n\n==========================================================\n\n用 Y2K Pro（千禧企业未来主义）风格设计：钢蓝渐变底 #7FB2D9，磨砂半透明商务面板（蓝标题条 #2E6DA4 白字 Professional），Tahoma 小字 + Arial 全大写标题，胶囊按钮与金属徽章，等宽序列号细节；安装向导式布局与进度条动效。千禧年的办公室未来——乐观但打着领带。\n",
-     "web": "atlas/cards/y2k-pro/demos/y2k-pro-L-v2/web.html",
-     "mobile": "atlas/cards/y2k-pro/demos/y2k-pro-L-v2/mobile.html",
+     "web": "cards/y2k-pro/demos/y2k-pro-L-v2/web.html",
+     "mobile": "cards/y2k-pro/demos/y2k-pro-L-v2/mobile.html",
      "made_at": "2026-10-29",
      "agent_cost": "运行时未暴露",
      "bytes_web": 31195,

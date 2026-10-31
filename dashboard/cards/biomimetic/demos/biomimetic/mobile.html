@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>菌络 MYCELIA — 生物计算与健康监测 · 移动端 / 仿生有机 2.0 演示</title>
+<style>
+/* ===== 仿生有机 2.0 Biomimetic · 390 移动端 =====
+   colors：#0E1F16 底 / #5EE6A8 脉络 / #A7F3D0 点缀 / #34D399 次层
+   负面清单：不要直线框架、不要机械对称、不要静止（生命必须动） */
+:root{
+  --night:#0E1F16;
+  --vein:#5EE6A8;
+  --spore:#A7F3D0;
+  --leaf2:#34D399;
+  --tint:rgba(94,230,168,.10);
+  --txt:rgba(234,255,244,.85);
+  --dim:rgba(167,243,208,.68);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:
+    radial-gradient(420px 340px at 108% -4%, rgba(52,211,153,.14), rgba(52,211,153,0) 70%),
+    radial-gradient(500px 380px at -30% 22%, rgba(94,230,168,.10), rgba(94,230,168,0) 72%),
+    var(--night);
+  color:var(--txt);
+  font-family:"Inter","思源黑体","Noto Sans SC",sans-serif;
+  font-size:15px;line-height:1.8;
+  min-height:100vh;overflow-x:hidden;
+}
+.mono{font-family:"JetBrains Mono","Noto Sans SC",monospace}
+.shell{padding:0 22px}
+h1,h2,h3{font-weight:600;color:var(--spore)}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .cell{width:38px;height:38px;position:relative;
+  background:radial-gradient(circle at 38% 34%, var(--spore), var(--vein) 56%, rgba(94,230,168,0) 74%);
+  border-radius:52% 48% 55% 45%/50% 54% 46% 50%;
+  animation:breath 9s ease-in-out infinite}
+.logo .cell::after{content:"";position:absolute;inset:12px;border-radius:50%;
+  border:1.5px solid rgba(14,31,22,.55)}
+.logo b{color:var(--spore);font-size:16px;letter-spacing:.18em;font-weight:600;display:block}
+.logo small{display:block;font-size:12px;letter-spacing:.18em;color:var(--dim)}
+.spore-btn{width:42px;height:42px;border-radius:50% 46% 54% 48%/48% 54% 46% 52%;
+  background:linear-gradient(140deg,var(--spore),var(--vein));
+  box-shadow:0 8px 20px rgba(94,230,168,.28);display:flex;flex-direction:column;gap:4.5px;
+  align-items:center;justify-content:center}
+.spore-btn i{width:16px;height:2.2px;border-radius:99px;background:var(--night)}
+
+.hero{margin-top:28px}
+.tagline{display:inline-flex;align-items:center;gap:9px;color:var(--vein);
+  font-size:12px;letter-spacing:.22em;font-weight:500}
+.tagline::before{content:"";width:26px;height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(94,230,168,0),var(--vein))}
+.hero h1{font-size:38px;line-height:1.32;margin-top:14px}
+.hero h1 em{font-style:normal;color:var(--vein);position:relative}
+.hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:4px;height:12px;
+  background:rgba(94,230,168,.14);border-radius:50%;z-index:-1}
+.hero .lede{margin-top:12px;font-size:14.5px}
+.hero .cta{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;text-align:center;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.04em;
+  padding:13px 8px;border-radius:24px 28px 26px 22px;transition:transform .35s}
+.btn.primary{color:var(--night);background-color:var(--vein);
+  background-image:linear-gradient(140deg,var(--spore),var(--vein));
+  box-shadow:0 12px 26px rgba(94,230,168,.28)}
+.btn.ghost{color:var(--spore);border:1.5px solid rgba(94,230,168,.4)}
+.btn:active{transform:scale(.98)}
+
+.culture{position:relative;height:300px;margin-top:26px}
+.blob{position:absolute;inset:0 4px 14px 4px;
+  background:
+    radial-gradient(200px 180px at 70% 22%, rgba(167,243,208,.30), rgba(167,243,208,0) 66%),
+    radial-gradient(240px 210px at 28% 76%, rgba(52,211,153,.34), rgba(52,211,153,0) 70%),
+    linear-gradient(150deg,rgba(94,230,168,.32),rgba(14,31,22,.2));
+  border:1.5px solid rgba(94,230,168,.34);
+  box-shadow:inset 0 0 44px rgba(94,230,168,.18),0 22px 48px rgba(0,0,0,.4);
+  animation:morph 11s ease-in-out infinite}
+.cell{position:absolute;border-radius:50%;border:1.5px solid rgba(167,243,208,.5)}
+.cell::after{content:"";position:absolute;inset:26%;border-radius:50%;
+  background:radial-gradient(circle at 36% 32%, var(--spore), var(--leaf2) 72%);
+  animation:breath 8s ease-in-out infinite}
+.cell.c1{width:84px;height:84px;left:10%;top:14%}
+.cell.c2{width:56px;height:56px;right:12%;top:36%}
+.cell.c2::after{animation-delay:1.4s}
+.cell.c3{width:42px;height:42px;left:30%;bottom:14%;border-color:rgba(94,230,168,.6)}
+.cell.c3::after{animation-delay:2.4s}
+.mycelium{position:absolute;inset:0;width:100%;height:100%}
+.mycelium path{fill:none;stroke:var(--vein);stroke-width:1.5;stroke-linecap:round;
+  stroke-dasharray:260;stroke-dashoffset:260;animation:grow 9s ease-out forwards;opacity:.8}
+.mycelium path.p2{animation-delay:1.6s;stroke:var(--spore);stroke-width:1.1;opacity:.6}
+.spore{position:absolute;width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #fff, var(--spore));
+  box-shadow:0 0 10px rgba(167,243,208,.9);animation:float 13s ease-in-out infinite}
+.spore.s2{width:4px;height:4px;right:18%;top:12%;animation-delay:2.4s;animation-duration:16s}
+.spore.s3{width:8px;height:8px;left:46%;bottom:8%;animation-delay:5s;opacity:.85}
+.culture .label{position:absolute;left:18px;bottom:0;font-size:12px;color:var(--dim);letter-spacing:.18em}
+
+.strip{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.strip .r{padding:16px 20px;color:var(--spore);
+  background:linear-gradient(160deg,rgba(94,230,168,.12),rgba(94,230,168,.04));
+  border:1px solid rgba(94,230,168,.22)}
+.strip .r:nth-child(1){border-radius:26px 34px 24px 36px/36px 24px 34px 26px}
+.strip .r:nth-child(2){border-radius:36px 24px 34px 26px/24px 36px 26px 34px}
+.strip .r:nth-child(3){border-radius:30px 26px 36px 24px/26px 34px 24px 36px}
+.strip .r:nth-child(4){border-radius:24px 36px 26px 34px/34px 26px 36px 24px}
+.strip .r i{font-style:normal;display:block;font-size:12px;letter-spacing:.18em;color:var(--dim)}
+.strip .r b{display:block;font-size:22px;font-weight:500;margin-top:6px;color:var(--vein)}
+
+.sec{margin-top:56px}
+.sec-head .tagline{margin-bottom:10px}
+.sec-head h2{font-size:26px}
+.sec-head p{margin-top:8px;font-size:14px;opacity:.9}
+.organs{display:grid;grid-template-columns:1fr;gap:18px;margin-top:24px}
+.organ{padding:24px 22px 26px;background:linear-gradient(165deg,rgba(94,230,168,.10),rgba(14,31,22,.30));
+  border:1px solid rgba(94,230,168,.20);box-shadow:0 16px 36px rgba(0,0,0,.32)}
+.organ.o1{border-radius:36px 48px 34px 52px/48px 34px 50px 32px}
+.organ.o2{border-radius:50px 36px 46px 32px/36px 48px 32px 44px}
+.organ.o3{border-radius:36px 46px 52px 34px/46px 32px 48px 36px}
+.organ .glyph{width:46px;height:46px;margin-bottom:14px;
+  background:radial-gradient(circle at 40% 34%, rgba(167,243,208,.9), rgba(94,230,168,.5) 60%, rgba(94,230,168,0) 76%);
+  animation:breath 8s ease-in-out infinite}
+.organ.o1 .glyph{border-radius:54% 46% 50% 50%/48% 56% 44% 52%}
+.organ.o2 .glyph{border-radius:48% 52% 58% 42%/56% 46% 54% 44%;animation-delay:1s}
+.organ.o3 .glyph{border-radius:56% 44% 46% 54%/50% 58% 42% 50%;animation-delay:2s}
+.organ h3{font-size:18px}
+.organ p{font-size:13.5px;margin-top:8px;color:var(--dim)}
+.organ .k{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.16em;
+  color:var(--vein);border-bottom:1px dashed rgba(94,230,168,.4);padding-bottom:3px}
+
+.monitor{margin-top:56px}
+.wavecard{position:relative;padding:26px 22px 22px;
+  background:linear-gradient(160deg,rgba(94,230,168,.12),rgba(14,31,22,.25));
+  border-radius:54px 68px 60px 74px/68px 54px 74px 60px;
+  border:1px solid rgba(94,230,168,.22);box-shadow:0 20px 44px rgba(0,0,0,.36)}
+.wavecard .cap{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);letter-spacing:.14em}
+.wavecard .cap b{color:var(--vein);font-size:13px}
+.pulse{width:100%;height:76px;display:block;margin-top:14px}
+.pulse path{fill:none;stroke:var(--vein);stroke-width:2.2;stroke-linecap:round;
+  stroke-dasharray:6 10;animation:flow 7s linear infinite}
+.pulse path.soft{stroke:var(--spore);stroke-width:1.4;opacity:.55;animation-duration:11s}
+.vitals{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.vitals .v i{font-style:normal;display:block;font-size:12px;letter-spacing:.16em;color:var(--dim)}
+.vitals .v b{font-family:"JetBrains Mono",monospace;font-size:25px;font-weight:500;color:var(--spore)}
+.vitals .v b u{text-decoration:none;font-size:12px;color:var(--vein)}
+.vitals .v span{font-size:12px;color:var(--dim)}
+.vitals .v .up{color:var(--leaf2)}
+.monitor .txt{margin-top:26px}
+.monitor .txt h2{font-size:25px}
+.monitor .txt p{margin-top:10px;font-size:14px;opacity:.9}
+.monitor .txt ul{list-style:none;margin-top:12px}
+.monitor .txt li{position:relative;padding:7px 0 7px 30px;color:var(--dim);font-size:13.5px}
+.monitor .txt li::before{content:"";position:absolute;left:2px;top:13px;width:13px;height:13px;
+  border-radius:52% 48% 55% 45%/50% 54% 46% 50%;
+  background:radial-gradient(circle at 36% 32%,var(--spore),var(--vein) 70%)}
+
+.map{margin-top:56px;position:relative;padding:40px 16px 24px;overflow:hidden;
+  background:
+    radial-gradient(380px 200px at 50% 116%, rgba(52,211,153,.20), rgba(52,211,153,0) 72%),
+    linear-gradient(180deg,rgba(94,230,168,.06),rgba(14,31,22,.2));
+  border-radius:90px 110px 100px 120px/110px 90px 120px 100px;
+  border:1px solid rgba(94,230,168,.18)}
+.map h2{font-size:22px;text-align:center}
+.map .net{display:block;width:100%;margin:18px auto 0}
+.map .net path{fill:none;stroke:var(--vein);stroke-width:1.6;stroke-linecap:round;
+  stroke-dasharray:520;stroke-dashoffset:520;animation:grow2 12s ease-out forwards}
+.map .net path.s{stroke:var(--spore);stroke-width:1.1;opacity:.6;animation-delay:2.2s}
+.map .net path.t{stroke:var(--leaf2);opacity:.5;animation-delay:4.4s}
+.map .net circle{fill:var(--spore)}
+.map .net circle.big{fill:var(--vein)}
+.map figcaption{text-align:center;font-size:12px;color:var(--dim);letter-spacing:.16em;margin-top:12px}
+
+.cta-band{margin-top:60px;text-align:center;padding:44px 24px 48px;
+  background:linear-gradient(150deg,rgba(94,230,168,.16),rgba(167,243,208,.06) 55%,rgba(94,230,168,.12));
+  border-radius:130px 90px 110px 96px/96px 120px 90px 130px;
+  border:1px solid rgba(94,230,168,.24);animation:morph 14s ease-in-out infinite}
+.cta-band h2{font-size:25px}
+.cta-band p{margin-top:10px;font-size:13.5px;opacity:.9}
+.cta-band .btn{margin-top:22px;max-width:260px;margin-left:auto;margin-right:auto;display:block}
+
+footer{margin-top:52px;padding:22px 0 34px;border-top:1px solid rgba(94,230,168,.14);
+  text-align:center}
+footer .mono{font-size:12px;color:var(--dim);letter-spacing:.12em;display:block}
+footer nav{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:12px}
+footer nav a{color:var(--dim);text-decoration:none;font-size:13px;padding:10px 4px;display:inline-block}
+
+@keyframes breath{
+  0%,100%{transform:scale(1);opacity:.95}
+  50%{transform:scale(1.06);opacity:1}
+}
+@keyframes morph{
+  0%,100%{border-radius:53% 47% 44% 56%/49% 55% 45% 51%}
+  33%{border-radius:46% 54% 57% 43%/55% 46% 54% 45%}
+  66%{border-radius:56% 44% 48% 52%/45% 56% 44% 55%}
+}
+@keyframes grow{to{stroke-dashoffset:0}}
+@keyframes grow2{to{stroke-dashoffset:0}}
+@keyframes flow{to{stroke-dashoffset:-320}}
+@keyframes float{
+  0%,100%{transform:translate(0,0)}
+  30%{transform:translate(12px,-18px)}
+  65%{transform:translate(-8px,-30px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .mycelium path,.map .net path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header>
+    <a class="logo" href="#">
+      <span class="cell"></span>
+      <span><b>MYCELIA</b><small class="mono">菌络 · 生物计算</small></span>
+    </a>
+    <span class="spore-btn" role="button" aria-label="菜单"><i></i><i></i><i></i></span>
+  </header>
+
+  <section class="hero">
+    <span class="tagline mono">SPORE-LOG · 培养基 NO.7 · DAY 034</span>
+    <h1>让算法，<br>先学会<em>呼吸</em>。</h1>
+    <p class="lede">菌络 MYCELIA 用噪声场与生长模拟构建界面与模型：组织在 11 秒的呼吸周期里轻轻搏动——它不是被绘制的，是被培养出来的。</p>
+    <div class="cta">
+      <a class="btn primary" href="#cta">申请培养舱资格</a>
+      <a class="btn ghost" href="#monitor">实时观测</a>
+    </div>
+    <div class="culture" aria-hidden="true">
+      <div class="blob"></div>
+      <svg class="mycelium" viewBox="0 0 390 300" fill="none">
+        <path pathLength="260" d="M60 56 C110 74 122 130 108 182 C98 222 122 252 162 268 C198 282 210 288 214 296"/>
+        <path class="p2" pathLength="260" d="M330 74 C292 104 286 148 296 190 C304 224 284 252 246 262 C218 270 206 280 202 296"/>
+      </svg>
+      <span class="cell c1"></span><span class="cell c2"></span><span class="cell c3"></span>
+      <span class="spore" style="left:16%;top:8%"></span>
+      <span class="spore s2"></span>
+      <span class="spore s3"></span>
+      <span class="label mono">SAMPLE 07 · ALIVE</span>
+    </div>
+  </section>
+
+  <section class="strip mono">
+    <div class="r"><i>BREATH CYCLE</i><b>11.2s</b></div>
+    <div class="r"><i>HYPHAE NODES</i><b>128</b></div>
+    <div class="r"><i>SPORE DENSITY</i><b>0.42</b></div>
+    <div class="r"><i>MEDIA TEMP</i><b>36.6°C</b></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="tagline mono">ORGANISM × 03</span>
+      <h2>三枚器官，各司其职</h2>
+      <p>平台像一株菌丝体：感知、计算、生长彼此连通。</p>
+    </div>
+    <div class="organs">
+      <article class="organ o1">
+        <span class="glyph"></span>
+        <h3>感知表皮</h3>
+        <p>可穿戴传感器把心率、皮温与 HRV 连成连续信号表皮，异常波动像触碰含羞草一样立刻收拢成提醒。</p>
+        <span class="k mono">SENSOR SKIN</span>
+      </article>
+      <article class="organ o2">
+        <span class="glyph"></span>
+        <h3>菌络推理核</h3>
+        <p>生长模拟驱动的推理引擎：任务密集处脉络变粗，空闲处自然收缩休眠，功耗随生命周期波动。</p>
+        <span class="k mono">INFERENCE CORE</span>
+      </article>
+      <article class="organ o3">
+        <span class="glyph"></span>
+        <h3>孢子生成器</h3>
+        <p>把你的数据培养成生成式视觉：每份报告都是独一无二的 blob，像培养皿里不可复制的菌落。</p>
+        <span class="k mono">SPORE GEN</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="monitor" id="monitor">
+    <div class="wavecard">
+      <div class="cap mono"><span>LIVE · 静息连续监测</span><b>SYNC 4s</b></div>
+      <svg class="pulse" viewBox="0 0 340 76" preserveAspectRatio="none" aria-hidden="true">
+        <path class="soft" d="M0 46 C26 34 38 56 62 48 C86 40 98 24 122 36 C146 48 158 60 182 50 C206 40 218 28 242 38 C266 48 278 58 302 46 C318 38 330 44 340 40"/>
+        <path d="M0 36 C18 28 28 16 48 28 C68 40 76 54 96 44 C116 34 126 20 146 32 C166 44 174 56 194 46 C214 36 224 24 244 34 C264 44 274 56 294 46 C314 36 330 32 340 38"/>
+      </svg>
+      <div class="vitals">
+        <div class="v"><i>心率 HEART</i><b>62<u> bpm</u></b><span class="up">▼ 较上周 -3</span></div>
+        <div class="v"><i>血氧 SPO₂</i><b>98<u> %</u></b><span>昼夜波动平稳</span></div>
+        <div class="v"><i>HRV 变异性</i><b>71<u> ms</u></b><span class="up">▲ 恢复良好</span></div>
+        <div class="v"><i>皮温 SKIN</i><b>33.4<u> °C</u></b><span>末梢循环正常</span></div>
+      </div>
+    </div>
+    <div class="txt">
+      <h2>健康是一段连续的生命信号。</h2>
+      <p>菌络把离散的体检指标培养成连续曲线：呼吸式的节律、会生长的提醒。当身体发出信号，界面像组织一样先于你察觉。</p>
+      <ul>
+        <li>静息心率连续 28 天缓降，恢复速度提升 18%</li>
+        <li>HRV 骤降时推送呼吸训练，而非冷冰冰的警告</li>
+        <li>每周生成一枚「菌落周报」，形态由当周数据培养</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="map">
+    <h2>菌络图谱：128 个节点的生长记录</h2>
+    <figure>
+      <svg class="net" viewBox="0 0 340 150" fill="none" aria-hidden="true">
+        <path d="M24 122 C84 100 100 58 160 52 C210 47 234 74 278 67 C300 63 310 44 322 38"/>
+        <path class="s" d="M56 34 C100 47 120 30 160 52 M120 114 C150 104 165 124 200 114 C230 105 250 84 278 67 M56 122 C86 128 110 122 120 114"/>
+        <path class="t" d="M160 52 C170 80 190 90 200 114 M278 67 C288 96 260 106 240 112"/>
+        <circle class="big" cx="160" cy="52" r="5"/>
+        <circle class="big" cx="278" cy="67" r="4.4"/>
+        <circle cx="24" cy="122" r="3.6"/><circle cx="120" cy="114" r="3"/>
+        <circle cx="200" cy="114" r="3.6"/><circle cx="56" cy="34" r="3"/>
+      </svg>
+      <figcaption class="mono">GROWTH LOG · 每 4 秒回放蔓延</figcaption>
+    </figure>
+  </section>
+
+  <section class="cta-band" id="cta">
+    <h2>把你的产品，种进培养舱</h2>
+    <p>首批资格每季度开放 40 席，带上数据，让它学会呼吸。</p>
+    <a class="btn primary" href="#">申请培养舱资格</a>
+  </section>
+
+  <footer>
+    <span class="mono">© 2026 MYCELIA BIOTECH · 演示页面，数据虚构</span>
+    <nav>
+      <a href="#">培养能力</a>
+      <a href="#monitor">监测台</a>
+      <a href="#">研究者协议</a>
+    </nav>
+  </footer>
+
+</div>
+</body>
+</html>

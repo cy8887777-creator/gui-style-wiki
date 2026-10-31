@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN FLOW · 口袋流场 / GENERATIVE ART 演示</title>
+<style>
+/* ===== 生成艺术 · 390 移动 =====
+   colors：#101423 底 · #4FD1C5 主 · #F687B3 对撞 · #F2B705 点缀
+   fp：辉光=阴影 · 渐变=参数生成 · seed 签名必需
+   donts：无手绘痕迹 / 无无意义随机（等差时长·负延迟）/ 无重复同一帧 */
+:root{--bg:#101423;--teal:#4FD1C5;--pink:#F687B3;--gold:#F2B705}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--teal);
+  font-family:"JetBrains Mono","Noto Sans SC",monospace;
+  font-size:13px;line-height:1.7}
+::selection{background:var(--teal);color:var(--bg)}
+a{color:var(--teal);text-decoration:none}
+a:hover{color:var(--pink)}
+.dim{opacity:.65}
+
+/* HERO 场景 390 宽专属流场 */
+.hero{position:relative;height:74vh;min-height:460px;overflow:hidden}
+.stage{position:absolute;inset:0}
+.stage svg{width:100%;height:100%;display:block}
+.line{fill:none;stroke:var(--teal);stroke-width:1.1;opacity:.42;
+  stroke-dasharray:3 14;animation:flow var(--ld,3s) linear infinite}
+.line.mix{stroke:url(#mgl)}
+@keyframes flow{to{stroke-dashoffset:-170}}
+.pt{fill:var(--teal);opacity:0;r:var(--sz,2px);
+  animation-duration:var(--d);animation-timing-function:linear;
+  animation-delay:var(--dl);animation-iteration-count:infinite;animation-fill-mode:both}
+.ct{filter:drop-shadow(0 0 5px rgba(79,209,197,.85))}
+.cp{fill:var(--pink);filter:drop-shadow(0 0 5px rgba(246,135,179,.85))}
+.cy{fill:var(--gold);filter:drop-shadow(0 0 5px rgba(242,183,5,.8))}
+.c1{animation-name:k1}.c2{animation-name:k2}.c3{animation-name:k3}
+.c4{animation-name:k4}.c5{animation-name:k5}
+@keyframes k1{0%{transform:translate(-16px,690px);opacity:0}
+  12%,88%{opacity:.95}
+  26%{transform:translate(70px,600px)}50%{transform:translate(160px,520px)}
+  74%{transform:translate(250px,420px)}
+  100%{transform:translate(330px,330px);opacity:0}}
+@keyframes k2{0%{transform:translate(30px,710px);opacity:0}
+  12%,88%{opacity:.95}
+  26%{transform:translate(110px,630px)}50%{transform:translate(200px,550px)}
+  74%{transform:translate(290px,460px)}
+  100%{transform:translate(370px,380px);opacity:0}}
+@keyframes k3{0%{transform:translate(90px,720px);opacity:0}
+  12%,88%{opacity:.95}
+  26%{transform:translate(160px,640px)}50%{transform:translate(250px,560px)}
+  74%{transform:translate(330px,480px)}
+  100%{transform:translate(400px,395px);opacity:0}}
+@keyframes k4{0%{transform:translate(170px,720px);opacity:0}
+  12%,88%{opacity:.95}
+  26%{transform:translate(230px,645px)}50%{transform:translate(300px,570px)}
+  74%{transform:translate(360px,495px)}
+  100%{transform:translate(410px,420px);opacity:0}}
+@keyframes k5{0%{transform:translate(260px,720px);opacity:0}
+  12%,88%{opacity:.95}
+  26%{transform:translate(310px,650px)}50%{transform:translate(355px,585px)}
+  74%{transform:translate(400px,520px)}
+  100%{transform:translate(440px,450px);opacity:0}}
+
+/* 控制 */
+#pause:checked ~ .hero .stage *{animation-play-state:paused}
+.stage{--spd:1}
+#s05:checked ~ .hero .stage{--spd:1.9}
+#s20:checked ~ .hero .stage{--spd:.5}
+.stage .line,.stage .pt{animation-duration:calc(var(--d,var(--ld,3s)) * var(--spd))}
+.i{position:absolute;opacity:0;pointer-events:none}
+
+/* 导航 */
+.nav{position:absolute;top:0;left:0;right:0;z-index:8;
+  display:flex;align-items:center;gap:12px;padding:14px 16px}
+.brand{font-size:14px;letter-spacing:2.5px}
+.brand span{color:var(--pink)}
+.brandsub{font-size:10px;opacity:.78;letter-spacing:1px}
+.cta{margin-left:auto;background:var(--teal);color:var(--bg);
+  padding:5px 13px;border-radius:4px;font-size:11.5px}
+.cta:hover{background:var(--pink);color:var(--bg)}
+
+/* 控制条：暂停 + 流速 */
+.ctrl{position:absolute;left:0;right:0;bottom:0;z-index:8;
+  display:flex;gap:8px;align-items:center;padding:10px 14px;
+  background:rgba(16,20,35,.72)}
+.ctrl .lbl{font-size:11px;opacity:.7;flex:none}
+.ctrl label{
+  font-size:11px;text-align:center;flex:1;padding:4px 0;cursor:pointer;
+  border:1px solid rgba(79,209,197,.4);border-radius:4px;color:var(--teal)
+}
+.ctrl label:hover{border-color:var(--pink);color:var(--pink)}
+#s05:checked ~ .hero .ctrl label[for=s05],
+#s10:checked ~ .hero .ctrl label[for=s10],
+#s20:checked ~ .hero .ctrl label[for=s20]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.pause{flex:none;font-size:11px;padding:4px 10px;cursor:pointer;color:var(--pink);
+  border:1px solid rgba(246,135,179,.5);border-radius:4px}
+.pause:hover{background:rgba(246,135,179,.14)}
+
+/* seed 签名（左下） */
+.sig{position:absolute;left:14px;bottom:56px;z-index:6;
+  font-size:10px;letter-spacing:1px;line-height:1.85;color:var(--teal);opacity:.88;
+  text-transform:uppercase}
+.sig b{color:var(--gold);font-weight:normal}
+.sig .pnk{color:var(--pink)}
+
+main{padding:26px 16px 46px}
+h2{font-size:13.5px;font-weight:normal;letter-spacing:2px;margin:34px 0 4px;text-transform:uppercase}
+h2 em{font-style:normal;color:var(--pink)}
+.lead{opacity:.7;font-size:12px;margin-bottom:16px}
+.card{border:1px solid rgba(79,209,197,.3);border-radius:8px;overflow:hidden;
+  background:rgba(79,209,197,.04);cursor:pointer;margin-bottom:14px}
+.card:hover{border-color:var(--pink);background:rgba(246,135,179,.06)}
+.card svg{width:100%;height:130px;display:block}
+.card .meta{padding:10px 12px 12px;font-size:11.5px}
+.card .meta b{font-weight:normal;color:var(--gold);letter-spacing:1px}
+.card .meta .use{opacity:.72;display:block;margin-top:2px}
+.card .meta .lnk{display:inline-block;margin-top:6px;color:var(--teal);border-bottom:1px solid rgba(79,209,197,.5)}
+.card:hover .lnk{color:var(--pink);border-color:var(--pink)}
+
+/* 迷你频谱 */
+.eq{height:110px;display:flex;align-items:flex-end;gap:4px;
+  border:1px solid rgba(79,209,197,.25);border-radius:8px;
+  background:rgba(16,20,35,.6);padding:12px 12px;margin-bottom:14px}
+.bar{flex:1;background:var(--teal);border-radius:2px 2px 0 0;height:14%;
+  animation:eq var(--e,1.5s) ease-in-out var(--dl) infinite alternate;
+  filter:drop-shadow(0 0 3px rgba(79,209,197,.5))}
+.bar.pk{background:var(--pink);filter:drop-shadow(0 0 3px rgba(246,135,179,.5))}
+.bar.gd{background:var(--gold);filter:drop-shadow(0 0 3px rgba(242,183,5,.5))}
+@keyframes eq{to{height:var(--h,70%)}}
+.mcopy p{opacity:.78;font-size:12px;margin-bottom:10px}
+.file{border:1px dashed rgba(242,183,5,.55);color:var(--gold);border-radius:4px;
+  padding:5px 12px;display:inline-block;cursor:pointer;font-size:11.5px}
+.file:hover{background:rgba(242,183,5,.1)}
+.bpm{color:var(--gold);font-size:10.5px;margin-top:8px;display:block}
+footer{border-top:1px solid rgba(79,209,197,.25);padding:16px;font-size:10.5px;opacity:.75}
+footer .r{display:block;margin-top:4px;color:var(--gold)}
+</style>
+</head>
+<body>
+<input class="i" type="checkbox" id="pause">
+<input class="i" type="radio" name="spd" id="s05">
+<input class="i" type="radio" name="spd" id="s10" checked>
+<input class="i" type="radio" name="spd" id="s20">
+
+<section class="hero">
+  <div class="stage">
+    <svg viewBox="0 0 390 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="mgl" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#4FD1C5"/><stop offset="1" stop-color="#F687B3"/>
+        </linearGradient>
+      </defs>
+      <path class="line" style="--ld:2.8s" d="M-10 690 C 60 600 90 540 150 500 S 250 400 300 330 S 370 210 400 140"/>
+      <path class="line mix" style="--ld:3.4s" d="M-10 710 C 90 660 130 600 200 550 S 300 440 360 370 S 410 300 430 260"/>
+      <path class="line" style="--ld:3.1s" d="M40 710 C 90 620 140 590 190 530 S 260 420 300 350"/>
+      <path class="line" style="--ld:2.6s" d="M120 710 C 170 640 220 610 270 540 S 340 440 390 380"/>
+      <path class="line mix" style="--ld:3.7s" d="M210 710 C 250 650 300 610 340 540 S 390 450 420 410"/>
+      <path class="line" style="--ld:2.9s" d="M290 710 C 320 660 360 620 400 560"/>
+      <path class="line" style="--ld:3.3s" d="M-10 640 C 40 560 80 500 140 440 S 240 330 290 260"/>
+      <circle class="pt ct c1" style="--d:16s;--dl:-2s;--sz:2.2px"/>
+      <circle class="pt ct c1" style="--d:17.6s;--dl:-6s;--sz:1.5px"/>
+      <circle class="pt cp c1" style="--d:19.2s;--dl:-10s;--sz:2px"/>
+      <circle class="pt ct c1" style="--d:20.8s;--dl:-3s;--sz:2.5px"/>
+      <circle class="pt cy c1" style="--d:22.4s;--dl:-14s;--sz:1.8px"/>
+      <circle class="pt ct c1" style="--d:24s;--dl:-17s;--sz:1.4px"/>
+      <circle class="pt ct c1" style="--d:25.6s;--dl:-8s;--sz:2.3px"/>
+      <circle class="pt cp c1" style="--d:27.2s;--dl:-21s;--sz:1.9px"/>
+      <circle class="pt ct c1" style="--d:28.8s;--dl:-12s;--sz:2.6px"/>
+      <circle class="pt ct c2" style="--d:16.8s;--dl:-4s;--sz:1.9px"/>
+      <circle class="pt ct c2" style="--d:18.4s;--dl:-11s;--sz:2.4px"/>
+      <circle class="pt cp c2" style="--d:20s;--dl:-5s;--sz:1.6px"/>
+      <circle class="pt ct c2" style="--d:21.6s;--dl:-15s;--sz:2.7px"/>
+      <circle class="pt cy c2" style="--d:23.2s;--dl:-9s;--sz:1.5px"/>
+      <circle class="pt ct c2" style="--d:24.8s;--dl:-19s;--sz:2.1px"/>
+      <circle class="pt ct c2" style="--d:26.4s;--dl:-2s;--sz:1.7px"/>
+      <circle class="pt cp c2" style="--d:28s;--dl:-13s;--sz:2.3px"/>
+      <circle class="pt ct c3" style="--d:17.2s;--dl:-7s;--sz:2.4px"/>
+      <circle class="pt ct c3" style="--d:18.8s;--dl:-16s;--sz:1.6px"/>
+      <circle class="pt ct c3" style="--d:20.4s;--dl:-1s;--sz:2.1px"/>
+      <circle class="pt cy c3" style="--d:22s;--dl:-18s;--sz:2.8px"/>
+      <circle class="pt ct c3" style="--d:23.6s;--dl:-8s;--sz:1.5px"/>
+      <circle class="pt ct c3" style="--d:25.2s;--dl:-22s;--sz:2px"/>
+      <circle class="pt cp c3" style="--d:26.8s;--dl:-5s;--sz:1.8px"/>
+      <circle class="pt ct c3" style="--d:28.4s;--dl:-14s;--sz:2.5px"/>
+      <circle class="pt ct c4" style="--d:16.4s;--dl:-3s;--sz:1.8px"/>
+      <circle class="pt ct c4" style="--d:18s;--dl:-12s;--sz:2.6px"/>
+      <circle class="pt cp c4" style="--d:19.6s;--dl:-6s;--sz:1.5px"/>
+      <circle class="pt ct c4" style="--d:21.2s;--dl:-16s;--sz:2.2px"/>
+      <circle class="pt cy c4" style="--d:22.8s;--dl:-9s;--sz:1.7px"/>
+      <circle class="pt ct c4" style="--d:24.4s;--dl:-20s;--sz:2.4px"/>
+      <circle class="pt cp c4" style="--d:26s;--dl:-2s;--sz:1.9px"/>
+      <circle class="pt ct c4" style="--d:27.6s;--dl:-11s;--sz:2.1px"/>
+      <circle class="pt ct c5" style="--d:17s;--dl:-6s;--sz:2.2px"/>
+      <circle class="pt cp c5" style="--d:18.6s;--dl:-13s;--sz:1.6px"/>
+      <circle class="pt ct c5" style="--d:20.2s;--dl:-4s;--sz:2.7px"/>
+      <circle class="pt cy c5" style="--d:21.8s;--dl:-17s;--sz:1.5px"/>
+      <circle class="pt ct c5" style="--d:23.4s;--dl:-10s;--sz:2px"/>
+      <circle class="pt cp c5" style="--d:25s;--dl:-23s;--sz:1.8px"/>
+      <circle class="pt ct c5" style="--d:26.6s;--dl:-7s;--sz:2.3px"/>
+    </svg>
+  </div>
+
+  <nav class="nav">
+    <span class="brand">LUMEN<span>·</span>FLOW</span>
+    <span class="brandsub">V2.3</span>
+    <a class="cta" href="#music">预约演示</a>
+  </nav>
+
+  <div class="sig">
+    SEED <b>0x3F8A2C</b> · V2.3<br>
+    PERLIN · FLOW 0.62 · TURB 1.40<br>
+    PARTICLES <span class="pnk">40</span> · STREAMS <span class="pnk">7</span> · <b>60FPS</b>
+  </div>
+
+  <div class="ctrl">
+    <span class="lbl">流速</span>
+    <label for="s05">0.5×</label><label for="s10">1×</label><label for="s20">2×</label>
+    <label class="pause" for="pause">‖ 暂停</label>
+  </div>
+</section>
+
+<main>
+  <h2>同源变体 <em>·</em> 换 seed 即新构图</h2>
+  <p class="lead">同一套规则，不同种子：色彩与路径随参数插值。</p>
+
+  <figure class="card">
+    <svg viewBox="0 0 300 150">
+      <path d="M-10 140 C 60 110 90 70 150 62 S 260 40 310 10" fill="none" stroke="#4FD1C5" stroke-width="1.4" stroke-dasharray="3 9" opacity=".7"/>
+      <path d="M-10 120 C 70 96 130 90 190 66 S 270 44 310 26" fill="none" stroke="#F687B3" stroke-width="1.2" stroke-dasharray="3 9" opacity=".7"/>
+      <circle cx="52" cy="118" r="3" fill="#4FD1C5"/><circle cx="108" cy="92" r="2" fill="#4FD1C5"/>
+      <circle cx="166" cy="64" r="3.4" fill="#4FD1C5"/><circle cx="224" cy="47" r="2" fill="#F2B705"/>
+      <circle cx="262" cy="34" r="2.6" fill="#F687B3"/>
+    </svg>
+    <figcaption class="meta"><b>SEED 0x51B7E9 · 蜿蜒</b><span class="use">低湍流 · 发布会开场背景</span>
+      <span class="lnk">套用此 seed →</span></figcaption>
+  </figure>
+
+  <figure class="card">
+    <svg viewBox="0 0 300 150">
+      <path d="M150 150 C 150 110 120 104 112 78 C 104 52 132 34 158 40 C 184 46 190 74 172 88 C 154 102 138 88 144 70" fill="none" stroke="#4FD1C5" stroke-width="1.4" stroke-dasharray="3 9" opacity=".7"/>
+      <circle cx="150" cy="128" r="2.6" fill="#4FD1C5"/><circle cx="121" cy="88" r="2" fill="#F687B3"/>
+      <circle cx="141" cy="70" r="2.8" fill="#F2B705"/><circle cx="176" cy="80" r="1.8" fill="#4FD1C5"/>
+    </svg>
+    <figcaption class="meta"><b>SEED 0x77B004 · 螺旋</b><span class="use">中湍流 · 品牌动态底纹</span>
+      <span class="lnk">套用此 seed →</span></figcaption>
+  </figure>
+
+  <h2 id="music">接入音频 <em>·</em> 粒子随 BPM 起伏</h2>
+  <p class="lead">低频驱动流场强度，中频驱动粒子密度，高频点亮采样黄。</p>
+  <div class="eq" aria-hidden="true">
+    <span class="bar" style="--h:34%;--dl:0s;--e:1.4s"></span>
+    <span class="bar" style="--h:66%;--dl:.1s;--e:1.2s"></span>
+    <span class="bar pk" style="--h:88%;--dl:.05s;--e:1.1s"></span>
+    <span class="bar" style="--h:58%;--dl:.3s;--e:1.5s"></span>
+    <span class="bar" style="--h:74%;--dl:.16s;--e:1.3s"></span>
+    <span class="bar gd" style="--h:92%;--dl:.08s;--e:1s"></span>
+    <span class="bar" style="--h:62%;--dl:.34s;--e:1.45s"></span>
+    <span class="bar" style="--h:52%;--dl:.12s;--e:1.25s"></span>
+    <span class="bar pk" style="--h:80%;--dl:.4s;--e:1.35s"></span>
+    <span class="bar" style="--h:44%;--dl:.2s;--e:1.55s"></span>
+    <span class="bar" style="--h:70%;--dl:.02s;--e:1.15s"></span>
+    <span class="bar gd" style="--h:86%;--dl:.14s;--e:1.05s"></span>
+    <span class="bar" style="--h:38%;--dl:.28s;--e:1.5s"></span>
+    <span class="bar" style="--h:64%;--dl:.06s;--e:1.3s"></span>
+    <span class="bar pk" style="--h:78%;--dl:.32s;--e:1.4s"></span>
+    <span class="bar" style="--h:50%;--dl:.18s;--e:1.2s"></span>
+    <span class="bar gd" style="--h:90%;--dl:.38s;--e:1.1s"></span>
+    <span class="bar" style="--h:54%;--dl:.04s;--e:1.55s"></span>
+    <span class="bar" style="--h:68%;--dl:.44s;--e:1.35s"></span>
+    <span class="bar" style="--h:46%;--dl:.1s;--e:1.35s"></span>
+  </div>
+  <div class="mcopy">
+    <p>输出 mp4 / webm / GIF / Lottie，一键适配大屏与社媒竖版。</p>
+    <span class="file">♪ 选择音轨 demo-track.wav</span>
+    <span class="bpm">BPM 96 · FLOW 0.62 → 0.85（副歌段）</span>
+  </div>
+</main>
+
+<footer>
+  LUMEN FLOW © 2026 · 由规则生长，拒绝无意义随机
+  <span class="r">本帧签名 SEED 0x3F8A2C · 60FPS</span>
+</footer>
+</body>
+</html>

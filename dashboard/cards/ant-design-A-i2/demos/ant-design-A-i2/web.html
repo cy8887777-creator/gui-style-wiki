@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1440"/>
+<title>云枢 CloudHub · 订单管理控制台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#1677FF;--primary-hover:#4096FF;--primary-active:#0958D9;
+  --success:#52C41A;--warning:#FAAD14;--error:#FF4D4F;--info:#1677FF;
+  --cyan:#13C2C2;--geekblue:#2F54EB;--purple:#722ED1;--orange:#FA8C16;
+  --bg-layout:#F5F5F5;--bg-container:#FFFFFF;--bg-container-2:#FAFAFA;
+  --text:#1F1F1F;--text-2:#595959;--text-3:rgba(0,0,0,.45);--text-disabled:#BFBFBF;
+  --outline:#D9D9D9;--outline-variant:#F0F0F0;
+  --r:6px;--r-lg:8px;--r-md:4px;
+  --sh-tertiary:0 1px 2px 0 rgba(0,0,0,.05),0 1px 6px -1px rgba(0,0,0,.03),0 2px 4px 0 rgba(0,0,0,.03);
+  --sh-popup:0 6px 16px 0 rgba(0,0,0,.08),0 3px 6px -4px rgba(0,0,0,.12),0 9px 28px 8px rgba(0,0,0,.05);
+  --fast:.1s;--mid:.2s;--slow:.3s;--ease:cubic-bezier(.645,.045,.355,1);
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans',sans-serif;
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace;
+}
+html,body{background:var(--bg-layout);color:var(--text);font:14px/22px var(--font)}
+button,input{font-family:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.ic{width:16px;height:16px;flex:none}
+
+/* ---- controls ---- */
+.btn{height:32px;padding:0 15px;border:1px solid var(--outline);border-radius:var(--r);background:var(--bg-container);color:var(--text);font-size:14px;line-height:20px;transition:color var(--mid) var(--ease),border-color var(--mid) var(--ease),background var(--mid) var(--ease)}
+.btn:hover{color:var(--primary-hover);border-color:var(--primary-hover)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover);color:#fff}
+.btn.primary:active{background:var(--primary-active);border-color:var(--primary-active)}
+.ipt-wrap{position:relative;display:flex;align-items:center}
+.ipt-wrap .ic{position:absolute;left:11px;color:var(--text-disabled);pointer-events:none}
+.ipt{height:32px;width:100%;padding:4px 11px 4px 31px;border:1px solid var(--outline);border-radius:var(--r);background:var(--bg-container);color:var(--text);font-size:14px;transition:border-color var(--mid) var(--ease),box-shadow var(--mid) var(--ease)}
+.ipt::placeholder{color:var(--text-disabled)}
+.ipt:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 2px rgba(22,119,255,.1)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:var(--r-md);font-size:12px;line-height:20px;white-space:nowrap}
+.tag-blue{background:#E6F4FF;color:#0958D9}
+.tag-gold{background:#FFFBE6;color:#D48806}
+.tag-geek{background:#F0F5FF;color:var(--geekblue)}
+.tag-green{background:#F6FFED;color:#389E0D}
+.tag-red{background:#FFF2F0;color:#CF1322}
+
+/* ---- top bar ---- */
+.topbar{position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;gap:16px;padding:0 24px;background:var(--bg-container);border-bottom:1px solid var(--outline-variant)}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo-mark{width:28px;height:28px;border-radius:var(--r);background:var(--primary);color:#fff;font-size:15px;font-weight:600;display:grid;place-items:center}
+.logo-name{font-size:16px;font-weight:600;line-height:24px}
+.env-tag{height:20px;display:inline-flex;align-items:center;padding:0 7px;border-radius:var(--r-md);background:#E6F4FF;color:#0958D9;font-size:12px}
+.top-search{width:320px}
+.icon-btn{position:relative;width:32px;height:32px;border:none;background:none;border-radius:var(--r);color:var(--text-2);display:grid;place-items:center;transition:background var(--fast) var(--ease),color var(--fast) var(--ease)}
+.icon-btn:hover{background:var(--bg-container-2);color:var(--text)}
+.icon-btn .dot{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:9999px;background:var(--error);box-shadow:0 0 0 2px var(--bg-container)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.v-divider{width:1px;height:16px;background:var(--outline-variant)}
+.avatar{width:28px;height:28px;border-radius:9999px;background:#E6F4FF;color:var(--primary);font-size:12px;display:grid;place-items:center}
+.user-name{font-size:14px;color:var(--text)}
+
+/* ---- layout ---- */
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sider{width:208px;flex:none;background:var(--bg-container);border-right:1px solid var(--outline-variant);padding:12px 8px 24px}
+.menu-group{font-size:12px;color:var(--text-3);padding:16px 12px 8px}
+.menu-item{height:40px;display:flex;align-items:center;gap:10px;padding:0 12px;margin:2px 0;border:none;background:none;border-radius:var(--r);color:var(--text);font-size:14px;text-align:left;width:100%;transition:background var(--mid) var(--ease),color var(--mid) var(--ease)}
+.menu-item:hover{background:var(--bg-container-2)}
+.menu-item.active{background:#E6F4FF;color:var(--primary)}
+.menu-item .badge-n{margin-left:auto;font-size:12px;color:var(--error)}
+.content{flex:1;min-width:0;padding:24px}
+
+/* ---- page header ---- */
+.crumb{font-size:12px;color:var(--text-3)}
+.crumb b{font-weight:400;color:var(--text-2)}
+.crumb span.cur{color:var(--text)}
+.page-head{display:flex;align-items:center;justify-content:space-between;margin:8px 0 16px}
+.page-head h1{font-size:20px;font-weight:600;line-height:28px}
+.page-head .actions{display:flex;gap:8px}
+
+/* ---- alert ---- */
+.alert{display:flex;align-items:center;gap:8px;background:#E6F4FF;border-radius:var(--r-lg);padding:8px 12px;margin-bottom:16px}
+.alert .ic{color:var(--primary)}
+.alert .x{margin-left:auto;border:none;background:none;color:var(--text-3);font-size:14px;line-height:1;padding:4px}
+.alert .x:hover{color:var(--text)}
+
+/* ---- metric cards ---- */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.metric{background:var(--bg-container);border:1px solid var(--outline-variant);border-radius:var(--r-lg);box-shadow:var(--sh-tertiary);padding:24px}
+.metric-top{display:flex;align-items:flex-start;justify-content:space-between}
+.metric-label{color:var(--text-2)}
+.ico-tile{width:40px;height:40px;border-radius:var(--r);display:grid;place-items:center}
+.ico-tile .ic{width:20px;height:20px}
+.metric-value{font-size:24px;font-weight:600;line-height:32px;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.metric-delta{font-size:12px;color:var(--text-3)}
+.metric-delta b{font-weight:400}
+.metric-delta .up{color:var(--success)}
+.metric-delta .down{color:var(--error)}
+
+/* ---- cards ---- */
+.card{background:var(--bg-container);border:1px solid var(--outline-variant);border-radius:var(--r-lg);box-shadow:var(--sh-tertiary)}
+.card + .card{margin-top:16px}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--outline-variant)}
+.card-title{font-size:16px;font-weight:600;line-height:24px}
+.card-body{padding:16px 24px 24px}
+
+/* ---- tabs (underline style) ---- */
+.seg{display:flex;gap:24px;align-items:stretch;height:40px}
+.seg button{border:none;background:none;padding:0 2px;font-size:14px;color:var(--text-2);border-bottom:2px solid transparent;transition:color var(--mid) var(--ease),border-color var(--mid) var(--ease)}
+.seg button:hover{color:var(--primary-hover)}
+.seg button.active{color:var(--primary);border-bottom-color:var(--primary)}
+.seg .cnt{font-size:12px;color:var(--text-3);margin-left:4px}
+.seg button.active .cnt{color:var(--primary)}
+
+/* ---- chart ---- */
+.legend{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--text-2)}
+.legend .sw{width:12px;height:12px;border-radius:2px;background:var(--primary)}
+.legend .ln{width:16px;height:0;border-top:2px dashed var(--cyan)}
+.chart-foot{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--text-3)}
+
+/* ---- table ---- */
+.table-tools{display:flex;align-items:center;gap:16px}
+.table-tools .ipt-wrap{width:220px}
+.table{width:100%;border-collapse:collapse}
+.table th{background:var(--bg-container-2);text-align:left;font-size:14px;font-weight:600;line-height:22px;padding:16px;border-bottom:1px solid var(--outline-variant);white-space:nowrap}
+.table td{padding:16px;border-bottom:1px solid var(--outline-variant);font-size:14px;line-height:22px;white-space:nowrap}
+.table th:first-child,.table td:first-child{padding-left:24px}
+.table th:last-child,.table td:last-child{padding-right:24px}
+.table tbody tr{transition:background var(--fast) var(--ease)}
+.table tbody tr:hover{background:var(--bg-container-2)}
+.table .no{font-family:var(--mono);font-size:13px;color:var(--primary);cursor:pointer}
+.table .no:hover{color:var(--primary-hover)}
+.table .amt{font-weight:600;font-variant-numeric:tabular-nums}
+.table .link{color:var(--primary);background:none;border:none;font-size:14px;padding:0}
+.table .link:hover{color:var(--primary-hover)}
+.table .sep{color:var(--outline);margin:0 8px}
+.table .dim{color:var(--text-2)}
+.empty{padding:48px 0;text-align:center;color:var(--text-3)}
+
+/* ---- pagination ---- */
+.pager{display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
+.pager .total{font-size:14px;color:var(--text-2)}
+.pages{display:flex;align-items:center}
+.pg{min-width:28px;height:28px;padding:0 6px;margin-left:8px;border:1px solid var(--outline);border-radius:var(--r);background:var(--bg-container);color:var(--text);font-size:14px;display:inline-flex;align-items:center;justify-content:center;transition:color var(--mid) var(--ease),border-color var(--mid) var(--ease)}
+.pg:hover{color:var(--primary-hover);border-color:var(--primary-hover)}
+.pg.cur{border-color:var(--primary);color:var(--primary)}
+.pg.dis{color:var(--text-disabled);cursor:not-allowed;border-color:var(--outline)}
+.dots{margin-left:8px;color:var(--text-3)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-mark">云</div>
+    <span class="logo-name">云枢 CloudHub</span>
+    <span class="env-tag">运营后台</span>
+  </div>
+  <div class="ipt-wrap top-search">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="ipt" placeholder="搜索订单、客户或商品"/>
+  </div>
+  <div class="top-right">
+    <button class="icon-btn" title="消息通知">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="dot"></span>
+    </button>
+    <button class="icon-btn" title="帮助文档">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg>
+    </button>
+    <span class="v-divider"></span>
+    <div class="avatar">陈</div><span class="user-name">陈晓婷</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sider">
+    <nav>
+      <button class="menu-item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>总览</button>
+      <button class="menu-item active"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>订单管理<span class="badge-n">6</span></button>
+      <button class="menu-item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>商品管理</button>
+      <button class="menu-item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>库存管理</button>
+      <button class="menu-item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="14" height="11" rx="1"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="6" cy="18.5" r="1.5"/><circle cx="18" cy="18.5" r="1.5"/></svg>履约配送</button>
+      <button class="menu-item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>售后中心</button>
+      <button class="menu-item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>财务对账</button>
+      <div class="menu-group">系统</div>
+      <button class="menu-item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>数据报表</button>
+      <button class="menu-item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>系统设置</button>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <div class="crumb">首页 <b>/</b> 交易中心 <b>/</b> <span class="cur">订单管理</span></div>
+    <div class="page-head">
+      <h1>订单管理</h1>
+      <div class="actions">
+        <button class="btn">导出报表</button>
+        <button class="btn primary">新建订单</button>
+      </div>
+    </div>
+
+    <div class="alert" id="alertBar">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="8.01"/></svg>
+      今日有 2 笔对公转账订单等待财务确认，1 笔订单支付链路异常，需要人工跟进处理。
+      <button class="x" id="alertClose">✕</button>
+    </div>
+
+    <section class="metrics">
+      <div class="metric">
+        <div class="metric-top">
+          <span class="metric-label">今日订单</span>
+          <span class="ico-tile" style="background:#E6F4FF;color:var(--primary)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+        </div>
+        <div class="metric-value">3,286</div>
+        <div class="metric-delta"><b class="up">▲ 12.4%</b> 较昨日</div>
+      </div>
+      <div class="metric">
+        <div class="metric-top">
+          <span class="metric-label">支付 GMV</span>
+          <span class="ico-tile" style="background:#F6FFED;color:var(--success)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12"/><path d="M6 8h12"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M9 13l6-5"/><path d="M9 13l6 5" transform="translate(0,-1)"/></svg></span>
+        </div>
+        <div class="metric-value">¥ 2,148,392</div>
+        <div class="metric-delta"><b class="up">▲ 8.2%</b> 较昨日</div>
+      </div>
+      <div class="metric">
+        <div class="metric-top">
+          <span class="metric-label">平均履约时长</span>
+          <span class="ico-tile" style="background:#F0F5FF;color:var(--geekblue)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        </div>
+        <div class="metric-value">2.4 小时</div>
+        <div class="metric-delta"><b class="up">▼ 0.3 小时</b> 较昨日</div>
+      </div>
+      <div class="metric">
+        <div class="metric-top">
+          <span class="metric-label">异常订单</span>
+          <span class="ico-tile" style="background:#FFF2F0;color:var(--error)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg></span>
+        </div>
+        <div class="metric-value">37</div>
+        <div class="metric-delta"><b class="down">▲ 5 单</b> 较昨日，需关注</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">订单趋势</span>
+        <div style="display:flex;align-items:center;gap:24px">
+          <div class="legend"><span class="sw"></span>本期<span class="ln"></span>上一周期</div>
+          <div class="seg" id="chartSeg" style="height:32px">
+            <button class="active" data-mode="volume">订单量</button>
+            <button data-mode="gmv">支付GMV</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <svg id="chartSvg" viewBox="0 0 860 240" width="100%" height="240" role="img" aria-label="近 7 日订单趋势图"></svg>
+        <div class="chart-foot"><span id="chartUnit">单位：单</span><span>数据更新于 10-26 15:30</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">最近订单</span>
+        <div class="table-tools">
+          <div class="seg" id="orderTabs">
+            <button class="active" data-st="all">全部<span class="cnt">10</span></button>
+            <button data-st="unpaid">待支付<span class="cnt">2</span></button>
+            <button data-st="paid">已支付<span class="cnt">3</span></button>
+            <button data-st="fulfilling">履约中<span class="cnt">2</span></button>
+            <button data-st="done">已完成<span class="cnt">2</span></button>
+            <button data-st="abnormal">异常<span class="cnt">1</span></button>
+          </div>
+          <div class="ipt-wrap">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="ipt" id="orderSearch" placeholder="搜索订单号 / 客户"/>
+          </div>
+        </div>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th>订单号</th><th>客户</th><th>订单内容</th><th>实付金额</th><th>支付方式</th><th>下单时间</th><th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+      <div class="pager">
+        <span class="total">共 1,286 条订单，本页展示最近 10 条</span>
+        <div class="pages">
+          <button class="pg dis">‹</button>
+          <button class="pg cur">1</button>
+          <button class="pg">2</button>
+          <button class="pg">3</button>
+          <span class="dots">…</span>
+          <button class="pg">129</button>
+          <button class="pg">›</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ---------- 趋势图 ---------- */
+var CHART = {
+  volume: {unit:'单', max:4000, ticks:[0,1000,2000,3000,4000],
+    days:['10-20','10-21','10-22','10-23','10-24','10-25','10-26'],
+    cur:[2140,2380,1980,2560,2410,2890,3286],
+    prev:[1980,2050,2130,2210,2300,2460,2600],
+    fmt:function(v){return v.toLocaleString('zh-CN');}},
+  gmv: {unit:'万元', max:240, ticks:[0,60,120,180,240],
+    days:['10-20','10-21','10-22','10-23','10-24','10-25','10-26'],
+    cur:[148.2,162.5,139.8,171.4,166.0,198.7,214.8],
+    prev:[132.0,141.5,145.2,150.8,158.3,171.0,182.6],
+    fmt:function(v){return v.toFixed(1);}}
+};
+function renderChart(mode){
+  var c = CHART[mode], W=860, H=240, L=56, R=12, T=20, B=28;
+  var pw=W-L-R, ph=H-T-B, n=c.cur.length, slot=pw/n;
+  var s='';
+  c.ticks.forEach(function(t){
+    var y=T+(1-t/c.max)*ph;
+    s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="var(--outline-variant)"/>';
+    s+='<text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="var(--text-3)">'+(t>=1000?t.toLocaleString('zh-CN'):t)+'</text>';
+  });
+  var pts=[];
+  c.cur.forEach(function(v,i){
+    var x=L+slot*i+slot/2, h=(v/c.max)*ph, y=T+ph-h;
+    s+='<rect x="'+(x-18)+'" y="'+y+'" width="36" height="'+h+'" rx="4" fill="var(--primary)"><title>'+c.days[i]+'：'+c.fmt(v)+c.unit+'</title></rect>';
+    s+='<text x="'+x+'" y="'+(y-6)+'" text-anchor="middle" font-size="12" fill="var(--text-2)">'+c.fmt(v)+'</text>';
+    s+='<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="var(--text-2)">'+c.days[i]+'</text>';
+    pts.push(x+','+(T+ph-(c.prev[i]/c.max)*ph));
+  });
+  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="5 4"/>';
+  s+='<line x1="'+L+'" y1="'+(T+ph)+'" x2="'+(W-R)+'" y2="'+(T+ph)+'" stroke="var(--outline)"/>';
+  document.getElementById('chartSvg').innerHTML=s;
+  document.getElementById('chartUnit').textContent='单位：'+c.unit;
+}
+renderChart('volume');
+document.getElementById('chartSeg').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  this.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});
+  renderChart(b.dataset.mode);
+});
+
+/* ---------- 最近订单 ---------- */
+var TAGS={paid:['已支付','tag-blue'],unpaid:['待支付','tag-gold'],fulfilling:['履约中','tag-geek'],done:['已完成','tag-green'],abnormal:['异常','tag-red']};
+var ORDERS=[
+  {no:'CH20261026003158',cust:'杭州远眺科技',goods:'云枢企业版·年度续约 ×1',amt:'¥ 42,800.00',pay:'对公转账',time:'10-26 09:12',st:'paid'},
+  {no:'CH20261026002987',cust:'深圳云帆供应链',goods:'云枢专业版·季度订阅 ×3',amt:'¥ 12,870.00',pay:'支付宝',time:'10-26 09:47',st:'fulfilling'},
+  {no:'CH20261026002854',cust:'上海鸣涧传媒',goods:'席位扩容包（50席）×1',amt:'¥ 6,400.00',pay:'微信支付',time:'10-26 10:05',st:'paid'},
+  {no:'CH20261026002790',cust:'北京星野智能',goods:'数据大屏增值包 ×2',amt:'¥ 9,980.00',pay:'对公转账',time:'10-26 10:32',st:'unpaid'},
+  {no:'CH20261026002733',cust:'广州拾光餐饮集团',goods:'API 调用资源包（千万次）×1',amt:'¥ 3,999.00',pay:'支付宝',time:'10-26 11:18',st:'done'},
+  {no:'CH20261026002688',cust:'成都知了教育',goods:'实施服务·标准版 ×1',amt:'¥ 15,000.00',pay:'对公转账',time:'10-26 11:40',st:'abnormal'},
+  {no:'CH20261026002601',cust:'南京栖云出行',goods:'云枢专业版·年度订阅 ×1',amt:'¥ 15,800.00',pay:'微信支付',time:'10-26 13:02',st:'paid'},
+  {no:'CH20261026002577',cust:'苏州漫谷文旅',goods:'培训服务·线上专场 ×2',amt:'¥ 7,200.00',pay:'支付宝',time:'10-26 13:45',st:'unpaid'},
+  {no:'CH20261026002509',cust:'武汉江城数科',goods:'云枢企业版·席位扩容 ×4',amt:'¥ 25,600.00',pay:'对公转账',time:'10-26 14:21',st:'fulfilling'},
+  {no:'CH20261026002466',cust:'西安云梯网络',goods:'续费提醒服务包 ×1',amt:'¥ 1,299.00',pay:'微信支付',time:'10-26 15:08',st:'done'}
+];
+var curSt='all', kw='';
+function renderTable(){
+  var rows=ORDERS.filter(function(o){
+    return (curSt==='all'||o.st===curSt)&&(!kw||o.no.indexOf(kw)>-1||o.cust.indexOf(kw)>-1);
+  });
+  var html=rows.map(function(o){
+    var t=TAGS[o.st], act=o.st==='abnormal'
+      ?'<button class="link">查看详情</button><span class="sep">|</span><button class="link">去处理</button>'
+      :'<button class="link">查看详情</button>';
+    return '<tr><td><span class="no">'+o.no+'</span></td><td class="dim">'+o.cust+'</td><td>'+o.goods+'</td>'+
+      '<td class="amt">'+o.amt+'</td><td class="dim">'+o.pay+'</td><td class="dim">'+o.time+'</td>'+
+      '<td><span class="tag '+t[1]+'">'+t[0]+'</span></td><td>'+act+'</td></tr>';
+  }).join('');
+  document.getElementById('ordersBody').innerHTML=html||'<tr><td colspan="8"><div class="empty">暂无符合条件的订单</div></td></tr>';
+}
+renderTable();
+document.getElementById('orderTabs').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  this.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});
+  curSt=b.dataset.st; renderTable();
+});
+document.getElementById('orderSearch').addEventListener('input',function(){kw=this.value.trim();renderTable();});
+document.getElementById('alertClose').addEventListener('click',function(){document.getElementById('alertBar').style.display='none';});
+</script>
+</body>
+</html>

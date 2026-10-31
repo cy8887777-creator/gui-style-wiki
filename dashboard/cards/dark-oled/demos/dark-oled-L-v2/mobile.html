@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜航 NightOwl — 黑暗里只剩信号在亮 · 开发者监控</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000000;
+  --panel:#121212;
+  --panel-2:#1A1A1D;
+  --panel-3:#232327;
+  --ink:#E4E4E7;
+  --ink-2:#A1A1AA;
+  --ink-3:#6E6E76;
+  --acc:#39FF14;
+  --hair:rgba(228,228,231,.07);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,'Courier New',monospace;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(57,255,20,.28);color:#FFFFFF}
+::-webkit-scrollbar{width:0;height:0}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--sans)}
+.wrap{max-width:390px;margin:0 auto;padding:0 20px;width:100%}
+.glow{color:var(--acc);text-shadow:0 0 10px rgba(57,255,20,.55)}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);animation:rise .5s ease-out both}
+.nav-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0 12px}
+.logo{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700}
+.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px rgba(57,255,20,.85),0 0 20px rgba(57,255,20,.3);animation:breathe 3.2s ease-in-out infinite}
+.logo .en{font:600 11px var(--mono);color:var(--ink-3);letter-spacing:.14em}
+.btn{border:0;border-radius:11px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn-acc{background:var(--acc);color:#000000;box-shadow:0 0 16px rgba(57,255,20,.24)}
+.btn-acc:active{transform:translateY(1px);box-shadow:0 0 24px rgba(57,255,20,.42)}
+.btn-ghost{background:var(--panel-2);color:var(--ink);font-weight:500}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:0 0 auto;background:var(--panel);border-radius:999px;padding:7px 15px;font-size:13px;color:var(--ink-2);transition:color .15s,background .2s}
+.chips a:hover{color:var(--acc);background:var(--panel-2)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:34px 0 40px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(340px 260px at 82% 12%,rgba(57,255,20,.05),transparent 70%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--ink-2)}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px rgba(57,255,20,.8);animation:breathe 2.6s ease-in-out infinite}
+.hero h1{font-size:38px;line-height:1.24;font-weight:900;margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--acc);text-shadow:0 0 10px rgba(57,255,20,.55)}
+.hero p.lead{font-size:15px;line-height:1.85;color:var(--ink-2)}
+.cta{display:flex;flex-direction:column;gap:10px;margin:22px 0 14px}
+.cta .btn{width:100%;padding:14px 22px;font-size:15px;text-align:center}
+.note{font:400 12px var(--mono);color:var(--ink-3)}
+
+.term{background:var(--panel);border-radius:14px;box-shadow:0 22px 60px rgba(0,0,0,.6);overflow:hidden;margin-top:26px;animation:rise .6s .1s ease-out both}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 15px;background:var(--panel-2)}
+.term-bar i{width:9px;height:9px;border-radius:50%;background:#2A2A2E}
+.term-bar i.on{background:var(--acc);box-shadow:0 0 10px rgba(57,255,20,.7);animation:breathe 2.6s ease-in-out infinite}
+.term-bar span{margin-left:8px;font:500 11px var(--mono);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-body{padding:13px 14px 6px;font:400 10.5px/2 var(--mono);white-space:nowrap;overflow:hidden}
+.term-body .row{animation:fadein .4s ease-out both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.term-body .t{color:var(--ink-3)}
+.term-body .ok{color:var(--acc);text-shadow:0 0 10px rgba(57,255,20,.4)}
+.term-body .warn{color:#FFFFFF;font-weight:700;text-shadow:0 0 10px rgba(255,255,255,.35)}
+.term-body .path{color:var(--ink)}
+.term-body .msg{color:var(--ink-2)}
+.term-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;border-top:1px solid var(--hair);font:400 11px var(--mono);color:var(--ink-2)}
+.term-foot b{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--ink);white-space:nowrap}
+.term-foot b i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px rgba(57,255,20,.7);animation:breathe 3.2s ease-in-out infinite}
+.term-foot span{color:var(--ink-3);white-space:nowrap}
+
+/* ---------- sections ---------- */
+section{padding:44px 0}
+.sec-head{margin-bottom:24px}
+.kicker{font:600 11px var(--mono);letter-spacing:.3em;color:var(--acc);text-shadow:0 0 10px rgba(57,255,20,.35)}
+.sec-head h2{font-size:26px;font-weight:900;margin-top:10px}
+.sub{margin-top:8px;font-size:14px;color:var(--ink-2)}
+
+.feat{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border-radius:14px;padding:22px}
+.card svg{filter:drop-shadow(0 0 6px rgba(57,255,20,.5))}
+.card h3{font-size:16px;font-weight:700;margin:14px 0 8px}
+.card p{font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{background:var(--panel);border-radius:14px;padding:20px}
+.metric b{display:block;font:700 30px/1.25 var(--mono);color:var(--ink)}
+.metric b.glow{color:var(--acc);text-shadow:0 0 10px rgba(57,255,20,.55);animation:breathe 4s ease-in-out infinite}
+.metric span{display:block;margin-top:6px;font-size:12px;color:var(--ink-2)}
+
+.themes{display:flex;flex-direction:column;gap:14px}
+.theme-card{background:var(--panel);border-radius:14px;padding:22px}
+.tk{font:600 10.5px var(--mono);letter-spacing:.24em;color:var(--ink-3)}
+.theme-card h4{font-size:18px;font-weight:700;margin:12px 0 8px}
+.theme-card p{font-size:13.5px;color:var(--ink-2)}
+.demo-line{display:flex;align-items:center;gap:9px;margin-top:18px;padding:11px 14px;background:#000000;border-radius:9px;font:500 12px var(--mono);color:var(--ink)}
+.demo-line i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px rgba(57,255,20,.75);animation:breathe 2.8s ease-in-out infinite}
+.mini{margin-top:18px;padding:12px 14px;background:#0A0A0C;border-radius:9px;font:500 12px/1.9 var(--mono)}
+.mini div:first-child{color:#F5F5F7}
+.mini .dim{color:#9C9CA4}
+.hexs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hexs span{display:inline-flex;align-items:center;gap:7px;background:var(--panel-2);border-radius:8px;padding:6px 11px;font:400 11px var(--mono);color:var(--ink-2)}
+.hexs i{width:12px;height:12px;border-radius:4px}
+
+.cta-band{background:var(--panel);border-radius:16px;padding:28px 22px;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(280px 160px at 90% 0%,rgba(57,255,20,.06),transparent 70%);pointer-events:none}
+.cta-band h2{font-size:22px;font-weight:900;line-height:1.4}
+.cta-band .sub{margin-top:8px}
+.cta-band .btn{width:100%;margin-top:20px;padding:13px 22px;font:600 13.5px var(--mono);position:relative}
+
+footer{border-top:1px solid var(--hair);padding:22px 0 30px}
+footer .col{display:flex;flex-direction:column;gap:12px;font-size:12.5px;color:var(--ink-3)}
+footer .links{display:flex;gap:20px}
+footer .links a{transition:color .15s}
+footer .links a:hover{color:var(--acc)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="nav-row">
+      <a class="logo" href="#"><span class="dot"></span>夜航<span class="en">NIGHTOWL</span></a>
+      <button class="btn btn-acc">免费接入</button>
+    </div>
+    <div class="chips">
+      <a href="#feat">能力</a><a href="#metrics">指标</a><a href="#themes">主题</a><a href="#docs">文档</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <span class="badge"><i></i>v3.2.0 · 实时内核已上线</span>
+    <h1>黑暗里只剩<br><em>信号</em>在亮</h1>
+    <p class="lead">夜航是为深夜值班的工程师打造的监控台：纯黑界面零负担，异常一秒浮出。日志、链路、告警聚合在一块等宽屏幕里，OLED 屏幕整夜常亮也不过 1.1W。</p>
+    <div class="cta">
+      <button class="btn btn-acc">接入集群</button>
+      <button class="btn btn-ghost">查看演示环境</button>
+    </div>
+    <p class="note">MIT 开源 · 5 分钟完成首个探针部署</p>
+
+    <div class="term">
+      <div class="term-bar"><i class="on"></i><i></i><i></i><span>nightowl — live tail · prod-cluster</span></div>
+      <div class="term-body" id="tail">
+        <div class="row"><span class="t">03:41:07.512</span> <span class="ok">OK</span> <span class="path">gateway/api-v2</span> <span class="msg">p99=38ms err=0.00%</span></div>
+        <div class="row"><span class="t">03:41:08.109</span> <span class="ok">OK</span> <span class="path">billing/worker</span> <span class="msg">queue=2 latency=112ms</span></div>
+        <div class="row"><span class="t">03:41:09.884</span> <span class="warn">WARN</span> <span class="path">search/index-3</span> <span class="msg">shard 重平衡中 62%</span></div>
+        <div class="row"><span class="t">03:41:11.240</span> <span class="ok">OK</span> <span class="path">media/transcode</span> <span class="msg">1080p 队列清空</span></div>
+        <div class="row"><span class="t">03:41:12.997</span> <span class="ok">OK</span> <span class="path">auth/session</span> <span class="msg">token 轮替完成</span></div>
+        <div class="row"><span class="t">03:41:14.318</span> <span class="ok">OK</span> <span class="path">gateway/api-v2</span> <span class="msg">p99=41ms err=0.00%</span></div>
+      </div>
+      <div class="term-foot"><b><i></i>已连接 · 128 探针</b><span>avg p99 38ms / 24h</span></div>
+    </div>
+  </section>
+
+  <section id="feat">
+    <div class="sec-head">
+      <div class="kicker">CAPABILITY</div>
+      <h2>为夜视优化的三件事</h2>
+      <p class="sub">不炫技，只把值班时真正要盯的三个东西做到一眼可读。</p>
+    </div>
+    <div class="feat">
+      <div class="card">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39FF14" stroke-width="1.6" stroke-linecap="round"><path d="M4 17l4-8 4 5 3-6 5 9"/></svg>
+        <h3>异常浮出</h3>
+        <p>阈值击穿瞬间，整行以荧光绿高亮置顶，伴随 0 0 10px 的克制辉光——不开声音也不会错过。</p>
+      </div>
+      <div class="card">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39FF14" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/></svg>
+        <h3>整夜低耗</h3>
+        <p>纯黑底让 OLED 像素真正下班。实测 MacBook Pro 凌晨值守功耗下降 41%，屏幕寿命更久。</p>
+      </div>
+      <div class="card">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39FF14" stroke-width="1.6" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <h3>等宽一切</h3>
+        <p>时间戳、延迟、队列深度全部等宽对齐，扫一行就是一条时间轴，不用来回找小数点。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <div class="sec-head">
+      <div class="kicker">METRICS</div>
+      <h2>过去 24 小时</h2>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b class="glow">38ms</b><span>p99 延迟 · 全网关</span></div>
+      <div class="metric"><b>128</b><span>探针在线 / 128</span></div>
+      <div class="metric"><b>2.4M</b><span>事件/分钟 · 峰值</span></div>
+      <div class="metric"><b>0</b><span>漏报告警</span></div>
+    </div>
+  </section>
+
+  <section id="themes">
+    <div class="sec-head">
+      <div class="kicker">THEMES</div>
+      <h2>夜间不止一种黑</h2>
+      <p class="sub">纯黑 OLED 是默认；偏好柔一点的屏幕，可一键切到「深灰 OLED」第二方案。</p>
+    </div>
+    <div class="themes">
+      <div class="theme-card">
+        <div class="tk">DEFAULT · OLED 纯黑</div>
+        <h4>纯黑 OLED</h4>
+        <p>底 #000000 真正熄灭像素，一级面板 #121212，文字 #E4E4E7，强调 #39FF14 发光。</p>
+        <div class="demo-line"><i></i>gateway/api-v2 · p99=38ms</div>
+        <div class="hexs">
+          <span><i style="background:#000000"></i>#000000 底</span>
+          <span><i style="background:#121212"></i>#121212 面板</span>
+          <span><i style="background:#39FF14"></i>#39FF14 强调</span>
+        </div>
+      </div>
+      <div class="theme-card">
+        <div class="tk">ALT · 深灰 OLED</div>
+        <h4>深灰 OLED</h4>
+        <p>碳黑 #0A0A0C 打底，石墨 #16161A 卡面，主文字 #F5F5F7——适合 LED 屏与强光工位。</p>
+        <div class="mini">
+          <div>queue=2</div>
+          <div class="dim">latency=112ms</div>
+        </div>
+        <div class="hexs">
+          <span><i style="background:#0A0A0C"></i>#0A0A0C 碳黑</span>
+          <span><i style="background:#16161A"></i>#16161A 石墨</span>
+          <span><i style="background:#F5F5F7"></i>#F5F5F7 白</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="docs">
+    <h2>让凌晨三点的告警，安静地亮起来</h2>
+    <p class="sub">一条命令接入，第一块探针面板五分钟内点亮。</p>
+    <button class="btn btn-acc">npm i nightowl-probe</button>
+  </section>
+
+  <footer>
+    <div class="col">
+      <span>© 2026 夜航科技 NightOwl Labs · 京ICP备2026-0 Nebula</span>
+      <span class="links"><a href="#">状态页</a><a href="#">API 文档</a><a href="#">GitHub</a></span>
+    </div>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var pool=[
+    ['03:41:16.204','OK','gateway/api-v2','p99=36ms err=0.00%'],
+    ['03:41:17.882','OK','billing/worker','queue=0 latency=98ms'],
+    ['03:41:19.506','OK','search/index-3','shard 重平衡完成 100%'],
+    ['03:41:21.073','WARN','edge/cdn-cn','北上专线抖动 +4ms'],
+    ['03:41:22.640','OK','media/transcode','720p 队列 12 段清空'],
+    ['03:41:24.118','OK','auth/session','会话清理 3,204 条'],
+    ['03:41:25.792','OK','gateway/api-v2','p99=39ms err=0.00%']
+  ];
+  var tail=document.getElementById('tail');
+  var i=0;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced){
+    setInterval(function(){
+      var d=pool[i%pool.length];i++;
+      var el=document.createElement('div');
+      el.className='row';
+      var lv=d[1]==='WARN'?'warn':'ok';
+      el.innerHTML='<span class="t">'+d[0]+'</span> <span class="'+lv+'">'+d[1]+'</span> <span class="path">'+d[2]+'</span> <span class="msg">'+d[3]+'</span>';
+      tail.appendChild(el);
+      while(tail.children.length>6){tail.removeChild(tail.firstChild);}
+    },3200);
+  }
+})();
+</script>
+</body>
+</html>

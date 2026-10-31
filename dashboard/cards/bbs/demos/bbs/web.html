@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>银河驿站 GALAXY BBS · 复古社区 / BBS 演示</title>
+<style>
+/* ===== BBS 电子公告板 · ANSI 字符界面 =====
+   colors：调制解调蓝 #0A1428（底）· ANSI 亮蓝 #5AB4FF（框线文字）· 高亮黄 #FFD23F（选中项）
+   colorNote：蓝底亮蓝字，黄绿红做高亮；颜色是功能码 → 绿 #55FF55 仅标「新」
+   fp：圆角0 · 阴影无 · 渐变禁 · 80×25 字符网格 · 行高密
+   donts：不要图形元素（全部用字符画）/ 不要非等宽 / 不要超过 80 列 */
+:root{
+  --bg:#0A1428;
+  --fg:#5AB4FF;
+  --hi:#FFD23F;
+  --new:#55FF55; /* ANSI 亮绿：功能码，仅用于「新」计数 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:"JetBrains Mono","Noto Serif SC","Courier New",monospace;
+  font-size:15px;line-height:1.55;
+  min-height:100vh;padding:26px 16px 40px;
+}
+::selection{background:var(--hi);color:var(--bg)}
+.term{width:80ch;max-width:100%;margin:0 auto}
+.dim{opacity:.62}
+.hi{color:var(--hi)}
+.new{color:var(--new)}
+.inv{background:var(--hi);color:var(--bg)}
+/* 字符框：┌─┐ 顶部行 + 内容行（左右 │ 用 flex 对齐，中文安全） */
+.box{width:100%}
+.bt,.bl{display:flex;align-items:stretch;white-space:nowrap;overflow:hidden}
+.bt .h,.bl .h{flex:1;overflow:hidden;white-space:nowrap;min-width:0}
+.bl .bc{flex:1;min-width:0;overflow:hidden;padding:0 1ch}
+/* 逐行输出：波特率延迟感 */
+.ln{animation:lin .01s steps(1) both;animation-delay:calc(var(--i,0)*.11s)}
+@keyframes lin{from{opacity:0}to{opacity:1}}
+/* 光标 */
+.cur{display:inline-block;width:.62em;height:1.05em;background:var(--fg);
+  vertical-align:text-bottom;animation:cur 1s steps(1) infinite}
+@keyframes cur{50%{opacity:0}}
+/* 菜单行 */
+.mi{display:flex;gap:1ch;padding:0 1ch;cursor:pointer}
+.mi .k{color:var(--hi)}
+.mi:hover{background:var(--hi);color:var(--bg)}
+.mi:hover .k,.mi:hover .new{color:var(--bg);background:transparent}
+.mi.sel{background:var(--hi);color:var(--bg)}
+.mi.sel .k,.mi.sel .new{color:var(--bg)}
+/* 帖子行 */
+.po{display:flex;gap:1ch;padding:0 1ch;cursor:pointer;align-items:baseline}
+.po:hover{background:var(--fg);color:var(--bg)}
+.po:hover .bd,.po:hover .ct{color:var(--bg)}
+.po .bd{color:var(--hi);flex:none}
+.po .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.po .ct{flex:none;opacity:.72}
+/* 板块行 */
+.bo{display:flex;gap:1ch;padding:0 1ch;cursor:pointer;align-items:baseline}
+.bo:hover{background:var(--fg);color:var(--bg)}
+.bo:hover .bd,.bo:hover .ct{color:var(--bg)}
+.bo .bd{color:var(--hi);flex:none}
+.bo .ds{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bo .ct{flex:none;opacity:.72}
+/* 底部快捷键 */
+.keys{display:flex;gap:2ch;flex-wrap:wrap}
+.keys b{font-weight:normal;color:var(--hi)}
+.keys span{cursor:pointer}
+.keys span:hover{background:var(--hi);color:var(--bg)}
+.banner{white-space:pre;line-height:1.32;font-size:15px;letter-spacing:0}
+.gap{height:1.1em}
+section.g2{display:flex;gap:2ch;align-items:stretch}
+section.g2>div{width:39ch;min-width:0}
+@media (max-width:820px){
+  section.g2{flex-direction:column}
+  section.g2>div{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="term">
+  <!-- 拨号接入记录（逐行输出） -->
+  <div class="ln dim" style="--i:0">ATDT 021-6433-2200 …… <span class="hi">CONNECT 14400/ARQ</span></div>
+  <div class="ln dim" style="--i:1">身份验证 …… <span class="hi">OK</span>　欢迎回来，观测者#2049（星尘卡·白银）</div>
+  <div class="ln dim" style="--i:2">上次光临 2026-10-20 23:41 · 本次是您的第 317 次登陆 · 站内信 12 封未读</div>
+  <div class="ln" style="--i:3">═<span class="h">════════════════════════════════════════════════════════════════════════</span>═</div>
+
+  <!-- 字符画横幅 -->
+  <pre class="banner ln" style="--i:4">
+ ###   ###   #     #   # #   #
+#     #   # #      # #   # #
+# ### ##### #       #     #
+#   # #   # #      # #    #
+ ###  #   # ##### #   #   #</pre>
+  <div class="ln" style="--i:5">银河驿站 · <span class="hi">GALAXY BBS</span> · 第 1024 号站台 · 自 1996 年 4 月 1 日起不间断占线</div>
+  <div class="ln" style="--i:6">═<span class="h">════════════════════════════════════════════════════════════════════════</span>═</div>
+
+  <div class="gap ln" style="--i:7"></div>
+
+  <!-- 双栏：39ch + 39ch = 80 列 -->
+  <section class="g2">
+    <div class="box ln" style="--i:8">
+      <div class="bt">┌─ 主选单 <span class="hi">[MAIN]</span> ─<span class="h">──────────────────────────</span>┐</div>
+      <div class="bl mi" style="--i:9"><span class="v">│</span><span class="bc"><span class="k">[1]</span> 站内信箱 · <span class="hi">12</span> 封未读</span><span class="v">│</span></div>
+      <div class="bl mi sel" style="--i:10"><span class="v">│</span><span class="bc"><span class="k">[2]</span> 讨论区列表 ← 当前停留</span><span class="v">│</span></div>
+      <div class="bl mi" style="--i:11"><span class="v">│</span><span class="bc"><span class="k">[3]</span> 精华区 · 已收录 <span class="hi">528</span> 篇</span><span class="v">│</span></div>
+      <div class="bl mi" style="--i:12"><span class="v">│</span><span class="bc"><span class="k">[4]</span> 聊天广场 · <span class="hi">7</span> 人在线</span><span class="v">│</span></div>
+      <div class="bl mi" style="--i:13"><span class="v">│</span><span class="bc"><span class="k">[5]</span> 个人档案 · 星尘卡管理</span><span class="v">│</span></div>
+      <div class="bl mi" style="--i:14"><span class="v">│</span><span class="bc"><span class="k">[6]</span> 系统信息 · 上站须知</span><span class="v">│</span></div>
+      <div class="bt">└<span class="h">────────────────────────────</span>┘</div>
+    </div>
+
+    <div class="box ln" style="--i:8">
+      <div class="bt">┌─ 今日热帖 <span class="hi">[HOT]</span> ─<span class="h">──────────────────────────</span>┐</div>
+      <div class="bl po" style="--i:9"><span class="v">│</span><span class="bc"><span class="po"><span class="bd">科幻世界</span><span class="tt">三体里的降维打击，物理上真说得通吗</span><span class="ct">48回</span></span></span><span class="v">│</span></div>
+      <div class="bl po" style="--i:10"><span class="v">│</span><span class="bc"><span class="po"><span class="bd">编程俱乐部</span><span class="tt">用 300 行汇编给 8086 写个闹钟</span><span class="ct"><span class="new">新</span> 21回</span></span></span><span class="v">│</span></div>
+      <div class="bl po" style="--i:11"><span class="v">│</span><span class="bc"><span class="po"><span class="bd">怀旧游戏</span><span class="tt">仙剑一柔情版全结局存档分享（补档）</span><span class="ct">97回</span></span></span><span class="v">│</span></div>
+      <div class="bl po" style="--i:12"><span class="v">│</span><span class="bc"><span class="po"><span class="bd">二手交换</span><span class="tt">出磁带随身听一台，音质感人，仅限面交</span><span class="ct"><span class="new">新</span> 6回</span></span></span><span class="v">│</span></div>
+      <div class="bl po" style="--i:13"><span class="v">│</span><span class="bc"><span class="po"><span class="bd">站务公告</span><span class="tt">关于整顿签名档超长的第 9 号通知</span><span class="ct">33回</span></span></span><span class="v">│</span></div>
+      <div class="bt">└<span class="h">────────────────────────────</span>┘</div>
+    </div>
+  </section>
+
+  <div class="gap ln" style="--i:14"></div>
+
+  <!-- 板块列表 -->
+  <div class="box ln" style="--i:15">
+    <div class="bt">┌─ 讨论区列表 <span class="hi">[BOARDS]</span> · 按 [S] 停止扫描 ─<span class="h">──────────────</span>┐</div>
+    <div class="bl bo" style="--i:16"><span class="v">│</span><span class="bc"><span class="bo"><span class="bd">科幻世界</span><span class="ds">从凡尔纳到刘慈欣，银河系边缘的茶话会</span><span class="ct">主题 4,218 <span class="new">新 36</span></span></span></span><span class="v">│</span></div>
+    <div class="bl bo" style="--i:17"><span class="v">│</span><span class="bc"><span class="bo"><span class="bd">编程俱乐部</span><span class="ds">汇编、C 与 Turbo Pascal，传帮带根据地</span><span class="ct">主题 3,905 <span class="new">新 18</span></span></span></span><span class="v">│</span></div>
+    <div class="bl bo" style="--i:18"><span class="v">│</span><span class="bc"><span class="bo"><span class="bd">怀旧游戏</span><span class="ds">红白机、大金刚与街机厅的旧日黄昏</span><span class="ct">主题 6,742 <span class="new">新 51</span></span></span></span><span class="v">│</span></div>
+    <div class="bl bo" style="--i:19"><span class="v">│</span><span class="bc"><span class="bo"><span class="bd">二手交换</span><span class="ds">磁带、点卡、邮票，以物易物讲信用</span><span class="ct">主题 1,156 <span class="new">新 9</span></span></span></span><span class="v">│</span></div>
+    <div class="bl bo" style="--i:20"><span class="v">│</span><span class="bc"><span class="bo"><span class="bd">深夜电台</span><span class="ds">凌晨两点的信件，写给陌生站友</span><span class="ct">主题 2,033 <span class="new">新 12</span></span></span></span><span class="v">│</span></div>
+    <div class="bt">└<span class="h">──────────────────────────────────</span>┘</div>
+  </div>
+
+  <div class="gap ln" style="--i:21"></div>
+
+  <!-- 底部快捷键行 -->
+  <div class="keys ln" style="--i:22">
+    <span><b>[C]</b>hat 聊天</span>
+    <span><b>[P]</b>ost 发帖</span>
+    <span><b>[R]</b>ead 读信</span>
+    <span><b>[S]</b>can 扫描</span>
+    <span><b>[X]</b>it 离开</span>
+  </div>
+  <div class="ln" style="--i:23">请输入编号或快捷键：<span class="hi">2</span> <span class="cur"></span> <span class="dim">（在线 23 人 · 18:52 · 250 波特）</span></div>
+  <div class="ln dim" style="--i:24">── 银河驿站 3.2 · 本站不追热点，只收旧时光 ──</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>寄快递 · WeUI 风格演示（桌面）</title>
+<style>
+:root{
+  --bg:#EDEDED; --cell:#FFFFFF; --solid:#FFFFFF;
+  --t90:rgba(0,0,0,.9); --t55:rgba(0,0,0,.55); --t30:rgba(0,0,0,.3);
+  --line:rgba(0,0,0,.10); --green:#07C160; --link:#576B95; --red:#FA5151;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#111111; --cell:#191919; --solid:#191919;
+    --t90:rgba(255,255,255,.9); --t55:rgba(255,255,255,.55); --t30:rgba(255,255,255,.3);
+    --line:rgba(255,255,255,.12);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  min-width:1440px; min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+  font-size:17px; line-height:1.4; color:var(--t90);
+  background:#F2F3F5;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px;
+}
+.caption{font-size:14px; color:rgba(0,0,0,.4); letter-spacing:.5px}
+.phone{width:391px;height:828px;background:#1A1A1C;border-radius:54px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.16)}
+.screen{position:relative;width:375px;height:812px;border-radius:46px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+/* 状态栏 + 导航 */
+.statusbar{flex:none;height:44px;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0 30px;background:var(--solid);color:var(--t90)}
+.statusbar .clk{font-size:15px;font-weight:500}
+.nav{flex:none;position:relative;height:56px;display:flex;align-items:center;justify-content:center;background:var(--solid)}
+.nav-t{font-size:17px;font-weight:500}
+.capsule{position:absolute;right:10px;top:12px;width:87px;height:32px;border-radius:16px;background:rgba(0,0,0,.05);border:.5px solid var(--line);display:flex;overflow:hidden}
+@media (prefers-color-scheme: dark){.capsule{background:rgba(255,255,255,.1)}}
+.cap-h{flex:1;display:flex;align-items:center;justify-content:center;color:var(--t90)}
+.cap-h+.cap-h{border-left:.5px solid var(--line)}
+/* 页面滚动区 */
+.page{flex:1;overflow-y:auto;background:var(--bg);padding-top:8px;scrollbar-width:none}
+.page::-webkit-scrollbar{display:none}
+.pad{height:36px}
+/* 分组列表 */
+.cells{margin-top:8px;background:var(--cell)}
+.cell{position:relative;display:flex;align-items:center;min-height:56px;padding:0 16px}
+.cell:not(:first-child)::before{content:'';position:absolute;left:16px;right:0;top:0;height:1px;background:var(--line);transform:scaleY(.5)}
+.cell.col{align-items:flex-start;padding:13px 16px}
+.col-b{flex:1;min-width:0}
+.l1{display:flex;align-items:baseline;width:100%}
+.l2{font-size:14px;color:var(--t55);margin-top:3px}
+.dot{width:8px;height:8px;border-radius:50%;margin:8px 8px 0 0;flex:none}
+.cell-label{font-size:17px;color:var(--t90)}
+.cell-value{font-size:14px;color:var(--t55);text-align:right}
+.l1 .cell-value{margin-left:auto}
+.cell-right{margin-left:auto;display:flex;align-items:center;gap:2px}
+.chev{width:12px;height:12px;color:var(--t30);flex:none;margin-left:4px}
+.group-title{font-size:14px;color:var(--t55);padding:16px 16px 8px}
+.cells-note{font-size:14px;color:var(--t30);padding:8px 16px 0;line-height:1.5}
+/* 表单 */
+.num{border:0;outline:0;background:transparent;text-align:right;font:inherit;font-size:17px;color:var(--t90);width:64px;appearance:textfield}
+.num::-webkit-inner-spin-button,.num::-webkit-outer-spin-button{display:none}
+.unit{font-size:14px;color:var(--t55);margin-left:2px}
+.cell.area{align-items:flex-start;padding:12px 16px}
+.cell.area textarea{width:100%;border:0;outline:0;background:transparent;resize:none;font:inherit;font-size:15px;color:var(--t90);line-height:1.5;min-height:46px}
+/* 开关 / 勾选 */
+.switch{width:51px;height:31px;border-radius:16px;background:rgba(0,0,0,.15);position:relative;transition:background .3s;flex:none;margin-left:6px}
+.switch i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#FFFFFF;transition:left .3s;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.switch.on{background:var(--green)}
+.switch.on i{left:22px}
+.ck{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--t30);display:flex;align-items:center;justify-content:center;margin-right:8px;transition:all .3s;flex:none}
+.ck svg{width:12px;height:12px;opacity:0;transition:opacity .3s}
+.ck.on{background:var(--green);border-color:var(--green)}
+.ck.on svg{opacity:1}
+.agr{font-size:15px;color:var(--t55)}
+.lnk{color:var(--link)}
+/* 标签（10% 彩底） */
+.tag{font-size:12px;padding:1px 6px;border-radius:4px;margin-left:6px;font-weight:400}
+.tag-g{color:var(--green);background:rgba(7,193,96,.1)}
+.tag-r{color:var(--red);background:rgba(250,81,81,.1)}
+/* 费用 */
+.cell.sm{min-height:44px}
+.cell.sm .lab{font-size:15px;color:var(--t55)}
+.cell.sm .val{margin-left:auto;font-size:15px;color:var(--t90)}
+.cell.tot{min-height:64px}
+.cell.tot .lab{font-size:17px;color:var(--t90)}
+.cell.tot .amt{margin-left:auto;font-size:22px;font-weight:500;color:var(--t90)}
+/* 按钮 */
+.btns{display:flex;gap:16px;margin:48px 16px 0}
+.btn{position:relative;flex:1;height:48px;border:0;border-radius:8px;font:inherit;font-size:17px;font-weight:500;color:#FFFFFF;background:var(--green);cursor:pointer}
+.btn.default{background:var(--cell);color:var(--t90);border:.5px solid var(--line)}
+.btn:active::after,.cell.press:active::after,.opt:active::after,.it:active::after,.dlg-btn:active::after,.tab:active::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.2)}
+.cell.press,.opt,.it,.dlg-btn,.tab{cursor:pointer}
+.cell.press:active::after,.opt:active::after,.it:active::after,.tab:active::after{inset:auto}
+/* 修正：列表类点击层需覆盖自身 */
+.cell.press,.opt,.it,.tab{position:relative}
+.cell.press:active::after,.opt:active::after,.it:active::after,.tab:active::after{position:absolute;left:0;right:0;top:0;bottom:0}
+/* 结果页 */
+.res{padding:56px 16px 0;text-align:center}
+.res-ic{width:72px;height:72px}
+.res-t{font-size:22px;font-weight:500;margin:24px 0 8px}
+.res-d{font-size:14px;color:var(--t55);line-height:1.6}
+.res-cells{margin-top:32px;text-align:left}
+/* TabBar */
+.tabbar{flex:none;height:60px;display:flex;background:var(--solid);position:relative}
+.tabbar::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform:scaleY(.5)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--t55)}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--green)}
+/* 遮罩与弹层 */
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:20}
+.mask.show{opacity:1;visibility:visible}
+.popup{position:absolute;left:0;right:0;bottom:0;max-height:75%;background:var(--cell);border-radius:12px 12px 0 0;transform:translateY(100%);transition:transform .3s;z-index:25;display:flex;flex-direction:column}
+.popup.show{transform:none}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0;flex:none}
+.pop-t{font-size:17px;font-weight:500;text-align:center;padding:12px 16px 6px;flex:none}
+.opts,.agr-scroll{overflow-y:auto;scrollbar-width:none}
+.opts::-webkit-scrollbar,.agr-scroll::-webkit-scrollbar{display:none}
+.opt{position:relative;display:flex;align-items:center;min-height:64px;padding:8px 16px}
+.opt:not(:first-child)::before{content:'';position:absolute;left:16px;right:0;top:0;height:1px;background:var(--line);transform:scaleY(.5)}
+.o-n{font-size:17px}
+.o-e{font-size:14px;color:var(--t55);margin-top:2px}
+.o-p{margin-left:auto;font-size:17px;color:var(--t90);margin-right:8px}
+.ok{width:18px;height:18px;color:var(--green);flex:none;visibility:hidden}
+.opt.sel .ok{visibility:visible}
+.agr-body{padding:4px 0 8px}
+.agr-body p{font-size:14px;color:var(--t55);line-height:1.7;padding:0 16px 12px;text-align:left}
+/* 动作面板 */
+.sheet{position:absolute;left:0;right:0;bottom:0;transform:translateY(105%);transition:transform .3s;z-index:25}
+.sheet.show{transform:none}
+.menu{border-radius:12px 12px 0 0;overflow:hidden;background:var(--cell)}
+.it{position:relative;height:56px;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--t90);background:var(--cell)}
+.it:not(:first-child)::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform:scaleY(.5)}
+.it.cancel{margin-top:8px;border-radius:12px 12px 0 0;font-weight:500}
+/* 对话框 */
+.dialog{position:absolute;left:50%;top:50%;width:320px;transform:translate(-50%,-50%);background:var(--cell);border-radius:12px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:30}
+.dialog.show{opacity:1;visibility:visible}
+.dlg-bd{padding:28px 24px 24px;text-align:center}
+.dlg-t{font-size:17px;font-weight:500;margin-bottom:8px}
+.dlg-d{font-size:14px;color:var(--t55);line-height:1.7;white-space:pre-line}
+.dlg-ft{position:relative;display:flex}
+.dlg-ft::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform:scaleY(.5)}
+.dlg-btn{position:relative;flex:1;height:48px;border:0;background:transparent;font:inherit;font-size:17px;color:var(--link);cursor:pointer}
+.dlg-btn+.dlg-btn::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line);transform:scaleX(.5)}
+/* Toast / Loading */
+.toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);color:rgba(255,255,255,.9);font-size:14px;padding:10px 18px;border-radius:8px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:40;max-width:70%}
+.toast.show{opacity:1;visibility:visible}
+.loadtoast{width:130px;height:130px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--green);animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="caption">WeUI 风格 ·「寄快递」小程序 · 桌面演示 375 × 812</div>
+<div class="phone"><div class="screen">
+
+  <div class="statusbar">
+    <span class="clk" id="clock">14:26</span>
+    <svg width="70" height="12" viewBox="0 0 70 12" fill="currentColor">
+      <rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/>
+      <rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/>
+      <path d="M25 5.4 C27.8 3.1 34.2 3.1 37 5.4 L35.5 7.2 C33.4 5.6 28.6 5.6 26.5 7.2 Z"/>
+      <path d="M27.8 8.2 C29.3 7 32.7 7 34.2 8.2 L31 12 Z"/>
+      <rect x="46" y="1.5" width="20" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+      <rect x="48" y="3.5" width="12" height="5" rx="1.2"/>
+      <rect x="67" y="4" width="2" height="4" rx="1" opacity=".4"/>
+    </svg>
+  </div>
+  <header class="nav">
+    <div class="nav-t">寄快递</div>
+    <div class="capsule">
+      <span class="cap-h"><svg width="18" height="5" viewBox="0 0 18 5" fill="currentColor"><circle cx="2.5" cy="2.5" r="2"/><circle cx="9" cy="2.5" r="2"/><circle cx="15.5" cy="2.5" r="2"/></svg></span>
+      <span class="cap-h"><svg width="15" height="15" viewBox="0 0 15 15"><circle cx="7.5" cy="7.5" r="5.4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="7.5" cy="7.5" r="1.8" fill="currentColor"/></svg></span>
+    </div>
+  </header>
+
+  <main class="page" id="page">
+    <section id="viewHome">
+      <div class="cells">
+        <div class="cell col"><span class="dot" style="background:#07C160"></span>
+          <div class="col-b"><div class="l1"><span class="cell-label">王小明 138****6688</span><span class="cell-value">今天 14:30 前</span></div>
+          <div class="l2">北京市朝阳区 望京SOHO T1 座 3202</div></div>
+        </div>
+        <div class="cell col"><span class="dot" style="background:#FA5151"></span>
+          <div class="col-b"><div class="l1"><span class="cell-label">李婷 139****2917</span><span class="cell-value">明天送达</span></div>
+          <div class="l2">上海市徐汇区 漕河泾开发区 新汇大厦 B 座 1708</div></div>
+        </div>
+      </div>
+
+      <div class="group-title">寄件服务</div>
+      <div class="cells">
+        <div class="cell press" id="cellSvc"><span class="cell-label">服务方式</span>
+          <span class="cell-right"><span class="cell-value" id="svcVal"></span>
+          <svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4.5 4L4 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+
+      <div class="group-title">物品信息</div>
+      <div class="cells">
+        <div class="cell press" id="cellType"><span class="cell-label">物品类型</span>
+          <span class="cell-right"><span class="cell-value" id="typeVal"></span>
+          <svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4.5 4L4 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="cell"><span class="cell-label">物品重量</span>
+          <span class="cell-right"><input id="wIn" class="num" type="number" inputmode="decimal" value="2" min="0.1" step="0.1"><span class="unit">kg</span></span>
+        </div>
+        <div class="cell area"><textarea rows="2" placeholder="物品备注（选填）">含一台笔记本电脑，请轻拿轻放</textarea></div>
+      </div>
+
+      <div class="group-title">增值服务</div>
+      <div class="cells">
+        <div class="cell"><span class="cell-label">保价服务</span>
+          <span class="cell-right"><span class="cell-value">保价 ¥1000</span><span class="switch on" id="swIns"><i></i></span></span>
+        </div>
+        <div class="cell" id="cellAgree">
+          <span class="ck on" id="ckAgree"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="agr">已阅读并同意<span class="lnk" id="lnkAgr">《寄件服务协议》</span></span>
+        </div>
+      </div>
+
+      <div class="group-title">费用预估</div>
+      <div class="cells">
+        <div class="cell sm"><span class="lab" id="feeBaseLab">基础运费（2kg）</span><span class="val" id="feeBaseVal"></span></div>
+        <div class="cell sm" id="rowIns"><span class="lab">保价服务费</span><span class="val" id="feeInsVal"></span></div>
+        <div class="cell tot"><span class="lab">预估合计</span><span class="amt" id="feeTotal"></span></div>
+      </div>
+      <div class="cells-note">预估费用以快递员取件称重后实际支付为准</div>
+
+      <div class="btns"><button class="btn" id="btnOrder">确认下单</button></div>
+      <div class="pad"></div>
+    </section>
+
+    <section id="viewRes" hidden>
+      <div class="res">
+        <svg class="res-ic" viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="#07C160"/><path d="M22 37.5l9.5 9.5L50 27" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="res-t">下单成功</div>
+        <div class="res-d">快递员将在 今天 14:30 前上门取件，请保持电话畅通</div>
+        <div class="cells res-cells">
+          <div class="cell sm"><span class="lab">运单号</span><span class="val" id="resNo"></span></div>
+          <div class="cell sm"><span class="lab">承运服务</span><span class="val" id="resSvc"></span></div>
+          <div class="cell sm"><span class="lab">物品信息</span><span class="val" id="resItem"></span></div>
+          <div class="cell sm"><span class="lab">预估费用</span><span class="val" id="resFee"></span></div>
+        </div>
+        <div class="btns"><button class="btn default" id="btnBack">返回修改</button><button class="btn" id="btnAgain">再寄一单</button></div>
+        <div class="pad"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <div class="tab on" data-k="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg><span>寄快递</span></div>
+    <div class="tab" data-k="query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L21 21"/></svg><span>查快递</span></div>
+    <div class="tab" data-k="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>我的</span></div>
+  </nav>
+
+  <div class="mask" id="mask"></div>
+
+  <div class="popup" id="popSvc">
+    <div class="grab"></div><div class="pop-t">选择服务方式</div>
+    <div class="opts">
+      <div class="opt" data-i="0"><div><div class="o-n">极速达<span class="tag tag-g">推荐</span></div><div class="o-e">预计明天 18:00 前送达</div></div><span class="o-p" id="sp0"></span><svg class="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="opt" data-i="1"><div><div class="o-n">标准快运</div><div class="o-e">预计后天 18:00 前送达</div></div><span class="o-p" id="sp1"></span><svg class="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="opt" data-i="2"><div><div class="o-n">经济快递<span class="tag tag-r">特价</span></div><div class="o-e">预计 3-5 天送达</div></div><span class="o-p" id="sp2"></span><svg class="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="pad"></div>
+  </div>
+
+  <div class="popup" id="popAgree">
+    <div class="grab"></div><div class="pop-t">寄件服务协议</div>
+    <div class="agr-scroll"><div class="agr-body">
+      <p>1. 预估费用按实际重与体积重取大者计算，最终费用以快递员上门取件称重结果为准。</p>
+      <p>2. 禁止寄递法律法规禁止流通、寄递的物品，包括易燃易爆、腐蚀性、毒性、放射性等危险品。</p>
+      <p>3. 已保价物品按声明价值比例赔偿；未保价物品最高赔偿额不超过该单实际运费的 7 倍。</p>
+    </div></div>
+    <div class="btns"><button class="btn" id="btnAgree">同意并继续</button></div>
+    <div class="pad"></div>
+  </div>
+
+  <div class="sheet" id="sheet">
+    <div class="menu">
+      <div class="it" data-v="数码产品">数码产品</div>
+      <div class="it" data-v="服装鞋帽">服装鞋帽</div>
+      <div class="it" data-v="食品生鲜">食品生鲜</div>
+      <div class="it" data-v="文件资料">文件资料</div>
+      <div class="it" data-v="日用百货">日用百货</div>
+    </div>
+    <div class="it cancel" id="sheetCancel">取消</div>
+  </div>
+
+  <div class="dialog" id="dlg">
+    <div class="dlg-bd"><div class="dlg-t">确认下单</div><div class="dlg-d" id="dlgBody"></div></div>
+    <div class="dlg-ft"><button class="dlg-btn" id="dlgCancel">取消</button><button class="dlg-btn" id="dlgOk">确认下单</button></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="toast loadtoast" id="toastLoad"><span class="spin"></span><span>下单中</span></div>
+
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const SV=[
+  {n:'极速达',eta:'预计明天 18:00 前送达',sh:'明天 18:00 前',b:18,p:6},
+  {n:'标准快运',eta:'预计后天 18:00 前送达',sh:'后天 18:00 前',b:15,p:5},
+  {n:'经济快递',eta:'预计 3-5 天送达',sh:'3-5 天送达',b:12,p:4}
+];
+const st={svc:0,w:2,type:'数码产品',ins:true,ck:true};
+const money=v=>'¥'+v.toFixed(2);
+const wTxt=()=>Number(st.w.toFixed(1)).toString();
+const ship=i=>SV[i].b+Math.max(0,Math.ceil(st.w)-1)*SV[i].p;
+const insFee=()=>st.ins?Math.max(2,Math.round(1000*0.005)):0;
+
+function render(){
+  const opts=$$('.opt');
+  SV.forEach((s,i)=>{ $('#sp'+i).textContent=money(ship(i)); opts[i].classList.toggle('sel',st.svc===i); });
+  const s=SV[st.svc];
+  $('#svcVal').textContent=s.n+' · '+s.sh;
+  $('#typeVal').textContent=st.type;
+  $('#feeBaseLab').textContent='基础运费（'+wTxt()+'kg）';
+  $('#feeBaseVal').textContent=money(ship(st.svc));
+  $('#rowIns').style.display=st.ins?'':'none';
+  $('#feeInsVal').textContent=money(insFee());
+  $('#feeTotal').textContent=money(ship(st.svc)+insFee());
+}
+let cur=null;
+function openOv(el){cur=el;$('#mask').classList.add('show');el.classList.add('show');}
+function closeOv(){if(cur){cur.classList.remove('show');cur=null;}$('#mask').classList.remove('show');}
+$('#mask').addEventListener('click',closeOv);
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1500);}
+function openDlg(){
+  const s=SV[st.svc],tot=ship(st.svc)+insFee();
+  $('#dlgBody').textContent='承运方式：'+s.n+'\n预估费用：'+money(tot)+'\n上门取件：今天 14:30 前';
+  openOv($('#dlg'));
+}
+function finish(){
+  closeOv();const lt=$('#toastLoad');lt.classList.add('show');
+  setTimeout(()=>{
+    lt.classList.remove('show');
+    const d=Date.now().toString().slice(-9);
+    $('#resNo').textContent='VD '+d.slice(0,4)+' '+d.slice(4,7)+' '+d.slice(7);
+    $('#resSvc').textContent=SV[st.svc].n+'（'+SV[st.svc].sh+'）';
+    $('#resItem').textContent=st.type+' · '+wTxt()+'kg'+(st.ins?' · 保价 ¥1000':'');
+    $('#resFee').textContent=money(ship(st.svc)+insFee());
+    $('#viewHome').hidden=true;$('#viewRes').hidden=false;$('#page').scrollTop=0;
+  },1500);
+}
+function home(){$('#viewRes').hidden=true;$('#viewHome').hidden=false;$('#page').scrollTop=0;}
+
+$('#btnOrder').addEventListener('click',()=>{st.ck?openDlg():openOv($('#popAgree'));});
+$('#lnkAgr').addEventListener('click',e=>{e.stopPropagation();openOv($('#popAgree'));});
+$('#btnAgree').addEventListener('click',()=>{st.ck=true;$('#ckAgree').classList.add('on');closeOv();});
+$('#cellAgree').addEventListener('click',e=>{
+  if(e.target.closest('.lnk'))return;
+  st.ck=!st.ck;$('#ckAgree').classList.toggle('on',st.ck);
+});
+$('#swIns').addEventListener('click',()=>{st.ins=!st.ins;$('#swIns').classList.toggle('on',st.ins);render();});
+$('#cellSvc').addEventListener('click',()=>openOv($('#popSvc')));
+$$('.opt').forEach(o=>o.addEventListener('click',()=>{st.svc=+o.dataset.i;render();closeOv();}));
+$('#cellType').addEventListener('click',()=>openOv($('#sheet')));
+$$('#sheet .it[data-v]').forEach(b=>b.addEventListener('click',()=>{st.type=b.dataset.v;render();closeOv();}));
+$('#sheetCancel').addEventListener('click',closeOv);
+$('#dlgCancel').addEventListener('click',closeOv);
+$('#dlgOk').addEventListener('click',finish);
+$('#btnAgain').addEventListener('click',home);
+$('#btnBack').addEventListener('click',home);
+$('#wIn').addEventListener('input',e=>{const v=parseFloat(e.target.value);st.w=isFinite(v)&&v>0?Math.min(v,50):1;render();});
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{if(t.dataset.k!=='send')toast('演示版本：仅「寄快递」可操作');}));
+function tick(){const d=new Date();$('#clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+tick();setInterval(tick,20000);
+render();
+</script>
+</body>
+</html>

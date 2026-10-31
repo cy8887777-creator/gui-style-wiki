@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>棱镜山谷 PRISM VALLEY — 低多边形开放探索游戏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#DDEBF5;
+  --bm:#4A7BA6;
+  --bd:#2E5A84;
+  --bl:#9CC3E8;
+  --od:#E8734A;
+  --om:#F09B78;
+  --gd:#8FBC5A;
+  --ink:#173047;
+  --paper:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--sky);
+  color:var(--ink);
+  font-family:'Noto Sans SC','Montserrat',sans-serif;
+  font-size:16px;line-height:1.75;
+  overflow-x:hidden;
+}
+::selection{background:var(--od);color:#fff}
+.wrap{max-width:1440px;margin:0 auto;padding:0 72px}
+h1,h2,.num{font-family:'Montserrat','Noto Sans SC',sans-serif}
+
+/* ---------- header ---------- */
+.hd{position:absolute;top:0;left:0;right:0;z-index:50}
+.hd .wrap{display:flex;align-items:center;gap:48px;height:96px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo svg{display:block}
+.logo b{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;letter-spacing:.14em}
+.logo b i{font-style:normal;color:var(--bd);display:block;font-size:10px;letter-spacing:.3em;font-weight:700}
+nav{display:flex;gap:40px;margin-left:auto}
+nav a{font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--bd);text-decoration:none;padding:6px 2px;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--od);border-bottom-color:var(--od)}
+
+/* ---------- angular buttons ---------- */
+.btn{
+  display:inline-block;font-family:'Montserrat','Noto Sans SC',sans-serif;
+  font-weight:700;font-size:14px;letter-spacing:.14em;text-decoration:none;
+  padding:16px 34px;color:#fff;background:var(--od);
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  transition:background .2s,transform .2s;
+}
+.btn:hover{background:var(--ink);transform:translateY(-2px)}
+.btn.g{background:transparent;color:var(--bd);box-shadow:inset 0 0 0 2px var(--bd)}
+.btn.g:hover{background:var(--bd);color:#fff}
+.btn.sm{padding:11px 22px;font-size:12px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:860px;display:flex;align-items:flex-end}
+.stage{position:absolute;inset:0;z-index:1}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.stage svg:active{cursor:grabbing}
+.hero-in{position:relative;z-index:5;width:100%;padding-bottom:460px;pointer-events:none}
+.hero-in .kicker,.hero-in h1,.hero-in .lede,.hero-in .ctas,.hero-in .chips{pointer-events:auto}
+.kicker{display:inline-block;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.34em;color:var(--bd);margin-bottom:22px;padding-left:44px;position:relative}
+.kicker::before{content:"";position:absolute;left:0;top:50%;margin-top:-8px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid var(--od)}
+h1{font-weight:900;font-size:clamp(56px,6.6vw,100px);line-height:1.08;letter-spacing:.01em;margin-bottom:26px}
+h1 em{font-style:normal;color:var(--od);position:relative}
+h1 em::after{content:"";position:absolute;left:2%;bottom:8px;width:96%;height:14px;background:var(--om);opacity:.35;z-index:-1}
+.lede{max-width:520px;font-size:16px;color:#33526E;margin-bottom:34px}
+.ctas{display:flex;gap:16px;margin-bottom:30px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips span{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--bd);background:var(--paper);padding:8px 14px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.chips span.o{background:var(--od);color:#fff}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;z-index:6;right:72px;bottom:32px;display:flex;gap:10px;align-items:center}
+.hchip{font-family:'Montserrat','Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--bd);background:rgba(255,255,255,.92);padding:10px 16px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.hbtn{font-family:'Montserrat','Noto Sans SC',sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:#fff;background:var(--bm);border:0;padding:10px 18px;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .2s}
+.hbtn:hover{background:var(--od)}
+
+/* ---------- zigzag dividers ---------- */
+.zig{display:block;width:100%;height:34px;margin-bottom:-1px}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sechead{margin-bottom:44px}
+.sechead .k{display:inline-block;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--od);margin-bottom:14px}
+h2{font-weight:900;font-size:clamp(30px,3vw,44px);line-height:1.22;letter-spacing:.01em}
+
+/* features */
+.feats{background:var(--paper);padding:96px 0 110px}
+.feats .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--sky);padding:38px 34px 42px;position:relative;box-shadow:10px 10px 0 rgba(46,90,132,.10);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.card .no{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;letter-spacing:.2em;color:var(--od);margin-bottom:20px}
+.card .ic{height:64px;margin-bottom:22px}
+.card h3{font-size:21px;font-weight:900;margin-bottom:12px}
+.card p{font-size:14.5px;color:#33526E}
+
+/* stats */
+.stats{background:var(--bm);color:#fff;padding:110px 0 96px}
+.stats .sechead .k{color:var(--om)}
+.stats h2{color:#fff}
+.stats .row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:46px}
+.stat{padding:40px 34px 44px}
+.stat:nth-child(1){background:var(--bd)}
+.stat:nth-child(2){background:var(--od)}
+.stat:nth-child(3){background:var(--gd)}
+.stat:nth-child(4){background:var(--ink)}
+.stat b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-size:56px;line-height:1.05;letter-spacing:.01em;margin-bottom:10px}
+.stat span{font-size:13px;letter-spacing:.1em;opacity:.92}
+
+/* preorder */
+.pre{padding:110px 72px 120px}
+.panel{background:var(--ink);color:#fff;padding:84px 90px;position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 46px) 0,100% 46px,100% 100%,46px 100%,0 calc(100% - 46px))}
+.panel .deco{position:absolute;right:-40px;top:-46px;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:224px solid var(--bd);opacity:.55}
+.panel .deco2{position:absolute;right:96px;top:150px;width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:58px solid var(--od);opacity:.85}
+.panel h2{margin-bottom:18px}
+.panel p{max-width:600px;font-size:15.5px;color:#C9DAEA;margin-bottom:36px}
+.panel .meta{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.panel .meta span{font-family:'Montserrat','Noto Sans SC',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--om)}
+
+/* footer */
+footer{background:var(--ink);color:#9FB8CE;padding:34px 0}
+footer .wrap{display:flex;align-items:center;gap:14px;font-family:'Montserrat','Noto Sans SC',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em}
+footer .tri{display:inline-block;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--od);margin-right:6px}
+footer nav{margin-left:auto;display:flex;gap:26px}
+footer nav a{color:#9FB8CE;text-decoration:none;font-size:12px;letter-spacing:.18em}
+footer nav a:hover{color:#fff}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .wrap{padding:0 32px}
+  .hero-in{padding-bottom:380px}
+  .feats .grid{grid-template-columns:1fr;max-width:560px}
+  .stats .row{grid-template-columns:repeat(2,1fr)}
+  .panel{padding:56px 40px}
+  .pre{padding:80px 32px}
+  .hud{right:32px}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#world">
+      <svg width="34" height="30" viewBox="0 0 34 30"><polygon points="17,0 34,30 0,30" fill="#E8734A"/><polygon points="17,0 25,30 0,30" fill="#4A7BA6" opacity="0.92"/><polygon points="10,14 22,30 0,30" fill="#8FBC5A" opacity="0.9"/></svg>
+      <b>PRISM VALLEY<i>棱镜山谷</i></b>
+    </a>
+    <nav><a href="#world">世界</a><a href="#feats">玩法</a><a href="#stats">数据</a></nav>
+    <a class="btn sm" href="#buy" style="margin-left:24px">加入愿望单</a>
+  </div>
+</header>
+
+<section class="hero" id="world">
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-label="一百个三角形拼成的低多边形山脉，光照缓慢环绕"></svg>
+  </div>
+  <div class="wrap hero-in">
+    <span class="kicker">LOW-POLY OPEN WORLD · 低多边形开放探索</span>
+    <h1>一百个三角形，<br>画<em>一座山</em>。</h1>
+    <p class="lede">《棱镜山谷》是一座由一百个棱面拼成的开放山谷：没有平滑渐变，没有一张贴图，只靠相邻棱面之间的明度差撑起全部立体感。光照每转动一度，你眼前的世界就重新拼一次。</p>
+    <div class="ctas">
+      <a class="btn" href="#buy">加入愿望单</a>
+      <a class="btn g" href="#feats">观看预告</a>
+    </div>
+    <div class="chips">
+      <span class="o">100 FACETS</span><span>0 GRADIENTS</span><span>FLAT SHADING</span><span>PC / SWITCH</span>
+    </div>
+  </div>
+  <div class="hud">
+    <button class="hbtn" id="pp">⏸ 暂停环绕</button>
+    <span class="hchip" id="ang">光照 045°</span>
+    <span class="hchip">拖动山体 · 环绕光照</span>
+  </div>
+</section>
+
+<section class="feats" id="feats">
+  <div class="wrap">
+    <div class="sechead rv">
+      <span class="k">GAMEPLAY · 玩法</span>
+      <h2>少，就是立体感的全部秘密。</h2>
+    </div>
+    <div class="grid">
+      <div class="card rv">
+        <div class="no">01 / WORLD</div>
+        <svg class="ic" viewBox="0 0 96 64" aria-hidden="true"><polygon points="34,4 58,60 10,60" fill="#4A7BA6"/><polygon points="34,4 50,60 58,60" fill="#E8734A"/><polygon points="6,60 26,44 46,60" fill="#8FBC5A"/><polygon points="46,60 66,48 88,60" fill="#9CC3E8"/></svg>
+        <h3>山谷会呼吸</h3>
+        <p>四个季节各有独立调色板：破晓的山蓝、正午的冰空、黄昏的棱橘。光照角度每变一度，所有棱面跟着一起闪变——你看到的每一帧都由一百个三角形重新拼一次。</p>
+      </div>
+      <div class="card rv">
+        <div class="no">02 / SOLO</div>
+        <svg class="ic" viewBox="0 0 96 64" aria-hidden="true"><polygon points="48,6 72,58 24,58" fill="#E8734A"/><polygon points="48,6 58,58 72,58" fill="#4A7BA6"/><polygon points="14,58 34,42 56,58" fill="#8FBC5A"/><circle cx="80" cy="14" r="9" fill="#F09B78"/></svg>
+        <h3>一人份的辽阔</h3>
+        <p>地图约九小时流程，没有主线催促。你可以在湖边坐一整个游戏日，看棱面湖水把落日切成三角碎片，然后什么都不做地继续往前走。</p>
+      </div>
+      <div class="card rv">
+        <div class="no">03 / CAMERA</div>
+        <svg class="ic" viewBox="0 0 96 64" aria-hidden="true"><rect x="18" y="16" width="60" height="40" fill="#4A7BA6"/><polygon points="18,16 40,16 18,56" fill="#2E5A84"/><polygon points="48,26 62,36 48,46" fill="#E8734A"/><polygon points="30,4 44,4 37,16" fill="#8FBC5A"/></svg>
+        <h3>把山谷带回家</h3>
+        <p>内置「棱镜相机」：自由环绕的镜头、可暂停的棱面闪光、一键导出无 UI 的纯色块风景。玩家社区已经用它产出了三万张桌面壁纸。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="sechead rv">
+      <span class="k">BY THE NUMBERS · 数据</span>
+      <h2>用数据说话的棱面世界。</h2>
+    </div>
+    <div class="row rv">
+      <div class="stat"><b>100+</b><span>每座山的三角形预算</span></div>
+      <div class="stat"><b>4 × 3</b><span>四季 × 三种时刻调色板</span></div>
+      <div class="stat"><b>0</b><span>敌人的数量</span></div>
+      <div class="stat"><b>9h</b><span>一次完整徒步的平均时长</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pre" id="buy">
+  <div class="wrap" style="padding:0">
+    <div class="panel rv">
+      <div class="deco"></div><div class="deco2"></div>
+      <span class="kicker" style="color:var(--om)">WISHLIST · 预约</span>
+      <h2>山谷已经在生成中。</h2>
+      <p>《棱镜山谷》预计明年春天发售，首发登陆 PC 与 Switch。加入愿望单，开幕当天你会收到一封来自山脚邮局的信。</p>
+      <div class="meta">
+        <a class="btn" href="#buy">加入愿望单</a>
+        <span>预计明年春天 · PC / SWITCH 首发 Powered by 100 Triangles</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><span class="tri"></span>PRISM STUDIO © 2026</span>
+    <nav><a href="#world">世界</a><a href="#feats">玩法</a><a href="#stats">数据</a><a href="#buy">愿望单</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var SKY="#DDEBF5", ORANGE=[232,115,74], ORANGE_L=[240,155,120];
+  var BLUE=[74,123,166], GREEN=[143,188,90], WHITE=[255,255,255], DARK=[23,48,71];
+
+  function mulberry32(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+  function css(c){return "rgba("+Math.round(c[0])+","+Math.round(c[1])+","+Math.round(c[2])+",1)";}
+
+  var svg=document.getElementById("scene");
+  var NS="http://www.w3.org/2000/svg";
+  var W=1200,H=620,COLS=11,ROWS=6;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+
+  var rnd=mulberry32(20260428);
+  function prof(c){
+    return 238*Math.exp(-Math.pow((c-5)/2.7,2))
+         + 62*Math.exp(-Math.pow((c-2.2)/1.5,2))
+         + 44*Math.exp(-Math.pow((c-8.8)/1.4,2));
+  }
+  var verts=[];
+  for(var r=0;r<ROWS;r++){
+    verts[r]=[];
+    var baseY=96+r*88;                 /* 96 .. 536 */
+    var fade=1-r*0.13;
+    var ground=r>=3?0.42:1;            /* 低行压平成林绿地面 */
+    for(var c=0;c<COLS;c++){
+      var e3=prof(c)*fade*(0.9+rnd()*0.2);
+      var x=c/(COLS-1)*W+((c>0&&c<COLS-1)?(rnd()-0.5)*(W/COLS)*0.72:0);
+      var y=Math.max(H*0.06, baseY-e3*ground)+(rnd()-0.5)*10;
+      if(r===ROWS-1){y=Math.min(H+4,baseY+18+(rnd()-0.5)*8);}
+      verts[r][c]={x:x,y:y,z:e3,d:(ROWS-1-r)*84};
+    }
+  }
+
+  /* 棱面太阳：12 个平面三角扇 */
+  var sunG=document.createElementNS(NS,"g");
+  var sunX=972,sunY=118,sunR=62,SEG=12;
+  for(var s=0;s<SEG;s++){
+    var a0=s/SEG*Math.PI*2,a1=(s+1)/SEG*Math.PI*2;
+    var p=document.createElementNS(NS,"polygon");
+    p.setAttribute("points",sunX+","+sunY+" "+(sunX+Math.cos(a0)*sunR)+","+(sunY+Math.sin(a0)*sunR)+" "+(sunX+Math.cos(a1)*sunR)+","+(sunY+Math.sin(a1)*sunR));
+    p.setAttribute("fill",css(s%2?ORANGE:ORANGE_L));
+    sunG.appendChild(p);
+  }
+  svg.appendChild(sunG);
+
+  /* 低多边形云：3 顶点平面三角组 */
+  var cloudG=document.createElementNS(NS,"g");
+  function cloud(cx,cy,s,op){
+    [[0,0,44,0,22,-26],[44,0,86,6,58,-18],[86,6,126,0,104,-10]].forEach(function(t,i){
+      var p=document.createElementNS(NS,"polygon");
+      var pts=[];
+      for(var k=0;k<3;k++){pts.push((cx+t[k*2]*s)+","+(cy+t[k*2+1]*s));}
+      p.setAttribute("points",pts.join(" "));
+      p.setAttribute("fill",css(i===1?mix(WHITE,BLUE,0.12):WHITE));
+      p.setAttribute("opacity",op);
+      cloudG.appendChild(p);
+    });
+  }
+  cloud(150,96,1.15,0.95); cloud(640,60,0.8,0.8); cloud(1120,210,0.65,0.7);
+  svg.appendChild(cloudG);
+
+  /* 飞鸟：小三角 */
+  var birdG=document.createElementNS(NS,"g");
+  [[380,150,1],[452,128,0.7],[560,168,0.85]].forEach(function(b){
+    var p=document.createElementNS(NS,"polygon");
+    p.setAttribute("points",b[0]+","+b[1]+" "+(b[0]+16*b[2])+","+(b[1]+6*b[2])+" "+(b[0]-14*b[2])+","+(b[1]+7*b[2]));
+    p.setAttribute("fill",css(mix(BLUE,DARK,0.5)));
+    birdG.appendChild(p);
+  });
+  svg.appendChild(birdG);
+
+  /* 地形：正好 100 个三角形 */
+  var terG=document.createElementNS(NS,"g");
+  svg.appendChild(terG);
+  var tris=[];
+  var ladderB=[0.46,0.28,0.12], ladderG=[0.32,0.16,0.02];
+  for(r=0;r<ROWS-1;r++){
+    for(c=0;c<COLS-1;c++){
+      var A=verts[r][c],B=verts[r][c+1],C=verts[r+1][c],D=verts[r+1][c+1];
+      var parts=((r+c)%2===0)?[[A,B,C],[B,D,C]]:[[A,B,D],[A,D,C]];
+      for(var i=0;i<2;i++){
+        var t3=parts[i];
+        var pts=t3[0].x+","+t3[0].y+" "+t3[1].x+","+t3[1].y+" "+t3[2].x+","+t3[2].y;
+        var el=document.createElementNS(NS,"polygon");
+        el.setAttribute("points",pts);
+        el.setAttribute("stroke",SKY);
+        el.setAttribute("stroke-width","0.6");
+        terG.appendChild(el);
+        var ladder=(r>=2)?ladderG:ladderB;
+        var baseC=(r>=2)?GREEN:BLUE;
+        var tone=ladder[(r*7+c*3+i)%3];
+        var jit=((r*13+c*5+i*11)%5-2)*0.03;
+        tone=Math.max(0,Math.min(0.55,tone+jit));
+        tris.push({el:el,base:baseC,tone:tone,v:t3});
+      }
+    }
+  }
+
+  /* flat shading：量化明度 + 橘色受光面，随光照角旋转闪变 */
+  function normal(v){
+    var ux=v[1].x-v[0].x,uy=v[1].z-v[0].z,uz=v[1].d-v[0].d;
+    var wx=v[2].x-v[0].x,wy=v[2].z-v[0].z,wz=v[2].d-v[0].d;
+    var nx=uy*wz-uz*wy, ny=uz*wx-ux*wz, nz=ux*wy-uy*wx;
+    if(ny<0){nx=-nx;ny=-ny;nz=-nz;}
+    var L=Math.hypot(nx,ny,nz)||1;
+    return [nx/L,ny/L,nz/L];
+  }
+  var norms=tris.map(function(t){return normal(t.v);});
+  var colsCache=tris.map(function(t){return mix(mix(t.base,DARK,0.32),mix(t.base,WHITE,0.5),t.tone);});
+
+  var a0=Math.PI*0.28, t0=null, auto=!window.matchMedia("(prefers-reduced-motion: reduce)").matches, last=0;
+  var angEl=document.getElementById("ang"), pp=document.getElementById("pp");
+  function render(t){
+    if(t0===null)t0=t;
+    var sec=(t-t0)/1000;
+    if(auto)a0+=Math.max(0,t-last)*0.00022;
+    last=t;
+    var la=a0,Lx=Math.cos(la),Ly=0.42,Lz=Math.sin(la);
+    var L=Math.hypot(Lx,Ly,Lz);Lx/=L;Ly/=L;Lz/=L;
+    for(var i=0;i<tris.length;i++){
+      var n=norms[i];
+      var dot=n[0]*Lx+n[1]*Ly+n[2]*Lz;
+      var b=0.58+0.42*Math.max(0,Math.min(1,dot));
+      var bq=Math.round(b*3)/3;
+      var col=mix(mix(tris[i].base,DARK,0.34),mix(tris[i].base,WHITE,0.5),bq*0.55+tris[i].tone*0.45);
+      var d=Math.max(0,dot);
+      var lq=d>0.62?0.88:d>0.46?0.6:d>0.3?0.3:0;
+      if(lq>0)col=mix(col,ORANGE,lq);
+      tris[i].el.setAttribute("fill",css(col));
+    }
+    terG.setAttribute("transform","translate("+(Math.sin(sec*0.45)*7)+",0)");
+    cloudG.setAttribute("transform","translate("+(Math.sin(sec*0.1)*26)+",0)");
+    birdG.setAttribute("transform","translate("+(Math.sin(sec*0.16)*40)+" "+(Math.cos(sec*0.3)*8)+")");
+    var deg=Math.round(((la*180/Math.PI)%360+360)%360);
+    angEl.textContent="光照 "+(deg<100?(deg<10?"00"+deg:"0"+deg):deg)+"°";
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+
+  pp.addEventListener("click",function(){
+    auto=!auto;
+    pp.textContent=auto?"⏸ 暂停环绕":"▶ 继续环绕";
+  });
+  var dragging=false,px=0;
+  svg.addEventListener("pointerdown",function(e){dragging=true;px=e.clientX;svg.setPointerCapture(e.pointerId);});
+  svg.addEventListener("pointermove",function(e){if(dragging){a0-=(e.clientX-px)*0.006;px=e.clientX;}});
+  svg.addEventListener("pointerup",function(){dragging=false;});
+  svg.addEventListener("pointercancel",function(){dragging=false;});
+
+  /* 滚动显现 */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});
+  },{threshold:0.18});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="stylesheet" href="../../fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITYTEXT 100 · 图文电视新闻索引 / TELETEXT 演示</title>
+<style>
+/* ===== 图文电视 TELETEXT · 40×25 字符网格 =====
+   colors：显像管黑 #000000（底）· teletext 蓝 #3B7BE8（页眉）· 块黄 #FFFF00
+   colorNote：teletext 8 色（黑白红绿蓝黄青品红）全大写块字；颜色即分类功能码
+     → 红 #FF0000 · 绿 #00FF00 · 青 #00FFFF · 白 #FFFFFF · 品红用卡片 x4 #FF69B4
+     → 灰块仅用于「未加载内容区」（卡片 visual 明示）
+   fp：圆角0 · 阴影无 · 色数8 · 渐变禁 · 网格40×25 · 行高密
+   donts：不要渐变抗锯齿（点阵是身份）/ 不要小写 / 不要图片 */
+:root{
+  --k:#000000;--w:#FFFFFF;--b:#3B7BE8;--y:#FFFF00;
+  --r:#FF0000;--g:#00FF00;--c:#00FFFF;--m:#FF69B4;--gray:#6E6E6E;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{
+  background:var(--k);color:var(--w);
+  font-family:"JetBrains Mono","Noto Sans SC","Courier New",monospace;
+  font-weight:700;font-size:17px;line-height:1.5;
+  min-height:100vh;letter-spacing:.5px;
+}
+::selection{background:var(--y);color:var(--k)}
+.screen{max-width:1100px;margin:0 auto;padding:18px 20px 40px}
+
+/* 页眉蓝条 */
+.hd{
+  background:var(--b);color:var(--w);
+  display:flex;align-items:center;gap:2ch;
+  padding:2px 14px 4px;text-transform:uppercase;
+}
+.hd .logo{font-size:21px;letter-spacing:2px}
+.hd .date{margin-left:auto}
+.hd .pg{font-size:21px}
+.hd .pg::before{content:"P100"}
+#p102:checked ~ .screen .hd .pg::before{content:"P102"}
+#p104:checked ~ .screen .hd .pg::before{content:"P104"}
+.hd .colon{animation:blk 1s steps(1) infinite}
+@keyframes blk{50%{opacity:0}}
+
+/* 无小写纪律（拉丁字符一律大写，中文不受影响） */
+.up{text-transform:uppercase}
+
+/* 版式网格：左 40 列内容 + 右未加载区 */
+.grid{display:grid;grid-template-columns:1fr 320px;gap:26px;margin-top:18px;align-items:start}
+
+/* 行块：色块即层级，翻页瞬时（无 transition） */
+.row{display:flex;align-items:center;gap:0;min-height:2.2em;cursor:pointer;text-transform:uppercase}
+.row .tag{flex:none;padding:2px 12px 3px;color:var(--k);font-size:18px}
+.row .sub{padding:0 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row .no{margin-left:auto;padding-right:6px}
+.row:hover{outline:3px solid var(--w);outline-offset:-3px}
+.t-y .tag{background:var(--y)} .t-g .tag{background:var(--g)} .t-m .tag{background:var(--m)}
+.t-b .tag{background:var(--b);color:var(--w)} .t-r .tag{background:var(--r);color:var(--w)}
+.t-c .tag{background:var(--c)}
+.row.info{cursor:default}
+.row.info:hover{outline:none}
+
+/* 右侧：未加载内容区（灰块） */
+.ghost h4{
+  font-size:14px;color:var(--gray);font-weight:700;margin-bottom:10px;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.gblk{background:var(--gray);height:52px;margin-bottom:8px;opacity:.5}
+.gblk:nth-child(3){width:82%}
+.gblk:nth-child(4){width:64%}
+.gblk:nth-child(6){width:88%}
+.gblk:nth-child(8){width:70%}
+.waitline{color:var(--gray);font-size:13px;letter-spacing:1px}
+.waitline b{color:var(--gray);animation:blk 1.2s steps(1) infinite}
+
+/* 页面切换：radio 翻页，瞬时无过渡 */
+.pgi{position:absolute;opacity:0;pointer-events:none}
+.pg{display:none}
+#p100:checked ~ .screen .pg100,
+#p102:checked ~ .screen .pg102,
+#p104:checked ~ .screen .pg104{display:block}
+
+/* 内容页 */
+.pgtt{margin:14px 0 8px;display:flex;gap:2ch;align-items:center}
+.pgtt .tag{background:var(--y);color:var(--k);padding:2px 12px 3px;font-size:18px}
+.pgtt .en{color:var(--w);opacity:.85;text-transform:uppercase}
+.list{border-top:3px solid var(--w);padding-top:6px}
+.li{display:flex;gap:2ch;padding:1px 0;min-width:0}
+.li .k{flex:none;min-width:7.5ch}
+.li .v{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.li.hot .k{color:var(--y)}
+.li.c1 .k{color:var(--c)}
+.li.c2 .k{color:var(--g)}
+.li.c3 .k{color:var(--m)}
+.note{margin-top:12px;color:var(--y);font-size:14px;text-transform:uppercase}
+.note2{margin-top:4px;color:var(--w);opacity:.75;font-size:14px;text-transform:uppercase}
+
+/* 底部页码键 */
+.pagekeys{
+  margin-top:26px;border-top:3px solid var(--b);padding-top:12px;
+  display:flex;gap:2ch;align-items:center;flex-wrap:wrap;text-transform:uppercase;
+}
+.pagekeys .lbl{opacity:.85}
+.pk{
+  padding:2px 14px 3px;cursor:pointer;color:var(--w);
+  border:3px solid var(--w);font-size:18px;text-transform:uppercase;
+}
+.pk:hover{background:var(--w);color:var(--k)}
+#p100:checked ~ .screen label[for=p100],
+#p102:checked ~ .screen label[for=p102],
+#p104:checked ~ .screen label[for=p104]{background:var(--w);color:var(--k)}
+.fkeys{margin-left:auto;color:var(--b);font-size:14px;text-transform:uppercase}
+.fkeys b{color:var(--w)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .ghost{display:flex;gap:8px;align-items:center}
+  .gblk{margin-bottom:0;height:34px;flex:1}
+  .gblk:nth-child(3),.gblk:nth-child(4),.gblk:nth-child(6),.gblk:nth-child(8){width:auto}
+}
+</style>
+</head>
+<body>
+<!-- 翻页源：100 索引 / 102 天气 / 104 节目单 -->
+<input class="pgi" type="radio" name="pg" id="p100" checked>
+<input class="pgi" type="radio" name="pg" id="p102">
+<input class="pgi" type="radio" name="pg" id="p104">
+
+<div class="screen">
+  <!-- 页眉蓝条 -->
+  <header class="hd">
+    <span class="logo">CITYTEXT</span>
+    <span class="date">周六 10月24<span class="colon">:</span>18:52</span>
+    <span class="pg up"></span>
+  </header>
+
+  <div class="grid">
+    <!-- 左：正文（随页码翻转） -->
+    <div class="pages">
+      <!-- P100 索引 -->
+      <section class="pg pg100">
+        <div class="pgtt"><span class="tag">内容索引</span><span class="en">INDEX · 输入页码直接跳转</span></div>
+        <div class="list">
+          <label class="row t-y" for="p102"><span class="tag">天气预报</span><span class="sub">全国城市 24 小时 · 晨练指数</span><span class="no">P102</span></label>
+          <div class="row info t-g"><span class="tag">体育快讯</span><span class="sub">英超：蓝月亮 3:1 红军 · 国安续约</span><span class="no">P105</span></div>
+          <div class="row info t-m"><span class="tag">财经市场</span><span class="sub">沪指收涨 0.8% · 板块一片飘红</span><span class="no">P103</span></div>
+          <label class="row t-b" for="p104"><span class="tag">电视节目</span><span class="sub">今晚 CCTV1 全套节目单</span><span class="no">P104</span></label>
+          <div class="row info t-r"><span class="tag">突发快讯</span><span class="sub">台风「白鹿」路径东偏，周末大风</span><span class="no">P106</span></div>
+          <div class="row info t-c"><span class="tag">交通信息</span><span class="sub">地铁 2 号线晚高峰限流 15 分钟</span><span class="no">P107</span></div>
+        </div>
+        <p class="note">本页为数字电视怀旧彩蛋 · 数据来自 1997 年的模拟广播</p>
+        <p class="note2">按彩色行块直接跳页 · 翻页瞬时 · 无小写无圆角</p>
+      </section>
+
+      <!-- P102 天气 -->
+      <section class="pg pg102">
+        <div class="pgtt"><span class="tag">天气预报</span><span class="en">WEATHER · 24 小时预报</span></div>
+        <div class="list">
+          <div class="li hot"><span class="k">北京</span><span class="v">晴 · 西北风 3 级 · 08-18℃ · 晨练指数 适宜</span></div>
+          <div class="li c1"><span class="k">上海</span><span class="v">多云 · 14-21℃ · 紫外线 中等</span></div>
+          <div class="li c2"><span class="k">广州</span><span class="v">雷阵雨转多云 · 21-27℃ · 携伞出行</span></div>
+          <div class="li c3"><span class="k">成都</span><span class="v">阴 · 13-19℃ · 空气质量 良</span></div>
+          <div class="li"><span class="k">哈尔滨</span><span class="v">晴 · -6-02℃ · 请添衣保暖</span></div>
+          <div class="li"><span class="k">乌鲁木齐</span><span class="v">小雪 · -4-03℃ · 道路结冰黄色预警</span></div>
+        </div>
+        <p class="note">数据由模拟中央气象台 18:00 提供 · 下一轮广播循环自动刷新</p>
+      </section>
+
+      <!-- P104 节目单 -->
+      <section class="pg pg104">
+        <div class="pgtt"><span class="tag">电视节目</span><span class="en">TV LISTINGS · 今晚 CCTV1</span></div>
+        <div class="list">
+          <div class="li"><span class="k">18:55</span><span class="v">动画城 · 大风车重播精选</span></div>
+          <div class="li hot"><span class="k">19:00</span><span class="v">新闻联播</span></div>
+          <div class="li"><span class="k">19:38</span><span class="v">焦点访谈 · 关键一秒</span></div>
+          <div class="li c1"><span class="k">20:05</span><span class="v">黄金剧场 · 山河故人 第 21 集</span></div>
+          <div class="li c2"><span class="k">21:50</span><span class="v">纪录专题 · 蓝色星球 II 深海一瞥</span></div>
+          <div class="li c3"><span class="k">22:45</span><span class="v">晚间天气预报 · 次日出行提示</span></div>
+        </div>
+        <p class="note">节目如有临时调整，以当天电视信号为准</p>
+      </section>
+    </div>
+
+    <!-- 右：未加载内容区 -->
+    <aside class="ghost">
+      <div>
+        <h4>子页区 · 等待下一轮广播循环</h4>
+        <div class="gblk"></div><div class="gblk"></div><div class="gblk"></div>
+        <div class="gblk"></div><div class="gblk"></div><div class="gblk"></div>
+        <div class="gblk"></div><div class="gblk"></div>
+        <p class="waitline">P101 未收到信号 <b>■</b></p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 底部页码键 -->
+  <footer class="pagekeys">
+    <span class="lbl">直接输入页码：</span>
+    <label class="pk" for="p100">100</label>
+    <label class="pk" for="p102">102</label>
+    <label class="pk" for="p104">104</label>
+    <span class="fkeys"><b>[R]</b> 返回索引 · <b>[N]</b> 下一页</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鲜风严选 · 移动商城（Vant 风格 · 桌面响应式）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #F7F8FA;
+    color: #323233;
+    font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; }
+  a { text-decoration: none; color: inherit; }
+  button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+  input { border: 0; outline: 0; font: inherit; background: transparent; }
+  body.lock { overflow: hidden; }
+
+  /* 触摸反馈：按压变灰 */
+  .press { position: relative; }
+  .press:active { filter: brightness(.93); }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== 顶部导航栏 ===== */
+  .top { position: sticky; top: 0; z-index: 50; background: #FFFFFF; border-bottom: 1px solid #EBEDF0; }
+  .top-in { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 8px; flex: none; }
+  .brand .lg { width: 28px; height: 28px; border-radius: 4px; background: #1989FA; display: flex; align-items: center; justify-content: center; }
+  .brand b { font-size: 16px; letter-spacing: .5px; }
+  .search { flex: 0 1 420px; height: 36px; background: #F7F8FA; border-radius: 4px; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .search input { flex: 1; min-width: 0; font-size: 13px; color: #323233; }
+  .search input::placeholder { color: #969799; }
+  .top-r { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .lnk { display: flex; align-items: center; gap: 5px; font-size: 13px; color: #1989FA; padding: 8px 2px; }
+  .icbtn { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #323233; border-radius: 4px; }
+  .badge { position: absolute; top: 3px; right: 1px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #EE0A24; color: #FFFFFF; font-size: 10px; line-height: 16px; text-align: center; font-style: normal; }
+
+  /* ===== 主视觉 Banner ===== */
+  .banner { position: relative; margin-top: 12px; height: 300px; border-radius: 4px; overflow: hidden; background: #F2F3F5; }
+  .banner img { width: 100%; height: 100%; object-fit: cover; }
+  .banner .mask { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(50, 50, 51, .55) 0%, rgba(50, 50, 51, .16) 46%, rgba(50, 50, 51, 0) 72%); }
+  .banner .tx { position: absolute; left: 32px; top: 50%; transform: translateY(-50%); color: #FFFFFF; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .banner h1 { font-size: 28px; line-height: 1.25; letter-spacing: 2px; text-shadow: 0 1px 4px rgba(50, 50, 51, .35); }
+  .banner .tx p { font-size: 14px; opacity: .94; }
+  .banner .go { margin-top: 4px; height: 36px; padding: 0 18px; border-radius: 4px; background: #FFFFFF; color: #1989FA; font-size: 13px; font-weight: 600; display: flex; align-items: center; }
+
+  .card { background: #FFFFFF; border-radius: 4px; box-shadow: 0 2px 8px rgba(50, 50, 51, .04); }
+
+  /* ===== 金刚区 ===== */
+  .kk { margin-top: 12px; padding: 18px 8px; display: grid; grid-template-columns: repeat(5, 1fr); }
+  .kk a { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 0; border-radius: 4px; }
+  .kk .tile { width: 52px; height: 52px; border-radius: 4px; background: rgba(25, 137, 250, .08); color: #1989FA; display: flex; align-items: center; justify-content: center; }
+  .kk a > span:last-child { font-size: 12px; color: #323233; }
+
+  /* ===== 领券条 ===== */
+  .cp { margin-top: 12px; border-radius: 4px; background: linear-gradient(90deg, rgba(25, 137, 250, .10), rgba(25, 137, 250, .04)); display: flex; align-items: center; gap: 10px; padding: 10px 16px; }
+  .cp .cptx { display: flex; flex-direction: column; min-width: 0; }
+  .cp b { font-size: 14px; }
+  .cp .d { font-size: 12px; color: #969799; }
+  .cbtn { margin-left: auto; flex: none; height: 32px; padding: 0 18px; border-radius: 4px; background: #1989FA; color: #FFFFFF; font-size: 13px; font-weight: 600; }
+
+  /* ===== 秒杀区 ===== */
+  .sec { margin-top: 12px; padding: 16px; }
+  .hd { display: flex; align-items: center; gap: 10px; }
+  .hd b { font-size: 16px; }
+  .cd-lb { font-size: 12px; color: #969799; }
+  .cd { display: flex; gap: 3px; }
+  .cd i { font-style: normal; background: #323233; color: #FFFFFF; border-radius: 4px; font-size: 11px; line-height: 1; padding: 4px 5px; font-variant-numeric: tabular-nums; }
+  .more { margin-left: auto; display: flex; align-items: center; gap: 2px; font-size: 12px; color: #1989FA; }
+  .sk { margin-top: 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .it .im { aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: #F2F3F5; }
+  .it .im img { width: 100%; height: 100%; object-fit: cover; }
+  .it .bd { padding: 10px 2px 0; }
+  .nm { font-size: 14px; line-height: 1.45; height: 40px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .prow { display: flex; align-items: baseline; margin-top: 6px; }
+  .pr { color: #EE0A24; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .pr small { font-size: 12px; margin-right: 1px; }
+  .og { color: #969799; font-size: 12px; text-decoration: line-through; margin-left: 6px; }
+  .bar { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+  .bar .tk { flex: 1; height: 4px; border-radius: 2px; background: #F2F3F5; overflow: hidden; }
+  .bar .tk i { display: block; height: 100%; border-radius: 2px; background: #1989FA; }
+  .bar > span { flex: none; font-size: 11px; color: #969799; }
+  .grab { margin-top: 10px; width: 100%; height: 32px; border-radius: 4px; background: #1989FA; color: #FFFFFF; font-size: 13px; font-weight: 600; }
+
+  /* ===== 推荐区 ===== */
+  .rhd { margin: 16px 2px 12px; display: flex; align-items: center; gap: 10px; }
+  .rhd b { font-size: 16px; }
+  .tabs { margin-left: auto; display: flex; gap: 4px; }
+  .tg { font-size: 13px; color: #969799; padding: 4px 12px; border-radius: 4px; }
+  .tg.on { color: #1989FA; font-weight: 600; background: rgba(25, 137, 250, .06); }
+  .rec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pc { border-radius: 4px; overflow: hidden; background: #FFFFFF; box-shadow: 0 2px 8px rgba(50, 50, 51, .04); }
+  .pc .im { aspect-ratio: 1 / 1; background: #F2F3F5; overflow: hidden; }
+  .pc .im img { width: 100%; height: 100%; object-fit: cover; }
+  .pc .bd { padding: 10px 12px 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; min-height: 18px; }
+  .tags i { font-style: normal; font-size: 10px; color: #969799; background: #F2F3F5; border-radius: 2px; padding: 1px 5px; line-height: 16px; }
+  .pft { display: flex; align-items: center; margin-top: 8px; }
+  .add { margin-left: auto; width: 28px; height: 28px; border-radius: 4px; background: #1989FA; display: flex; align-items: center; justify-content: center; }
+  .add::before { content: ""; position: absolute; inset: -8px; }
+  .empty { display: none; text-align: center; padding: 56px 0; color: #969799; font-size: 13px; }
+  .empty .cir { width: 72px; height: 72px; border-radius: 50%; background: #F2F3F5; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; }
+
+  .foot { padding: 28px 0 84px; text-align: center; font-size: 12px; color: #C8C9CC; }
+
+  /* ===== 底部标签栏 ===== */
+  .tbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #FFFFFF; border-top: 1px solid #EBEDF0; }
+  .tbar-in { max-width: 1200px; margin: 0 auto; display: flex; }
+  .tbar a { flex: 1; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #646566; }
+  .tbar a.on { color: #1989FA; font-weight: 600; }
+  .cart-b { position: absolute; top: 5px; left: calc(50% + 4px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #EE0A24; color: #FFFFFF; font-size: 10px; line-height: 16px; text-align: center; font-style: normal; }
+
+  /* ===== 底部弹层：领券中心 ===== */
+  .ov { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .7); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  .ov.open { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; transform: translateY(100%); transition: transform .3s ease; }
+  .sheet.open { transform: translateY(0); }
+  .sheet-in { max-width: 640px; margin: 0 auto; background: #FFFFFF; border-radius: 16px 16px 0 0; padding: 20px 24px 32px; position: relative; }
+  .sheet h3 { font-size: 16px; }
+  .x { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: #969799; }
+  .cou { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid #EBEDF0; }
+  .cou:last-child { border-bottom: 0; padding-bottom: 0; }
+  .amt { flex: none; width: 104px; border-right: 1px dashed #EBEDF0; padding-right: 12px; }
+  .amt b { display: block; color: #EE0A24; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .amt b small { font-size: 13px; }
+  .amt span { font-size: 11px; color: #969799; }
+  .inf { flex: 1; min-width: 0; }
+  .inf b { font-size: 14px; }
+  .inf p { font-size: 12px; color: #969799; margin-top: 2px; }
+  .claim { flex: none; height: 36px; padding: 0 20px; border-radius: 4px; background: #1989FA; color: #FFFFFF; font-size: 13px; font-weight: 600; }
+  .claim.ok { background: #F2F3F5; color: #969799; cursor: default; }
+  .claim.ok:active { filter: none; }
+
+  /* ===== 轻提示 ===== */
+  #toast { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 80; background: rgba(50, 50, 51, .92); color: #FFFFFF; font-size: 13px; padding: 10px 16px; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .2s ease; max-width: 70%; }
+  #toast.show { opacity: 1; }
+
+  @media (max-width: 1024px) {
+    .sk { grid-template-columns: repeat(2, 1fr); }
+    .rec-grid { grid-template-columns: repeat(2, 1fr); }
+    .banner { height: 240px; }
+  }
+  @media (max-width: 640px) {
+    .wrap, .top-in { padding: 0 12px; }
+    .search { display: none; }
+    .banner { height: 190px; }
+    .banner .tx { left: 16px; }
+    .banner h1 { font-size: 22px; }
+    .kk { padding: 12px 4px; }
+    .kk .tile { width: 44px; height: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#">
+      <span class="lg"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="1.4"><path d="M3.5 5.5h9l-.8 8H4.3z"/><path d="M6 5.5a2 2 0 0 1 4 0"/><path d="m6.4 8.4 1.6 1.6 1.6-1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <b>鲜风严选</b>
+    </a>
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#969799" stroke-width="1.4" stroke-linecap="round"><circle cx="7.2" cy="7.2" r="4.4"/><path d="m10.6 10.6 3 3"/></svg>
+      <input id="kw" type="search" placeholder="搜索秋日食补好物，如 咖啡 / 姜茶" autocomplete="off">
+    </label>
+    <div class="top-r">
+      <button class="lnk press js-coupon" type="button">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 6.6A1.6 1.6 0 0 1 4.1 5h7.8a1.6 1.6 0 0 1 1.6 1.6v.4a1.5 1.5 0 0 0 0 3v.4a1.6 1.6 0 0 1-1.6 1.6H4.1a1.6 1.6 0 0 1-1.6-1.6V10a1.5 1.5 0 0 0 0-3z"/><path d="M6.5 5.4v6.2" stroke-dasharray="1.5 1.8"/></svg>
+        领券中心
+      </button>
+      <button class="icbtn press" type="button" aria-label="购物车">
+        <svg width="21" height="21" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3.5 5.5h9l-.8 8H4.3z"/><path d="M6 5.5a2 2 0 0 1 4 0"/></svg>
+        <i class="badge js-cart-n">3</i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="banner">
+    <img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?q=80&w=1600&h=640&auto=format&fit=crop" alt="秋日食补节主会场" onerror="this.style.display='none'">
+    <div class="mask"></div>
+    <div class="tx">
+      <h1>秋日食补节</h1>
+      <p>产地直采 · 今日 20 点整点秒杀</p>
+      <a class="go press" href="#sec">立即逛逛</a>
+    </div>
+  </section>
+
+  <nav class="kk card">
+    <a class="press" href="#">
+      <span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 3.6 2.5 5.2 5.7.7-4.2 4 1.1 5.7L12 16.4l-5.1 2.8L8 13.5l-4.2-4 5.7-.7z"/></svg></span>
+      <span>每日上新</span>
+    </a>
+    <a class="press" href="#">
+      <span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13.2 3 6 13.4h5l-1.2 7.6L17 10.6h-5z"/></svg></span>
+      <span>限时秒杀</span>
+    </a>
+    <a class="press" href="#">
+      <span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 2"/></svg></span>
+      <span>整点抢购</span>
+    </a>
+    <a class="press" href="#">
+      <span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3.8c3.7 3.1 5.8 6.7 5.8 9.7a5.8 5.8 0 0 1-11.6 0c0-3 2.1-6.6 5.8-9.7z"/><path d="M12 8.6v9"/></svg></span>
+      <span>生鲜直达</span>
+    </a>
+    <a class="press" href="#">
+      <span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="6.6" height="6.6" rx="1.2"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.2"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.2"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.2"/></svg></span>
+      <span>分类甄选</span>
+    </a>
+  </nav>
+
+  <section class="cp">
+    <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#1989FA" stroke-width="1.3"><path d="M2.5 6.6A1.6 1.6 0 0 1 4.1 5h7.8a1.6 1.6 0 0 1 1.6 1.6v.4a1.5 1.5 0 0 0 0 3v.4a1.6 1.6 0 0 1-1.6 1.6H4.1a1.6 1.6 0 0 1-1.6-1.6V10a1.5 1.5 0 0 0 0-3z"/><path d="M6.5 5.4v6.2" stroke-dasharray="1.5 1.8"/></svg>
+    <div class="cptx"><b>全场通用券</b><span class="d">满 99 可用 · 今日已领 2.1 万张</span></div>
+    <button class="cbtn press js-coupon" type="button">领取</button>
+  </section>
+
+  <section class="sec card" id="sec">
+    <div class="hd">
+      <b>整点秒杀</b>
+      <span class="cd-lb">20:00 场 · 距结束</span>
+      <span class="cd"><i class="js-h">00</i><i class="js-m">00</i><i class="js-s">00</i></span>
+      <a class="more" href="#rec">全场 5 折起
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>
+      </a>
+    </div>
+    <div class="sk">
+      <div class="it">
+        <div class="im"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=480&h=360&auto=format&fit=crop" alt="武夷山岩茶" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="bd">
+          <p class="nm">武夷山岩茶 · 中火兰香 50g 罐装</p>
+          <div class="prow"><span class="pr"><small>¥</small>39.9</span><span class="og">¥79</span></div>
+          <div class="bar"><span class="tk"><i style="width:76%"></i></span><span>已抢 76%</span></div>
+          <button class="grab press js-add" type="button">马上抢</button>
+        </div>
+      </div>
+      <div class="it">
+        <div class="im"><img src="https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?q=80&w=480&h=360&auto=format&fit=crop" alt="冷榨椰子水" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="bd">
+          <p class="nm">冷榨椰子水 1L · 不加一滴水</p>
+          <div class="prow"><span class="pr"><small>¥</small>19.9</span><span class="og">¥35</span></div>
+          <div class="bar"><span class="tk"><i style="width:64%"></i></span><span>已抢 64%</span></div>
+          <button class="grab press js-add" type="button">马上抢</button>
+        </div>
+      </div>
+      <div class="it">
+        <div class="im"><img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?q=80&w=480&h=360&auto=format&fit=crop" alt="洛川红富士" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="bd">
+          <p class="nm">陕西洛川红富士 5kg 整箱</p>
+          <div class="prow"><span class="pr"><small>¥</small>45</span><span class="og">¥69</span></div>
+          <div class="bar"><span class="tk"><i style="width:88%"></i></span><span>已抢 88%</span></div>
+          <button class="grab press js-add" type="button">马上抢</button>
+        </div>
+      </div>
+      <div class="it">
+        <div class="im"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=480&h=360&auto=format&fit=crop" alt="有机胚芽米" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="bd">
+          <p class="nm">有机胚芽米 2.5kg · 当季新米</p>
+          <div class="prow"><span class="pr"><small>¥</small>29.9</span><span class="og">¥52</span></div>
+          <div class="bar"><span class="tk"><i style="width:52%"></i></span><span>已抢 52%</span></div>
+          <button class="grab press js-add" type="button">马上抢</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec" id="rec">
+    <div class="rhd">
+      <b>为你推荐</b>
+      <div class="tabs">
+        <button class="tg on press" data-k="z" type="button">综合</button>
+        <button class="tg press" data-k="s" type="button">销量</button>
+        <button class="tg press" data-k="p" type="button">价格</button>
+      </div>
+    </div>
+    <div class="rec-grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <span class="cir"><svg width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="#C8C9CC" stroke-width="1.2"><path d="M3.5 5.5h9l-.8 8H4.3z"/><path d="M6 5.5a2 2 0 0 1 4 0"/></svg></span>
+      未找到相关商品，换个词试试
+    </div>
+  </section>
+
+  <footer class="foot">鲜风严选 · Vant 风格演示页面 · 数据均为示例</footer>
+</main>
+
+<nav class="tbar">
+  <div class="tbar-in">
+    <a class="on press" href="#">
+      <svg width="19" height="19" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M3 8 8 3.2 13 8"/><path d="M4.4 7.2v6.6h7.2V7.2"/></svg>
+      首页
+    </a>
+    <a class="press" href="#">
+      <svg width="19" height="19" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="2.5" width="4.6" height="4.6" rx="1"/><rect x="8.9" y="2.5" width="4.6" height="4.6" rx="1"/><rect x="2.5" y="8.9" width="4.6" height="4.6" rx="1"/><rect x="8.9" y="8.9" width="4.6" height="4.6" rx="1"/></svg>
+      分类
+    </a>
+    <a class="press" href="#">
+      <svg width="19" height="19" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3.5 5.5h9l-.8 8H4.3z"/><path d="M6 5.5a2 2 0 0 1 4 0"/></svg>
+      <i class="cart-b js-cart-n">3</i>
+      购物车
+    </a>
+    <a class="press" href="#">
+      <svg width="19" height="19" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="5.6" r="2.5"/><path d="M3.2 13.6c.7-2.6 2.6-4 4.8-4s4.1 1.4 4.8 4"/></svg>
+      我的
+    </a>
+  </div>
+</nav>
+
+<div class="ov" id="ov"></div>
+<section class="sheet" id="sheet" role="dialog" aria-label="领券中心">
+  <div class="sheet-in">
+    <h3>领券中心</h3>
+    <button class="x press" id="shClose" type="button" aria-label="关闭">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4 4 8 8M12 4 4 12"/></svg>
+    </button>
+    <div class="cou">
+      <div class="amt"><b><small>¥</small>15</b><span>满 99 可用</span></div>
+      <div class="inf"><b>全场通用券</b><p>有效期至 11-08 · 全品类可用</p></div>
+      <button class="claim press js-claim" type="button">立即领取</button>
+    </div>
+    <div class="cou">
+      <div class="amt"><b><small>¥</small>30</b><span>满 199 可用</span></div>
+      <div class="inf"><b>生鲜专享券</b><p>有效期至 11-02 · 生鲜直采频道</p></div>
+      <button class="claim press js-claim" type="button">立即领取</button>
+    </div>
+    <div class="cou">
+      <div class="amt"><b><small>¥</small>8</b><span>无门槛</span></div>
+      <div class="inf"><b>新人见面券</b><p>注册 7 天内有效 · 每人限领 1 张</p></div>
+      <button class="claim press js-claim" type="button">立即领取</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" role="status"></div>
+
+<script>
+  (function () {
+    'use strict';
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+    let tt = null;
+    const toast = m => {
+      const t = $('#toast');
+      t.textContent = m;
+      t.classList.add('show');
+      clearTimeout(tt);
+      tt = setTimeout(() => t.classList.remove('show'), 1600);
+    };
+
+    let cart = 3;
+    document.addEventListener('click', e => {
+      if (e.target.closest('.js-add')) {
+        cart++;
+        $$('.js-cart-n').forEach(n => n.textContent = cart);
+        toast('已加入购物车');
+      }
+      if (e.target.closest('.js-coupon')) {
+        $('#ov').classList.add('open');
+        $('#sheet').classList.add('open');
+        document.body.classList.add('lock');
+      }
+    });
+    const closeSheet = () => {
+      $('#ov').classList.remove('open');
+      $('#sheet').classList.remove('open');
+      document.body.classList.remove('lock');
+    };
+    $('#ov').addEventListener('click', closeSheet);
+    $('#shClose').addEventListener('click', closeSheet);
+    $$('.js-claim').forEach(b => b.addEventListener('click', () => {
+      if (b.classList.contains('ok')) return;
+      b.classList.add('ok');
+      b.textContent = '已领取';
+      toast('领取成功，已存入卡包');
+    }));
+
+    const GOODS = [
+      { name: '云南小粒咖啡豆 · 中深焙 454g 可现磨', p: '68', o: '96', price: 68, sales: 2318, tags: ['顺丰包邮', '上新'], img: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=640&h=640&auto=format&fit=crop' },
+      { name: '有机西兰花 单颗约 350g 晨采直达', p: '9.9', o: '15.8', price: 9.9, sales: 8906, tags: ['坏果包赔'], img: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?q=80&w=640&h=640&auto=format&fit=crop' },
+      { name: '香薰蜡烛 大豆蜡 180g 雪松夜话', p: '59', o: '89', price: 59, sales: 1523, tags: ['赠火柴'], img: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=640&h=640&auto=format&fit=crop' },
+      { name: '珊瑚绒加厚浴巾 70×140cm 吸水速干', p: '39', o: '59', price: 39, sales: 4361, tags: ['第二件半价'], img: 'https://images.unsplash.com/photo-1604709177225-055f99402ea3?q=80&w=640&h=640&auto=format&fit=crop' },
+      { name: '手工黑糖姜茶 独立小包 12 块装', p: '25.9', o: '39', price: 25.9, sales: 6742, tags: ['暖冬特惠'], img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=640&h=640&auto=format&fit=crop' },
+      { name: '每日坚果 30 包混合装 孕妇可食', p: '79', o: '129', price: 79, sales: 3059, tags: ['临期特卖'], img: 'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?q=80&w=640&h=640&auto=format&fit=crop' }
+    ];
+    const grid = $('#grid');
+    let kw = '', sortK = 'z';
+    const view = () => {
+      let l = GOODS.slice();
+      if (kw) l = l.filter(g => g.name.toLowerCase().includes(kw));
+      if (sortK === 's') l.sort((a, b) => b.sales - a.sales);
+      if (sortK === 'p') l.sort((a, b) => a.price - b.price);
+      return l;
+    };
+    const tpl = g => '<div class="pc press"><div class="im"><img src="' + g.img + '" alt="' + g.name + '" loading="lazy" onerror="this.style.display=\'none\'"></div><div class="bd"><p class="nm">' + g.name + '</p><div class="tags">' + g.tags.map(t => '<i>' + t + '</i>').join('') + '</div><div class="pft"><span class="pr"><small>¥</small>' + g.p + '</span><span class="og">¥' + g.o + '</span><button class="add press js-add" type="button" aria-label="加入购物车"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg></button></div></div></div>';
+    const render = () => {
+      const l = view();
+      grid.innerHTML = l.map(tpl).join('');
+      $('#empty').style.display = l.length ? 'none' : 'block';
+    };
+    $$('.tg').forEach(t => t.addEventListener('click', () => {
+      $$('.tg').forEach(x => x.classList.remove('on'));
+      t.classList.add('on');
+      sortK = t.dataset.k;
+      render();
+    }));
+    $('#kw').addEventListener('input', e => {
+      kw = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    $$('.tbar a').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      $$('.tbar a').forEach(x => x.classList.remove('on'));
+      a.classList.add('on');
+    }));
+
+    const pad = n => (n < 10 ? '0' : '') + n;
+    const tick = () => {
+      const n = new Date(), t = new Date(n);
+      t.setHours(20, 0, 0, 0);
+      if (t <= n) t.setDate(t.getDate() + 1);
+      const d = Math.floor((t - n) / 1000);
+      $('.js-h').textContent = pad(Math.floor(d / 3600));
+      $('.js-m').textContent = pad(Math.floor(d % 3600 / 60));
+      $('.js-s').textContent = pad(d % 60);
+    };
+    render();
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>

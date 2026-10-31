@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酸雨节 ACID RAIN FEST VOL.6 · 酸性设计演示</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@1,700;1,900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0D0A1C; --ink:#141024; --panel:#171230; --panel2:#221A3E;
+  --acid:#D6FF3F; --acid-soft:#E9FF8A; --volt:#8B5CF6; --volt-soft:#C9B8FF;
+  --paper:#F4EFFF; --dim:#B7ACD9;
+  --chrome1:#FFFFFF; --chrome2:#C7D3E4; --chrome3:#8D9BAF; --chrome4:#4E5866;
+  --mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+  --serif:'Noto Serif SC','Songti SC',serif;
+  --disp:'Playfair Display','Noto Serif SC',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--deep); color:var(--paper); font-family:var(--mono);
+  overflow-x:hidden; position:relative; min-height:100vh;
+}
+::selection{background:var(--acid); color:var(--ink)}
+/* 网格线底 */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg, rgba(139,92,246,.07) 0 1px, transparent 1px 90px),
+    repeating-linear-gradient(0deg, rgba(139,92,246,.05) 0 1px, transparent 1px 90px),
+    radial-gradient(1200px 700px at 75% -10%, rgba(139,92,246,.16), transparent 60%),
+    radial-gradient(900px 600px at 8% 108%, rgba(214,255,63,.07), transparent 55%);
+}
+.grain{
+  position:fixed; inset:0; z-index:70; pointer-events:none; opacity:.06; mix-blend-mode:overlay;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.4'/></svg>");
+}
+.scan{
+  position:fixed; inset:0; z-index:69; pointer-events:none; opacity:.5;
+  background:repeating-linear-gradient(0deg, rgba(244,239,255,.025) 0 1px, transparent 1px 4px);
+}
+.svgdefs{position:absolute; width:0; height:0; overflow:hidden}
+.wrap{position:relative; z-index:2; max-width:1440px; margin:0 auto; padding:0 40px}
+
+/* ============ 顶栏 ============ */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(13,10,28,.78); backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(214,255,63,.16);
+}
+.bar{display:flex; align-items:center; gap:14px; height:64px}
+.brand{
+  font-family:var(--serif); font-weight:900; font-style:italic;
+  font-size:22px; color:var(--acid); letter-spacing:1px;
+  transform:skewX(-6deg); display:inline-block; white-space:nowrap;
+  text-shadow:2px 0 0 rgba(139,92,246,.55);
+}
+.tag{
+  font-size:10px; letter-spacing:2px; color:var(--dim);
+  border:1px solid rgba(183,172,217,.35); padding:3px 8px; border-radius:2px; white-space:nowrap;
+}
+.tag.purple{color:var(--volt-soft); border-color:rgba(139,92,246,.6)}
+.status{
+  margin-left:auto; display:flex; align-items:center; gap:8px;
+  background:var(--acid); color:var(--ink); font-weight:700; font-size:11px; letter-spacing:1px;
+  padding:5px 12px; border-radius:999px; box-shadow:3px 3px 0 var(--volt); white-space:nowrap;
+}
+.status i{width:7px; height:7px; border-radius:50%; background:var(--volt); animation:blink 1.2s steps(2) infinite}
+nav{display:flex; gap:22px; margin-left:8px}
+nav a{color:var(--dim); text-decoration:none; font-size:12px; letter-spacing:2px; transition:.2s}
+nav a::before{content:"// "; color:rgba(214,255,63,.55)}
+nav a:hover{color:var(--acid); text-shadow:1px 0 var(--volt)}
+@keyframes blink{50%{opacity:.15}}
+
+/* ============ 液态 blob ============ */
+.blob{
+  position:absolute; z-index:1; pointer-events:none;
+  border-radius:42% 58% 62% 38% / 55% 44% 56% 45%;
+  mix-blend-mode:screen; filter:saturate(1.25);
+  animation:morph 9s ease-in-out infinite alternate, drift 16s ease-in-out infinite alternate;
+  will-change:transform,border-radius;
+}
+.blob::after{
+  content:""; position:absolute; inset:8%;
+  border-radius:inherit;
+  background:radial-gradient(38% 30% at 32% 26%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%);
+  mix-blend-mode:screen;
+}
+.blob.c1{background:conic-gradient(from 40deg, #D6FF3F, #8B5CF6, #2A2050, #D6FF3F)}
+.blob.c2{
+  background:conic-gradient(from 210deg, #FFFFFF, #C7D3E4 18%, #8D9BAF 32%, #F4EFFF 48%, #8B5CF6 62%, #D6FF3F 78%, #FFFFFF);
+  animation-duration:7s,19s;
+}
+.blob.ring{
+  background:radial-gradient(closest-side, transparent 52%, #C7D3E4 58%, #FFFFFF 66%, #8D9BAF 74%, rgba(139,92,246,.85) 88%, transparent 94%);
+  border-radius:50%;
+}
+@keyframes morph{
+  0%{border-radius:42% 58% 62% 38% / 55% 44% 56% 45%; rotate:0deg}
+  50%{border-radius:62% 38% 44% 56% / 42% 62% 38% 58%; rotate:8deg}
+  100%{border-radius:38% 62% 55% 45% / 60% 38% 55% 45%; rotate:-6deg}
+}
+@keyframes drift{from{translate:0 0}to{translate:34px -42px}}
+
+/* ============ HERO ============ */
+.hero{position:relative; z-index:2; overflow:hidden; padding:96px 0 90px; min-height:86vh; display:flex; align-items:center}
+.hero .blob.b1{width:440px; height:400px; top:-110px; left:-90px; opacity:.85}
+.hero .blob.b2{width:360px; height:330px; top:200px; right:-80px; opacity:.9; filter:saturate(1.1) blur(1px)}
+.hero .blob.b3{width:280px; height:280px; bottom:-90px; left:34%; opacity:.8; animation-duration:11s,21s; z-index:6}
+.hero-inner{position:relative; z-index:3}
+.meta-tags{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:26px}
+.meta-tags .tag:first-child{color:var(--acid); border-color:rgba(214,255,63,.55)}
+.hero-title{position:relative; z-index:3; line-height:0}
+.hero-title svg{width:min(940px,88%); overflow:visible; filter:drop-shadow(0 0 26px rgba(214,255,63,.22)) drop-shadow(0 26px 70px rgba(139,92,246,.4))}
+.en-line{
+  position:relative; margin-top:18px;
+  font-family:var(--disp); font-style:italic; font-weight:900;
+  font-size:clamp(38px, 5.2vw, 74px); letter-spacing:2px; line-height:1.05;
+  background:linear-gradient(100deg, #FFFFFF 0%, #C7D3E4 18%, #8D9BAF 32%, #FFFFFF 46%, #D6FF3F 60%, #8D9BAF 72%, #F4EFFF 86%, #8B5CF6 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:sheen 6s ease-in-out infinite, glitch 7s steps(1) infinite;
+  filter:drop-shadow(0 10px 34px rgba(139,92,246,.35));
+}
+.en-ghost{
+  position:absolute; left:4px; top:4px; z-index:-1;
+  font-family:var(--disp); font-style:italic; font-weight:900;
+  font-size:clamp(38px, 5.2vw, 74px); letter-spacing:2px; line-height:1.05;
+  color:transparent; -webkit-text-stroke:1px rgba(139,92,246,.45);
+}
+@keyframes sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+@keyframes glitch{
+  0%,90%,100%{transform:none; text-shadow:none}
+  91%{transform:translateX(-4px); text-shadow:4px 0 var(--acid), -4px 0 var(--volt)}
+  93%{transform:translateX(3px)}
+  95%{transform:none; clip-path:inset(28% 0 42% 0); text-shadow:-6px 0 var(--acid)}
+  97%{clip-path:none}
+}
+.hero-cta{display:flex; flex-wrap:wrap; gap:18px; margin-top:38px; align-items:center}
+.btn-acid{
+  display:inline-block; background:var(--acid); color:var(--ink); text-decoration:none;
+  font-weight:700; font-size:13px; letter-spacing:3px; padding:16px 30px; border-radius:3px;
+  transform:skewX(-6deg); box-shadow:6px 6px 0 var(--volt);
+  transition:transform .18s cubic-bezier(.2,.9,.1,1), box-shadow .18s;
+}
+.btn-acid span{display:inline-block; transform:skewX(6deg)}
+.btn-acid:hover{transform:skewX(-6deg) translate(-3px,-3px); box-shadow:10px 10px 0 var(--volt)}
+.btn-ghost{
+  display:inline-block; text-decoration:none; font-size:12px; letter-spacing:3px; padding:15px 26px;
+  border:1px solid rgba(199,211,228,.55); border-radius:3px; color:var(--chrome2);
+  transform:skewX(-6deg); transition:.2s;
+}
+.btn-ghost span{display:inline-block; transform:skewX(6deg)}
+.btn-ghost:hover{border-color:var(--acid); color:var(--acid); box-shadow:4px 4px 0 rgba(139,92,246,.5)}
+.hero-note{
+  margin-top:26px; font-size:12px; color:var(--dim); line-height:1.9;
+  border-left:2px solid var(--volt); padding-left:14px; max-width:640px;
+}
+/* 工业小字标签层叠 */
+.side-labels{position:absolute; inset:0; z-index:4; pointer-events:none}
+.side-labels span{
+  position:absolute; font-size:10px; letter-spacing:3px; color:var(--paper);
+  border:1px solid rgba(244,239,255,.35); padding:4px 10px; background:rgba(20,16,36,.4);
+}
+.side-labels .lb1{top:120px; right:44px; transform:rotate(90deg); mix-blend-mode:difference}
+.side-labels .lb2{bottom:150px; left:38px; transform:rotate(-4deg); color:var(--acid); border-color:rgba(214,255,63,.5)}
+.side-labels .lb3{top:56%; right:8%; transform:rotate(6deg); color:var(--volt-soft); border-color:rgba(139,92,246,.6); background:rgba(139,92,246,.12)}
+/* 旋转贴纸 */
+.sticker{
+  position:absolute; z-index:5; right:12%; top:110px; width:120px; height:120px;
+  display:grid; place-items:center; text-align:center;
+  background:var(--acid); color:var(--ink); font-weight:700; font-size:11px; letter-spacing:2px;
+  clip-path:polygon(50% 0,61% 8%,74% 4%,80% 16%,93% 18%,93% 32%,100% 42%,94% 54%,98% 67%,87% 74%,85% 88%,71% 88%,62% 98%,50% 92%,38% 98%,29% 88%,15% 88%,13% 74%,2% 67%,6% 54%,0 42%,7% 32%,7% 18%,20% 16%,26% 4%,39% 8%);
+  animation:spin 26s linear infinite;
+  box-shadow:0 0 40px rgba(214,255,63,.35);
+}
+.sticker b{font-size:20px; letter-spacing:0; display:block; font-style:italic}
+@keyframes spin{to{rotate:360deg}}
+
+/* ============ 跑马灯 ============ */
+.strip{
+  position:relative; z-index:5; overflow:hidden; background:var(--acid);
+  transform:rotate(-1.3deg) scale(1.03); padding:11px 0;
+  border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+  box-shadow:0 14px 50px rgba(214,255,63,.22);
+}
+.strip .in{display:inline-block; white-space:nowrap; animation:mq 26s linear infinite}
+.strip .in span{font-weight:700; font-size:13px; letter-spacing:3px; color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ============ 分区标题 ============ */
+.sec{position:relative; z-index:2}
+.sec-head{display:flex; align-items:baseline; gap:18px; margin:110px 0 40px; flex-wrap:wrap}
+.sec-head h2{
+  font-family:var(--serif); font-weight:900; font-style:italic; font-size:clamp(30px,3.4vw,46px);
+  color:var(--acid); transform:skewX(-6deg); display:inline-block;
+  text-shadow:3px 0 0 rgba(139,92,246,.6);
+}
+.sec-head .en{font-size:11px; letter-spacing:3px; color:var(--dim)}
+.sec-head .rule{flex:1; height:1px; background:linear-gradient(90deg, rgba(139,92,246,.7), rgba(214,255,63,.2), transparent); min-width:80px}
+
+/* ============ 阵容 ============ */
+.lineup-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+.card{
+  position:relative; overflow:hidden; border-radius:6px; padding:24px 20px 22px;
+  background:linear-gradient(180deg, rgba(34,26,62,.88), rgba(20,16,36,.94));
+  border:1px solid rgba(139,92,246,.3);
+  transition:transform .25s cubic-bezier(.2,.9,.1,1), border-color .25s, box-shadow .25s;
+}
+.card::before{
+  content:""; position:absolute; top:0; left:0; height:2px; width:0;
+  background:linear-gradient(90deg, var(--acid), var(--volt)); transition:width .35s;
+}
+.card:hover{transform:translateY(-7px); border-color:rgba(214,255,63,.65); box-shadow:0 20px 44px rgba(0,0,0,.5), 8px 8px 0 rgba(139,92,246,.4)}
+.card:hover::before{width:100%}
+.card .no{
+  position:absolute; top:10px; right:14px; font-weight:700; font-size:42px; line-height:1;
+  color:transparent; -webkit-text-stroke:1px rgba(214,255,63,.45);
+}
+.blob-mini{width:64px; height:60px; position:relative; margin-bottom:14px; mix-blend-mode:normal; filter:saturate(1.3)}
+.card:nth-child(4n+2) .blob-mini{background:conic-gradient(from 90deg, #8B5CF6, #2A2050, #D6FF3F, #8B5CF6); animation-duration:6s,14s}
+.card:nth-child(4n+3) .blob-mini{
+  background:conic-gradient(from 300deg, #FFFFFF, #C7D3E4, #8D9BAF, #F4EFFF, #8B5CF6, #FFFFFF);
+  animation-duration:8s,18s;
+}
+.card:nth-child(4n+4) .blob-mini{background:conic-gradient(from 160deg, #D6FF3F, #EFFFBF, #8B5CF6, #D6FF3F); animation-duration:5.5s,12s}
+.card h3{
+  font-family:var(--serif); font-weight:900; font-style:italic; font-size:25px;
+  transform:skewX(-6deg); display:inline-block; letter-spacing:1px;
+}
+.card:hover h3{text-shadow:2px 0 var(--acid), -2px 0 var(--volt)}
+.card .role{margin-top:8px; font-size:10px; letter-spacing:2px; color:var(--acid)}
+.card:nth-child(even) .role{color:var(--volt-soft)}
+.card .desc{margin-top:10px; font-size:12px; color:var(--dim); line-height:1.8}
+.card .chip{
+  display:inline-block; margin-top:14px; font-size:10px; letter-spacing:2px; color:var(--dim);
+  border:1px dashed rgba(183,172,217,.4); padding:3px 8px; border-radius:2px;
+}
+.card .blob-mini::after{content:""; position:absolute; inset:8%; border-radius:inherit; background:radial-gradient(36% 28% at 32% 26%, rgba(255,255,255,.85), transparent 70%)}
+
+/* ============ 票务 ============ */
+.sold-bar{display:flex; align-items:center; gap:14px; margin:-14px 0 34px}
+.sold-bar .track{flex:1; max-width:520px; height:10px; border-radius:999px; background:rgba(139,92,246,.25); overflow:hidden; border:1px solid rgba(139,92,246,.5)}
+.sold-bar .fill{height:100%; width:72%; border-radius:999px; background:linear-gradient(90deg, var(--volt), var(--acid)); box-shadow:0 0 14px rgba(214,255,63,.6)}
+.sold-bar em{font-style:normal; font-size:11px; letter-spacing:2px; color:var(--acid)}
+.tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+.tier{
+  position:relative; overflow:hidden; border-radius:8px; padding:28px 26px;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid rgba(199,211,228,.16); display:flex; flex-direction:column;
+}
+.tier .name{font-family:var(--serif); font-style:italic; font-weight:900; font-size:19px; letter-spacing:1px}
+.tier .price{font-family:var(--disp); font-style:italic; font-weight:900; font-size:46px; color:var(--acid); margin:12px 0 6px}
+.tier .price small{font-family:var(--mono); font-style:normal; font-weight:400; font-size:12px; color:var(--dim); letter-spacing:1px}
+.tier ul{list-style:none; margin-top:8px}
+.tier li{font-size:12px; color:var(--dim); line-height:2.1}
+.tier li::before{content:"// "; color:var(--acid)}
+.tier .buy{
+  display:block; text-align:center; margin-top:auto; padding:13px 0; margin-top:20px;
+  border:1px solid rgba(214,255,63,.7); border-radius:4px; color:var(--acid);
+  font-weight:700; font-size:13px; letter-spacing:4px; text-decoration:none; transition:.2s;
+}
+.tier .buy:hover{background:var(--acid); color:var(--ink); box-shadow:5px 5px 0 rgba(139,92,246,.8)}
+.tier.hot{
+  background:linear-gradient(165deg, var(--acid-soft), var(--acid) 46%, #B8E62E);
+  border:none; color:var(--ink); transform:rotate(-1.3deg);
+  box-shadow:12px 12px 0 rgba(139,92,246,.85);
+}
+.tier.hot .name{color:var(--ink)}
+.tier.hot .price{color:var(--ink)}
+.tier.hot .price small{color:rgba(20,16,36,.7)}
+.tier.hot li{color:rgba(20,16,36,.85)}
+.tier.hot li::before{content:"// "; color:var(--volt)}
+.tier.hot .buy{background:var(--ink); border-color:var(--ink); color:var(--acid)}
+.tier.hot .buy:hover{background:var(--volt); border-color:var(--volt); color:#FFFFFF; box-shadow:5px 5px 0 rgba(20,16,36,.8)}
+.badge{
+  position:absolute; top:-12px; right:18px; background:var(--volt); color:#FFFFFF;
+  font-size:10px; font-weight:700; letter-spacing:2px; padding:5px 12px; border-radius:2px;
+  transform:rotate(3deg); box-shadow:3px 3px 0 rgba(20,16,36,.55); z-index:2;
+}
+.tier.sold{filter:grayscale(.55); border-style:dashed}
+.tier.sold .price{color:var(--dim); text-decoration:line-through; text-decoration-color:rgba(214,255,63,.7); text-decoration-thickness:3px}
+.tier.sold .buy{opacity:.45; cursor:not-allowed}
+.tier.sold .buy:hover{background:transparent; color:var(--dim); box-shadow:none}
+.soldout{
+  position:absolute; top:20px; right:-34px; background:var(--volt); color:#FFFFFF;
+  font-size:10px; font-weight:700; letter-spacing:4px; padding:5px 44px;
+  transform:rotate(32deg); box-shadow:0 6px 18px rgba(0,0,0,.4); z-index:2;
+}
+
+/* ============ 信息 ============ */
+.info-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; position:relative}
+.panel{
+  border:1px solid rgba(199,211,228,.18); border-radius:8px; padding:28px 30px;
+  background:rgba(23,18,48,.62); position:relative; overflow:hidden;
+}
+.panel h3{font-size:13px; letter-spacing:3px; color:var(--acid); margin-bottom:16px}
+.panel h3::before{content:"▚ "; color:var(--volt)}
+.panel p{font-size:13px; color:var(--dim); line-height:2.1}
+.panel b{color:var(--paper)}
+.panel .blob{width:180px; height:160px; right:-60px; bottom:-70px; opacity:.35; animation-duration:8s,18s}
+
+/* ============ 页脚 ============ */
+footer{
+  position:relative; z-index:2; margin-top:120px;
+  border-top:1px solid rgba(139,92,246,.35); padding:30px 0 36px;
+}
+.foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:11px; letter-spacing:1px; color:var(--dim)}
+.warn{color:var(--acid); animation:blink 2.4s steps(2) infinite}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg class="svgdefs" aria-hidden="true">
+  <defs>
+    <filter id="liq" x="-18%" y="-18%" width="136%" height="136%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.019" numOctaves="2" seed="7" result="n">
+        <animate attributeName="baseFrequency" dur="14s" values="0.011 0.019;0.017 0.027;0.011 0.019" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="gAcid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".16" stop-color="#EFFFBF"/>
+      <stop offset=".32" stop-color="#C6D94B"/><stop offset=".46" stop-color="#8FA22F"/>
+      <stop offset=".58" stop-color="#F6FFE0"/><stop offset=".72" stop-color="#D6FF3F"/>
+      <stop offset=".86" stop-color="#7C8F1F"/><stop offset="1" stop-color="#EAF6C0"/>
+    </linearGradient>
+    <linearGradient id="gVolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2EAFF"/><stop offset=".16" stop-color="#CDB6FF"/>
+      <stop offset=".32" stop-color="#8B5CF6"/><stop offset=".46" stop-color="#4C3399"/>
+      <stop offset=".58" stop-color="#E4D6FF"/><stop offset=".72" stop-color="#A78BFA"/>
+      <stop offset=".86" stop-color="#3A2A78"/><stop offset="1" stop-color="#D9C8FF"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap bar">
+    <span class="brand">酸雨节 VOL.6</span>
+    <span class="tag">ACID RAIN FEST</span>
+    <span class="tag purple">RAVE // NO SLEEP</span>
+    <nav>
+      <a href="#lineup">阵容</a>
+      <a href="#tickets">票务</a>
+      <a href="#info">须知</a>
+    </nav>
+    <span class="status"><i></i>早鸟票 72% 已售</span>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="blob c1 b1" aria-hidden="true"></div>
+    <div class="blob c2 b2" aria-hidden="true"></div>
+    <div class="blob ring b3" aria-hidden="true"></div>
+    <div class="side-labels" aria-hidden="true">
+      <span class="lb1">SYS.PH//1.0 — MELTING</span>
+      <span class="lb2">RAVE_PROTOCOL_06</span>
+      <span class="lb3">48H NO SLEEP</span>
+    </div>
+    <div class="sticker" aria-hidden="true"><span><b>pH=1</b>真的会<br>下酸雨</span></div>
+    <div class="wrap hero-inner">
+      <div class="meta-tags">
+        <span class="tag">2026.12.19 — 12.20</span>
+        <span class="tag purple">上海 · 西岸穹顶仓库 SHANGHAI WESTBUND DOME</span>
+        <span class="tag">22:00 — 06:00</span>
+      </div>
+      <div class="hero-title">
+        <svg viewBox="0 0 900 372" role="img" aria-label="酸雨 pH=1">
+          <g filter="url(#liq)">
+            <g transform="translate(58 14) skewX(-8)" opacity=".8">
+              <text x="14" y="316" font-family="'Noto Serif SC','Songti SC',serif" font-weight="900" font-size="300"
+                    fill="none" stroke="rgba(214,255,63,.28)" stroke-width="2">酸<tspan dx="6" dy="-192" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="80" fill="none" stroke="rgba(139,92,246,.5)">pH=1</tspan><tspan dx="6" dy="192">雨</tspan></text>
+            </g>
+            <g transform="translate(58 14) skewX(-8)">
+              <text x="0" y="302" font-family="'Noto Serif SC','Songti SC',serif" font-weight="900" font-size="300" fill="url(#gAcid)">酸<tspan dx="8" dy="-180" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="78" fill="#D6FF3F">pH=1</tspan><tspan dx="8" dy="180" fill="url(#gVolt)">雨</tspan></text>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="en-line">Acid Rain Fest <em style="font-style:italic">VOL.6</em>
+        <span class="en-ghost" aria-hidden="true">Acid Rain Fest VOL.6</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn-acid" href="#tickets"><span>抢购早鸟票 ¥268</span></a>
+        <a class="btn-ghost" href="#lineup"><span>查看阵容 LINE-UP</span></a>
+      </div>
+      <p class="hero-note">⚠ 18+ 凭证入场 · 双日通票含地下通道接驳 · 雨衣由主办方发放（真的会下酸雨）</p>
+    </div>
+  </section>
+
+  <!-- 跑马灯 -->
+  <div class="strip" aria-hidden="true">
+    <div class="in">
+      <span>电压拉满 — VOL.6 — 12.19-20 — 上海西岸穹顶仓 — 铬酸锂 — 液体剪刀 — 氖气少年 — 48H NO SLEEP — 电压拉满 — VOL.6 — 12.19-20 — 上海西岸穹顶仓 — 铬酸锂 — 液体剪刀 — 氖气少年 — 48H NO SLEEP — </span>
+      <span>电压拉满 — VOL.6 — 12.19-20 — 上海西岸穹顶仓 — 铬酸锂 — 液体剪刀 — 氖气少年 — 48H NO SLEEP — 电压拉满 — VOL.6 — 12.19-20 — 上海西岸穹顶仓 — 铬酸锂 — 液体剪刀 — 氖气少年 — 48H NO SLEEP — </span>
+    </div>
+  </div>
+
+  <!-- 阵容 -->
+  <section id="lineup" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>阵容</h2>
+        <span class="en">LINE-UP // 8 UNITS // 2 STAGES</span>
+        <span class="rule"></span>
+      </div>
+      <div class="lineup-grid">
+        <article class="card">
+          <span class="no">01</span>
+          <div class="blob blob-mini" aria-hidden="true"></div>
+          <h3>铬酸锂</h3>
+          <p class="role">LIVE // ACID TECHNO</p>
+          <p class="desc">把 303 塞进液氮里的双人组，现场只演未发布母带。</p>
+          <span class="chip">12.19 / STAGE A</span>
+        </article>
+        <article class="card">
+          <span class="no">02</span>
+          <div class="blob blob-mini" aria-hidden="true"></div>
+          <h3>液体剪刀</h3>
+          <p class="role">DJ SET // BREAKBEAT</p>
+          <span class="chip">12.19 / STAGE B</span>
+        </article>
+        <article class="card">
+          <span class="no">03</span>
+          <div class="blob blob-mini" aria-hidden="true"></div>
+          <h3>氖气少年</h3>
+          <p class="role">DJ SET // NEON TRANCE</p>
+          <span class="chip">12.19 / STAGE A</span>
+        </article>
+        <article class="card">
+          <span class="no">04</span>
+          <div class="blob blob-mini" aria-hidden="true"></div>
+          <h3>碱式盐</h3>
+          <p class="role">LIVE // INDUSTRIAL EBM</p>
+          <span class="chip">12.19 / STAGE B</span>
+        </article>
+        <article class="card">
+          <span class="no">05</span>
+          <div class="blob blob-mini" aria-hidden="true"></div>
+          <h3>过载保护</h3>
+          <p class="role">DJ SET // GABBER</p>
+          <span class="chip">12.20 / STAGE A</span>
+        </article>
+        <article class="card">
+          <span class="no">06</span>
+          <div class="blob blob-mini" aria-hidden="true"></div>
+          <h3>紫电</h3>
+          <p class="role">DJ SET // HARDCORE</p>
+          <span class="chip">12.20 / STAGE B</span>
+        </article>
+        <article class="card">
+          <span class="no">07</span>
+          <div class="blob blob-mini" aria-hidden="true"></div>
+          <h3>雾电压</h3>
+          <p class="role">DJ SET // AMBIENT ACID</p>
+          <span class="chip">12.20 / STAGE A</span>
+        </article>
+        <article class="card">
+          <span class="no">08</span>
+          <div class="blob blob-mini" aria-hidden="true"></div>
+          <h3>钠水隆起</h3>
+          <p class="role">CLOSING // B2B ALL</p>
+          <p class="desc">闭幕 B2B：全部艺人上台，泳池规则的最后一支舞。</p>
+          <span class="chip">12.20 / CLOSING</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 票务 -->
+  <section id="tickets" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>票务</h2>
+        <span class="en">TICKETS // EARLY BIRD — 72% SOLD</span>
+        <span class="rule"></span>
+      </div>
+      <div class="sold-bar">
+        <div class="track"><div class="fill"></div></div>
+        <em>早鸟 72% 已售 // 售完即止</em>
+      </div>
+      <div class="tiers">
+        <article class="tier">
+          <p class="name">早鸟票 EARLY BIRD</p>
+          <p class="price">¥268<small> /双日</small></p>
+          <ul>
+            <li>双日通票 + 专属酸绿手环</li>
+            <li>限量镭射贴纸包 ×1</li>
+            <li>售完即止，不做补票</li>
+          </ul>
+          <a class="buy" href="#tickets">立即抢购</a>
+        </article>
+        <article class="tier hot">
+          <span class="badge">主推 PICK</span>
+          <p class="name">预售票 PRE-SALE · 主推</p>
+          <p class="price">¥328<small> /双日</small></p>
+          <ul>
+            <li>双日通票 + 快速入场通道</li>
+            <li>限定徽章 + 雨衣（含酸渍印花）</li>
+            <li>后台周边抽签资格</li>
+          </ul>
+          <a class="buy" href="#tickets">立即购买</a>
+        </article>
+        <article class="tier sold">
+          <span class="soldout">售罄 SOLD OUT</span>
+          <p class="name">现场票 DOOR</p>
+          <p class="price">¥398<small> /单日</small></p>
+          <ul>
+            <li>单日入场（当日 20:00 开售）</li>
+            <li>视现场容量排队入场</li>
+            <li>不含雨衣与贴纸包</li>
+          </ul>
+          <span class="buy">已售罄</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 信息 -->
+  <section id="info" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>信息</h2>
+        <span class="en">VENUE // RULES</span>
+        <span class="rule"></span>
+      </div>
+      <div class="info-grid">
+        <div class="panel">
+          <h3>场地与交通 VENUE</h3>
+          <p>上海 · 西岸穹顶仓库（龙腾大道 2350 号，虚构地址）。地铁 11 号线云锦路站 2 号口步行 8 分钟；
+          活动每晚 <b>05:30 / 06:10</b> 两班地下接驳车往返 3 号线漕溪路站。室内全场禁烟，
+          吸电子烟请前往穹顶外侧紫雾区。</p>
+          <div class="blob c2" aria-hidden="true"></div>
+        </div>
+        <div class="panel">
+          <h3>观演须知 RULES</h3>
+          <p><b>18+</b> 双证件核验入场；禁止专业摄影设备与自拍杆；耳机防噪棉免费领取；
+          <b>耳塞是入场礼</b>，请务必佩戴。失物招领设在 2 号安检口，闭馆后保留 48 小时。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 酸雨节组委会 ACID RAIN FEST（虚构活动演示）</span>
+    <span class="warn">// pH=1 · KEEP RAVING · KEEP MELTING</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var fine = window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!fine) return;
+  var blobs = Array.prototype.slice.call(document.querySelectorAll('.blob'));
+  window.addEventListener('pointermove', function(e){
+    var x = e.clientX / window.innerWidth - .5;
+    var y = e.clientY / window.innerHeight - .5;
+    blobs.forEach(function(el, i){
+      var d = (i % 4 + 2) * 9;
+      el.style.translate = (x * d).toFixed(1) + 'px ' + (y * d).toFixed(1) + 'px';
+    });
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>

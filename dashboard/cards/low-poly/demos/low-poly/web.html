@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>棱镜山谷 PRISM VALLEY — 低多边形开放探索游戏</title>
+<link rel="stylesheet" href="../../fonts.css">
+<style>
+:root{
+  --sky:#DDEBF5;
+  --bd:#2E5B84;--bm:#4A7BA6;--bl:#6FA8DC;--snow:#D9EAF7;
+  --od:#C95A36;--om:#E8734A;--ol:#F09B78;
+  --gd:#6E9A44;--gm:#8FBC5A;--gl:#A8CC7C;
+  --ink:#1E3A52;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--sky);color:var(--ink);font-family:"Montserrat","Inter","Noto Sans SC",sans-serif;overflow-x:hidden}
+::selection{background:var(--om);color:#fff}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 64px}
+
+/* ── 顶栏 ─────────────────────────────────── */
+header{padding:26px 0}
+.bar{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.14em;font-size:15px}
+.logo svg{width:30px;height:26px}
+.logo small{font-weight:400;font-size:11px;letter-spacing:.3em;opacity:.7}
+nav{display:flex;gap:40px;font-size:13px;font-weight:600;letter-spacing:.12em}
+nav a{padding:6px 2px;border-bottom:3px solid transparent;transition:border-color .2s,color .2s}
+nav a:hover{border-bottom-color:var(--om);color:var(--bm)}
+.cta{
+  display:inline-block;font-size:13px;font-weight:700;letter-spacing:.1em;color:#fff;
+  background:var(--od);padding:12px 26px;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  transition:filter .2s,transform .2s;
+}
+.cta:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.cta.ghost{background:#fff;color:var(--bm);box-shadow:inset 0 0 0 2px var(--bm)}
+.cta.ghost:hover{color:var(--om);box-shadow:inset 0 0 0 2px var(--om)}
+
+/* ── 英雄：大字悬在棱面世界之外 ─────────────── */
+.hero{position:relative;padding:34px 0 90px}
+.stage{position:relative}
+.scene{width:100%;height:auto;display:block;animation:fadein .8s ease both}
+.scene .f-d{fill:var(--bd)}.scene .f-m{fill:var(--bm)}.scene .f-l{fill:var(--bl)}.scene .f-s{fill:var(--snow)}
+.scene .o-d{fill:var(--od)}.scene .o-m{fill:var(--om)}.scene .o-l{fill:var(--ol)}
+.scene .g-d{fill:var(--gd)}.scene .g-m{fill:var(--gm)}.scene .g-l{fill:var(--gl)}
+.scene polygon{transition:fill .6s ease}
+.scene polygon:hover{filter:brightness(1.14)}
+.drift{animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-14px)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.g1,.g2,.g3{animation:assemble .7s cubic-bezier(.2,.9,.3,1) both}
+.g2{animation-delay:.18s}.g3{animation-delay:.36s}
+@keyframes assemble{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+.deco{animation:float 6s ease-in-out infinite alternate}
+.deco.d2{animation-delay:1.4s}.deco.d3{animation-delay:2.6s}.deco.d4{animation-delay:3.5s}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(14px)}}
+
+.hero-txt{position:absolute;left:64px;top:96px;width:470px;z-index:2}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--bd);margin-bottom:20px}
+h1{font-size:56px;line-height:1.18;font-weight:700;letter-spacing:.01em;margin-bottom:24px}
+h1 span{color:var(--bm)}
+.sub{font-size:15px;line-height:1.9;color:#3E5872;max-width:400px;margin-bottom:34px}
+.hero-cta{display:flex;gap:16px}
+
+/* 时刻切换：棱面调色板整体换挡 */
+.timebar{position:absolute;right:64px;top:34px;z-index:2;display:flex;gap:10px}
+.timebar input,.stage-wrap>input{position:absolute;opacity:0;pointer-events:none}
+.timebar label{
+  cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.16em;padding:9px 18px;
+  background:rgba(255,255,255,.55);color:var(--bm);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  transition:all .25s;
+}
+.timebar label:hover{background:#fff}
+#tm1:checked~.timebar label[for=tm1],
+#tm2:checked~.timebar label[for=tm2],
+#tm3:checked~.timebar label[for=tm3]{background:var(--bm);color:#fff}
+#tm2:checked~.stage{--sky:#E9F4FB;--bd:#4A7BA6;--bm:#6FA8DC;--bl:#9CC3E8;--snow:#F2F9FE;--od:#E8734A;--om:#F09B78;--ol:#F8C3A4;--gd:#8FBC5A;--gm:#A8CC7C;--gl:#C2DD97}
+#tm3:checked~.stage{
+  --sky:#F2DFD2;--bd:#22415F;--bm:#345E86;--bl:#5B84AB;--snow:#E8CDBB;
+  --od:#A8431F;--om:#C95A36;--ol:#E8734A;
+  --gd:#56793B;--gm:#6E9A44;--gl:#8FBC5A;
+}
+.stage{background:var(--sky);transition:background .6s ease}
+
+/* ── 特性：棱面卡 ─────────────────────────── */
+.feats{padding:80px 0 30px}
+.feats h2,.stats h2,.pre h2{font-size:32px;font-weight:700;margin-bottom:8px}
+.feats .cap,.pre .cap{font-size:13px;letter-spacing:.24em;color:var(--bd);font-weight:700;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;padding:34px 30px 38px;position:relative;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+  transition:transform .25s}
+.card:hover{transform:translateY(-6px)}
+.card::before{content:"";position:absolute;top:0;left:0;width:100%;height:8px}
+.card.c1::before{background:linear-gradient(90deg,var(--bm) 0 33%,var(--bl) 33% 66%,var(--snow) 66%)}
+.card.c2::before{background:linear-gradient(90deg,var(--om) 0 33%,var(--ol) 33% 66%,var(--od) 66%)}
+.card.c3::before{background:linear-gradient(90deg,var(--gm) 0 33%,var(--gl) 33% 66%,var(--gd) 66%)}
+.card .no{font-size:13px;font-weight:700;color:var(--bm);letter-spacing:.2em;margin-bottom:16px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:14px}
+.card p{font-size:13.5px;line-height:1.9;color:#4A637C}
+
+/* ── 数据带 ───────────────────────────────── */
+.stats{padding:70px 0 30px}
+.stats .row{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px}
+.stat{padding:26px 28px;color:#fff}
+.stat:nth-child(1){background:var(--bm)}
+.stat:nth-child(2){background:var(--bd)}
+.stat:nth-child(3){background:var(--od)}
+.stat:nth-child(4){background:var(--gd)}
+.stat b{display:block;font-size:44px;font-weight:700;line-height:1.1}
+.stat span{font-size:13px;letter-spacing:.14em;opacity:.9}
+
+/* ── 尾部 CTA ─────────────────────────────── */
+.pre{padding:90px 0 100px;text-align:left}
+.pre p{font-size:15px;line-height:1.9;color:#3E5872;max-width:520px;margin:18px 0 34px}
+footer{background:var(--bm);color:#fff;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.1em}
+footer .tri{display:inline-block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--om);margin-right:10px}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="bar">
+    <div class="logo">
+      <svg viewBox="0 0 30 26"><polygon points="15,0 30,26 0,26" fill="#4A7BA6"/><polygon points="15,0 22,26 15,26" fill="#E8734A"/><polygon points="8,26 15,26 15,14" fill="#8FBC5A"/></svg>
+      棱镜山谷<small>PRISM VALLEY</small>
+    </div>
+    <nav><a href="#world">世界</a><a href="#feats">玩法</a><a href="#stats">数据</a></nav>
+    <a class="cta" href="#buy">加入愿望单</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap stage-wrap" style="position:relative">
+    <input type="radio" name="tm" id="tm1" checked>
+    <input type="radio" name="tm" id="tm2">
+    <input type="radio" name="tm" id="tm3">
+    <div class="timebar">
+      <label for="tm1">破晓</label><label for="tm2">正午</label><label for="tm3">黄昏</label>
+    </div>
+
+    <div class="hero-txt">
+      <span class="kicker">LOW-POLY OPEN WORLD</span>
+      <h1>一百个三角形，<br>画<span>一座山</span>。</h1>
+      <p class="sub">《棱镜山谷》是一款低多边形开放探索游戏。没有战斗，没有敌人——只有会随光变化的棱面群山、被风推着走的云，和一条随时可以停下来的路。</p>
+      <div class="hero-cta">
+        <a class="cta" href="#buy">加入愿望单</a>
+        <a class="cta ghost" href="#feats">观看预告</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="drift">
+        <!-- 浮空装饰三角 -->
+        <g class="g1">
+          <polygon class="o-m deco" points="700,96 714,122 686,122"/>
+          <polygon class="f-l deco d2" points="838,66 852,92 824,92"/>
+          <polygon class="g-m deco d3" points="560,120 574,146 546,146"/>
+          <polygon class="o-l deco d4" points="1136,300 1150,326 1122,326"/>
+        </g>
+        <!-- 太阳：8 面扇形 -->
+        <g class="g1">
+          <polygon class="o-m" points="1000,130 1078,130 1055,185"/>
+          <polygon class="o-d" points="1000,130 1055,185 1000,208"/>
+          <polygon class="o-m" points="1000,130 1000,208 945,185"/>
+          <polygon class="o-l" points="1000,130 945,185 922,130"/>
+          <polygon class="o-m" points="1000,130 922,130 945,75"/>
+          <polygon class="o-d" points="1000,130 945,75 1000,52"/>
+          <polygon class="o-m" points="1000,130 1000,52 1055,75"/>
+          <polygon class="o-l" points="1000,130 1055,75 1078,130"/>
+        </g>
+        <!-- 主山脉：脊线—中层 三角带 -->
+        <g class="g2">
+          <polygon class="f-m" points="40,520 150,430 150,458"/>
+          <polygon class="f-d" points="40,520 150,458 40,472"/>
+          <polygon class="f-l" points="150,430 250,470 250,486"/>
+          <polygon class="f-m" points="150,430 250,486 150,458"/>
+          <polygon class="f-m" points="250,470 360,300 360,432"/>
+          <polygon class="f-d" points="250,470 360,432 250,486"/>
+          <polygon class="f-l" points="360,300 470,380 470,462"/>
+          <polygon class="f-m" points="360,300 470,462 360,432"/>
+          <polygon class="f-m" points="470,380 560,330 560,438"/>
+          <polygon class="f-d" points="470,380 560,438 470,462"/>
+          <polygon class="o-m" points="560,330 620,130 620,296"/>
+          <polygon class="f-d" points="560,330 620,296 560,438"/>
+          <polygon class="f-l" points="620,130 720,300 720,398"/>
+          <polygon class="f-m" points="620,130 720,398 620,296"/>
+          <polygon class="f-l" points="720,300 790,260 790,372"/>
+          <polygon class="f-m" points="720,300 790,372 720,398"/>
+          <polygon class="f-l" points="790,260 900,390 900,428"/>
+          <polygon class="f-m" points="790,260 900,428 790,372"/>
+          <polygon class="o-l" points="900,390 990,330 990,412"/>
+          <polygon class="f-m" points="900,390 990,412 900,428"/>
+          <polygon class="f-l" points="990,330 1080,440 1080,455"/>
+          <polygon class="f-m" points="990,330 1080,455 990,412"/>
+          <polygon class="f-l" points="1080,440 1160,520 1160,502"/>
+          <polygon class="f-m" points="1080,440 1160,502 1080,455"/>
+        </g>
+        <!-- 山体：中层—基线 三角带 -->
+        <g class="g3">
+          <polygon class="f-d" points="40,472 150,458 150,520"/>
+          <polygon class="f-d" points="40,472 150,520 40,520"/>
+          <polygon class="f-m" points="150,458 250,486 250,520"/>
+          <polygon class="f-d" points="150,458 250,520 150,520"/>
+          <polygon class="f-d" points="250,486 360,432 360,520"/>
+          <polygon class="f-d" points="250,486 360,520 250,520"/>
+          <polygon class="f-m" points="360,432 470,462 470,520"/>
+          <polygon class="f-d" points="360,432 470,520 360,520"/>
+          <polygon class="f-m" points="470,462 560,438 560,520"/>
+          <polygon class="f-d" points="470,462 560,520 470,520"/>
+          <polygon class="f-d" points="560,438 620,296 620,520"/>
+          <polygon class="f-d" points="560,438 620,520 560,520"/>
+          <polygon class="f-m" points="620,296 720,398 720,520"/>
+          <polygon class="f-m" points="620,296 720,520 620,520"/>
+          <polygon class="f-m" points="720,398 790,372 790,520"/>
+          <polygon class="f-m" points="720,398 790,520 720,520"/>
+          <polygon class="f-m" points="790,372 900,428 900,520"/>
+          <polygon class="f-l" points="790,372 900,520 790,520"/>
+          <polygon class="f-m" points="900,428 990,412 990,520"/>
+          <polygon class="f-m" points="900,428 990,520 900,520"/>
+          <polygon class="f-l" points="990,412 1080,455 1080,520"/>
+          <polygon class="f-m" points="990,412 1080,520 990,520"/>
+          <polygon class="f-l" points="1080,455 1160,502 1160,520"/>
+          <polygon class="f-m" points="1080,455 1160,520 1080,520"/>
+        </g>
+        <!-- 雪线 -->
+        <g class="g2">
+          <polygon class="f-s" points="620,130 566,222 620,258"/>
+          <polygon class="f-s" points="620,130 620,258 674,222"/>
+          <polygon class="f-s" points="360,300 330,352 360,368"/>
+          <polygon class="f-s" points="360,300 360,368 390,352"/>
+          <polygon class="f-s" points="790,260 766,300 790,312"/>
+          <polygon class="f-s" points="790,260 790,312 814,300"/>
+        </g>
+        <!-- 林地地面 -->
+        <g class="g3">
+          <polygon class="g-d" points="0,512 130,505 150,600"/>
+          <polygon class="g-d" points="0,512 150,600 0,612"/>
+          <polygon class="g-m" points="130,505 280,518 300,616"/>
+          <polygon class="g-l" points="130,505 300,616 150,600"/>
+          <polygon class="g-m" points="280,518 430,502 450,604"/>
+          <polygon class="g-d" points="280,518 450,604 300,616"/>
+          <polygon class="g-l" points="430,502 580,514 600,614"/>
+          <polygon class="g-m" points="430,502 600,614 450,604"/>
+          <polygon class="g-m" points="580,514 730,506 750,602"/>
+          <polygon class="g-d" points="580,514 750,602 600,614"/>
+          <polygon class="g-l" points="730,506 880,518 900,615"/>
+          <polygon class="g-m" points="730,506 900,615 750,602"/>
+          <polygon class="g-m" points="880,518 1030,508 1050,605"/>
+          <polygon class="g-d" points="880,518 1050,605 900,615"/>
+          <polygon class="g-l" points="1030,508 1200,514 1200,610"/>
+          <polygon class="g-m" points="1030,508 1200,610 1050,605"/>
+        </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="feats wrap" id="feats">
+  <p class="cap">GAME FEATURES</p>
+  <h2>少，就是立体感的全部秘密。</h2>
+  <div class="grid" id="world">
+    <div class="card c1">
+      <div class="no">01</div>
+      <h3>山谷会呼吸</h3>
+      <p>四个季节各有独立调色板：破晓的山蓝、正午的冰空、黄昏的棱橘。光照角度每变一度，所有棱面跟着一起闪变——你看到的每一帧都由一百个三角形重新拼一次。</p>
+    </div>
+    <div class="card c2">
+      <div class="no">02</div>
+      <h3>一人份的辽阔</h3>
+      <p>地图约九小时流程，没有主线催促。你可以在湖边坐一整个游戏日，看棱面湖水把落日切成三角碎片，然后什么都不做地继续往前走。</p>
+    </div>
+    <div class="card c3">
+      <div class="no">03</div>
+      <h3>把山谷带回家</h3>
+      <p>内置「棱镜相机」：自由环绕的镜头、可暂停的棱面闪光、一键导出无 UI 的纯色块风景。玩家社区已经用它产出了三万张桌面壁纸。</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats wrap" id="stats">
+  <p class="cap">BY THE NUMBERS</p>
+  <h2>用数据说话的棱面世界。</h2>
+  <div class="row">
+    <div class="stat"><b>100+</b><span>每座山的三角形预算</span></div>
+    <div class="stat"><b>4 × 3</b><span>四季 × 三种时刻调色板</span></div>
+    <div class="stat"><b>0</b><span>敌人的数量</span></div>
+    <div class="stat"><b>9h</b><span>一次完整徒步的平均时长</span></div>
+  </div>
+</section>
+
+<section class="pre wrap" id="buy">
+  <p class="cap">WISHLIST NOW</p>
+  <h2>山谷已经在生成中。</h2>
+  <p>《棱镜山谷》预计明年春天发售，首发登陆 PC 与 Switch。加入愿望单，开幕当天你会收到一封来自山脚邮局的信。</p>
+  <a class="cta" href="#buy">加入愿望单</a>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span class="tri"></span>棱镜山谷 PRISM VALLEY · 虚构演示作品</div>
+    <div>PRISM STUDIO © 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>

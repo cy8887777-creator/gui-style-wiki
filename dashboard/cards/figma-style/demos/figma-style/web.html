@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../fonts.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>画幕 Canvex — 团队实时协作设计画布</title>
+<style>
+  /* ===== Figma 风：暗灰画布 #1E1E1E + 五彩几何 + 2px 选中框（签名） ===== */
+  :root{
+    --canvas:#1E1E1E;   /* 画布灰 底 */
+    --panel:#2C2C2C;    /* 面板 */
+    --panel2:#383838;
+    --line:rgba(255,255,255,.10);
+    --tx:#E8E8E8;       /* 主文字 */
+    --tx2:#B3B3B3;
+    --purple:#A259FF;   /* Figma 紫 品牌 */
+    --green:#0ACF83;    /* 协作绿 光标 */
+    --blue:#1ABCFE;     /* 几何蓝 */
+    --red:#F24E1E;      /* 几何红 */
+    --salmon:#FF7262;   /* 几何橙红 */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--canvas);color:var(--tx);font-family:"Inter","Noto Sans SC",sans-serif;font-size:12px;-webkit-font-smoothing:antialiased;overflow:hidden}
+  .mono{font-family:"JetBrains Mono","Roboto Mono",monospace;letter-spacing:0}
+  svg{display:block}
+
+  /* ===== 工具栏 48px ===== */
+  .bar{height:48px;background:var(--panel);display:flex;align-items:center;padding:0 10px;gap:8px;border-bottom:1px solid var(--line)}
+  .ic{width:32px;height:32px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--tx2);cursor:pointer;transition:background .15s,color .15s}
+  .ic:hover{background:var(--panel2);color:var(--tx)}
+  .ic svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none}
+  .ic.on{background:rgba(26,188,254,.16);color:var(--blue)}
+  .logo{display:flex;align-items:center;gap:8px;padding:0 6px 0 2px}
+  .logo .mk{width:22px;height:22px}
+  .logo b{font-size:12.5px;font-weight:600;letter-spacing:.01em}
+  .sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+  .tools{display:flex;gap:2px}
+  .fname{flex:1;text-align:center;font-size:12px;color:var(--tx2);display:flex;align-items:center;justify-content:center;gap:8px}
+  .fname .saved{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--tx2)}
+  .fname .saved i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .avas{display:flex;padding-right:4px}
+  .avas span{width:24px;height:24px;border-radius:12px;border:2px solid var(--panel);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;margin-left:-6px}
+  .share{height:30px;padding:0 14px;border-radius:3px;background:var(--blue);color:#063045;font-size:12px;font-weight:600;display:flex;align-items:center;cursor:pointer;transition:filter .15s}
+  .share:hover{filter:brightness(1.1)}
+
+  /* ===== 三栏工具布局 ===== */
+  .app{display:grid;grid-template-columns:232px minmax(0,1fr) 256px;height:calc(100vh - 48px)}
+  .pane{background:var(--panel);display:flex;flex-direction:column;min-height:0}
+  .pane.l{border-right:1px solid var(--line)}
+  .pane.r{border-left:1px solid var(--line)}
+  .tabs{display:flex;border-bottom:1px solid var(--line)}
+  .tab{flex:1;text-align:center;padding:9px 0;font-size:11.5px;color:var(--tx2);cursor:pointer;border-bottom:2px solid transparent;transition:color .15s}
+  .tab:hover{color:var(--tx)}
+  .tab.on{color:var(--tx);border-bottom-color:var(--purple)}
+  .scrolly{overflow:auto;min-height:0}
+  .scrolly::-webkit-scrollbar{width:8px}
+  .scrolly::-webkit-scrollbar-thumb{background:#4a4a4a;border-radius:4px}
+
+  /* 图层树 */
+  .pg{display:flex;align-items:center;gap:6px;padding:8px 12px;font-size:11.5px;color:var(--tx2)}
+  .lay{display:flex;align-items:center;gap:7px;height:28px;padding:0 12px 0 20px;font-size:12px;color:var(--tx2);cursor:pointer;transition:background .15s,color .15s;border-left:2px solid transparent}
+  .lay:hover{background:rgba(255,255,255,.05);color:var(--tx)}
+  .lay.on{background:rgba(162,89,255,.16);color:var(--tx);border-left-color:var(--purple)}
+  .lay .lb{width:12px;height:12px;flex:none}
+  .lay .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lay .eye{opacity:.55}
+
+  /* ===== 画布 ===== */
+  .canvas{position:relative;background:var(--canvas);overflow:hidden;min-width:0}
+  .canvas .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px);background-size:28px 28px;mask-image:linear-gradient(#000 70%,transparent);-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+  .board{position:absolute;left:96px;top:64px;width:460px;height:340px;background:#FFFFFF;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+  .board .blabel{position:absolute;top:-20px;left:0;font-size:11px;color:#767676}
+  /* 画板内容：春节主视觉（用户内容） */
+  .art{position:relative;width:100%;height:100%;overflow:hidden}
+  .art .c1{position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:var(--red)}
+  .art .c2{position:absolute;right:44px;top:52px;width:64px;height:64px;border-radius:50%;border:10px solid var(--salmon);background:transparent}
+  .art .c3{position:absolute;left:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;background:rgba(162,89,255,.16)}
+  .art .t1{position:absolute;left:40px;top:108px;font-size:44px;font-weight:700;letter-spacing:6px;color:#1E1E1E}
+  .art .t2{position:absolute;left:42px;top:170px;font-size:11px;letter-spacing:3px;color:#8a8a8a;font-family:"JetBrains Mono",monospace}
+  .art .c4{position:absolute;left:42px;top:210px;width:10px;height:10px;border-radius:50%;background:var(--green)}
+  .art .t3{position:absolute;left:60px;top:204px;font-size:11px;color:#555}
+  /* 选中框（2px 品牌色 + 四角锚点） */
+  .sel{position:absolute;left:40px;top:104px;width:296px;height:56px;border:2px solid var(--purple);pointer-events:none}
+  .sel i{position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid var(--purple)}
+  .sel i:nth-child(1){left:-5px;top:-5px}
+  .sel i:nth-child(2){right:-5px;top:-5px}
+  .sel i:nth-child(3){left:-5px;bottom:-5px}
+  .sel i:nth-child(4){right:-5px;bottom:-5px}
+  .sel .size{position:absolute;left:50%;top:-26px;transform:translateX(-50%);background:var(--purple);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10px;padding:2px 6px;border-radius:2px;white-space:nowrap}
+  /* 画板整体的选择框（虚线 hover 态示意） */
+  .board-hl{position:absolute;left:96px;top:64px;width:460px;height:340px;border:1px dashed rgba(162,89,255,.5);pointer-events:none}
+  /* 协作光标（每人一色） */
+  .cur{position:absolute;display:flex;align-items:flex-start;gap:2px;z-index:5;animation:drift 4s ease-in-out infinite alternate}
+  .cur svg{width:16px;height:16px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+  .cur .tag{margin-top:12px;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:2px 8px 8px 8px;white-space:nowrap}
+  .cur.c1{left:58%;top:36%;animation-delay:.6s}
+  .cur.c1 .tag{background:var(--green);color:#053B2B}
+  .cur.c2{left:26%;top:66%}
+  .cur.c2 .tag{background:var(--blue);color:#063045}
+  @keyframes drift{from{transform:translate(0,0)}to{transform:translate(10px,8px)}}
+  /* 画布浮件 */
+  .zoom{position:absolute;left:14px;bottom:14px;display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--panel)}
+  .zoom span{padding:5px 9px;font-size:11px;color:var(--tx2);cursor:pointer;transition:background .15s,color .15s}
+  .zoom span:hover{background:var(--panel2);color:var(--tx)}
+  .zoom .val{color:var(--tx);border-left:1px solid var(--line);border-right:1px solid var(--line);font-family:"JetBrains Mono",monospace}
+  .hint{position:absolute;right:14px;bottom:14px;font-size:11px;color:var(--tx2);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:5px 9px}
+
+  /* ===== 属性面板 ===== */
+  .sec{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .sec h5{font-size:11px;color:var(--tx2);font-weight:500;margin-bottom:8px}
+  .al{display:flex;gap:4px}
+  .al span{flex:1;height:26px;border-radius:3px;background:var(--panel2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+  .al span:hover{background:#454545}
+  .al svg{width:14px;height:14px;stroke:var(--tx2);stroke-width:1.6;fill:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .fld{display:flex;align-items:center;gap:6px;background:var(--panel2);border-radius:3px;height:26px;padding:0 8px}
+  .fld em{font-style:normal;font-size:10.5px;color:var(--tx2);width:12px}
+  .fld b{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;color:var(--tx)}
+  .fillrow{display:flex;align-items:center;gap:8px}
+  .sw2{width:16px;height:16px;border-radius:3px;border:1px solid rgba(255,255,255,.25)}
+  .fillrow .hex{flex:1;display:flex;align-items:center;justify-content:space-between;background:var(--panel2);border-radius:3px;height:26px;padding:0 8px}
+  .fillrow .hex b{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500}
+  .fillrow .hex span{font-size:10.5px;color:var(--tx2)}
+  .fx{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--tx2);padding:2px 0}
+  .fx b{color:var(--tx);font-weight:500}
+  .exp{display:flex;gap:6px}
+  .exp span{flex:1;text-align:center;border:1px solid var(--line);border-radius:3px;padding:5px 0;font-size:11px;color:var(--tx2);cursor:pointer;transition:border-color .15s,color .15s}
+  .exp span:hover{border-color:var(--purple);color:var(--tx)}
+</style>
+</head>
+<body>
+
+<!-- 工具栏 -->
+<header class="bar">
+  <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+  <span class="logo">
+    <svg class="mk" viewBox="0 0 22 22">
+      <circle cx="7" cy="7" r="5" fill="#F24E1E"/>
+      <circle cx="15" cy="7" r="5" fill="#FF7262"/>
+      <circle cx="7" cy="15" r="5" fill="#A259FF"/>
+      <circle cx="15" cy="15" r="5" fill="#1ABCFE"/>
+      <rect x="6" y="14" width="4" height="7" fill="#0ACF83"/>
+    </svg>
+    <b>画幕 Canvex</b>
+  </span>
+  <span class="sep"></span>
+  <span class="tools">
+    <span class="ic on" title="移动"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L9.6 19z"/></svg></span>
+    <span class="ic" title="画框"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></span>
+    <span class="ic" title="形状"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="9" height="9"/><circle cx="15" cy="15" r="5"/></svg></span>
+    <span class="ic" title="钢笔"><svg viewBox="0 0 24 24"><path d="M12 4l7 15-7-3-7 3z"/></svg></span>
+    <span class="ic" title="文本"><svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v13"/></svg></span>
+    <span class="ic" title="手型"><svg viewBox="0 0 24 24"><path d="M8 12V6a1.6 1.6 0 0 1 3.2 0v5m0-3a1.6 1.6 0 0 1 3.2 0v3m0-1.4a1.6 1.6 0 0 1 3.2 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5.2-3L4 14.5a1.7 1.7 0 0 1 2.8-1.8L8 14"/></svg></span>
+    <span class="ic" title="评论"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+  </span>
+  <span class="fname">春节主视觉 · v3<span class="saved"><i></i>已自动保存</span></span>
+  <span class="avas">
+    <span style="background:#0ACF83;color:#053B2B">禾</span>
+    <span style="background:#1ABCFE;color:#063045">K</span>
+    <span style="background:#A259FF;color:#22093D">满</span>
+  </span>
+  <span class="share">分享</span>
+</header>
+
+<div class="app">
+  <!-- 左：图层 -->
+  <aside class="pane l">
+    <div class="tabs"><span class="tab on">图层</span><span class="tab">资源</span></div>
+    <div class="scrolly">
+      <div class="pg">▸ 页面 1 · 春节主视觉</div>
+      <div class="lay"><svg class="lb" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="#B3B3B3" stroke-width="1.2"/></svg><span class="nm">主视觉画板 460×340</span><svg class="lb eye" viewBox="0 0 12 12"><path d="M1 6s2-3.4 5-3.4S11 6 11 6s-2 3.4-5 3.4S1 6 1 6z" fill="none" stroke="#B3B3B3" stroke-width="1.1"/><circle cx="6" cy="6" r="1.4" fill="#B3B3B3"/></svg></div>
+      <div class="lay on"><svg class="lb" viewBox="0 0 12 12"><path d="M6 1.5L10.5 9h-9z" fill="none" stroke="#B3B3B3" stroke-width="1.2"/></svg><span class="nm">主标题「福启新岁」</span><svg class="lb eye" viewBox="0 0 12 12"><path d="M1 6s2-3.4 5-3.4S11 6 11 6s-2 3.4-5 3.4S1 6 1 6z" fill="none" stroke="#B3B3B3" stroke-width="1.1"/><circle cx="6" cy="6" r="1.4" fill="#B3B3B3"/></svg></div>
+      <div class="lay"><svg class="lb" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#B3B3B3" stroke-width="1.2"/></svg><span class="nm">朱砂圆 · 装饰组</span></div>
+      <div class="lay"><svg class="lb" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#B3B3B3" stroke-width="1.2"/></svg><span class="nm">年轮环</span></div>
+      <div class="lay"><svg class="lb" viewBox="0 0 12 12"><path d="M2 10L10 2M4 2h6v6" fill="none" stroke="#B3B3B3" stroke-width="1.2"/></svg><span class="nm">落款与日期</span></div>
+      <div class="lay"><svg class="lb" viewBox="0 0 12 12"><path d="M6 1.5L10.5 9h-9z" fill="none" stroke="#B3B3B3" stroke-width="1.2"/></svg><span class="nm">标注 · 参数组</span></div>
+    </div>
+  </aside>
+
+  <!-- 中：画布 -->
+  <section class="canvas">
+    <div class="dots"></div>
+    <div class="board-hl"></div>
+    <div class="board">
+      <div class="blabel">春节主视觉 460 × 340</div>
+      <div class="art">
+        <div class="c1"></div><div class="c2"></div><div class="c3"></div>
+        <div class="t1">福启新岁</div>
+        <div class="t2">SPRING FESTIVAL · 2026</div>
+        <div class="c4"></div><div class="t3">丙午马年 · 宜远行</div>
+        <div class="sel"><i></i><i></i><i></i><i></i><span class="size">296 × 56</span></div>
+      </div>
+    </div>
+    <!-- 协作光标：每人一色 -->
+    <div class="cur c1">
+      <svg viewBox="0 0 16 16"><path d="M2 1l5 13 1.8-5.2L14 7z" fill="#0ACF83"/></svg>
+      <span class="tag">阿禾</span>
+    </div>
+    <div class="cur c2">
+      <svg viewBox="0 0 16 16"><path d="M2 1l5 13 1.8-5.2L14 7z" fill="#1ABCFE"/></svg>
+      <span class="tag">Ken</span>
+    </div>
+    <div class="zoom"><span>−</span><span class="val">100%</span><span>+</span><span>适应</span></div>
+    <div class="hint">⌘ 双击画板进入编辑 · 空格拖移画布</div>
+  </section>
+
+  <!-- 右：属性 -->
+  <aside class="pane r">
+    <div class="tabs"><span class="tab on">设计</span><span class="tab">原型</span><span class="tab">检查</span></div>
+    <div class="scrolly">
+      <div class="sec">
+        <h5>对齐</h5>
+        <div class="al">
+          <span><svg viewBox="0 0 24 24"><path d="M4 4v16M9 8h10M9 16h7"/></svg></span>
+          <span><svg viewBox="0 0 24 24"><path d="M12 4v16M7 8h10M9 16h6"/></svg></span>
+          <span><svg viewBox="0 0 24 24"><path d="M20 4v16M5 8h10M8 16h7"/></svg></span>
+          <span><svg viewBox="0 0 24 24"><path d="M4 4h16M8 9v10M16 9v6"/></svg></span>
+          <span><svg viewBox="0 0 24 24"><path d="M12 4h0M6 9h12M6 15h12M12 20h0"/></svg></span>
+          <span><svg viewBox="0 0 24 24"><path d="M4 20h16M8 4v10M16 4v6"/></svg></span>
+        </div>
+      </div>
+      <div class="sec">
+        <h5>位置与尺寸</h5>
+        <div class="grid2">
+          <div class="fld"><em>X</em><b>136</b></div>
+          <div class="fld"><em>Y</em><b>212</b></div>
+          <div class="fld"><em>W</em><b>296</b></div>
+          <div class="fld"><em>H</em><b>56</b></div>
+          <div class="fld"><em>∠</em><b>0°</b></div>
+          <div class="fld"><em>rx</em><b>0</b></div>
+        </div>
+      </div>
+      <div class="sec">
+        <h5>填充</h5>
+        <div class="fillrow">
+          <span class="sw2" style="background:#1E1E1E"></span>
+          <span class="hex"><b>1E1E1E</b><span>100%</span></span>
+        </div>
+      </div>
+      <div class="sec">
+        <h5>描边</h5>
+        <div class="fillrow">
+          <span class="sw2" style="background:#A259FF"></span>
+          <span class="hex"><b>A259FF</b><span>内部 · 2px</span></span>
+        </div>
+      </div>
+      <div class="sec">
+        <h5>效果</h5>
+        <div class="fx"><span>投影</span><b>Y 4 · 模糊 24 · 45%</b></div>
+        <div class="fx"><span>图层不透明度</span><b>100%</b></div>
+      </div>
+      <div class="sec">
+        <h5>导出</h5>
+        <div class="exp"><span>PDF</span><span>PNG ×2</span><span>SVG</span></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+</body>
+</html>

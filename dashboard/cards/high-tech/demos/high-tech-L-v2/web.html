@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAKT MC-87 监听控制器 / HIGH-TECH INDUSTRIAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/dseg@0.46.0/css/dseg.css" rel="stylesheet">
+<style>
+/* ===== HIGH-TECH INDUSTRIAL · 拉丝铝 #9AA1AA + 嵌入黑屏 #1A1D22 =====
+   琥珀 LED #FF9E3D · 数码管青绿 #7FE3D4 · 丝印墨 #2A2E34 · 不装饰——工业本身就是风格 */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --alu:#9AA1AA;--alu-hi:#C2C7CE;--alu-lo:#7C838D;--alu-dk:#5E666F;
+  --ink:#2A2E34;--ink-soft:#4A5158;
+  --blk:#1A1D22;--blk-dp:#14171B;
+  --amb:#FF9E3D;--grn:#7FE3D4;
+}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Mono','Saira Condensed',Consolas,monospace;background:#101318;color:var(--ink);-webkit-font-smoothing:antialiased}
+/* 车间暗场 + 精密网格 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  linear-gradient(rgba(127,227,212,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(127,227,212,.035) 1px,transparent 1px),
+  radial-gradient(120% 90% at 50% 0%,#171B20,#0C0F13 70%);
+  background-size:48px 48px,48px 48px,100% 100%}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+/* ===== 丝印字 ===== */
+.silk{font-family:'Saira Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.silk-d{font-family:'Saira Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:#8B929C}
+small,.u{font-size:.44em;letter-spacing:.14em;font-weight:500}
+/* ===== 顶部机加导轨 ===== */
+.rail{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:34px;padding:0 48px;height:64px;background:linear-gradient(180deg,#AEB4BC,#9AA1AA 55%,#8A919A);border-bottom:1px solid #6E7680;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 18px rgba(0,0,0,.45)}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Saira Condensed';font-weight:700;font-size:20px;letter-spacing:.3em}
+.brand i{width:26px;height:26px;background:var(--blk);border-radius:3px;display:grid;place-items:center;color:var(--amb);font-style:normal;font-size:12px;box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.4);text-shadow:0 0 8px rgba(255,158,61,.8)}
+.brand b{color:var(--ink)}
+.brand span{color:var(--ink-soft);font-size:13px;letter-spacing:.34em}
+.rail nav{margin-left:auto;display:flex;gap:8px}
+.rail nav a{font-family:'Saira Condensed';font-weight:600;font-size:14px;letter-spacing:.24em;padding:10px 14px;border-radius:4px;color:var(--ink-soft)}
+.rail nav a:hover{color:#15181C;background:rgba(0,0,0,.08);box-shadow:inset 0 -3px 0 var(--amb)}
+.buy{font-family:'Saira Condensed';font-weight:700;font-size:15px;letter-spacing:.2em;color:var(--amb);background:var(--blk);padding:11px 22px;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.4);text-shadow:0 0 10px rgba(255,158,61,.55)}
+.buy:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 18px rgba(255,158,61,.35)}
+/* ===== 铝合金 chassis 与面板 ===== */
+.chassis{max-width:1440px;margin:26px auto 60px;padding:0 26px;display:grid;gap:12px}
+.plate{position:relative;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px,rgba(0,0,0,.028) 3px 4px,transparent 4px 6px),
+  linear-gradient(180deg,#A9B0B8,#9AA1AA 42%,#8E959E);
+  border-radius:8px;border:1px solid #71787F;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.25),0 14px 34px rgba(0,0,0,.5)}
+/* 四角沉头螺丝 */
+.screw{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D3D8DE,#8A919A 55%,#575F67);box-shadow:inset 0 -2px 3px rgba(0,0,0,.5),inset 0 2px 2px rgba(255,255,255,.5),0 1px 2px rgba(0,0,0,.45)}
+.screw::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.4px;background:#3A4046;border-radius:1px;transform:translate(-50%,-50%) rotate(var(--r,45deg));box-shadow:0 1px 0 rgba(255,255,255,.35)}
+.screw.tl{top:12px;left:12px;--r:38deg}.screw.tr{top:12px;right:12px;--r:-20deg}
+.screw.bl{bottom:12px;left:12px;--r:80deg}.screw.br{bottom:12px;right:12px;--r:-64deg}
+/* ===== HERO 面板 ===== */
+.hero{display:grid;grid-template-columns:1.02fr 1.18fr;gap:44px;padding:54px 56px 46px}
+.kick{font-size:13px;font-weight:600;color:var(--ink-soft)}
+.kick em{font-style:normal;color:#B4651F}
+.hero h1{font-family:'Saira Condensed';font-weight:700;font-size:104px;line-height:.95;letter-spacing:.04em;margin:14px 0 6px;color:#22262B;text-shadow:0 2px 0 rgba(255,255,255,.45),0 -1px 0 rgba(0,0,0,.28)}
+.hero .sub{font-size:14px;color:var(--ink-soft);letter-spacing:.12em;line-height:1.9}
+/* LED 组：三颗琥珀 从亮到暗 */
+.ledbank{display:flex;gap:30px;margin:30px 0 26px;padding:16px 20px;background:rgba(0,0,0,.07);border-radius:6px;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
+.led{display:flex;align-items:center;gap:10px;font-family:'Saira Condensed';font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--ink-soft)}
+.led i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFD9A8,var(--amb) 55%,#B45F14);animation:brea 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.led.l1 i{box-shadow:0 0 16px rgba(255,158,61,.95),0 0 34px rgba(255,158,61,.5),inset 0 -2px 3px rgba(0,0,0,.35)}
+.led.l2 i{box-shadow:0 0 10px rgba(255,158,61,.6),inset 0 -2px 3px rgba(0,0,0,.35);filter:brightness(.8)}
+.led.l3 i{box-shadow:0 0 6px rgba(255,158,61,.32),inset 0 -2px 3px rgba(0,0,0,.4);filter:brightness(.55)}
+@keyframes brea{0%,100%{opacity:1}50%{opacity:.38}}
+/* 主电源开关 */
+.pwrrow{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+.pwr{cursor:pointer;display:flex;align-items:center;gap:12px;font-family:'Saira Condensed';font-weight:700;font-size:14px;letter-spacing:.22em;color:var(--ink);background:linear-gradient(180deg,#B7BDC4,#8F969E);border:1px solid #6E757D;border-radius:5px;padding:12px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 5px rgba(0,0,0,.3)}
+.pwr i{width:34px;height:18px;border-radius:9px;background:var(--blk-dp);position:relative;box-shadow:inset 0 2px 4px #000}
+.pwr i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD9A8,var(--amb));box-shadow:0 0 10px rgba(255,158,61,.9);transition:transform .18s}
+body.off .pwr i::after{transform:translateX(16px);background:radial-gradient(circle at 35% 30%,#5A616A,#33383E);box-shadow:none}
+.pwr small{font-size:11px;color:var(--ink-soft)}
+.cta{display:flex;gap:14px}
+.btn{font-family:'Saira Condensed';font-weight:700;font-size:16px;letter-spacing:.2em;padding:14px 26px;border-radius:5px}
+.btn.pri{color:var(--amb);background:var(--blk);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 8px rgba(0,0,0,.42);text-shadow:0 0 10px rgba(255,158,61,.55)}
+.btn.pri:hover{box-shadow:0 0 22px rgba(255,158,61,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+.btn.gho{color:var(--ink);border:1.5px solid #575F67;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.gho:hover{background:rgba(0,0,0,.07)}
+/* ===== 嵌入黑屏模块 ===== */
+.module{background:linear-gradient(180deg,#848B94,#98A0A9);border-radius:10px;padding:16px 16px 12px;border:1px solid #6B727A;box-shadow:inset 0 2px 5px rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.45);align-self:center}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 10px}
+.mhead .silk{font-size:12px;font-weight:600;color:#3A4046}
+.mhead .sn{font-family:'Saira Condensed';font-size:11px;letter-spacing:.18em;color:#5A6169}
+.screen{position:relative;background:radial-gradient(120% 140% at 50% 0%,#20242B,var(--blk) 60%,var(--blk-dp));border-radius:6px;padding:26px 30px 20px;overflow:hidden;box-shadow:inset 0 0 0 1px #0B0D10,inset 0 3px 14px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.28)}
+.screen::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:6px;background:linear-gradient(115deg,rgba(255,255,255,.06) 0 16%,transparent 30%)}
+.srow{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.syslbl{font-family:'Saira Condensed';font-weight:600;font-size:15px;letter-spacing:.3em;color:#6F7A86}
+.sysv{font-family:'DSEG7 Classic','DSEG7-Classic','IBM Plex Mono',monospace;font-size:88px;line-height:1;color:var(--grn);text-shadow:0 0 18px rgba(127,227,212,.5),0 0 4px rgba(127,227,212,.7)}
+.sysv small{font-family:'Saira Condensed';font-size:30px;color:var(--grn);letter-spacing:.06em;text-shadow:0 0 12px rgba(127,227,212,.5)}
+.rdgrow{display:flex;gap:12px;margin:20px 0 16px}
+.rdg{flex:1;border:1px solid #262B32;border-radius:4px;padding:10px 14px;background:rgba(255,255,255,.015)}
+.rdg .lbl{display:block;font-family:'Saira Condensed';font-weight:600;font-size:11.5px;letter-spacing:.24em;color:#6F7A86;margin-bottom:6px}
+.rdg .val{font-family:'DSEG7 Classic','DSEG7-Classic','IBM Plex Mono',monospace;font-size:21px;color:var(--amb);text-shadow:0 0 10px rgba(255,158,61,.45)}
+.rdg .val small{font-family:'IBM Plex Mono';font-size:11px;color:#8B96A2;letter-spacing:.08em;text-shadow:none}
+.lamp{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amb);box-shadow:0 0 8px rgba(255,158,61,.9);margin-right:7px;animation:brea 2.6s ease-in-out infinite .6s}
+/* 橙色电平条 · 步进 */
+.mrow{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;margin:8px 0}
+.mrow .ch{font-family:'Saira Condensed';font-weight:600;font-size:12px;letter-spacing:.2em;color:#6F7A86;text-align:right}
+.mrow .ch:last-child{text-align:left}
+.meter{display:flex;gap:3px;height:20px;padding:3px;background:#101318;border-radius:3px;box-shadow:inset 0 1px 3px #000}
+.meter i{flex:1;border-radius:1px;background:#22262D}
+.meter i.on{background:linear-gradient(180deg,#FFC98F,var(--amb) 60%,#D97B1E);box-shadow:0 0 6px rgba(255,158,61,.55)}
+.meter i.hot.on{background:linear-gradient(180deg,#FFE4C2,#FFB765 55%,#E88A25);box-shadow:0 0 9px rgba(255,183,101,.75)}
+.meter i.pk{background:#FFE9CF;box-shadow:0 0 10px rgba(255,222,178,.9)}
+.mscale{display:flex;justify-content:space-between;font-family:'Saira Condensed';font-size:10.5px;letter-spacing:.16em;color:#57616D;padding:0 2px;margin-top:6px}
+.sfoot{display:flex;justify-content:space-between;margin-top:14px;font-family:'Saira Condensed';font-size:10.5px;letter-spacing:.22em;color:#4E5864}
+/* 断电 */
+body.off .sysv,body.off .rdg .val,body.off .meter i.on,body.off .meter i.pk{opacity:.08;text-shadow:none;box-shadow:none}
+body.off .led i{animation:none;filter:brightness(.32)!important;box-shadow:inset 0 -2px 3px rgba(0,0,0,.4)!important}
+body.off .lamp{animation:none;box-shadow:none;filter:brightness(.4)}
+body.off .screen{box-shadow:inset 0 0 0 1px #0B0D10,inset 0 3px 14px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.28)}
+/* ===== 产品渲染大图 ===== */
+.photo{padding:30px 56px 40px}
+.win{position:relative;border-radius:8px;overflow:hidden;border:1px solid #6B727A;box-shadow:inset 0 0 0 4px rgba(0,0,0,.22),0 10px 26px rgba(0,0,0,.4)}
+.win img{width:100%;height:430px;object-fit:cover;filter:saturate(.82) contrast(1.06)}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,19,24,.22),transparent 30%,transparent 72%,rgba(16,19,24,.55))}
+.pcap{display:flex;justify-content:space-between;align-items:center;padding:14px 8px 2px}
+.pcap .silk{font-size:13px;font-weight:600;color:#3A4046}
+.pcap .r{font-family:'Saira Condensed';font-size:12px;letter-spacing:.2em;color:#5A6169}
+.plaques{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.plq{background:rgba(0,0,0,.08);border-radius:6px;padding:16px 20px;box-shadow:inset 0 1px 3px rgba(0,0,0,.16),inset 0 -1px 0 rgba(255,255,255,.3)}
+.plq .k{font-family:'Saira Condensed';font-weight:600;font-size:12px;letter-spacing:.26em;color:#4A5158}
+.plq .v{font-family:'Saira Condensed';font-weight:700;font-size:36px;color:#22262B;margin-top:4px}
+.plq .v small{font-size:14px;letter-spacing:.1em;color:#4A5158}
+/* ===== 三联板 ===== */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.trio .plate{padding:30px 32px 26px}
+.trio h2{font-family:'Saira Condensed';font-weight:700;font-size:17px;letter-spacing:.26em;color:#22262B;display:flex;align-items:center;gap:10px}
+.trio h2::before{content:"";width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD9A8,var(--amb));box-shadow:0 0 9px rgba(255,158,61,.85)}
+.trio .big{font-family:'Saira Condensed';font-weight:700;font-size:44px;color:#1E2226;margin:14px 0 2px}
+.trio .big small{font-size:14px;letter-spacing:.14em;color:#4A5158}
+.trio p{font-size:12.5px;line-height:2;color:var(--ink-soft);letter-spacing:.06em}
+.trio p b{color:#22262B}
+/* ===== 黑屏宣言带 ===== */
+.manif{background:radial-gradient(120% 160% at 50% 0%,#20242B,var(--blk) 55%,var(--blk-dp));border-radius:8px;border:1px solid #0B0D10;padding:44px 56px;box-shadow:inset 0 3px 14px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.28);position:relative;overflow:hidden}
+.manif::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px);pointer-events:none}
+.manif .tag{font-family:'Saira Condensed';font-weight:600;font-size:12px;letter-spacing:.34em;color:#5F6A76}
+.manif p{margin-top:14px;font-family:'Saira Condensed';font-weight:600;font-size:34px;line-height:1.4;letter-spacing:.06em;color:var(--grn);text-shadow:0 0 16px rgba(127,227,212,.35)}
+.manif p b{color:var(--amb);text-shadow:0 0 14px rgba(255,158,61,.5)}
+/* ===== 规格 ===== */
+.specs{padding:46px 56px 40px}
+.specs h2{font-family:'Saira Condensed';font-weight:700;font-size:26px;letter-spacing:.26em;color:#22262B}
+.specs h2 i{font-style:normal;font-size:13px;letter-spacing:.2em;color:#4A5158;margin-left:16px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:28px}
+.scol h3{font-family:'Saira Condensed';font-weight:700;font-size:15px;letter-spacing:.24em;color:#22262B;display:flex;align-items:center;gap:10px;border-bottom:2px solid rgba(0,0,0,.22);padding-bottom:10px}
+.scol h3 .lamp{animation-duration:3.4s}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:11px 2px;border-bottom:1px dashed rgba(0,0,0,.18)}
+.row dt{font-size:12.5px;letter-spacing:.1em;color:var(--ink-soft)}
+.row dd{font-family:'Saira Condensed';font-weight:700;font-size:19px;color:#1E2226;text-align:right}
+.row dd small{font-size:12px;letter-spacing:.08em;color:#4A5158;font-family:'IBM Plex Mono'}
+/* ===== 订购 ===== */
+.order{display:flex;align-items:center;gap:44px;padding:44px 56px}
+.priceplq{background:rgba(0,0,0,.08);border-radius:8px;padding:24px 34px;box-shadow:inset 0 1px 3px rgba(0,0,0,.16),inset 0 -1px 0 rgba(255,255,255,.3);white-space:nowrap}
+.priceplq .p{font-family:'Saira Condensed';font-weight:700;font-size:52px;color:#1E2226;line-height:1}
+.priceplq .p small{font-size:15px;letter-spacing:.14em;color:#4A5158}
+.priceplq .st{font-family:'Saira Condensed';font-weight:600;font-size:12px;letter-spacing:.24em;color:#B4651F;margin-top:8px}
+.order .meta{flex:1;font-size:12.5px;line-height:2.1;color:var(--ink-soft);letter-spacing:.05em}
+.order .meta b{color:#22262B}
+.order .acts{display:grid;gap:12px}
+/* ===== 页脚 ===== */
+.foot{background:var(--blk-dp);border-top:1px solid #000;padding:30px 48px;display:flex;justify-content:space-between;align-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.foot .silk-d{font-size:13px}
+.foot span{font-family:'Saira Condensed';font-size:12px;letter-spacing:.22em;color:#57616D}
+/* 响应退化（基准 1440） */
+@media (max-width:1120px){
+  .hero{grid-template-columns:1fr;padding:40px 34px}
+  .hero h1{font-size:76px}
+  .trio,.sgrid,.plaques{grid-template-columns:1fr}
+  .specs,.order,.photo{padding-left:34px;padding-right:34px}
+  .order{flex-direction:column;align-items:flex-start;gap:22px}
+  .rail{padding:0 22px;gap:16px}
+  .rail nav{display:none}
+}
+</style>
+</head>
+<body>
+<header class="rail">
+  <span class="brand"><i>87</i><b>TAKT</b><span>INDUSTRIAL</span></span>
+  <nav>
+    <a href="#panel">面板 PANEL</a>
+    <a href="#specs">规格 SPECS</a>
+    <a href="#order">订购 ORDER</a>
+  </nav>
+  <a class="buy" href="#order">BUY ¥2,180</a>
+</header>
+
+<main class="chassis">
+  <!-- 仪器面板 HERO -->
+  <section id="panel" class="plate hero">
+    <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+    <div>
+      <p class="kick silk">TAKT INDUSTRIAL · <em>MONITOR CONTROLLER</em></p>
+      <h1 class="silk">MC-87<br><span style="font-size:30px;letter-spacing:.3em;color:#3A4046">监听控制器</span></h1>
+      <p class="sub">母带级监听控制 · 3 组继电器切换输出 · 1U 机架<br>全部指标印在丝印里——不玄学。</p>
+      <div class="ledbank">
+        <span class="led l1"><i style="--d:0s" aria-hidden="true"></i>PWR 电源</span>
+        <span class="led l2"><i style="--d:.5s" aria-hidden="true"></i>CLK 时钟锁定</span>
+        <span class="led l3"><i style="--d:1s" aria-hidden="true"></i>NET 网络</span>
+      </div>
+      <div class="pwrrow">
+        <button class="pwr" id="pwr" type="button"><i aria-hidden="true"></i><span id="pwrtxt">POWER 主电源 · ON</span></button>
+        <span class="silk" style="font-size:11px;color:#4A5158">M3×6 沉头 ×4 · 94V-0</span>
+      </div>
+      <div class="cta">
+        <a class="btn pri" href="#order">BUY ¥2,180</a>
+        <a class="btn gho" href="#specs">查看规格 ↓</a>
+      </div>
+    </div>
+    <div class="module">
+      <div class="mhead"><span class="silk">DISPLAY MODULE · 显示器模块</span><span class="sn">S/N MC87-2026-0147</span></div>
+      <div class="screen">
+        <div class="srow">
+          <span class="syslbl">SYS 系统余量</span>
+          <span class="sysv" id="sys">87<small>%</small></span>
+        </div>
+        <div class="rdgrow">
+          <div class="rdg"><span class="lbl">IN A 输入电平</span><span class="val" id="ina">-12.0<small> dB</small></span></div>
+          <div class="rdg"><span class="lbl">CLK 时钟</span><span class="val">96<small> kHz </small><span class="lamp" aria-hidden="true"></span><small>LOCK</small></span></div>
+          <div class="rdg"><span class="lbl">T+ 运行时间</span><span class="val" id="upt">00:00:00</span></div>
+        </div>
+        <div class="mrow"><span class="ch">OUT L</span><div class="meter" id="mL" aria-hidden="true"></div><span class="ch">0VU</span></div>
+        <div class="mrow"><span class="ch">OUT R</span><div class="meter" id="mR" aria-hidden="true"></div><span class="ch">PEAK</span></div>
+        <div class="mscale"><span>-40</span><span>-18dBFS = 0VU</span><span>0</span></div>
+        <div class="sfoot"><span>AES17 · 20Hz—20kHz</span><span>25°C · REV.C</span><span>MADE FOR ENGINEERS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产品渲染大图 -->
+  <section class="plate photo">
+    <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+    <div class="win">
+      <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1800&q=80&auto=format&fit=crop" alt="MC-87 在录音棚机架现场实装">
+    </div>
+    <div class="pcap"><span class="silk">现场实装 · RACK-READY · 1U</span><span class="r">483×88×260 mm · 4.6 kg</span></div>
+    <div class="plaques">
+      <div class="plq"><div class="k">THD+N 谐波失真</div><div class="v">0.0006 <small>%</small></div></div>
+      <div class="plq"><div class="k">串音 CHANNEL CROSSTALK</div><div class="v">-112 <small>dB</small></div></div>
+      <div class="plq"><div class="k">动态范围 DYNAMIC</div><div class="v">121 <small>dB(A)</small></div></div>
+    </div>
+  </section>
+
+  <!-- 三联信息板 -->
+  <section class="trio">
+    <div class="plate"><i class="screw tl"></i><i class="screw br"></i>
+      <h2>价格 · PRICE</h2>
+      <p class="big">¥2,180 <small>含税</small></p>
+      <p><b>现货。</b>一台价格，三组输出：监听箱 A/B、副对箱、耳放，继电器硬切换，零爆音。</p>
+    </div>
+    <div class="plate"><i class="screw tl"></i><i class="screw br"></i>
+      <h2>主电源 · MAINS</h2>
+      <p class="big" style="font-size:30px;line-height:1.25">AC 100–240<small>V ~ 50/60Hz</small></p>
+      <p>整机功耗 <b>≤18W</b> · IEC C14 插座 · 前面板电源 · 保险丝 T1AL 250V，随附 C14 线材。</p>
+    </div>
+    <div class="plate"><i class="screw tl"></i><i class="screw br"></i>
+      <h2>出货 · SHIPS</h2>
+      <p class="big" style="font-size:30px;line-height:1.25">48<small> 小时内发出 · 现货</small></p>
+      <p>顺丰 / 德邦 · <b>3 年质保</b> · 出厂逐台附实测报告，序列号可查追溯档案。</p>
+    </div>
+  </section>
+
+  <!-- 黑屏宣言 -->
+  <section class="manif">
+    <p class="tag">WHY MC-87 · 为什么是 MC-87</p>
+    <p><b>不玄学。</b>THD+N 0.0006%，串音 -112dB，全部指标印在丝印里，敢和任何一台比。</p>
+  </section>
+
+  <!-- 规格 -->
+  <section id="specs" class="plate specs">
+    <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+    <h2 class="silk">规格 · SPECIFICATIONS <i>典型值 @ 20Hz—20kHz</i></h2>
+    <div class="sgrid">
+      <div class="scol">
+        <h3><span class="lamp" aria-hidden="true"></span>转换 · CONVERTER</h3>
+        <dl>
+          <div class="row"><dt>动态范围</dt><dd>121 <small>dB(A)</small></dd></div>
+          <div class="row"><dt>THD+N</dt><dd>0.0006 <small>%</small></dd></div>
+          <div class="row"><dt>采样率</dt><dd>44.1—192 <small>kHz</small></dd></div>
+        </dl>
+      </div>
+      <div class="scol">
+        <h3><span class="lamp" aria-hidden="true"></span>监听 · MONITOR</h3>
+        <dl>
+          <div class="row"><dt>输出对</dt><dd>3 <small>组继电器切换</small></dd></div>
+          <div class="row"><dt>串音</dt><dd>-112 <small>dB</small></dd></div>
+          <div class="row"><dt>耳放功率</dt><dd>2×1.2 <small>W @ 32Ω</small></dd></div>
+        </dl>
+      </div>
+      <div class="scol">
+        <h3><span class="lamp" aria-hidden="true"></span>机体 · CHASSIS</h3>
+        <dl>
+          <div class="row"><dt>面板</dt><dd>4 <small>mm 拉丝铝</small></dd></div>
+          <div class="row"><dt>尺寸</dt><dd>483×88×260 <small>mm / 1U</small></dd></div>
+          <div class="row"><dt>重量</dt><dd>4.6 <small>kg</small></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订购 -->
+  <section id="order" class="plate order">
+    <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+    <div class="priceplq">
+      <p class="p">¥2,180<small> / 台</small></p>
+      <p class="st">IN STOCK · 现货供应</p>
+    </div>
+    <p class="meta"><b>开发者通道：</b>凭 GitHub 账号申请九五折 · 教育优惠另议<br>批量 10 台起对接桌面运维方案，含机架安装模板与丝印定制位</p>
+    <div class="acts">
+      <a class="btn pri" href="#order">加入工单 →</a>
+      <a class="btn gho" href="#order">下载手册 PDF</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="silk-d"><b style="color:#B9C0C9">TAKT INDUSTRIAL</b> · 音频设备 / 开发者硬件</span>
+  <span>SHENZHEN · MADE FOR ENGINEERS · REV.C 2026</span>
+</footer>
+
+<script>
+(function(){
+  var off=false,sec=0;
+  var pwr=document.getElementById('pwr'),txt=document.getElementById('pwrtxt');
+  var sys=document.getElementById('sys'),ina=document.getElementById('ina'),upt=document.getElementById('upt');
+  var N=26;
+  function build(id){var m=document.getElementById(id),f=document.createDocumentFragment();
+    for(var i=0;i<N;i++){var s=document.createElement('i');if(i>=N-4)s.className='hot';f.appendChild(s);}
+    m.appendChild(f);return m;}
+  var mL=build('mL'),mR=build('mR');
+  var st={L:{v:10,pk:10},R:{v:12,pk:12}};
+  function paint(m,ch){
+    var segs=m.children,lv=Math.round(st[ch].v),pk=Math.round(st[ch].pk);
+    for(var i=0;i<N;i++){segs[i].classList.toggle('on',i<lv);segs[i].classList.toggle('pk',i===pk&&i>=lv);}}
+  function tickMeter(){
+    ['L','R'].forEach(function(ch){
+      var s=st[ch],t=6+Math.random()*18;
+      s.v=s.v*0.45+t*0.55;
+      s.pk=Math.max(s.pk-0.5,s.v);
+      paint(ch==='L'?mL:mR,ch);});}
+  function fmt(n){return (n<10?'0':'')+n;}
+  setInterval(function(){
+    sec++;upt.textContent=fmt(Math.floor(sec/3600))+':'+fmt(Math.floor(sec/60)%60)+':'+fmt(sec%60);},1000);
+  setInterval(function(){
+    if(off)return;
+    sys.innerHTML=(85+Math.floor(Math.random()*5))+'<small>%</small>';
+    ina.innerHTML=(-12.6+Math.random()*1.2).toFixed(1)+'<small> dB</small>';},2000);
+  setInterval(tickMeter,650);tickMeter();
+  pwr.addEventListener('click',function(){
+    off=!off;document.body.classList.toggle('off',off);
+    txt.textContent=off?'POWER 主电源 · STANDBY':'POWER 主电源 · ON';});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衡石数据平台 · 集群监控（IBM Carbon 风格实例 carbon-L · 移动版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g10:#f4f4f4;--g20:#e0e0e0;--g30:#c6c6c6;--g40:#a8a8a8;--g50:#8d8d8d;--g60:#6f6f6f;--g70:#525252;--g80:#393939;--g90:#262626;--g100:#161616;
+  --blue-10:#edf5ff;--blue-20:#d0e2ff;--blue-50:#4589ff;--blue-60:#0f62fe;--blue-60h:#0353e9;--blue-70:#0043ce;--blue-80:#002d9c;
+  --red-10:#fff1f1;--red-20:#ffd7d9;--red-50:#fa4d56;--red-60:#da1e28;--red-70:#a2191f;
+  --green-10:#defbe6;--green-50:#42be65;--green-60:#24a148;--green-70:#198038;
+  --yellow-10:#fcf4d6;--yellow-30:#f1c21b;--yellow-ink:#8e6a00;
+  --purple-10:#f6f2ff;--purple-60:#8a3ffc;--purple-70:#6929c4;
+  --bg:#f4f4f4;--layer:#ffffff;--border:#e0e0e0;--border-strong:#8d8d8d;
+  --ink:#161616;--ink-2:#525252;--ink-3:#6f6f6f;
+  --focus:#0f62fe;--row-hover:#e8e8e8;
+  --sans:"IBM Plex Sans SC","IBM Plex Sans","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --e:cubic-bezier(0.2,0,0.38,0.9);--d1:70ms;--d2:110ms;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg)}
+body{font-family:var(--sans);font-size:14px;color:var(--ink);max-width:390px;margin:0 auto;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-60);text-decoration:none}
+button{font-family:var(--sans);cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.mono{font-family:var(--mono)}
+/* 顶栏 */
+.topbar{height:48px;background:var(--layer);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;padding:0 12px;position:sticky;top:0;z-index:40}
+.burger{width:40px;height:40px;border:none;background:none;font-size:18px;color:var(--ink);flex:0 0 40px}
+.logo{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-width:0}
+.mk{width:22px;height:22px;background:var(--blue-60);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:0 0 22px}
+.sp{margin-left:auto;display:flex;align-items:center;gap:10px}
+.env{display:none}
+.av{width:30px;height:30px;background:var(--g80);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+/* 抽屉导航 */
+.mask{display:none;position:fixed;inset:0;background:rgba(22,22,22,.5);z-index:50}
+.drawer{display:none;position:fixed;top:0;left:0;bottom:0;width:78%;max-width:300px;background:var(--layer);z-index:51;padding:12px 0 24px;overflow:auto;box-shadow:0 0 12px rgba(22,22,22,.25)}
+body.nav .mask{display:block}
+body.nav .drawer{display:block}
+.drawer .grp{font-size:11px;letter-spacing:.12em;color:var(--ink-3);padding:16px 16px 6px;font-family:var(--mono);text-transform:uppercase}
+.drawer a{display:block;padding:11px 16px 11px 13px;border-left:3px solid transparent;color:var(--ink);font-size:14px;transition:background var(--d1) var(--e)}
+.drawer a:hover{background:var(--g10)}
+.drawer a.on{border-left-color:var(--blue-60);background:var(--g10);font-weight:600}
+.drawer .ver{margin:24px 16px 0;padding-top:12px;border-top:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+/* 主区 */
+.main{padding:16px 16px 24px}
+.crumb{font-size:12px;color:var(--ink-2)}
+.crumb b{color:var(--ink)}
+h1{font-size:24px;font-weight:400;line-height:1.25;margin-top:4px}
+.sub{margin-top:6px;font-size:12px;color:var(--ink-2)}
+.pact{display:flex;gap:8px;margin:14px 0 16px}
+.btn{height:40px;padding:0 14px;border:none;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background var(--d1) var(--e)}
+.btn.sm{height:32px;padding:0 10px;font-size:13px}
+.btn.pri{background:var(--blue-60);color:#fff}
+.btn.pri:hover{background:var(--blue-60h)}
+.btn.pri:active{background:var(--blue-80)}
+.btn.ghost{background:transparent;color:var(--blue-60)}
+.btn.ghost:hover{background:var(--g20)}
+.btn.full{flex:1}
+/* 通知 */
+.note{background:var(--layer);border:1px solid var(--border);border-left:3px solid var(--red-60);padding:12px 14px;margin-bottom:16px}
+.note .hd{display:flex;gap:8px;align-items:flex-start}
+.note .ic{width:16px;height:16px;border-radius:50%;background:var(--red-60);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 16px;font-weight:700;margin-top:1px}
+.note .tt{font-size:13.5px;font-weight:600;line-height:1.4}
+.note .x{margin-left:auto;border:none;background:none;font-size:15px;color:var(--ink-2);padding:0 2px}
+.note .bd{font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.6}
+.note .ops{margin-top:8px;display:flex}
+/* 2×2 瓦片 */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.tile{background:var(--layer);border:1px solid var(--border);padding:14px}
+.tile .lb{font-size:12px;color:var(--ink-2)}
+.tile .num{font-size:26px;font-weight:300;margin-top:6px;line-height:1.15}
+.tile .num small{font-size:12px;color:var(--ink-2);font-weight:400}
+.tile .ft{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:var(--ink-2)}
+.tile .ft .mono{margin-left:auto;font-size:10px;color:var(--ink-3);letter-spacing:.06em}
+.mini{flex:1;max-width:64px;height:6px;background:var(--g20);position:relative}
+.mini i{position:absolute;inset:0;background:var(--blue-60)}
+/* 卡片 */
+.card{background:var(--layer);border:1px solid var(--border);margin-bottom:16px}
+.card-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.card-h h2{font-size:15px;font-weight:600}
+.hint{font-size:12px;color:var(--ink-2)}
+.hint.mono{font-family:var(--mono)}
+.tabs{margin-left:auto;display:flex}
+.tabs label{padding:14px 10px 12px;margin:-12px 0;font-size:13px;color:var(--ink-2);cursor:pointer;border-bottom:2px solid transparent}
+.card-f{padding:10px 14px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-2);line-height:1.9}
+.card-f b{color:var(--ink);font-weight:600}
+.sw{display:none}
+#t1:checked ~ .card-b .ct1,#t2:checked ~ .card-b .ct2{display:block}
+#t1:checked ~ .card-h .tabs label[for=t1],#t2:checked ~ .card-h .tabs label[for=t2]{color:var(--ink);border-bottom-color:var(--blue-60)}
+#t1:checked ~ .card-f .f1,#t2:checked ~ .card-f .f2{display:block}
+/* 图表 */
+.ct{display:none;padding:14px 12px 6px}
+.chart{height:190px;border-bottom:1px solid var(--border-strong);position:relative;background:repeating-linear-gradient(to top,transparent 0,transparent 46px,var(--border) 46px,var(--border) 47px)}
+.bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:1.4%;padding:0 2px}
+.b{flex:1;height:0;transform-origin:bottom;background:var(--blue-60);animation:grow .3s var(--e) both}
+.b:hover{background:var(--blue-80)}
+.b.warn{background:var(--yellow-30)}
+.b.warn:hover{background:#d9a916}
+@keyframes grow{from{height:0}to{height:var(--h)}}
+.xl{display:flex;padding:6px 2px 10px}
+.xl span{flex:1;text-align:center;font-family:var(--mono);font-size:9px;color:var(--ink-3)}
+/* 作业列表（表格移动重排为卡片列表） */
+.toolbar{display:flex;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border);align-items:center}
+.srch{flex:1;min-width:0;display:flex;align-items:center;border:1px solid var(--border-strong);height:34px;background:var(--layer)}
+.srch input{border:none;outline:none;flex:1;min-width:0;height:32px;padding:0 8px;font-size:13px}
+.srch .si{padding:0 8px;color:var(--ink-2)}
+.cnt{font-size:11px;color:var(--ink-2);white-space:nowrap}
+.cnt b{color:var(--ink)}
+.jrow{padding:12px 14px;border-bottom:1px solid var(--border)}
+.jrow:last-of-type{border-bottom:none}
+.jrow .jh{display:flex;align-items:center;gap:8px}
+.jrow .jh .nm{font-family:var(--mono);font-size:13px;color:var(--blue-70);font-weight:500;min-width:0;overflow-wrap:anywhere}
+.st{display:inline-block;padding:1px 8px;font-size:11px;line-height:16px;flex:0 0 auto;margin-left:auto}
+.st.ok{background:var(--green-10);color:var(--green-70)}
+.st.warn{background:var(--yellow-10);color:var(--yellow-ink)}
+.st.err{background:var(--red-10);color:var(--red-70)}
+.st.info{background:var(--purple-10);color:var(--purple-70)}
+.jrow .jm{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:8px;font-size:12px}
+.jrow .jm i{font-style:normal;color:var(--ink-3);font-size:11px;display:block}
+.jrow .jm b{font-weight:400;font-family:var(--mono);font-size:12px;color:var(--ink)}
+.legend{display:flex;gap:14px;padding:10px 14px;border-top:1px solid var(--border);font-size:11.5px;color:var(--ink-2);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.pagi{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--border);font-size:11.5px;color:var(--ink-2)}
+.pagi .pg{margin-left:auto;display:flex;gap:4px}
+.pagi button{width:28px;height:28px;border:1px solid var(--border);background:var(--layer);color:var(--ink-2);font-size:13px}
+.pagi button.cur{background:var(--g80);color:#fff;border-color:var(--g80)}
+/* 详情 */
+.kv{padding:2px 14px 10px}
+.kv .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
+.kv .row:last-child{border-bottom:none}
+.kv dt{font-size:12px;color:var(--ink-2);flex:0 0 76px}
+.kv dd{font-size:13px;text-align:right;min-width:0;overflow-wrap:anywhere}
+.kv dd.nm{font-family:var(--mono);font-size:12.5px}
+details{margin:0 14px 12px;border:1px solid var(--border)}
+summary{list-style:none;cursor:pointer;padding:9px 12px;font-size:13px;color:var(--blue-60);background:var(--g10)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";font-size:11px}
+details[open] summary::before{content:"▾ "}
+.log{padding:10px 12px;font-family:var(--mono);font-size:11.5px;line-height:1.9;background:var(--layer);max-height:200px;overflow:auto}
+.log .t{color:var(--ink-3);margin-right:8px}
+.log .e{color:var(--red-60)}
+.log .w{color:var(--yellow-ink)}
+.panel-act{display:flex;gap:8px;padding:0 14px 14px}
+.panel-act .btn{flex:1}
+/* 状态条 */
+.statusbar{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);padding:4px 2px 0;letter-spacing:.04em}
+.statusbar .dot{display:inline-block;width:8px;height:8px;background:var(--green-60);margin-right:5px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="burger" id="burger" aria-label="打开导航">☰</button>
+  <span class="logo"><span class="mk">衡</span>衡石数据平台</span>
+  <span class="env">生产环境 · 华东集群</span>
+  <span class="sp">
+    <a href="#" class="mono" style="font-size:12px">文档 ↗</a>
+    <span class="av">衡</span>
+  </span>
+</header>
+
+<div class="mask" id="mask"></div>
+<nav class="drawer" id="drawer">
+  <div class="grp">资源</div>
+  <a class="on" href="#">集群监控</a>
+  <a href="#">数据作业</a>
+  <a href="#">存储管理</a>
+  <a href="#">数据源</a>
+  <div class="grp">治理</div>
+  <a href="#">质量规则</a>
+  <a href="#">权限审计</a>
+  <div class="grp">运维</div>
+  <a href="#">告警中心</a>
+  <a href="#">操作日志</a>
+  <div class="ver">HENGSHI · CLUSTER CONSOLE<br>BUILD v4.2.1 · UTC+8</div>
+</nav>
+
+<main class="main">
+  <div class="crumb">资源 / <b>集群监控</b></div>
+  <h1>集群监控</h1>
+  <p class="sub">华东生产集群 · 128 节点 · 最近采集 <span class="mono">14:32:00</span></p>
+  <div class="pact">
+    <button class="btn ghost full">导出报表</button>
+    <button class="btn pri full">扩容集群</button>
+  </div>
+
+  <div class="note">
+    <div class="hd">
+      <span class="ic">!</span>
+      <span class="tt">2 条严重告警 · dim_product_full 作业失败</span>
+      <button class="x" aria-label="关闭">✕</button>
+    </div>
+    <div class="bd">上游分片超时（Shard-07），已通知负责人白露生。上次发生 10-23 09:12。</div>
+    <div class="ops"><button class="btn ghost sm">查看告警</button></div>
+  </div>
+
+  <section class="tiles">
+    <div class="tile">
+      <div class="lb">数据节点</div>
+      <div class="num">128<small>/136</small></div>
+      <div class="ft"><span class="mini"><i style="width:94%"></i></span>在线 94%<span class="mono">GRID-01</span></div>
+    </div>
+    <div class="tile">
+      <div class="lb">作业成功率</div>
+      <div class="num">99.2<small>%</small></div>
+      <div class="ft"><span class="mini"><i style="width:99%"></i></span>+0.4pct<span class="mono">GRID-02</span></div>
+    </div>
+    <div class="tile">
+      <div class="lb">存储用量</div>
+      <div class="num">6.4<small>/8.0PB</small></div>
+      <div class="ft"><span class="mini"><i style="width:80%"></i></span>余 1.6 PB<span class="mono">GRID-03</span></div>
+    </div>
+    <div class="tile">
+      <div class="lb">活跃告警</div>
+      <div class="num" style="color:var(--red-60)">7</div>
+      <div class="ft">严重 2 · 警告 5<span class="mono">GRID-04</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <input type="radio" name="tt" id="t1" checked style="position:absolute;opacity:0">
+    <input type="radio" name="tt" id="t2" style="position:absolute;opacity:0">
+    <div class="card-h">
+      <h2>集群吞吐</h2><span class="hint">GB/min</span>
+      <div class="tabs">
+        <label for="t1">24h</label>
+        <label for="t2">7 天</label>
+      </div>
+    </div>
+    <div class="card-b">
+      <div class="ct ct1">
+        <div class="chart">
+          <div class="bars">
+            <div class="b" style="--h:50%;animation-delay:0ms"></div>
+            <div class="b warn" style="--h:100%;animation-delay:25ms"></div>
+            <div class="b" style="--h:56.4%;animation-delay:50ms"></div>
+            <div class="b" style="--h:64.6%;animation-delay:75ms"></div>
+            <div class="b" style="--h:82.7%;animation-delay:100ms"></div>
+            <div class="b" style="--h:72.8%;animation-delay:125ms"></div>
+            <div class="b" style="--h:80.1%;animation-delay:150ms"></div>
+            <div class="b" style="--h:73.4%;animation-delay:175ms"></div>
+            <div class="b" style="--h:81.3%;animation-delay:200ms"></div>
+            <div class="b" style="--h:67.3%;animation-delay:225ms"></div>
+            <div class="b" style="--h:62.3%;animation-delay:250ms"></div>
+            <div class="b" style="--h:58.2%;animation-delay:275ms"></div>
+          </div>
+        </div>
+        <div class="xl"><span>00</span><span>02</span><span>04</span><span>06</span><span>08</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span><span>20</span><span>22</span></div>
+      </div>
+      <div class="ct ct2">
+        <div class="chart">
+          <div class="bars">
+            <div class="b" style="--h:54.4%;animation-delay:0ms"></div>
+            <div class="b warn" style="--h:100%;animation-delay:40ms"></div>
+            <div class="b" style="--h:54.4%;animation-delay:80ms"></div>
+            <div class="b" style="--h:57.1%;animation-delay:120ms"></div>
+            <div class="b" style="--h:52.7%;animation-delay:160ms"></div>
+            <div class="b" style="--h:64%;animation-delay:200ms"></div>
+            <div class="b" style="--h:55.2%;animation-delay:240ms"></div>
+          </div>
+        </div>
+        <div class="xl"><span>10-18</span><span>10-19</span><span>10-20</span><span>10-21</span><span>10-22</span><span>10-23</span><span>10-24</span></div>
+      </div>
+    </div>
+    <div class="card-f">
+      <div class="f1 sw" style="display:none">峰值 <b>684 GB/min</b> · 今日 02:00<br>均值 <b>484 GB/min</b> · 黄色为批处理窗口</div>
+      <div class="f2 sw" style="display:none">峰值 <b>812 GB/min</b> · 10-19 02:00<br>均值 <b>508 GB/min</b> · 黄色为批处理窗口</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="toolbar">
+      <span class="srch"><span class="si">⌕</span><input type="text" placeholder="搜索作业"></span>
+      <span class="cnt">共 <b>214</b> 个</span>
+    </div>
+    <div class="jrow">
+      <div class="jh"><span class="nm">ods_trade_sync</span><span class="st ok">成功</span></div>
+      <div class="jm">
+        <span><i>负责人</i><b>沈其言</b></span>
+        <span><i>开始时间</i><b>02:00:14</b></span>
+        <span><i>时长</i><b>18m 42s</b></span>
+        <span><i>处理量</i><b>1.24 TB</b></span>
+      </div>
+    </div>
+    <div class="jrow">
+      <div class="jh"><span class="nm">dws_user_profile</span><span class="st ok">成功</span></div>
+      <div class="jm">
+        <span><i>负责人</i><b>顾清和</b></span>
+        <span><i>开始时间</i><b>02:30:00</b></span>
+        <span><i>时长</i><b>41m 08s</b></span>
+        <span><i>处理量</i><b>368 GB</b></span>
+      </div>
+    </div>
+    <div class="jrow">
+      <div class="jh"><span class="nm">ads_sales_board</span><span class="st warn">重试中</span></div>
+      <div class="jm">
+        <span><i>负责人</i><b>沈其言</b></span>
+        <span><i>开始时间</i><b>08:00:00</b></span>
+        <span><i>时长</i><b>6m 21s</b></span>
+        <span><i>处理量</i><b>92 GB</b></span>
+      </div>
+    </div>
+    <div class="jrow">
+      <div class="jh"><span class="nm">dim_product_full</span><span class="st err">失败</span></div>
+      <div class="jm">
+        <span><i>负责人</i><b>白露生</b></span>
+        <span><i>开始时间</i><b>09:12:40</b></span>
+        <span><i>时长</i><b>2h 04m</b></span>
+        <span><i>处理量</i><b>615 GB</b></span>
+      </div>
+    </div>
+    <div class="jrow">
+      <div class="jh"><span class="nm">realtime_event_bus</span><span class="st info">流式</span></div>
+      <div class="jm">
+        <span><i>负责人</i><b>系统作业</b></span>
+        <span><i>开始时间</i><b>常驻</b></span>
+        <span><i>时长</i><b>—</b></span>
+        <span><i>处理量</i><b>3.9 TB</b></span>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--green-50)"></i>成功</span>
+      <span><i style="background:var(--yellow-30)"></i>重试中</span>
+      <span><i style="background:var(--red-50)"></i>失败</span>
+      <span><i style="background:var(--purple-60)"></i>流式常驻</span>
+    </div>
+    <div class="pagi">
+      <span>第 1 / 43 页</span>
+      <span class="pg">
+        <button aria-label="上一页">‹</button>
+        <button class="cur">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button aria-label="下一页">›</button>
+      </span>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="card-h"><h2>作业详情</h2><span class="hint mono">JOB-88231</span></div>
+    <dl class="kv">
+      <div class="row"><dt>作业名称</dt><dd class="nm">dim_product_full</dd></div>
+      <div class="row"><dt>调度类型</dt><dd>每日全量</dd></div>
+      <div class="row"><dt>负责人</dt><dd>白露生</dd></div>
+      <div class="row"><dt>依赖作业</dt><dd class="nm">ods_trade_sync</dd></div>
+      <div class="row"><dt>失败原因</dt><dd style="color:var(--red-60)">上游分片超时（Shard-07）</dd></div>
+    </dl>
+    <details open>
+      <summary>运行日志</summary>
+      <div class="log">
+        <div><span class="t">09:12:40</span>作业启动，读取分片 32 个</div>
+        <div><span class="t">09:38:15</span>Shard-07 读取超时，第 1 次重试</div>
+        <div><span class="t">10:02:33</span>Shard-07 再次超时，第 2 次重试</div>
+        <div><span class="t">11:16:58</span><span class="e">作业失败：上游分片超时（Shard-07）</span></div>
+        <div><span class="t">11:17:00</span><span class="w">已通知负责人白露生，等待人工介入</span></div>
+      </div>
+    </details>
+    <div class="panel-act">
+      <button class="btn pri">重新调度</button>
+      <button class="btn ghost">查看依赖图</button>
+    </div>
+  </aside>
+
+  <div class="statusbar">
+    <span><span class="dot"></span>采集正常 · 2.4s</span>
+    <span>AGENT v4.2.1</span>
+    <span>最近采集 14:32:00</span>
+  </div>
+</main>
+
+<script>
+(function(){
+  var b=document.getElementById('burger'),m=document.getElementById('mask');
+  b.addEventListener('click',function(){document.body.classList.add('nav');});
+  m.addEventListener('click',function(){document.body.classList.remove('nav');});
+  [].forEach.call(document.querySelectorAll('#drawer a'),function(a){
+    a.addEventListener('click',function(){document.body.classList.remove('nav');});
+  });
+})();
+</script>
+</body>
+</html>

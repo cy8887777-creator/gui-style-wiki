@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>回声站 · B舱观测廊 // ECHO-9 OBSERVATION GALLERY</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#03141a; --wall1:#0b2833; --wall2:#071c24; --seam:#0e3140;
+  --steel-hi:#bccdd1; --steel-mid:#7d939b; --steel-lo:#52676f; --steel-dk:#1d2b31;
+  --ink:#101c21; --paint:#f0c235; --paint-dk:#c99e1f;
+  --holo:#79f3ff; --holo-soft:rgba(121,243,255,.35);
+  --alarm:#ff4b2e; --ok:#4ade80; --amber:#f2c230;
+  --txt:#c9dde2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--deep)}
+body{
+  font-family:'Rajdhani','Noto Sans SC',sans-serif;
+  color:var(--txt);
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 520px at 18% -6%, rgba(64,205,210,.14), transparent 62%),
+    radial-gradient(900px 480px at 86% 12%, rgba(38,120,150,.12), transparent 60%),
+    radial-gradient(1200px 700px at 50% 118%, rgba(6,40,52,.9), transparent 70%),
+    var(--deep);
+}
+/* ---------- 环境光：深海焦散在墙面上游移 ---------- */
+.caustic{position:fixed;inset:0;pointer-events:none;z-index:0;mix-blend-mode:screen;
+  background:
+    radial-gradient(420px 200px at 12% 24%, rgba(94,231,224,.07), transparent 70%),
+    radial-gradient(520px 240px at 78% 44%, rgba(94,231,224,.05), transparent 70%),
+    radial-gradient(380px 190px at 40% 76%, rgba(80,210,220,.05), transparent 70%);
+  animation:drift 16s ease-in-out infinite alternate;}
+@keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+.alarmwash{position:fixed;inset:0;pointer-events:none;z-index:80;opacity:0;transition:opacity .6s;
+  background:
+    radial-gradient(130% 90% at 50% 112%, rgba(255,75,46,.30), transparent 62%),
+    radial-gradient(60% 40% at 50% 0%, rgba(255,75,46,.10), transparent 70%);}
+body.em .alarmwash{opacity:1}
+
+.wall{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:30px 34px 46px;
+  background:
+    linear-gradient(180deg, rgba(11,40,51,.92), rgba(7,28,36,.94)),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 218px, rgba(9,32,42,.9) 218px 221px);
+  border-left:1px solid #123442;border-right:1px solid #123442;
+  box-shadow:0 0 90px rgba(0,0,0,.65) inset;}
+/* 铆接墙板四角与铆钉排 */
+.wall::before{content:'';position:absolute;inset:10px;pointer-events:none;
+  background:
+    radial-gradient(circle 3px at 12px 12px, #1a3844 40%, transparent 45%),
+    radial-gradient(circle 3px at calc(100% - 12px) 12px, #1a3844 40%, transparent 45%),
+    radial-gradient(circle 3px at 12px calc(100% - 12px), #1a3844 40%, transparent 45%),
+    radial-gradient(circle 3px at calc(100% - 12px) calc(100% - 12px), #1a3844 40%, transparent 45%);}
+
+/* ---------- 顶部环境铭牌 + 舷窗 ---------- */
+.toprow{display:flex;gap:26px;align-items:stretch;margin-bottom:20px}
+.envplate{flex:1;position:relative;border-radius:8px;padding:12px 20px;
+  background:linear-gradient(180deg,var(--steel-hi),var(--steel-mid) 48%,var(--steel-lo));
+  border:1px solid #33454c;
+  box-shadow:0 1px 0 rgba(233,245,243,.35) inset,0 -8px 16px rgba(9,17,20,.35) inset,0 10px 24px rgba(0,0,0,.5);
+  display:flex;align-items:center;gap:26px;flex-wrap:wrap;}
+.envplate .cell{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;
+  color:#22333a;text-shadow:0 1px 0 rgba(235,246,244,.5);white-space:nowrap}
+.envplate .cell b{font-size:16px;color:#121e23}
+.envplate .cell small{display:block;font-size:10px;letter-spacing:.3em;color:#4d626b}
+/* 磨损划痕 */
+.envplate::after{content:'';position:absolute;inset:0;border-radius:8px;pointer-events:none;
+  background:
+    linear-gradient(112deg, transparent 42%, rgba(240,248,246,.28) 42.2%, transparent 43%),
+    linear-gradient(100deg, transparent 68%, rgba(20,30,34,.35) 68.3%, transparent 69.4%),
+    radial-gradient(46px 14px at 84% 22%, rgba(24,36,42,.30), transparent 70%),
+    radial-gradient(30px 10px at 8% 80%, rgba(24,36,42,.26), transparent 70%);}
+/* 舷窗：世界内的景深 */
+.porthole{position:relative;width:150px;height:150px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 34% 30%, #9db3b8, #4d626a 55%, #22333a 78%, #101c21);
+  padding:12px;box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 2px #17262d,0 2px 0 rgba(235,246,244,.25) inset;}
+.porthole .glass{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;
+  background:linear-gradient(200deg,#0d5566 0%,#073a49 34%,#04222e 68%,#020f15 100%);
+  box-shadow:0 0 0 4px #2c3f47 inset, 0 0 26px rgba(64,205,210,.22) inset;}
+.porthole .glass i{position:absolute;border-radius:50%;pointer-events:none}
+.porthole .glass .ray{left:-30%;top:-40%;width:90%;height:70%;
+  background:linear-gradient(115deg, rgba(150,240,235,.28), transparent 60%);
+  filter:blur(6px);animation:rayshift 9s ease-in-out infinite alternate}
+@keyframes rayshift{from{transform:translateX(-14px) rotate(-4deg)}to{transform:translateX(16px) rotate(3deg)}}
+.porthole .glass .whale{left:14%;top:44%;width:64%;height:20%;opacity:.5;
+  background:
+    radial-gradient(60% 100% at 26% 50%, rgba(2,14,19,.9) 58%, transparent 62%),
+    radial-gradient(34% 52% at 78% 46%, rgba(2,14,19,.85) 60%, transparent 66%);
+  animation:whalego 26s linear infinite}
+@keyframes whalego{from{transform:translateX(-90px) translateY(6px)}to{transform:translateX(190px) translateY(-10px)}}
+.porthole .glass .mote1{left:24%;top:20%;width:4px;height:4px;background:rgba(190,245,240,.5);filter:blur(1px);animation:mote 7s linear infinite}
+.porthole .glass .mote2{left:66%;top:60%;width:3px;height:3px;background:rgba(190,245,240,.4);filter:blur(1px);animation:mote 11s linear infinite reverse}
+@keyframes mote{from{transform:translateY(8px)}to{transform:translateY(-30px)}}
+.porthole .bolt{position:absolute;width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #d3e0e2, #5d7178 60%, #31424a);z-index:2}
+.porthole .bolt::after{content:'';position:absolute;left:1.5px;right:1.5px;top:4px;height:1.6px;background:#131e23;transform:rotate(28deg)}
+.bolt.b1{left:46%;top:1px}.bolt.b2{left:46%;bottom:1px}.bolt.b3{left:1px;top:46%}.bolt.b4{right:1px;top:46%}
+
+/* ---------- 主铭牌（凿刻） ---------- */
+.nameplate{position:relative;border-radius:12px;padding:26px 34px 22px;margin-bottom:0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 2px, rgba(0,0,0,0) 2px 5px),
+    linear-gradient(180deg,#c3d3d7,#8b9fa6 46%,#5e737b 82%,#4d6169);
+  border:1px solid #2d3e45;
+  box-shadow:0 1px 0 rgba(240,249,247,.5) inset,0 -10px 22px rgba(9,17,20,.4) inset,0 16px 34px rgba(0,0,0,.55);}
+.screw{position:absolute;width:15px;height:15px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%, #dbe6e8, #6b7f85 58%, #33434a);
+  box-shadow:0 1px 2px rgba(0,0,0,.7),0 1px 0 rgba(240,249,247,.4) inset}
+.screw::after{content:'';position:absolute;left:2px;right:2px;top:50%;height:2px;margin-top:-1px;background:#16211f;transform:rotate(38deg)}
+.screw.s1{left:12px;top:12px}.screw.s2{right:12px;top:12px}.screw.s3{left:12px;bottom:12px}.screw.s4{right:12px;bottom:12px}
+.nameplate h1{font-weight:900;font-size:40px;letter-spacing:.28em;color:#233439;
+  text-shadow:0 1px 0 rgba(236,247,245,.6),0 -1px 1px rgba(8,16,19,.9),0 2px 3px rgba(8,16,19,.35)}
+.nameplate .en{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.5em;color:#3d5158;
+  text-shadow:0 1px 0 rgba(236,247,245,.5);margin-top:6px}
+.stattrip{display:inline-flex;align-items:center;gap:14px;margin-top:16px;padding:8px 18px;border-radius:6px;
+  background:linear-gradient(180deg,#16242b,#0d181d);
+  box-shadow:0 2px 5px rgba(0,0,0,.55) inset,0 1px 0 rgba(240,249,247,.35);
+  font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.18em;color:var(--paint);
+  text-shadow:0 0 6px rgba(240,194,53,.35)}
+.stattrip b{color:#ffe08a}
+.stattrip .sep{color:#5c7480}
+.statchip{display:inline-flex;align-items:center;gap:8px}
+.led{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9ffe9,#4ade80 60%,#0d3d24);
+  box-shadow:0 0 10px rgba(74,222,128,.8);animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 4px rgba(74,222,128,.45)}}
+/* 名牌磨损 */
+.nameplate::after{content:'';position:absolute;inset:0;border-radius:12px;pointer-events:none;
+  background:
+    radial-gradient(70px 22px at 76% 14%, rgba(20,32,37,.28), transparent 70%),
+    radial-gradient(40px 14px at 16% 88%, rgba(20,32,37,.30), transparent 70%),
+    linear-gradient(64deg, transparent 30%, rgba(245,252,250,.22) 30.3%, transparent 31%),
+    linear-gradient(118deg, transparent 74%, rgba(18,28,32,.30) 74.3%, transparent 75.2%);}
+
+/* ---------- 黑黄警示斜纹 ---------- */
+.hazard{position:relative;height:36px;margin:16px 0 20px;border-radius:4px;
+  background:repeating-linear-gradient(-45deg,var(--amber) 0 24px,#12171b 24px 48px);
+  border-top:1px solid #000;border-bottom:1px solid #000;
+  box-shadow:0 3px 9px rgba(0,0,0,.55),0 1px 0 rgba(240,249,247,.18) inset;}
+.hazard::after{content:'';position:absolute;inset:0;border-radius:4px;pointer-events:none;opacity:.5;
+  background:
+    linear-gradient(90deg, transparent 24%, rgba(10,14,16,.55) 24.3%, transparent 25.6%),
+    linear-gradient(90deg, transparent 57%, rgba(10,14,16,.5) 57.3%, transparent 58.4%),
+    linear-gradient(90deg, transparent 83%, rgba(240,249,247,.16) 83.2%, transparent 84%);
+  mix-blend-mode:multiply}
+.hz-tag{position:absolute;right:26px;top:50%;transform:translateY(-50%);z-index:2;
+  background:#10171b;border:1px solid #2c3a41;border-radius:3px;padding:3px 10px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.3em;color:#d8e6e8;
+  box-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* ---------- 指示灯排 ---------- */
+.lamps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:26px}
+.unit{position:relative;border-radius:8px;padding:14px 18px 12px 16px;display:flex;align-items:center;gap:16px;
+  background:linear-gradient(180deg,#132630,#0b1a22);
+  border:1px solid #24383f;
+  box-shadow:0 8px 20px rgba(0,0,0,.45),0 1px 0 rgba(190,230,235,.10) inset,0 -6px 14px rgba(0,0,0,.4) inset;}
+.bulb{position:relative;width:22px;height:22px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 34% 30%, #eafff2, #4ade80 52%, #0c3f26 82%);
+  box-shadow:0 0 16px rgba(74,222,128,.75),0 0 2px rgba(74,222,128,.9);
+  border:2px solid #33454c;}
+.bulb::after{content:'';position:absolute;left:4px;top:3px;width:5px;height:5px;border-radius:50%;
+  background:rgba(255,255,255,.85);filter:blur(.5px)}
+.bulb.flk{background:radial-gradient(circle at 34% 30%, #fff3d0, #f2c230 52%, #5a4206 82%);
+  box-shadow:0 0 16px rgba(242,194,48,.75);animation:blink 2.6s steps(1) infinite}
+@keyframes blink{0%,100%{opacity:1}42%{opacity:1}46%{opacity:.25}52%{opacity:.9}55%{opacity:.3}60%{opacity:1}}
+.bulb.dim{background:radial-gradient(circle at 34% 30%, #5d7178, #33454c 55%, #131e23 85%);
+  box-shadow:0 0 4px rgba(120,150,158,.25)}
+body.em .bulb.dim{background:radial-gradient(circle at 34% 30%, #ffd9cf, #ff4b2e 52%, #5a1206 82%);
+  box-shadow:0 0 20px rgba(255,75,46,.85);animation:blink 1.6s steps(1) infinite}
+.unit .txt{font-size:14px;letter-spacing:.12em;color:#d6e8ec;font-weight:600}
+.unit .txt small{display:block;font-family:'JetBrains Mono',monospace;font-weight:400;font-size:10.5px;
+  letter-spacing:.2em;color:#7e99a2;margin-top:3px}
+.unit .code{position:absolute;right:12px;top:8px;font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;letter-spacing:.24em;color:#465c65}
+
+/* ---------- 主栅格 ---------- */
+.cols{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;margin-bottom:26px;align-items:start}
+
+/* 丝印导览图（漆面 + 磨损） */
+.stencil{position:relative;border-radius:10px;padding:22px 24px 16px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 2px, rgba(0,0,0,0) 2px 6px),
+    linear-gradient(180deg,#2b3d45,#1b2b32 70%,#15232a);
+  border:1px solid #33454c;
+  box-shadow:0 12px 26px rgba(0,0,0,.5),0 1px 0 rgba(190,230,235,.12) inset;}
+.stencil h3{font-size:15px;font-weight:700;letter-spacing:.3em;color:var(--paint);
+  text-shadow:0 0 8px rgba(240,194,53,.2);margin-bottom:14px}
+.stencil h3 small{font-family:'JetBrains Mono',monospace;font-weight:400;font-size:10px;
+  letter-spacing:.32em;color:#87989e;margin-left:10px}
+.stencil svg{width:100%;height:auto;display:block}
+.stencil .cap{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  letter-spacing:.2em;color:#748b93;line-height:1.9}
+.stencil::after{content:'';position:absolute;inset:0;border-radius:10px;pointer-events:none;
+  background:
+    radial-gradient(54px 18px at 22% 30%, rgba(10,18,22,.5), transparent 70%),
+    radial-gradient(34px 12px at 82% 62%, rgba(10,18,22,.45), transparent 70%),
+    radial-gradient(26px 10px at 58% 12%, rgba(240,249,247,.08), transparent 70%),
+    linear-gradient(70deg, transparent 46%, rgba(12,20,24,.4) 46.3%, transparent 47.4%);}
+@keyframes herering{0%{r:8;opacity:.95}70%{r:17;opacity:0}100%{r:17;opacity:0}}
+.you-ring{animation:herering 2.4s ease-out infinite}
+
+/* ---------- 全息投影装置（剧情道具即控件） ---------- */
+.projwrap{position:relative;perspective:950px;padding-bottom:8px}
+.deck{position:relative;border-radius:10px;padding:16px 20px 14px;z-index:3;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, rgba(0,0,0,0) 2px 5px),
+    linear-gradient(180deg,#31454d,#1d2e35 62%,#16242b);
+  border:1px solid #3a4e56;
+  box-shadow:0 1px 0 rgba(200,235,238,.18) inset,0 -8px 16px rgba(0,0,0,.5) inset,0 14px 30px rgba(0,0,0,.55);}
+.deck .plate-line{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.3em;
+  color:#8fa6ad;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
+.deckrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.decklabel{font-size:12px;font-weight:700;letter-spacing:.22em;color:#a9c0c6;width:74px}
+.keys{display:flex;gap:10px}
+.key{position:relative;cursor:pointer;border:1px solid #465a62;border-radius:5px;
+  padding:8px 14px 7px 14px;text-align:center;user-select:none;
+  background:linear-gradient(180deg,#9db1b7,#647a82 70%,#53676f);
+  box-shadow:0 1px 0 rgba(240,249,247,.5) inset,0 -5px 8px rgba(9,17,20,.35) inset,0 4px 0 #131e22,0 7px 12px rgba(0,0,0,.5);
+  transition:transform .08s,box-shadow .08s;}
+.key:active,.key.on{transform:translateY(3px);
+  box-shadow:0 1px 0 rgba(240,249,247,.4) inset,0 -4px 7px rgba(9,17,20,.4) inset,0 1px 0 #131e22,0 2px 6px rgba(0,0,0,.5)}
+.key .t{display:block;font-weight:700;font-size:13px;letter-spacing:.1em;color:#1c2b30;
+  text-shadow:0 1px 0 rgba(240,249,247,.45)}
+.key .s{display:block;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.2em;color:#3b4f56;margin-top:1px}
+.key .led{position:absolute;right:6px;top:5px;width:7px;height:7px;
+  background:radial-gradient(circle at 35% 30%,#455b63,#243a42);box-shadow:none;animation:none}
+.key.on .led{background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2c230 60%,#6b4e05);
+  box-shadow:0 0 9px rgba(242,194,48,.95)}
+.emswitch{display:flex;align-items:center;gap:10px;margin-left:auto;cursor:pointer;user-select:none}
+.emswitch .lab{font-size:11px;font-weight:700;letter-spacing:.2em;color:#c5604e}
+.emswitch .lab small{display:block;font-family:'JetBrains Mono',monospace;font-weight:400;
+  font-size:8.5px;letter-spacing:.26em;color:#7e99a2}
+.track{position:relative;width:58px;height:26px;border-radius:14px;flex:none;
+  background:linear-gradient(180deg,#101c22,#1b2b32);
+  border:1px solid #3a4e56;box-shadow:0 2px 5px rgba(0,0,0,.6) inset,0 1px 0 rgba(200,235,238,.15);}
+.knob{position:absolute;left:2px;top:2px;width:24px;height:20px;border-radius:11px;
+  background:linear-gradient(180deg,#c2d2d6,#7a9098);
+  box-shadow:0 1px 0 rgba(240,249,247,.55) inset,0 -4px 6px rgba(9,17,20,.35) inset,0 3px 6px rgba(0,0,0,.55);
+  transition:left .15s}
+.emswitch.on .knob{left:30px;background:linear-gradient(180deg,#ffb09e,#d94a2e)}
+.emswitch .dot{position:absolute;right:8px;top:10px;width:8px;height:8px;border-radius:50%;
+  background:#2c3f47;box-shadow:0 1px 1px rgba(0,0,0,.6) inset}
+.emswitch.on .dot{left:8px;right:auto;background:radial-gradient(circle at 35% 30%,#ffd0c4,#ff4b2e 60%,#5a1206);
+  box-shadow:0 0 10px rgba(255,75,46,.9)}
+.deck::after{content:'';position:absolute;inset:0;border-radius:10px;pointer-events:none;
+  background:
+    linear-gradient(120deg, transparent 52%, rgba(245,252,250,.14) 52.3%, transparent 53.2%),
+    radial-gradient(38px 12px at 90% 18%, rgba(10,18,22,.4), transparent 70%);}
+
+/* 光锥与悬浮尘埃 */
+.cone{position:relative;height:120px;margin:-4px auto 0;width:62%;z-index:2;
+  clip-path:polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+  background:linear-gradient(180deg, rgba(121,243,255,.34), rgba(121,243,255,.05) 78%, transparent);
+  filter:blur(2px);animation:coneshim 5s ease-in-out infinite;}
+@keyframes coneshim{50%{opacity:.78}}
+.cone::after{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg, rgba(121,243,255,.10) 0 2px, transparent 2px 6px)}
+.emitterbar{width:46%;height:8px;margin:0 auto;border-radius:3px;
+  background:linear-gradient(180deg,#49606a,#202f36);border:1px solid #101b20;
+  box-shadow:0 0 14px rgba(121,243,255,.5),0 1px 0 rgba(200,235,238,.2) inset}
+.projwrap .motes i{position:absolute;width:4px;height:4px;border-radius:50%;z-index:2;
+  background:rgba(160,244,250,.6);filter:blur(1px);animation:mote2 6s linear infinite}
+.projwrap .motes i:nth-child(1){left:38%;animation-duration:5.2s}
+.projwrap .motes i:nth-child(2){left:55%;animation-duration:7.4s;animation-delay:1.2s}
+.projwrap .motes i:nth-child(3){left:66%;width:3px;height:3px;animation-duration:6.2s;animation-delay:2.4s}
+.projwrap .motes i:nth-child(4){left:30%;width:3px;height:3px;animation-duration:8.6s;animation-delay:.6s}
+@keyframes mote2{from{bottom:120px;opacity:0}12%{opacity:.85}to{bottom:330px;opacity:0}}
+
+/* 全息面板：随镜头透视 */
+.holo{position:relative;z-index:2;margin:-38px auto 0;width:88%;border-radius:12px;padding:22px 26px 18px;
+  transform:rotateX(9deg);transform-origin:50% 100%;transition:transform .25s ease-out;
+  background:linear-gradient(180deg, rgba(23,66,74,.50), rgba(10,34,40,.30));
+  border:1px solid rgba(121,243,255,.42);
+  box-shadow:0 0 30px rgba(121,243,255,.18),0 0 60px rgba(121,243,255,.10),0 0 44px rgba(121,243,255,.12) inset;
+  color:#d3fbff;text-shadow:0 0 8px rgba(121,243,255,.55);
+  animation:holoflick 7s linear infinite;}
+@keyframes holoflick{0%,91.5%,94.5%,97%,100%{opacity:1}92.5%{opacity:.66}93.5%{opacity:.9}95.6%{opacity:.76}96.4%{opacity:1}}
+.holo::after{content:'';position:absolute;inset:0;border-radius:12px;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(3,18,24,.16) 0 2px, transparent 2px 4px)}
+.holo .sweep{position:absolute;left:0;right:0;top:-36px;height:36px;pointer-events:none;
+  background:linear-gradient(180deg, transparent, rgba(170,248,255,.18), transparent);
+  animation:sweep 4.6s linear infinite}
+@keyframes sweep{from{top:-15%}to{top:105%}}
+.holo .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  border-bottom:1px dashed rgba(121,243,255,.35);padding-bottom:10px;margin-bottom:14px}
+.holo .hd .ti{font-size:13px;font-weight:700;letter-spacing:.3em}
+.holo .hd .clk{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;opacity:.8}
+.holo .big{font-weight:700;font-size:62px;letter-spacing:.06em;line-height:1;
+  color:#e9feff;text-shadow:0 0 18px rgba(121,243,255,.75),0 0 46px rgba(121,243,255,.35)}
+.holo .big small{font-size:20px;letter-spacing:.2em;opacity:.75;margin-left:8px}
+.holo .sub{font-size:14px;letter-spacing:.14em;margin:10px 0 14px;opacity:.92}
+.holo table{width:100%;border-collapse:collapse;font-size:13px;letter-spacing:.1em}
+.holo td{padding:7px 4px;border-top:1px solid rgba(121,243,255,.14)}
+.holo td:last-child{text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px}
+.holo tr.cur td{color:#ffffff;text-shadow:0 0 10px rgba(121,243,255,.9)}
+.holo .note{margin-top:12px;font-size:11.5px;letter-spacing:.12em;line-height:1.9;opacity:.72}
+.holo.re{animation:reflick .45s steps(3),holoflick 7s linear .45s infinite}
+@keyframes reflick{0%{opacity:.2}50%{opacity:.75}100%{opacity:1}}
+
+/* ---------- 登舱须知（镂刻钢板） ---------- */
+.rules{position:relative;border-radius:10px;padding:20px 26px 18px;margin-bottom:24px;
+  background:linear-gradient(180deg,#243740,#18272e 74%,#141f25);
+  border:1px solid #2f414a;
+  box-shadow:0 10px 24px rgba(0,0,0,.5),0 1px 0 rgba(190,230,235,.10) inset;}
+.rules h3{font-size:15px;font-weight:900;letter-spacing:.3em;color:#dcebeE;
+  text-shadow:0 -1px 1px rgba(0,0,0,.9),0 1px 0 rgba(190,230,235,.22);margin-bottom:12px}
+.rules h3 small{font-family:'JetBrains Mono',monospace;font-weight:400;font-size:10px;color:#77909a;margin-left:10px;letter-spacing:.3em}
+.rules ul{list-style:none;display:grid;gap:9px}
+.rules li{display:flex;gap:12px;align-items:baseline;font-size:13.5px;letter-spacing:.1em;color:#b7ccd2;line-height:1.8}
+.rules .num{flex:none;width:22px;height:22px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;
+  background:#10191e;border:1px solid #33454c;color:var(--paint);font-weight:700;font-size:12px;
+  text-shadow:0 0 6px rgba(240,194,53,.3);box-shadow:0 1px 2px rgba(0,0,0,.6) inset}
+.rules::after{content:'';position:absolute;inset:0;border-radius:10px;pointer-events:none;
+  background:
+    linear-gradient(116deg, transparent 38%, rgba(240,249,247,.09) 38.3%, transparent 39.2%),
+    radial-gradient(40px 14px at 88% 20%, rgba(8,16,20,.5), transparent 70%);}
+
+/* ---------- 油脂笔手写留言 ---------- */
+.grease{position:relative;border-radius:8px;padding:18px 26px 14px;margin-bottom:24px;
+  background:linear-gradient(180deg,#1c2f37,#13222a);
+  border:1px solid #2b3d45;box-shadow:0 8px 20px rgba(0,0,0,.45);
+  transform:rotate(-.4deg)}
+.grease .hand{font-family:'Long Cang','Noto Sans SC',cursive;font-size:24px;line-height:1.6;
+  color:#ffe9a3;text-shadow:0 0 1px rgba(255,233,163,.4),0 1px 2px rgba(0,0,0,.6)}
+.grease .who{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:#8aa0a8;margin-top:8px}
+.grease::after{content:'';position:absolute;inset:0;border-radius:8px;pointer-events:none;
+  background:
+    radial-gradient(60px 22px at 78% 74%, rgba(200,220,210,.06), transparent 70%),
+    radial-gradient(90px 30px at 12% 30%, rgba(8,16,20,.45), transparent 70%);}
+
+/* ---------- 底部器械铭牌 ---------- */
+.tagrow{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.tag2{flex:1;min-width:300px;border-radius:6px;padding:10px 18px;display:flex;justify-content:space-between;gap:12px;
+  background:linear-gradient(180deg,#8fa3a9,#5e737b 74%,#52666e);
+  border:1px solid #2d3e45;
+  box-shadow:0 1px 0 rgba(240,249,247,.35) inset,0 -6px 12px rgba(9,17,20,.3) inset,0 8px 18px rgba(0,0,0,.45);
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:#1e2f36;
+  text-shadow:0 1px 0 rgba(236,247,245,.45)}
+</style>
+</head>
+<body>
+<div class="caustic"></div>
+<div class="alarmwash"></div>
+
+<div class="wall">
+  <div class="toprow">
+    <div class="envplate">
+      <div class="cell">深度 <b>942</b> M<small>DEPTH</small></div>
+      <div class="cell">外压 <b>9.6</b> MPA<small>SEA PRESSURE</small></div>
+      <div class="cell">水温 <b>2.4</b> °C<small>WATER TEMP</small></div>
+      <div class="cell">载员 <b>38/60</b><small>OCCUPANCY</small></div>
+      <div class="cell">站内时间 <b id="clock">14:26:07</b><small>STATION TIME</small></div>
+    </div>
+    <div class="porthole" role="img" aria-label="B舱舷窗，窗外为深海">
+      <span class="bolt b1"></span><span class="bolt b2"></span><span class="bolt b3"></span><span class="bolt b4"></span>
+      <div class="glass">
+        <i class="ray"></i><i class="whale"></i><i class="mote1"></i><i class="mote2"></i>
+      </div>
+    </div>
+  </div>
+
+  <header class="nameplate">
+    <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
+    <h1>回声站 · B 舱 观测廊</h1>
+    <div class="en">ECHO-9 // OBSERVATION GALLERY</div>
+    <div class="stattrip">
+      <span class="statchip"><span class="led"></span>AIRLOCK 3 · 已密封</span>
+      <span class="sep">|</span><span>O₂ <b>94%</b></span>
+      <span class="sep">|</span><span>舱压 <b>正常</b></span>
+      <span class="sep">|</span><span>闸口 <b>禁止开启</b></span>
+    </div>
+  </header>
+
+  <div class="hazard"><span class="hz-tag">CAUTION // 沿此纹撤离</span></div>
+
+  <section class="lamps">
+    <div class="unit"><span class="bulb"></span>
+      <span class="txt">密封状态 // SEALED<small>锁定确认 · 无动作</small></span>
+      <span class="code">L-01</span></div>
+    <div class="unit"><span class="bulb flk"></span>
+      <span class="txt">通风单元 // VENT 07<small>重启中 · 预计 4 分钟</small></span>
+      <span class="code">L-02</span></div>
+    <div class="unit"><span class="bulb dim"></span>
+      <span class="txt">应急照明 // EMERGENCY<small>未启用 · 扳动投影台开关</small></span>
+      <span class="code">L-03</span></div>
+  </section>
+
+  <div class="cols">
+    <section class="stencil">
+      <h3>舱段导览图 <small>SILKSCREEN // YOU ARE HERE</small></h3>
+      <svg viewBox="0 0 560 340" role="img" aria-label="B舱丝印导览图">
+        <g fill="none" stroke="#F0C235" stroke-width="2.5">
+          <path d="M20 20h520v300H20z" opacity=".25"/>
+          <rect x="42" y="52" width="140" height="104" opacity=".5"/>
+          <rect x="42" y="196" width="140" height="112"/>
+          <rect x="226" y="52" width="148" height="256" opacity=".92"/>
+          <rect x="418" y="52" width="102" height="126" opacity=".38"/>
+          <rect x="418" y="218" width="102" height="90" opacity=".7"/>
+          <path d="M182 104h44M182 252h44M374 110h44M374 262h44" stroke-dasharray="10 8" opacity=".8"/>
+          <path d="M42 330h476" stroke-dasharray="3 7" opacity=".35"/>
+        </g>
+        <g fill="#F0C235" font-family="'JetBrains Mono','Noto Sans SC',monospace" font-size="13" letter-spacing="2">
+          <text x="58" y="96" opacity=".62">入口厅</text>
+          <text x="58" y="118" opacity=".42">GATE</text>
+          <text x="58" y="244">观测廊</text>
+          <text x="58" y="266" opacity=".7">GALLERY</text>
+          <text x="244" y="168" opacity=".95">深海回声厅</text>
+          <text x="244" y="190" opacity=".6">ECHO HALL</text>
+          <text x="432" y="108" opacity=".42">C 舱</text>
+          <text x="432" y="258" opacity=".68">机库展项</text>
+          <text x="330" y="324" opacity=".4" font-size="10">— 舷窗侧 · 水深 942M —</text>
+        </g>
+        <circle class="you-ring" cx="94" cy="286" r="8" fill="none" stroke="#F0C235" stroke-width="2.5"/>
+        <circle cx="94" cy="286" r="3.5" fill="#F0C235"/>
+        <text x="112" y="291" fill="#F0C235" font-family="'JetBrains Mono','Noto Sans SC',monospace" font-size="13" letter-spacing="2">您在此处</text>
+        <path d="M94 262c0-42 66-62 150-62" fill="none" stroke="#F0C235" stroke-width="2" stroke-dasharray="4 7" opacity=".5"/>
+      </svg>
+      <p class="cap">漆面丝印 · 磨损处以灯柱为准 // SCALE 1:200 · REV.E-9B-04</p>
+    </section>
+
+    <div class="projwrap" id="projwrap">
+      <div class="deck">
+        <div class="plate-line"><span>ECHO-HOLO MK-II 全息导览投影仪</span><span>勿遮挡光路 // KEEP PATH CLEAR</span></div>
+        <div class="deckrow">
+          <span class="decklabel">场次选择</span>
+          <div class="keys">
+            <div class="key on" data-i="0"><span class="led"></span><span class="t">14:30</span><span class="s">日航场</span></div>
+            <div class="key" data-i="1"><span class="led"></span><span class="t">16:00</span><span class="s">机库场</span></div>
+            <div class="key" data-i="2"><span class="led"></span><span class="t">19:30</span><span class="s">夜航场</span></div>
+          </div>
+          <div class="emswitch" id="emsw" role="switch" aria-checked="false" tabindex="0">
+            <div class="track"><span class="dot"></span><span class="knob"></span></div>
+            <span class="lab">应急照明<small>EMERGENCY LT.</small></span>
+          </div>
+        </div>
+      </div>
+      <div class="emitterbar"></div>
+      <div class="cone"></div>
+      <div class="motes"><i></i><i></i><i></i><i></i></div>
+      <div class="holo" id="holo">
+        <span class="sweep"></span>
+        <div class="hd"><span class="ti">下一场导览 // NEXT TOUR</span><span class="clk" id="hclk">SYNC 14:26</span></div>
+        <div class="big" id="htime">14:30<small id="htag">日航场</small></div>
+        <div class="sub" id="hsub">深海回声厅 · 余位 12 // 时长 40 分钟</div>
+        <table id="htab">
+          <tr data-i="0" class="cur"><td>14:30 // 深海回声厅</td><td>余位 12</td></tr>
+          <tr data-i="1"><td>16:00 // 机库展项</td><td>余位 7</td></tr>
+          <tr data-i="2"><td>19:30 // 深海回声厅 · 夜航场</td><td>余位 25</td></tr>
+        </table>
+        <p class="note">持导览徽章于开演前 5 分钟在气闸 3 集合；迟到者顺延至下一场。徽章离舱时交还闸口回收槽。</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="rules">
+    <h3>登舱须知 <small>STENCILED // BOARDING</small></h3>
+    <ul>
+      <li><span class="num">一</span>全程佩戴导览徽章，徽章为世界内道具，离舱时交还闸口回收槽。</li>
+      <li><span class="num">二</span>舷窗阀门与拉杆均为剧情道具，请勿转动扳动；投影台按键除外。</li>
+      <li><span class="num">三</span>警报响起时，沿黑黄斜纹方向撤离至入口厅集合，勿乘货运井。</li>
+    </ul>
+  </section>
+
+  <div class="grease">
+    <div class="hand">蒸馏水补给点已移至 C 舱 07 号柜，勿在 B 舱空等。—灯柱下的箱子也别动，是维修的。</div>
+    <div class="who">值班员 阿液 · 10.24 白班 // 油脂笔记录 · 擦除自负</div>
+  </div>
+
+  <div class="tagrow">
+    <div class="tag2"><span>第七展区管理处 · 器械编号 E9-B-117</span><span>MADE FOR ECHO-9</span></div>
+    <div class="tag2"><span>漆面校验 2026-10</span><span>下次检修 2027-04</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var TOURS=[
+    {t:'14:30',tag:'日航场',sub:'深海回声厅 · 余位 12 // 时长 40 分钟'},
+    {t:'16:00',tag:'机库场',sub:'机库展项 · 余位 7 // 时长 35 分钟'},
+    {t:'19:30',tag:'夜航场',sub:'深海回声厅 · 夜航 · 余位 25 // 时长 50 分钟'}
+  ];
+  var holo=document.getElementById('holo'),wrap=document.getElementById('projwrap');
+  var htime=document.getElementById('htime'),htag=document.getElementById('htag'),hsub=document.getElementById('hsub');
+  var keys=document.querySelectorAll('.key'),rows=document.querySelectorAll('#htab tr');
+  function select(i){
+    for(var k=0;k<keys.length;k++){keys[k].classList.toggle('on',k===i);}
+    for(var r=0;r<rows.length;r++){rows[r].classList.toggle('cur',+rows[r].getAttribute('data-i')===i);}
+    htime.firstChild.nodeValue=TOURS[i].t;htag.textContent=TOURS[i].tag;hsub.textContent=TOURS[i].sub;
+    holo.classList.remove('re');void holo.offsetWidth;holo.classList.add('re');
+  }
+  keys.forEach(function(el){el.addEventListener('click',function(){select(+el.getAttribute('data-i'));});});
+  /* 应急照明开关：世界内合理化交互 */
+  var sw=document.getElementById('emsw');
+  function flip(){sw.classList.toggle('on');var on=sw.classList.contains('on');
+    sw.setAttribute('aria-checked',on?'true':'false');document.body.classList.toggle('em',on);}
+  sw.addEventListener('click',flip);
+  sw.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+  /* UI 随镜头透视：视差驱动的全息面板 */
+  function tilt(px,py){
+    var ry=(px-.5)*10,rx=9-(py-.5)*7;
+    holo.style.transform='rotateX('+rx.toFixed(1)+'deg) rotateY('+ry.toFixed(1)+'deg)';
+  }
+  window.addEventListener('mousemove',function(e){tilt(e.clientX/window.innerWidth,e.clientY/window.innerHeight);});
+  /* 站内时间 */
+  function pad(n){return n<10?'0'+n:''+n;}
+  function tick(){
+    var d=new Date(),s=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    document.getElementById('clock').textContent=s;
+    document.getElementById('hclk').textContent='SYNC '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>

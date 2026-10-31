@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>小米 HyperOS · 人车家全生态</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Thin.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Light.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Regular.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Medium.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Semibold.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@4.1.0/lib/Normal/MiSans-Bold.min.css">
+<style>
+:root{
+  --blue:#3D7FFF; --blue-d:#2F6BEC; --orange:#FF6900;
+  --ink:#1A1A1E; --ink2:#4B4B52; --meta:#86868E; --group:#9C9CA4;
+  --hairline:rgba(20,20,30,.08);
+  --glass:rgba(255,255,255,.58); --glass2:rgba(255,255,255,.74); --gline:rgba(255,255,255,.78);
+  --tile:rgba(255,255,255,.9); --ghost:rgba(120,120,128,.12); --capsule:rgba(255,255,255,.55);
+  --ovl:rgba(8,12,30,.38); --wmark:rgba(0,0,0,.18);
+  --spring:cubic-bezier(.34,1.56,.64,1); --ease:cubic-bezier(.22,.61,.36,1);
+}
+body.dark{
+  --ink:#F2F2F7; --ink2:#CFCFD6; --meta:#9A9AA3; --group:#8A8A93;
+  --hairline:rgba(255,255,255,.10);
+  --glass:rgba(26,26,32,.56); --glass2:rgba(32,32,40,.72); --gline:rgba(255,255,255,.14);
+  --tile:rgba(52,52,60,.92); --ghost:rgba(255,255,255,.12); --capsule:rgba(255,255,255,.10);
+  --ovl:rgba(4,6,16,.62);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden}
+body{width:1440px;margin:0 auto;font-family:'MiSans','PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;background:#0A0F22}
+.i{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.i *{vector-effect:non-scaling-stroke}
+/* ---------- 壁纸 ---------- */
+.wall{position:fixed;inset:-24px;z-index:0;background:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2400&q=80') center/cover no-repeat;transform:scale(1.06);transition:transform 1.2s var(--ease)}
+.wall::after{content:'';position:absolute;inset:0;background:var(--ovl);transition:background .6s var(--ease)}
+main,header,footer,.dock{position:relative;z-index:1}
+/* ---------- 玻璃通用 ---------- */
+.glass{background:var(--glass);backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);border:1px solid var(--gline);box-shadow:0 10px 36px rgba(8,12,32,.14);transition:background .5s var(--ease),border-color .5s var(--ease)}
+.glass-sm{background:rgba(16,20,38,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+.rip{position:relative;overflow:hidden;cursor:pointer;transition:transform .45s var(--spring),border-radius .45s var(--spring),background .35s var(--ease),box-shadow .35s var(--ease)}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:rip .65s var(--ease) forwards}
+.ripple.b{background:rgba(61,127,255,.30)}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.dot{display:inline-block;width:7px;height:7px;border-radius:4px;background:#B9B9C2;margin-right:6px;vertical-align:1px}
+.dot.on{background:#34C759;box-shadow:0 0 0 0 rgba(52,199,89,.5);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,199,89,.45)}70%{box-shadow:0 0 0 7px rgba(52,199,89,0)}100%{box-shadow:0 0 0 0 rgba(52,199,89,0)}}
+/* ---------- 顶栏 ---------- */
+.topbar{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:1392px;height:58px;border-radius:29px;display:flex;align-items:center;gap:22px;padding:0 20px;z-index:60}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.mi-logo{width:28px;height:28px;border-radius:9px;background:var(--orange);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;letter-spacing:.5px}
+.brand-name{font-size:16px;font-weight:600}
+.os-chip{font-size:10px;font-weight:600;color:#fff;background:var(--blue);border-radius:7px;padding:2px 7px}
+.search{flex:1;max-width:520px;margin:0 auto;height:38px;border-radius:19px;background:var(--capsule);display:flex;align-items:center;gap:10px;padding:0 16px;font-size:13px;color:var(--meta)}
+.search .i{width:17px;height:17px}
+.search .mic{margin-left:auto;opacity:.8}
+.status{display:flex;align-items:center;gap:16px;flex:none;font-size:14px;font-weight:500}
+.icon-btn{width:34px;height:34px;border-radius:17px;border:1px solid var(--gline);background:var(--ghost);display:grid;place-items:center;color:var(--ink)}
+.icon-btn:active{transform:scale(.88)}
+.icon-btn .i{width:17px;height:17px}
+.icon-btn .sun{display:none}
+body.dark .icon-btn .sun{display:block}
+body.dark .icon-btn .moon{display:none}
+.batt{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--meta)}
+.batt .i{width:22px;height:14px;stroke-width:1.6}
+.avatar{width:32px;height:32px;border-radius:16px;background:linear-gradient(150deg,#5EA9FF,#2F6BEC);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:1fr 560px;gap:44px;align-items:end;padding:132px 48px 34px;color:#fff}
+.chips{display:flex;gap:10px;margin-bottom:22px}
+.chip{font-size:12px;font-weight:500;padding:7px 14px;border-radius:16px}
+.hero h1{font-size:74px;font-weight:700;letter-spacing:2px;line-height:1.12;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero .sub{margin-top:16px;font-size:16px;color:rgba(255,255,255,.85);letter-spacing:1px}
+.hero-btns{display:flex;gap:14px;margin-top:28px}
+.btn-p{height:42px;padding:0 26px;border-radius:21px;border:none;background:var(--blue);color:#fff;font-size:14px;font-weight:500;font-family:inherit;box-shadow:0 8px 22px rgba(61,127,255,.38)}
+.btn-p:hover{background:var(--blue-d)}
+.btn-p:active{transform:scale(.94);border-radius:24px}
+.btn-g{height:42px;padding:0 24px;border-radius:21px;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.14);backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:500;font-family:inherit}
+.btn-g:hover{background:rgba(255,255,255,.22)}
+.btn-g:active{transform:scale(.94);border-radius:24px}
+.hero-r{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.w-weather{border-radius:28px;padding:22px 24px;color:#fff;background:linear-gradient(165deg,#5EA9FF,#8FC5FF);border:1px solid rgba(255,255,255,.5);box-shadow:0 12px 36px rgba(35,90,190,.35);position:relative;overflow:hidden}
+.w-weather::before{content:'';position:absolute;top:-34px;right:-24px;width:130px;height:130px;border-radius:65px;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 68%);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.14);opacity:1}}
+body.dark .w-weather{background:linear-gradient(165deg,#2E5C9E,#1F3F73)}
+.ww-top{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-shadow:0 1px 6px rgba(0,0,60,.2)}
+.ww-top .i{width:20px;height:20px}
+.ww-temp{margin-top:6px;display:flex;align-items:flex-start;font-weight:100;letter-spacing:-3px;text-shadow:0 2px 14px rgba(0,0,60,.18)}
+.ww-temp b{font-size:96px;line-height:1.04}
+.ww-temp i{font-style:normal;font-size:34px;font-weight:200;margin-top:14px}
+.ww-meta{font-size:12.5px;opacity:.92;margin-top:4px}
+.ww-foot{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.35);font-size:11.5px;opacity:.92}
+.w-clock{border-radius:28px;padding:22px 24px;display:flex;flex-direction:column}
+.wc-time{font-size:52px;font-weight:100;letter-spacing:-2px;line-height:1.1;color:var(--ink)}
+.wc-date{margin-top:6px;font-size:13px;font-weight:500;color:var(--ink2)}
+.wc-sub{margin-top:auto;font-size:11.5px;color:var(--meta)}
+/* ---------- 区块标题 ---------- */
+.sec{display:flex;align-items:baseline;gap:14px;padding:26px 48px 14px;color:#fff}
+.sec h2{font-size:24px;font-weight:700;letter-spacing:1px}
+.sec span{font-size:12.5px;color:rgba(255,255,255,.72)}
+.sec .lnk{margin-left:auto;font-size:12.5px;color:rgba(255,255,255,.85);padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+/* ---------- 互联卡片 ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0 48px}
+.icard{border-radius:28px;overflow:hidden}
+.icard:hover{transform:translateY(-5px);box-shadow:0 20px 52px rgba(6,10,30,.24)}
+.ic-head{position:relative;height:172px}
+.ic-head img{width:100%;height:100%;object-fit:cover;display:block}
+.ic-head::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 46%,rgba(0,0,0,.34))}
+.ic-cap{position:absolute;left:14px;bottom:12px;z-index:2;display:flex;align-items:center;gap:9px;padding:7px 13px 7px 8px;border-radius:17px}
+.ic-cap .bicon{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff}
+.ic-cap .bicon .i{width:16px;height:16px}
+.ic-cap b{display:block;font-size:13.5px;font-weight:600;line-height:1.25}
+.ic-cap span{display:block;font-size:10.5px;opacity:.85}
+.ic-body{padding:16px 18px 18px}
+.ic-stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.ic-stat{padding:2px 12px;border-left:1px solid var(--hairline)}
+.ic-stat:first-child{border-left:none;padding-left:2px}
+.ic-stat b{display:block;font-size:21px;font-weight:600;letter-spacing:-.3px}
+.ic-stat b small{font-size:11px;font-weight:500;color:var(--meta);margin-left:2px;letter-spacing:0}
+.ic-stat span{display:block;font-size:11px;color:var(--meta);margin-top:3px}
+.ic-acts{display:flex;gap:10px;margin-top:16px}
+.ic-acts .btn-p{height:36px;padding:0 20px;font-size:13px;flex:none;border-radius:18px;box-shadow:0 6px 16px rgba(61,127,255,.32)}
+.ic-acts .btn-g{height:36px;padding:0 18px;font-size:13px;border-radius:18px;border:1px solid var(--hairline);background:var(--ghost);color:var(--ink2)}
+/* ---------- 三面板 ---------- */
+.panels{display:grid;grid-template-columns:460px 400px 1fr;gap:20px;padding:6px 48px 0;align-items:stretch;height:672px}
+.panel{border-radius:30px;padding:20px;display:flex;flex-direction:column;overflow:hidden}
+.p-head{display:flex;align-items:baseline;gap:10px;padding:2px 4px 14px}
+.p-head h3{font-size:18px;font-weight:700;letter-spacing:.5px}
+.p-head span{font-size:11.5px;color:var(--meta)}
+.p-head .tabs{margin-left:auto;display:flex;background:var(--ghost);border-radius:16px;padding:3px}
+.tab{border:none;background:none;font-family:inherit;font-size:12px;color:var(--meta);padding:5px 14px;border-radius:13px}
+.tab.on{background:var(--tile);color:var(--ink);font-weight:500;box-shadow:0 2px 8px var(--wmark)}
+/* 控制中心 */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.ct{border:1px solid var(--gline);background:var(--tile);border-radius:22px;padding:13px 14px;display:flex;flex-direction:column;gap:7px;color:var(--ink);box-shadow:0 3px 12px rgba(10,14,32,.05)}
+.ct .ic{width:33px;height:33px;border-radius:12px;display:grid;place-items:center;background:var(--ghost);color:var(--meta)}
+.ct .ic .i{width:18px;height:18px}
+.ct b{font-size:13px;font-weight:500}
+.ct span{font-size:10.5px;color:var(--meta)}
+.ct.on{background:linear-gradient(150deg,#4E8CFF,#2F6BEC);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(61,127,255,.4)}
+.ct.on .ic{background:rgba(255,255,255,.24);color:#fff}
+.ct.on span{color:rgba(255,255,255,.82)}
+.ct:active{transform:scale(.93);border-radius:26px}
+.sliders{margin-top:16px;display:flex;flex-direction:column;gap:4px;padding:10px 14px;border:1px solid var(--gline);background:var(--tile);border-radius:22px}
+.srow{display:flex;align-items:center;gap:12px;padding:7px 0;color:var(--ink2)}
+.srow .i{width:18px;height:18px;flex:none}
+.srow output{width:26px;text-align:right;font-size:12px;color:var(--meta);font-weight:500}
+.slider{flex:1;position:relative;height:26px;display:flex;align-items:center;touch-action:none;cursor:pointer}
+.slider .track{width:100%;height:5px;border-radius:3px;background:var(--ghost);overflow:hidden}
+.slider .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#2F6BEC,#6FA4FF)}
+.slider .knob{position:absolute;top:50%;left:50%;width:20px;height:20px;border-radius:10px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.28);transform:translate(-50%,-50%)}
+.swrows{margin-top:14px;border:1px solid var(--gline);background:var(--tile);border-radius:22px;padding:2px 16px}
+.swrow{display:flex;align-items:center;gap:10px;padding:11px 0;font-size:13.5px;font-weight:500}
+.swrow+.swrow{border-top:1px solid var(--hairline)}
+.swrow .i{width:17px;height:17px;color:var(--meta)}
+.sw{margin-left:auto;width:50px;height:30px;border-radius:15px;background:rgba(120,120,128,.32);position:relative;flex:none;cursor:pointer}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22);transition:transform .5s var(--spring)}
+.sw.on{background:var(--blue)}
+.sw.on::after{transform:translateX(20px)}
+.sw:active::after{width:30px}
+.sw.on:active::after{transform:translateX(16px)}
+/* 设备列表 */
+.devwrap{position:relative;flex:1;min-height:0}
+.mini-search{height:36px;border-radius:18px;background:var(--capsule);border:1px solid var(--gline);display:flex;align-items:center;gap:9px;padding:0 14px;font-size:12.5px;color:var(--meta);margin-bottom:8px}
+.mini-search .i{width:15px;height:15px}
+.dev-scroll{position:absolute;inset:0;top:44px;overflow-y:auto;padding-right:22px;scrollbar-width:none}
+.dev-scroll::-webkit-scrollbar{display:none}
+.grp-l{font-size:12px;font-weight:600;color:var(--group);padding:12px 6px 5px}
+.dev{display:flex;align-items:center;gap:12px;padding:9px 8px;border-bottom:1px solid var(--hairline);border-radius:12px}
+.dev:hover{background:var(--ghost)}
+.dev:active{transform:scale(.985)}
+.dv-ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 3px 9px rgba(10,14,32,.16)}
+.dv-ic .i{width:19px;height:19px}
+.dv-t{flex:1;min-width:0}
+.dv-t b{display:block;font-size:14px;font-weight:500}
+.dv-t i{display:block;font-style:normal;font-size:11px;color:var(--meta);margin-top:2px}
+.dv-s{font-size:11px;color:var(--meta);white-space:nowrap}
+.chev{width:14px;height:14px;color:var(--meta);opacity:.6}
+.rail{position:absolute;right:0;top:48px;bottom:6px;display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.rail b{font-size:10.5px;font-weight:600;color:var(--meta);width:20px;height:17px;display:grid;place-items:center;border-radius:8px;cursor:pointer}
+.rail b.on{background:var(--blue);color:#fff}
+/* 相册 */
+.alb-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:0;border-radius:18px;overflow:hidden;margin:0 -4px}
+.alb-grid .cell{position:relative}
+.alb-grid img{width:100%;height:100%;object-fit:cover;display:block}
+body.dark .alb-grid img{filter:brightness(.88)}
+.alb-cap{position:absolute;left:8px;bottom:8px;font-size:10.5px;padding:4px 10px;border-radius:11px}
+/* ---------- 底部 ---------- */
+footer{text-align:center;margin:30px 0 118px;font-size:12px;color:rgba(255,255,255,.72);letter-spacing:1px}
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:17px;padding:13px 20px;border-radius:32px;z-index:60}
+.ai{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;color:#fff;position:relative;box-shadow:0 6px 16px rgba(8,12,32,.22)}
+.ai .i{width:25px;height:25px}
+.ai:active{transform:scale(.86);border-radius:22px}
+.ai-phone{background:linear-gradient(160deg,#5EE07A,#2FB84E)}
+.ai-msg{background:linear-gradient(160deg,#57D06B,#27A94A)}
+.ai-globe{background:linear-gradient(160deg,#5EA9FF,#2E7CF6)}
+.ai-cam{background:linear-gradient(160deg,#4A4A54,#232329)}
+.ai-photo{background:#fff}
+.ai-photo::after{content:'';width:30px;height:30px;border-radius:15px;background:conic-gradient(from 210deg,#FF9F45,#FFD34D,#5EE07A,#4EA9FF,#B78BFF,#FF7BAF,#FF9F45);-webkit-mask:radial-gradient(circle,#fff 0 38%,transparent 40%);mask:radial-gradient(circle,#fff 0 38%,transparent 40%)}
+.ai-music{background:linear-gradient(160deg,#FFA245,#F07A12)}
+.ai-mi{background:linear-gradient(160deg,#FF8A3C,#FF6900)}
+.ai-set{background:linear-gradient(160deg,#B4B5C0,#82838E)}
+.ai-cal{background:#fff;color:#FF453A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ai-cal .cal-w{font-size:9px;font-weight:600}
+.ai-cal .cal-d{font-size:21px;font-weight:600;line-height:1}
+</style>
+</head>
+<body>
+<div class="wall" id="wall"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13.5 13.5 0 0 1 18 0M6 13a9 9 0 0 1 12 0M8.8 16.3a5 5 0 0 1 6.4 0"/><circle cx="12" cy="19.3" r="1.3" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-bt" viewBox="0 0 24 24"><path d="M6.5 7.5l11 9L12 21V3l5.5 4.5-11 9"/></symbol>
+<symbol id="i-data" viewBox="0 0 24 24"><path d="M4 16v4M9 11v9M14 7v13M19 4v16"/></symbol>
+<symbol id="i-hot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><path d="M8.6 15.4a4.8 4.8 0 0 1 0-6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.8 18.2a8.8 8.8 0 0 1 0-12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4"/></symbol>
+<symbol id="i-dnd" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12h7.6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10.5h-6.5L13 2z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.2A8.5 8.5 0 1 1 9.8 3.6a7 7 0 0 0 10.6 10.6z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5.6 10.6 7 6.8A2.3 2.3 0 0 1 9.2 5.3h5.6a2.3 2.3 0 0 1 2.2 1.5l1.4 3.8"/><rect x="3.6" y="10.6" width="16.8" height="6.4" rx="2" fill="currentColor" stroke="none"/><circle cx="7.6" cy="19.4" r="1.7" fill="currentColor" stroke="none"/><circle cx="16.4" cy="19.4" r="1.7" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.8 12 4l8 6.8V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.2z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-mihome" viewBox="0 0 24 24"><path d="M4 10.8 12 4l8 6.8V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.2z" fill="currentColor" stroke="none"/><circle cx="12" cy="14.6" r="2.5" fill="#fff" stroke="none" opacity=".92"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3.2h2.6a1.2 1.2 0 0 1 1.2.9l.9 3.2a1.2 1.2 0 0 1-.5 1.3l-1.7 1.2a12.6 12.6 0 0 0 4.7 4.7l1.2-1.7a1.2 1.2 0 0 1 1.3-.5l3.2.9a1.2 1.2 0 0 1 .9 1.2v2.6a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 5 7.4 2 2 0 0 1 7 3.2z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M5 4.5h14A1.8 1.8 0 0 1 20.8 6.3v8.4A1.8 1.8 0 0 1 19 16.5H10L5.5 20.5v-4H5a1.8 1.8 0 0 1-1.8-1.8V6.3A1.8 1.8 0 0 1 5 4.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4a13.6 13.6 0 0 1 0 17.2M12 3.4a13.6 13.6 0 0 0 0 17.2"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="3.8" fill="#fff" stroke="none" opacity=".32"/><rect x="8.2" y="4.4" width="7.6" height="3.4" rx="1.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9.2 18.4V6.2L20 4v12.2" fill="none"/><circle cx="6.7" cy="18.5" r="2.5" fill="currentColor" stroke="none"/><circle cx="17.5" cy="16.3" r="2.5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.7 15.7 20.6 20.6"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5"/></symbol>
+<symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8.5 3h7l3 7.4h-13L8.5 3z" fill="currentColor" stroke="none"/><path d="M12 10.4V19" fill="none"/><rect x="8.5" y="19" width="7" height="2.2" rx="1.1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-ac" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.4" width="14" height="10.2" rx="2.6" fill="currentColor" stroke="none"/><path d="M8 10.4V8a4 4 0 0 1 8 0v2.4" fill="none"/></symbol>
+<symbol id="i-vac" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none" opacity=".88"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2.4" fill="currentColor" stroke="none"/><path d="M9 20.4h6" fill="none"/></symbol>
+<symbol id="i-spk" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="3" fill="currentColor" stroke="none"/><circle cx="12" cy="14.4" r="2.9" fill="#fff" stroke="none" opacity=".88"/><circle cx="12" cy="7.5" r="1.3" fill="#fff" stroke="none" opacity=".88"/></symbol>
+<symbol id="i-gw" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="9.4" rx="2" fill="currentColor" stroke="none"/><circle cx="7.6" cy="12.7" r="1.1" fill="#fff" stroke="none"/><circle cx="11" cy="12.7" r="1.1" fill="#fff" stroke="none" opacity=".72"/><path d="M16.4 8V4.6M12 5.2h8.8" fill="none" opacity=".9"/></symbol>
+<symbol id="i-watch" viewBox="0 0 24 24"><rect x="7" y="6.4" width="10" height="11.2" rx="3.2" fill="currentColor" stroke="none"/><rect x="9.4" y="2.8" width="5.2" height="3" rx="1.4" fill="currentColor" stroke="none"/><rect x="9.4" y="18.2" width="5.2" height="3" rx="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-purif" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="14" rx="2.6" fill="currentColor" stroke="none"/><circle cx="12" cy="13" r="3.3" fill="#fff" stroke="none" opacity=".88"/><path d="M12 6V3.4" fill="none"/></symbol>
+<symbol id="i-kettle" viewBox="0 0 24 24"><path d="M7 8.6h10l-1.2 10.9a1.8 1.8 0 0 1-1.8 1.5h-4a1.8 1.8 0 0 1-1.8-1.5L7 8.6z" fill="currentColor" stroke="none"/><path d="M17 10.2c2 .1 2.5 3-1 3.3M9.5 8.6V6.6a2.5 2.5 0 0 1 5 0v2" fill="none"/></symbol>
+<symbol id="i-torch" viewBox="0 0 24 24"><path d="M9 3h6v3l-1.6 2.2V19a1.6 1.6 0 0 1-3.2 0V8.2L9 6V3z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-bright" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.4h3.4L12 5.4v13.2l-4.6-4H4v-5.2z" fill="currentColor" stroke="none"/><path d="M15.4 9.2a4.4 4.4 0 0 1 0 5.6M18 6.6a8 8 0 0 1 0 10.8" fill="none"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M20.8 3.2 3.4 10.6l6.4 2.4 2.4 6.4 8.6-16.2z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.6-5.4-6.6-10.4a6.6 6.6 0 1 1 13.2 0C18.6 15.6 12 21 12 21z" fill="currentColor" stroke="none"/><circle cx="12" cy="10.4" r="2.2" fill="#fff" stroke="none" opacity=".92"/></symbol>
+<symbol id="i-scene" viewBox="0 0 24 24"><path d="M11 4l1.7 4.3L17 10l-4.3 1.7L11 16l-1.7-4.3L5 10l4.3-1.7L11 4z" fill="currentColor" stroke="none"/><path d="M18.4 14.6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="2.9" fill="currentColor" stroke="none"/><path d="M12 2.4v2.5M12 19.1v2.5M21.6 12h-2.5M4.9 12H2.4M18.8 5.2l-1.8 1.8M7 17l-1.8 1.8M18.8 18.8 17 17M7 7 5.2 5.2"/></symbol>
+<symbol id="i-batt" viewBox="0 0 28 14"><rect x="1" y="1.6" width="21" height="10.8" rx="3" fill="none"/><rect x="3.2" y="3.8" width="14" height="6.4" rx="1.4" fill="currentColor" stroke="none"/><rect x="23.6" y="4.6" width="3" height="4.8" rx="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-sig" viewBox="0 0 24 24"><path d="M4 17v3.4M8.8 13.6v6.8M13.6 10.4v10M18.4 7.2v13.2" fill="none"/></symbol>
+</defs>
+</svg>
+
+<header class="topbar glass">
+  <div class="brand"><span class="mi-logo">MI</span><span class="brand-name">HyperOS</span><span class="os-chip">OS 3</span></div>
+  <div class="search rip"><svg class="i"><use href="#i-search"/></svg><span>搜索设备、应用与设置</span><svg class="i mic"><use href="#i-mic"/></svg></div>
+  <div class="status">
+    <button class="icon-btn rip" id="darkBtn" title="深色模式"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
+    <span class="js-clock">14:32</span>
+    <span class="batt"><svg class="i"><use href="#i-batt"/></svg>86%</span>
+    <span class="avatar">林</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-l">
+      <div class="chips">
+        <span class="chip glass-sm"><i class="dot on"></i>人车家全生态</span>
+        <span class="chip glass-sm">已连接 12 台设备</span>
+      </div>
+      <h1>人车家全生态</h1>
+      <p class="sub">小米 HyperOS · 生命感美学 —— 手机、汽车与家，同一套界面语言。</p>
+      <div class="hero-btns">
+        <button class="btn-p rip">进入互联模式</button>
+        <button class="btn-g rip">管理设备 · 12</button>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="w-weather">
+        <div class="ww-top"><svg class="i"><use href="#i-sun"/></svg>北京 · 晴</div>
+        <div class="ww-temp"><b>24</b><i>°</i></div>
+        <div class="ww-meta">最高 27° · 最低 18°</div>
+        <div class="ww-foot"><span>空气 优 · AQI 42</span><span>湿度 46%</span></div>
+      </div>
+      <div class="w-clock glass">
+        <div class="wc-time js-clock">14:32</div>
+        <div class="wc-date js-date">10月28日 星期三</div>
+        <div class="wc-sub">距周末还有 3 天 · 今天走得从容</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><h2>我的互联</h2><span>妙享中心 · 实时同步</span><button class="lnk rip">跨端剪贴板已开启</button></section>
+
+  <section class="cards">
+    <article class="icard glass">
+      <div class="ic-head">
+        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=80" alt="小米 SU7">
+        <div class="ic-cap glass-sm">
+          <span class="bicon" style="background:linear-gradient(160deg,#4EA9FF,#2E7CF6)"><svg class="i"><use href="#i-car"/></svg></span>
+          <span><b>小米 SU7</b><span>已预热 · 空调 24°C</span></span>
+        </div>
+      </div>
+      <div class="ic-body">
+        <div class="ic-stats">
+          <div class="ic-stat"><b>72<small>%</small></b><span>电池电量</span></div>
+          <div class="ic-stat"><b>432<small>km</small></b><span>预估续航</span></div>
+          <div class="ic-stat"><b>2.5<small>bar</small></b><span>胎压正常</span></div>
+        </div>
+        <div class="ic-acts"><button class="btn-p rip">远程开空调</button><button class="btn-g rip">定位寻车</button></div>
+      </div>
+    </article>
+    <article class="icard glass">
+      <div class="ic-head">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80" alt="我的家">
+        <div class="ic-cap glass-sm">
+          <span class="bicon" style="background:linear-gradient(160deg,#66D2A0,#2FA96E)"><svg class="i"><use href="#i-home"/></svg></span>
+          <span><b>我的家</b><span>3 台设备运行中</span></span>
+        </div>
+      </div>
+      <div class="ic-body">
+        <div class="ic-stats">
+          <div class="ic-stat"><b>3<small>台</small></b><span>设备运行</span></div>
+          <div class="ic-stat"><b>4.2<small>度</small></b><span>今日用电</span></div>
+          <div class="ic-stat"><b>23.5<small>°C</small></b><span>室内温度</span></div>
+        </div>
+        <div class="ic-acts"><button class="btn-p rip">运行全屋场景</button><button class="btn-g rip">编辑场景</button></div>
+      </div>
+    </article>
+    <article class="icard glass">
+      <div class="ic-head">
+        <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=1200&q=80" alt="小米 15 Ultra">
+        <div class="ic-cap glass-sm">
+          <span class="bicon" style="background:linear-gradient(160deg,#B78BFF,#7C4DFF)"><svg class="i"><use href="#i-phone"/></svg></span>
+          <span><b>小米 15 Ultra</b><span>5G 在线 · 互传待命</span></span>
+        </div>
+      </div>
+      <div class="ic-body">
+        <div class="ic-stats">
+          <div class="ic-stat"><b>86<small>%</small></b><span>电池电量</span></div>
+          <div class="ic-stat"><b>3<small>个</small></b><span>待互传文件</span></div>
+          <div class="ic-stat"><b>128<small>张</small></b><span>照片已同步</span></div>
+        </div>
+        <div class="ic-acts"><button class="btn-p rip">互传文件</button><button class="btn-g rip">同步剪贴板</button></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="panels">
+    <div class="panel glass">
+      <div class="p-head"><h3>控制中心</h3><span>WLAN · Xiaomi-5G ｜ 蓝牙 · SU7</span></div>
+      <div class="tiles">
+        <button class="ct rip on" data-on="Xiaomi-5G" data-off="未连接"><span class="ic"><svg class="i"><use href="#i-wifi"/></svg></span><b>WLAN</b><span>Xiaomi-5G</span></button>
+        <button class="ct rip on" data-on="小米 SU7" data-off="未连接"><span class="ic"><svg class="i"><use href="#i-bt"/></svg></span><b>蓝牙</b><span>小米 SU7</span></button>
+        <button class="ct rip" data-on="已启用" data-off="未启用"><span class="ic"><svg class="i"><use href="#i-data"/></svg></span><b>移动数据</b><span>未启用</span></button>
+        <button class="ct rip" data-on="已开启" data-off="未开启"><span class="ic"><svg class="i"><use href="#i-hot"/></svg></span><b>个人热点</b><span>未开启</span></button>
+        <button class="ct rip" data-on="勿扰中" data-off="关闭"><span class="ic"><svg class="i"><use href="#i-dnd"/></svg></span><b>勿扰模式</b><span>关闭</span></button>
+        <button class="ct rip" data-on="省电中" data-off="剩余 52%"><span class="ic"><svg class="i"><use href="#i-bolt"/></svg></span><b>超级省电</b><span>剩余 52%</span></button>
+      </div>
+      <div class="sliders">
+        <div class="srow"><svg class="i"><use href="#i-bright"/></svg><div class="slider" data-val="72" data-out="oB"><div class="track"><div class="fill"></div></div><div class="knob"></div></div><output id="oB">72</output></div>
+        <div class="srow"><svg class="i"><use href="#i-vol"/></svg><div class="slider" data-val="45" data-out="oV"><div class="track"><div class="fill"></div></div><div class="knob"></div></div><output id="oV">45</output></div>
+      </div>
+      <div class="swrows">
+        <div class="swrow"><svg class="i"><use href="#i-moon"/></svg>深色模式<span class="sw sw-dark" data-dark></span></div>
+        <div class="swrow"><svg class="i"><use href="#i-bright"/></svg>自动亮度<span class="sw on"></span></div>
+      </div>
+    </div>
+
+    <div class="panel glass">
+      <div class="p-head"><h3>全部设备</h3><span>12 台在线</span></div>
+      <div class="mini-search rip"><svg class="i"><use href="#i-search"/></svg>搜索设备</div>
+      <div class="devwrap">
+        <div class="dev-scroll" id="devList">
+          <div class="grp" id="grp-C"><div class="grp-l">C</div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#4EA9FF,#2E7CF6)"><svg class="i"><use href="#i-car"/></svg></span><span class="dv-t"><b>小米 SU7</b><i>车库 · 随行模式</i></span><span class="dv-s"><em class="dot on"></em>已预热 · 24°C</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+          </div>
+          <div class="grp" id="grp-D"><div class="grp-l">D</div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#FFC85A,#F5A623)"><svg class="i"><use href="#i-lamp"/></svg></span><span class="dv-t"><b>米家床头灯</b><i>卧室 · 伴睡模式</i></span><span class="dv-s">已关闭</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#FF9F7A,#F2703F)"><svg class="i"><use href="#i-kettle"/></svg></span><span class="dv-t"><b>米家电水壶 2</b><i>厨房 ·恒温壶</i></span><span class="dv-s"><em class="dot on"></em>保温 45°C</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+          </div>
+          <div class="grp" id="grp-K"><div class="grp-l">K</div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#7CC7FF,#3D9BFF)"><svg class="i"><use href="#i-ac"/></svg></span><span class="dv-t"><b>米家空调 Pro</b><i>客厅 · 新一级能效</i></span><span class="dv-s"><em class="dot on"></em>制冷 · 24°C</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#66D2A0,#2FA96E)"><svg class="i"><use href="#i-purif"/></svg></span><span class="dv-t"><b>米家空气净化器 4</b><i>客厅 · 自动模式</i></span><span class="dv-s"><em class="dot on"></em>PM2.5 优</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+          </div>
+          <div class="grp" id="grp-M"><div class="grp-l">M</div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#A78BFF,#7C4DFF)"><svg class="i"><use href="#i-lock"/></svg></span><span class="dv-t"><b>米家智能门锁 M20</b><i>入户 · 指纹 + 密码</i></span><span class="dv-s"><em class="dot on"></em>已上锁 · 14:02</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+          </div>
+          <div class="grp" id="grp-S"><div class="grp-l">S</div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#4DD9C0,#17B39A)"><svg class="i"><use href="#i-vac"/></svg></span><span class="dv-t"><b>米家扫拖机器人</b><i>全屋清扫 · 第 2 遍</i></span><span class="dv-s"><em class="dot on"></em>清扫中 · 剩 62%</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#FF7A85,#F43F5E)"><svg class="i"><use href="#i-watch"/></svg></span><span class="dv-t"><b>小米手环 9</b><i>佩戴中 · 心率 68</i></span><span class="dv-s"><em class="dot on"></em>电量 64%</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+          </div>
+          <div class="grp" id="grp-T"><div class="grp-l">T</div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#FFC85A,#F5A623)"><svg class="i"><use href="#i-lamp"/></svg></span><span class="dv-t"><b>米家台灯 Pro</b><i>书房 · 护光认证</i></span><span class="dv-s">已关闭</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#6E6E78,#3A3A44)"><svg class="i"><use href="#i-tv"/></svg></span><span class="dv-t"><b>小米电视 6 · 65"</b><i>客厅 · 4K 双 120Hz</i></span><span class="dv-s">待机</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+          </div>
+          <div class="grp" id="grp-Y"><div class="grp-l">Y</div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#B78BFF,#8B5CF6)"><svg class="i"><use href="#i-spk"/></svg></span><span class="dv-t"><b>小米 Sound Pro</b><i>客厅 · 立体声组合</i></span><span class="dv-s"><em class="dot on"></em>音量 45%</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+          </div>
+          <div class="grp" id="grp-Z"><div class="grp-l">Z</div>
+            <div class="dev rip"><span class="dv-ic" style="background:linear-gradient(160deg,#8FA8C7,#5F7CA8)"><svg class="i"><use href="#i-gw"/></svg></span><span class="dv-t"><b>小米智能网关</b><i>中枢 · Mesh 互联</i></span><span class="dv-s"><em class="dot on"></em>在线 · 11 台子设备</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+          </div>
+        </div>
+        <div class="rail" id="rail"></div>
+      </div>
+    </div>
+
+    <div class="panel glass">
+      <div class="p-head"><h3>相册</h3>
+        <div class="tabs"><button class="tab on">照片</button><button class="tab">回忆</button><button class="tab">精选</button></div>
+      </div>
+      <div class="alb-grid">
+        <div class="cell"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" alt=""><span class="alb-cap glass-sm">西湖 · 昨天</span></div>
+        <div class="cell"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80" alt=""></div>
+        <div class="cell"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80" alt=""></div>
+        <div class="cell"><img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=900&q=80" alt=""><span class="alb-cap glass-sm">大橘 · 上周</span></div>
+        <div class="cell"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt=""></div>
+        <div class="cell"><img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=900&q=80" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Xiaomi HyperOS · 人车家全生态 · 同一套界面语言</footer>
+</main>
+
+<div class="dock glass">
+  <span class="ai ai-phone rip"><svg class="i"><use href="#i-phone"/></svg></span>
+  <span class="ai ai-msg rip"><svg class="i"><use href="#i-msg"/></svg></span>
+  <span class="ai ai-globe rip"><svg class="i"><use href="#i-globe"/></svg></span>
+  <span class="ai ai-cam rip"><svg class="i"><use href="#i-cam"/></svg></span>
+  <span class="ai ai-photo rip"></span>
+  <span class="ai ai-music rip"><svg class="i"><use href="#i-music"/></svg></span>
+  <span class="ai ai-mi rip"><svg class="i"><use href="#i-mihome"/></svg></span>
+  <span class="ai ai-set rip"><svg class="i"><use href="#i-gear"/></svg></span>
+</div>
+
+<script>
+(function(){
+  const ease=[.22,.61,.36,1];
+  /* 时钟与日期 */
+  const wk=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+  function tick(){
+    const d=new Date(), hh=String(d.getHours()).padStart(2,'0'), mm=String(d.getMinutes()).padStart(2,'0');
+    document.querySelectorAll('.js-clock').forEach(n=>n.textContent=hh+':'+mm);
+    const ds=(d.getMonth()+1)+'月'+d.getDate()+'日 '+wk[d.getDay()];
+    document.querySelectorAll('.js-date').forEach(n=>n.textContent=ds);
+    const cw=document.querySelector('.cal-w'), cd=document.querySelector('.cal-d');
+    if(cw){cw.textContent=wk[d.getDay()].slice(1);cd.textContent=d.getDate();}
+  }
+  tick(); setInterval(tick,5000);
+  /* 涟漪光反馈 */
+  document.querySelectorAll('.rip').forEach(el=>{
+    el.addEventListener('pointerdown',e=>{
+      const r=el.getBoundingClientRect(), s=Math.max(r.width,r.height)*2.2;
+      const sp=document.createElement('span');
+      sp.className='ripple'+(el.classList.contains('btn-p')||el.classList.contains('ct')?' b':'');
+      sp.style.width=sp.style.height=s+'px';
+      sp.style.left=(e.clientX-r.left)+'px'; sp.style.top=(e.clientY-r.top)+'px';
+      el.appendChild(sp); setTimeout(()=>sp.remove(),700);
+    });
+  });
+  /* 快捷开关 */
+  document.querySelectorAll('.ct').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const on=el.classList.toggle('on'), sub=el.querySelector('span:last-child');
+      if(sub&&el.dataset.on) sub.textContent=on?el.dataset.on:el.dataset.off;
+    });
+  });
+  /* 开关 */
+  function setDark(on){
+    document.body.classList.toggle('dark',on);
+    document.querySelectorAll('.sw-dark').forEach(s=>s.classList.toggle('on',on));
+  }
+  document.querySelectorAll('.sw').forEach(el=>{
+    el.addEventListener('click',()=>{
+      if(el.hasAttribute('data-dark')) setDark(!el.classList.contains('on'));
+      else el.classList.toggle('on');
+    });
+  });
+  document.getElementById('darkBtn').addEventListener('click',()=>setDark(!document.body.classList.contains('dark')));
+  /* 滑杆 */
+  document.querySelectorAll('.slider').forEach(sl=>{
+    const fill=sl.querySelector('.fill'), knob=sl.querySelector('.knob');
+    const out=document.getElementById(sl.dataset.out);
+    const set=v=>{v=Math.max(0,Math.min(100,v));fill.style.width=v+'%';knob.style.left=v+'%';if(out)out.textContent=Math.round(v);};
+    set(+sl.dataset.val||50);
+    const mv=e=>{const r=sl.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);};
+    sl.addEventListener('pointerdown',e=>{
+      sl.setPointerCapture(e.pointerId); mv(e);
+      const up=()=>{sl.removeEventListener('pointermove',mv);sl.removeEventListener('pointerup',up);};
+      sl.addEventListener('pointermove',mv); sl.addEventListener('pointerup',up);
+    });
+  });
+  /* 字母索引 */
+  const rail=document.getElementById('rail'), list=document.getElementById('devList');
+  const groups=[...document.querySelectorAll('.grp')];
+  groups.forEach(g=>{
+    const b=document.createElement('b'); b.textContent=g.id.slice(-1);
+    b.addEventListener('click',()=>{
+      list.scrollTo({top:g.offsetTop-4,behavior:'smooth'});
+      rail.querySelectorAll('b').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      setTimeout(()=>b.classList.remove('on'),1200);
+    });
+    rail.appendChild(b);
+  });
+  list.addEventListener('scroll',()=>{
+    let cur=groups[0];
+    groups.forEach(g=>{if(g.offsetTop<=list.scrollTop+40)cur=g;});
+    rail.querySelectorAll('b').forEach(b=>b.classList.toggle('on',b.textContent===cur.id.slice(-1)));
+  },{passive:true});
+  /* 相册 Tab */
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    t.parentElement.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+  }));
+  /* 壁纸轻视差（G2 跟手） */
+  const wall=document.getElementById('wall');
+  document.addEventListener('mousemove',e=>{
+    const x=(e.clientX/innerWidth-.5)*12, y=(e.clientY/innerHeight-.5)*9;
+    wall.style.transform='translate3d('+x+'px,'+y+'px,0) scale(1.06)';
+  },{passive:true});
+})();
+</script>
+</body>
+</html>

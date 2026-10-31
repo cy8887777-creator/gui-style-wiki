@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云枢 CloudHub · 订单列表</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000;--bg2:#0a0a0a;--c1:#0a0a0a;--c2:#141414;--c3:#1e1e1e;
+  --b1:#242424;--b2:#303030;
+  --t1:#ededed;--t2:#9e9e9e;--t3:#6b6b6b;
+  --blue:#0070f7;--green:#2fbf71;--amber:#f5a623;--red:#e5484d;
+}
+html[data-theme=light]{
+  --bg:#fff;--bg2:#fafafa;--c1:#fff;--c2:#f5f5f5;--c3:#ececec;
+  --b1:#eaeaea;--b2:#dcdcdc;
+  --t1:#171717;--t2:#5f5f5f;--t3:#8f8f8f;
+  --green:#0e9f5c;--amber:#c77000;--red:#d93a3f;
+}
+body{max-width:390px;margin:0 auto;min-height:100vh;background:var(--bg);color:var(--t1);
+  font:14px/1.6 "Geist","Geist Sans",-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:-.01em;padding-bottom:64px;-webkit-font-smoothing:antialiased}
+.mono{font-family:"Geist Mono","SF Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+svg{display:block}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* 顶栏 */
+.top{height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--b1)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;flex:1}
+.logo .tri{width:14px;height:12px;background:var(--t1);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.icobtn{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--b1);border-radius:6px;background:var(--c1);color:var(--t2)}
+.icobtn:hover{background:var(--c2);color:var(--t1)}
+html[data-theme=dark] .sun{display:none}
+html[data-theme=light] .moon{display:none}
+
+/* 搜索 */
+.swrap{padding:12px 16px;border-bottom:1px solid var(--b1)}
+.sbox{display:flex;align-items:center;gap:8px;height:36px;border:1px solid var(--b1);border-radius:6px;background:var(--c1);padding:0 12px}
+.sbox svg{color:var(--t3);flex:none}
+.sbox input{flex:1;background:none;border:0;outline:0;color:var(--t1);font:inherit;font-size:13.5px}
+.sbox input::placeholder{color:var(--t3)}
+
+/* 状态筛选 tab */
+.tabs{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;border-bottom:1px solid var(--b1);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--b1);background:var(--c1);color:var(--t2);font-size:12.5px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+.tab b{font-weight:400;font-family:"Geist Mono",monospace;font-size:11.5px;color:var(--t3);font-variant-numeric:tabular-nums}
+.tab:hover{color:var(--t1);background:var(--c2)}
+.tab.on{background:var(--t1);border-color:var(--t1);color:var(--bg)}
+.tab.on b{color:var(--bg);opacity:.6}
+
+/* 订单卡片 */
+.list{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.oc{border:1px solid var(--b1);border-radius:6px;background:var(--bg2);padding:12px 14px}
+.oc:hover{background:var(--c2)}
+.r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.oid{font-size:11.5px;color:var(--t3);letter-spacing:.02em}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid;flex:none}
+.badge::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
+.badge.done{color:var(--green);border-color:rgba(47,191,113,.4);background:rgba(47,191,113,.08)}
+.badge.ship{color:var(--blue);border-color:rgba(0,112,247,.45);background:rgba(0,112,247,.08)}
+.badge.wait{color:var(--amber);border-color:rgba(245,166,35,.4);background:rgba(245,166,35,.08)}
+.badge.after{color:var(--red);border-color:rgba(229,72,77,.4);background:rgba(229,72,77,.08)}
+.r2{margin-top:8px;display:flex;justify-content:space-between;align-items:baseline}
+.who{font-weight:600;font-size:14px}
+.chan{font-size:11.5px;color:var(--t3);margin-left:8px;font-weight:400}
+.amt{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.r3{margin-top:4px;display:flex;justify-content:space-between;font-size:11.5px;color:var(--t3)}
+.r4{margin-top:10px;display:flex;justify-content:flex-end;gap:8px}
+.btn{height:28px;padding:0 12px;border-radius:6px;font-size:12.5px;cursor:pointer;font-family:inherit;background:var(--c1);border:1px solid var(--b1);color:var(--t1)}
+.btn:hover{background:var(--c2)}
+.btn.pri{background:var(--c3);border-color:var(--b2);color:var(--t1)}
+.btn.pri:hover{background:var(--b1)}
+.empty{display:none;text-align:center;color:var(--t3);font-size:13px;padding:32px 0}
+
+/* 底部导航 */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;height:56px;border-top:1px solid var(--b1);background:var(--bg);display:flex;z-index:9}
+.bi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:var(--t3);text-decoration:none}
+.bi.on{color:var(--t1)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo"><span class="tri"></span>云枢</div>
+  <button class="icobtn" id="themeBtn" aria-label="切换主题">
+    <svg class="moon" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 13.5A7.5 7.5 0 016.5 3 7.5 7.5 0 1017 13.5z"/></svg>
+    <svg class="sun" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="4"/><path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.6 3.6l1.4 1.4M15 15l1.4 1.4M16.4 3.6L15 5M5 15l-1.4 1.4"/></svg>
+  </button>
+  <button class="icobtn" aria-label="通知"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5.5 15.5v-6a4.5 4.5 0 019 0v6l1.8 1.8H3.7z"/><path d="M8.5 18.5a1.6 1.6 0 003 0"/></svg></button>
+</header>
+
+<div class="swrap">
+  <div class="sbox">
+    <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg>
+    <input type="search" placeholder="搜索订单号 / 收件人 / 手机号">
+  </div>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-f="all">全部 <b>128</b></button>
+  <button class="tab" data-f="pay">待付款 <b>9</b></button>
+  <button class="tab" data-f="wait">待发货 <b>23</b></button>
+  <button class="tab" data-f="ship">已发货 <b>41</b></button>
+  <button class="tab" data-f="done">已完成 <b>52</b></button>
+  <button class="tab" data-f="after">售后 <b>3</b></button>
+</nav>
+
+<main class="list" id="list">
+  <article class="oc" data-s="done">
+    <div class="r1"><span class="oid mono">ORD-20261026-8841</span><span class="badge done">已完成</span></div>
+    <div class="r2"><span class="who">张维桢<span class="chan">直营商城</span></span><span class="amt mono">¥1,284.00</span></div>
+    <div class="r3"><span>共 3 件 · 微信支付</span><span class="mono">今天 14:32</span></div>
+    <div class="r4"><button class="btn">复制单号</button><button class="btn pri">查看详情</button></div>
+  </article>
+  <article class="oc" data-s="ship">
+    <div class="r1"><span class="oid mono">ORD-20261026-8840</span><span class="badge ship">已发货</span></div>
+    <div class="r2"><span class="who">陈墨白<span class="chan">天猫旗舰店</span></span><span class="amt mono">¥3,486.00</span></div>
+    <div class="r3"><span>共 1 件 · 支付宝 · 顺丰 SF1368820</span><span class="mono">今天 14:18</span></div>
+    <div class="r4"><button class="btn">复制单号</button><button class="btn pri">查看详情</button></div>
+  </article>
+  <article class="oc" data-s="wait">
+    <div class="r1"><span class="oid mono">ORD-20261026-8839</span><span class="badge wait">待发货</span></div>
+    <div class="r2"><span class="who">林晚棠<span class="chan">抖音直播</span></span><span class="amt mono">¥672.50</span></div>
+    <div class="r3"><span>共 2 件 · 抖音支付</span><span class="mono">今天 13:55</span></div>
+    <div class="r4"><button class="btn">复制单号</button><button class="btn pri">查看详情</button></div>
+  </article>
+  <article class="oc" data-s="wait">
+    <div class="r1"><span class="oid mono">ORD-20261026-8838</span><span class="badge wait">待发货</span></div>
+    <div class="r2"><span class="who">苏叙<span class="chan">企业采购</span></span><span class="amt mono">¥18,600.00</span></div>
+    <div class="r3"><span>共 12 件 · 对公转账 · 待开票</span><span class="mono">今天 13:41</span></div>
+    <div class="r4"><button class="btn">复制单号</button><button class="btn pri">查看详情</button></div>
+  </article>
+  <article class="oc" data-s="after">
+    <div class="r1"><span class="oid mono">ORD-20261026-8835</span><span class="badge after">售后中</span></div>
+    <div class="r2"><span class="who">顾之遥<span class="chan">微信小程序</span></span><span class="amt mono">¥437.00</span></div>
+    <div class="r3"><span>共 1 件 · 仅退款 · 待商家处理</span><span class="mono">今天 12:36</span></div>
+    <div class="r4"><button class="btn">复制单号</button><button class="btn pri">查看详情</button></div>
+  </article>
+  <article class="oc" data-s="pay">
+    <div class="r1"><span class="oid mono">ORD-20261025-8812</span><span class="badge wait">待付款</span></div>
+    <div class="r2"><span class="who">高木子<span class="chan">直营商城</span></span><span class="amt mono">¥2,908.00</span></div>
+    <div class="r3"><span>共 4 件 · 剩余 23 分钟自动关闭</span><span class="mono">昨天 21:47</span></div>
+    <div class="r4"><button class="btn">取消订单</button><button class="btn pri">去收款</button></div>
+  </article>
+  <div class="empty" id="empty">该状态下暂无订单</div>
+</main>
+
+<nav class="bnav">
+  <a class="bi" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg>首页</a>
+  <a class="bi on" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>订单</a>
+  <a class="bi" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>商品</a>
+  <a class="bi" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></svg>消息</a>
+  <a class="bi" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-4 12.5-4 14 0"/></svg>我的</a>
+</nav>
+
+<script>
+// 主题（黑/白皆为官方主题）
+var root=document.documentElement;
+document.getElementById('themeBtn').onclick=function(){
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+};
+// 状态筛选（即时反馈）
+var tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.oc'),empty=document.getElementById('empty');
+tabs.forEach(function(t){
+  t.onclick=function(){
+    tabs.forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    var f=t.dataset.f,shown=0;
+    cards.forEach(function(c){
+      var ok=f==='all'||c.dataset.s===f;
+      c.style.display=ok?'':'none';if(ok)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  };
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../../fonts.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汇流 Confluo — 开发者友好的收单基础设施</title>
+<style>
+  /* ===== Stripe 风：深蓝 #0A2540 + 顶带渐变（#635BFF→#00D4FF）+ 网格 + 白底文档 ===== */
+  :root{
+    --navy:#0A2540;      /* 深蓝 文字与底 */
+    --blurple:#635BFF;   /* 渐变起 */
+    --cyan:#00D4FF;      /* 渐变终 */
+    --slate:#425466;     /* 正文灰蓝 */
+    --lightslate:#ADBDCC;/* 深底上的浅灰蓝 */
+    --soft:#F6F9FC;      /* 浅蓝灰块 */
+    --hairline:#E6EBF1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--navy);font-family:"Inter","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+  svg{display:block}
+  .mono{font-family:"JetBrains Mono","Roboto Mono",monospace;letter-spacing:0}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  /* ===== Hero：深蓝底 + 斜向渐变光带 + 网格线 ===== */
+  .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+  .hero .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(#000 55%,transparent 96%);-webkit-mask-image:linear-gradient(#000 55%,transparent 96%)}
+  /* 渐变顶带：只在头部区域，缓慢流动 */
+  .band{position:absolute;left:-12%;top:-140px;width:130%;height:480px;transform:rotate(-11deg);background:linear-gradient(100deg,var(--blurple) 0%,#4E8CFF 38%,var(--cyan) 78%,rgba(0,212,255,0) 100%);background-size:220% 100%;opacity:.8;animation:flow 16s ease-in-out infinite alternate;pointer-events:none}
+  .band.b2{top:auto;bottom:-420px;height:460px;opacity:.22;animation-duration:22s;animation-direction:alternate-reverse}
+  @keyframes flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+
+  .hero .nav{position:relative;z-index:2;display:flex;align-items:center;gap:26px;padding:20px 0;font-size:15px}
+  .logo{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .logo svg{width:26px;height:26px}
+  .hero .nav .lk{color:rgba(255,255,255,.86);transition:color .15s;padding:12px 2px}
+  .hero .nav .lk:hover{color:#fff}
+  .hero .nav .sp{flex:1}
+  .hero .nav .in2{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;border-radius:6px;padding:10px 18px;transition:transform .15s,box-shadow .15s,background .15s}
+  .btn-white{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(10,37,64,.2)}
+  .btn-white:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(10,37,64,.3)}
+  .btn-grad{color:#fff;background:linear-gradient(100deg,var(--blurple),var(--cyan));background-size:180% 100%;background-color:var(--blurple);animation:flow 12s ease-in-out infinite alternate}
+  .btn-grad:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(99,91,255,.35)}
+  .btn-line{color:var(--blurple)}
+  .btn-line:hover{color:#4E46E0}
+
+  .hero .body{position:relative;z-index:2;padding:88px 0 120px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+  .hero h1{font-size:58px;line-height:1.08;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+  .hero .sub{margin-top:20px;font-size:18px;line-height:1.65;color:var(--lightslate);max-width:520px}
+  .hero .acts{margin-top:30px;display:flex;gap:14px;align-items:center}
+  .hero .tiny{margin-top:14px;font-size:13px;color:rgba(173,189,204,.75)}
+
+  /* 代码卡（一等公民） */
+  .codecard{background:#0D2B4A;border:1px solid rgba(255,255,255,.09);border-radius:6px;box-shadow:0 24px 56px rgba(4,14,26,.55),0 2px 8px rgba(4,14,26,.4);overflow:hidden}
+  .codecard .hd{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .codecard .hd i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16)}
+  .codecard .hd .fn{margin-left:6px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--lightslate)}
+  .codecard .hd .cp{margin-left:auto;font-size:11px;color:var(--cyan);display:flex;align-items:center;gap:5px}
+  .codecard pre{margin:0;padding:16px 18px;font-family:"JetBrains Mono","Roboto Mono",monospace;font-size:12.5px;line-height:1.75;color:#C4D3E0;overflow-x:auto}
+  .ck{color:#8F9BFF}   /* 关键字 */
+  .cs{color:#00D4FF}   /* 字符串 */
+  .cf{color:#FFFFFF}   /* 函数/变量名 */
+  .cc{color:rgba(173,189,204,.74)} /* 注释 */
+  .cp2{color:#8FA3B8}  /* 标点 */
+
+  /* ===== 白底文档区（正文零渐变） ===== */
+  .docs{padding:72px 0 40px}
+  .docs .grid{display:grid;grid-template-columns:220px minmax(0,1fr) 0;gap:44px}
+  .dnav{font-size:14px}
+  .dnav .grp{font-size:12px;letter-spacing:.06em;color:#5D6F84;margin:18px 0 8px;font-weight:600}
+  .dnav .grp:first-child{margin-top:0}
+  .dnav a{display:block;padding:6px 10px;border-radius:6px;color:var(--slate);transition:background .15s,color .15s}
+  .dnav a:hover{background:var(--soft);color:var(--navy)}
+  .dnav a.on{background:var(--soft);color:var(--blurple);font-weight:600}
+  .dmain h2{font-size:30px;font-weight:700;letter-spacing:-.02em}
+  .dmain .lede{margin-top:12px;font-size:16px;line-height:1.75;color:var(--slate)}
+  .dmain h3{margin-top:32px;font-size:19px;font-weight:700}
+  .dmain p{margin-top:10px;font-size:15px;line-height:1.8;color:var(--slate)}
+  .dmain code.inl{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--soft);border:1px solid var(--hairline);border-radius:4px;padding:1.5px 6px;color:var(--navy)}
+  .steps{margin-top:14px;display:grid;gap:10px;counter-reset:st}
+  .step{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid var(--hairline);border-radius:6px;padding:12px 14px;font-size:14px;color:var(--slate)}
+  .step::before{counter-increment:st;content:counter(st);flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .step b{color:var(--navy)}
+  .doc-cta{margin-top:26px;display:flex;gap:14px;align-items:center}
+
+  /* ===== 特性 ===== */
+  .feats{padding:40px 0 8px}
+  .feats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .feat svg{width:26px;height:26px;stroke:var(--navy);stroke-width:1.7;fill:none}
+  .feat h3{margin-top:14px;font-size:16.5px;font-weight:700}
+  .feat p{margin-top:7px;font-size:13.5px;line-height:1.7;color:var(--slate)}
+
+  /* ===== 指标（浅蓝灰带） ===== */
+  .metrics{margin-top:56px;background:var(--soft);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:44px 0}
+  .metrics .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .metric b{font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;letter-spacing:-.02em}
+  .metric span{display:block;margin-top:6px;font-size:13px;color:var(--slate)}
+
+  /* ===== 客户 ===== */
+  .clients{padding:52px 0 8px;text-align:center}
+  .clients .cap{font-size:13px;color:#5D6F84;letter-spacing:.08em}
+  .clients .row{margin-top:22px;display:flex;justify-content:center;gap:44px;flex-wrap:wrap;color:#5D6F84;font-weight:700;font-size:17px;letter-spacing:.02em}
+  .clients .row span:hover{color:var(--navy)}
+
+  /* ===== 页脚 ===== */
+  footer{margin-top:56px;background:var(--navy);color:#fff;padding:52px 0 40px}
+  footer .grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px}
+  footer .lg{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700}
+  footer .lg svg{width:24px;height:24px}
+  footer p{margin-top:12px;font-size:13px;color:var(--lightslate);line-height:1.7;max-width:260px}
+  footer b{display:block;font-size:13.5px;margin-bottom:10px}
+  footer a{display:block;font-size:13.5px;color:var(--lightslate);padding:3px 0}
+  footer a:hover{color:#fff}
+  footer .fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:var(--lightslate);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="gridbg"></div>
+  <div class="band"></div>
+  <div class="band b2"></div>
+
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 26 26"><path d="M13 1l9 5.5v13L13 25l-9-5.5v-13z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M8.5 14.5l3.2 3.2 6-7" fill="none" stroke="#00D4FF" stroke-width="2"/><defs><linearGradient id="lg" x1="0" y1="0" x2="26" y2="26"><stop offset="0" stop-color="#635BFF"/><stop offset="1" stop-color="#00D4FF"/></linearGradient></defs></svg>
+        汇流 Confluo
+      </a>
+      <a class="lk" href="#docs">产品</a>
+      <a class="lk" href="#docs">解决方案</a>
+      <a class="lk" href="#docs">开发者</a>
+      <a class="lk" href="#docs">文档</a>
+      <a class="lk" href="#docs">定价</a>
+      <span class="sp"></span>
+      <a class="lk in2" href="#">登录</a>
+      <a class="btn btn-white" href="#">开始使用 →</a>
+    </nav>
+
+    <div class="body">
+      <div>
+        <h1>收单、结算与风控，<br>一条 API 汇成水流</h1>
+        <p class="sub">汇流是面向开发者的收单基础设施。七行代码接入银行卡、电子钱包与分期付款，对账、发票与风控开箱即用，资金 T+1 清算到账。</p>
+        <div class="acts">
+          <a class="btn btn-white" href="#">立即创建账户</a>
+          <a class="btn btn-grad" href="#">查看 API 文档 →</a>
+        </div>
+        <div class="tiny">测试模式永久免费 · 无需绑定银行卡 · 沙箱 30 秒开通</div>
+      </div>
+
+      <div class="codecard" aria-label="代码示例">
+        <div class="hd"><i></i><i></i><i></i><span class="fn">server.js — 创建一笔支付意图</span><span class="cp">⧉ 复制</span></div>
+<pre><span class="ck">import</span> Confluo <span class="ck">from</span> <span class="cs">'confluo'</span><span class="cp2">;</span>
+
+<span class="ck">const</span> confluo = <span class="ck">new</span> <span class="cf">Confluo</span><span class="cp2">(</span>process.env<span class="cp2">.</span><span class="cf">CONFLUO_KEY</span><span class="cp2">)</span><span class="cp2">;</span>
+
+<span class="cc">// 一次接入，聚合 12 种支付方式</span>
+<span class="ck">const</span> intent = <span class="ck">await</span> confluo<span class="cp2">.</span>paymentIntents<span class="cp2">.</span><span class="cf">create</span><span class="cp2">({</span>
+  amount<span class="cp2">:</span> <span class="cs">12800</span><span class="cp2">,</span>          <span class="cc">// ¥128.00（分）</span>
+  currency<span class="cp2">:</span> <span class="cs">'cny'</span><span class="cp2">,</span>
+  channel<span class="cp2">:</span> <span class="cs">['card', 'wallet', 'installment']</span><span class="cp2">,</span>
+  metadata<span class="cp2">:</span> <span class="cp2">{</span> orderNo<span class="cp2">:</span> <span class="cs">'SO-20482'</span> <span class="cp2">}</span>
+<span class="cp2">});</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 白底文档区 ===== -->
+<main class="wrap docs" id="docs">
+  <div class="grid">
+    <nav class="dnav" aria-label="文档导航">
+      <div class="grp">快速开始</div>
+      <a class="on" href="#">接受第一笔付款</a>
+      <a href="#">测试卡与沙箱</a>
+      <a href="#">上线核对清单</a>
+      <div class="grp">支付方式</div>
+      <a href="#">银行卡收单</a>
+      <a href="#">电子钱包</a>
+      <a href="#">分期付款</a>
+      <div class="grp">进阶</div>
+      <a href="#">Webhook 事件</a>
+      <a href="#">对账单下载</a>
+      <a href="#">风控规则引擎</a>
+    </nav>
+    <div class="dmain">
+      <h2>五分钟接入第一笔收款</h2>
+      <p class="lede">从创建账户到收到第一笔测试付款，通常只需要五分钟。所有接口以 REST 风格组织，返回可预测的错误码；官方 SDK 覆盖 Node.js、Python、Go、Java 与移动端。</p>
+      <h3>接入三步走</h3>
+      <div class="steps">
+        <div class="step"><span><b>获取密钥。</b>在控制台「开发者」页生成一对测试密钥，<code class="inl">pk_test_</code> 用于前端，<code class="inl">sk_test_</code> 用于服务端。</span></div>
+        <div class="step"><span><b>创建支付意图。</b>在服务端调用右侧示例接口，声明金额、币种与允许的支付方式，拿到 <code class="inl">intent.id</code>。</span></div>
+        <div class="step"><span><b>拉起收银台。</b>把 <code class="inl">client_secret</code> 交给任意一端 SDK，收银台会自动完成 3DS 验证与支付方式路由。</span></div>
+      </div>
+      <h3>资金怎么结算</h3>
+      <p>支付成功后资金进入待清算账户，T+1 自动结算至你的对公账户；平台分账、供应商分销与保证金可在「资金流」中配置规则，每一笔都有流水可查、可导出、可对账。</p>
+      <div class="doc-cta">
+        <a class="btn btn-grad" href="#">阅读完整文档 →</a>
+        <a class="btn btn-line" href="#">下载 Postman 集合</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 特性 -->
+  <section class="feats">
+    <div class="grid">
+      <div class="feat">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M3 9h18M7 14h4"/></svg>
+        <h3>统一收单</h3>
+        <p>一套接口聚合银行卡、钱包与分期，智能路由把成功率再抬 2.4 个百分点。</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg>
+        <h3>Webhook 事件</h3>
+        <p>312 种事件实时推送，自动重试与签名校验，业务系统永不轮询。</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/></svg>
+        <h3>对账报表</h3>
+        <p>日账单、分渠道流水与税务发票一键导出，支持生成标准对账文件。</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>风控合规</h3>
+        <p>内置交易风控引擎与 PCI-DSS 合规框架，可疑交易秒级拦截。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 指标 ===== -->
+<section class="metrics">
+  <div class="wrap metrics-in">
+    <div class="grid">
+      <div class="metric"><b>99.99%</b><span>收单接口年度可用性</span></div>
+      <div class="metric"><b>38ms</b><span>支付意图平均响应</span></div>
+      <div class="metric"><b>12+</b><span>聚合支付方式</span></div>
+      <div class="metric"><b>¥86 亿</b><span>2025 年经手交易额</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 客户 ===== -->
+<section class="clients">
+  <div class="wrap">
+    <div class="cap">他们都在用汇流结算每一笔生意</div>
+    <div class="row"><span>白鹭出行</span><span>屿里民宿</span><span>芒果动画</span><span>松果读书</span><span>远山茶业</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="lg">
+          <svg viewBox="0 0 26 26"><path d="M13 1l9 5.5v13L13 25l-9-5.5v-13z" fill="none" stroke="url(#lg2)" stroke-width="2"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="26" y2="26"><stop offset="0" stop-color="#635BFF"/><stop offset="1" stop-color="#00D4FF"/></linearGradient></defs></svg>
+          汇流 Confluo
+        </div>
+        <p>开发者友好的收单基础设施。把复杂的资金流，写成一行干净的代码。</p>
+      </div>
+      <div><b>产品</b><a href="#">统一收单</a><a href="#">对账报表</a><a href="#">风控引擎</a></div>
+      <div><b>开发者</b><a href="#">API 参考</a><a href="#">SDK 下载</a><a href="#">状态页</a></div>
+      <div><b>公司</b><a href="#">关于汇流</a><a href="#">加入我们</a><a href="#">联系方式</a></div>
+    </div>
+    <div class="fine"><span>© 2026 汇流科技 Confluo, Inc. · 沪ICP备2026号示例</span><span>支付业务许可证编号：Z20261（示例）</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
