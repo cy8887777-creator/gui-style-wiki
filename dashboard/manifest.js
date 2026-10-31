@@ -7838,7 +7838,7 @@ window.DSW_DATA = {
     "政治敏感语境慎用"
    ],
    "gui_tier": "pers",
-   "heat": "1.5",
+   "heat": 1.5,
    "source": "known",
    "fp": {
     "圆角": "0",
