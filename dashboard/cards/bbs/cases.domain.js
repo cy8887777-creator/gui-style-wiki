@@ -45,5 +45,22 @@ window.DSW.card["bbs"]["cases"]={
    "url": "https://www.vt100.net/docs/vt102-ug/chapter5.html",
    "type": "official"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "中文拨号 BBS 终端实屏（水木清华/北大未名/饮水思源）",
+   "desc": "本风格来源——1990s 中文校园拨号 BBS 的字符终端实屏（澎湃新闻·新浪存档）：ANSI 框线菜单、字符画欢迎屏与高亮反显即本卡的 80×25 字符世界。",
+   "url": "https://news.sina.cn/2019-10-22/detail-iicezuev3881408.d.html"
+  },
+  {
+   "name": "Vertrauen（vert.synchro.net）",
+   "desc": "至今在线的 Synchronet 旗舰 BBS：Telnet/网页双入口的 ANSI 菜单社区仍在运行，是字符公告板的本体活标本。",
+   "url": "http://vert.synchro.net"
+  },
+  {
+   "name": "CBBS V3.5.0 源码存档",
+   "desc": "1978 年 Ward Christensen 写下的第一个 BBS『CBBS』的系统源码（GitHub 存档仓库）——字符公告板谱系的起点本体。",
+   "url": "https://github.com/deltecent/cbbs-350"
+  }
  ]
 };

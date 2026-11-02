@@ -45,6 +45,33 @@ window.DSW.card["atlassian-design"]["cases"]={
    "title": "Atlaskit 官方 light 主题令牌值：2023 刷新后的品牌蓝/文字/阴影",
    "url": "https://cdn.jsdelivr.net/npm/@atlaskit/tokens@20.8.2/dist/es2019/artifacts/themes/atlassian-light.js",
    "type": "official"
+  },
+  {
+   "title": "Atlassian UI refresh updates and how to apply them（官方 2023 刷新迁移指引）",
+   "url": "https://atlassian.design/whats-new/atlassian-ui-refresh-updates",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Atlassian Design System（atlassian.design）",
+   "desc": "本风格来源：本卡即提炼自 Atlassian 官方设计体系站——Atlaskit 组件与设计令牌的总源头",
+   "url": "https://atlassian.design/"
+  },
+  {
+   "name": "Jira",
+   "desc": "风格本体产品：密集表格与看板的企业协作界面语言，官方产品页",
+   "url": "https://www.atlassian.com/software/jira"
+  },
+  {
+   "name": "Confluence",
+   "desc": "同系知识库产品：浅灰底浮白卡片、单蓝点睛的企业文档界面",
+   "url": "https://www.atlassian.com/software/confluence"
+  },
+  {
+   "name": "Trello",
+   "desc": "Atlassian 旗下看板产品（2017 年收购）：卡片流协作是家族工具谱系成员",
+   "url": "https://trello.com/"
   }
  ]
 };

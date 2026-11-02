@@ -27,7 +27,7 @@ window.DSW.card["ascii-art"]["cases"]={
  ],
  "references": [
   {
-   "title": "在线ASCII艺术生成器盘点（CSDN）",
+   "title": "告别单调文本：在线ASCII艺术生成器，让字符「画」出无限创意（CSDN博客）",
    "url": "https://blog.csdn.net/qq_21698189/article/details/160275689",
    "type": "article"
   },
@@ -35,6 +35,28 @@ window.DSW.card["ascii-art"]["cases"]={
    "title": "bitblock：交互式ASCII艺术生成器（GitHub）",
    "url": "https://github.com/OmPreetham/bitblock",
    "type": "official"
+  },
+  {
+   "title": "FIGlet 官网（FIGfont 规范与字符大字工具）",
+   "url": "http://www.figlet.org/",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "FIGlet（figlet.org 官网）",
+   "desc": "本风格来源：卡内提示词指名的「figlet 类横幅字」本体——官网维护 FIGfont 规范与字符大字工具",
+   "url": "http://www.figlet.org/"
+  },
+  {
+   "name": "STAR WARS ASCIIMATION",
+   "desc": "Simon Jansen 用字符逐帧重绘《星球大战》全片的字符动画真品，「字符即像素」的代表之作",
+   "url": "http://www.asciimation.co.nz/"
+  },
+  {
+   "name": "ASCII Art Archive（asciiart.eu）",
+   "desc": "字符画档案库：按主题分类收录经典 ASCII 作品图集，可核字符画的疏密灰度画法",
+   "url": "https://www.asciiart.eu/"
   }
  ]
 };

@@ -26,7 +26,7 @@ window.DSW.card["atomic-punk"]["cases"]={
  ],
  "references": [
   {
-   "title": "《原子之心》全方位实机演示分析（苏联复古未来界面）",
+   "title": "「气突苏」？《原子之心》如何用建筑设计营造苏联复古未来（哔哩哔哩专栏）",
    "url": "https://www.bilibili.com/read/cv22403479/",
    "type": "article"
   },
@@ -39,6 +39,18 @@ window.DSW.card["atomic-punk"]["cases"]={
    "title": "什么是 1950s Diner Aqua（Curio 风格学院，原子时代美西分支的湖水蓝、镀铬与霓虹）",
    "url": "https://designbycurio.com/zh/learn/fifties-diner-aqua-chrome",
    "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "《辐射》系列（Fallout 官网）",
+   "desc": "本风格来源：卡内 origin 指名《辐射》把 Atomic Age 做成最完整美学宇宙，Bethesda 官网可核系列世界观",
+   "url": "https://fallout.bethesda.net/"
+  },
+  {
+   "name": "西雅图太空针塔（Space Needle）",
+   "desc": "1962 世纪博览的原子时代建筑标志，卡内 origin 指名；官网可核其轨道式塔形",
+   "url": "https://www.spaceneedle.com/"
   }
  ]
 };

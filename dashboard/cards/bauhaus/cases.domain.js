@@ -58,7 +58,29 @@ window.DSW.card["bauhaus"]["cases"]={
   {
    "title": "Tate 词条：包豪斯 1919 年由 Gropius 创立于魏玛",
    "url": "https://www.tate.org.uk/art/art-terms/b/bauhaus",
-   "type": "article"
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "包豪斯德绍校舍（Stiftung Bauhaus Dessau）",
+   "desc": "本风格来源——1919 年格罗皮乌斯创立的包豪斯学校本体（1925 年德绍校舍为精神地标）：圆方三角+三原色的语法提炼自该校基础课程与平面遗产，基金会官网可核。",
+   "url": "https://www.bauhaus-dessau.de/en/"
+  },
+  {
+   "name": "Wassily Chair（Knoll）",
+   "desc": "马塞尔·布劳耶 1925 年设计的钢管椅，Knoll 官方至今在产——『形式追随功能』的包豪斯实物代表。",
+   "url": "https://www.knoll.com/product/wassily-chair"
+  },
+  {
+   "name": "Bauhaus UI 组件库（开源）",
+   "desc": "设计社区开源项目：红黄蓝原色几何块配硬黑边框的 React 组件库，包豪斯语法在 UI 组件层的当代实现。",
+   "url": "https://xhu96.github.io/bauhaus-ui-library/"
+  },
+  {
+   "name": "包豪斯风格网页示例（luckymaomi）",
+   "desc": "设计社区风格示例页：米白底上原色几何 Hero、BAUHAUS 大字标与色板排开，平面语法的网页复刻。",
+   "url": "https://luckymaomi.github.io/ui/styles/bauhaus/"
   }
  ]
 };

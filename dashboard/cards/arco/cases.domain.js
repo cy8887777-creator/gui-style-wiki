@@ -32,7 +32,7 @@ window.DSW.card["arco"]["cases"]={
    "type": "official"
   },
   {
-   "title": "基于react18+vite4+arco.design搭建后台管理模板（博客园）",
+   "title": "基于react18+vite4+arco.design搭建极简版后台管理模板（博客园）",
    "url": "https://www.cnblogs.com/xiaoyan2017/p/17734786.html",
    "type": "article"
   }

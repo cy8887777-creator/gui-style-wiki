@@ -41,5 +41,27 @@ window.DSW.card["bento-grid"]["cases"]={
    "url": "https://bentogrids.com/",
    "type": "design-media"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Apple Events 发布会页",
+   "desc": "本风格来源——Apple 官网发布会内容页：每场活动以圆角卡片逐格铺开，2022-2023 年被设计圈认作 Bento 拼格风潮的起点。",
+   "url": "https://www.apple.com/apple-events/"
+  },
+  {
+   "name": "Linear 官网",
+   "desc": "卡内 origin 点名的另一带火者：产品页功能总览以跨行跨列的圆角拼格叙事，大格装主角、小格放佐料。",
+   "url": "https://linear.app"
+  },
+  {
+   "name": "Apple iPhone 产品页",
+   "desc": "苹果产品页的全宽圆角 tile 拼格叙事（现行 iPhone 页）：一格一卖点、深浅底交替，是营销页 Bento 的直接模仿对象。",
+   "url": "https://www.apple.com/iphone/"
+  },
+  {
+   "name": "BentoGrids 灵感库",
+   "desc": "专注收录 Bento 拼格站点的设计社区灵感库：全球 bento 营销页案例的活档案。",
+   "url": "https://bentogrids.com/"
+  }
  ]
 };

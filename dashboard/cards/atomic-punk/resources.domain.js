@@ -5,12 +5,20 @@ window.DSW.card["atomic-punk"]["resources"]={
   {
    "name": "Atomic Age 原子时代显示字体",
    "url": "https://github.com/google/fonts/tree/main/ofl/atomicage",
-   "type": "字体"
+   "type": "字体",
+   "note": "Google Fonts OFL 复古未来显示体：原子时代标题字（官方字体仓库渲染页）"
   },
   {
    "name": "Bruno Ace 复古未来显示字体",
    "url": "https://github.com/google/fonts/tree/main/ofl/brunoace",
-   "type": "字体"
+   "type": "字体",
+   "note": "Google Fonts OFL 几何无衬线：太空年代感字形，适配尾翼式大写标题（官方字体仓库渲染页）"
+  },
+  {
+   "name": "Monoton 霓虹招牌显示字体",
+   "url": "https://github.com/google/fonts/tree/main/ofl/monoton",
+   "type": "字体",
+   "note": "Google Fonts OFL：平行线霓虹灯管字形，适配卡内「霓虹体写店名短句」（官方字体仓库渲染页）"
   }
  ]
 };

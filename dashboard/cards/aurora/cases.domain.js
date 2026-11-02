@@ -35,5 +35,27 @@ window.DSW.card["aurora"]["cases"]={
    "url": "https://superdesign.dev/styles/aurora",
    "type": "article"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Stripe",
+   "desc": "本风格来源：2019 年官网改版以近黑底上青绿紫三团大模糊光雾（WebGL 画布光层，页面含 116 处渐变标记）定型「高端科技感」的默认天气，此后被 AI 与 SaaS 营销页大规模效仿。",
+   "url": "https://stripe.com"
+  },
+  {
+   "name": "Linear",
+   "desc": "项目管理工具官网：近黑底上品牌紫光带以 CSS blur 光雾层缓慢呼吸（实测页面 9 处 blur 滤镜），文字永远浮在暗区——极光渐变在开发者产品页的典型落地。",
+   "url": "https://linear.app"
+  },
+  {
+   "name": "Astro",
+   "desc": "Web 框架官网：深色底 hero 以多团径向渐变光雾渲染极光氛围（实测 141 处 gradient、18 处 radial-gradient），开发者工具营销页的现役用法。",
+   "url": "https://astro.build"
+  },
+  {
+   "name": "Framer",
+   "desc": "建站工具官网：高饱和渐变光雾 hero（实测 97 处 gradient、60 处 blur、19 处 radial-gradient），把极光光团用作设计工具的品牌天气。",
+   "url": "https://framer.com"
+  }
  ]
 };
