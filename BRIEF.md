@@ -51,20 +51,27 @@
 ```
 design-style-wiki/
 ├── BRIEF.md            ← 本文件
-├── atlas/
-│   ├── INDEX.md        ← 谱系图 + 特征决策树（AI 的"意识"入口，保持小）
-│   └── cards/
-│       └── <style-slug>/
-│           ├── card.md
-│           ├── preview.png    （可多张：亮/暗）
-│           └── preview.html   （活预览）
-├── dashboard/          ← index.html（构建产物，不手工维护）
-└── scripts/            ← gen_dashboard.py 等生成脚本
+├── dashboard/          ← 站点（双击 index.html 即用）
+│   ├── index.html      ← 交互层（唯一的界面代码）
+│   ├── manifest.js     ← 构建产物：172 卡轻索引（卡墙/筛选）
+│   ├── data.bundle.js  ← 构建产物：file:// 全量兜底
+│   └── cards/<slug>/   ← 卡片文件夹（自包含交付单元）
+│       ├── card.json   ← 结构化字段真源 + 长文聚合产物（build 生成/刷新）
+│       ├── card.md     ← 人读知识文档（派生副本）
+│       ├── prompt.md   ← 九段提示词真源（编辑提示词改这里）
+│       ├── notes.md    ← 旁批真源
+│       ├── design.md / official.md  ← 设计文档/官方材料真源（有则存）
+│       └── demos/      ← 演示实例（web/mobile html）
+├── scripts/build_data.py  ← 构建聚合器（md+结构化 → card.json/manifest/bundle；含写入前保护）
+└── docs/fp-spec.md        ← fp 规范 v5 + 评审标准 v2
 ```
 
-- 看板 = 从 cards/ 生成的构建产物（单一事实源是卡目录）。
+- **真源分层**：结构化字段（fp/colors/tags/gen_instances…）真源 = card.json；**文档类长文**（九段提示词/旁批/design/官方材料）真源 = 各 md 文件；card.json = 聚合产物（含全量，站点消费端无感）。
+- **编辑规则**：改提示词/旁批/design → 编辑对应 **md 文件**；改结构化字段 → 编辑 card.json。改完跑 `python scripts/build_data.py` 刷新产物（脚本带写入前保护：工作区有未提交 cards 改动会拒绝构建）。
+- **fp 规范**：tag 标签数组（短语/人话/禁自造词/机械精确系填数值、概念氛围系填概念短语），规范全文见 docs/fp-spec.md。
 - 看板首屏：**缩略墙为主**（一屏见所有脸）+ 谱系图为副 + **场景路由入口**（"行业/感觉 → 候选风格"，数据来自 Best for/Avoid for）。
 - 看板筛选维度 = 检索协议维度：家族 / 年代 / gui 适配 / 指纹特征（圆角·阴影·色数·明暗）/ 中文关键词 / 适用品类。
+- 详情页交互架构（v4.4）：**动作=主按钮弹窗**（⚡AI 提示词 / 📦资源下载）；**元数据=贴底三槽标签区**（指纹/适用/不适用胶囊流，AI 检索用）；**视图=tab**（生成示例置首 → GUI 规范 → 真实案例 → 家族演化 → 参考资料）。
 
 ## 6 · 来源地图与批次
 
