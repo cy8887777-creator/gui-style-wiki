@@ -547,29 +547,25 @@ body.sheet-open,html.sheet-open{overflow:hidden}
 
 <script src="manifest.js"></script>
 <script>
-/* L2 data layer: manifest always; ondemand fetch (https) or bundle (file://) */
-window.DSW_MODE = (location.protocol === 'file:') ? 'full' : 'ondemand';
+/* 索引化数据层: manifest(筛选索引缓存) + 域 js 按需加载(file:// 与 https 统一 script 注册) */
+window.DSW = window.DSW || {};
+window.DSW.card = window.DSW.card || {};
 window.DSW_CARD_CACHE = {};
-window.DSW_BUNDLE_READY = (window.DSW_MODE === 'full')
-  ? new Promise(function(res){
-      const s = document.createElement('script');
-      s.src = 'data.bundle.js';
-      s.onload = function(){ res(window.DSW_BUNDLE || {}); };
-      s.onerror = function(){ res({}); };
-      document.head.appendChild(s);
-    })
-  : Promise.resolve({});
+window.DSW_DOMAINS = ['prompt','gui','cases','official','resources','gen'];
+function loadDomainScript(src){
+  return new Promise(function(res){ const s = document.createElement('script'); s.src = src; s.onload = function(){ res(true); }; s.onerror = function(){ res(false); }; document.head.appendChild(s); });
+}
 async function getCardFull(id){
-  if (window.DSW_MODE === 'full'){
-    const b = await window.DSW_BUNDLE_READY;
-    return b[id] || (window.DSW_DATA.styles.find(function(x){return x.id===id;}) || null);
-  }
   if (window.DSW_CARD_CACHE[id]) return window.DSW_CARD_CACHE[id];
-  const r = await fetch('cards/' + id + '/card.json');
-  const j = await r.json();
-  j.id = id;
-  window.DSW_CARD_CACHE[id] = j;
-  return j;
+  await Promise.all(window.DSW_DOMAINS.map(function(d){ return loadDomainScript('cards/' + id + '/' + d + '.domain.js'); }));
+  const idx = window.DSW_DATA.styles.find(function(x){return x.id===id;}) || {};
+  const doms = window.DSW.card[id] || {};
+  let n = 0; for (const k in doms) n++;
+  if (!n && !Object.keys(idx).length) return null;
+  const full = Object.assign({}, idx, doms);
+  full.id = id;
+  window.DSW_CARD_CACHE[id] = full;
+  return full;
 }
 </script>
 <script>

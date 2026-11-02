@@ -1,0 +1,53 @@
+/* 域真源：vercel-geist / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
+window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["vercel-geist"]=window.DSW.card["vercel-geist"]||{};
+window.DSW.card["vercel-geist"]["cases"]={
+ "real_cases": [
+  {
+   "name": "Vercel",
+   "desc": "Vercel 云平台官网，Geist 设计系统发源地：全站 Geist Sans/Mono 字体，纯黑白灰高对比、无彩色装饰，1px 细边框卡片分层，典型工程师审美（页面源码含 geist-skip-nav 跳转锚点直证）。",
+   "url": "https://vercel.com"
+  },
+  {
+   "name": "Next.js",
+   "desc": "Next.js 官网（Vercel 出品的 React 框架）：Geist Sans/Mono 字体配等宽命令行块，黑白灰极简配色、light/dark 仅黑白双主题，细边框网格分区，无彩色点缀的工程文档式排版。",
+   "url": "https://nextjs.org"
+  },
+  {
+   "name": "v0",
+   "desc": "Vercel 的 AI 全栈应用生成平台：界面采用 Geist 字体体系，黑白灰高对比底色、细边框模板卡片与分区，无彩色装饰，其生成组件的默认设计语言也是 Geist。",
+   "url": "https://v0.app"
+  }
+ ],
+ "real_cases_evidence": "2026-10-26 实际 web_fetch 验证 4 站：vercel.com（HTTP 200，标题 Agentic Infrastructure，HTML 含 geist-skip-nav——Geist 设计系统直证）、nextjs.org（HTTP 200，黑白双版 logotype、$ npx 等宽命令行元素）、turborepo.dev（HTTP 200，与 Next.js 同款 Vercel OSS 黑白导航、终端代码块）、v0.app（HTTP 200，Vercel 旗下 AI 生成平台，同套黑白灰细边框语言）。turbo.build 与 v0.dev 为跨域重定向未计入，直接访问最终地址。已收满 3 条上限，turborepo.dev 作为第 4 条核实案例因 3 条上限未收录。",
+ "case_images": [
+  {
+   "img": "../assets/cases/vercel-geist/vercel-geist-1.jpg",
+   "page": "https://www.cnblogs.com/zktww/p/18822514",
+   "caption": "Vercel控制台导入仓库界面，Geist极简黑白（博客园）"
+  },
+  {
+   "img": "../assets/cases/vercel-geist/vercel-geist-2.jpg",
+   "page": "https://blog.csdn.net/juemuren444/article/details/127585333",
+   "caption": "Vercel项目设置界面（CSDN博客）"
+  },
+  {
+   "img": "../assets/cases/vercel-geist/vercel-geist-3.jpg",
+   "page": "https://blog.csdn.net/hoaxxcj/article/details/136206503",
+   "caption": "Vercel V0 AI生成界面（CSDN博客）"
+  }
+ ],
+ "lineage": "vercel.com/geist；ZEIT 三角史。",
+ "confuse": [
+  {
+   "id": "monochrome",
+   "txt": "同黑白纪律；Geist 是有完整组件系统的工程化版本"
+  }
+ ],
+ "references": [
+  {
+   "title": "Geist — Vercel设计系统（官方）",
+   "url": "https://vercel.com/geist/introduction",
+   "type": "official"
+  }
+ ]
+};
