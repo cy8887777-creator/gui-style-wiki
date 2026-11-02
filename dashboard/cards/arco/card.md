@@ -9,7 +9,7 @@ tags: ["小圆角", "网格", "低饱和"]
 best_for: ["字节系产品", "新一代中后台", "飞书生态"]
 avoid_for: ["重品牌 C 端", "儿童产品"]
 source: ref
-fp: {"圆角": "2-8px", "阴影": "轻", "色数": "中性+arcoblue", "字重": "light 签名", "密度": "中"}
+fp: ["圆角 2-8px", "阴影 轻", "色数 中性+arcoblue", "字重 light 签名", "密度 中"]
 colors: [{"h": "#165DFF", "name": "字节蓝", "use": "主操作"}, {"h": "#F2F3F5", "name": "底灰", "use": "页面"}, {"h": "#1D2129", "name": "文字", "use": "标题"}]
 cover: {"t": "dash", "bg": "#F2F3F5", "fg": "#1D2129", "ac": "#165DFF", "x2": "#FFFFFF"}
 gui_tier: main

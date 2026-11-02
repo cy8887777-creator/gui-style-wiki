@@ -9,7 +9,7 @@ tags: ["无阴影", "直角", "低饱和", "等宽字"]
 best_for: ["React 应用", "SaaS 内部工具", "独立开发者"]
 avoid_for: ["非 React 栈"]
 source: ref
-fp: {"圆角": "卡片 14px / 控件 8px", "阴影": "无（边框为主）", "色数": "灰阶+accent", "代码": "复制即用", "密度": "紧凑"}
+fp: ["圆角 卡片 14px / 控件 8px", "阴影 无（边框为主）", "色数 灰阶+accent", "代码 复制即用", "密度 紧凑"]
 colors: [{"h": "#09090B", "name": "zinc-950", "use": "主字主按钮"}, {"h": "#FFFFFF", "name": "白", "use": "底"}, {"h": "#E4E4E7", "name": "zinc-200", "use": "边框"}]
 cover: {"t": "minimal", "bg": "#FFFFFF", "fg": "#09090B", "ac": "#09090B", "x2": "#09090B"}
 gui_tier: main

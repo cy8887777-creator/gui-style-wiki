@@ -9,7 +9,7 @@ tags: ["玻璃透明", "柔影", "大圆角"]
 best_for: ["Windows 应用", "跨平台微软生态", "企业桌面"]
 avoid_for: ["强品牌个性产品", "儿童产品"]
 source: ref
-fp: {"圆角": "8px", "阴影": "柔和景深", "色数": "主题色+材质", "材质": "Mica/Acrylic", "reveal": "签名交互", "密度": "常规"}
+fp: ["圆角 8px", "阴影 柔和景深", "色数 主题色+材质", "材质 Mica/Acrylic", "reveal 签名交互", "密度 常规"]
 colors: [{"h": "#0078D4", "name": "微软蓝", "use": "主操作（生态示例强调色，官方无固定默认）"}, {"h": "#1B3A5C", "name": "Mica 暗", "use": "暗色面"}]
 cover: {"t": "vista", "bg": "#1B3A5C", "fg": "#9CD6FF", "ac": "#4CC2FF", "x2": "#4CC2FF"}
 gui_tier: main
