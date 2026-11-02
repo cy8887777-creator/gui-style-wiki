@@ -320,24 +320,41 @@ main{max-width:1440px;margin:0 auto;padding:18px 28px 80px}
 .toast.show{opacity:1;transform:translateX(-50%)}
 
 /* ---------- v3 detail (7-tab) ---------- */
-.banner-strip{display:grid;gap:9px;padding:10px 0 16px;margin-top:14px;border-top:1px solid rgba(30,30,40,.08)}
-.strip-row1{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px 30px;align-items:start}
-.strip-row2{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}
+.banner-strip{display:grid;gap:9px;padding:8px 0 12px;margin-top:12px;border-top:1px solid rgba(30,30,40,.08)}
 .band-dark .banner-strip{border-top-color:rgba(255,255,255,.14)}
 .banner-strip .bs-k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;opacity:.7;margin-right:8px;text-transform:uppercase;white-space:nowrap}
 .banner-strip .bs-blk{display:flex;align-items:baseline;min-width:0}
 .banner-strip .bs-visual{font-size:13px;line-height:1.75;opacity:.95;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:help}
-.banner-strip .chips{display:inline-flex;flex-wrap:wrap;gap:6px;margin:0;vertical-align:middle}
-.banner-strip .fp b{font-weight:700}
-.banner-strip .fp b{color:inherit}
-.banner-strip .ihex{background:transparent;border-color:currentColor;color:inherit}
-.banner-strip .ihex i{border-color:currentColor}
-.bs-ba{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
-.ba-g{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}
-.ba-g i{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.14em;margin-right:2px;white-space:nowrap}
-.ba-g .bc{font-size:11.5px;border:0;border-radius:4px;padding:3px 11px;white-space:nowrap;background:rgba(30,30,40,.07);cursor:help}
-.band-dark .bc{background:rgba(255,255,255,.16)}
-.ba-g.yes i{color:#7BD88F}.ba-g.no i{color:#F2A097}
+/* CTA 主按钮行 */
+.cta-row{display:flex;gap:10px;align-items:center}
+.cta-btn{border:0;border-radius:6px;padding:7px 15px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cta-btn.pri{background:var(--acc-deep);color:#fff}
+.cta-btn.sec{background:var(--ink);color:#fff}
+.cta-btn:hover{opacity:.88}
+/* 三槽标签区（指纹/适用/不适用） */
+.slot-row{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:stretch}
+.slot{min-width:0;padding:2px 14px 2px 0}
+.slot+.slot{border-left:1px solid rgba(30,30,40,.12);padding-left:14px}
+.band-dark .slot+.slot{border-left-color:rgba(255,255,255,.16)}
+.slot-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;opacity:.6;margin-bottom:6px}
+.slot-tags{display:flex;flex-wrap:wrap;gap:4px;max-height:44px;overflow:hidden;cursor:help}
+.tag{font-size:10.5px;line-height:1;border-radius:4px;padding:4px 8px;white-space:nowrap;background:rgba(30,30,40,.06);color:inherit}
+.tag.f{background:var(--acc-soft);color:var(--acc-deep)}
+.tag.g{background:#EBF4EE;color:#3E7B52}
+.tag.r{background:#F9EFED;color:#B06A5E}
+.tag.dim{background:transparent;opacity:.5}
+.tag-more{font-size:10px;opacity:.6;align-self:center}
+.band-dark .tag{background:rgba(255,255,255,.14)}
+.band-dark .tag.f{background:rgba(255,255,255,.14);color:#fff}
+.band-dark .tag.g{background:rgba(60,120,80,.3);color:#8FD4A8}
+.band-dark .tag.r{background:rgba(140,70,60,.3);color:#F2A097}
+/* 提示词 / 资源下载弹窗 */
+.modal-ov{position:fixed;inset:0;z-index:300;background:rgba(30,30,40,.5);display:flex;align-items:center;justify-content:center;padding:24px}
+.modal-box{position:relative;background:var(--bg);color:var(--ink);border-radius:14px;width:min(880px,94vw);max-height:86vh;overflow-y:auto;padding:22px 26px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.modal-close{position:absolute;top:12px;right:16px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mut)}
+.modal-box h3{margin:0 0 4px;font-size:17px}
+.modal-sub{font-size:11.5px;color:var(--mut);margin-bottom:10px}
+body.modal-open{overflow:hidden}
 .tabbar2{display:flex;gap:22px;margin-top:8px;position:sticky;top:0;z-index:8;overflow-x:auto;scrollbar-width:none;padding:6px 0 0;align-items:center;border-bottom:1px solid var(--line2);background:var(--bg)}
 .tabbar2::-webkit-scrollbar{display:none}
 .tabbar2 button{white-space:nowrap}
@@ -1503,6 +1520,11 @@ function genPaneHTML(s){
   }).join("");
   return `<div data-geng><div class="stabbar">${tabs}</div>${metas}${panes}</div>`;
 }
+function resPaneHTML(s){
+  const resources=(s.resources||[]);
+  if(!resources.length)return `<p class="empty-note">暂无</p>`;
+  return `<div class="res-grid">${resources.map(r2=>{const enc=encodeURIComponent(r2.url);const dom=(r2.url.split("/")[2]||r2.url);return `<a class="rcard" href="${esc(r2.url)}" target="_blank" rel="noopener"><img src="https://api.microlink.io/?url=${enc}&screenshot=true&meta=false&embed=screenshot.url" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://api.iowen.cn/favicon/${dom}.png';}else{this.style.display='none';}"><div class="rc-b"><span class="rtype">${esc(r2.type)}</span><span class="rname">${esc(r2.name)}</span>${r2.note?`<span class="rnote">${esc(r2.note)}</span>`:""}<span class="rurl">${esc(r2.url)}</span></div><span class="rc-cta">打开资源 ↗</span></a>`;}).join("")}</div>`;
+}
 function realPaneHTML(s){
   const rc=s.real_cases||[];
   if(!rc.length)return `<p class="empty-note">暂无</p>`;
@@ -1549,10 +1571,12 @@ async function openCard(id,tab){
   })();
   const refsHTML=refsPaneHTML(s);
   const resources=(s.resources||[]);
-  const resPane=resources.length?`<div class="res-grid">${resources.map(r2=>{const enc=encodeURIComponent(r2.url);const dom=(r2.url.split("/")[2]||r2.url);return `<a class="rcard" href="${esc(r2.url)}" target="_blank" rel="noopener"><img src="https://api.microlink.io/?url=${enc}&screenshot=true&meta=false&embed=screenshot.url" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://api.iowen.cn/favicon/${dom}.png';}else{this.style.display='none';}"><div class="rc-b"><span class="rtype">${esc(r2.type)}</span><span class="rname">${esc(r2.name)}</span>${r2.note?`<span class="rnote">${esc(r2.note)}</span>`:""}<span class="rurl">${esc(r2.url)}</span></div><span class="rc-cta">打开资源 ↗</span></a>`;}).join("")}</div>`:"";
+  const resPane=resPaneHTML(s);
   const PANES={gui:guiHTML,prompt:promptHTML,gen:genHTML,res:resPane,real:realHTML,lineage:lineageHTML,refs:refsHTML};
-  const TABS=[["gui","GUI 规范"],["prompt","AI 提示词"],["gen","生成示例"],["real","真实案例"]].concat(resources.length?[["res","资源下载"]]:[]).concat([["lineage","家族演化"],["refs","参考资料"]]);
-  curTab=(tab&&TABS.some(t2=>t2[0]===tab))?tab:TABS[0][0];
+  const TABS=[["gen","生成示例"],["gui","GUI 规范"],["real","真实案例"],["lineage","家族演化"],["refs","参考资料"]];
+  curTab=(tab&&TABS.some(t2=>t2[0]===tab))?tab:"gen";
+  if(tab==="res")setTimeout(()=>openResModal(id),400);
+  if(tab==="prompt")setTimeout(()=>openPromptModal(id),400);
   const bgc=(s.cover&&s.cover.bg)||"";
   const fgc=(s.cover&&s.cover.fg)||"";
   const acc=(s.cover&&s.cover.ac)||"var(--acc)";
@@ -1570,11 +1594,20 @@ async function openCard(id,tab){
   }
   const stripColor=heroBase;
   const shortTag=x=>{const i=x.indexOf("：");const s2=(i>0&&i<=18)?x.slice(0,i):x.slice(0,16);return s2.length<x.length?s2+"…":s2;};
+  const fpAll=Object.entries(s.fp||{}).map(([k,v])=>`${k}：${v}`).join("；");
+  const bfAll=(s.best_for||[]).join("；");
+  const avAll=(s.avoid_for||[]).join("；");
+  const fpTags=Object.entries(s.fp||{}).map(([k,v])=>`<span class="tag f" title="${esc(k+"："+v)}">${esc(k)} ${esc(String(v))}</span>`).join("");
   const stripHTML=`<div class="banner-strip" style="color:${stripColor}">
      <div class="bs-blk bs-visual" title="${esc(s.visual||s.feel||"")}"><span class="bs-k">视觉形态</span><span class="bs-v">${rich(s.visual||s.feel||"暂无")}</span></div>
-     <div class="bs-blk"><span class="bs-k">风格指纹</span><span class="chips">${fpChips||""}</span></div>
-     <div class="strip-row2">
-       <span class="ba-g yes"><i>BEST FOR</i>${(s.best_for||[]).map(x=>`<span class="bc" title="${esc(x)}">${esc(shortTag(x))}</span>`).join("")||'<span class="bc">暂无</span>'}</span><span class="ba-g no"><i>AVOID FOR</i>${(s.avoid_for||[]).map(x=>`<span class="bc" title="${esc(x)}">${esc(shortTag(x))}</span>`).join("")||'<span class="bc">暂无</span>'}</span>
+     <div class="cta-row">
+       <button class="cta-btn pri" onclick="openPromptModal('${id}')">⚡ AI 提示词</button>
+       ${resources.length?`<button class="cta-btn sec" onclick="openResModal('${id}')">📦 资源下载</button>`:""}
+     </div>
+     <div class="slot-row">
+       <div class="slot" title="指纹：${esc(fpAll)}"><div class="slot-k">指纹</div><div class="slot-tags">${fpTags||'<span class="tag dim">暂无</span>'}</div></div>
+       <div class="slot" title="适用于：${esc(bfAll)}"><div class="slot-k">适用</div><div class="slot-tags">${(s.best_for||[]).map(x=>`<span class="tag g" title="${esc(x)}">${esc(shortTag(x))}</span>`).join("")||'<span class="tag dim">暂无</span>'}</div></div>
+       <div class="slot" title="不适用于：${esc(avAll)}"><div class="slot-k">不适用</div><div class="slot-tags">${(s.avoid_for||[]).map(x=>`<span class="tag r" title="${esc(x)}">${esc(shortTag(x))}</span>`).join("")||'<span class="tag dim">暂无</span>'}</div></div>
      </div>
    </div>`;
   $("#sheet").innerHTML=`<div class="sheet-in">
@@ -1695,6 +1728,13 @@ function copy(text){
 }
 let toastTimer;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1400);}
+
+/* ============ 主按钮弹窗（AI 提示词 / 资源下载） ============ */
+function closeModal(){const m=document.getElementById("modal-ov");if(m)m.remove();document.body.classList.remove("modal-open");}
+function openModal(id,html){closeModal();const ov=document.createElement("div");ov.className="modal-ov";ov.id="modal-ov";ov.innerHTML=`<div class="modal-box"><button class="modal-close" onclick="closeModal()">×</button>${html}</div>`;ov.addEventListener("click",e=>{if(e.target===ov)closeModal();});document.body.appendChild(ov);document.body.classList.add("modal-open");}
+async function openPromptModal(id){const s=await getCardFull(id);if(!s)return;openModal(id,`<h3>⚡ AI 提示词 — ${esc(s.zh)}</h3><div class="modal-sub">复制去任何 AI 即可生成此风格</div>`+promptPaneHTML(s));}
+async function openResModal(id){const s=await getCardFull(id);if(!s)return;openModal(id,`<h3>📦 资源下载 — ${esc(s.zh)}</h3><div class="modal-sub">该风格官方文档 / 字体 / 组件库全收录</div>`+resPaneHTML(s));}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 
 /* ============ 路由 ============ */
 function route(){
