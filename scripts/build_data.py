@@ -17,6 +17,69 @@ def guard():
         return '工作区有未提交的 cards/产物改动（先 commit 固化再构建）:\n    ' + '\n    '.join(dirty[:5])
     return None
 
+# ---------- 架构C：md 真源聚合（md 覆盖 card.json 长文字段） ----------
+def _sect(t, start, end=None):
+    """取 ## 标题之间的内容"""
+    i = t.find('## ' + start)
+    if i < 0: return None
+    i = t.find('\n', i) + 1
+    j = t.find('## ', i) if end is None else t.find('## ' + end, i)
+    if j < 0: j = len(t)
+    return t[i:j].strip()
+
+def aggregate_md(slug_dir, s):
+    """md 真源存在时覆盖 card.json 长文字段（prompt.md/notes.md/design.md/official.md）"""
+    rp = os.path.join(slug_dir, 'prompt.md')
+    if os.path.exists(rp):
+        t = io.open(rp, encoding='utf-8').read()
+        v2 = _sect(t, '九段合并版（v2）', '旧版九槽')
+        if v2: s['prompt_v2'] = v2
+        old = _sect(t, '旧版九槽', '负面清单')
+        if old: s['prompt'] = old
+        neg = _sect(t, '负面清单')
+        if neg: s['prompt_negative'] = neg
+    np_ = os.path.join(slug_dir, 'notes.md')
+    if os.path.exists(np_):
+        t = io.open(np_, encoding='utf-8').read()
+        notes = []
+        for blk in t.split('\n## ')[1:]:
+            lines = blk.strip().split('\n')
+            anchor = lines[1].strip().strip('*') if len(lines) > 1 else ''
+            note = '\n'.join(lines[2:]).strip()
+            if anchor or note: notes.append({'anchor': anchor, 'note': note})
+        if notes: s['prompt_notes'] = notes
+    dm = os.path.join(slug_dir, 'design.md')
+    if os.path.exists(dm):
+        t = io.open(dm, encoding='utf-8').read()
+        fm = {}
+        if t.startswith('---\n'):
+            j = t.find('---', 4)
+            for line in t[4:j].strip().split('\n'):
+                if ':' in line:
+                    k, v = line.split(':', 1)
+                    try: fm[k.strip()] = json.loads(v.strip())
+                    except Exception: fm[k.strip()] = v.strip()
+            t = t[j+3:].strip()
+        dm = s.get('design_md') or {}
+        dm.update(fm); dm['content_md'] = t
+        s['design_md'] = dm
+    op = os.path.join(slug_dir, 'official.md')
+    if os.path.exists(op):
+        t = io.open(op, encoding='utf-8').read()
+        meta = {}
+        for m in __import__('re').finditer(r'<!-- (\w+): (.*?) -->', t):
+            try: meta[m.group(1)] = json.loads(m.group(2))
+            except Exception: meta[m.group(1)] = m.group(2)
+        entries = []
+        body = __import__('re').sub(r'<!-- .*? -->\n?', '', t)
+        for blk in body.split('\n## ')[1:]:
+            nl = blk.find('\n')
+            entries.append({'title': blk[:nl].strip(), 'content': blk[nl:].strip()})
+        oa = s.get('official_ai') or {}
+        oa.update(meta); oa['entries'] = entries
+        s['official_ai'] = oa
+    return s
+
 def main():
     reason = guard()
     if reason:
@@ -30,6 +93,7 @@ def main():
             continue
         s = json.load(open(p, encoding='utf-8'))
         s['id'] = slug
+        s = aggregate_md(os.path.join(CARDS, slug), s)
         styles.append(s)
     bundle = {s['id']: s for s in styles}
     manifest = []
