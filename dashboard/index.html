@@ -350,10 +350,12 @@ main{max-width:1440px;margin:0 auto;padding:18px 28px 80px}
 .band-dark .tag.r{background:rgba(140,70,60,.3);color:#F2A097}
 /* 提示词 / 资源下载弹窗 */
 .modal-ov{position:fixed;inset:0;z-index:300;background:rgba(30,30,40,.5);display:flex;align-items:center;justify-content:center;padding:24px}
-.modal-box{position:relative;background:var(--bg);color:var(--ink);border-radius:14px;width:min(880px,94vw);max-height:86vh;overflow-y:auto;padding:22px 26px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
-.modal-close{position:absolute;top:12px;right:16px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mut)}
-.modal-box h3{margin:0 0 4px;font-size:17px}
+.modal-box{position:relative;background:var(--bg);color:var(--ink);border-radius:14px;width:min(880px,94vw);max-height:86vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.modal-close{position:absolute;top:12px;right:16px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mut);z-index:5}
+.modal-head{flex:0 0 auto;padding:18px 26px 12px;border-bottom:1px solid var(--line2);background:var(--bg)}
+.modal-head h3{margin:0 0 4px;font-size:17px}
 .modal-sub{font-size:11.5px;color:var(--mut);margin-bottom:10px}
+.modal-body{flex:1 1 auto;overflow-y:auto;padding:16px 26px 24px}
 body.modal-open{overflow:hidden}
 .tabbar2{display:flex;gap:22px;margin-top:8px;position:sticky;top:0;z-index:8;overflow-x:auto;scrollbar-width:none;padding:6px 0 0;align-items:center;border-bottom:1px solid var(--line2);background:var(--bg)}
 .tabbar2::-webkit-scrollbar{display:none}
@@ -1491,7 +1493,8 @@ function officialPaneHTML(s){
   if(oa&&oa.status==="none")return `<p class="empty-note">官方未提供 AI 专用资源</p>`;
   return `<p class="empty-note">暂无</p>`;
 }
-function promptPaneHTML(s){
+function promptTabsHTML(){return `<button class="stab on" data-stab="style">风格提示词</button><button class="stab" data-stab="off">官方提示词</button>`;}
+function promptBodyHTML(s){
   const hasV2=!!s.prompt_v2;
   const notes=s.prompt_notes||[];
   let styleHTML;
@@ -1502,25 +1505,32 @@ function promptPaneHTML(s){
     styleHTML=`<div class="codeblock" style="max-width:none"><div class="pn-head"><span class="pn-label" style="color:#B8F1C9">风格提示词 · 旧版</span><button class="copy" data-copy="${esc(s.prompt||"")}"><svg class="ic"><use href="#i-copy"/></svg> 复制提示词</button></div><div class="cb-t">${esc(s.prompt||"暂无")}</div></div>
     ${s.prompt_negative?`<div class="codeblock neg" style="max-width:none"><div class="pn-head"><span class="pn-label">逆向提示词 · 负面清单</span><button class="copy" data-copy="${esc(s.prompt_negative)}"><svg class="ic"><use href="#i-copy"/></svg> 复制逆向</button></div><div class="cb-t">${esc(s.prompt_negative)}</div></div>`:""}`;
   }
-  return `<div data-stabg><div class="stabbar"><button class="stab on" data-stab="style">风格提示词</button><button class="stab" data-stab="off">官方提示词</button></div><div class="sp" data-spane="style">${styleHTML}</div><div class="sp hide" data-spane="off">${officialPaneHTML(s)}</div></div>`;
+  return `<div class="sp" data-spane="style">${styleHTML}</div><div class="sp hide" data-spane="off">${officialPaneHTML(s)}</div>`;
 }
+function promptPaneHTML(s){const b=promptBodyHTML(s);return `${b.style}${b.off}`;}
 function genPaneHTML(s){
   const gi=s.gen_instances||[];
   if(!gi.length){
-    const demos=(s.demo_pages||[]);
+    const mobFirst=(s.platforms||[])[0]==="mobile";
+    const demos=(s.demo_pages||[]).slice();
+    if(mobFirst)demos.sort((a,b)=>(a.device==="mobile"?0:1)-(b.device==="mobile"?0:1));
     if(!demos.length)return `<p class="empty-note">暂无</p>`;
     curDemos=demos;
     return `<div class="ds-note" style="background:var(--bg);border-color:#E4DCC8;color:var(--ink2)">以下为该风格的双端界面演示。</div><div class="tabbar">${demos.map((d,i2)=>`<button class="tab ${i2===0?"on":""}" data-demo="${i2}">${esc(d.label||d.device)}</button>`).join("")}</div><div class="demo-shell"><button class="demo-open" title="新窗口打开原尺寸">新窗口打开 ⧉</button><div class="demo-wrap ${demos[0].device==="mobile"?"mobile":""}"><iframe id="demo-frame" src="${esc(demos[0].path)}" loading="lazy"></iframe></div></div>`;
   }
   const tabs=gi.map((g,i)=>`<button class="stab${i===0?" on":""}" data-gen="${i}">实例${i+1}</button>`).join("");
   const metas=gi.map((g,i)=>`<div class="gmeta${i===0?"":" hide"}" data-gmeta="${i}" style="margin:14px 0 0"><div class="meta-kv"><span class="mk">生成模型：<b>${esc(g.model||"模型未记录")}</b></span><span class="mk">输入条件：<b>${esc(g.condition_label||"—")}</b></span>${g.agent_cost?`<span class="mk">代理消耗：<b>${esc(g.agent_cost)}</b></span>`:""}${g.bytes_web?`<span class="mk">产物规模：<b>Web ${(g.bytes_web/1024).toFixed(1)}KB · 移动 ${(g.bytes_mobile/1024).toFixed(1)}KB</b></span>`:""}${g.made_at?`<span class="mk">制作时间：<b>${esc(g.made_at)}</b></span>`:""}</div></div>`).join("");
+  const mobFirst=(s.platforms||[])[0]==="mobile";
   const panes=gi.map((g,i)=>{
-    const fWeb=g.web?`<div class="demo-shell"><button class="demo-open" title="新窗口打开原尺寸">新窗口打开 ⧉</button><div class="demo-wrap"><iframe ${i===0?`src="${esc(g.web)}"`:`data-src="${esc(g.web)}"`} loading="lazy"></iframe></div></div>`:'<p class="empty-note">暂无</p>';
-    const fMob=g.mobile?`<div class="demo-shell"><button class="demo-open" title="新窗口打开原尺寸">新窗口打开 ⧉</button><div class="demo-wrap mobile"><iframe data-src="${esc(g.mobile)}" loading="lazy"></iframe></div></div>`:'<p class="empty-note">暂无</p>';
+    const fWeb=g.web?`<div class="demo-shell"><button class="demo-open" title="新窗口打开原尺寸">新窗口打开 ⧉</button><div class="demo-wrap"><iframe ${(!mobFirst&&i===0)?`src="${esc(g.web)}"`:`data-src="${esc(g.web)}"`} loading="lazy"></iframe></div></div>`:'<p class="empty-note">暂无</p>';
+    const fMob=g.mobile?`<div class="demo-shell"><button class="demo-open" title="新窗口打开原尺寸">新窗口打开 ⧉</button><div class="demo-wrap mobile"><iframe ${(mobFirst&&i===0)?`src="${esc(g.mobile)}"`:`data-src="${esc(g.mobile)}"`} loading="lazy"></iframe></div></div>`:'<p class="empty-note">暂无</p>';
     const promptSub=`<div class="pn-head"><span class="pn-label" style="color:var(--ink2)">输入提示词全文</span><button class="copy" data-copy="${esc(g.prompt||"")}"><svg class="ic"><use href="#i-copy"/></svg> 复制</button></div>
       <div class="codeblock" style="max-width:none">${esc(g.prompt||"暂无")}</div>
       <p class="off-src">版本出处：${esc(g.prompt_source||"—")}</p>${g.input_note?`<p class="off-src">${esc(g.input_note)}</p>`:""}`;
-    return `<div class="gp${i===0?"":" hide"}" data-gpane="${i}"><div data-stabg><div class="stabbar"><button class="stab on" data-stab="w">Web 端</button><button class="stab" data-stab="m">移动端</button><button class="stab" data-stab="p">生成提示词</button></div><div class="sp" data-spane="w">${fWeb}</div><div class="sp hide" data-spane="m">${fMob}</div><div class="sp hide" data-spane="p">${promptSub}</div></div></div>`;
+    const stabbar=mobFirst?`<button class="stab on" data-stab="m">移动端</button><button class="stab" data-stab="w">Web 端</button><button class="stab" data-stab="p">生成提示词</button>`:`<button class="stab on" data-stab="w">Web 端</button><button class="stab" data-stab="m">移动端</button><button class="stab" data-stab="p">生成提示词</button>`;
+    const spW=`<div class="sp${mobFirst?" hide":""}" data-spane="w">${fWeb}</div>`;
+    const spM=`<div class="sp${mobFirst?"":" hide"}" data-spane="m">${fMob}</div>`;
+    return `<div class="gp${i===0?"":" hide"}" data-gpane="${i}"><div data-stabg><div class="stabbar">${stabbar}</div>${spW}${spM}<div class="sp hide" data-spane="p">${promptSub}</div></div></div>`;
   }).join("");
   return `<div data-geng><div class="stabbar">${tabs}</div>${metas}${panes}</div>`;
 }
@@ -1723,9 +1733,9 @@ function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show"
 
 /* ============ 主按钮弹窗（AI 提示词 / 资源下载） ============ */
 function closeModal(){const m=document.getElementById("modal-ov");if(m)m.remove();document.body.classList.remove("modal-open");}
-function openModal(id,html){closeModal();const ov=document.createElement("div");ov.className="modal-ov";ov.id="modal-ov";ov.innerHTML=`<div class="modal-box"><button class="modal-close" onclick="closeModal()">×</button>${html}</div>`;ov.addEventListener("click",e=>{if(e.target===ov)closeModal();});document.body.appendChild(ov);document.body.classList.add("modal-open");}
-async function openPromptModal(id){const s=await getCardFull(id);if(!s)return;openModal(id,`<h3>⚡ AI 提示词 — ${esc(s.zh)}</h3><div class="modal-sub">复制去任何 AI 即可生成此风格</div>`+promptPaneHTML(s));}
-async function openResModal(id){const s=await getCardFull(id);if(!s)return;openModal(id,`<h3>📦 资源下载 — ${esc(s.zh)}</h3><div class="modal-sub">该风格官方文档 / 字体 / 组件库全收录</div>`+resPaneHTML(s));}
+function openModal(id,headHTML,bodyHTML){closeModal();const ov=document.createElement("div");ov.className="modal-ov";ov.id="modal-ov";ov.innerHTML=`<div class="modal-box" data-stabg><button class="modal-close" onclick="closeModal()">×</button><div class="modal-head">${headHTML}</div><div class="modal-body">${bodyHTML}</div></div>`;ov.addEventListener("click",e=>{if(e.target===ov)closeModal();});document.body.appendChild(ov);document.body.classList.add("modal-open");}
+async function openPromptModal(id){const s=await getCardFull(id);if(!s)return;const head=`<h3>⚡ AI 提示词 — ${esc(s.zh)}</h3><div class="modal-sub">复制去任何 AI 即可生成此风格</div><div class="stabbar">${promptTabsHTML()}</div>`;openModal(id,head,promptBodyHTML(s));}
+async function openResModal(id){const s=await getCardFull(id);if(!s)return;openModal(id,`<h3>📦 资源下载 — ${esc(s.zh)}</h3><div class="modal-sub">该风格官方文档 / 字体 / 组件库全收录</div>`,resPaneHTML(s));}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 
 /* ============ 路由 ============ */
