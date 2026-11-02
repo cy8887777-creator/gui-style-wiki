@@ -9,7 +9,7 @@ tags: ["玻璃透明", "柔影", "大圆角"]
 best_for: ["Windows 应用", "跨平台微软生态", "企业桌面"]
 avoid_for: ["强品牌个性产品", "儿童产品"]
 source: ref
-fp: ["圆角 8px", "阴影 柔和景深", "色数 主题色+材质", "材质 Mica/Acrylic", "reveal 签名交互", "密度 常规"]
+fp: ["圆角 0/4/8px 三档", "材质 Mica/Acrylic 分工", "reveal 指针高光描边", "层级 半透明层与描边", "阴影 克制低扩散", "色数 中性灰阶+系统强调色", "字体 Segoe UI Variable", "焦点 双色描边", "动效 167/250/333ms", "密度 常规"]
 colors: [{"h": "#0078D4", "name": "微软蓝", "use": "主操作（生态示例强调色，官方无固定默认）"}, {"h": "#1B3A5C", "name": "Mica 暗", "use": "暗色面"}]
 cover: {"t": "vista", "bg": "#1B3A5C", "fg": "#9CD6FF", "ac": "#4CC2FF", "x2": "#4CC2FF"}
 gui_tier: main
@@ -53,7 +53,7 @@ Fluent：光、深度、动、材质、缩放五要素——Windows 11 的现代
 
 ## 4 机器层
 
-指纹速览：圆角 8px · 阴影 柔和景深 · 色数 主题色+材质 · 材质 Mica/Acrylic · reveal 签名交互 · 密度 常规
+指纹速览：圆角 0/4/8px 三档 · 材质 Mica/Acrylic 分工 · reveal 指针高光描边 · 层级 半透明层与描边 · 阴影 克制低扩散 · 色数 中性灰阶+系统强调色 · 字体 Segoe UI Variable · 焦点 双色描边 · 动效 167/250/333ms · 密度 常规
 
 
 **可复制 AI 提示词（九段合并版）**：
