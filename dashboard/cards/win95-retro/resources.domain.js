@@ -11,7 +11,8 @@ window.DSW.card["win95-retro"]["resources"]={
   {
    "name": "React95 Win95 React 组件库",
    "url": "https://github.com/React95/React95",
-   "type": "组件库"
+   "type": "组件库",
+   "note": "Win95 灰面板/凸起按钮/标题条的 React 组件实现，配套官网 react95.io"
   },
   {
    "name": "XP.css 经典 Windows 主题组件库",

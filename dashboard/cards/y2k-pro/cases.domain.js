@@ -45,5 +45,22 @@ window.DSW.card["y2k-pro"]["cases"]={
    "url": "https://guidebookgallery.org/screenshots/winxppro",
    "type": "design-media"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Windows 2000 Professional",
+   "desc": "本风格来源：Win2000 经典蓝灰控件、渐变标题条与浅投影面板的本体截图档案（GUIdebook 史料库）",
+   "url": "https://guidebookgallery.org/screenshots/win2000pro"
+  },
+  {
+   "name": "Windows Me",
+   "desc": "同期家用版的同族界面：钢蓝灰阶与控件小字的时代对照，card.origin 点名系统之一",
+   "url": "https://guidebookgallery.org/screenshots/winme"
+  },
+  {
+   "name": "Windows XP Professional（Luna）",
+   "desc": "Office XP 同代 Luna 视觉体系实物：工具栏横向渐变与任务窗格惯例的证据页",
+   "url": "https://guidebookgallery.org/screenshots/winxppro"
+  }
  ]
 };

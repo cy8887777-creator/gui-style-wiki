@@ -1,6 +1,28 @@
 /* 域真源：weui / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["weui"]=window.DSW.card["weui"]||{};
 window.DSW.card["weui"]["cases"]={
+ "real_cases": [
+  {
+   "name": "WeUI 官方开源库（weui/weui）",
+   "desc": "本风格来源：微信官方设计团队把本体视觉参数化抽取的代码本体——17px 基准/0.5px 细线/8px 圆角等源码实值所在",
+   "url": "https://github.com/weui/weui"
+  },
+  {
+   "name": "WeUI 官方演示站（weui.io）",
+   "desc": "活样本：官方小程序设计指南指定的预览地址，全组件槽位逐个可观察",
+   "url": "https://weui.io/"
+  },
+  {
+   "name": "WeUI 小程序版（Tencent/weui-wxss）",
+   "desc": "合规底色的官方移植：同一套 cells 语法带进全体微信小程序",
+   "url": "https://github.com/Tencent/weui-wxss"
+  },
+  {
+   "name": "WeUI JS 组件库（Tencent/weui.js）",
+   "desc": "弹层三件套的官方行为实现源码：对话框/半屏/toast 的交互规范",
+   "url": "https://github.com/weui/weui.js"
+  }
+ ],
  "lineage": "先有微信本体后有规范：WeUI 是本体视觉的参数化抽取物（GitHub 开源 MIT，v2.6.x 活跃），2016 年起成为全体小程序合规底色，后继把暗色双轨与关怀模式写进代码变量。",
  "confuse": [
   {
@@ -25,6 +47,11 @@ window.DSW.card["weui"]["cases"]={
   {
    "title": "weui/weui 官方开源仓库（源码实值）",
    "url": "https://github.com/weui/weui",
+   "type": "official"
+  },
+  {
+   "title": "WeUI Releases（官方版本历史，v2.x 持续活跃）",
+   "url": "https://github.com/weui/weui/releases",
    "type": "official"
   }
  ]

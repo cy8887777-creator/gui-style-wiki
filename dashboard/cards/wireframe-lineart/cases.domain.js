@@ -31,14 +31,26 @@ window.DSW.card["wireframe-lineart"]["cases"]={
  ],
  "references": [
   {
-   "title": "Top Web Design Trends（Figma官方资源库）",
-   "url": "https://www.figma.com/resource-library/web-design-trends/",
-   "type": "official"
+   "title": "Wire-frame model：线框模型的定义与「背面线不删」传统（HandWiki）",
+   "url": "https://handwiki.org/wiki/Wire-frame_model",
+   "type": "article"
   },
   {
-   "title": "UI设计线框图怎么画？概念、步骤和工具（Pixso）",
-   "url": "https://pixso.cn/designskills/how-to-create-a-ui-wireframe/",
-   "type": "article"
+   "title": "Tron——线框美学的银幕原型（迪士尼官方片页）",
+   "url": "https://movies.disney.com/tron",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "three.js 官方线框渲染示例（webgl materials wireframe）",
+   "desc": "本风格来源：3D 图形线框显示的活样本——只渲染棱边、背面线不删、不上色不填面",
+   "url": "https://threejs.org/examples/webgl_materials_wireframe.html"
+  },
+  {
+   "name": "《Tron》（1982）官方页面（Disney Movies）",
+   "desc": "把线框显示浪漫化的银幕原型，prompt 中「Tron 式霓虹轻辉光」的出处",
+   "url": "https://movies.disney.com/tron"
   }
  ]
 };

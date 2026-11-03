@@ -8,6 +8,18 @@ window.DSW.card["web2-retro"]["cases"]={
    "caption": "经典 Web 2.0 光泽 DOWNLOAD RAM 渐变按钮（Frutiger Aero Archive）"
   }
  ],
+ "real_cases": [
+  {
+   "name": "Frutiger Aero Archive「Web 2.0 Gloss」制作档案",
+   "desc": "本风格来源：卡内光泽控件样本出处——档案馆以真实 2000s 素材拆解 DOWNLOAD RAM 式果冻渐变按钮的做法",
+   "url": "https://frutigeraeroarchive.org/blog/posts/20_09_2025"
+  },
+  {
+   "name": "CSS-Tricks Button Maker（2010 果冻按钮配方工具）",
+   "desc": "历史真品：2010 年把上亮下暗渐变+白高光帽+细描边固化成在线配方的时代物证，本卡控件语法的活标本",
+   "url": "https://css-tricks.com/examples/ButtonMaker/"
+  }
+ ],
  "lineage": "O'Reilly Web 2.0（2004）时代审美；Aqua 平民化脉络为通识；待核验。",
  "confuse": [
   {
@@ -23,7 +35,7 @@ window.DSW.card["web2-retro"]["cases"]={
   {
    "title": "Frutiger Aero Archive（Web 2.0 光泽风格档案馆）",
    "url": "https://frutigeraeroarchive.org/",
-   "type": "wiki"
+   "type": "design-media"
   },
   {
    "title": "微软官方字体页：Verdana（Matthew Carter 屏显字体）",
@@ -38,6 +50,11 @@ window.DSW.card["web2-retro"]["cases"]={
   {
    "title": "CSS-Tricks Button Maker（2010 果冻渐变按钮配方）",
    "url": "https://css-tricks.com/css3-button-maker/",
+   "type": "design-media"
+  },
+  {
+   "title": "优设：这座网页设计博物馆，让我回到拨号才能上网冲浪的千禧年",
+   "url": "https://www.uisdc.com/web-design-museum",
    "type": "design-media"
   }
  ]

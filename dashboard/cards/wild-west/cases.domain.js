@@ -46,5 +46,22 @@ window.DSW.card["wild-west"]["cases"]={
    "url": "https://www.rockstargames.com/reddeadredemption2",
    "type": "official"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "《Red Dead Redemption 2》官方站（Rockstar Games）",
+   "desc": "本风格来源（当代数字化引用）：西部通缉令美学最完整的官方数字化呈现——旧纸底、衬线大字、悬赏行母题（19 世纪原件档案页在本环境不可核验，以此条为自证案例）",
+   "url": "https://www.rockstargames.com/reddeadredemption2"
+  },
+  {
+   "name": "Longhorn Ranch 西部牧场网页设计竞赛（99designs）",
+   "desc": "真实存在的西部主题网页设计竞赛存档：长角牛徽章、粗犷版式与复古纸张质感的设计社区实践",
+   "url": "https://99designs.com/web-design/contests/website-design-longhorn-ranch-14041"
+  },
+  {
+   "name": "The Consumer Cowboy 律所西部风官网（10 Turtle 案例）",
+   "desc": "通缉令海报语汇迁移到品牌官网的真实工程案例：牛仔剪影 logo 与旧纸质感版式",
+   "url": "https://10turtle.com/work/ux-ui-design-website-TheConsumerCowboy-fighting-justice-attorney-finance-legal-insurance"
+  }
  ]
 };

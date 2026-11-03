@@ -45,5 +45,27 @@ window.DSW.card["win95-retro"]["cases"]={
    "url": "https://unpkg.com/98.css@0.1.20/dist/98.css",
    "type": "article"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Windows 95 系统本体（WinWorld 档案库 Chicago 页）",
+   "desc": "本风格来源：Windows 95（1995）桌面范式的系统本体档案——各语言/版本截图与说明可查",
+   "url": "https://winworldpc.com/product/windows-95/chicago"
+  },
+  {
+   "name": "Windows 95 界面图鉴（Toasty Tech GUI Gallery）",
+   "desc": "历史 GUI 档案站保存的 Win95 桌面与控件截图：双边框浮雕、任务栏语汇的一手视觉证据",
+   "url": "https://toastytech.com/guis/win95.html"
+  },
+  {
+   "name": "98.js.org——浏览器里的 Windows 98",
+   "desc": "开源项目把整个 Win98 桌面搬进浏览器：窗口/任务栏/开始菜单成套复刻的活样本",
+   "url": "https://98.js.org/"
+  },
+  {
+   "name": "React95——Win95 UI 组件库官网",
+   "desc": "把灰面板、凸起按钮、蓝标题条做成 React 组件的真实开源项目官网",
+   "url": "https://react95.io/"
+  }
  ]
 };

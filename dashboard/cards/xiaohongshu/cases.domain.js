@@ -20,12 +20,39 @@ window.DSW.card["xiaohongshu"]["cases"]={
   {
    "title": "open-design：小红书生产 CSS 逐 token 采样 DESIGN.md",
    "url": "https://github.com/nexu-io/open-design/blob/main/design-systems/xiaohongshu/DESIGN.md",
-   "type": "sample"
+   "type": "article"
   },
   {
    "title": "人人都是产品经理：1.3 万字小红书拆解（v7.82 逐屏）",
    "url": "http://www.woshipm.com/evaluating/5802037.html",
-   "type": "media"
+   "type": "article"
+  },
+  {
+   "title": "优设：万字拆解！月活 2 亿的小红书产品设计全方位深度解析",
+   "url": "https://www.uisdc.com/xiaohongshu-design",
+   "type": "design-media"
+  },
+  {
+   "title": "优设：小红书「春节庙会」运营活动设计全方位拆解",
+   "url": "https://www.uisdc.com/xiaohongshu",
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "小红书（App／官网）",
+   "desc": "本风格来源：双列瀑布种草流的出处本体——白纸面画框 UI、单红系统、封面即内容的原型产品",
+   "url": "https://www.xiaohongshu.com"
+  },
+  {
+   "name": "小红书网页版",
+   "desc": "浏览器可直接打开的 web 端落地：双列错落瀑布、白卡浮于画布灰的同源 PC 实现",
+   "url": "https://www.xiaohongshu.com/explore"
+  },
+  {
+   "name": "Open Design：小红书设计系统实时预览",
+   "desc": "设计社区真实重建项目：对小红书生产 CSS 逐 token 采样后的 live preview，色值与圆角可逐项对照",
+   "url": "https://opendesigner.io/design-systems/xiaohongshu"
   }
  ]
 };

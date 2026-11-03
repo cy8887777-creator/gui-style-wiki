@@ -19,14 +19,36 @@ window.DSW.card["xianyu"]["cases"]={
    "type": "official"
   },
   {
-   "title": "App Store：闲鱼（v7.28.80 官方截图 6 张目验）",
-   "url": "https://apps.apple.com/cn/app/id3339981028",
+   "title": "App Store：闲鱼官方页面（官方截图与「上闲鱼，赚一笔」文案）",
+   "url": "https://apps.apple.com/cn/app/id510909506",
    "type": "official"
   },
   {
-   "title": "数英：闲鱼 8 周年'闲学'体系（小刀/屠龙刀/十动然鱼）",
+   "title": "数英：闲鱼按用户意思，真的开了家「海鲜市场」（闲学黑话体系复盘）",
    "url": "https://www.digitaling.com/articles/820175.html",
-   "type": "媒体"
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "闲鱼官网（goofish.com）",
+   "desc": "本风格来源：黄白撞色的个人市集本体——品牌黄、白卡摊位与议价链路的官方阵地",
+   "url": "https://www.goofish.com/"
+  },
+  {
+   "name": "闲鱼 App Store 官方页面",
+   "desc": "官方商店页的图标、截图与「上闲鱼，赚一笔」文案：界面层级与市集话术的一手目验源",
+   "url": "https://apps.apple.com/cn/app/id510909506"
+  },
+  {
+   "name": "闲鱼「海鲜市场」品牌升级与闲学体系（数英）",
+   "desc": "海鲜市场板块上线与十动然鱼/屠龙刀等黑话体系的官方动作复盘",
+   "url": "https://www.digitaling.com/articles/820175.html"
+  },
+  {
+   "name": "闲鱼 2019 年首次换 LOGO（标志情报局）",
+   "desc": "橙黄色主色调微调的品牌事件记录，闲鱼黄的官方口径",
+   "url": "https://www.logonews.cn/xianyu-new-logo.html"
   }
  ]
 };

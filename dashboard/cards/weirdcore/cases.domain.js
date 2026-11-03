@@ -18,6 +18,18 @@ window.DSW.card["weirdcore"]["cases"]={
    "caption": "THE HALLWAY DOESN'T END 怪核文章页界面（Curio 样例）"
   }
  ],
+ "real_cases": [
+  {
+   "name": "Curio 风格库：Weirdcore (2018) 设计系统页",
+   "desc": "本风格来源：卡内三张样例 UI 与「JPEG 劣化是界定特征」定义的出处——怪核美学被系统化成设计样式的样本",
+   "url": "https://designbycurio.com/weirdcore-internet-2018"
+  },
+  {
+   "name": "梦核，怪核的音乐选集（B 站）",
+   "desc": "社区真实作品：237 万播放的 dreamcore/weirdcore 音乐视觉合集，卡内「音乐氛围视觉」用法的最大样本",
+   "url": "https://www.bilibili.com/video/BV1954y17731"
+  }
+ ],
  "lineage": "Tumblr/Reddit 网络美学社区命名（与 dreamcore 同族）；待核验。",
  "confuse": [
   {
@@ -38,6 +50,11 @@ window.DSW.card["weirdcore"]["cases"]={
   {
    "title": "Weirdcore Internet (2018) 设计系统页（Curio）",
    "url": "https://designbycurio.com/weirdcore-internet-2018",
+   "type": "design-media"
+  },
+  {
+   "title": "【Weirdcore怪核】怪核，梦核与阈限空间（B 站科普）",
+   "url": "https://www.bilibili.com/video/BV1e44y1C76F",
    "type": "design-media"
   }
  ]

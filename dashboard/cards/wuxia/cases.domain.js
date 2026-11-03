@@ -27,7 +27,7 @@ window.DSW.card["wuxia"]["cases"]={
  ],
  "references": [
   {
-   "title": "前端武侠风格游戏UI设计案例（程序聚合）",
+   "title": "前端武侠风格游戏UI设计案例（devlg 程聚宝）",
    "url": "https://devlg.com/caseinfo/11635",
    "type": "article"
   },
@@ -35,6 +35,33 @@ window.DSW.card["wuxia"]["cases"]={
    "title": "唯美武侠风！揭秘《Dragon OathⅡ》中文官网设计复盘（优设）",
    "url": "https://www.uisdc.com/dragon-oathll",
    "type": "design-media"
+  },
+  {
+   "title": "《燕云十六声》——人人都可沉浸的江湖（DIA 中国设计智造大奖获奖作品页）",
+   "url": "https://www.di-award.org/zh/collections/detail/2929.html",
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "《卧虎藏龙》官方片页（Sony Pictures Entertainment）",
+   "desc": "本风格来源：把竹林打斗、水墨留白的武侠视觉定型并推向国际的电影本体",
+   "url": "https://www.sonypictures.com/movies/crouchingtigerhiddendragon"
+  },
+  {
+   "name": "《Dragon Oath Ⅱ 天龙八部》中文官网设计复盘（优设）",
+   "desc": "武侠水墨官网的真实设计复盘：卷轴、书法与留白的界面化实践",
+   "url": "https://www.uisdc.com/dragon-oathll"
+  },
+  {
+   "name": "《燕云十六声》——人人都可沉浸的江湖（DIA 获奖作品）",
+   "desc": "沉浸式江湖开放世界的获奖视觉案例，武侠风当代游戏化的代表",
+   "url": "https://www.di-award.org/zh/collections/detail/2929.html"
+  },
+  {
+   "name": "前端武侠风格游戏 UI 设计案例（devlg 程聚宝）",
+   "desc": "11 个武侠游戏 UI 功能的前端实现复盘：行草大字与水墨控件的真实代码案例",
+   "url": "https://devlg.com/caseinfo/11635"
   }
  ]
 };

@@ -39,6 +39,33 @@ window.DSW.card["y2k"]["cases"]={
    "title": "Y2K Web Design: Chrome, Pixels and Sparkles in CSS",
    "url": "https://theplusaddons.com/blog/y2k-web-design/",
    "type": "article"
+  },
+  {
+   "title": "优设：为什么 AI 时代的设计趋势，正在回归千禧年审美？",
+   "url": "https://www.uisdc.com/y2k-ai-design",
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Y2K Aluminum Iridescent（1999）",
+   "desc": "千禧年前夜的铝合金/虹彩金属质感实物档案——铬银渐变与高光泽的出处级样本",
+   "url": "https://designbycurio.com/zh/y2k-aluminum-iridescent-1999"
+  },
+  {
+   "name": "MTV Y2K（2000s）品牌视觉",
+   "desc": "MTV 千禧年时期的品牌视觉语言档案——消费级 Y2K 的商用原型",
+   "url": "https://designbycurio.com/zh/mtv-y2k-2000s"
+  },
+  {
+   "name": "MSN Messenger（2001）",
+   "desc": "世纪之交的真实桌面软件界面：蓝调渐变与玻璃高光，Y2K 语系的实物证据",
+   "url": "https://designbycurio.com/zh/msn-messenger-2001"
+  },
+  {
+   "name": "Y2k Never Dies by VJC and nss",
+   "desc": "当代 Gen Z 品牌商用回潮实例：Y2K 风格网站入选 Awwwards Honorable Mention",
+   "url": "https://www.awwwards.com/sites/y2k-never-dies-by-vjc-and-nss"
   }
  ]
 };
