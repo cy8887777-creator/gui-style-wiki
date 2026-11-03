@@ -1,21 +1,21 @@
-/* 域真源：maximalism / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
+﻿/* 域真源：maximalism / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["maximalism"]=window.DSW.card["maximalism"]||{};
 window.DSW.card["maximalism"]["cases"]={
  "case_images": [
   {
    "img": "../assets/cases/maximalism/maximalism-1.jpg",
-   "page": "https://styles.refero.design/style/0e8db8d0-4d8f-48ac-a8e7-aaea9601e3ce",
+   "page": "https://phippscharlie.com",
    "caption": "pps (LDN) 设计工作室官网：满版图文与大胆撞色（Refero）"
   },
   {
    "img": "../assets/cases/maximalism/maximalism-2.jpg",
-   "page": "https://styles.refero.design/style/0e8db8d0-4d8f-48ac-a8e7-aaea9601e3ce",
+   "page": "https://joshwarner.design",
    "caption": "Product by day, Art by night：金色手写体与立体雕塑的极繁排版（Refero）"
   },
   {
    "img": "../assets/cases/maximalism/maximalism-3.jpg",
-   "page": "https://styles.refero.design/style/0e8db8d0-4d8f-48ac-a8e7-aaea9601e3ce",
-   "caption": "TRUE TERRORS 编辑部风格页面：密排大字报式极繁设计（Refero）"
+   "page": "",
+   "caption": "TRUE TERRORS 编辑部风格页面：密排大字报式极繁设计（截图存档，原站链接待补）"
   }
  ],
  "lineage": "CSV #57 相邻条目 + More is More 设计史脉络；待核验。",

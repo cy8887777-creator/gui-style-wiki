@@ -80,6 +80,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 28px 80px}
 .card:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
 .card .cv{aspect-ratio:16/10;display:block;width:100%;background:#F0F1F3}
 .card .cv svg{width:100%;height:100%;display:block}
+.card .cv img.cvi{width:100%;height:100%;display:block}
 .card-b{padding:13px 15px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
 .card-name{font-size:16px;font-weight:700;letter-spacing:.01em}
 .card-name .en{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--mut);letter-spacing:.04em;margin-top:1px}
@@ -116,6 +117,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 28px 80px}
 .mosaic{display:grid;grid-template-columns:repeat(3,1fr);height:168px;overflow:hidden}
 .mosaic .mt2{height:100%}
 .mosaic .mt2 svg{width:100%;height:100%;display:block}
+.mosaic .mt2 img.cvi{width:100%;height:100%;display:block}
 .scene-card:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:var(--acc)}
 .scene-card h4{font-size:16px;margin-bottom:4px}
 .scene-card p{font-size:13px;color:var(--ink2);line-height:1.6}
@@ -143,6 +145,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 28px 80px}
 .hero-feel{font-family:var(--sans);font-size:15px;color:var(--ink);margin-top:12px;border-left:3px solid var(--acc);padding-left:12px}
 .hero-cv{border-radius:var(--r-m);overflow:hidden;box-shadow:var(--sh-1);background:#F0F1F3;max-height:240px}
 .hero-cv svg{display:block;width:100%;height:240px}
+.hero-cv img.cvi{display:block;width:100%;height:240px}
 .sec{margin-top:34px}
 .sec p{max-width:46em}
 .kv dd{max-width:46em}
@@ -284,6 +287,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 28px 80px}
 .mrow{display:flex;gap:10px;align-items:center;min-width:0}
 .mini .mc{width:64px;height:40px;flex:none;border-radius:6px;overflow:hidden;background:#F0F1F3;border:1px solid var(--line)}
 .mini .mc svg{width:100%;height:100%;display:block}
+.mini .mc img.cvi{width:100%;height:100%;display:block}
 .mini .mt{font-size:13px;font-weight:700;line-height:1.35;min-width:0}
 .sub-en{font-weight:400;color:var(--mut);font-size:.78em}
 .cv{position:relative}
@@ -300,6 +304,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 28px 80px}
 .chain .node2{flex:0 0 190px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--panel);overflow:hidden;cursor:pointer;transition:all .15s}
 .chain .node2:hover{border-color:var(--acc);transform:translateY(-2px)}
 .chain .node2 svg{width:100%;height:auto;display:block}
+.chain .node2 img.cvi{width:100%;height:auto;display:block}
 .chain .node2 .n2{padding:7px 10px 8px;font-size:13px;font-weight:700}
 .chain .node2 .e2{font-family:var(--mono);font-size:11px;color:var(--mut)}
 .chain .node2.self{border:2px solid var(--acc);box-shadow:var(--sh-1)}
@@ -427,6 +432,7 @@ body.modal-open{overflow:hidden}
   .strip-row1{grid-template-columns:1fr}
   .hero-cv{max-height:200px}
   .hero-cv svg{height:200px}
+.hero-cv img.cvi{height:200px}
   .head-in{padding:0 16px;gap:14px}
   .brand-count{display:none}
   .searchbox{width:170px}
@@ -657,6 +663,24 @@ function viewGlossary(){
   return `<div class="page-head"><h2>名词释义</h2><p>先认词，再看风格——这里解释本 Wiki 反复出现的设计词汇，全部中英双语。看懂这一页，后面的每张卡片都不再陌生。</p></div>`+
   GLOSSARY.map(function(g){return `<section class="gloss-group"><h3>${esc(g[0])}<span class="en">${g[1].length} 条</span></h3><ul class="gloss-list">${g[1].map(function(t){return `<li><b>${esc(t[0])}</b><span class="gd"> — ${esc(t[1])}</span></li>`;}).join("")}</ul></section>`;}).join("");
 }
+
+/* ============ 封面接线：cards/<id>/cover.svg 优先，缺失回退参数化渲染 ============ */
+function coverImg(s,mode){
+  if(!s) return "";
+  const fit = mode==="mosaic" ? "contain" : "cover";
+  return `<img class="cvi" src="cards/${s.id}/cover.svg" alt="" loading="lazy" style="object-fit:${fit}" onerror="coverFallback(this,'${s.id}','${mode||""}')">`;
+}
+window.coverFallback = function(img,id,mode){
+  const styles=(window.DSW_DATA||{}).styles||[];
+  const s=styles.find(function(x){return x.id===id;});
+  if(!s){img.remove();return;}
+  let svg = mode==="hero" ? coverSVG(s,1) : coverSVG(s);
+  if(mode==="mosaic") svg = svg.replace("xMidYMid slice","xMidYMid meet");
+  const tmp=document.createElement("div"); tmp.innerHTML=svg;
+  const node=tmp.firstChild; if(!node){img.remove();return;}
+  node.setAttribute("data-cover-fb","1");
+  img.replaceWith(node);
+};
 
 /* ============ 封面生成器：按 cover.t 模板 + 风格色参数绘制 mini 样张 ============ */
 function coverSVG(s,w){
@@ -1227,7 +1251,7 @@ function cardHTML(s){
   const tier=tv?`<span class="tier-b ${tv[1]}">${tv[0]}</span>`:"";
   const pl=(s.platforms||[]).map(p=>`<span class="ptag ${p}">${p==="web"?"Web":p==="mobile"?"移动":"后台"}</span>`).join("");
   return `<article class="card" data-id="${s.id}">
-    <div class="cv">${coverSVG(s)}${tier}</div>
+    <div class="cv">${coverImg(s)}${tier}</div>
     <div class="card-b">
       <div class="card-name">${esc(s.zh)}<span class="en">${esc(s.en)}</span></div>
       <div class="card-sum">${esc(s.summary)}</div>
@@ -1280,7 +1304,7 @@ function sceneMosaic(sc){
   let members=DATA.styles.filter(function(s){const hay=(s.best_for||[]).concat(s.tags||[],[s.summary]).join(" ");return sc.kw.some(function(k){return hay.includes(k);});}).slice(0,9);
   const backup=members.length?members[0]:null;
   while(members.length<9)members.push(backup);
-  return `<div class="mosaic">`+members.map(function(s){return `<div class="mt2">${s?coverSVG(s).replace("xMidYMid slice","xMidYMid meet"):""}</div>`;}).join("")+`</div>`;
+  return `<div class="mosaic">`+members.map(function(s){return `<div class="mt2">${s?coverImg(s,"mosaic"):""}</div>`;}).join("")+`</div>`;
 }
 function viewScene(){
   return `<div class="page-head"><h2>按场景选风格</h2><p>不知道叫什么名字没关系——说场景和感觉，给你候选。点场景卡直接进入过滤后的风格墙。</p></div>
@@ -1356,7 +1380,7 @@ function chainOf(id){const up=[];let cur=byId[id];const seen=new Set([id]);
  return {up:up,down:down};}
 function miniCard(x,tag,desc){
  if(!x)return `<div class="mini"><div><div class="mt">${esc(tag||"暂无")}</div><div class="md">${esc(desc||"暂无")}</div></div></div>`;
- return `<div class="mini" data-id="${x.id}">${tag?`<span class="mtag">${esc(tag)}</span>`:""}<div class="mrow"><div class="mc">${coverSVG(x)}</div><div class="mt">${esc(x.zh)}<span class="sub-en">（${esc(x.en)}）</span></div></div><div class="md">${esc(desc||x.summary||"")}</div></div>`;}
+ return `<div class="mini" data-id="${x.id}">${tag?`<span class="mtag">${esc(tag)}</span>`:""}<div class="mrow"><div class="mc">${coverImg(x)}</div><div class="mt">${esc(x.zh)}<span class="sub-en">（${esc(x.en)}）</span></div></div><div class="md">${esc(desc||x.summary||"")}</div></div>`;}
 function fontFor(s){
   const t=((s.fonts||"")+" "+(s.id||"")).toLowerCase();
   if(/mono|等宽|courier|点阵|终端|terminal|bbs|ascii|teletext|像素|pixel|vga|p2p/.test(t))return "'JetBrains Mono','Noto Sans SC',monospace";
@@ -1577,7 +1601,7 @@ async function openCard(id,tab){
     const confIds=new Set(confList.map(c=>c.id));
     const sameFam=DATA.styles.filter(x=>x.family===s.family&&x.id!==s.id&&!confIds.has(x.id));
     const ch=chainOf(id);const chainNodes=ch.up.concat([s],ch.down);
-    const chainHTML=chainNodes.length>1?`<div class="chain">`+chainNodes.map(n=>{const self=n.id===id;return (self?`<div class="node2 self" style="cursor:default">`:`<div class="node2" data-id="${n.id}">`)+`<div class="mc2">${coverSVG(n)}</div><div class="n2">${esc(n.zh)}<span class="sub-en">（${esc(n.en)}）</span></div><div class="e2">${esc(n.era)}${self?" · 本风格":""}</div></div>`;}).join('<span class="arrow">→</span>')+`</div>`:`<div class="empty-note">本风格暂无可靠的直接血统记录——不画链，不凑数。</div>`;
+    const chainHTML=chainNodes.length>1?`<div class="chain">`+chainNodes.map(n=>{const self=n.id===id;return (self?`<div class="node2 self" style="cursor:default">`:`<div class="node2" data-id="${n.id}">`)+`<div class="mc2">${coverImg(n)}</div><div class="n2">${esc(n.zh)}<span class="sub-en">（${esc(n.en)}）</span></div><div class="e2">${esc(n.era)}${self?" · 本风格":""}</div></div>`;}).join('<span class="arrow">→</span>')+`</div>`:`<div class="empty-note">本风格暂无可靠的直接血统记录——不画链，不凑数。</div>`;
     const confMinis=confList.map(c=>miniCard(byId[c.id],"易混淆",c.txt)).join("");
     const famMinis=sameFam.map(x=>miniCard(x,"同家族",(x.summary||"").slice(0,44))).join("");
     return `<div class="disc">声明：家族与演化来源为大模型推算线上公开资料，并不一定完全准确。</div>
@@ -1623,7 +1647,7 @@ async function openCard(id,tab){
           <h1 class="hero-zh" style="font-family:${fontFor(s)};color:${heroBase}">${esc(s.zh)}</h1>
           <p class="hero-one" style="color:${heroBase}">${rich(s.one||"")}</p>
           <p class="hero-feel" style="color:${heroBase};border-left-color:${acc}">${rich(s.feel||"")}</p></div>
-        <div class="hero-cv">${coverSVG(s,1)}</div>
+        <div class="hero-cv">${coverImg(s,"hero")}</div>
       </div>
       ${stripHTML}
       </div>
