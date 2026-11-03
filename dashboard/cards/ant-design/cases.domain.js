@@ -8,6 +8,11 @@ window.DSW.card["ant-design"]["cases"]={
   "url": "https://ant.design/"
  },
  {
+  "name": "语雀",
+  "desc": "阿里蚂蚁旗下团队文档与知识库 SaaS，被 Ant Design 官网《实践案例·最佳实践》收录；界面沿用蚂蚁系中后台骨架——中性灰页面底、系统字体栈、6-8px 圆角组件，但品牌主色定制为语雀绿而非默认拂晓蓝，是「Ant 骨架＋自定义主色」的换肤范本。",
+  "url": "https://www.yuque.com/"
+ },
+ {
   "name": "Ant Design Pro",
   "desc": "蚂蚁官方企业级中后台前端/设计解决方案，官网实践案例收录；演示站即 Ant Design 组件样板：拂晓蓝 #1677FF 主按钮、#F0F2F5 浅灰页面底、6-8px 圆角、24 栅格中高密度布局，中后台标准样张。",
   "url": "https://preview.pro.ant.design/"
