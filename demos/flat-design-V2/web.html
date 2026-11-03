@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方寸看板 · 我的工作台</title>
+<style>
+:root{
+  --blue:#2FA3C7; --blue-d:#23809C; --blue-dd:#1D6B84; --blue-l:#DCF0F7;
+  --yellow:#FFD54F; --yellow-d:#E8B93B;
+  --green:#66BB6A; --green-d:#4E9E52;
+  --coral:#EF5350; --coral-d:#D93B38;
+  --slate:#455A64;
+  --ink:#263238; --ink2:#546E7A; --ink3:#8CA0A8;
+  --bg:#F2F5F6; --line:#E3EAEC; --side:#263238; --side2:#37474F;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue","Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
+button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit}
+a{text-decoration:none;color:inherit}
+svg{display:block}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.app{display:flex;min-width:1200px;min-height:100vh}
+.side{width:232px;background:var(--side);color:#B0BEC5;display:flex;flex-direction:column;flex:none}
+.logo{display:flex;align-items:center;gap:12px;padding:22px 20px 18px}
+.mark{width:34px;height:34px;background:var(--blue);border-radius:6px;display:flex;align-items:center;justify-content:center;flex:none}
+.logo b{color:#FFFFFF;font-size:16px;line-height:1.3;display:block}
+.logo i{font-style:normal;font-size:12px;color:#78909C}
+.nav{border-top:1px solid var(--side2);padding:12px 0;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 18px;color:#B0BEC5;font-size:14px;border-left:4px solid transparent;transition:background-color .15s,color .15s}
+.nav a:hover{background:var(--side2);color:#FFFFFF}
+.nav a.act{background:var(--blue);color:#FFFFFF;font-weight:600;border-left-color:var(--yellow)}
+.who{margin-top:auto;border-top:1px solid var(--side2);padding:14px 20px;display:flex;align-items:center;gap:10px}
+.who b{color:#FFFFFF;font-size:13px;display:block;line-height:1.4}
+.who i{font-style:normal;font-size:12px;color:#78909C}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:14px;padding:30px 36px 12px}
+.top h1{font-size:36px;font-weight:700;letter-spacing:1px;line-height:1.25}
+.top .sub{color:var(--ink2);font-size:13px;margin-top:2px}
+.top .sp{flex:1}
+.search{display:flex;align-items:center;gap:8px;background:#FFFFFF;border:2px solid var(--line);border-radius:4px;padding:9px 12px;width:250px;color:var(--ink3);transition:border-color .15s}
+.search input{border:0;outline:0;flex:1;font-size:13px;color:var(--ink);background:none;font-family:inherit}
+.search:focus-within{border-color:var(--blue)}
+.icon-btn{position:relative;width:42px;height:42px;background:#FFFFFF;border:2px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--ink2);transition:color .15s,border-color .15s}
+.icon-btn:hover{color:var(--blue);border-color:var(--blue)}
+.badge{position:absolute;top:-7px;right:-7px;min-width:17px;height:17px;background:var(--coral);color:#FFFFFF;font-size:11px;font-weight:700;border-radius:2px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.btn{background:var(--blue);color:#FFFFFF;font-size:14px;font-weight:600;padding:11px 20px;border-radius:4px;display:flex;align-items:center;gap:8px;transition:background-color .15s}
+.btn:hover{background:var(--blue-d)}
+.btn:active{background:var(--blue-dd)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:18px 36px 0}
+.stat{background:#FFFFFF;border-radius:4px;padding:18px;display:flex;align-items:center;gap:14px;border-left:6px solid var(--blue);animation:fin .18s ease-out}
+.stat.y{border-left-color:var(--yellow)}
+.stat.g{border-left-color:var(--green)}
+.stat.c{border-left-color:var(--coral)}
+.s-ic{width:44px;height:44px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex:none}
+.stat b{font-size:28px;line-height:1.2;display:block}
+.stat span{font-size:13px;color:var(--ink2)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:16px;padding:20px 36px 8px;align-items:start}
+.panel{background:#FFFFFF;border-radius:4px;padding:20px;animation:fin .18s ease-out}
+.panel h3{font-size:16px;margin-bottom:14px}
+.board-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.board-head h2{font-size:20px;margin-right:auto}
+.board-head .note{font-size:12px;color:var(--ink3)}
+.leg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3)}
+.dot{width:8px;height:8px;border-radius:2px;display:inline-block;flex:none}
+.filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.fchip{background:#FFFFFF;color:var(--ink2);font-size:13px;padding:7px 16px;border-radius:3px;transition:background-color .15s,color .15s}
+.fchip:hover{color:var(--ink)}
+.fchip.on{background:var(--ink);color:#FFFFFF}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.col{background:#EAF1F3;border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.col-head{display:flex;align-items:center;gap:8px}
+.col-head .sq{width:10px;height:10px;border-radius:2px;flex:none}
+.col-head b{font-size:14px}
+.col-head .n{margin-left:auto;font-size:12px;font-weight:700;color:#FFFFFF;background:var(--slate);border-radius:2px;padding:1px 8px}
+.col-head .n.y{color:var(--ink)}
+.t-card{background:#FFFFFF;border-radius:4px;padding:12px;cursor:pointer;transition:background-color .15s;animation:fin .18s ease-out}
+.t-card:hover{background:var(--blue-l)}
+.t-card.today{border-left:4px solid var(--coral)}
+.t-tags{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.chip{font-size:11px;font-weight:600;padding:1px 8px;border-radius:2px;line-height:1.7}
+.chip.st{background:var(--yellow);color:var(--ink)}
+.chip.gw{background:var(--blue);color:#FFFFFF}
+.chip.dt{background:var(--green);color:#FFFFFF}
+.pri{width:8px;height:8px;border-radius:2px;margin-left:auto;flex:none}
+.t-title{font-size:13px;font-weight:600;line-height:1.45;margin-bottom:10px}
+.t-meta{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink3)}
+.av{border-radius:4px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:700;flex:none}
+.av.y{color:var(--ink)}
+.t-meta .av{width:22px;height:22px;font-size:11px;border-radius:3px}
+.due-today{color:var(--coral);font-weight:700;display:flex;align-items:center;gap:4px}
+.due-ok{color:var(--green);display:flex;align-items:center;gap:4px}
+.t-card.done .t-title{color:var(--ink3);text-decoration:line-through}
+.rail{display:flex;flex-direction:column;gap:16px}
+.prog-top{display:flex;align-items:baseline;gap:10px}
+.prog-top b{font-size:36px;color:var(--blue);line-height:1.2}
+.prog-top span{font-size:13px;color:var(--ink2)}
+.track{height:10px;background:var(--blue-l);border-radius:2px;overflow:hidden;margin:12px 0 6px}
+.track i{display:block;height:100%;background:var(--blue)}
+.prog-note{font-size:12px;color:var(--ink3);margin-bottom:16px}
+.chart{display:flex;gap:8px}
+.cs{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.cs .v{font-size:11px;color:var(--ink2);font-weight:600}
+.bw{height:72px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.bar{width:100%;max-width:30px;background:var(--blue);border-radius:2px 2px 0 0}
+.bar.zero{background:var(--line);height:4px}
+.bar.tdy{background:var(--yellow)}
+.cs .dl{font-size:11px;color:var(--ink3)}
+.cs.td .dl{color:var(--ink);font-weight:700}
+.prow{margin-bottom:16px}
+.prow:last-child{margin-bottom:0}
+.pt{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.pt b{font-size:13px}
+.pt em{font-style:normal;font-weight:700;font-size:13px}
+.track.sm{height:8px;margin:0}
+.psub{font-size:12px;color:var(--ink3);margin-top:4px}
+.mrow{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.mrow:last-child{margin-bottom:0}
+.mrow .info{width:88px;flex:none;line-height:1.35}
+.mrow .info b{font-size:13px;display:block}
+.mrow .info i{font-style:normal;font-size:11px;color:var(--ink3)}
+.mrow .mini{flex:1;height:6px;background:var(--bg);border-radius:2px;overflow:hidden}
+.mrow .mini i{display:block;height:100%}
+.mrow .n{width:40px;text-align:right;font-size:12px;color:var(--ink2);font-weight:600}
+.foot{padding:8px 36px 24px;font-size:12px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo">
+      <span class="mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><rect x="4.5" y="5" width="4.5" height="14"/><rect x="10.5" y="5" width="4.5" height="9"/><rect x="16.5" y="5" width="3" height="12"/></svg>
+      </span>
+      <span><b>方寸看板</b><i>Sprint 24 · 第 2 周</i></span>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#" class="act">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        我的工作台
+      </a>
+      <a href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16"/><rect x="9.5" y="4" width="5" height="10"/><rect x="16" y="4" width="5" height="13"/></svg>
+        项目看板
+      </a>
+      <a href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg>
+        任务列表
+      </a>
+      <a href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        日程安排
+      </a>
+      <a href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 2.9-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 5.6a3 3 0 0 1 0 5"/><path d="M18.5 14.8c2 .7 3 2.3 3 4.4"/></svg>
+        团队成员
+      </a>
+      <a href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M7 21v-7M12 21V8M17 21V11"/></svg>
+        数据报告
+      </a>
+      <a href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
+        设置
+      </a>
+    </nav>
+    <div class="who">
+      <span class="av" style="width:32px;height:32px;font-size:13px;background:#2FA3C7">林</span>
+      <span><b>林岸</b><i>产品组 · 管理员</i></span>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div>
+        <h1>我的工作台</h1>
+        <div class="sub">2026 年 11 月 3 日 星期二 · 冲刺 Sprint 24 第 2 周</div>
+      </div>
+      <span class="sp"></span>
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16 16"/></svg>
+        <input type="text" placeholder="搜索任务、项目或成员">
+      </label>
+      <button class="icon-btn" aria-label="通知，3 条未读">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 1.7 6.5 2 7H4c.3-.5 2-2 2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+        <span class="badge">3</span>
+      </button>
+      <button class="btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        新建任务
+      </button>
+    </header>
+    <section class="stats">
+      <div class="stat">
+        <span class="s-ic" style="background:#2FA3C7;color:#FFFFFF">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span><b>5</b><span>待处理任务</span></span>
+      </div>
+      <div class="stat y">
+        <span class="s-ic" style="background:#FFD54F;color:#263238">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        </span>
+        <span><b>4</b><span>进行中任务</span></span>
+      </div>
+      <div class="stat g">
+        <span class="s-ic" style="background:#66BB6A;color:#FFFFFF">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9 17 19.5 6.5"/></svg>
+        </span>
+        <span><b>3</b><span>待验收任务</span></span>
+      </div>
+      <div class="stat c">
+        <span class="s-ic" style="background:#EF5350;color:#FFFFFF">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        </span>
+        <span><b>2</b><span>今日到期</span></span>
+      </div>
+    </section>
+    <div class="wrap">
+      <section>
+        <div class="board-head">
+          <h2>项目看板</h2>
+          <span class="note">共 12 个未完成任务 · 2 个今日到期</span>
+          <span class="leg">优先级 <i class="dot" style="background:#EF5350"></i>高 <i class="dot" style="background:#FFD54F"></i>中 <i class="dot" style="background:#B0BEC5"></i>低 · 珊瑚色边条 = 今日到期</span>
+        </div>
+        <div class="filters" id="filters">
+          <button class="fchip on" data-f="all">全部</button>
+          <button class="fchip" data-f="xz">星舟 App</button>
+          <button class="fchip" data-f="gw">官网改版</button>
+          <button class="fchip" data-f="zt">数据中台</button>
+        </div>
+        <div class="cols">
+          <div class="col">
+            <div class="col-head"><i class="sq" style="background:#2FA3C7"></i><b>待处理</b><span class="n">5</span></div>
+            <div class="t-card" data-proj="xz">
+              <div class="t-tags"><span class="chip st">星舟 App</span><i class="pri" style="background:#EF5350" title="高优先级"></i></div>
+              <div class="t-title">首页信息流改版视觉稿</div>
+              <div class="t-meta"><span class="av" style="background:#FFD54F">苏</span><span>明天 11/04</span></div>
+            </div>
+            <div class="t-card" data-proj="xz">
+              <div class="t-tags"><span class="chip st">星舟 App</span><i class="pri" style="background:#FFD54F" title="中优先级"></i></div>
+              <div class="t-title">深色模式组件核对清单</div>
+              <div class="t-meta"><span class="av" style="background:#EF5350">顾</span><span>周四 11/05</span></div>
+            </div>
+            <div class="t-card" data-proj="gw">
+              <div class="t-tags"><span class="chip gw">官网</span><i class="pri" style="background:#B0BEC5" title="低优先级"></i></div>
+              <div class="t-title">团队介绍页文案重写</div>
+              <div class="t-meta"><span class="av" style="background:#455A64">周</span><span>周五 11/06</span></div>
+            </div>
+            <div class="t-card today" data-proj="zt">
+              <div class="t-tags"><span class="chip dt">数据中台</span><i class="pri" style="background:#EF5350" title="高优先级"></i></div>
+              <div class="t-title">埋点字段表评审</div>
+              <div class="t-meta"><span class="av" style="background:#66BB6A">陈</span><span class="due-today"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>今天 11/03</span></div>
+            </div>
+            <div class="t-card" data-proj="xz">
+              <div class="t-tags"><span class="chip st">星舟 App</span><i class="pri" style="background:#FFD54F" title="中优先级"></i></div>
+              <div class="t-title">启动页动画时长定稿</div>
+              <div class="t-meta"><span class="av" style="background:#2FA3C7">林</span><span>周五 11/06</span></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="col-head"><i class="sq" style="background:#FFD54F"></i><b>进行中</b><span class="n y">4</span></div>
+            <div class="t-card today" data-proj="gw">
+              <div class="t-tags"><span class="chip gw">官网</span><i class="pri" style="background:#EF5350" title="高优先级"></i></div>
+              <div class="t-title">首页 Hero 区块切图标注</div>
+              <div class="t-meta"><span class="av" style="background:#455A64">周</span><span class="due-today"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>今天 11/03</span></div>
+            </div>
+            <div class="t-card" data-proj="zt">
+              <div class="t-tags"><span class="chip dt">数据中台</span><i class="pri" style="background:#EF5350" title="高优先级"></i></div>
+              <div class="t-title">消息中心接口联调</div>
+              <div class="t-meta"><span class="av" style="background:#66BB6A">陈</span><span>周四 11/05</span></div>
+            </div>
+            <div class="t-card" data-proj="xz">
+              <div class="t-tags"><span class="chip st">星舟 App</span><i class="pri" style="background:#FFD54F" title="中优先级"></i></div>
+              <div class="t-title">表单组件无障碍走查</div>
+              <div class="t-meta"><span class="av" style="background:#2FA3C7">林</span><span>周五 11/06</span></div>
+            </div>
+            <div class="t-card" data-proj="zt">
+              <div class="t-tags"><span class="chip dt">数据中台</span><i class="pri" style="background:#FFD54F" title="中优先级"></i></div>
+              <div class="t-title">报表导出性能优化</div>
+              <div class="t-meta"><span class="av" style="background:#FFD54F">苏</span><span>下周一 11/09</span></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="col-head"><i class="sq" style="background:#66BB6A"></i><b>待验收</b><span class="n">3</span></div>
+            <div class="t-card" data-proj="gw">
+              <div class="t-tags"><span class="chip gw">官网</span><i class="pri" style="background:#FFD54F" title="中优先级"></i></div>
+              <div class="t-title">导航栏响应式适配</div>
+              <div class="t-meta"><span class="av" style="background:#EF5350">顾</span><span>周三 11/04</span></div>
+            </div>
+            <div class="t-card" data-proj="zt">
+              <div class="t-tags"><span class="chip dt">数据中台</span><i class="pri" style="background:#B0BEC5" title="低优先级"></i></div>
+              <div class="t-title">用户分群接口文档</div>
+              <div class="t-meta"><span class="av" style="background:#66BB6A">陈</span><span>周三 11/04</span></div>
+            </div>
+            <div class="t-card" data-proj="xz">
+              <div class="t-tags"><span class="chip st">星舟 App</span><i class="pri" style="background:#B0BEC5" title="低优先级"></i></div>
+              <div class="t-title">图标集 2.0 导出核对</div>
+              <div class="t-meta"><span class="av" style="background:#FFD54F">苏</span><span>周四 11/05</span></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="col-head"><i class="sq" style="background:#455A64"></i><b>已完成</b><span class="n">6</span></div>
+            <div class="t-card done" data-proj="xz">
+              <div class="t-tags"><span class="chip st">星舟 App</span><i class="pri" style="background:#B0BEC5"></i></div>
+              <div class="t-title">登录页视觉定稿</div>
+              <div class="t-meta"><span class="av" style="background:#FFD54F">苏</span><span class="due-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9 17 19.5 6.5"/></svg>周二完成</span></div>
+            </div>
+            <div class="t-card done" data-proj="gw">
+              <div class="t-tags"><span class="chip gw">官网</span><i class="pri" style="background:#B0BEC5"></i></div>
+              <div class="t-title">产品页结构稿</div>
+              <div class="t-meta"><span class="av" style="background:#455A64">周</span><span class="due-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9 17 19.5 6.5"/></svg>周一完成</span></div>
+            </div>
+            <div class="t-card done" data-proj="xz">
+              <div class="t-tags"><span class="chip st">星舟 App</span><i class="pri" style="background:#B0BEC5"></i></div>
+              <div class="t-title">组件库 v1.8 发布</div>
+              <div class="t-meta"><span class="av" style="background:#2FA3C7">林</span><span class="due-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9 17 19.5 6.5"/></svg>周一完成</span></div>
+            </div>
+            <div class="t-card done" data-proj="zt">
+              <div class="t-tags"><span class="chip dt">数据中台</span><i class="pri" style="background:#B0BEC5"></i></div>
+              <div class="t-title">数据字典 v1.2 归档</div>
+              <div class="t-meta"><span class="av" style="background:#EF5350">顾</span><span class="due-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9 17 19.5 6.5"/></svg>周二完成</span></div>
+            </div>
+            <div class="t-card done" data-proj="gw">
+              <div class="t-tags"><span class="chip gw">官网</span><i class="pri" style="background:#B0BEC5"></i></div>
+              <div class="t-title">SEO 关键词清单</div>
+              <div class="t-meta"><span class="av" style="background:#66BB6A">陈</span><span class="due-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9 17 19.5 6.5"/></svg>周二完成</span></div>
+            </div>
+            <div class="t-card done" data-proj="xz">
+              <div class="t-tags"><span class="chip st">星舟 App</span><i class="pri" style="background:#B0BEC5"></i></div>
+              <div class="t-title">会员权益文案终版</div>
+              <div class="t-meta"><span class="av" style="background:#EF5350">顾</span><span class="due-ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9 17 19.5 6.5"/></svg>周二完成</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <aside class="rail">
+        <div class="panel">
+          <h3>本周进度</h3>
+          <div class="prog-top"><b>30%</b><span>目标 20 项</span></div>
+          <div class="track"><i style="width:30%"></i></div>
+          <div class="prog-note">已完成 6 项，还差 14 项达成目标</div>
+          <div class="chart">
+            <div class="cs"><span class="v">2</span><div class="bw"><i class="bar" style="height:34px"></i></div><span class="dl">周一</span></div>
+            <div class="cs td"><span class="v">4</span><div class="bw"><i class="bar tdy" style="height:68px"></i></div><span class="dl">周二</span></div>
+            <div class="cs"><span class="v">–</span><div class="bw"><i class="bar zero"></i></div><span class="dl">周三</span></div>
+            <div class="cs"><span class="v">–</span><div class="bw"><i class="bar zero"></i></div><span class="dl">周四</span></div>
+            <div class="cs"><span class="v">–</span><div class="bw"><i class="bar zero"></i></div><span class="dl">周五</span></div>
+            <div class="cs"><span class="v">–</span><div class="bw"><i class="bar zero"></i></div><span class="dl">周六</span></div>
+            <div class="cs"><span class="v">–</span><div class="bw"><i class="bar zero"></i></div><span class="dl">周日</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>项目进度</h3>
+          <div class="prow">
+            <div class="pt"><b>星舟 App 2.0</b><em style="color:#2FA3C7">68%</em></div>
+            <div class="track sm"><i style="width:68%;background:#2FA3C7"></i></div>
+            <div class="psub">本周 9 项任务 · 已完成 3</div>
+          </div>
+          <div class="prow">
+            <div class="pt"><b>官网改版</b><em style="color:#23809C">45%</em></div>
+            <div class="track sm"><i style="width:45%;background:#FFD54F"></i></div>
+            <div class="psub">本周 5 项任务 · 已完成 2</div>
+          </div>
+          <div class="prow">
+            <div class="pt"><b>数据中台</b><em style="color:#4E9E52">82%</em></div>
+            <div class="track sm"><i style="width:82%;background:#66BB6A"></i></div>
+            <div class="psub">本周 4 项任务 · 已完成 1</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>团队负载 · 进行任务</h3>
+          <div class="mrow">
+            <span class="av" style="width:28px;height:28px;font-size:12px;background:#FFD54F">苏</span>
+            <span class="info"><b>苏黎</b><i>设计</i></span>
+            <span class="mini"><i style="width:100%;background:#FFD54F"></i></span>
+            <span class="n">3 项</span>
+          </div>
+          <div class="mrow">
+            <span class="av" style="width:28px;height:28px;font-size:12px;background:#66BB6A">陈</span>
+            <span class="info"><b>陈默</b><i>后端</i></span>
+            <span class="mini"><i style="width:100%;background:#66BB6A"></i></span>
+            <span class="n">3 项</span>
+          </div>
+          <div class="mrow">
+            <span class="av" style="width:28px;height:28px;font-size:12px;background:#2FA3C7">林</span>
+            <span class="info"><b>林岸</b><i>产品 · 我</i></span>
+            <span class="mini"><i style="width:67%;background:#2FA3C7"></i></span>
+            <span class="n">2 项</span>
+          </div>
+          <div class="mrow">
+            <span class="av" style="width:28px;height:28px;font-size:12px;background:#EF5350">顾</span>
+            <span class="info"><b>顾小满</b><i>测试</i></span>
+            <span class="mini"><i style="width:67%;background:#EF5350"></i></span>
+            <span class="n">2 项</span>
+          </div>
+          <div class="mrow">
+            <span class="av" style="width:28px;height:28px;font-size:12px;background:#455A64">周</span>
+            <span class="info"><b>周野</b><i>前端</i></span>
+            <span class="mini"><i style="width:67%;background:#455A64"></i></span>
+            <span class="n">2 项</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <footer class="foot">方寸看板 · 扁平设计风格演示 · 页面数据均为虚构</footer>
+  </main>
+</div>
+<script>
+var chips = document.querySelectorAll('.fchip');
+chips.forEach(function (c) {
+  c.addEventListener('click', function () {
+    chips.forEach(function (x) { x.classList.remove('on'); });
+    c.classList.add('on');
+    var f = c.dataset.f;
+    document.querySelectorAll('.t-card').forEach(function (t) {
+      t.style.display = (f === 'all' || t.dataset.proj === f) ? '' : 'none';
+    });
+  });
+});
+var links = document.querySelectorAll('#nav a');
+links.forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    links.forEach(function (x) { x.classList.remove('act'); });
+    a.classList.add('act');
+  });
+});
+</script>
+</body>
+</html>
