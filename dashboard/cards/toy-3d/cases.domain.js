@@ -41,7 +41,7 @@ window.DSW.card["toy-3d"]["cases"]={
    "type": "article"
   },
   {
-   "title": "实操案例续篇！用光影色彩图层结构模拟3D质感UI",
+   "title": "知识点+实操案例！用光影、色彩和图层结构模拟3D质感UI（Figma实操·续篇）",
    "url": "https://www.uisdc.com/figma-3d-ui-2",
    "type": "article"
   },
@@ -49,6 +49,23 @@ window.DSW.card["toy-3d"]["cases"]={
    "title": "1套公式搞定3D风设计需求（优设9图）",
    "url": "https://www.uisdc.com/group/660000.html",
    "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Duolingo 多邻国",
+   "desc": "本风格来源：语言学习 App 的 3D 吉祥物 Duo——高光泽亮面塑料质感的圆滚滚角色配糖果色，卡内 heat_why 点名的「Duolingo 式 3D 吉祥物」，把玩具 3D 带成 SaaS/App 营销 hero 常客",
+   "url": "https://www.duolingo.com"
+  },
+  {
+   "name": "Spline 官网",
+   "desc": "浏览器端轻量 3D 设计工具：这波高光泽圆滚滚 3D 的代表性生产管线，官网与社区案例本身就是「SaaS 营销页 3D 角色」的现场",
+   "url": "https://spline.design"
+  },
+  {
+   "name": "优设「1套公式搞定所有3D风设计需求」九图",
+   "desc": "设计社区真实案例合集：用堆友按公式拼装的高光泽圆滚滚 3D 元素与 UI 弹窗装饰——Dribbble 3D 插画潮的国内落地样本",
+   "url": "https://www.uisdc.com/group/660000.html"
   }
  ]
 };

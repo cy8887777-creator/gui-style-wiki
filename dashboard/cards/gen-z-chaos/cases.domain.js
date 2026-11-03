@@ -23,5 +23,24 @@ window.DSW.card["gen-z-chaos"]["cases"]={
    "id": "anti-design",
    "txt": "反设计以破坏为修辞；混乱美学以过量为修辞——东西是好的，就是多"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Vogue Business「Gen Z 营销报告」互动编辑专题（Noomo Agency 制作）",
+   "desc": "本风格来源：卡内 prompt_notes 引用的 Communication Arts 访谈项目——清晰编辑结构叠 collage energy（截图、glitch、像素点缀），『乱在表层、序在信息』即出自此案",
+   "url": "https://noomoagency.com/work/vogue-business-gen-z-interactive-editorial-design"
+  },
+  {
+   "name": "Gen-Z Neo-Brutalist Shoe Store 落地页设计（UXMagic 社区）",
+   "desc": "设计社区的 Gen Z 混乱美学电商案例：贴纸块、粗黑描边、高饱和撞色的鞋店落地页演绎（可导入 Figma 再编辑）",
+   "url": "https://uxmagic.ai/zh/community/e-commerce/gen-z-neo-brutalist-shoe-store-landing-page-3z40"
+  }
+ ],
+ "references": [
+  {
+   "title": "Gen Z Broke the Marketing Funnel: Now What?（Communication Arts Webpick）",
+   "url": "https://www.commarts.com/webpicks/gen-z-broke-the-marketing-funnel-now-what",
+   "type": "design-media"
+  }
  ]
 };

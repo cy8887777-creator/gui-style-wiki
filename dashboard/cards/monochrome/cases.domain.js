@@ -34,6 +34,28 @@ window.DSW.card["monochrome"]["cases"]={
    "title": "教父级色彩1.0！一组黑白灰的低调大气范网站设计（数英转载）",
    "url": "https://www.digitaling.com/articles/18487.html",
    "type": "article"
+  },
+  {
+   "title": "教父级色彩！一组黑白灰的低调大气范网站设计（优设 UISDC 原发）",
+   "url": "https://www.uisdc.com/black-white-magnificent-websites",
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Hengki Koentjoro 黑白摄影作品集",
+   "desc": "摄影作品集语境的真实案例：印尼摄影师 Koentjoro 官网，整站颜色指纹只有 #FFFFFF/#363636 两极——黑白摄影承担全部情绪，对应卡内 best_for「摄影作品集」（实测 200，站名吻合）。",
+   "url": "https://www.hengki-koentjoro.com/"
+  },
+  {
+   "name": "MONOVISIONS 黑白摄影杂志",
+   "desc": "黑白专门志官网：站名即 Black & White Photography Magazine——单色作为媒介纪律的现行实践，对应卡内「黑白摄影」图像要求（实测 200，页题吻合）。",
+   "url": "https://www.monovisions.com/"
+  },
+  {
+   "name": "Awwwards 黑白网站收录",
+   "desc": "设计社区真实项目集合：Awwwards black-and-white 栏目收录的现行黑白站点——单色作为 UI 配色纪律的批量实证（实测 200，栏目页可开）。",
+   "url": "https://www.awwwards.com/websites/black-and-white/"
   }
  ]
 };

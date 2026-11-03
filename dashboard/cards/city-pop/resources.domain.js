@@ -5,7 +5,14 @@ window.DSW.card["city-pop"]["resources"]={
   {
    "name": "Color Leap 时代配色工具（含 1980s）",
    "url": "https://colorleap.app",
-   "type": "工具"
+   "type": "工具",
+   "note": "按年代浏览历史配色（含 1980s），落日橙粉紫组合的取色参考"
+  },
+  {
+   "name": "Noto Serif JP 思源宋体（明朝体）",
+   "url": "https://github.com/google/fonts/tree/main/ofl/notoserifjp",
+   "type": "字体",
+   "note": "明朝体的开源实现，多字重，对应卡内「标题明朝体大字」"
   }
  ]
 };

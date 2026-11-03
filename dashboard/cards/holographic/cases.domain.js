@@ -31,7 +31,7 @@ window.DSW.card["holographic"]["cases"]={
  ],
  "references": [
   {
-   "title": "超酷镭射渐变教程：又称全息风格（Pixso）",
+   "title": "超酷镭射渐变到底有多酷？教程给你得了（Pixso）",
    "url": "https://pixso.cn/designskills/quanxitiezhi/",
    "type": "article"
   },
@@ -41,9 +41,21 @@ window.DSW.card["holographic"]["cases"]={
    "type": "article"
   },
   {
-   "title": "全息效果卡片教程，献上渐变与光影的浪漫",
+   "title": "全息效果卡片怎么做？渐变、纹理与蒙版（Pixso）",
    "url": "https://pixso.cn/designskills/quanxikapian/",
    "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "poke-holo.simey.me 宝可梦卡牌全息 Demo",
+   "desc": "把实体闪卡的镭射膜角度流转复刻成网页交互效果，8.3k 星开源项目的在线示范，数字全息材质的标志性实现",
+   "url": "https://poke-holo.simey.me/"
+  },
+  {
+   "name": "pokemon-cards-css 开源项目",
+   "desc": "纯 CSS 复刻宝可梦实体卡的镭射/镜面/星空卡面，镭射膜数字转世的代表性真实项目",
+   "url": "https://github.com/simeydotme/pokemon-cards-css"
   }
  ]
 };

@@ -40,5 +40,17 @@ window.DSW.card["seapunk"]["cases"]={
    "url": "https://trends.daisyui.com/trend/seapunk/",
    "type": "article"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Seapunk 2011 设计系统样张（Curio 风格库）",
+   "desc": "本风格来源：2011 Tumblr 海洋朋克运动的完整风格还原样张，页面并记载 @LILINTERNET 的海藻夹克之梦与 2012 年 Rihanna SNL 出圈史料。",
+   "url": "https://designbycurio.com/zh/seapunk-2011"
+  },
+  {
+   "name": "Seapunk 趋势页与 daisyUI 主题（可安装演示）",
+   "desc": "设计社区真实项目：daisyUI 团队发布的 seapunk 完整 UI 主题（turquoise 为 primary），青绿海水渐变与拼贴密度可直接抄。",
+   "url": "https://trends.daisyui.com/trend/seapunk/"
+  }
  ]
 };

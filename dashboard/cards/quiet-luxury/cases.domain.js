@@ -35,5 +35,27 @@ window.DSW.card["quiet-luxury"]["cases"]={
    "url": "https://nowre.com/editorial/962874/zhuliushechipinpaizhengduijingshefengzuochulingleihuiying/",
    "type": "design-media"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "The Row（Vogue Runway 品牌档案页）",
+   "desc": "静奢风定义品牌 The Row 的官方系列档案——秀场与评论汇编，卡内 origin 的第一出处（品牌官网在当前网络不可达，以此档案页为可验证出处）——本风格来源",
+   "url": "https://www.vogue.com/fashion-shows/designer/the-row"
+  },
+  {
+   "name": "Auren（tubik studio UI 项目）",
+   "desc": "设计社区真实项目：Neue Montreal 字体＋大留白网格＋克制材质感——静奢语法在 UI 层的完整演绎（Abduzeedo 专题）",
+   "url": "https://abduzeedo.com/auren-inside-tubik-studios-new-ui-ux-design"
+  },
+  {
+   "name": "悦榕庄 Banyan Tree 官网",
+   "desc": "高端度假酒店集团官方站：大地色板＋大留白＋材质摄影——best_for『高端酒店』的界面样本",
+   "url": "https://www.banyantree.com/"
+  },
+  {
+   "name": "瑞士百达 Pictet 官网",
+   "desc": "欧洲独立私人银行/财富管理集团官方站：克制衬线与中性色板——best_for『私人银行』的界面样本",
+   "url": "https://www.pictet.com/"
+  }
  ]
 };

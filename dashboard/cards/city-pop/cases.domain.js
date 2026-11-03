@@ -44,6 +44,33 @@ window.DSW.card["city-pop"]["cases"]={
    "title": "DBpedia：City pop 词条与衍生流派谱系",
    "url": "https://dbpedia.org/page/City_pop",
    "type": "article"
+  },
+  {
+   "title": "Light in the Attic：《Pacific Breeze: Japanese City Pop, AOR & Boogie 1976-1986》官方合辑页",
+   "url": "https://lightintheattic.net/products/pacific-breeze-japanese-city-pop-aor-boogie-1976-1986",
+   "type": "official"
+  },
+  {
+   "title": "Pitchfork 乐评：《Pacific Breeze: Japanese City Pop, AOR & Boogie 1976-1986》",
+   "url": "https://pitchfork.com/reviews/albums/various-artists-pacific-breeze-japanese-city-pop-aor-and-boogie-1976-1986/",
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "永井博《A Long Vacation》等专辑封面",
+   "desc": "本风格来源：「落日+泳池+棕榈」的永井博派本体——大滝詠一 1981 年《A Long Vacation》封面即出自其手；访谈页含作品图与泳池灵感自述",
+   "url": "https://kaput-mag.com/stories_en/hiroshi-nagai/"
+  },
+  {
+   "name": "《Pacific Breeze》城市流行合辑",
+   "desc": "城市流行复兴的官方档案锚点：Light in the Attic 复刻 1976-1986 日本 City Pop/AOR/Boogie 的系列合辑官方页",
+   "url": "https://lightintheattic.net/products/pacific-breeze-japanese-city-pop-aor-boogie-1976-1986"
+  },
+  {
+   "name": "Lofi Girl 电台品牌",
+   "desc": "卡内 origin「视觉随 Lo-fi 复兴」的当代载体：Lofi Girl 官网——城市流行视觉情绪的转世运营本体",
+   "url": "https://lofigirl.com/"
   }
  ]
 };

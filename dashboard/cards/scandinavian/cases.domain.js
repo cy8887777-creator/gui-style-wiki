@@ -40,5 +40,27 @@ window.DSW.card["scandinavian"]["cases"]={
    "url": "https://www.visitdenmark.com/denmark/things-do/traditions-lifestyle/hygge",
    "type": "official"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "IKEA 宜家官网",
+   "desc": "本风格来源：把北欧功能主义的「日常之美」做成全球居家标配的品牌，官网本身即白底、木色、大留白与柔影的示范。",
+   "url": "https://www.ikea.com/"
+  },
+  {
+   "name": "Artek（阿尔瓦·阿尔托 1935 年参与创立）",
+   "desc": "芬兰家具厂牌，Stool 60 与木质圆角家具是北欧风在实物世界的源头。",
+   "url": "https://www.artek.fi/"
+  },
+  {
+   "name": "HAY 丹麦家居品牌官网",
+   "desc": "哥本哈根当代北欧生活品牌，官网以暖白底与单点缀色演绎北欧电商页面。",
+   "url": "https://hay.dk/"
+  },
+  {
+   "name": "Muuto 丹麦设计品牌官网",
+   "desc": "「New Nordic」代表品牌，官网是低饱和高明度与自然材质摄影的示范。",
+   "url": "https://muuto.com/"
+  }
  ]
 };

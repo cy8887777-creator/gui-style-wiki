@@ -4,7 +4,7 @@ window.DSW.card["linear-style"]["cases"]={
  "real_cases": [
   {
    "name": "Linear",
-   "desc": "项目管理工具 Linear 官网，该风格本尊。近黑底 #08090A、品牌紫 #5E6AD2 光晕，发丝描边 rgba(255,255,255,.08)，Inter 紧字距标题与 ⌘K 命令面板。",
+   "desc": "项目管理工具 Linear 官网，该风格本尊，本风格来源。近黑底 #08090A、品牌紫 #5E6AD2 光晕，发丝描边 rgba(255,255,255,.08)，Inter 紧字距标题与 ⌘K 命令面板。",
    "url": "https://linear.app/"
   },
   {
@@ -46,6 +46,11 @@ window.DSW.card["linear-style"]["cases"]={
   {
    "title": "Linear Method（产品方法论，非视觉规范）",
    "url": "https://linear.app/method",
+   "type": "official"
+  },
+  {
+   "title": "Linear Brand Guidelines（官方品牌规范页：logo/色板/暗色资产）",
+   "url": "https://linear.app/brand",
    "type": "official"
   }
  ]

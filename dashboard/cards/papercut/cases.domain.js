@@ -35,6 +35,38 @@ window.DSW.card["papercut"]["cases"]={
    "title": "Chinese Jianzhi Paper-Cutting 中国剪纸专题（Curio 风格库）",
    "url": "https://designbycurio.com/zh/chinese-jianzhi-paper-cutting",
    "type": "design-media"
+  },
+  {
+   "title": "Jewish Papercut Mizrah 犹太剪纸风格专题（Curio 风格库）",
+   "url": "https://designbycurio.com/zh/jewish-papercut-mizrah",
+   "type": "design-media"
+  },
+  {
+   "title": "Polish Wycinanki 波兰民间剪纸专题（Curio 风格库）",
+   "url": "https://designbycurio.com/zh/polish-wycinanki-paper-cut-folk",
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "中国剪纸（人类非物质文化遗产代表作名录条目）",
+   "desc": "本风格来源：东方剪纸传统——'用剪刀或刻刀在纸上剪刻花纹'的镂空正负形本体",
+   "url": "https://www.ihchina.cn/directory_details/11784"
+  },
+  {
+   "name": "Bomboland",
+   "desc": "本风格 origin 提名的意大利纸雕插画工作室——layered paper craft 的西方代表",
+   "url": "https://www.bomboland.com/"
+  },
+  {
+   "name": "Studio Maud Vantours",
+   "desc": "本风格 origin 提名的巴黎纸艺设计师——层叠纸雕与立体纸艺",
+   "url": "https://www.maudvantours.com/"
+  },
+  {
+   "name": "Curio·Chinese Jianzhi Paper-Cutting",
+   "desc": "设计社区风格库中国剪纸专题页——本卡案例图的出处",
+   "url": "https://designbycurio.com/zh/chinese-jianzhi-paper-cutting"
   }
  ]
 };

@@ -45,5 +45,22 @@ window.DSW.card["swiss-punk"]["cases"]={
    "url": "https://fontsinuse.com/foundry/28/emigre",
    "type": "design-media"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "April Greiman「Made in Space」工作室官网",
+   "desc": "本风格来源：Weingart 巴塞尔实验的第一代传人——把 New Wave 排版带入美国的开山者，官网集结其解构排印作品",
+   "url": "https://www.madeinspace.la/"
+  },
+  {
+   "name": "Talking About Swiss with Wolfgang Weingart（AIGA Seattle 活动，Fonts In Use 存档）",
+   "desc": "Weingart 本人的现场档案：AIGA Seattle 主办的「与 Weingart 谈瑞士排印」活动记录，本体谱系的第一手线索",
+   "url": "https://fontsinuse.com/uses/17098/talking-about-swiss"
+  },
+  {
+   "name": "Emigre",
+   "desc": "卡内 origin 点名的数字时代接力者：Emigre 字体铸造厂与杂志官网，新浪潮排版的数字载体",
+   "url": "https://www.emigre.com/"
+  }
  ]
 };

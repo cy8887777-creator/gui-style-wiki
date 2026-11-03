@@ -26,7 +26,24 @@ window.DSW.card["alipay-superapp"]["cases"]={
   {
    "title": "人民日报：支付宝全面转型数字生活平台（2020）",
    "url": "http://society.people.com.cn/n1/2020/0316/c1008-31632775.html",
-   "type": "media"
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "支付宝 App",
+   "desc": "本风格来源。蓝白信任壳上的五段式首页：支付工具条→搜索→可编辑服务宫格→可插拔卡片流→底部五页签；八千个生活服务按「宫格+卡片+容器」的语法装进一个 App，蓝只给主操作。",
+   "url": "https://www.alipay.com/"
+  },
+  {
+   "name": "支付宝开放平台",
+   "desc": "小程序容器主权的宿主侧：三方小程序卡与自建服务卡同槽混排进首页卡片流，开放平台是「可插拔卡片流」范式的容器基础。",
+   "url": "https://open.alipay.com/"
+  },
+  {
+   "name": "Ant Design Mobile",
+   "desc": "蚂蚁官方移动端组件库：支付宝系 C 端移动视觉（蓝白信任色、圆角白卡、受控功能色）的工程实现，与支付宝壳同出蚂蚁设计体系。",
+   "url": "https://mobile.ant.design/"
   }
  ]
 };

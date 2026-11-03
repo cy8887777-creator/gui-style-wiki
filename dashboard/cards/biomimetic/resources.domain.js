@@ -11,12 +11,20 @@ window.DSW.card["biomimetic"]["resources"]={
   {
    "name": "Blobmixer WebGL 有机形态混合器",
    "url": "https://blobmixer.14islands.com/",
-   "type": "工具"
+   "type": "工具",
+   "note": "14islands 出品的 WebGL 有机形态混合器，实时生成呼吸感 blob"
   },
   {
-   "name": "CSS Blob Recipes 有机形状技法库",
-   "url": "https://techreport.ngo/frontend/css-blob-recipes/",
-   "type": "素材"
+   "name": "Blobmaker 有机 SVG 形状生成器",
+   "url": "https://www.blobmaker.app/",
+   "type": "工具",
+   "note": "在线随机生成有机 blob 形状并导出 SVG（Make organic SVG shapes for your next design）"
+  },
+  {
+   "name": "Fancy Border Radius 生成器",
+   "url": "https://9elements.github.io/fancy-border-radius/",
+   "type": "工具",
+   "note": "八值 border-radius 拼有机 blob 形状，纯 CSS 实现容器异形"
   }
  ]
 };

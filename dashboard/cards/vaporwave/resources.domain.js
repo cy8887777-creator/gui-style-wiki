@@ -19,6 +19,12 @@ window.DSW.card["vaporwave"]["resources"]={
    "url": "https://win98icons.alexmeub.com/",
    "type": "图标",
    "note": "Windows 98 时代图标库，PNG 免费下载"
+  },
+  {
+   "name": "Mallwave 模态窗（Colorosse）",
+   "url": "https://www.colorosse.com/zh-hans/assets/2d/ui/mallwave-modals",
+   "type": "素材",
+   "note": "15 个蒸汽波风格系统弹窗，SVG 与透明 PNG 1x/2x/4x，深色界面配梅子雾+晒褪金点缀"
   }
  ]
 };

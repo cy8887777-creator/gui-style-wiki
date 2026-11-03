@@ -36,14 +36,26 @@ window.DSW.card["inflated-3d"]["cases"]={
    "type": "article"
   },
   {
-   "title": "俏皮块状3D：充气感/磨砂材质/散射光的底层逻辑（nano-banana）",
-   "url": "https://www.nano-banana.cn/blog/nanobanana-playful-chunky-3d-aesthetic-design-guide/",
-   "type": "article"
-  },
-  {
    "title": "100款3D立体膨胀充气效果UI图标素材（Hoslin）",
    "url": "https://www.hoslin.cn/102615.html",
    "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Peter Tarka（伦敦 3D 艺术指导工作室）",
+   "desc": "本风格来源：2021-2023 充气 3D 排版潮的代表创作者——官网作品列表含 Spotify（2022 印刷与数字项目）、Apple、Google IO 等，其商业 3D 作品以软体充气感的胖圆场景著称，是卡内 lineage「softbody 渲染普及」所指的真实本体。实测可访问。",
+   "url": "https://petertarka.com/"
+  },
+  {
+   "name": "Abstract Inflatable Icon Designs（RLVNT Studios / Figma 社区）",
+   "desc": "设计社区真实项目：整套图标以「Inflatable（可充气）」命名，胖圆轮廓配高光泽质感与白色长高光，对应卡内 fp「橡胶高光泽/左上长条必需」。实测可访问。",
+   "url": "https://www.figma.com/community/file/1309519130253096758/12-demo-abstract-inflatable-icon-designs-the-rlvnt-studios"
+  },
+  {
+   "name": "3D微立体充气UI图标集（享设计）",
+   "desc": "中文设计社区真实作品页：3D 微立体 UI 图标集，鼓胀轮廓与柔光高光呈现充气质感，对应本卡「给图标打气」的图标应用面。实测可访问（页面为 GBK 编码，浏览器显示正常）。",
+   "url": "https://www.design006.com/detail-71131725526"
   }
  ]
 };

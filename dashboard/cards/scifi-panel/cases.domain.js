@@ -45,5 +45,22 @@ window.DSW.card["scifi-panel"]["cases"]={
    "url": "https://www.weibenh5.com/articledetails/5356",
    "type": "article"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "《异形》（Alien, 1979）",
+   "desc": "本风格来源：MU/TH/UR 6000 主机确立「单色 CRT = 飞船电脑」的银幕语法，琥珀/绿磷光单色屏是对当年真实矢量终端的直搬。",
+   "url": "https://www.rottentomatoes.com/m/alien"
+  },
+  {
+   "name": "《2001 太空漫游》（2001: A Space Odyssey, 1968）",
+   "desc": "HAL 9000 与《异形》共同确立单色 CRT 飞船电脑银幕语法的另一源头。",
+   "url": "https://www.rottentomatoes.com/m/2001_a_space_odyssey"
+  },
+  {
+   "name": "FUI Sci-Fi HUD 设计系统样张（Curio 风格库）",
+   "desc": "设计社区真实项目：本卡案例截图的出处样张，黑底青色线框、环形遥测与雷达网格的完整 FUI 系统。",
+   "url": "https://designbycurio.com/zh/fui-sci-fi-hud"
+  }
  ]
 };

@@ -26,9 +26,36 @@ window.DSW.card["swiss-modernism-2"]["cases"]={
  ],
  "references": [
   {
-   "title": "HAUS—NORD：Swiss Modernist Landing Page Kit（Figma 资源）",
-   "url": "https://www.figma.com/community/file/1646542017723148917/hausnord-swiss-modernist-landing-page-kit",
+   "title": "70年了，瑞士国际主义风格为什么依然不过时？（艺术与设计）",
+   "url": "https://artdesign.org.cn/article/view/id/101719",
+   "type": "article"
+  },
+  {
+   "title": "Vercel Design（官方设计规范）",
+   "url": "https://vercel.com/design",
    "type": "official"
+  },
+  {
+   "title": "Carbon Design System（IBM 设计系统）",
+   "url": "https://carbondesignsystem.com/",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Linear",
+   "desc": "本风格来源：卡内 summary 点名的开发者产品官网典型——12 栏网格骨架、超大标题、暗色高对比",
+   "url": "https://linear.app/"
+  },
+  {
+   "name": "Vercel",
+   "desc": "卡内点名的另一典型：黑白高对比、细规则线与数学间距的开发者基础设施官网",
+   "url": "https://vercel.com/"
+  },
+  {
+   "name": "basement.studio",
+   "desc": "设计工作室真实网站：瑞士网格加大字号无衬线排印的当代网页实践",
+   "url": "https://basement.studio/"
   }
  ]
 };

@@ -44,6 +44,38 @@ window.DSW.card["mac-platinum"]["cases"]={
    "title": "Mac视觉史vol.1：从Macintosh到Mac OS（优设）",
    "url": "https://www.uisdc.com/mac-visual-histroy-vol01",
    "type": "article"
+  },
+  {
+   "title": "Mac视觉史vol.2：90年代失败操作系统大赏（优设）",
+   "url": "https://www.uisdc.com/mac-visual-histroy-vol02",
+   "type": "article"
+  },
+  {
+   "title": "WinWorld：Mac OS 9.0 产品档案页",
+   "url": "https://winworldpc.com/product/mac-os-9/90",
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Apple Mac OS 8.0「Platinum」界面图档",
+   "desc": "本风格来源：System 7→Mac OS 9 的 Platinum 白金设计语言官方界面截图存档（GUIdebook）",
+   "url": "https://guidebookgallery.org/screenshots/macos80/"
+  },
+  {
+   "name": "Apple Mac OS 9.0 界面图档",
+   "desc": "白金时代成熟形态的最后一代经典 Mac OS：铂灰面板+条纹标题条+Chicago 的全套界面截图",
+   "url": "https://guidebookgallery.org/screenshots/macos90"
+  },
+  {
+   "name": "Infinite Mac",
+   "desc": "当代致敬项目：浏览器里实机运行 System 1→Mac OS 9.2 的经典 Mac，白金界面可逐件对拍",
+   "url": "https://infinitemac.org/"
+  },
+  {
+   "name": "PCE.js Classic Mac in the Browser",
+   "desc": "致敬项目：浏览器模拟 Mac Plus（System 7 时代），浮动窗口、菜单条与点阵字可交互体验",
+   "url": "https://jamesfriend.com.au/pce-js/"
   }
  ]
 };

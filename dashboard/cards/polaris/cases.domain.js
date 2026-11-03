@@ -46,5 +46,17 @@ window.DSW.card["polaris"]["cases"]={
    "url": "https://unpkg.com/@shopify/polaris-tokens@9.4.2/dist/esm/src/themes/base/motion.mjs",
    "type": "official"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Shopify Polaris 官网",
+   "desc": "本风格来源：墨绿主色、白卡 8px 圆角、组件规范与文案规范同级的电商后台设计系统",
+   "url": "https://polaris.shopify.com/"
+  },
+  {
+   "name": "Shopify/polaris 开源仓库",
+   "desc": "组件库开源实现本体（React 实现存档已由官方标记 deprecated，新后台转向 Web Components）",
+   "url": "https://github.com/Shopify/polaris"
+  }
  ]
 };

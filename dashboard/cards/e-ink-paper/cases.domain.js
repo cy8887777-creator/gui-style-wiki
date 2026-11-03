@@ -38,7 +38,7 @@ window.DSW.card["e-ink-paper"]["cases"]={
   {
    "title": "海信Hi Reader（百科条目）",
    "url": "https://baike.baidu.com/item/%E6%B5%B7%E4%BF%A1Hi%20Reader",
-   "type": "wiki"
+   "type": "article"
   },
   {
    "title": "inkflux：为墨水屏设计的极简阅读前端（开源项目）",
@@ -49,6 +49,28 @@ window.DSW.card["e-ink-paper"]["cases"]={
    "title": "E Ink 官方技术页：电子墨水原理与刷新 FAQ",
    "url": "https://www.eink.com/tech/detail/How_it_works",
    "type": "official"
+  },
+  {
+   "title": "ZDNET 评测：BOOX Go 10.3 Gen II 墨水平板实机界面",
+   "url": "https://www.zdnet.com/article/boox-go-10-3-gen-2-lumi-review/",
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "E Ink 电子墨水屏（技术本体）",
+   "desc": "本风格来源：反射式双稳态显示——靠环境光阅读、自身不发光、刷新要付时间与功耗代价，纸感软件美学的物理母体",
+   "url": "https://www.eink.com/tech/detail/How_it_works"
+  },
+  {
+   "name": "reMarkable 2 纸感平板（官方产品页）",
+   "desc": "'paper tablet'的当代标杆：米纸底+墨黑字+纸感 UI 的旗舰样本，墨水屏美学反哺软件的代表产品",
+   "url": "https://remarkable.com/products/remarkable-2"
+  },
+  {
+   "name": "BOOX Go 10.3 墨水平板（ZDNET 评测实拍）",
+   "desc": "安卓墨水屏上的阅读/批注现场：评测实拍可目验纸感界面、手写圈画批注与划词菜单",
+   "url": "https://www.zdnet.com/article/boox-go-10-3-gen-2-lumi-review/"
   }
  ]
 };

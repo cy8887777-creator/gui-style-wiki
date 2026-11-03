@@ -28,7 +28,7 @@ window.DSW.card["palace-style"]["cases"]={
   },
   {
    "title": "技术可供性视角下的故宫博物院数字文物库3D交互设计——以数字多宝阁为例（CNKI）",
-   "url": "https://wenyi.cnki.net/detail?sysid=20&filename=DFSC202606039&tablename=CJFVLAST&resid=1",
+   "url": "https://wap.cnki.net/touch/web/Journal/Article/DFSC202606039.html",
    "type": "article"
   },
   {
@@ -50,6 +50,28 @@ window.DSW.card["palace-style"]["cases"]={
    "title": "故宫青少版·紫禁城建筑的秘密（琉璃、彩画、对称等官方科普栏目）",
    "url": "https://young.dpm.org.cn/category/180",
    "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "故宫博物院数字文物库",
+   "desc": "宫廷文物高清影像官方数据库——宫墙红、琉璃金、官式纹样的取材母题库",
+   "url": "https://digicol.dpm.org.cn"
+  },
+  {
+   "name": "数字多宝阁（故宫博物院）",
+   "desc": "宫廷文物 3D 高清数字化展示——鎏金、漆色等材质细节的官方参照",
+   "url": "https://www.dpm.org.cn/shuziduobaoge.html"
+  },
+  {
+   "name": "故宫名画记",
+   "desc": "故宫官方高清古画库——宫廷绘画的红金配色与祥瑞纹样参考",
+   "url": "https://minghuaji.dpm.org.cn"
+  },
+  {
+   "name": "全景故宫",
+   "desc": "紫禁城全景虚拟游览——中轴对称空间秩序的官方数字呈现",
+   "url": "https://pano.dpm.org.cn/"
   }
  ]
 };

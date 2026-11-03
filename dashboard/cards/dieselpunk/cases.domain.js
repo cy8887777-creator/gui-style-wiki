@@ -40,5 +40,22 @@ window.DSW.card["dieselpunk"]["cases"]={
    "url": "https://designbycurio.com/zh/dieselpunk-1940-retrofuture",
    "type": "design-media"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "《生化奇兵》BioShock",
+   "desc": "本风格来源：Art Deco 极乐城把战间期重工业想象做成水下乌托邦——柴油朋克在游戏界的头号文化坐标（出处=Steam 商店页）",
+   "url": "https://store.steampowered.com/app/7670/BioShock/"
+  },
+  {
+   "name": "《德军总部：新秩序》Wolfenstein: The New Order",
+   "desc": "Steam 商店页：1960 年代「轴心国获胜」世界观下的铆钉钢板+黄铜机械美学，柴油朋克战争想象的代表作品",
+   "url": "https://store.steampowered.com/app/201810/Wolfenstein_The_New_Order/"
+  },
+  {
+   "name": "《钢铁收割》Iron Harvest",
+   "desc": "Steam 商店页：1920 年代架空欧洲的柴油机甲战争世界，重工业机械母题与油污做旧质感的当代演绎",
+   "url": "https://store.steampowered.com/app/826630/Iron_Harvest/"
+  }
  ]
 };

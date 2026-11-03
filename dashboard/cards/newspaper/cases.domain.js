@@ -39,6 +39,28 @@ window.DSW.card["newspaper"]["cases"]={
    "title": "Colorlib：30 个报纸风新闻网站设计实例",
    "url": "https://colorlib.com/wp/newspaper-website-design/",
    "type": "design-media"
+  },
+  {
+   "title": "SND 年度新闻设计大赛（Best of Design Competitions）",
+   "url": "https://snd.org/best-of-design-competitions/",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "人民日报数字报头版（人民网）",
+   "desc": "本风格来源：数字报刊逐日还原报纸头版——栏式密排、粗黑报头、眉线日期刊号与字级层级，三百年报纸版式惯例的活体样本",
+   "url": "http://paper.people.com.cn/rmrb/html/2024-10/01/nbs.D110000renmrb_01.htm"
+  },
+  {
+   "name": "中国日报 Global 电子报",
+   "desc": "英文大报电子报：报头、栏线、多栏正文与图注的印刷版面在网页端完整延续，报纸版式数字化转译的真实案例",
+   "url": "http://epaper.chinadaily.com.cn/global"
+  },
+  {
+   "name": "SND 年度新闻设计大赛作品库（Entries）",
+   "desc": "新闻设计协会（SND）Best of Design Competitions 参赛作品档案：全球报纸头版与数字版式的专业社区真实作品",
+   "url": "https://snd.org/best-of-design-competitions/entries/"
   }
  ]
 };

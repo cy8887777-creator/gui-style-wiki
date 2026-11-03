@@ -41,5 +41,27 @@ window.DSW.card["notion-style"]["cases"]={
    "url": "https://www.notion.com/",
    "type": "official"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Notion",
+   "desc": "本风格来源：块编辑器「一张白纸+积木块」范式的定义者——暖黑 #37352F、纸白底、点睛蓝与随手 emoji 的官方本体",
+   "url": "https://www.notion.com/"
+  },
+  {
+   "name": "AFFiNE",
+   "desc": "开源知识库与白板工具：沿用 Notion 式块编辑、弱容器与黑白灰界面，卡内 origin 所指跟随者中的当代实例",
+   "url": "https://affine.pro/"
+  },
+  {
+   "name": "Next.js Notion Starter Kit 演示站",
+   "desc": "社区真实项目（GitHub 7k+ 星）：把 Notion 页面按 Notion 观感渲染成独立网站，文档即界面的开源实现",
+   "url": "https://nextjs-notion-starter-kit.transitivebullsh.it/"
+  },
+  {
+   "name": "飞书文档",
+   "desc": "字节跳动协作套件文档模块：单栏块流、缩进层级与轻容器界面，中文协作工具对 Notion 文档审美的跟随",
+   "url": "https://www.feishu.cn/product/docs"
+  }
  ]
 };

@@ -33,12 +33,34 @@ window.DSW.card["web-brutalism"]["cases"]={
   {
    "title": "Brutalist Websites——粗野主义网站画廊（本卡案例出处）",
    "url": "https://brutalistwebsites.com",
-   "type": "article"
+   "type": "design-media"
   },
   {
    "title": "Web Design Museum——90 年代网页博物馆",
    "url": "https://www.webdesignmuseum.org",
+   "type": "design-media"
+  },
+  {
+   "title": "Brutalism and Antidesign（NN/g：raw/unadorned 的定义原文）",
+   "url": "https://www.nngroup.com/articles/brutalism-antidesign/",
    "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Drudge Report",
+   "desc": "本风格来源：NN/g 点名的裸 HTML 原型——默认 Times、蓝链接、表格排新闻，三十年如一日不装修",
+   "url": "https://drudgereport.com"
+  },
+  {
+   "name": "Take a Walk on the Wild Side（Rietveld 学院项目页）",
+   "desc": "设计社区真实项目：荷兰 Rietveld 学院 Studium Generale 活动站——裸露 HTML 与默认样式的学院级粗野主义实例（Brutalist Websites 收录，本卡案例图同款）",
+   "url": "https://takeawalkonthewildside.rietveldacademie.nl"
+  },
+  {
+   "name": "Brutalist Websites 画廊",
+   "desc": "2014 年前后的粗野主义网站注册处：上千个站点把'网页的裸体'正名成风格运动——本卡案例出处",
+   "url": "http://brutalistwebsites.com"
   }
  ]
 };

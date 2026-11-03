@@ -32,7 +32,7 @@ window.DSW.card["figma-style"]["cases"]={
    "type": "official"
   },
   {
-   "title": "Figma是干什么用的？Figma使用教程（墨刀）",
+   "title": "Figma是什么软件？核心功能与适用场景（墨刀）",
    "url": "https://modao.cc/ad/blog/figma-features.html",
    "type": "article"
   },
@@ -43,13 +43,35 @@ window.DSW.card["figma-style"]["cases"]={
   },
   {
    "title": "figma-plugin-ds 源码 CSS：Figma UI 令牌社区镜像",
-   "url": "https://raw.githubusercontent.com/thomas-lowry/figma-plugin-ds/master/dist/figma-plugin-ds.css",
+   "url": "https://github.com/thomas-lowry/figma-plugin-ds/blob/master/dist/figma-plugin-ds.css",
    "type": "article"
   },
   {
    "title": "devicon 图标库：Figma 五色 logo 源文件",
-   "url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/figma/figma-original.svg",
+   "url": "https://github.com/devicons/devicon/blob/master/icons/figma/figma-original.svg",
    "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Figma 官网与编辑器工作台",
+   "desc": "本风格来源：Figma 2016 年起的产品 UI——暗灰画布、三栏工作台、亮色选框四角锚点与五色几何品牌（boolean 运算叙事），本卡全部视觉语汇的本体。",
+   "url": "https://www.figma.com/"
+  },
+  {
+   "name": "FigJam 协作白板",
+   "desc": "Figma 系白板产品：无限画布、多彩协作光标与名字标签，把「画布思维+协作光标」语汇推广到白板场景。",
+   "url": "https://www.figma.com/figjam/"
+  },
+  {
+   "name": "Penpot 开源设计平台",
+   "desc": "开源界对 Figma 的同构回答：三栏工作台、无限缩放画布、协作光标与布尔运算语汇一脉相承，设计工具审美的开源镜像。",
+   "url": "https://penpot.app/"
+  },
+  {
+   "name": "tldraw 无限画布白板",
+   "desc": "协作白板与画布工具 SDK 的产品站：无限画布、实时协作光标与命名标签，本卡「协作白板/节点画布工具」应用面的真实对应物。",
+   "url": "https://www.tldraw.com/"
   }
  ]
 };

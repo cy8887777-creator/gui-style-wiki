@@ -35,6 +35,28 @@ window.DSW.card["storybook"]["cases"]={
    "title": "水彩术语表：backrun/bloom、wet-in-wet、wet-on-dry 等技法词义",
    "url": "https://sketchingnow.com/watercolour-glossary/",
    "type": "article"
+  },
+  {
+   "title": "The Maurice Sendak Foundation（莫里斯·森达克基金会官网）",
+   "url": "https://www.sendakfoundation.org/",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Maurice Sendak 手绘绘本传统（《野兽国》）",
+   "desc": "本风格来源：Sendak 确立的手绘线描加水彩上色的绘本叙事传统，基金会官网是该谱系的官方档案与作品出处",
+   "url": "https://www.sendakfoundation.org/"
+  },
+  {
+   "name": "Khan Academy Kids",
+   "desc": "卡内 origin 点名的「儿童应用插画化」代表：2-8 岁学习应用的绘本化界面，圆润稚拙形象加暖色水彩插画（官方页面）",
+   "url": "https://www.khanacademy.org/kids"
+  },
+  {
+   "name": "AI 童话编剧与绘本生成器（GitCode 开源项目）",
+   "desc": "卡内 case_images 出处的真实项目：米纸底加手绘水彩界面的绘本生成器前端完整实现",
+   "url": "https://gitcode.csdn.net/6a30032810ee7a33f27d8e11.html"
   }
  ]
 };

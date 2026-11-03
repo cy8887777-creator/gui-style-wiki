@@ -27,5 +27,27 @@ window.DSW.card["hyperos"]["cases"]={
    "url": "https://hyperos.mi.com/font/zh/about/",
    "type": "official"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Xiaomi HyperOS（小米澎湃OS）官网",
+   "desc": "本风格来源：生命感美学、柔光玻璃、一气呵成等官方叙事的出处，现行 HyperOS 4",
+   "url": "https://hyperos.mi.com/"
+  },
+  {
+   "name": "MiSans 系统字体",
+   "desc": "小米自研可变中文字体（10 字重、免费商用），HyperOS 唯一字体资产",
+   "url": "https://hyperos.mi.com/font/zh/about/"
+  },
+  {
+   "name": "小米汽车 SU7（澎湃座舱）",
+   "desc": "人车家全生态的车端载体：SU7 座舱运行小米澎湃OS，跨端同一套界面语言",
+   "url": "https://www.xiaomiev.com/su7"
+  },
+  {
+   "name": "Xiaomi HyperConnect 跨端智联",
+   "desc": "人车家全生态的互联框架官方页：设备动态实时组网、融合设备中心",
+   "url": "https://hyperos.mi.com/continuity"
+  }
  ]
 };

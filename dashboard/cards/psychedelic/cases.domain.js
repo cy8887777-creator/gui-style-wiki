@@ -45,5 +45,17 @@ window.DSW.card["psychedelic"]["cases"]={
    "url": "https://www.sfmoma.org/artist/Wes_Wilson/",
    "type": "official"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "披头士《Yellow Submarine》",
+   "desc": "1968 迷幻动画长片：Heinz Edelmann 的融字、荧光互补色与万花筒构图——Fillmore 海报语言的主流化峰值（乐队官方页）——本风格来源",
+   "url": "https://www.thebeatles.com/yellow-submarine"
+  },
+  {
+   "name": "The Fillmore（旧金山）官网",
+   "desc": "Wes Wilson/Victor Moscoso 1966-69 舞厅海报运动的发生地场馆，运动与海报系列以其命名",
+   "url": "https://www.thefillmore.com/"
+  }
  ]
 };

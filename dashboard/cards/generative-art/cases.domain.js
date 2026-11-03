@@ -54,6 +54,33 @@ window.DSW.card["generative-art"]["cases"]={
    "title": "Art Blocks 官方文档：链上确定性生成",
    "url": "https://docs.artblocks.io/",
    "type": "official"
+  },
+  {
+   "title": "p5.js 官方示例库",
+   "url": "https://p5js.org/examples/",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Processing",
+   "desc": "本风格来源：卡 origin 载明的开源创意编程语言（2001，Casey Reas/Ben Fry）——『艺术家写规则，系统长出结果』的工具本体",
+   "url": "https://processing.org"
+  },
+  {
+   "name": "Art Blocks",
+   "desc": "链上生成艺术平台（2021）：藏家 mint 时按 seed 确定性生成唯一作品——卡 origin 记载的市场引爆点",
+   "url": "https://www.artblocks.io"
+  },
+  {
+   "name": "Tyler Hobbs — Fidenza",
+   "desc": "卡内 references 作者的现象级生成系列：算法流场笔触与按版编号发售的代表本体",
+   "url": "https://www.tylerxhobbs.com/works/fidenza"
+  },
+  {
+   "name": "Refik Anadol",
+   "desc": "卡 heat_why 点名的破圈艺术家：数据雕塑与 AI 数据画——生成艺术进入品牌动态资产与发布会视觉的代表",
+   "url": "https://refikanadol.com"
   }
  ]
 };

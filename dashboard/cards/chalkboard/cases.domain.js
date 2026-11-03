@@ -1,4 +1,4 @@
-/* 域真源：chalkboard / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
+/* 域真源：chalkboard / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量 */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["chalkboard"]=window.DSW.card["chalkboard"]||{};
 window.DSW.card["chalkboard"]["cases"]={
  "case_images": [
@@ -28,13 +28,25 @@ window.DSW.card["chalkboard"]["cases"]={
   },
   {
    "title": "Google Fonts 官方仓库：Caveat 手写体元数据",
-   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/METADATA.pb",
+   "url": "https://github.com/google/fonts/blob/main/ofl/caveat/METADATA.pb",
    "type": "official"
   },
   {
    "title": "Google Fonts 官方仓库：站酷快乐体元数据",
-   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/METADATA.pb",
+   "url": "https://github.com/google/fonts/blob/main/ofl/zcoolkuaile/METADATA.pb",
    "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Tanamachi Studio 黑板粉笔字工作室",
+   "desc": "本风格来源：以真实黑板手写粉笔字立身的字设工作室——黑板招牌、菜单板字迹的当代代表实践",
+   "url": "https://tanamachistudio.com/"
+  },
+  {
+   "name": "Dinehere 黑板菜单板模板",
+   "desc": "真实餐厅黑板菜单的数字化：深板底+粉笔手写+虚线点点线对齐价格的菜单板模板页",
+   "url": "https://dinehere.ai/uk/free-tools/menu-generator/templates/style/menu-board/chalkboard"
   }
  ]
 };

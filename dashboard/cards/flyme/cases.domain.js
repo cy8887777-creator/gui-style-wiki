@@ -20,16 +20,43 @@ window.DSW.card["flyme"]["cases"]={
    "txt": "MagicOS 主打信任环与平台级 AI、稳重商务；Flyme 的跨端签名是'无界+车机'，情感化与潮流化（PANDAER）路线完全不同"
   }
  ],
+ "real_cases": [
+  {
+   "name": "Flyme OS（魅族官方系统官网）",
+   "desc": "魅族自研手机系统官方站：2009 年 WinCE 起步、2012 年更名 Flyme，现任设计语言 Alive Design 主张「给功能、视效、交互赋予生命感，优先从自然中提取颜色」——本风格来源。",
+   "url": "https://www.flyme.com/"
+  },
+  {
+   "name": "Flyme Auto 官网",
+   "desc": "魅族车机系统官方站（现版 Flyme Auto 2「智美新生·AI 无界」）：Smart Bar、小窗与大屏空间语言延续到领克车机，构成无界生态。",
+   "url": "https://www.flymeauto.com/"
+  },
+  {
+   "name": "魅族官网商城",
+   "desc": "Flyme 的硬件载体：魅族品牌手机与 PANDAER 周边的官方商城，新品页即 Flyme 界面语言的发布窗口。",
+   "url": "https://www.meizu.com/"
+  },
+  {
+   "name": "PANDAER（魅族潮玩子品牌）",
+   "desc": "魅族潮玩子品牌官方页：由设计师团队主理的「摩登东方表达」，卡内 PANDAER 指纹的本体。",
+   "url": "https://www.meizu.com/pandaer"
+  }
+ ],
  "references": [
   {
    "title": "IT之家：魅族 Flyme 10 正式发布（Alive Design）",
    "url": "https://www.ithome.com/0/683/465.htm",
-   "type": "media"
+   "type": "article"
   },
   {
    "title": "网易×IT之家：FlymeAuto Alive Design 讲解",
    "url": "https://www.163.com/dy/article/HLSTRHGM0511B8LM.html",
-   "type": "media"
+   "type": "article"
+  },
+  {
+   "title": "PConline：Flyme 九周年官方历代设计回顾",
+   "url": "https://news.pconline.com.cn/1429/14296966.html",
+   "type": "article"
   }
  ]
 };

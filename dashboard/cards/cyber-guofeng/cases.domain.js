@@ -1,6 +1,23 @@
 /* 域真源：cyber-guofeng / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["cyber-guofeng"]=window.DSW.card["cyber-guofeng"]||{};
 window.DSW.card["cyber-guofeng"]["cases"]={
+ "real_cases": [
+  {
+   "name": "《黑神话：悟空》官网（游戏科学）",
+   "desc": "本风格来源：东方符号×高科材质的全球爆款（本卡 origin 点名 2024），玄夜青底与鎏金光效的标志性参照。",
+   "url": "https://www.heishenhua.com/"
+  },
+  {
+   "name": "《原神》官网（HoYoverse）",
+   "desc": "璃月地区自 2020 年把东方建筑与电子渲染结合带向全球（本卡 origin 记原神璃月），国风幻想的游戏规模样板。",
+   "url": "https://genshin.hoyoverse.com/"
+  },
+  {
+   "name": "StyleKit Cyber Chinese 风格规则页",
+   "desc": "设计社区真实风格项目：把「暗底霓虹×传统纹样」写成可执行规则（Cyber Chinese v1.0.0），与本卡 references 同源。",
+   "url": "https://www.stylekit.top/zh/styles/cyber-chinese"
+  }
+ ],
  "case_images": [
   {
    "img": "https://www.stylekit.top/styles/cyber-chinese/opengraph-image?v=brand-v3",
@@ -38,7 +55,12 @@ window.DSW.card["cyber-guofeng"]["cases"]={
   {
    "title": "铉枢风格库 XuanShu UI Gallery：赛博国风控制面板主题（GitHub）",
    "url": "https://github.com/tsingxuanhan/xuanshu-ui-gallery",
-   "type": "article"
+   "type": "design-media"
+  },
+  {
+   "title": "《黑神话：悟空》官方网站（游戏科学）",
+   "url": "https://www.heishenhua.com/",
+   "type": "official"
   }
  ]
 };

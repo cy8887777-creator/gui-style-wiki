@@ -5,7 +5,8 @@ window.DSW.card["blueprint"]["resources"]={
   {
    "name": "Routed Gothic 蓝图工程字体",
    "url": "https://github.com/dse/routed-gothic",
-   "type": "字体"
+   "type": "字体",
+   "note": "开源 vintage drafting/avionics 风格字体，等宽感工程字面适配全大写标注"
   },
   {
    "name": "Blueprint Design System（Figma 社区）",

@@ -19,5 +19,22 @@ window.DSW.card["douyin"]["cases"]={
    "url": "https://pub.dev/packages/flutter_brand_palettes",
    "type": "official"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "抖音 App（iOS 官方应用商店页）",
+   "desc": "本风格来源：9:16 全屏单列沉浸竖滑流的定义者——官方截屏可目验'顶带频道/右轨互动/底带信息'三带骨架、红唯一行动色与万计数",
+   "url": "https://apps.apple.com/cn/app/id1142110895"
+  },
+  {
+   "name": "抖音直播（官方网页版）",
+   "desc": "沉浸骨架的直播变体官方现场：房条+关注胶囊+弹幕流+圆形功能钮，与主 feed 共享三带语法",
+   "url": "https://live.douyin.com/"
+  },
+  {
+   "name": "抖音官方下载页（全端入口）",
+   "desc": "官方对'抖音=竖屏视频 App'身份的多端入口自述页——品牌官网层级的官方呈现",
+   "url": "https://www.douyin.com/downloadpage/app"
+  }
  ]
 };

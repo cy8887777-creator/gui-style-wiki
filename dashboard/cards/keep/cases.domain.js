@@ -9,14 +9,41 @@ window.DSW.card["keep"]["cases"]={
    "type": "official"
   },
   {
-   "title": "站酷专访：Keep 设计体验与研究中心负责人李琰（主色调官方定名）",
-   "url": "https://www.sohu.com/a/362581055_495681",
-   "type": "访谈"
+   "title": "Keep 官方新闻动态（KS 智能健身/智慧跑道/硬件发布）",
+   "url": "https://gotokeep.com/news",
+   "type": "official"
   },
   {
-   "title": "少数派：Keep 9.0 改版长评（2026）",
+   "title": "Keep 关于我们（使命愿景与「自律给我自由」企业文化）",
+   "url": "https://gotokeep.com/about",
+   "type": "official"
+  },
+  {
+   "title": "站酷专访：Keep 设计体验与研究中心负责人李琰（主色调官方定名，搜狐转载）",
+   "url": "https://www.sohu.com/a/362581055_495681",
+   "type": "article"
+  },
+  {
+   "title": "少数派：Keep 9.0 改版长评（2026，网易转载）",
    "url": "https://www.163.com/dy/article/KRHK0D9A05119NPR.html",
-   "type": "媒体"
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Keep 官网",
+   "desc": "Keep 官方站：「自律给我自由」口号、真人教练课程卡与荧光绿主按钮的标准语言——本风格来源。",
+   "url": "https://gotokeep.com/"
+  },
+  {
+   "name": "Keep 消费品官方页（实体奖牌/周边）",
+   "desc": "Keep 消费品官方页面：锌合金镂空奖牌与渐变光泽的首饰化实体——「金只属奖牌域」规则的官方出处。",
+   "url": "https://gotokeep.com/goods"
+  },
+  {
+   "name": "Keep 应用宝官方下载页",
+   "desc": "腾讯应用宝 Keep 产品页：2 亿用户的官方分发面，商店文案与截图里的真人教练课程卡、荧光绿主按钮。",
+   "url": "https://sj.qq.com/appdetail/com.gotokeep.keep"
   }
  ]
 };

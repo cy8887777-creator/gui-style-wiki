@@ -1,6 +1,18 @@
 /* 域真源：retro-state / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["retro-state"]=window.DSW.card["retro-state"]||{};
 window.DSW.card["retro-state"]["cases"]={
+ "real_cases": [
+  {
+   "name": "大白兔奶糖糖纸（国营时期定稿包装，1959 年国庆十周年献礼）",
+   "desc": "本风格来源（本体侧）：糖企收归国有后改白兔图案、1959 年作为国庆献礼定稿的红蓝白三色糖纸——prompt_notes 唯一核实过的国营包装本体，光明网转载专文拆解其「平面设计的神来之笔」（页面实测 200）。",
+   "url": "https://www.cz001.com.cn/article/389480"
+  },
+  {
+   "name": "贵州茅台「五星牌」商标（1954 年金轮牌沿用至今）",
+   "desc": "历史真品：五星居中、麦穗环抱、齿轮托举的商标自 1954 年金轮牌而来，官方七十周年复刻再版——卡内母题「齿轮麦穗红星」的实体商标证据（搜狐专文实测 200，标题吻合）。",
+   "url": "https://www.sohu.com/a/921652520_121873450"
+  }
+ ],
  "case_images": [
   {
    "img": "http://dingyue.ws.126.net/2026/0807/f35f417cj00tjdhdj00lcd000fn00jzm.jpg",

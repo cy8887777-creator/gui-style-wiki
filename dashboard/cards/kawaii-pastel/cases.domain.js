@@ -39,6 +39,33 @@ window.DSW.card["kawaii-pastel"]["cases"]={
    "title": "Tofugu 可爱学专题：Lorenz 婴儿图式与 kawaii 美学",
    "url": "https://www.tofugu.com/japan/kawaii/",
    "type": "design-media"
+  },
+  {
+   "title": "《Cuties in Japan》原文 PDF（Sharon Kinsella, 1995）",
+   "url": "https://www.kinsellaresearch.com/articles/Cuties%20in%20Japan.pdf",
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Sanrio 三丽鸥官网（Hello Kitty & Friends）",
+   "desc": "三丽鸥美国官网，1974 年 Hello Kitty 起始的「かわいい」工业化源头：圆脸点眼、微笑弧与腮红的官方集散地——本风格来源。",
+   "url": "https://www.sanrio.com/"
+  },
+  {
+   "name": "Sanrio Characters 官方角色库",
+   "desc": "三丽鸥日本官网角色档案：玉桂狗、美乐蒂、布丁狗全系角色的圆滚滚造型图鉴，婴儿图式美学的官方数据库。",
+   "url": "https://www.sanrio.co.jp/characters/"
+  },
+  {
+   "name": "LINE FRIENDS 官网",
+   "desc": "LINE Friends 官方品牌站：2011 年从 LINE 表情包起家（布朗熊/可妮兔/莎莉），把 kawaii 卖成全球消费品与线下门店的输出样本。",
+   "url": "https://www.linefriends.com/"
+  },
+  {
+   "name": "San-X 官方门户",
+   "desc": "San-X 官方站：角落生物、轻松熊等治愈系角色的公司门户，低饱和马卡龙配色的日系萌系文具工业另一源头。",
+   "url": "https://www.san-x.co.jp/"
   }
  ]
 };

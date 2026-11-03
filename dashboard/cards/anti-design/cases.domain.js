@@ -39,6 +39,23 @@ window.DSW.card["anti-design"]["cases"]={
    "title": "Anti-design for designers fed up with perfection（Wix Studio 专栏）",
    "url": "https://www.wix.com/studio/blog/category/development/anti-design",
    "type": "article"
+  },
+  {
+   "title": "Websites on Display——收录 BRO/222 的反常规网页画廊",
+   "url": "https://ondisplay.website/",
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "BRO/222 工作室官网",
+   "desc": "本风格来源（本卡图例锚点）。设计社区画廊 Websites on Display 收录的失序样本：打破网格、元素错位叠压、噪点胶带质感——反设计「什么都歪」的直接实物。",
+   "url": "https://ondisplay.website/site/bro-222"
+  },
+  {
+   "name": "PaneFlow「Agency Pitch · Brutalist Crimson」模板",
+   "desc": "反设计取向的演示模板：巨大信号红标题与裸露栅格冲突碰撞，错位与撞色带构图意图，模板生态里罕见的反设计成品。",
+   "url": "https://paneflow.com/templates/agency-pitch-brutalist-crimson"
   }
  ]
 };

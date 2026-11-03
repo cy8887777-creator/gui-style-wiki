@@ -9,10 +9,10 @@ window.DSW.card["duozhuayu"]["resources"]={
    "note": "业主 brief 原话与'精品超市'定位——界面同构的证据源"
   },
   {
-   "name": "欧赛斯：多抓鱼世界观语言系统",
-   "url": "https://www.digitaling.com/",
-   "type": "品牌",
-   "note": "书=鱼/鲜鱼榜/薅鱼鳞/渔编/猫爪的完整谱系"
+   "name": "OFFHAND PRACTICE 事务所主页（gooood）",
+   "url": "https://www.gooood.cn/company/offhand-practice",
+   "type": "设计事务所",
+   "note": "多抓鱼安福路门店设计方——'轻松、手工感、干净明亮、不过度设计'空间语法的出处"
   }
  ]
 };

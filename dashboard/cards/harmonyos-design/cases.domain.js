@@ -26,6 +26,33 @@ window.DSW.card["harmonyos-design"]["cases"]={
    "title": "HarmonyOS 设计中心",
    "url": "https://developer.huawei.com/consumer/cn/design/",
    "type": "official"
+  },
+  {
+   "title": "HarmonyOS 动效设计：引力动效体系概述",
+   "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/design-animation-overview-0000001750985338",
+   "type": "official"
+  },
+  {
+   "title": "HarmonyOS 视觉风格：文本排版",
+   "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "HarmonyOS Design 官方设计体系",
+   "desc": "本风格来源：宇宙蓝×雪域灰、四级透明度文本、沉浸光感与服务卡片这套多端设计语言的唯一官方出处",
+   "url": "https://developer.huawei.com/consumer/cn/design/"
+  },
+  {
+   "name": "HarmonyOS 消费者官网",
+   "desc": "官方产品门户：服务卡片、实况窗等系统特性与宇宙蓝多端界面的真机展示",
+   "url": "https://consumer.huawei.com/cn/harmonyos/"
+  },
+  {
+   "name": "HUAWEI Mate 70 系列",
+   "desc": "出厂搭载原生鸿蒙 HarmonyOS NEXT 的旗舰真机，本风格语言在量产硬件上的落地",
+   "url": "https://consumer.huawei.com/cn/phones/mate70/"
   }
  ]
 };

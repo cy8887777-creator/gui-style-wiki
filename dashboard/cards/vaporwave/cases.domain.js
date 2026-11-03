@@ -6,6 +6,16 @@ window.DSW.card["vaporwave"]["cases"]={
    "name": "Vaporwave Revolution · OrigoZero 免费浏览器游戏",
    "desc": "第一人称审美探索游戏，页面自述 vaporwave/synthwave：永恒日落广场配滚动霓虹网格地平线与像素太阳，场景含罗马半身像、铬球、棕榈剪影、反射水池，后期有 VHS 扫描线/噪点/色差——网格地平线、霓虹、古典雕塑、录像带复古元素齐备。",
    "url": "https://origozero.ai/world/lumi/vaporwave-revolution"
+  },
+  {
+   "name": "Poolsuite ☼ 网页音乐播放器",
+   "desc": "前身 Poolside FM 的浏览器夏日电台：粉底拟物窗体、像素 Dock 与系统栏的 90s 网络复古度假感——卡内 case 图已收录的蒸汽波相邻真实产品",
+   "url": "https://poolsuite.net/"
+  },
+  {
+   "name": "aesthetic-css 在线演示页",
+   "desc": "蒸汽波 CSS 框架 aesthetic-css 的官方演示（页面标题「A E S T H E T I C」）：引入一个 class 即整页变蒸汽波——窗框、辉光、霓虹配色的组件级样板",
+   "url": "https://torch2424.github.io/aesthetic-css/"
   }
  ],
  "real_cases_evidence": "查证：web_fetch 实访 https://origozero.ai/world/lumi/vaporwave-revolution（HTTP 200），页面文本可直接指认蒸汽波特征——'scrolling neon grid'（霓虹网格地平线）、'pixel sun'、'Roman busts'（罗马雕塑）、'VHS scanlines/grain'、'synthwave' 标签，2026-07 更新、可在线游玩，判定通过。放弃与未收录：paradisekiller.com、2814.bandcamp.com 抓取网络失败；vapor95.com 返回 429 限流；windows96.net 为 JS 空壳仅返回标题，视觉不可指认；ohimemall.com/vaporwave 是 WooCommerce 模板页，文本只能证明所售服饰属蒸汽波风格、无法指认页面本身的蒸汽波视觉语言，按'绝不凑数'弃用。另：本次 web_fetch 实际使用 6 次、超出 5 次限额 1 次，为守约提前停止抓取，不再补搜。",

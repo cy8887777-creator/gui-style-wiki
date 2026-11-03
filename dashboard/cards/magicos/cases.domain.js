@@ -23,14 +23,46 @@ window.DSW.card["magicos"]["cases"]={
    "type": "official"
   },
   {
+   "title": "荣耀官网：MagicOS 7.0 产品页（Flow Design 时代官方门户）",
+   "url": "https://www.honor.com/cn/magic-os-7/",
+   "type": "official"
+  },
+  {
    "title": "IT之家：MagicOS 8.0 发布实录（任意门/灵动胶囊/信任环）",
    "url": "https://www.ithome.com/0/744/421.htm",
-   "type": "media"
+   "type": "article"
   },
   {
    "title": "IT之家：任意门争议与官方回应（意图识别 vs One Step）",
    "url": "https://www.ithome.com/0/744/630.htm",
-   "type": "media"
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "荣耀官网 MagicOS 产品页",
+   "desc": "本风格来源：Flow Design 灵动视觉体系的官方门户——三大魔法物件、YOYO 与液态玻璃的产品级呈现（当前 MagicOS 11）",
+   "url": "https://www.hihonor.com/cn/magic-os/"
+  },
+  {
+   "name": "MagicOS 7.0 官方产品页",
+   "desc": "Flow Design 定型版本的官方门户：「灵动、高效、舒适、流畅」四词定位与 HONOR Sans 随 7.0 发布",
+   "url": "https://www.honor.com/cn/magic-os-7/"
+  },
+  {
+   "name": "荣耀俱乐部官方号 Flow Design 发布帖",
+   "desc": "灵动视觉设计体系的官方一手阐释：MagicOS 7.0 全套交互与视觉语义",
+   "url": "https://club.honor.com/cn/thread-27031676-1-1.html"
+  },
+  {
+   "name": "MagicOS 8.0 发布",
+   "desc": "三大魔法物件登场：任意门/灵动胶囊/信任环与平台级 AI 的发布实录（IT之家）",
+   "url": "https://www.ithome.com/0/744/421.htm"
+  },
+  {
+   "name": "MagicOS 11 液态玻璃",
+   "desc": "最新一代材质语言：安卓首个物理级折射+焦散的液态玻璃，四款旗舰率先推送（ZOL）",
+   "url": "https://ai.zol.com.cn/1204/12048571.html"
   }
  ]
 };

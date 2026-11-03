@@ -39,6 +39,23 @@ window.DSW.card["glitch-art"]["cases"]={
    "title": "什么是 VHS Glitch Tape？设计风格指南与案例（Curio）",
    "url": "https://designbycurio.com/zh/learn/vhs-glitch-tape-1985",
    "type": "design-media"
+  },
+  {
+   "title": "Curio 设计风格库（AI 风格指南索引）",
+   "url": "https://designbycurio.com/zh/",
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Kanye West《Welcome to Heartbreak》MV（2008，Nabil 执导）",
+   "desc": "本风格来源：datamosh 与 RGB 分离首次主流化的音乐录影带——卡内 Curio 案例页点名之作，出处即该风格指南",
+   "url": "https://designbycurio.com/zh/learn/glitch-datamosh"
+  },
+  {
+   "name": "Cory Arcangel《Super Mario Clouds》（2002）",
+   "desc": "改装卡带抹去一切只留云朵：Curio 文章记载的故障美学早期节点——破坏受控、画面干净，作者站作品页可查",
+   "url": "https://www.coryarcangel.com/things-i-made/2002-001-super-mario-clouds"
   }
  ]
 };

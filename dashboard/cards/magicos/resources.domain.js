@@ -19,6 +19,12 @@ window.DSW.card["magicos"]["resources"]={
    "url": "https://ai.zol.com.cn/1204/12048571.html",
    "type": "媒体",
    "note": "物理级折射+焦散建模、折射强度百分比无级调控"
+  },
+  {
+   "name": "荣耀官网 MagicOS 产品页",
+   "url": "https://www.hihonor.com/cn/magic-os/",
+   "type": "官网",
+   "note": "Flow Design 官方门户：三大魔法物件、YOYO 与液态玻璃的产品级呈现"
   }
  ]
 };

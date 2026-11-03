@@ -17,7 +17,20 @@ window.DSW.card["e-ink-paper"]["resources"]={
   {
    "name": "Literata 电子书阅读衬线字体",
    "url": "https://github.com/google/fonts/tree/main/ofl/literata",
-   "type": "字体"
+   "type": "字体",
+   "note": "Google Play 图书官方阅读字体——电子书衬线正文的成熟方案（OFL 免费商用）"
+  },
+  {
+   "name": "思源宋体 Source Han Serif（Adobe 官方仓库）",
+   "url": "https://github.com/adobe-fonts/source-han-serif",
+   "type": "字体",
+   "note": "卡内正文指定字体（Noto Serif 同源）——衬线正文的 OFL 开源方案"
+  },
+  {
+   "name": "Standard Ebooks",
+   "url": "https://standardebooks.org",
+   "type": "电子书",
+   "note": "公版书精校精排工程——纸感排印（衬线/行距/两端对齐）的范本库"
   }
  ]
 };

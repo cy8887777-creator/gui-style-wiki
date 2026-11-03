@@ -31,19 +31,51 @@ window.DSW.card["cinematic-noir"]["cases"]={
    "type": "article"
   },
   {
-   "title": "身体状态·空间强度：对香港新黑色电影的感觉美学分析（美与时代）",
-   "url": "https://wap-cnki-net-443.webvpn.imac.edu.cn/touch/web/Journal/Article/MYSD202411033.html",
-   "type": "article"
-  },
-  {
    "title": "Film Noir 定义与视觉特征（Filmsite 电影史）",
    "url": "https://www.filmsite.org/filmnoir.html",
    "type": "article"
   },
   {
    "title": "Film Noir Foundation 官网（noir 修复与教育机构）",
-   "url": "http://www.filmnoirfoundation.org/",
+   "url": "https://www.filmnoirfoundation.org/",
    "type": "official"
+  },
+  {
+   "title": "Filmsite 电影史：Film Noir 第二部（叙事与子型深读）",
+   "url": "https://www.filmsite.org/filmnoir2.html",
+   "type": "article"
+  },
+  {
+   "title": "Filmsite：影史百大黑色电影（100 Greatest Film Noirs）",
+   "url": "https://www.filmsite.org/bestfilmnoirs.html",
+   "type": "article"
+  },
+  {
+   "title": "Film Noir Foundation：NOIR CITY 杂志页",
+   "url": "https://www.filmnoirfoundation.org/noircitymagazine.html",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "《马耳他之鹰》（The Maltese Falcon, 1941）",
+   "desc": "本风格来源：film noir 开山坐标——低照度硬光、百叶窗影、帽檐压眼的冷硬侦探，Nino Frank 1946 年命名所指那批影片的代表",
+   "url": "https://letterboxd.com/film/the-maltese-falcon-1941/"
+  },
+  {
+   "name": "《大眠》（The Big Sleep, 1946）",
+   "desc": "卡内 origin 点名的经典：钱德勒小说改编，雨夜雾气与硬切阴影的 noir 光影范本",
+   "url": "https://letterboxd.com/film/the-big-sleep/"
+  },
+  {
+   "name": "《罪恶之城》（Sin City, 2005）",
+   "desc": "卡内 origin 点名的当代引用：黑白高对比+至多一处彩色的 noir 漫改本体",
+   "url": "https://letterboxd.com/film/sin-city/"
+  },
+  {
+   "name": "DG Cinema 电影感官网",
+   "desc": "设计社区真实项目：黑金高对比的电影感官网案例（DesignMunk 收录页）",
+   "url": "https://designmunk.com/dg-cinema/"
   }
  ]
 };

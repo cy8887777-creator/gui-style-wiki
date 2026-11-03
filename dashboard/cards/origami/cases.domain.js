@@ -31,5 +31,17 @@ window.DSW.card["origami"]["cases"]={
    "url": "https://langorigami.com/crease-patterns/",
    "type": "article"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Robert J. Lang 折纸艺术作品集",
+   "desc": "本风格来源：折纸工艺与折纸数学（树理论）的当代坐标——单纸不剪、千折成形的结构美学，即本卡棱面与折线语言的原型",
+   "url": "https://langorigami.com/artwork/"
+  },
+  {
+   "name": "Hooman 折纸医疗网站项目",
+   "desc": "真实网页项目：整套医疗网站视觉以折纸棱面、折线与明度差搭建——折纸风在网页端落地的完整实例",
+   "url": "https://hooman.com/blogs/why-we-built-a-healthcare-website-out-of-folded-paper"
+  }
  ]
 };

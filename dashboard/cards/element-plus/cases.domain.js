@@ -4,7 +4,7 @@ window.DSW.card["element-plus"]["cases"]={
  "real_cases": [
   {
    "name": "Element Plus 官网（组件库官方文档站）",
-   "desc": "Element Plus 组件库官方站点，页面导航、按钮、卡片、链接均用自家组件渲染：#409EFF 主色按钮与文字链、4px 小圆角、极浅阴影、灰白分区与语义四色示例，是 Element Plus 风格的基准源。",
+   "desc": "本风格来源：Element Plus 组件库官方站点，页面导航、按钮、卡片、链接均用自家组件渲染：#409EFF 主色按钮与文字链、4px 小圆角、极浅阴影、灰白分区与语义四色示例，是 Element Plus 风格的基准源。",
    "url": "https://element-plus.org/zh-CN/"
   },
   {
@@ -43,6 +43,11 @@ window.DSW.card["element-plus"]["cases"]={
   {
    "title": "Element Plus 设计指南",
    "url": "https://element-plus.org/zh-CN/guide/design.html",
+   "type": "official"
+  },
+  {
+   "title": "Element Plus 主题（设计令牌与主题定制）",
+   "url": "https://element-plus.org/zh-CN/guide/theming.html",
    "type": "official"
   }
  ]

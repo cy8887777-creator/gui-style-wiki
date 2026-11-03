@@ -53,7 +53,29 @@ window.DSW.card["biomimetic"]["cases"]={
   {
    "title": "仿生学（百度百科）",
    "url": "https://baike.baidu.com/item/%E4%BB%BF%E7%94%9F%E5%AD%A6",
-   "type": "wiki"
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Blobmixer（14islands）",
+   "desc": "本风格来源：噪声驱动的 WebGL 生成 blob 混合器站点，卡片「生成 blob+呼吸形变」指纹的原型样本",
+   "url": "https://blobmixer.14islands.com/"
+  },
+  {
+   "name": "Refik Anadol Studio",
+   "desc": "以数据+机器智能生成流体影像/雕塑的工作室（Embedding media arts into architecture with data and machine intelligence），生成有机美学的代表实践",
+   "url": "https://refikanadol.com/"
+  },
+  {
+   "name": "Ginkgo Bioworks 官网",
+   "desc": "合成生物学品牌官网（Autonomous Labs for Biotechnology），细胞与生物发光意象的品牌视觉",
+   "url": "https://www.ginkgo.bio/"
+  },
+  {
+   "name": "Cradle 官网",
+   "desc": "蛋白质工程 AI 产品站（Engineer better proteins, faster）：深底+生命科学意象的前沿生物科技视觉",
+   "url": "https://www.cradle.bio/"
   }
  ]
 };

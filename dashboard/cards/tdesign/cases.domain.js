@@ -1,4 +1,4 @@
-/* 域真源：tdesign / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
+/* 域真源：tdesign / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量 */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["tdesign"]=window.DSW.card["tdesign"]||{};
 window.DSW.card["tdesign"]["cases"]={
  "case_images": [
@@ -50,6 +50,23 @@ window.DSW.card["tdesign"]["cases"]={
    "title": "TDesign Dialog 组件样式：弹窗圆角取大档 9px",
    "url": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/components/dialog/_index.less",
    "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "TDesign 官网与组件文档站",
+   "desc": "本风格来源：腾讯 2021 开源的企业级设计体系官网，灰阶打底+T 蓝主操作的风格原点",
+   "url": "https://tdesign.tencent.com/"
+  },
+  {
+   "name": "TDesign Starter 页面模板",
+   "desc": "官方企业级中后台模板站：侧导航+白容器+数据表格的完整落地样例",
+   "url": "https://tdesign.tencent.com/starter/"
+  },
+  {
+   "name": "TDesign 小程序组件库",
+   "desc": "官方微信小程序/Uniapp 组件库，同一设计语言在小程序端的真实产品",
+   "url": "https://github.com/Tencent/tdesign-miniprogram"
   }
  ]
 };

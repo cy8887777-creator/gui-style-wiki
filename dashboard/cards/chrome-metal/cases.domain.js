@@ -50,5 +50,22 @@ window.DSW.card["chrome-metal"]["cases"]={
    "url": "https://pixso.cn/designskills/y2k-style/",
    "type": "article"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Mötley Crüe 乐队官网",
+   "desc": "本风格来源：1980s 摇滚/金属乐队字标传统——银灰金属质感大字标是这类乐队视觉身份的本体，官网沿用经典字标",
+   "url": "https://www.motley.com/"
+  },
+  {
+   "name": "《终结者2：审判日》片头字",
+   "desc": "液态铬金属片头字的银幕经典名片：金属字在特效大片片头成为视觉主角",
+   "url": "https://letterboxd.com/film/terminator-2-judgment-day/"
+  },
+  {
+   "name": "《GTA：罪恶都市》游戏字标",
+   "desc": "Y2K 铬字语法在游戏字标的标志性案例：镀铬字标配霓虹夜色，向 80s 铬字传统致敬",
+   "url": "https://www.rockstargames.com/games/vicecity"
+  }
  ]
 };

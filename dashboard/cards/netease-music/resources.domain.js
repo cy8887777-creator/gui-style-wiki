@@ -13,6 +13,12 @@ window.DSW.card["netease-music"]["resources"]={
    "url": "https://www.uisdc.com/hangye/wyy-12",
    "type": "品牌",
    "note": "数字 12 与黑胶纹路结合的品牌资产"
+  },
+  {
+   "name": "YesPlayMusic 第三方高颜值播放器",
+   "url": "https://github.com/qier222/YesPlayMusic",
+   "type": "项目",
+   "note": "开源第三方网易云播放器（★3.3 万，Windows/macOS/Linux），白底黑字+红标点的网易云语汇复刻样板"
   }
  ]
 };

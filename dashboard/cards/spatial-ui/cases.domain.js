@@ -54,6 +54,33 @@ window.DSW.card["spatial-ui"]["cases"]={
    "title": "Design for spatial input（WWDC23 官方视频，含讲稿）",
    "url": "https://developer.apple.com/videos/play/wwdc2023/10073/",
    "type": "official"
+  },
+  {
+   "title": "Materials（Apple HIG 材质章：玻璃的行为与自适应光照）",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+   "type": "official"
+  },
+  {
+   "title": "Ornaments（Apple HIG：悬浮于窗口边缘的空间工具条）",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/ornaments",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Apple Vision Pro / visionOS",
+   "desc": "2023 年 WWDC 发布的空间计算设备：磨砂玻璃面板、注视加捏合、真实空间投影，本风格由此确立——本风格来源",
+   "url": "https://www.apple.com/apple-vision-pro/"
+  },
+  {
+   "name": "visionOS 官网",
+   "desc": "系统官网：官方呈现玻璃材质、空间层级与窗口形态的现成样例",
+   "url": "https://www.apple.com/visionos/"
+  },
+  {
+   "name": "Apple Design Resources for visionOS（Figma 官方）",
+   "desc": "苹果官方发布的 visionOS 设计资源工程：玻璃组件与三层图标可直接取用",
+   "url": "https://www.figma.com/community/file/1253443272911187215"
   }
  ]
 };

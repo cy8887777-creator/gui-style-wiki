@@ -46,5 +46,17 @@ window.DSW.card["post-soviet"]["cases"]={
    "url": "https://designbycurio.com/zh/learn/soviet-aeroflot-livery-1970",
    "type": "article"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "VETEMENTS 官网",
+   "desc": "Demna Gvasalia 的品牌官方站——把后苏联美学带上国际时装周的出圈源头，卡内 origin 的第一出处——本风格来源",
+   "url": "https://vetements.com/"
+  },
+  {
+   "name": "Seksy Planety",
+   "desc": "俄语数字亚文化站点：西里尔字母海报感＋拼贴喷涂的界面转译，与本卡褪色印刷、拼贴做旧同构（Websites on Display 档案页）",
+   "url": "https://ondisplay.website/site/seksy-planety"
+  }
  ]
 };

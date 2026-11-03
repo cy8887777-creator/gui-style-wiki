@@ -9,6 +9,12 @@ window.DSW.card["hyperos"]["resources"]={
    "note": "人车家全生态、悬浮框架、全生态一致界面"
   },
   {
+   "name": "MiSans 官方下载",
+   "url": "https://hyperos.mi.com/font/",
+   "type": "字体",
+   "note": "MiSans 全字重免费商用下载，含多语言与生僻字版本"
+  },
+  {
    "name": "MIUI 12 发布官方口径（新浪转 IT之家）",
    "url": "https://tech.sina.com.cn/digi/2020-04-27/doc-iircuyvi0101234.shtml",
    "type": "发布稿",

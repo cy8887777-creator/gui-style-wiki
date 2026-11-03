@@ -39,6 +39,28 @@ window.DSW.card["steampunk"]["cases"]={
    "title": "蒸汽朋克定义与命名史（The Steampunk Explorer）",
    "url": "https://steampunk-explorer.com/articles/what-steampunk",
    "type": "article"
+  },
+  {
+   "title": "Steampunk（The Encyclopedia of Science Fiction 词条：命名史与运动脉络）",
+   "url": "https://www.sf-encyclopedia.com/entry/steampunk",
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "《冰汽时代》Frostpunk 系列",
+   "desc": "11 bit studios 的末世蒸汽城市治理游戏：黄铜仪表盘、齿轮与压力表统治 HUD，是本卡界面语汇的直接蓝本——本风格来源",
+   "url": "https://www.9game.cn/bingqishidai2/10473793.html"
+  },
+  {
+   "name": "《生化奇兵：无限》BioShock Infinite",
+   "desc": "黄铜机械与燃气之光浮空城哥伦比亚，蒸汽朋克视觉常引的游戏案例（卡内 GUI 用例）",
+   "url": "https://www.2k.com/en-US/game/bioshock-infinite/"
+  },
+  {
+   "name": "rusty-robot 游戏界面皮肤（libGDX 社区）",
+   "desc": "开源 Scene2D 皮肤，作者自述 Steampunk(ish)：黄铜做旧金属质感控件套件",
+   "url": "https://github.com/czyzby/gdx-skins/tree/master/rusty-robot"
   }
  ]
 };

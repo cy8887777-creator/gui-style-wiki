@@ -13,6 +13,12 @@ window.DSW.card["ecomm-promo"]["resources"]={
    "url": "https://www.yuque.com/wangyang-haicc/urazq3/xkf9tnfx2rehwagc",
    "type": "官方",
    "note": "红包雨/金币掉落互动体系"
+  },
+  {
+   "name": "阿里巴巴官方免费字体站（普惠体等）",
+   "url": "https://www.alibabafonts.com/",
+   "type": "字体",
+   "note": "阿里系免费商用标题字的官方下载站——会场特粗标题字的合法来源"
   }
  ]
 };

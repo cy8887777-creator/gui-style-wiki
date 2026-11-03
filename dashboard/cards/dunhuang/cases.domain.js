@@ -46,5 +46,22 @@ window.DSW.card["dunhuang"]["cases"]={
    "url": "https://www.dha.ac.cn/info/1095/2274.htm",
    "type": "official"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "数字敦煌（敦煌研究院官方数字化平台）",
+   "desc": "本风格来源：莫高窟 4-14 世纪矿彩壁画的权威数字库——土红/石青/赭石的取色库与在线洞窟，'风沙褪过的土色矿彩'的本体",
+   "url": "https://www.e-dunhuang.com/"
+  },
+  {
+   "name": "云游敦煌（敦煌研究院官方数字平台）",
+   "desc": "官方把洞窟搬进数字平台的界面层应用：矿彩色板与飞天藻井母题的官方转译",
+   "url": "https://www.dha.ac.cn/whzy/yydh.htm"
+  },
+  {
+   "name": "数字藏经洞（敦煌研究院数字孪生洞窟）",
+   "desc": "第 17 窟藏经洞的高保真数字孪生官方站——洞窟空间与壁画母题的可交互化，文博数字化的当代标杆",
+   "url": "https://dlc.e-dunhuang.com/"
+  }
  ]
 };

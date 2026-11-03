@@ -41,5 +41,22 @@ window.DSW.card["risograph"]["cases"]={
    "url": "https://stencil.wiki/wiki/Blue",
    "type": "article"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "RISO Global（理想科学工業 RISO KAGAKU）",
+   "desc": "本风格来源：1986 年推出 RISOGRAPH 速印机的理想科学工業官网，专色滚筒与荧光油墨的工艺本体。",
+   "url": "https://www.riso.com/"
+  },
+  {
+   "name": "Riso Zine 滑动模板（Swiper Studio）",
+   "desc": "设计社区真实项目：六联页独立音乐 zine，页面自述以荧光粉 #ff48b0 与 riso 蓝 #0078bf 双专色在米纸底上按真实双色速印上色。",
+   "url": "https://studio.swiperjs.com/templates/riso-zine"
+  },
+  {
+   "name": "RISO ART 官方艺术栏目（riso.co.jp）",
+   "desc": "厂商运营的 RISOGRAPH 艺术项目页，记录孔版印刷在当代版画与艺术创作中的实践。",
+   "url": "https://www.riso.co.jp/english/company/risoart/index.html"
+  }
  ]
 };

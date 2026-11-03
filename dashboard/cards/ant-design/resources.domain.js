@@ -18,7 +18,7 @@ window.DSW.card["ant-design"]["resources"]={
    "name": "Ant Design Mobile 移动端组件库",
    "url": "https://mobile.ant.design/",
    "type": "组件库",
-   "note": "官方移动端组件方案：面向 React Native 的移动组件库"
+   "note": "官方移动端 Web 组件库（antd-mobile）：支付宝/蚂蚁系移动视觉的 React 实现"
   },
   {
    "name": "npx skills add ant-design/ant-design-cli",
@@ -39,70 +39,58 @@ window.DSW.card["ant-design"]["resources"]={
    "note": "官方为 AI 提供的资源。官方 skill 仓库：skills/ant-design 决策指南（已录入）+ skills/antd 现行 skill 的旧修订（7 工具版，2026-03-27 后未更新）"
   },
   {
-   "name": "llms-full.txt",
-   "url": "https://ant.design/llms-full.txt",
+   "name": "CLI 完整参考（docs/react/cli 渲染页）",
+   "url": "https://ant.design/docs/react/cli",
    "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。完整英文组件文档聚合（HEAD 200），可整段注入 LLM 上下文"
+   "note": "官方为 AI 提供的资源。官方 CLI 18 条命令完整参考（渲染页）"
   },
   {
-   "name": "llms-full-cn.txt",
-   "url": "https://ant.design/llms-full-cn.txt",
+   "name": "LLMs.txt 官方指南（docs/react/llms 渲染页）",
+   "url": "https://ant.design/docs/react/llms",
    "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。完整中文组件文档聚合（HEAD 200）"
+   "note": "官方为 AI 提供的资源。官方 LLMs 资源指南（渲染页），索引 llms-full.txt / llms-full-cn.txt / llms-semantic(-cn).md / components/<name>.md 等全部 AI 文档端点"
   },
   {
-   "name": "llms-semantic.md",
-   "url": "https://ant.design/llms-semantic.md",
+   "name": "design.md 官方指南（docs/react/design-md 渲染页）",
+   "url": "https://ant.design/docs/react/design-md",
    "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。73 个组件语义结构（classNames/styles/抽象 DOM）聚合文档 EN，HTTP 200 已抓取核实"
+   "note": "官方为 AI 提供的资源。design.md 的官方介绍与使用文档（渲染页）"
   },
   {
-   "name": "llms-semantic-cn.md",
-   "url": "https://ant.design/llms-semantic-cn.md",
+   "name": "官方 MCP 端点（docs/react/mcp 渲染页）",
+   "url": "https://ant.design/docs/react/mcp",
    "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。语义结构聚合文档中文版（HEAD 200）"
-  },
-  {
-   "name": "components/<name>.md 单组件文档模式",
-   "url": "https://ant.design/components/button.md",
-   "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。单组件 .md 文档模式（-cn 后缀为中文版），由 for-agents 页与 llms.txt 官方给出，button.md HEAD 200"
-  },
-  {
-   "name": "CLI 完整参考（docs/react/cli.md）",
-   "url": "https://ant.design/docs/react/cli.md",
-   "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。官方 CLI 18 条命令完整参考文档（HEAD 200）"
-  },
-  {
-   "name": "LLMs.txt 官方指南（docs/react/llms.md）",
-   "url": "https://ant.design/docs/react/llms.md",
-   "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。官方 LLMs.txt 使用指南（HEAD 200）"
-  },
-  {
-   "name": "design.md 官方指南（docs/react/design-md.md）",
-   "url": "https://ant.design/docs/react/design-md.md",
-   "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。design.md 的官方介绍与使用文档（HEAD 200）"
-  },
-  {
-   "name": "官方 MCP 端点（本地 stdio）",
-   "url": "https://ant.design/docs/react/mcp.md",
-   "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。启动命令 npx -y @ant-design/cli mcp；8 工具 antd_list/info/doc/demo/token/design_md/semantic/changelog + 2 提示词 antd-expert/antd-page-generator；antd setup --client claude|cursor|vscode|codex 一键写入配置"
+   "note": "官方为 AI 提供的资源。启动命令 npx -y @ant-design/cli mcp；8 工具 antd_list/info/doc/demo/token/design_md/semantic/changelog + 2 提示词 antd-expert/antd-page-generator；antd setup --client claude|cursor|vscode|codex 一键写入配置（渲染页）"
   },
   {
    "name": "For Agents 官方提示词页",
-   "url": "https://ant.design/docs/react/for-agents.md",
+   "url": "https://ant.design/docs/react/for-agents",
    "type": "官方AI资源",
-   "note": "官方 ready-to-use prompt 所在页；ant-design-C.txt 内容来源"
+   "note": "官方 ready-to-use prompt 所在页；ant-design-C.txt 内容来源（渲染页）"
   },
   {
-   "name": "ant-design-cli 内 antd SKILL.md（raw）",
-   "url": "https://raw.githubusercontent.com/ant-design/ant-design-cli/main/skills/antd/SKILL.md",
+   "name": "ant-design-cli 内 antd SKILL.md（GitHub 渲染页）",
+   "url": "https://github.com/ant-design/ant-design-cli/blob/main/skills/antd/SKILL.md",
    "type": "官方AI资源",
    "note": "For Agents 页引用的官方 Skill 正文（cli 仓库现行版）"
+  },
+  {
+   "name": "Ant Motion 官方动效方案",
+   "url": "https://motion.ant.design/",
+   "type": "动效库",
+   "note": "Ant Design 官方动效规范与 React 动效组件：动效三档时长与预置缓动的出处"
+  },
+  {
+   "name": "AntV 数据可视化体系",
+   "url": "https://antv.antgroup.com/",
+   "type": "图表库",
+   "note": "蚂蚁企业级图表/图可视化方案（G2、G6、S2、L7）：中后台里表格之外的第二主角"
+  },
+  {
+   "name": "Ant Design 主题编辑器",
+   "url": "https://ant.design/theme-editor-cn",
+   "type": "工具",
+   "note": "官方 Design Token 主题编辑器：改色板圆角实时预览全组件换肤"
   }
  ]
 };

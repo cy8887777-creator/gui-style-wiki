@@ -40,5 +40,27 @@ window.DSW.card["lo-fi"]["cases"]={
    "url": "https://css-tricks.com/grainy-gradients/",
    "type": "article"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Lofi Girl（lofi hip hop radio 品牌官网）",
+   "desc": "本风格来源：2017 年起 24/7 循环直播的「lofi hip hop radio - beats to relax/study to」，动画女孩+猫+雨窗的画面定型了整个风格；官网是品牌与音乐发行的主入口",
+   "url": "https://lofigirl.com/"
+  },
+  {
+   "name": "LofiGirl 哔哩哔哩官方账号",
+   "desc": "风格本体的中文官方阵地：Chilled Cow 更名 Lofi Girl 的回归公告与千万播放学习陪伴内容",
+   "url": "https://www.bilibili.com/video/BV16UbBzNErD"
+  },
+  {
+   "name": "Sean_Study「上海·外滩日暮」沉浸式自习室",
+   "desc": "中文 B 站自习室直播同构案例：黄昏窗景+番茄钟+lofi 音乐的陪伴学习场景（约 227 万播放）",
+   "url": "https://www.bilibili.com/video/BV1P7b5zuESe"
+  },
+  {
+   "name": "Chillhop Music",
+   "desc": "lo-fi hip hop/chillhop 头部厂牌官网：24/7 电台与发行内容延续同一套低饱和夜色美学",
+   "url": "https://chillhop.com/"
+  }
  ]
 };

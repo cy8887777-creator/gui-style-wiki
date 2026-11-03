@@ -40,5 +40,27 @@ window.DSW.card["voxel"]["cases"]={
    "url": "https://minecraft.wiki/w/Block",
    "type": "article"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "Minecraft（我的世界）",
+   "desc": "本风格来源：2009 年问世、用方块网格拼出世界的沙盒游戏——把体素做成一代人视觉母语的本体",
+   "url": "https://www.minecraft.net"
+  },
+  {
+   "name": "Crossy Road",
+   "desc": "2014 年体素美学大众化的代表作：等距体素小鸡跳跃（Hipster Whale 出品），卡内 origin 段点名的第二款作品",
+   "url": "https://crossyroad.com"
+  },
+  {
+   "name": "MagicaVoxel",
+   "desc": "2015 年问世的免费体素雕刻工具——卡内 origin 段点名，让独立创作者批量生产体素插画",
+   "url": "https://ephtracy.github.io/"
+  },
+  {
+   "name": "Voxel Tycoon",
+   "desc": "在无限体素地形里修路建厂的经营策略游戏：体素作为真 3D 渲染单位的当代在售案例",
+   "url": "https://voxeltycoon.xyz"
+  }
  ]
 };

@@ -29,6 +29,38 @@ window.DSW.card["grunge"]["cases"]={
    "title": "Everything You Ever Wanted to Know About Grunge（Vogue 1990s 播客图文）",
    "url": "https://www.vogue.com/article/in-vogue-the-1990s-podcast-episode-2-grunge-strikes-back",
    "type": "article"
+  },
+  {
+   "title": "Anti-grid Design Icon David Carson Says Computers Make You Lazy（AIGA Eye on Design）",
+   "url": "https://eyeondesign.aiga.org/anti-grid-icon-david-carson-on-why-computers-make-you-lazy-and-indie-mag-design-needs-to-liven-up/",
+   "type": "article"
+  },
+  {
+   "title": "Interview with graphic designer David Carson（Designboom）",
+   "url": "https://www.designboom.com/design/interview-with-graphic-designer-david-carson-09-22-2013/",
+   "type": "design-media"
+  },
+  {
+   "title": "设计中的摇滚乐！带你认识网页设计中的 GRUNGE（优设）",
+   "url": "https://www.uisdc.com/grunge-style-website-design",
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Nirvana《In Utero》（1993）官方发行页",
+   "desc": "本风格来源：卡 origin 点名的西雅图垃圾摇滚本体乐队 1993 年专辑——grunge 视觉词源的起点（官方站唱片页）",
+   "url": "https://www.nirvana.com/releases-archive/in-utero/"
+  },
+  {
+   "name": "David Carson 设计工作室站",
+   "desc": "《Ray Gun》排版革命主刀人本人阵地：错行、叠印、可读性作废的语法延续现场",
+   "url": "https://davidcarsondesign.com"
+  },
+  {
+   "name": "Pearl Jam 官方站",
+   "desc": "卡 origin 点名的另一支西雅图乐队本体：巡演海报与周边视觉的 grunge 语境",
+   "url": "https://pearljam.com"
   }
  ]
 };

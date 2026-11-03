@@ -1,6 +1,28 @@
 /* 域真源：dada / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["dada"]=window.DSW.card["dada"]||{};
 window.DSW.card["dada"]["cases"]={
+ "real_cases": [
+  {
+   "name": "Cabaret Voltaire 伏尔泰酒馆（苏黎世）",
+   "desc": "本风格来源：1916 年雨果·鲍尔与特里斯坦·查拉在此发起达达（本卡 origin 记载）——随机诗、宣言与排印起义的诞生地，现仍为活跃艺术空间。",
+   "url": "https://www.cabaretvoltaire.ch/"
+  },
+  {
+   "name": "Marcel Duchamp《泉》Fountain（Tate 馆藏页）",
+   "desc": "达达「反艺术」的高峰真品（本卡 origin 点名）：1917 年现成品小便池，Tate 藏 1964 年复刻版档案页。",
+   "url": "https://www.tate.org.uk/art/artworks/duchamp-fountain-t07573"
+  },
+  {
+   "name": "DADA 期刊原件数字化（International Dada Archive）",
+   "desc": "查拉主编的苏黎世《DADA》等达达原版出版物数字化馆藏——逐字母混排与新闻纸质感的原始出处。",
+   "url": "https://dada.lib.uiowa.edu/collections/show/14"
+  },
+  {
+   "name": "DADA DATA 网页项目（Communication Arts）",
+   "desc": "达达美学的当代网页应用：拼贴叙事与随机排字做成可交互档案（本卡 case_images 同源，Communication Arts 收录案例）。",
+   "url": "https://www.commarts.com/project/24668/dada-data"
+  }
+ ],
  "case_images": [
   {
    "img": "../assets/cases/dada/dada-1.jpg",
@@ -49,6 +71,11 @@ window.DSW.card["dada"]["cases"]={
    "title": "Tzara「如何做一首达达诗」配方（宾大存档）",
    "url": "https://www.writing.upenn.edu/~afilreis/88v/tzara.html",
    "type": "article"
+  },
+  {
+   "title": "达达（Dada）：视觉特征、历史与 AI Prompt（风格谱 Style Atlas）",
+   "url": "https://styleatlas.art/styles/dada/",
+   "type": "design-media"
   }
  ]
 };

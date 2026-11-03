@@ -45,5 +45,22 @@ window.DSW.card["japanese-magazine"]["cases"]={
    "url": "https://dashu56.com/3074.html",
    "type": "article"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "BRUTUS.jp（《BRUTUS》官方网站）",
+   "desc": "本风格来源：1980 年创刊的《BRUTUS》与 1976 年《POPEYE》同属 Magazine House，共同确立 City Boy 排版体系——网格严谨、竖排标题、小字注音、余白大方；官网把这套杂志语法延续到了数字端。实测可访问。",
+   "url": "https://brutus.jp/"
+  },
+  {
+   "name": "Casa BRUTUS（カーサ ブルータス官网）",
+   "desc": "《BRUTUS》系的建筑与设计特集志官网：细线网格、特集封面与图文拼版的杂志化版式在线延续，对应卡内 best_for「书店出版/杂志化电商」的应用面。实测可访问。",
+   "url": "https://casabrutus.com/"
+  },
+  {
+   "name": "PEN Online（pen-online.jp）",
+   "desc": "日本设计杂志《PEN》官网：栏目化导航、图文网格与日系杂志排版的数字化样本，对应卡内 best_for「生活方式品牌/摄影作品集」的网页应用面。实测可访问。",
+   "url": "https://www.pen-online.jp/"
+  }
  ]
 };

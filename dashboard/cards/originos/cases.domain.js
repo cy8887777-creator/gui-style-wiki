@@ -18,19 +18,36 @@ window.DSW.card["originos"]["cases"]={
  ],
  "references": [
   {
-   "title": "vivo 官网：全新 OriginOS 3 发布（官方新闻稿）",
-   "url": "https://www.vivo.com/brand/news/detail?id=1103&type=3",
-   "type": "official"
+   "title": "vivo OriginOS 7 适配计划公布，10 月正式开启升级（腾讯新闻）",
+   "url": "https://news.qq.com/rain/a/20260916A0C41A00",
+   "type": "article"
   },
   {
-   "title": "OriginOS 原始发布稿（新华网/中国日报网转载）",
+   "title": "vivo 发布 OriginOS，带来全新的设计和交互体验（中国日报网）",
    "url": "http://tech.chinadaily.com.cn/a/202011/18/WS5fb71adca3101e7ce97309eb.html",
    "type": "official"
   },
   {
    "title": "锋潮科技：OriginOS 5 发布",
    "url": "https://www.anzhuo.cn/news/p_61722",
-   "type": "media"
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "vivo OriginOS 官方专题页",
+   "desc": "本风格来源：华容网格、原子组件、变形器、行为壁纸等官方特性总览（vivo 官网）",
+   "url": "https://www.vivo.com/originos"
+  },
+  {
+   "name": "vivo 发布 OriginOS（2020 首发，中国日报网）",
+   "desc": "风格起点的官方口径原文——'本原做设计'与全新设计交互的发布记录",
+   "url": "http://tech.chinadaily.com.cn/a/202011/18/WS5fb71adca3101e7ce97309eb.html"
+  },
+  {
+   "name": "vivo OriginOS 7 适配计划公布（腾讯新闻，2026-09）",
+   "desc": "版本演进最新节点：O7 十月开启升级，轻量原子化语言延续",
+   "url": "https://news.qq.com/rain/a/20260916A0C41A00"
   }
  ]
 };

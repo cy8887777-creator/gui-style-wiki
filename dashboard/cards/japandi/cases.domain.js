@@ -39,6 +39,33 @@ window.DSW.card["japandi"]["cases"]={
    "title": "Dezeen Japandi 专题索引：设计媒体确认的 Japandi 类目",
    "url": "https://www.dezeen.com/tag/japandi/",
    "type": "design-media"
+  },
+  {
+   "title": "Seven Japandi interiors that blend Japanese and Scandinavian design（Dezeen 合集）",
+   "url": "https://www.dezeen.com/2021/01/30/seven-minimalist-japandi-projects-japanese-scandinavian-design-lookbooks/",
+   "type": "design-media"
+  },
+  {
+   "title": "OEO Studio adds Nordic influences to Japandi-style apartment in Tokyo（Dezeen）",
+   "url": "https://www.dezeen.com/2022/09/01/oeo-studio-nordic-influences-japandi-apartment-tokyo/",
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Karimoku Case（卡里木库 CASE 系列官网）",
+   "desc": "本风格来源：日本木作家具老铺 Karimoku 与丹麦 Norm Architects、Keiji Ashizawa 合作的 CASE 系列（官网列 CASE 01 KINUTA TERRACE 至 CASE 13 DYNAUDIO LOUNGE），日式侘寂材质 × 斯堪的纳维亚功能骨架的公认代表产品线，即卡内 origin「日式 wabi-sabi + 斯堪的纳维亚 functionalism」的本体。实测可访问。",
+   "url": "https://karimoku-case.com/"
+  },
+  {
+   "name": "Kinfolk 杂志官网",
+   "desc": "慢生活媒体 Kinfolk 官网：白底衬线字标与大面积留白的界面，是 Japandi 北欧一侧（hygge 慢生活）的美学源头之一，对应卡内 summary「日式侘寂 × 北欧 hygge 的混血」。实测可访问。",
+   "url": "https://www.kinfolk.com/"
+  },
+  {
+   "name": "KOAN 咖啡烘焙品牌网页（TimeKairos 项目）",
+   "desc": "设计工作室真实网页项目：KOAN 咖啡烘焙品牌站以木作材质、衬线字与大留白呈现日式侘寂多端版式，对应卡内 best_for「陶艺器物品牌/民宿品牌」的网页应用面。实测可访问。",
+   "url": "https://timekairos.com/project/koan"
   }
  ]
 };

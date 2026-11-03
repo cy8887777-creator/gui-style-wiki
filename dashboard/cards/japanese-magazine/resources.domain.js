@@ -15,14 +15,28 @@ window.DSW.card["japanese-magazine"]["resources"]={
    "note": "Figma 社区套件：在线打开即可复制使用"
   },
   {
-   "name": "tategaki 縦書き CSS 排版工具",
+   "name": "tategaki 日本語縦書きライブラリ（Flutter）",
    "url": "https://github.com/youichi-uda/tategaki",
-   "type": "工具"
+   "type": "库",
+   "note": "开源的日文縦書き（竖排）排版库，移动端杂志式竖排排版可用；经 GitHub API 核验为 Flutter 库"
   },
   {
    "name": "Zen Antique 和风衬线字体",
    "url": "https://github.com/google/fonts/tree/main/ofl/zenantique",
-   "type": "字体"
+   "type": "字体",
+   "note": "明朝体开源仓库（经 GitHub API 核验目录有效），柔润笔触适合竖排大标题"
+  },
+  {
+   "name": "Shippori Mincho B1 明朝体",
+   "url": "https://github.com/google/fonts/tree/main/ofl/shipporiminchob1",
+   "type": "字体",
+   "note": "B1 加粗系列明朝体开源仓库（经 GitHub API 核验目录有效），重笔竖排大字更有杂志标题的骨力"
+  },
+  {
+   "name": "Zen Kaku Gothic Antique 和风黑体",
+   "url": "https://github.com/google/fonts/tree/main/ofl/zenkakugothicantique",
+   "type": "字体",
+   "note": "和风黑体开源仓库（经 GitHub API 核验目录有效），适合 9-10px 密排小字与假名注音"
   }
  ]
 };

@@ -44,6 +44,38 @@ window.DSW.card["flat-design"]["cases"]={
    "title": "微软 2012 官方 Metro 指南：内容先于铬、去渐变去纹理",
    "url": "https://learn.microsoft.com/en-us/previous-versions/windows/hh974584(v=win.10)",
    "type": "official"
+  },
+  {
+   "title": "即时设计：什么是扁平化设计风格？（中文科普）",
+   "url": "https://js.design/special/article/what-is-flat-design-style.html",
+   "type": "article"
+  },
+  {
+   "title": "Designmodo：Making it Work — Flat Design and Color Trends",
+   "url": "https://designmodo.com/flat-design-colors/",
+   "type": "article"
+  },
+  {
+   "title": "Designmodo：Principles of Flat Design",
+   "url": "https://designmodo.com/flat-design-principles/",
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Windows 8 与 Metro 设计语言（微软）",
+   "desc": "微软 2012 年 Metro 官方指南（本条即官方文档页）：内容先于铬、去渐变去纹理、排版替代线框——初代扁平的两大引爆源之一。本风格来源。",
+   "url": "https://learn.microsoft.com/en-us/previous-versions/windows/hh974584(v=win.10)"
+  },
+  {
+   "name": "iOS 7（苹果）",
+   "desc": "苹果 2013 年发布的 iOS 7 官方《UI Transition Guide》（Apple 开发者存档，现仍可读）：细字重、纯色、去拟物完成移动端扁平转向——另一引爆源。本风格来源。",
+   "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/index.html"
+  },
+  {
+   "name": "Awwwards Flat Design 收录集",
+   "desc": "设计社区 Awwwards 的 flat design 分类页：持续收录该风格的真实网站案例，可逐站点开验证纯色块、无阴影、禁渐变的语言。",
+   "url": "https://www.awwwards.com/websites/flat-design/"
   }
  ]
 };

@@ -9,10 +9,16 @@ window.DSW.card["douyin"]["resources"]={
    "note": "品牌物料字体核实"
   },
   {
-   "name": "央广网：快手 8.0 改版（双列→上下滑对照）",
-   "url": "https://news.cnr.cn/",
-   "type": "媒体",
-   "note": "快手与抖音骨架差异的断代证据"
+   "name": "抖音美好体 Douyin Sans（免费商用字体页）",
+   "url": "https://freepd.cn/fonts/douyin-sans",
+   "type": "字体",
+   "note": "字节跳动官方免费商用品牌字体——品牌物料/标题字的可下载来源"
+  },
+  {
+   "name": "快手官网（单列精选 Web 版）",
+   "url": "https://www.kuaishou.com/",
+   "type": "官网",
+   "note": "快手 2020 年 8.0 由双列改上下滑'精选'后的官网现场——与抖音同构骨架的活体对照"
   }
  ]
 };

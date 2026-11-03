@@ -43,12 +43,39 @@ window.DSW.card["organic-biophilic"]["cases"]={
   {
    "title": "有机现代主义（百度百科）",
    "url": "https://baike.baidu.com/item/%e6%9c%89%e6%a9%9f%e7%8f%be%e4%bb%a3%e4%b8%bb%e7%be%a9/1576077",
-   "type": "wiki"
+   "type": "article"
   },
   {
    "title": "亲生物设计 14 模式（Terrapin Bright Green）",
    "url": "https://www.terrapinbrightgreen.com/reports/14-patterns/",
    "type": "official"
+  },
+  {
+   "title": "自然主义 UI 设计（《艺术与设计》）",
+   "url": "https://artdesign.org.cn/article/view/id/99595",
+   "type": "article"
+  },
+  {
+   "title": "亲生命设计的经济学（The Economics of Biophilia，Terrapin Bright Green）",
+   "url": "https://www.terrapinbrightgreen.com/report/economics-of-biophilia/",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Headspace",
+   "desc": "本风格来源：Calm/Headspace 式健康应用范式的代表——有机 blob 插画、暖色大地系与呼吸感留白的亲生命界面",
+   "url": "https://www.headspace.com/"
+  },
+  {
+   "name": "PANGAIA",
+   "desc": "材料科学可持续服饰品牌官网：大地色系、植物与自然材质叙事、低饱和排版，可持续电商的有机自然范式",
+   "url": "https://www.pangaia.com/"
+  },
+  {
+   "name": "Finch",
+   "desc": "自我关怀宠物应用官网：圆润有机形状、柔色与生命意象陪伴，健康类产品的亲生命样本",
+   "url": "https://finchcare.com/"
   }
  ]
 };

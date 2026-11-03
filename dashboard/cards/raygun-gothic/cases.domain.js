@@ -1,6 +1,28 @@
 /* 域真源：raygun-gothic / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["raygun-gothic"]=window.DSW.card["raygun-gothic"]||{};
 window.DSW.card["raygun-gothic"]["cases"]={
+ "real_cases": [
+  {
+   "name": "《Amazing Stories》科幻纸浆杂志（1926 年创刊）",
+   "desc": "本风格来源（本体侧）：Hugo Gernsback 1926 年创办的首本专门科幻杂志，609 期 pulp 封面确立「流线火箭+射线枪+星爆」的封面语汇——The Pulp Magazines Project 档案页提供 1926 年起各期 FlipBook/PDF 扫描（实测 200，刊史信息吻合）。",
+   "url": "https://www.pulpmags.org/content/view/issues/amazing-stories.html"
+  },
+  {
+   "name": "《Flash Gordon》飞侠哥顿（1930s）",
+   "desc": "历史真品：Alex Raymond 的 Sunday strip 衍生出广播、短命 pulp 刊与 1930 年代末 Buster Crabbe 主演的多部系列片——卡内 origin 点名《飞侠哥顿》，SFE 科幻百科词条可核（实测 200）。",
+   "url": "https://sf-encyclopedia.com/entry/flash_gordon"
+  },
+  {
+   "name": "《禁忌星球》Forbidden Planet（1956）",
+   "desc": "历史真品：1956 年 MGM 的太空版《暴风雨》，锃亮飞碟与射线枪道具是 raygun 语汇的银幕定妆——DESIGN.md 官方规格点名的例证之一（SFE 词条，实测 200）。",
+   "url": "https://sf-encyclopedia.com/entry/forbidden_planet"
+  },
+  {
+   "name": "TWA Moonliner 与 Rocket to the Moon（迪士尼乐园，1955）",
+   "desc": "历史真品：1955 年 7 月 22 日迪士尼开园即有的 TWA 冠名流线火箭地标——1939 世博会「明日世界」式愿景在乐园里的延续（Yesterland 迪士尼历史站专文，实测 200）。",
+   "url": "https://www.yesterland.com/twamoonliner.html"
+  }
+ ],
  "case_images": [
   {
    "img": "../assets/cases/raygun-gothic/raygun-gothic-1.jpg",
@@ -27,9 +49,9 @@ window.DSW.card["raygun-gothic"]["cases"]={
  ],
  "references": [
   {
-   "title": "Raygun Gothic Design Spec（design.md 库）",
-   "url": "https://designmd.app/library/raygun-gothic/design.md",
-   "type": "wiki"
+   "title": "Raygun Gothic Design Spec（DESIGN.md 风格库渲染页）",
+   "url": "https://designmd.app/library/raygun-gothic",
+   "type": "official"
   },
   {
    "title": "什么是 Atompunk / Raygun Gothic（Curio 风格学院，吉布森命名溯源与母题词汇）",

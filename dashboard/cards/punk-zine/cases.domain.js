@@ -39,6 +39,23 @@ window.DSW.card["punk-zine"]["cases"]={
    "title": "Microsoft Learn 字体档案：Impact（1965 Stephenson Blake 首发）",
    "url": "https://learn.microsoft.com/en-us/typography/font-list/impact",
    "type": "official"
+    },
+  {
+   "title": "Vivienne Westwood: punk, new romantic and beyond（V&A）",
+   "url": "https://www.vam.ac.uk/articles/vivienne-westwood-punk-new-romantic-and-beyond",
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "PUNK Magazine 官方站",
+   "desc": "1976 年 1 月纽约创刊的朋克杂志官方存档站——剪贴标题＋复印排版的 DIY 美学源头本体——本风格来源",
+   "url": "https://www.punkmagazine.com/"
+  },
+  {
+   "name": "Bikini Kill 官方站",
+   "desc": "Riot Grrrl 运动核心乐队官网，about 页自述 fanzine/zine 传统——卡内 origin 提到的 90 年代延续线",
+   "url": "https://bikinikill.com/about"
   }
  ]
 };

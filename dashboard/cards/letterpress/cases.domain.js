@@ -42,13 +42,35 @@ window.DSW.card["letterpress"]["cases"]={
   },
   {
    "title": "活版印刷定义：relief printing 凸版印刷技法（DBpedia 知识库）",
-   "url": "https://dbpedia.org/data/Letterpress_printing.json",
+   "url": "https://dbpedia.org/page/Letterpress_printing",
    "type": "article"
   },
   {
    "title": "如何在网页上重现铅字印刷的质感（千秋稻荷社博客）",
    "url": "https://chiaki.ch/blog/letterpress-on-the-web",
    "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "古腾堡博物馆（Gutenberg-Museum Mainz）",
+   "desc": "美因茨古腾堡博物馆：1450 年铅活字印刷起点的真品收藏，铅字压进纸面的工艺本体——本风格来源。",
+   "url": "https://www.gutenberg-museum.de/"
+  },
+  {
+   "name": "Hatch Show Print",
+   "desc": "纳什维尔百年活版海报工坊（1879 年起，现属乡村音乐名人堂）：至今用铅字印演出海报的活态历史真品。",
+   "url": "https://hatchshowprint.com/"
+  },
+  {
+   "name": "Bella Figura",
+   "desc": "纽约上州活版婚柬工坊：1990s 末婚柬市场带动 letterpress 复兴的代表——厚棉纸+专色压痕的量产级样本。",
+   "url": "https://www.bellafigura.com/"
+  },
+  {
+   "name": "Boxcar Press",
+   "desc": "90+ 人规模的传统活版工坊（印刷/制版/耗材一体）：复兴运动走到工业级产能的当代样本。",
+   "url": "https://www.boxcarpress.com/"
   }
  ]
 };

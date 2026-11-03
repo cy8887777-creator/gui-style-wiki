@@ -36,5 +36,32 @@ window.DSW.card["ai-native"]["cases"]={
    "url": "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot",
    "type": "official"
   }
+ ],
+ "real_cases": [
+  {
+   "name": "ChatGPT",
+   "desc": "本风格来源。2022 年 11 月发布的对话式 AI 把「对话流+流式逐字输出+打字点」定型为全行业界面范式；官方公告开篇即写明对话格式让模型能回答追问、承认错误——对话即界面的起点。",
+   "url": "https://openai.com/index/chatgpt/"
+  },
+  {
+   "name": "v0（Vercel）",
+   "desc": "对话生成界面的工具本体：单列对话流画布上流式产出可运行 UI，上下文引用卡与打字点语法与 ChatGPT 一脉相承，验证该范式向生产力工具迁移。",
+   "url": "https://v0.dev/"
+  },
+  {
+   "name": "GitHub Copilot",
+   "desc": "AI 编程助手的对话范式实例：侧边对话流、流式回答与内联轻交互，是对话即界面在开发工具里的落地形态（本卡 best_for 场景）。",
+   "url": "https://github.com/features/copilot"
+  },
+  {
+   "name": "DeepSeek 网页版",
+   "desc": "中文 AI 对话助手范本：常驻底部输入框、单列消息气泡、流式逐字输出与打字点占位，深底/纯白双模式共享同一套对话语法。",
+   "url": "https://chat.deepseek.com/"
+  },
+  {
+   "name": "豆包",
+   "desc": "字节跳动 AI 助手：气泡+流式回复+底部常驻输入框的 C 端实现，证明该范式在国民级移动/桌面场景的通用性。",
+   "url": "https://www.doubao.com/"
+  }
  ]
 };

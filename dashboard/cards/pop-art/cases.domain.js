@@ -26,6 +26,28 @@ window.DSW.card["pop-art"]["cases"]={
    "title": "波普艺术（ポップアート）风格解说（webclips）",
    "url": "https://webclips.jp/design/pop-art/",
    "type": "article"
+    },
+  {
+   "title": "Tate 艺术术语：波普艺术（Pop art）",
+   "url": "https://www.tate.org.uk/art/art-terms/p/pop-art",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "安迪·沃霍尔《玛丽莲双联画》(Marilyn Diptych)",
+   "desc": "丝网印刷的重复阵列＋高饱和平涂——把消费偶像变成印刷品，卡内 origin 的第一出处（Tate 馆藏页）——本风格来源",
+   "url": "https://www.tate.org.uk/art/artworks/warhol-marilyn-diptych-t03093"
+  },
+  {
+   "name": "罗伊·利希滕斯坦《Whaam!》",
+   "desc": "漫画分镜放大到建筑尺寸：Ben-Day 网点、粗黑描边、爆炸框——卡内 fp 网点与拟声母题的直接出处（Tate 馆藏页）",
+   "url": "https://www.tate.org.uk/art/artworks/lichtenstein-whaam-t00897"
+  },
+  {
+   "name": "披头士《Sgt. Pepper's Lonely Hearts Club Band》唱片封面",
+   "desc": "Peter Blake 拼贴拼装的封面——波普平面语言进入流行乐的经典样本（乐队官方专辑页）",
+   "url": "https://www.thebeatles.com/sgt-peppers-lonely-hearts-club-band-0"
   }
  ]
 };

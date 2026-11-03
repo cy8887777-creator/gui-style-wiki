@@ -4,7 +4,7 @@ window.DSW.card["vercel-geist"]["cases"]={
  "real_cases": [
   {
    "name": "Vercel",
-   "desc": "Vercel 云平台官网，Geist 设计系统发源地：全站 Geist Sans/Mono 字体，纯黑白灰高对比、无彩色装饰，1px 细边框卡片分层，典型工程师审美（页面源码含 geist-skip-nav 跳转锚点直证）。",
+   "desc": "本风格来源：Vercel 云平台官网，Geist 设计系统发源地：全站 Geist Sans/Mono 字体，纯黑白灰高对比、无彩色装饰，1px 细边框卡片分层，典型工程师审美（页面源码含 geist-skip-nav 跳转锚点直证）。",
    "url": "https://vercel.com"
   },
   {
@@ -16,6 +16,11 @@ window.DSW.card["vercel-geist"]["cases"]={
    "name": "v0",
    "desc": "Vercel 的 AI 全栈应用生成平台：界面采用 Geist 字体体系，黑白灰高对比底色、细边框模板卡片与分区，无彩色装饰，其生成组件的默认设计语言也是 Geist。",
    "url": "https://v0.app"
+  },
+  {
+   "name": "Turborepo",
+   "desc": "Vercel 官方开源的 JS/TS 构建加速工具官网：与 Next.js 同套黑白灰细边框开源站语言、Geist 字体与终端代码块（卡内 evidence 记 2026-10-26 已核验站点语言，本次复核可达）",
+   "url": "https://turborepo.dev"
   }
  ],
  "real_cases_evidence": "2026-10-26 实际 web_fetch 验证 4 站：vercel.com（HTTP 200，标题 Agentic Infrastructure，HTML 含 geist-skip-nav——Geist 设计系统直证）、nextjs.org（HTTP 200，黑白双版 logotype、$ npx 等宽命令行元素）、turborepo.dev（HTTP 200，与 Next.js 同款 Vercel OSS 黑白导航、终端代码块）、v0.app（HTTP 200，Vercel 旗下 AI 生成平台，同套黑白灰细边框语言）。turbo.build 与 v0.dev 为跨域重定向未计入，直接访问最终地址。已收满 3 条上限，turborepo.dev 作为第 4 条核实案例因 3 条上限未收录。",
@@ -47,6 +52,21 @@ window.DSW.card["vercel-geist"]["cases"]={
   {
    "title": "Geist — Vercel设计系统（官方）",
    "url": "https://vercel.com/geist/introduction",
+   "type": "official"
+  },
+  {
+   "title": "Geist Colors — 官方灰阶与系统色阶规范",
+   "url": "https://vercel.com/geist/colors",
+   "type": "official"
+  },
+  {
+   "title": "Geist Typography — 官方字阶规范（copy-14/label-12 等）",
+   "url": "https://vercel.com/geist/typography",
+   "type": "official"
+  },
+  {
+   "title": "Geist Materials — 官方材质与浮层阴影档位规范",
+   "url": "https://vercel.com/geist/materials",
    "type": "official"
   }
  ]

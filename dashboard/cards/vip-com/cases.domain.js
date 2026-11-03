@@ -21,12 +21,24 @@ window.DSW.card["vip-com"]["cases"]={
   {
    "title": "人人都是产品经理：唯品会体验报告（2020）",
    "url": "http://www.163.com/dy/article/FP513RT30511805E.html",
-   "type": "media"
+   "type": "article"
   },
   {
    "title": "亿欧：4.19 品牌特卖节（狂秒/奥莱馆命名）",
    "url": "https://www.iyiou.com/news/202404161064208",
-   "type": "media"
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "唯品会官网 vip.com",
+   "desc": "本风格来源：女性品牌特卖'线上奥莱'本体——玫红品红唯一强调色、档期制品牌专场楼层、特卖价×划线价永远成对出现",
+   "url": "https://www.vip.com"
+  },
+  {
+   "name": "唯品会 App（App Store 官方页）",
+   "desc": "移动端本体：10/20 点两波上新节奏、倒计时与抢购氛围四件套的官方货架",
+   "url": "https://apps.apple.com/cn/app/id417200582"
   }
  ]
 };

@@ -47,6 +47,16 @@ window.DSW.card["minimalism"]["cases"]={
    "title": "简约风格网站设计指南（附案例分析）",
    "url": "https://www.shopify.com/zh/blog/simple-website-design",
    "type": "article"
+  },
+  {
+   "title": "The Characteristics of Minimalism in Web Design（NN/g）",
+   "url": "https://www.nngroup.com/articles/characteristics-minimalism/",
+   "type": "article"
+  },
+  {
+   "title": "The Roots of Minimalism in Web Design（NN/g）",
+   "url": "https://www.nngroup.com/articles/roots-minimalism-web-design/",
+   "type": "article"
   }
  ]
 };

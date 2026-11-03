@@ -11,12 +11,20 @@ window.DSW.card["swiss-modernism-2"]["resources"]={
   {
    "name": "Space Grotesk 现代怪诞显示字体",
    "url": "https://github.com/floriankarsten/space-grotesk",
-   "type": "字体"
+   "type": "字体",
+   "note": "开源（OFL）现代怪诞体，卡内字体段点名的屏幕替代之一"
   },
   {
    "name": "Layoutit! Grid 网格排版生成器",
-   "url": "https://github.com/Leniolabs/layoutit-grid",
-   "type": "工具"
+   "url": "https://layoutit.com/",
+   "type": "工具",
+   "note": "在线 CSS Grid 可视化生成器，12 栏骨架快速出码（开源仓库 layoutit/layoutit-grid）"
+  },
+  {
+   "name": "Inter",
+   "url": "https://rsms.me/inter/",
+   "type": "字体",
+   "note": "Helvetica 的屏幕替代（OFL），卡内字体段点名的无衬线单一家族"
   }
  ]
 };

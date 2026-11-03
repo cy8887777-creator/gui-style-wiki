@@ -22,7 +22,7 @@ window.DSW.card["sketch-wireframe"]["cases"]={
  "references": [
   {
    "title": "Hand-drawn wireframe 手绘线框组件（Figma 社区）",
-   "url": "https://www.figma.com/ja-jp/community/file/1503538639582936779/hand-drawn-wireframe",
+   "url": "https://www.figma.com/community/file/1503538639582936779/hand-drawn-wireframe",
    "type": "article"
   },
   {
@@ -39,6 +39,32 @@ window.DSW.card["sketch-wireframe"]["cases"]={
    "title": "Wired Elements 官网：手绘随机感，每次渲染都不相同",
    "url": "https://wiredjs.com/",
    "type": "official"
+  },
+  {
+   "title": "What is a wireframe? A guide for non-designers（Balsamiq 官方教程）",
+   "url": "https://balsamiq.com/learn/articles/what-are-wireframes/",
+   "type": "official"
   }
- ]
-};
+ ],
+ "real_cases": [
+  {
+   "name": "Balsamiq",
+   "desc": "2008 年把手绘感线框工具化的产品：有意低保真、铅笔抖动线防止客户误当设计稿，未完成感由此成为界面语言——本风格来源",
+   "url": "https://balsamiq.com/product/"
+  },
+  {
+   "name": "Excalidraw",
+   "desc": "把手绘白板语言带火的协作工具（2020）：抖动线、手写体标注与占位图形的当代表达",
+   "url": "https://excalidraw.com/"
+  },
+  {
+   "name": "Wireframe.cc",
+   "desc": "极简在线线框工具：矩形、圆圈、叉框占位语汇的纯线框实现",
+   "url": "https://wireframe.cc/"
+  },
+  {
+   "name": "Hand-drawn wireframe（Figma 社区）",
+   "desc": "设计社区的手绘线框组件套件：抖动线与占位语汇可直接复用",
+   "url": "https://www.figma.com/community/file/1503538639582936779/hand-drawn-wireframe"
+  }
+ ]};

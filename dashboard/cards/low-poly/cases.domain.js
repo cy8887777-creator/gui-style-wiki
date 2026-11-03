@@ -32,8 +32,25 @@ window.DSW.card["low-poly"]["cases"]={
   },
   {
    "title": "three.js 材质 flatShading 官方源码注释",
-   "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/src/materials/MeshPhongMaterial.js",
+   "url": "https://github.com/mrdoob/three.js/blob/dev/src/materials/MeshPhongMaterial.js",
    "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "《古墓丽影》（Tomb Raider，1996）",
+   "desc": "本风格来源：PS1 多边形预算时代的棱面 3D 美学源头；官网 Classic 专区保存初代低模时代的形象资产",
+   "url": "https://www.tombraider.com/"
+  },
+  {
+   "name": "SUPERHOT",
+   "desc": "低模美学的当代标杆：纯色棱面 flat shading 的极简 FPS，「低多边形=风格主体」的代表作品",
+   "url": "https://superhotgame.com/"
+  },
+  {
+   "name": "Poly Bridge（Dry Cactus）",
+   "desc": "低模物理建造游戏系列官方页：棱面场景与载具的低多边形品牌语言",
+   "url": "https://drycactus.com/"
   }
  ]
 };

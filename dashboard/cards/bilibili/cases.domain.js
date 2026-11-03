@@ -15,9 +15,31 @@ window.DSW.card["bilibili"]["cases"]={
    "type": "official"
   },
   {
-   "title": "App Store：哔哩哔哩（v9.16.1 数据）",
-   "url": "https://apps.apple.com/cn/app/id3339981028",
+   "title": "App Store：哔哩哔哩-弹幕番剧直播高清视频（iOS 官方页）",
+   "url": "https://apps.apple.com/cn/app/id736536022",
    "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "哔哩哔哩官网",
+   "desc": "本风格来源：亮灰工作台+封面图海+弹幕浮层的本体，卡片计算样式实测底本（出处=官方站）",
+   "url": "https://www.bilibili.com/"
+  },
+  {
+   "name": "哔哩哔哩 iOS App（App Store 页）",
+   "desc": "官方商店页：App 默认少女粉主题、底栏五 Tab+中央凸起发布钮的移动端语法出处",
+   "url": "https://apps.apple.com/cn/app/id736536022"
+  },
+  {
+   "name": "哔哩哔哩直播",
+   "desc": "官方直播分区：二次元弹幕直播平台，弹幕共看在直播场景的变体",
+   "url": "https://live.bilibili.com/"
+  },
+  {
+   "name": "bilibili 会员购",
+   "desc": "官方票务周边分区：亮灰工作台 chrome 的商业化分支",
+   "url": "https://show.bilibili.com/"
   }
  ]
 };

@@ -71,14 +71,26 @@ window.DSW.card["vercel-geist"]["resources"]={
   {
    "name": "vercel/geist-font",
    "url": "https://github.com/vercel/geist-font",
-   "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。Geist 字体官方仓库，活跃；README 无 AI/agent 资源"
+   "type": "字体",
+   "note": "Geist 字体（Sans/Mono）官方仓库，活跃维护（GitHub API 复核未归档；网页抓取不稳时可经 api.github.com 核验）"
   },
   {
    "name": "vercel.com/blog/how-to-prompt-v0",
    "url": "https://vercel.com/blog/how-to-prompt-v0",
    "type": "官方AI资源",
    "note": "官方为 AI 提供的资源。Vercel 官方 v0 提示指南（HTTP 200）；通用内容，无 Geist 专属提示词，正文未提及 Geist 设计对齐"
+  },
+  {
+   "name": "Geist Font 官方页面",
+   "url": "https://vercel.com/font",
+   "type": "字体",
+   "note": "Geist 字体官方介绍与下载入口页（HTTP 200 已核验）"
+  },
+  {
+   "name": "Geist UI（社区 React 组件库）",
+   "url": "https://geist-ui.dev",
+   "type": "组件库",
+   "note": "实现 Geist 设计语言的社区 React 组件库，项目已归档（Archived），仅作风格实现参考"
   }
  ]
 };

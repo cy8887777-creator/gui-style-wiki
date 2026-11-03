@@ -30,6 +30,33 @@ window.DSW.card["metro"]["cases"]={
    "title": "Metro UI是什么？如何评价Metro UI设计风格？（FACEUI）",
    "url": "http://www.faceui.com/ui/detail/176.html",
    "type": "article"
+  },
+  {
+   "title": "方块？格子？磁贴！浅谈 Metro/Modern 界面的前世今生（Bilibili）",
+   "url": "https://www.bilibili.com/video/BV1Ss411q7z2",
+   "type": "design-media"
+  },
+  {
+   "title": "Segoe MDL2 Assets 图标官方文档（Microsoft Learn）",
+   "url": "https://learn.microsoft.com/en-us/windows/apps/design/iconography/segoe-ui-symbol-font",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Windows 8 开始屏幕",
+   "desc": "本风格来源：2012 年 Windows 8 磁贴开始屏幕即风格本体——纯色瓦片无缝拼贴、全小写细字重大标题；微软官方产品页已下线，以 Techulator 图文教程核对界面特征（实测 200，页题 How to use Metro interface in Windows 8 OS）。",
+   "url": "https://www.techulator.com/resources/5090-how-use-metro-interface-windows-os"
+  },
+  {
+   "name": "Windows Phone 7 发布实录（2010）",
+   "desc": "卡内 origin 起点：2010 年 Windows Phone 7 发布确立 Metro 设计语言（Zune/西雅图公交标识血统）；B 站转载的发布实录视频可核（2.67 万播放，标题吻合）。",
+   "url": "https://www.bilibili.com/video/BV1Ei4y1s79k"
+  },
+  {
+   "name": "Windows 8.1 开始屏幕磁贴",
+   "desc": "签名细节实物核对页：Tech Advisor 教程展示 1×1/2×2 瓦片尺寸、统一缝宽与磁贴增删，对应卡内 fp「直角瓦片无缝拼贴/20px 单位制」（实测 200，标题吻合）。",
+   "url": "https://www.techadvisor.com/article/727694/how-to-display-more-tiles-in-windows-8-1-on-the-start-screen.html"
   }
  ]
 };

@@ -39,6 +39,28 @@ window.DSW.card["flat-2x"]["cases"]={
    "title": "Material 官方 Elevation and Shadows：层级与阴影规范",
    "url": "https://m2.material.io/design/environment/elevation-and-shadows.html",
    "type": "official"
+  },
+  {
+   "title": "优设译文：25 个细致微妙的扁平化 2.0 风格网页设计",
+   "url": "https://www.uisdc.com/flat-design-2-examples",
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Material Design（Google）",
+   "desc": "2014 年 Google 发布的全平台设计语言：以纸片投影与同色系微渐变把扁平推向「半扁平」，被本卡 origin 定为扁平 2.0 思想的集大成者，官方站点即风格本体。本风格来源。",
+   "url": "https://m2.material.io/"
+  },
+  {
+   "name": "Treehouse",
+   "desc": "编程教育平台，Designmodo《Flat Design 2.0 Examples》（本卡 references 首条）点名的 25 个代表站之一：半扁平卡片、微渐变与长阴影图标的 2.0 面孔。",
+   "url": "https://teamtreehouse.com/learn-to-code"
+  },
+  {
+   "name": "Quotes Magazine",
+   "desc": "人物访谈杂志网站，同文收录的扁平 2.0 案例：纯色几何色块拼版加高饱和配色的杂志式页面。",
+   "url": "https://quotesmagazine.com/"
   }
  ]
 };

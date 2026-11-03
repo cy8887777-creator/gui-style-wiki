@@ -39,6 +39,33 @@ window.DSW.card["big-typography"]["cases"]={
    "title": "流式排印 Fluid Typography（CSS-Tricks）",
    "url": "https://css-tricks.com/snippets/css/fluid-typography/",
    "type": "article"
+  },
+  {
+   "title": "Refero Styles：Charlie Phipps design system（巨字排版站点收录页）",
+   "url": "https://styles.refero.design/style/7f6799d9-0733-4523-9a94-036b9ad3bf28",
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Refero Styles：Charlie Phipps design system 风格页",
+   "desc": "本风格来源：卡片案例图均取自此页，Refero 收录的巨字排版站点集（含 Ragged Edge 等）",
+   "url": "https://styles.refero.design/style/7f6799d9-0733-4523-9a94-036b9ad3bf28"
+  },
+  {
+   "name": "Ragged Edge 品牌官网",
+   "desc": "伦敦品牌设计工作室：整屏底色上铺一行超宽字标当 Hero，字即画面的实站样本",
+   "url": "https://raggededge.com/"
+  },
+  {
+   "name": "basement.studio 工作室官网",
+   "desc": "数字工作室以超大标题贯穿首屏，巨号标题与角落小字构成两级字号对比",
+   "url": "https://basement.studio/"
+  },
+  {
+   "name": "Obys Agency 工作室官网",
+   "desc": "排印驱动视觉的设计工作室：作品集以巨号标题+极小注释的两级层级组织",
+   "url": "https://obys.agency/"
   }
  ]
 };

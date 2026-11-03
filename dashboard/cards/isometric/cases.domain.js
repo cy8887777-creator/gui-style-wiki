@@ -31,11 +31,6 @@ window.DSW.card["isometric"]["cases"]={
    "type": "article"
   },
   {
-   "title": "2.5D图标拟物设计（站酷ZCOOL）",
-   "url": "https://www.zcool.com.cn/work/ZNzMxNTg4MTY=.html",
-   "type": "article"
-  },
-  {
    "title": "移动应用等距2.5D banner UI插画（幕后Muhou）",
    "url": "https://muhou.net/222256.html",
    "type": "article"
@@ -44,6 +39,28 @@ window.DSW.card["isometric"]["cases"]={
    "title": "理解等距插画（Linearity 博客英文专文）",
    "url": "https://www.linearity.io/blog/isometric-illustration/",
    "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "《模拟城市 2000》Special Edition（Maxis / GOG 官方授权在售页）",
+   "desc": "本风格来源：1993 年 Maxis 的《模拟城市 2000》以 30° 等距斜视角把城市化为可俯瞰的积木世界，是卡内 origin「模拟城市 2000 确立等距数字审美」所指的真实本体；GOG 为其官方授权在售页。实测可访问。",
+   "url": "https://www.gog.com/en/game/simcity_2000_special_edition"
+  },
+  {
+   "name": "Age of Empires II: Definitive Edition（World's Edge / Xbox 官网）",
+   "desc": "等距视角 RTS 的代表作：1999 年 Ensemble Studios 原作以等距地图与斜俯视角定义 RTS 数字审美，官网在售的决定版延续这一视角，对应卡内 origin「帝国时代」。实测可访问。",
+   "url": "https://www.ageofempires.com/games/aoeiide/"
+  },
+  {
+   "name": "isometric-contributions（GitHub 开源扩展）",
+   "desc": "浏览器扩展：把 GitHub 贡献热图渲染成等距像素楼块，一年提交记录立起一座 3D 城市——等距语言在真实 UI 数据可视化里的落地样本。经 GitHub API 核验（3.7k stars）。实测可访问。",
+   "url": "https://github.com/jasonlong/isometric-contributions"
+  },
+  {
+   "name": "Isometric Maps Builder（Awwwards 提名页）",
+   "desc": "设计社区真实项目：等距地图搭建器网页应用获 Awwwards 提名，提名页收录其截图与项目信息，对应卡内 best_for「城市规划展示/游戏地图」的应用面。实测可访问。",
+   "url": "https://www.awwwards.com/sites/isometric-maps-builder"
   }
  ]
 };

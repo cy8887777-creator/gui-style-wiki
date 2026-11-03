@@ -26,7 +26,24 @@ window.DSW.card["duozhuayu"]["cases"]={
   {
    "title": "品牌星球专访：虚拟多抓鱼的现实世界",
    "url": "https://www.brandstar.com.cn/in-depth/1815",
-   "type": "访谈"
+   "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "多抓鱼官网",
+   "desc": "本风格来源：白底大留白+灰调森林绿+品相区间价的'精品超市'自营语法——把二手做成人与书的体面",
+   "url": "https://www.duozhuayu.com/"
+  },
+  {
+   "name": "多抓鱼 App（iOS 官方应用商店页）",
+   "desc": "官方截屏可目验五段式首页与详情页语法：绿价橙钮、胶囊计数、白描叼鱼猫与书封实拍双图像系统",
+   "url": "https://apps.apple.com/cn/app/id1442757335"
+  },
+  {
+   "name": "多抓鱼上海安福路门店（Déjà Vu Recycle Store）",
+   "desc": "门店与界面同构同源的空间证据：业主 brief'干净明亮、不过度设计'、低饱和让位给书籍实拍",
+   "url": "https://www.gooood.cn/en/deja-vu-recycle-store-china-by-offhand-practice.htm"
   }
  ]
 };

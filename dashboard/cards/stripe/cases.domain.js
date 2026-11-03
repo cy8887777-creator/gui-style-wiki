@@ -27,11 +27,6 @@ window.DSW.card["stripe"]["cases"]={
  ],
  "references": [
   {
-   "title": "Stripe支付流程（CSDN）",
-   "url": "https://blog.csdn.net/qq_24884955/article/details/86689626",
-   "type": "article"
-  },
-  {
    "title": "Stripe 官网首页（渐变顶带现状）",
    "url": "https://stripe.com",
    "type": "official"
@@ -45,6 +40,23 @@ window.DSW.card["stripe"]["cases"]={
    "title": "Stripe 官网渐变效果逆向教程",
    "url": "https://kevinhufnagl.com/how-to-stripe-website-gradient-effect/",
    "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Stripe 官网",
+   "desc": "本风格来源：2016 改版确立「渐变顶带+网格底+文档排版」的原典（品牌卡自家真实产品）",
+   "url": "https://stripe.com"
+  },
+  {
+   "name": "Stripe Payments 产品页",
+   "desc": "深蓝底顶部渐变光带加白细线网格加纯白文档区的完整产品营销页实现",
+   "url": "https://stripe.com/payments"
+  },
+  {
+   "name": "Stripe Apps 设计指南（官方文档）",
+   "desc": "官方界面设计规范：代码示例一等公民、三栏文档排版的页面语法出处",
+   "url": "https://docs.stripe.com/stripe-apps/design"
   }
  ]
 };

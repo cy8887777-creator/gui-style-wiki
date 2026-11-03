@@ -27,19 +27,36 @@ window.DSW.card["watercolor"]["cases"]={
  ],
  "references": [
   {
-   "title": "Case Study: David Whyte Experience by Immersive Garden（Awwwards）",
-   "url": "https://www.awwwards.com/case-study-david-whyte-experience-by-immersive-garden.html",
+   "title": "AI 新手教程！手把手教你打造柔和幻美的水彩笔刷（优设）",
+   "url": "https://www.uisdc.com/ai-create-fabulous-brush",
    "type": "article"
   },
   {
    "title": "水彩语言（CNKI 术语百科）",
    "url": "https://wiki.cnki.com.cn/HotWord/1439271.htm",
-   "type": "wiki"
+   "type": "article"
   },
   {
    "title": "正金仙珠宝服饰精品网页设计案例（新视野网页设计）",
    "url": "https://www.newscan.com.tw/web-design-cases/case-detail-3550.htm",
+   "type": "design-media"
+  },
+  {
+   "title": "Watercolour Glossary（Sketching Now 水彩术语表）",
+   "url": "https://www.sketchingnow.com/watercolour-glossary",
    "type": "article"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Tate《Watercolour》水彩艺术术语页",
+   "desc": "本风格来源：水彩媒介本体——湿纸晕染、水痕与透明叠色是这套 UI 语言的物理母体",
+   "url": "https://www.tate.org.uk/art/art-terms/w/watercolour"
+  },
+  {
+   "name": "正金仙珠宝官网（au9999.com.tw）",
+   "desc": "生产环境里的水彩网页：粉嫩水彩渐变打底的珠宝服饰品牌站——新视野设计案例档案收录的在营真实站点",
+   "url": "https://www.au9999.com.tw"
   }
  ]
 };

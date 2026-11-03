@@ -24,21 +24,43 @@ window.DSW.card["frutiger-aero"]["cases"]={
    "txt": "Y2K 金属糖果色、千禧初的电子想象；Frutiger Aero 水润自然、2005 年的生态想象"
   }
  ],
+ "real_cases": [
+  {
+   "name": "Nintendo Wii（任天堂官方 Wii 页）",
+   "desc": "2006 年任天堂主机的官方遗留页（nintendo.co.jp 现仍在线）：Wii 频道白底水蓝、光泽圆润的界面是本风格的时代真品代表。本风格来源（Vista/Aero 官方页已全部退役，Wii 为现存官方本体页）。",
+   "url": "https://www.nintendo.co.jp/wii/"
+  },
+  {
+   "name": "Frutiger Aero Archive（风格档案馆）",
+   "desc": "系统收录 Windows Vista/7 Aero、Wii、Zune 时代界面与广告物证的在线档案馆，本卡案例图出处；Aero 官方页退役后为现存最佳本体物证入口。",
+   "url": "https://frutigeraeroarchive.org/"
+  },
+  {
+   "name": "7.css（Windows 7 界面复刻框架）",
+   "desc": "设计社区真实项目：以 CSS 忠实复刻 Windows 7 Aero 玻璃语言（光泽面、辉光按钮、大圆角），佐证该系统 UI 的标志性；在线演示 khang-nd.github.io/7.css。",
+   "url": "https://github.com/khang-nd/7.css"
+  }
+ ],
  "references": [
   {
    "title": "Frutiger Aero Archive（风格档案馆）",
    "url": "https://frutigeraeroarchive.org/",
-   "type": "wiki"
+   "type": "design-media"
   },
   {
    "title": "CARI 美学词条：Frutiger Aero（追认命名方）",
    "url": "https://cari.institute/aesthetics/frutiger-aero",
-   "type": "wiki"
+   "type": "design-media"
   },
   {
    "title": "Frutiger Aero 2007 风格指南",
    "url": "https://designbycurio.com/zh/learn/frutiger-aero-2007",
    "type": "article"
+  },
+  {
+   "title": "Frutiger Aero Archive Blog：How to nail the Web 2.0 Gloss look on your website",
+   "url": "https://frutigeraeroarchive.org/blog/posts/20_09_2025",
+   "type": "design-media"
   }
  ]
 };

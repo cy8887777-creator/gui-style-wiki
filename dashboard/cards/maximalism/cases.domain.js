@@ -49,6 +49,28 @@ window.DSW.card["maximalism"]["cases"]={
    "title": "风格谱：极繁主义视觉特征与识别指南",
    "url": "https://styleatlas.art/styles/maximalism/",
    "type": "article"
+  },
+  {
+   "title": "Behance Maximalist Portfolio 设计系统与 DESIGN.md（Curio）",
+   "url": "https://designbycurio.com/zh/behance-maximalist-folio",
+   "type": "design-media"
+  },
+  {
+   "title": "Deezen「Maximalism」专题聚合",
+   "url": "https://www.dezeen.com/tag/maximalism/",
+   "type": "design-media"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "《草莓窃贼》Strawberry Thief（V&A 藏，William Morris，1883）",
+   "desc": "本风格来源：维多利亚时代繁密植物纹样的标志实物——纹样循环、藤蔓母题与多层底色的工艺范本（V&A 博物馆藏品页）",
+   "url": "https://collections.vam.ac.uk/item/O89650/strawberry-thief-furnishing-fabric-morris-william/"
+  },
+  {
+   "name": "Gucci 官网",
+   "desc": "满版老花纹样与撞色印花的奢侈品牌视觉：极繁「纹样循环有逻辑」在当代品牌系统的延续",
+   "url": "https://www.gucci.com/us/en/"
   }
  ]
 };

@@ -44,6 +44,28 @@ window.DSW.card["liquid-glass"]["cases"]={
    "title": "WWDC25《Meet Liquid Glass》官方视频页（含文字稿）",
    "url": "https://developer.apple.com/videos/play/wwdc2025/219/",
    "type": "official"
+  },
+  {
+   "title": "WWDC25《Get to know the new design system》官方视频页",
+   "url": "https://developer.apple.com/videos/play/wwdc2025/356/",
+   "type": "official"
+  }
+ ],
+ "real_cases": [
+  {
+   "name": "Apple Newsroom 发布稿（中国大陆）",
+   "desc": "WWDC25 官方发布稿：玻璃层实时折射底层内容、随设备姿态流动的全平台新设计语言——本风格来源。",
+   "url": "https://www.apple.com.cn/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/"
+  },
+  {
+   "name": "AndroidLiquidGlass（Kyant0）",
+   "desc": "Compose Multiplatform 的 Liquid Glass 复刻：折射与形变在 Android 侧的设计社区真实项目。",
+   "url": "https://github.com/Kyant0/AndroidLiquidGlass"
+  },
+  {
+   "name": "liquid-dom（AndrewPrifer）",
+   "desc": "「Liquid Glass for the Web」的 DOM 复刻：透镜折射与流动边界的 Web 设计社区真实项目。",
+   "url": "https://github.com/AndrewPrifer/liquid-dom"
   }
  ]
 };
