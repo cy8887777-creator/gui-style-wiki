@@ -71,7 +71,8 @@ window.DSW_DATA = {
     "web",
     "mobile"
    ],
-   "feel": "昂贵、精密、有分量——产品发布会主 KV 的高级感。"
+   "feel": "昂贵、精密、有分量——产品发布会主 KV 的高级感。",
+   "official_site": "https://www.blender.org/features/rendering/"
   },
   {
    "id": "acid-graphics",
@@ -143,7 +144,8 @@ window.DSW_DATA = {
     "mobile"
    ],
    "feel": "刺激、粘稠、迷幻电子——视觉上的酸性糖果，含一下就麻。",
-   "evolves_from": "psychedelic"
+   "evolves_from": "psychedelic",
+   "official_site": "https://isux.tencent.com/articles/qqjoy-design.html"
   },
   {
    "id": "aero-glass",
@@ -365,7 +367,8 @@ window.DSW_DATA = {
    "platforms": [
     "mobile"
    ],
-   "feel": "冷、稳、可信的壳，装着热、闹、多彩的内容——金融信任感是底色。"
+   "feel": "冷、稳、可信的壳，装着热、闹、多彩的内容——金融信任感是底色。",
+   "official_site": "https://design.alipay.com/"
   },
   {
    "id": "analog-horror",
@@ -510,7 +513,8 @@ window.DSW_DATA = {
    "platforms": [
     "web",
     "web-admin"
-   ]
+   ],
+   "official_site": "https://ant.design/"
   },
   {
    "id": "anti-design",
@@ -649,7 +653,8 @@ window.DSW_DATA = {
    "platforms": [
     "web",
     "mobile"
-   ]
+   ],
+   "official_site": "https://developer.apple.com/design/human-interface-guidelines/"
   },
   {
    "id": "aqua",
@@ -795,7 +800,8 @@ window.DSW_DATA = {
    "platforms": [
     "web",
     "web-admin"
-   ]
+   ],
+   "official_site": "https://arco.design/"
   },
   {
    "id": "art-deco",
@@ -1074,7 +1080,8 @@ window.DSW_DATA = {
    "platforms": [
     "web",
     "web-admin"
-   ]
+   ],
+   "official_site": "https://atlassian.design/"
   },
   {
    "id": "atomic-punk",
@@ -1656,7 +1663,8 @@ window.DSW_DATA = {
     "mobile",
     "web"
    ],
-   "feel": "亮、薄、密——冷静的封面图海工作台，永远叠着一层热的声音。"
+   "feel": "亮、薄、密——冷静的封面图海工作台，永远叠着一层热的声音。",
+   "official_site": "https://www.bilibili.com/"
   },
   {
    "id": "biomimetic",
@@ -2003,7 +2011,8 @@ window.DSW_DATA = {
    "platforms": [
     "web",
     "web-admin"
-   ]
+   ],
+   "official_site": "https://www.carbondesignsystem.com/"
   },
   {
    "id": "cassette-futurism",
@@ -2672,7 +2681,8 @@ window.DSW_DATA = {
     "watch",
     "car"
    ],
-   "feel": "温润、干净、通透——像水从指缝流过，安静但活着。"
+   "feel": "温润、干净、通透——像水从指缝流过，安静但活着。",
+   "official_site": "https://www.coloros.com/"
   },
   {
    "id": "comic-halftone",
@@ -3400,7 +3410,8 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
-   "feel": "深邃、专注、指尖发光——熄灯后的屏幕只剩内容在亮。"
+   "feel": "深邃、专注、指尖发光——熄灯后的屏幕只剩内容在亮。",
+   "official_site": "https://developer.apple.com/design/human-interface-guidelines/dark-mode"
   },
   {
    "id": "dewu",
@@ -3481,7 +3492,8 @@ window.DSW_DATA = {
    "platforms": [
     "mobile"
    ],
-   "feel": "潮流鉴定实验室×潮流杂志——高密度、信息满、信任感被做成仪式。"
+   "feel": "潮流鉴定实验室×潮流杂志——高密度、信息满、信任感被做成仪式。",
+   "official_site": "https://www.dewu.com/"
   },
   {
    "id": "diegetic-ui",
@@ -3706,7 +3718,8 @@ window.DSW_DATA = {
     "mobile",
     "web"
    ],
-   "feel": "素净、克制、书卷气、慢——把豆友当读者，把长评短评当文献正文排。"
+   "feel": "素净、克制、书卷气、慢——把豆友当读者，把长评短评当文献正文排。",
+   "official_site": "https://www.douban.com/"
   },
   {
    "id": "douyin",
@@ -3787,7 +3800,8 @@ window.DSW_DATA = {
    "platforms": [
     "mobile"
    ],
-   "feel": "沉浸、极简、算法主导——'抖音里没有时间'，选择权给算法不给用户。"
+   "feel": "沉浸、极简、算法主导——'抖音里没有时间'，选择权给算法不给用户。",
+   "official_site": "https://www.douyin.com/"
   },
   {
    "id": "dunhuang",
@@ -3866,7 +3880,8 @@ window.DSW_DATA = {
     "web",
     "mobile"
    ],
-   "feel": "苍茫、绚烂、时间的包浆——洞窟里一千年前的画还没干透。"
+   "feel": "苍茫、绚烂、时间的包浆——洞窟里一千年前的画还没干透。",
+   "official_site": "https://www.dha.ac.cn/"
   },
   {
    "id": "duozhuayu",
@@ -3946,7 +3961,8 @@ window.DSW_DATA = {
     "mobile",
     "web"
    ],
-   "feel": "干净、明亮、文艺但不复古——旧物重新遇见的 Déjà Vu。"
+   "feel": "干净、明亮、文艺但不复古——旧物重新遇见的 Déjà Vu。",
+   "official_site": "https://www.duozhuayu.com/"
   },
   {
    "id": "e-ink-paper",
@@ -4269,7 +4285,8 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
-   "feel": "规整、工业、可预期——像一辆永远准点的班车。"
+   "feel": "规整、工业、可预期——像一辆永远准点的班车。",
+   "official_site": "https://element-plus.org/zh-CN/"
   },
   {
    "id": "esports-hud",
@@ -4485,7 +4502,8 @@ window.DSW_DATA = {
    "one": "Figma 风：暗画布上亮色选中框——设计工具终于长得像设计过的。",
    "platforms": [
     "web"
-   ]
+   ],
+   "official_site": "https://www.figma.com/"
   },
   {
    "id": "flat-2x",
@@ -4687,7 +4705,8 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
-   "evolves_from": "metro"
+   "evolves_from": "metro",
+   "official_site": "https://fluent2.microsoft.design/"
   },
   {
    "id": "flyme",
@@ -4753,7 +4772,8 @@ window.DSW_DATA = {
     "mobile",
     "car"
    ],
-   "feel": "轻灵、细腻、从容——诗意的文案与克制的留白，像一本竖排小集。"
+   "feel": "轻灵、细腻、从容——诗意的文案与克制的留白，像一本竖排小集。",
+   "official_site": "https://www.flyme.com/"
   },
   {
    "id": "frutiger-aero",
@@ -5421,7 +5441,8 @@ window.DSW_DATA = {
     "watch",
     "car"
    ],
-   "feel": "冷静、克制、精致、年轻——像清晨雪原上升起的第一缕蓝光。"
+   "feel": "冷静、克制、精致、年轻——像清晨雪原上升起的第一缕蓝光。",
+   "official_site": "https://developer.huawei.com/consumer/cn/design/"
   },
   {
    "id": "high-tech",
@@ -5742,7 +5763,8 @@ window.DSW_DATA = {
     "car",
     "home"
    ],
-   "feel": "年轻、亲和、感官化——热闹但不廉价，流畅得'一气呵成'。"
+   "feel": "年轻、亲和、感官化——热闹但不廉价，流畅得'一气呵成'。",
+   "official_site": "https://hyperos.mi.com/"
   },
   {
    "id": "inflated-3d",
@@ -6327,7 +6349,8 @@ window.DSW_DATA = {
     "watch",
     "tv"
    ],
-   "feel": "克制、数据、成就——321 倒计时起手，动效预算花在激励闭环上。"
+   "feel": "克制、数据、成就——321 倒计时起手，动效预算花在激励闭环上。",
+   "official_site": "https://gotokeep.com/"
   },
   {
    "id": "letterpress",
@@ -6475,7 +6498,8 @@ window.DSW_DATA = {
    "platforms": [
     "web",
     "web-admin"
-   ]
+   ],
+   "official_site": "https://linear.app/"
   },
   {
    "id": "liquid-glass",
@@ -6554,7 +6578,8 @@ window.DSW_DATA = {
     "mobile"
    ],
    "feel": "晶莹、流动、科技珠宝感——像一滴有形状的水裹着界面。",
-   "evolves_from": "glassmorphism"
+   "evolves_from": "glassmorphism",
+   "official_site": "https://developer.apple.com/design/"
   },
   {
    "id": "lo-fi",
@@ -6843,7 +6868,8 @@ window.DSW_DATA = {
     "tablet",
     "pc"
    ],
-   "feel": "圆润明亮生动，克制处近原生 Android 的轻，装饰处有魔法道具的存在感。"
+   "feel": "圆润明亮生动，克制处近原生 Android 的轻，装饰处有魔法道具的存在感。",
+   "official_site": "https://www.honor.com/cn/magic-os/"
   },
   {
    "id": "material-design",
@@ -6913,7 +6939,8 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
-   "evolves_from": "flat-2x"
+   "evolves_from": "flat-2x",
+   "official_site": "https://m3.material.io/"
   },
   {
    "id": "maximalism",
@@ -7211,7 +7238,8 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
-   "evolves_from": "swiss-style"
+   "evolves_from": "swiss-style",
+   "official_site": "https://learn.microsoft.com/en-us/windows/apps/design/"
   },
   {
    "id": "mid-century",
@@ -7793,7 +7821,8 @@ window.DSW_DATA = {
     "web",
     "pc"
    ],
-   "feel": "克制（白）+单点拟物（黑胶）+情感（乐评）——像一本会唱歌的杂志。"
+   "feel": "克制（白）+单点拟物（黑胶）+情感（乐评）——像一本会唱歌的杂志。",
+   "official_site": "https://music.163.com/"
   },
   {
    "id": "neubrutalism",
@@ -8087,7 +8116,8 @@ window.DSW_DATA = {
     "web-admin"
    ],
    "feel": "轻快、随性、干事的样子——像一张刚摊开的白纸，写着写着就有了结构。",
-   "evolves_from": "minimalism"
+   "evolves_from": "minimalism",
+   "official_site": "https://www.notion.com/"
   },
   {
    "id": "op-art",
@@ -8371,7 +8401,8 @@ window.DSW_DATA = {
     "tablet",
     "watch"
    ],
-   "feel": "清净、简约、减负——却用物理世界的质感制造'简单却激动人心'的惊奇。"
+   "feel": "清净、简约、减负——却用物理世界的质感制造'简单却激动人心'的惊奇。",
+   "official_site": "https://www.vivo.com.cn/originos/"
   },
   {
    "id": "palace-style",
@@ -8444,7 +8475,8 @@ window.DSW_DATA = {
     "web",
     "mobile"
    ],
-   "feel": "恢弘、严整、等级分明——朱门一开，六百年的秩序扑面而来。"
+   "feel": "恢弘、严整、等级分明——朱门一开，六百年的秩序扑面而来。",
+   "official_site": "https://www.dpm.org.cn/"
   },
   {
    "id": "papercut",
@@ -8651,7 +8683,8 @@ window.DSW_DATA = {
    "platforms": [
     "web",
     "web-admin"
-   ]
+   ],
+   "official_site": "https://polaris.shopify.com/"
   },
   {
    "id": "pop-art",
@@ -9433,7 +9466,8 @@ window.DSW_DATA = {
     "web",
     "mobile"
    ],
-   "feel": "颗粒、鲜活、手工的工业感——像地下乐队的限量海报。"
+   "feel": "颗粒、鲜活、手工的工业感——像地下乐队的限量海报。",
+   "official_site": "https://www.riso.com/"
   },
   {
    "id": "rpg-fantasy-ui",
@@ -9790,7 +9824,8 @@ window.DSW_DATA = {
    "platforms": [
     "web",
     "web-admin"
-   ]
+   ],
+   "official_site": "https://ui.shadcn.com/"
   },
   {
    "id": "sketch-wireframe",
@@ -10075,7 +10110,8 @@ window.DSW_DATA = {
     "web",
     "mobile"
    ],
-   "feel": "悬浮、通透、未来已戴在脸上——窗外的光线会落在界面上。"
+   "feel": "悬浮、通透、未来已戴在脸上——窗外的光线会落在界面上。",
+   "official_site": "https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos"
   },
   {
    "id": "steampunk",
@@ -10365,7 +10401,8 @@ window.DSW_DATA = {
    "platforms": [
     "web",
     "mobile"
-   ]
+   ],
+   "official_site": "https://stripe.com"
   },
   {
    "id": "swiss-modernism-2",
@@ -10722,7 +10759,8 @@ window.DSW_DATA = {
    "platforms": [
     "web",
     "web-admin"
-   ]
+   ],
+   "official_site": "https://tdesign.tencent.com/"
   },
   {
    "id": "teletext",
@@ -11095,7 +11133,8 @@ window.DSW_DATA = {
    "platforms": [
     "mobile"
    ],
-   "feel": "轻快、清爽、手势友好——像一台顺滑的自动售货机。"
+   "feel": "轻快、清爽、手势友好——像一台顺滑的自动售货机。",
+   "official_site": "https://vant-ui.github.io/vant/"
   },
   {
    "id": "vaporwave",
@@ -11246,7 +11285,8 @@ window.DSW_DATA = {
    "platforms": [
     "web",
     "web-admin"
-   ]
+   ],
+   "official_site": "https://vercel.com/geist/introduction"
   },
   {
    "id": "victorian",
@@ -11398,7 +11438,8 @@ window.DSW_DATA = {
     "mobile",
     "web"
    ],
-   "feel": "热闹而体面——玫红系的女性亲和力叠着品牌正品的信任感。"
+   "feel": "热闹而体面——玫红系的女性亲和力叠着品牌正品的信任感。",
+   "official_site": "https://www.vip.com/"
   },
   {
    "id": "voxel",
@@ -11775,7 +11816,8 @@ window.DSW_DATA = {
     "mobile",
     "web"
    ],
-   "feel": "热闹、密集、议程优先——是报纸广场，不是杂志。"
+   "feel": "热闹、密集、议程优先——是报纸广场，不是杂志。",
+   "official_site": "https://weibo.com/"
   },
   {
    "id": "weirdcore",
@@ -11931,7 +11973,8 @@ window.DSW_DATA = {
     "web",
     "pc"
    ],
-   "feel": "干净、安静、书卷气——被圈内当'阅读 App 排版标杆'。"
+   "feel": "干净、安静、书卷气——被圈内当'阅读 App 排版标杆'。",
+   "official_site": "https://weread.qq.com/"
   },
   {
    "id": "weui",
@@ -12014,7 +12057,8 @@ window.DSW_DATA = {
     "mobile",
     "web"
    ],
-   "feel": "干净、官方、可靠——像政务大厅而不是商场。"
+   "feel": "干净、官方、可靠——像政务大厅而不是商场。",
+   "official_site": "https://weui.io/"
   },
   {
    "id": "wild-west",
@@ -12380,7 +12424,8 @@ window.DSW_DATA = {
    "platforms": [
     "mobile"
    ],
-   "feel": "热闹、话痨、市井——蒙德里安式的黄黑白撞色，杂而不乱。"
+   "feel": "热闹、话痨、市井——蒙德里安式的黄黑白撞色，杂而不乱。",
+   "official_site": "https://www.goofish.com/"
   },
   {
    "id": "xiaohongshu",
@@ -12462,7 +12507,8 @@ window.DSW_DATA = {
     "mobile",
     "web"
    ],
-   "feel": "轻、薄、白——像一本略有生活磨损的生活方式杂志，页缝里夹着别人手写的便利贴。"
+   "feel": "轻、薄、白——像一本略有生活磨损的生活方式杂志，页缝里夹着别人手写的便利贴。",
+   "official_site": "https://www.xiaohongshu.com/"
   },
   {
    "id": "y2k",

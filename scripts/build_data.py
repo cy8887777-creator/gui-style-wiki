@@ -8,7 +8,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 BASE = r'C:/Users/admin/Desktop/design-style-wiki'
 CARDS = BASE + r'/dashboard/cards'
 DASH = BASE + r'/dashboard'
-LIGHT = ['id','zh','en','family','era','mode','tags','best_for','avoid_for','gui_tier','heat','scene','source','verified','fp','colors','cover','summary','one','platforms','feel','evolves_from']
+LIGHT = ['id','zh','en','family','era','mode','tags','best_for','avoid_for','gui_tier','heat','scene','source','verified','fp','colors','cover','summary','one','platforms','feel','evolves_from','official_site']
 DOMAINS = ['prompt','gui','cases','official','resources','gen']
 
 def guard():
