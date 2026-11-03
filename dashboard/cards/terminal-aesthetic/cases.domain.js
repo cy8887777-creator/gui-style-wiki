@@ -39,6 +39,21 @@ window.DSW.card["terminal-aesthetic"]["cases"]={
    "title": "The Matrix (1999) 片头解析（Art of the Title）",
    "url": "https://www.artofthetitle.com/title/the-matrix/",
    "type": "design-media"
+  },
+  {
+   "title": "ECMA-48 标准页（ANSI 转义序列与 SGR 反显的原始规范，Ecma International）",
+   "url": "https://www.ecma-international.org/publications-and-standards/standards/ecma-48/",
+   "type": "official"
+  },
+  {
+   "title": "Windows Terminal 官方文档（Microsoft Learn）",
+   "url": "https://learn.microsoft.com/en-us/windows/terminal/",
+   "type": "official"
+  },
+  {
+   "title": "PHOSPHOR 终端风网站模板（Framer Marketplace）",
+   "url": "https://www.framer.com/marketplace/templates/phosphor-terminal/",
+   "type": "design-media"
   }
  ],
  "real_cases": [

@@ -66,6 +66,21 @@ window.DSW.card["ukiyo-e"]["cases"]={
    "title": "ShiUI GitHub 仓库（浮世绘风 UI 组件系统）",
    "url": "https://github.com/psychosomat/ShiUI",
    "type": "official"
+  },
+  {
+   "title": "Under the Wave off Kanagawa 藏品页（大都会艺术博物馆开放收藏，JP1847）",
+   "url": "https://www.metmuseum.org/art/collection/search/45434",
+   "type": "official"
+  },
+  {
+   "title": "Japonisme（大都会 Heilbrunn 艺术史时间线专文：浮世绘与印象派）",
+   "url": "https://www.metmuseum.org/toah/hd/jpon/hd_jpon.htm",
+   "type": "article"
+  },
+  {
+   "title": "すみだ北斎美術館（墨田北斋美术馆官方网站：北斋与浮世绘专题馆藏）",
+   "url": "https://hokusai-museum.jp/",
+   "type": "official"
   }
  ]
 };

@@ -41,6 +41,21 @@ window.DSW.card["gen-z-chaos"]["cases"]={
    "title": "Gen Z Broke the Marketing Funnel: Now What?（Communication Arts Webpick）",
    "url": "https://www.commarts.com/webpicks/gen-z-broke-the-marketing-funnel-now-what",
    "type": "design-media"
+  },
+  {
+   "title": "Noomo Agency：Vogue Business「Gen Z 营销报告」互动编辑专题项目页（本风格来源案例）",
+   "url": "https://noomoagency.com/work/vogue-business-gen-z-interactive-editorial-design",
+   "type": "official"
+  },
+  {
+   "title": "Brutalist Websites（brutalist 族网页案例档案馆：卡内反设计/极繁近亲的在线谱系）",
+   "url": "https://brutalistwebsites.com/",
+   "type": "design-media"
+  },
+  {
+   "title": "平面设计年度趋势长文（99designs Blog：Gen Z、拼贴与 Y2K 趋势条目）",
+   "url": "https://99designs.com/blog/trends/graphic-design-trends/",
+   "type": "article"
   }
  ]
 };
