@@ -4,13 +4,13 @@
 
 **字体、边框与原生控件是风格主体，布局与动效不强行风格化**
 
-窄带判定的落点。NN/g《Brutalism and Antidesign》把 brutalism 定义为 raw、unadorned，落到「近乎裸 HTML + 蓝链接 + 单色等宽字」，只交代字体、颜色与控件层，没给栅格或动效规范；因此布局与动效两段放开，避免把「没设计」扩写成新规则。
+窄带判定的落点：NN/g 把 brutalism 定义为 raw、unadorned，落到「近乎裸 HTML+蓝链接+单色等宽字」，只交代字体、颜色与控件层；布局与动效两段放开，防把「没设计」扩写成新规则。
 
 ## 2
 
 **几乎裸的 HTML，蓝链接、等宽字、没有装饰**
 
-压缩自 NN/g 原文：brutalism 常表现为「bare-bones, almost naked HTML site with blue links and monochromatic Monospace text」，并明确它承接九十年代早期网页（Craigslist、Drudge Report）。写「几乎裸」而非全裸，是给内容语义结构留位置。
+压缩自 NN/g：brutalism 常表现为 bare-bones 的裸 HTML+蓝链接+单色等宽字，并承接九十年代早期网页（Craigslist、Drudge Report）；写「几乎裸」而非全裸，给内容语义结构留位置。
 
 ## 3
 

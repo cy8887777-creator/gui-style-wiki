@@ -18,6 +18,10 @@ window.DSW.card["risograph"]["cases"]={
   {
    "id": "pop-art",
    "txt": "波普的网点是商业印刷的精准；riso 的颗粒与错位是故意的误差"
+  },
+  {
+   "id": "memphis-design",
+   "txt": "同为海报感大色块：孟菲斯的几何是装饰狂欢（点线面任意拼、图案满铺）；riso 受工艺纪律约束（同屏至多三专色、无渐变、滚筒颗粒）——一个任性铺张，一个少而撞"
   }
  ],
  "references": [

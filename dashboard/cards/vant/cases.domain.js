@@ -1,10 +1,15 @@
 /* 域真源：vant / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["vant"]=window.DSW.card["vant"]||{};
 window.DSW.card["vant"]["cases"]={
+ "lineage": "2017 有赞前端团队开源，服务移动商城场景起家；后成 Vue 生态移动端装机量第一的组件库——国内移动 H5 的事实标准（Vant Weapp 将同一语言带进微信小程序侧）。",
  "confuse": [
   {
    "id": "element-plus",
    "txt": "同为 Vue 系但轴不同：Element Plus 是桌面中后台组件，Vant 是移动 H5 组件——别拿 Vant 做后台、也别拿 Element 做 H5"
+  },
+  {
+   "id": "weui",
+   "txt": "同为移动 H5 组件语言：weui 是微信生态原生语法（微信绿、cells 列表、半屏弹层，服务微信内页面）；Vant 是跨场景通用库（#1989FA 轻蓝、商城组件齐：商品卡/优惠券/SKU 选择器）——一个长在微信里，一个长在商城里"
   }
  ],
  "references": [

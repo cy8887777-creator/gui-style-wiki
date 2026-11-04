@@ -10,7 +10,7 @@ window.DSW.card["post-soviet"]["prompt"]={
    "note": "色彩是这张卡的第一识别槽。「晒褪」把它与国营复古的建设橘红（#E8542A，亮得理直气壮）划开：同一宣传画母题，一个是当年胶印的高饱和，一个是解体后的氧化褪色。三色值取自卡内 colors 字段，属维基自定值，非官方规范。"
   },
   {
-   "anchor": "Helvetica 类 grotesque 是正宗——Pragmatica 这类苏制",
+   "anchor": "Helvetica 类 grotesque 是正宗",
    "note": "后苏联字体底子并非随便混，有谱系：Pragmatica 由 Tarbeev 等人署名（Adobe Fonts 档案页核实），是 Helvetica 的西里尔化孪生、俄文语境的「苏制 Helvetica」——防生成器换成圆润几何无衬线。"
   },
   {

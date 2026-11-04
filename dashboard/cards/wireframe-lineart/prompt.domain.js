@@ -7,7 +7,7 @@ window.DSW.card["wireframe-lineart"]["prompt"]={
  "prompt_notes": [
   {
    "anchor": "全部棱边与关键环线都画出（含被遮挡的背面线）",
-   "note": "线框的定义就是仅渲染棱边的三维表示，HandWiki《Wire-frame model》条目与 Britannica 均如此描述；保留背面线是它区别于实体渲染的关键——实体渲染要做隐藏面消除，线框不做，「看得穿」才成立。这句防 AI 按直觉只画朝向观众的面。"
+   "note": "线框=仅渲染棱边的三维表示（HandWiki《Wire-frame model》与 Britannica 均如此描述）；实体渲染做隐藏面消除，线框不做，保留背面线「看得穿」才成立——防 AI 按直觉只画朝向观众的面。"
   },
   {
    "anchor": "测量粉 #F0ABFC 只给辅助虚线、轴线与标注点",

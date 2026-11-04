@@ -5,7 +5,7 @@ en: Op Art
 family: postmodern-pop
 era: 1960s
 mode: light
-tags: ["高对比", "几何", "渐变"]
+tags: ["高对比", "几何", "渐变", "视错觉", "黑白"]
 best_for: ["展览视觉", "电子音乐封面", "概念站", "印刷品设计"]
 avoid_for: ["需要放松的阅读场景", "光敏人群慎用"]
 source: known

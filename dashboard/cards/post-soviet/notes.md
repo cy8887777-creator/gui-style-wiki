@@ -8,7 +8,7 @@
 
 ## 2
 
-**Helvetica 类 grotesque 是正宗——Pragmatica 这类苏制**
+**Helvetica 类 grotesque 是正宗**
 
 后苏联字体底子并非随便混，有谱系：Pragmatica 由 Tarbeev 等人署名（Adobe Fonts 档案页核实），是 Helvetica 的西里尔化孪生、俄文语境的「苏制 Helvetica」——防生成器换成圆润几何无衬线。
 

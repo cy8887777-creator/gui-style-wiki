@@ -5,7 +5,7 @@ en: Post-Soviet Aesthetics
 family: brutalist
 era: 2020s
 mode: both
-tags: ["拼贴", "高饱和", "几何"]
+tags: ["拼贴", "高饱和", "几何", "褪色印刷", "西里尔"]
 best_for: ["时装品牌", "文化专题", "纪录片站点", "艺术项目"]
 avoid_for: ["大众消费", "儿童", "政治敏感语境慎用"]
 source: known

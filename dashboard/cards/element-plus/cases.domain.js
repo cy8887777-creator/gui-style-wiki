@@ -1,6 +1,7 @@
 /* 域真源：element-plus / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["element-plus"]=window.DSW.card["element-plus"]||{};
 window.DSW.card["element-plus"]["cases"]={
+ "lineage": "2016 饿了么前端团队推出 Element（Vue 2）；2021 年随 Vue 3 重制为 Element Plus（TypeScript 重写），延续 #409EFF 主蓝、4px 圆角与表单表格密排，成为中文中后台装机量最大的组件体系。",
  "real_cases": [
   {
    "name": "Element Plus 官网（组件库官方文档站）",
