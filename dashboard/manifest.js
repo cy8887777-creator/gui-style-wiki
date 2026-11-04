@@ -10,7 +10,9 @@ window.DSW_DATA = {
    "tags": [
     "3D 质感",
     "渐变",
-    "柔影"
+    "柔影",
+    "光线追踪",
+    "景深虚化"
    ],
    "best_for": [
     "高端电商产品页",
@@ -157,7 +159,9 @@ window.DSW_DATA = {
    "tags": [
     "玻璃透明",
     "渐变",
-    "柔影"
+    "柔影",
+    "毛玻璃",
+    "发光描边"
    ],
    "best_for": [
     "Windows 复古主题",
@@ -380,7 +384,9 @@ window.DSW_DATA = {
    "tags": [
     "等宽字",
     "高对比",
-    "拼贴"
+    "拼贴",
+    "VHS 噪点",
+    "恐怖氛围"
    ],
    "best_for": [
     "ARG 游戏",
@@ -514,6 +520,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "克制、规整、可预期——中性灰底白卡片上一抹拂晓蓝，表格数据当主角、主按钮一屏一颗，把复杂业务翻译成人人会用的中后台普通话。",
    "official_site": "https://ant.design/"
   },
   {
@@ -526,7 +533,9 @@ window.DSW_DATA = {
    "tags": [
     "拼贴",
     "高饱和",
-    "极繁"
+    "极繁",
+    "错位排版",
+    "破图乱码"
    ],
    "best_for": [
     "音乐人主页",
@@ -654,6 +663,7 @@ window.DSW_DATA = {
     "web",
     "mobile"
    ],
+   "feel": "干净、克制、高级——界面退后让内容当主角，SF 字体与大标题折叠撑起秩序，玻璃材质只做功能层，留白就是修养。",
    "official_site": "https://developer.apple.com/design/human-interface-guidelines/"
   },
   {
@@ -666,7 +676,9 @@ window.DSW_DATA = {
    "tags": [
     "渐变",
     "高饱和",
-    "大圆角"
+    "大圆角",
+    "果冻质感",
+    "蓝白条纹"
    ],
    "best_for": [
     "Mac 复古主题站",
@@ -744,7 +756,8 @@ window.DSW_DATA = {
    "tags": [
     "小圆角",
     "网格",
-    "低饱和"
+    "低饱和",
+    "轻字重标题"
    ],
    "best_for": [
     "新一代中后台",
@@ -801,6 +814,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "轻、快、松——轻字重标题压住宽松间距，暗色模式从容不迫，新一代中后台没有旧企业软件的沉重感。",
    "official_site": "https://arco.design/"
   },
   {
@@ -813,7 +827,10 @@ window.DSW_DATA = {
    "tags": [
     "几何",
     "高对比",
-    "渐变"
+    "渐变",
+    "中轴对称",
+    "黑金配色",
+    "扇形旭日"
    ],
    "best_for": [
     "酒店餐饮",
@@ -884,7 +901,9 @@ window.DSW_DATA = {
    "tags": [
     "手绘",
     "有机形状",
-    "低饱和"
+    "低饱和",
+    "藤蔓线条",
+    "花体衬线"
    ],
    "best_for": [
     "茶饮美妆",
@@ -1022,7 +1041,8 @@ window.DSW_DATA = {
    "tags": [
     "小圆角",
     "网格",
-    "低饱和"
+    "低饱和",
+    "表格看板主角"
    ],
    "best_for": [
     "项目管理",
@@ -1081,6 +1101,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "硬核、务实、高密度——海军蓝标题压住满屏表格看板，动效利落无回弹，一切视觉让位给复杂工作流。",
    "official_site": "https://atlassian.design/"
   },
   {
@@ -1093,7 +1114,9 @@ window.DSW_DATA = {
    "tags": [
     "低饱和",
     "几何",
-    "霓虹发光"
+    "霓虹发光",
+    "星爆图形",
+    "镀铬烤漆"
    ],
    "best_for": [
     "复古科幻游戏",
@@ -1170,7 +1193,9 @@ window.DSW_DATA = {
    "tags": [
     "渐变",
     "柔影",
-    "霓虹发光"
+    "霓虹发光",
+    "弥散光",
+    "暗夜光晕"
    ],
    "best_for": [
     "科技品牌官网",
@@ -1244,7 +1269,9 @@ window.DSW_DATA = {
    "tags": [
     "低饱和",
     "几何",
-    "渐变"
+    "渐变",
+    "涡卷纹样",
+    "暗底鎏金"
    ],
    "best_for": [
     "奢侈品牌",
@@ -1529,7 +1556,10 @@ window.DSW_DATA = {
    "mode": "both",
    "tags": [
     "高对比",
-    "大量留白"
+    "大量留白",
+    "超大字号",
+    "特粗字重",
+    "出血裁切"
    ],
    "best_for": [
     "活动专题页",
@@ -1676,7 +1706,9 @@ window.DSW_DATA = {
    "tags": [
     "渐变",
     "有机形状",
-    "柔影"
+    "柔影",
+    "菌丝脉络",
+    "呼吸形变"
    ],
    "best_for": [
     "生物科技",
@@ -1747,15 +1779,18 @@ window.DSW_DATA = {
    "tags": [
     "低饱和",
     "有机形状",
-    "霓虹发光"
+    "霓虹发光",
+    "菌丝质感"
    ],
    "best_for": [
     "科幻恐怖游戏",
-    "概念艺术站"
+    "概念艺术站",
+    "恐怖冒险游戏官网"
    ],
    "avoid_for": [
     "食品医疗消费",
-    "儿童产品"
+    "儿童产品",
+    "办公协作软件"
    ],
    "gui_tier": "pers",
    "heat": "1.5",
@@ -1814,7 +1849,9 @@ window.DSW_DATA = {
    "tags": [
     "低饱和",
     "几何",
-    "有机形状"
+    "有机形状",
+    "钴蓝",
+    "缠枝纹"
    ],
    "best_for": [
     "茶器品牌",
@@ -1953,7 +1990,8 @@ window.DSW_DATA = {
    "tags": [
     "网格",
     "直角",
-    "低饱和"
+    "低饱和",
+    "IBM Plex"
    ],
    "best_for": [
     "企业级 IBM 生态",
@@ -2012,6 +2050,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "工程、严谨、秩序井然——2×2 网格与 8px 最小单位给一切定量，IBM Plex 配灰阶主调，蓝只亮在主操作，百年企业式的可计算冷静。",
    "official_site": "https://www.carbondesignsystem.com/"
   },
   {
@@ -2106,7 +2145,9 @@ window.DSW_DATA = {
    "tags": [
     "手绘",
     "低饱和",
-    "高对比"
+    "高对比",
+    "粉笔手写",
+    "粉尘颗粒"
    ],
    "best_for": [
     "咖啡餐饮",
@@ -2178,7 +2219,9 @@ window.DSW_DATA = {
    "tags": [
     "渐变",
     "高对比",
-    "3D 质感"
+    "3D 质感",
+    "地平线反光带",
+    "液态金属"
    ],
    "best_for": [
     "音乐专辑页",
@@ -2252,7 +2295,9 @@ window.DSW_DATA = {
    "tags": [
     "高对比",
     "渐变",
-    "等宽字"
+    "等宽字",
+    "百叶窗光影",
+    "黑白灰"
    ],
    "best_for": [
     "侦探游戏",
@@ -2323,7 +2368,9 @@ window.DSW_DATA = {
    "tags": [
     "渐变",
     "高饱和",
-    "低饱和"
+    "低饱和",
+    "落日天幕",
+    "棕榈泳池"
    ],
    "best_for": [
     "音乐歌单封面",
@@ -2409,7 +2456,8 @@ window.DSW_DATA = {
    ],
    "avoid_for": [
     "大众消费主界面",
-    "影像密集场景"
+    "影像密集场景",
+    "金融数据看板"
    ],
    "gui_tier": "pers",
    "heat": "2.5",
@@ -2538,7 +2586,9 @@ window.DSW_DATA = {
    "tags": [
     "拼贴",
     "手绘",
-    "高对比"
+    "高对比",
+    "撕纸白边",
+    "字体混排"
    ],
    "best_for": [
     "杂志封面",
@@ -4446,7 +4496,8 @@ window.DSW_DATA = {
    "tags": [
     "几何",
     "高饱和",
-    "网格"
+    "网格",
+    "协作光标"
    ],
    "best_for": [
     "设计工具",
@@ -4456,7 +4507,8 @@ window.DSW_DATA = {
    ],
    "avoid_for": [
     "阅读产品",
-    "儿童教育产品"
+    "儿童教育产品",
+    "传统企业中后台"
    ],
    "gui_tier": "main",
    "heat": "5.0",
@@ -4503,6 +4555,7 @@ window.DSW_DATA = {
    "platforms": [
     "web"
    ],
+   "feel": "灵巧、协作、工具感——暗灰画布上亮色选框与多彩光标飞舞，等宽小字标注坐标，设计工具第一次长得像设计过的。",
    "official_site": "https://www.figma.com/"
   },
   {
@@ -4654,7 +4707,8 @@ window.DSW_DATA = {
    "tags": [
     "玻璃透明",
     "柔影",
-    "大圆角"
+    "大圆角",
+    "Mica 材质"
    ],
    "best_for": [
     "Windows 应用",
@@ -4663,7 +4717,8 @@ window.DSW_DATA = {
    ],
    "avoid_for": [
     "强品牌个性产品",
-    "儿童产品"
+    "儿童产品",
+    "游戏化娱乐界面"
    ],
    "gui_tier": "main",
    "heat": "6.5",
@@ -4705,6 +4760,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "通透、轻盈、现代——Mica 材质把壁纸晕染进窗体，Acrylic 磨砂浮层叠出光影层次，Windows 11 的玻璃魂安静落在日常操作里。",
    "evolves_from": "metro",
    "official_site": "https://fluent2.microsoft.design/"
   },
@@ -5215,7 +5271,8 @@ window.DSW_DATA = {
    "tags": [
     "高饱和",
     "手绘",
-    "几何"
+    "几何",
+    "红金主色"
    ],
    "best_for": [
     "国货品牌",
@@ -5532,7 +5589,8 @@ window.DSW_DATA = {
    "tags": [
     "渐变",
     "高饱和",
-    "玻璃透明"
+    "玻璃透明",
+    "镭射珠光"
    ],
    "best_for": [
     "美妆潮玩",
@@ -5849,7 +5907,8 @@ window.DSW_DATA = {
    "tags": [
     "低饱和",
     "手绘",
-    "大量留白"
+    "大量留白",
+    "墨五阶"
    ],
    "best_for": [
     "文化纪录片",
@@ -6499,6 +6558,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "冷静、克制、深邃——近黑底上一点品牌紫光晕，发丝描边与紧凑小字维持秩序，键盘优先的效率美学带一点深夜氛围。",
    "official_site": "https://linear.app/"
   },
   {
@@ -6939,6 +6999,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "明快、弹性、纸感秩序——影子深浅标记信息轻重，FAB 悬浮主操作，波纹反馈处处回应触摸，动态取色让界面随壁纸一起生长。",
    "evolves_from": "flat-2x",
    "official_site": "https://m3.material.io/"
   },
@@ -7238,6 +7299,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "硬朗、直给、印刷味——纯色瓦片无缝拼贴，零圆角零阴影零渐变，细字重大标题压住高饱和色块，用排版代替一切装饰。",
    "evolves_from": "swiss-style",
    "official_site": "https://learn.microsoft.com/en-us/windows/apps/design/"
   },
@@ -7399,7 +7461,8 @@ window.DSW_DATA = {
    "tags": [
     "高对比",
     "禁渐变",
-    "大量留白"
+    "大量留白",
+    "黑白灰阶"
    ],
    "best_for": [
     "摄影作品集",
@@ -7912,7 +7975,8 @@ window.DSW_DATA = {
    "tags": [
     "柔影",
     "小圆角",
-    "低饱和"
+    "低饱和",
+    "同色凹凸"
    ],
    "best_for": [
     "智能家居面板",
@@ -7921,7 +7985,8 @@ window.DSW_DATA = {
    ],
    "avoid_for": [
     "数据密集后台",
-    "无障碍要求高的产品"
+    "无障碍要求高的产品",
+    "长文阅读界面"
    ],
    "gui_tier": "pers",
    "heat": "4.0",
@@ -8414,7 +8479,8 @@ window.DSW_DATA = {
    "tags": [
     "高饱和",
     "几何",
-    "渐变"
+    "渐变",
+    "红金二元"
    ],
    "best_for": [
     "文博文创",
@@ -8633,7 +8699,8 @@ window.DSW_DATA = {
    "tags": [
     "小圆角",
     "网格",
-    "低饱和"
+    "低饱和",
+    "墨绿主按钮"
    ],
    "best_for": [
     "电商后台",
@@ -8642,7 +8709,8 @@ window.DSW_DATA = {
    ],
    "avoid_for": [
     "娱乐社交产品",
-    "营销落地页"
+    "营销落地页",
+    "沉浸式品牌官网"
    ],
    "gui_tier": "main",
    "heat": "6.0",
@@ -8684,6 +8752,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "温和、友好、可依赖——灰底浮白卡与墨绿主按钮不急不躁，文案规范与组件同级，替不会设计的商家把后台安排得妥帖。",
    "official_site": "https://polaris.shopify.com/"
   },
   {
@@ -9780,7 +9849,8 @@ window.DSW_DATA = {
    ],
    "avoid_for": [
     "非 React 栈",
-    "强品牌营销页"
+    "强品牌营销页",
+    "重拟物游戏化界面"
    ],
    "gui_tier": "main",
    "heat": "8.0",
@@ -9825,6 +9895,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "素净、工程、可拥有——黑白灰靠 1px 边框分层，Inter 配等宽 kbd 键帽，代码复制进项目就长成你自己的设计系统。",
    "official_site": "https://ui.shadcn.com/"
   },
   {
@@ -10347,7 +10418,8 @@ window.DSW_DATA = {
    "tags": [
     "渐变",
     "网格",
-    "大量留白"
+    "大量留白",
+    "渐变顶带"
    ],
    "best_for": [
     "SaaS 产品官网",
@@ -10356,7 +10428,8 @@ window.DSW_DATA = {
    ],
    "avoid_for": [
     "游戏娱乐",
-    "奢侈时尚"
+    "奢侈时尚",
+    "儿童教育产品"
    ],
    "gui_tier": "main",
    "heat": "6.5",
@@ -10402,6 +10475,7 @@ window.DSW_DATA = {
     "web",
     "mobile"
    ],
+   "feel": "专业、精致、可信——顶部一条渐变极光带压住白细线网格，深蓝文字配等宽代码块，把金融的严肃翻译成 SaaS 的好看。",
    "official_site": "https://stripe.com"
   },
   {
@@ -10708,7 +10782,8 @@ window.DSW_DATA = {
    "tags": [
     "小圆角",
     "网格",
-    "低饱和"
+    "低饱和",
+    "T 蓝"
    ],
    "best_for": [
     "腾讯云生态",
@@ -10760,6 +10835,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "稳重、均衡、不抢戏——中性灰阶打底，T 蓝只点在主操作，3/6/9px 圆角三档拿捏分寸，表格数据稳坐主角位。",
    "official_site": "https://tdesign.tencent.com/"
   },
   {
@@ -11286,6 +11362,7 @@ window.DSW_DATA = {
     "web",
     "web-admin"
    ],
+   "feel": "冷静、极简、工程师的仪式感——纯黑白灰只靠 1px 细线分区，Geist 字体配全大写小标签，一个三角形就是全部装饰。",
    "official_site": "https://vercel.com/geist/introduction"
   },
   {
