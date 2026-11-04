@@ -5,7 +5,7 @@ en: Wild West / Wanted
 family: postmodern-pop
 era: 1870s
 mode: light
-tags: ["低饱和", "手绘", "高对比"]
+tags: ["低饱和", "手绘", "高对比", "通缉令版式"]
 best_for: ["游戏活动", "烧烤酒馆", "户外品牌", "牛仔服饰"]
 avoid_for: ["科技金融"]
 source: known
@@ -32,6 +32,7 @@ demo_pages:
 - **年代**：1870s
 - **来历与演化**：美国西部拓殖期（1865-1895）真实通缉令与杂货告示的版式：木版/石印 + 衬线大字 + 悬赏行；20 世纪西部片（John Ford 至《荒野大镖客》系列）把它类型化。R星《Red Dead Redemption 2》是当代最完整的数字化引用。
 - **vs victorian**：同年代东西两岸：维多利亚是东岸的精致；西部是边疆的粗粝
+- **vs retro-state**：国营复古是搪瓷缸上的鲜亮宣传画；西部是旧木纹上的风沙通缉令——同是年代海报两种脾气
 
 ## 3 GUI 实现层
 

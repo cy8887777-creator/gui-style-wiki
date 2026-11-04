@@ -5,7 +5,7 @@ en: Papercut / Layered Paper
 family: postmodern-pop
 era: 2010s
 mode: light
-tags: ["高饱和", "3D 质感", "有机形状"]
+tags: ["高饱和", "3D 质感", "有机形状", "镂空"]
 best_for: ["儿童教育", "节庆活动", "绘本应用", "文化品牌"]
 avoid_for: ["暗黑题材", "硬核科技"]
 source: known
@@ -32,6 +32,7 @@ demo_pages:
 - **年代**：2010s
 - **来历与演化**：西方 layered paper craft（Maud Vantours、Bomboland 工作室）与东方剪纸传统（中国窗花、日本切り絵）在 2010s UI 插画合流；Google Doodles 与儿童教育 App 大量使用。扁平插画之后「厚度感」的代表。
 - **vs origami**：折纸是折叠成型；剪纸是层叠剪切——一个靠折痕一个靠刀
+- **vs storybook**：绘本是画出来的平面故事页；剪纸是剪出来的层叠纸雕——厚度和投影是真的
 
 ## 3 GUI 实现层
 

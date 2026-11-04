@@ -5,7 +5,7 @@ en: Raygun Gothic
 family: retrofuture
 era: 1930s
 mode: dark
-tags: ["几何", "霓虹发光", "低饱和"]
+tags: ["几何", "霓虹发光", "低饱和", "星爆图形"]
 best_for: ["科幻主题乐园", "复古未来活动", "插画项目", "酒bar主题"]
 avoid_for: ["硬核科幻产品", "日常生产力工具、严肃企业服务"]
 source: known

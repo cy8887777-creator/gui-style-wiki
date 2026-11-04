@@ -19,6 +19,10 @@ window.DSW.card["pop-art"]["cases"]={
   {
    "id": "comic-halftone",
    "txt": "漫画网点是它的核心手法；波普还包括丝网复制与消费符号引用"
+  },
+  {
+   "id": "memphis-design",
+   "txt": "孟菲斯是 80 年代的几何贴纸散点嬉闹；波普是 60 年代的消费符号加印刷网点"
   }
  ],
  "references": [
@@ -26,7 +30,7 @@ window.DSW.card["pop-art"]["cases"]={
    "title": "波普艺术（ポップアート）风格解说（webclips）",
    "url": "https://webclips.jp/design/pop-art/",
    "type": "article"
-    },
+  },
   {
    "title": "Tate 艺术术语：波普艺术（Pop art）",
    "url": "https://www.tate.org.uk/art/art-terms/p/pop-art",

@@ -5,7 +5,7 @@ en: Mid-Century Modern
 family: swiss-minimal
 era: 1950s
 mode: light
-tags: ["低饱和", "几何", "有机形状"]
+tags: ["低饱和", "几何", "有机形状", "手绘"]
 best_for: ["咖啡餐饮", "家居生活", "播客电台", "文创市集"]
 avoid_for: ["硬科技", "金融"]
 source: known

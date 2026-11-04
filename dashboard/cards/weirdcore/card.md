@@ -5,7 +5,7 @@ en: Weirdcore
 family: neon-nostalgia
 era: 2020s
 mode: dark
-tags: ["低饱和", "拼贴", "手绘"]
+tags: ["低饱和", "拼贴", "手绘", "漂浮眼睛"]
 best_for: ["艺术项目", "音乐氛围视觉", "ARG 游戏", "个人表达站点"]
 avoid_for: ["商业产品", "儿童", "企业"]
 source: known

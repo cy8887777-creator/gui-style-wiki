@@ -5,7 +5,7 @@ en: Psychedelic
 family: postmodern-pop
 era: 1960s
 mode: dark
-tags: ["高饱和", "手绘", "高对比"]
+tags: ["高饱和", "手绘", "高对比", "荧光"]
 best_for: ["音乐节", "黑胶专辑", "亚文化品牌", "艺术海报"]
 avoid_for: ["企业产品", "无障碍场景", "阅读产品"]
 source: known

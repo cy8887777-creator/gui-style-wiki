@@ -18,6 +18,10 @@ window.DSW.card["origami"]["cases"]={
   {
    "id": "low-poly",
    "txt": "低多边形是 3D 渲染术语，棱面来自建模；折纸的棱面来自折痕，必带折线语言"
+  },
+  {
+   "id": "papercut",
+   "txt": "剪纸是层叠剪切出镂空层次；折纸不许剪——一张纸折出所有棱面"
   }
  ],
  "references": [

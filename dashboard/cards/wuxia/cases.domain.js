@@ -23,6 +23,10 @@ window.DSW.card["wuxia"]["cases"]={
   {
    "id": "ink-wash",
    "txt": "水墨是山水气质；武侠取其笔法专写「刀剑恩怨」——多了凌厉少了苍润"
+  },
+  {
+   "id": "neo-chinese",
+   "txt": "新中式是书斋茶席的静气——细线求雅；武侠是江湖打斗的动势——剑痕泼墨带杀气"
   }
  ],
  "references": [

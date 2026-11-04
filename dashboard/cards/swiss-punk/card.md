@@ -5,7 +5,7 @@ en: Swiss Punk / New Wave Typography
 family: brutalist
 era: 1970s
 mode: both
-tags: ["高对比", "网格", "拼贴"]
+tags: ["高对比", "网格", "拼贴", "特粗字重"]
 best_for: ["设计院校", "展览主视觉", "独立刊物", "字体品牌"]
 avoid_for: ["大众消费品", "儿童"]
 source: known

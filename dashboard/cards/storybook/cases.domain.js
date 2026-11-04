@@ -23,6 +23,10 @@ window.DSW.card["storybook"]["cases"]={
   {
    "id": "cottagecore",
    "txt": "田园是生活方式幻想；绘本是叙事页——有一点点故事性"
+  },
+  {
+   "id": "watercolor",
+   "txt": "水彩晕染是媒介本位的透明叠色；绘本的水彩只是上色手段——认铅笔线稿和故事角色"
   }
  ],
  "references": [

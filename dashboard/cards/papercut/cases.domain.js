@@ -23,6 +23,10 @@ window.DSW.card["papercut"]["cases"]={
   {
    "id": "origami",
    "txt": "折纸是折叠成型；剪纸是层叠剪切——一个靠折痕一个靠刀"
+  },
+  {
+   "id": "storybook",
+   "txt": "绘本是画出来的平面故事页；剪纸是剪出来的层叠纸雕——厚度和投影是真的"
   }
  ],
  "references": [

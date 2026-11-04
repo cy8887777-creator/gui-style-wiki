@@ -23,6 +23,10 @@ window.DSW.card["wild-west"]["cases"]={
   {
    "id": "victorian",
    "txt": "同年代东西两岸：维多利亚是东岸的精致；西部是边疆的粗粝"
+  },
+  {
+   "id": "retro-state",
+   "txt": "国营复古是搪瓷缸上的鲜亮宣传画；西部是旧木纹上的风沙通缉令——同是年代海报两种脾气"
   }
  ],
  "references": [

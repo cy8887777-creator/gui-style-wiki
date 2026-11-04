@@ -5,7 +5,7 @@ en: Quiet Luxury
 family: swiss-minimal
 era: 2020s
 mode: both
-tags: ["低饱和", "大量留白", "无阴影"]
+tags: ["低饱和", "大量留白", "无阴影", "哑金点缀"]
 best_for: ["奢侈品牌", "高端地产", "私人银行", "高级成衣"]
 avoid_for: ["促销零售", "大众快消"]
 source: known

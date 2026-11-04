@@ -23,6 +23,10 @@ window.DSW.card["notion-style"]["cases"]={
   {
    "id": "editorial",
    "txt": "编辑排版重版式礼仪；Notion 风反礼仪——怎么快怎么来"
+  },
+  {
+   "id": "bento-grid",
+   "txt": "Bento 是展示型拼版看板；Notion 是能拖拽改写的文档块流——一个看一个写"
   }
  ],
  "references": [

@@ -5,7 +5,7 @@ en: Storybook
 family: nature-wellness
 era: 2010s
 mode: light
-tags: ["手绘", "低饱和", "大圆角"]
+tags: ["手绘", "低饱和", "大圆角", "翻页"]
 best_for: ["儿童教育", "睡前故事", "亲子阅读", "童书出版"]
 avoid_for: ["硬核工具", "金融"]
 source: known
@@ -32,6 +32,7 @@ demo_pages:
 - **年代**：2010s
 - **来历与演化**：绘本传统（Sendak《野兽国》、ESO escape？——可靠谱系：Maurice Sendak、Arnold Lobel 的手绘叙事传统）+ 儿童应用插画化（Khan Academy Kids、Marble Math 一代）；「storybook UI」作为儿童交互范式被 Nielsen Norman 讨论。
 - **vs cottagecore**：田园是生活方式幻想；绘本是叙事页——有一点点故事性
+- **vs watercolor**：水彩晕染是媒介本位的透明叠色；绘本的水彩只是上色手段——认铅笔线稿和故事角色
 
 ## 3 GUI 实现层
 

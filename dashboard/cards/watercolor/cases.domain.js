@@ -23,6 +23,10 @@ window.DSW.card["watercolor"]["cases"]={
   {
    "id": "ink-wash",
    "txt": "水墨讲究墨分五色的东方笔法；水彩是西方透明色的晕染——同为水介质不同哲学"
+  },
+  {
+   "id": "storybook",
+   "txt": "绘本用水彩画故事角色；水彩晕染没有角色——只认水痕、叠色与纸白"
   }
  ],
  "references": [

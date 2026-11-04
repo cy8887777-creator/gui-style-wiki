@@ -5,7 +5,7 @@ en: Rave Flyer
 family: postmodern-pop
 era: 1990s
 mode: dark
-tags: ["高饱和", "几何", "等宽字"]
+tags: ["高饱和", "几何", "等宽字", "直角"]
 best_for: ["电子音乐", "夜店活动", "潮流快闪", "地下文化"]
 avoid_for: ["商务政务", "儿童"]
 source: known

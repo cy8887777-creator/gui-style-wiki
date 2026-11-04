@@ -5,7 +5,7 @@ en: Voxel
 family: neon-nostalgia
 era: 2010s
 mode: both
-tags: ["像素", "直角", "高饱和"]
+tags: ["像素", "直角", "高饱和", "立方体"]
 best_for: ["沙盒游戏", "儿童教育", "玩具品牌"]
 avoid_for: ["奢侈品", "极简风品牌"]
 source: known

@@ -5,7 +5,7 @@ en: Solarpunk
 family: retrofuture
 era: 2010s
 mode: light
-tags: ["低饱和", "有机形状", "渐变"]
+tags: ["低饱和", "有机形状", "渐变", "藤蔓线条"]
 best_for: ["环保组织", "新能源品牌", "可持续电商", "教育科普"]
 avoid_for: ["重型工业", "电竞游戏"]
 source: known

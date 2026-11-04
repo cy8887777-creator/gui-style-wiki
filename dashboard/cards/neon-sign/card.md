@@ -5,7 +5,7 @@ en: Neon Signage
 family: neon-nostalgia
 era: 1930s
 mode: dark
-tags: ["霓虹发光", "手绘", "高对比"]
+tags: ["霓虹发光", "手绘", "高对比", "光晕"]
 best_for: ["餐饮夜店", "深夜模式营销", "城市文化内容", "酒吧品牌"]
 avoid_for: ["办公工具", "医疗健康", "长文阅读"]
 source: known
