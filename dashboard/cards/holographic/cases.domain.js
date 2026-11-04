@@ -48,13 +48,18 @@ window.DSW.card["holographic"]["cases"]={
  ],
  "real_cases": [
   {
+   "name": "宝可梦集换式卡牌官方站（Pokémon TCG）",
+   "desc": "本风格来源（物理原型载体）：全息/珠光审美的原点是宝可梦集换式卡牌 1999 年基础套的 holo 闪卡——彩虹镭射锡箔随角度流转的光泽成为「holographic」一词的美学原点，官方卡牌站是该实物的官方页面（实开验证 HTTP 200）。",
+   "url": "https://tcg.pokemon.com/"
+  },
+  {
    "name": "poke-holo.simey.me 宝可梦卡牌全息 Demo",
-   "desc": "把实体闪卡的镭射膜角度流转复刻成网页交互效果，8.3k 星开源项目的在线示范，数字全息材质的标志性实现",
+   "desc": "把实体闪卡的镭射膜角度流转复刻成网页交互效果，8.3k 星开源项目的在线示范，全息材质数字化转译的标志性实现（实开验证 HTTP 200）。",
    "url": "https://poke-holo.simey.me/"
   },
   {
    "name": "pokemon-cards-css 开源项目",
-   "desc": "纯 CSS 复刻宝可梦实体卡的镭射/镜面/星空卡面，镭射膜数字转世的代表性真实项目",
+   "desc": "纯 CSS 复刻宝可梦实体卡的镭射/镜面/星空卡面，镭射膜数字转世的代表性真实项目（上一条 Demo 的源码仓库）。",
    "url": "https://github.com/simeydotme/pokemon-cards-css"
   }
  ]

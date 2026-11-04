@@ -3,8 +3,13 @@ window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["n
 window.DSW.card["neubrutalism"]["cases"]={
  "real_cases": [
   {
+   "name": "NN/g《Neobrutalism: Definition and Best Practices》",
+   "desc": "本风格来源（权威定义稿）：尼尔森诺曼集团（NN/g）对新粗野主义的官方定义文章——给出判定特征（高饱和撞色、粗黑描边、实心错位硬影、直角）与最佳实践边界，是「neubrutalism」命名与判定的权威文本（实开验证 HTTP 200，标题吻合）。",
+   "url": "https://www.nngroup.com/articles/neobrutalism/"
+  },
+  {
    "name": "Neobrutalism components (neobrutalism.dev)",
-   "desc": "开源 React + Tailwind v4 组件库（shadcn/ui 基座，64 个组件），站名即新粗野主义宣言。实测 Button 默认自带实心错位硬投影，另设 No Shadow 变体作反证；Styling 页支持高饱和配色方案一键切换，色块组件如贴纸堆叠。",
+   "desc": "开源 React + Tailwind v4 组件库（shadcn/ui 基座，64 个组件），站名即新粗野主义宣言。实测 Button 默认自带实心错位硬投影，另设 No Shadow 变体作反证；Styling 页支持高饱和配色方案一键切换，色块组件如贴纸堆叠——风格的规范实现本体（实开验证 HTTP 200）。",
    "url": "https://www.neobrutalism.dev/"
   }
  ],

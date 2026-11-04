@@ -18,17 +18,16 @@ window.DSW.card["palace-style"]["cases"]={
   {
    "id": "guochao",
    "txt": "国潮把宫廷元素拆散重组进街头；宫廷风遵守原本的对称与等级秩序"
+  },
+  {
+   "id": "ink-wash",
+   "txt": "同为东方传统语汇：水墨是文人画家的墨色气韵——留白、淡泊、纸上笔意；宫廷风是皇家官式的红金礼制——对称、等级、漆金工艺，一个山林隐逸，一个庙堂威仪"
   }
  ],
  "references": [
   {
    "title": "基于情感化设计理论的博物馆网站界面设计研究——以故宫博物院网站为例（美术教育研究）",
    "url": "https://wap.cnki.net/touch/web/Journal/Article/MSJY202404025.html",
-   "type": "article"
-  },
-  {
-   "title": "技术可供性视角下的故宫博物院数字文物库3D交互设计——以数字多宝阁为例（CNKI）",
-   "url": "https://wap.cnki.net/touch/web/Journal/Article/DFSC202606039.html",
    "type": "article"
   },
   {
@@ -45,17 +44,12 @@ window.DSW.card["palace-style"]["cases"]={
    "title": "故宫博物院官网·建筑（三大殿与后三宫沿中轴居中的格局）",
    "url": "https://www.dpm.org.cn/explore/buildings.html",
    "type": "official"
-  },
-  {
-   "title": "故宫青少版·紫禁城建筑的秘密（琉璃、彩画、对称等官方科普栏目）",
-   "url": "https://young.dpm.org.cn/category/180",
-   "type": "official"
   }
  ],
  "real_cases": [
   {
    "name": "故宫博物院数字文物库",
-   "desc": "宫廷文物高清影像官方数据库——宫墙红、琉璃金、官式纹样的取材母题库",
+   "desc": "本风格来源：宫廷风的红金配色、官式纹样与对称等级秩序取材自故宫博物院的文物与建筑体系，数字文物库是其官方高清影像数据库——宫墙红、琉璃金、官式纹样的取材母题库（实开验证 HTTP 200）。",
    "url": "https://digicol.dpm.org.cn"
   },
   {

@@ -3,12 +3,6 @@ window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["a
 window.DSW.card["atlassian-design"]["resources"]={
  "resources": [
   {
-   "name": "Atlassian Design System 官网",
-   "url": "https://atlassian.design/",
-   "type": "组件库",
-   "note": "官方设计体系入口：foundations、组件与令牌文档的总枢纽"
-  },
-  {
    "name": "Atlaskit 组件库",
    "url": "https://atlassian.design/components/",
    "type": "组件库",
@@ -25,12 +19,6 @@ window.DSW.card["atlassian-design"]["resources"]={
    "url": "https://atlassian.design/foundations/motion",
    "type": "官方文档",
    "note": "官方动效基础：时长档位与缓动曲线出处（微交互 100-150ms）"
-  },
-  {
-   "name": "Typography 字体排印",
-   "url": "https://atlassian.design/foundations/typography",
-   "type": "官方文档",
-   "note": "系统字体栈与 Charlie Display 口径、14px 正文层级的官方出处"
   },
   {
    "name": "Design tokens 令牌总览",

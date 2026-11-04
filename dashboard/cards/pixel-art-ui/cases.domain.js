@@ -23,14 +23,13 @@ window.DSW.card["pixel-art-ui"]["cases"]={
   {
    "id": "cassette-futurism",
    "txt": "卡带未来是 CRT 屏幕上的连续荧光；像素风是方块拼图，锯齿是身份"
+  },
+  {
+   "id": "voxel",
+   "txt": "像素是 2D 平面上的方块马赛克（锯齿贴图）；体素是 3D 空间里的立方体积木（有光照透视与体积感）——一个屏幕上的马赛克，一个立体里的马赛克"
   }
  ],
  "references": [
-  {
-   "title": "像素风图标如何设计？3个步骤即可掌握！",
-   "url": "https://js.design/special/article/pixel-wind-icon-design.html",
-   "type": "article"
-  },
   {
    "title": "Pixel Portfolio（像素风个人网站开源项目）",
    "url": "https://github.com/jonbrown66/pixel-portfolio",
@@ -45,12 +44,22 @@ window.DSW.card["pixel-art-ui"]["cases"]={
    "title": "PICO-8 官方手册（128×128、固定 16 色规格出处）",
    "url": "https://www.lexaloffle.com/dl/docs/pico-8_manual.html",
    "type": "official"
+  },
+  {
+   "title": "MDN image-rendering（pixelated 最近邻放大的官方依据：禁平滑缩放）",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/image-rendering",
+   "type": "official"
   }
  ],
  "real_cases": [
   {
+   "name": "PAC-MAN 官方站（万代南梦宫）",
+   "desc": "本风格来源（历史原点载体）：像素图形语言由 1970-80 年代 8-bit 街机时代确立，PAC-MAN（南梦宫 1980）是其全球流行原点——精灵像素图形与点阵计分 UI 即像素 UI 的历史起点，官方站为该 IP 的权威页面（实开验证 HTTP 200，标题 The Official Site for PAC-MAN）。",
+   "url": "https://pacman.com/"
+  },
+  {
    "name": "Aseprite",
-   "desc": "像素动画编辑器——软件界面本身就是像素风 UI 的活标本，本风格生态的核心工具",
+   "desc": "像素动画编辑器——软件界面本身就是像素风 UI 的活标本，本风格生态的核心工具（实开验证 HTTP 200）。",
    "url": "https://www.aseprite.org/"
   },
   {

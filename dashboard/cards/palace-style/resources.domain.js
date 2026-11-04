@@ -27,18 +27,6 @@ window.DSW.card["palace-style"]["resources"]={
    "note": "宫廷文物 3D 模型在线展示，鎏金/漆色材质细节参照"
   },
   {
-   "name": "全景故宫",
-   "url": "https://pano.dpm.org.cn/",
-   "type": "素材",
-   "note": "紫禁城全景漫游，中轴对称与建筑配色的实景参照"
-  },
-  {
-   "name": "故宫博物院藏品总目",
-   "url": "https://zm-digicol.dpm.org.cn/",
-   "type": "素材",
-   "note": "故宫藏品目录检索，与数字文物库互补"
-  },
-  {
    "name": "中国色",
    "url": "https://www.zhongguose.com/",
    "type": "工具",

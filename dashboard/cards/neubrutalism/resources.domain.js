@@ -11,7 +11,8 @@ window.DSW.card["neubrutalism"]["resources"]={
   {
    "name": "neobrutalism-components（shadcn/ui 版组件）",
    "url": "https://github.com/ekmas/neobrutalism-components",
-   "type": "组件库"
+   "type": "组件库",
+   "note": "neobrutalism-components 开源仓库：shadcn/ui 版新粗野主义组件集（硬阴影/黑描边/撞色按钮）……React 项目直接复制源码起步；GitHub 200 实开验证"
   },
   {
    "name": "Neo Brutalism UI Library（Figma）",

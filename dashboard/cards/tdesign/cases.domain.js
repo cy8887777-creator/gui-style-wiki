@@ -23,6 +23,10 @@ window.DSW.card["tdesign"]["cases"]={
   {
    "id": "ant-design",
    "txt": "同赛道：TDesign 更克制保守；AntD 组件更全"
+  },
+  {
+   "id": "arco",
+   "txt": "同为后发大厂中后台体系：Arco 是字节口音（字节蓝 #165DFF、标题 500 轻字重、暗色一等公民、间距更松）；TDesign 是腾讯口音（品牌蓝 #0052D9、3/6/9px 三档圆角、0.2/0.24/0.28s 三档动效、稳字当头）——厂牌色值与字重气质即分"
   }
  ],
  "references": [
@@ -44,11 +48,6 @@ window.DSW.card["tdesign"]["cases"]={
   {
    "title": "TDesign Card 组件 token：卡片圆角取中档 6px、内边距 16/24px",
    "url": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/components/card/_var.less",
-   "type": "official"
-  },
-  {
-   "title": "TDesign Dialog 组件样式：弹窗圆角取大档 9px",
-   "url": "https://raw.githubusercontent.com/Tencent/tdesign-common/develop/style/web/components/dialog/_index.less",
    "type": "official"
   }
  ],

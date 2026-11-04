@@ -37,6 +37,16 @@ window.DSW.card["linear-style"]["cases"]={
   }
  ],
  "lineage": "linear.app（2019-）与 2020 后 SaaS 模仿潮。",
+ "confuse": [
+  {
+   "id": "vercel-geist",
+   "txt": "同为开发者工具审美的当代标杆：Geist 是黑白灰克制的极简工程面板（Inter+Geist Mono、无光晕装饰、层次全靠灰阶与描边）；Linear 风以近黑底+品牌紫光晕+发丝白描边示人，氛围感先行——一个是去装饰的工程素面，一个是暗夜里的氛围灯"
+  },
+  {
+   "id": "dark-oled",
+   "txt": "同为深色界面：dark-oled 追求纯黑 #000 的 OLED 省电极端，无渐变无光晕；Linear 风是近黑 #08090A 打底、叠品牌紫光晕与微噪点抑制色带，层次靠'发光'而非纯黑——一个物理上的黑，一个氛围上的深"
+  }
+ ],
  "references": [
   {
    "title": "Linear官网",

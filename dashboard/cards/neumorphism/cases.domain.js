@@ -3,6 +3,11 @@ window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["n
 window.DSW.card["neumorphism"]["cases"]={
  "real_cases": [
   {
+   "name": "优设 UISDC 新拟物专题（Plyuto 原作承载页）",
+   "desc": "本风格来源（原作承载页）：Alexander Plyuto 2019 年末的 Skeuomorph Mobile Banking 作品引爆新拟态——其原作高清图与风格解析由优设专文承载传播（Dribbble 原页反爬 HTTP 202 无法实开、如实注明，本页为可核验的原作展示与命名传播页，实开验证 HTTP 200）。",
+   "url": "https://www.uisdc.com/neumorphism-landing"
+  },
+  {
    "name": "Neumorphism.io",
    "desc": "新拟态阴影生成器，页面文本自证「Neumorphism CSS shadow generator」。实时调参产出左上高光+右下深影的双向 box-shadow，控件本身即双向柔影起伏，匹配卡内 fp「阴影:双向柔影/边界:无边框」，2020 现象级工具站。实测可访问。",
    "url": "https://neumorphism.io/"
@@ -13,7 +18,7 @@ window.DSW.card["neumorphism"]["cases"]={
    "url": "https://themesberg.com/product/ui-kit/neumorphism-ui-kit-bootstrap"
   }
  ],
- "real_cases_evidence": "Dribbble 作品页（Plyuto Skeuomorph Mobile Banking、neumorphism experiment）两次实测均返回 HTTP 202 空内容，无法核实特征，个人作品页全部放弃。neumorphism.io 与 Themesberg 产品页实测 200，页面文本自证新拟态双向阴影特征。",
+ "real_cases_evidence": "Dribbble 作品页（Plyuto Skeuomorph Mobile Banking、neumorphism experiment）两次实测均返回 HTTP 202 空内容，无法核实特征，个人作品页全部放弃。neumorphism.io 与 Themesberg 产品页实测 200，页面文本自证新拟态双向阴影特征。2026-11-04 批2复验（Invoke-WebRequest）：uisdc.com/neumorphism-landing 200（标题「2020 年最火的新拟物化如何落地应用？」）、neumorphism.io 200；首案调序为 Plyuto 原作承载页（desc 注明反爬口径），neumorphism.io 降为风格工具本体。",
  "case_images": [
   {
    "img": "https://image.uisdc.com/wp-content/uploads/2020/03/uisdc-nw-20200317-1.jpg",
@@ -46,6 +51,11 @@ window.DSW.card["neumorphism"]["cases"]={
   {
    "title": "2020 年最火的新拟物化设计趋势，快来了解下！",
    "url": "https://www.uisdc.com/2020-neumorphism",
+   "type": "article"
+  },
+  {
+   "title": "Neumorphism and CSS（CSS-Tricks：新拟态阴影配方与可访问性讨论）",
+   "url": "https://css-tricks.com/neumorphism-and-css/",
    "type": "article"
   }
  ]

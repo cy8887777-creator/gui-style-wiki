@@ -23,6 +23,10 @@ window.DSW.card["metro"]["cases"]={
   {
    "id": "flat-design",
    "txt": "Metro 是扁平化的先声且更纯粹（零圆角零阴影零渐变）"
+  },
+  {
+   "id": "swiss-style",
+   "txt": "Metro 的血统上溯瑞士国际主义：同样网格对齐、排版代替装饰、无衬线字体、左对齐宽边距；但 Swiss 是白底黑字的印刷克制，Metro 是高饱和纯色瓦片的电子化放大——一个纸上冷静，一个屏上艳丽"
   }
  ],
  "references": [

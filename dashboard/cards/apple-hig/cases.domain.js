@@ -3,8 +3,13 @@ window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["a
 window.DSW.card["apple-hig"]["cases"]={
  "real_cases": [
   {
+   "name": "Apple Human Interface Guidelines 官方规范站",
+   "desc": "本风格来源：1987 年首本 Macintosh HIG 延续至今的官方人机界面指南——Clarity/Deference/Depth 克制原则、SF 系排版、玻璃功能层与明暗双套全部定义于此，是 iOS/macOS 应用审美的宪法原文（实开验证 HTTP 200）。",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/"
+  },
+  {
    "name": "Apple iPhone 产品页",
-   "desc": "apple.com 官网 iPhone 页：浅灰白 #F5F5F7 底配近黑 #1D1D1F 文字，SF 超大标题 hero 居中，顶部极简全局导航，Learn more/Buy 为 #0071E3 蓝色胶囊按钮，分节大留白，是 HIG 产品页气质的源头样本。",
+   "desc": "apple.com 官网 iPhone 页：浅灰白 #F5F5F7 底配近黑 #1D1D1F 文字，SF 超大标题 hero 居中，顶部极简全局导航，Learn more/Buy 为 #0071E3 蓝色胶囊按钮，分节大留白，是 HIG 气质在苹果自家产品的最大应用面。",
    "url": "https://www.apple.com/iphone/"
   },
   {
@@ -41,12 +46,21 @@ window.DSW.card["apple-hig"]["cases"]={
   {
    "id": "quiet-luxury",
    "txt": "静奢是奢侈品修辞；HIG 是工程化的克制（有明确规范条文）"
+  },
+  {
+   "id": "material-design",
+   "txt": "同为平台宪法双雄：Material 是安卓的显性规范（纸片层级隐喻、FAB、波纹反馈、动态取色，组件宇宙向外输出）；HIG 是苹果的克制减法（界面退后内容为主、玻璃只做功能层、跟手可中断动效，体验宪法向内打磨）"
   }
  ],
  "references": [
   {
    "title": "Human Interface Guidelines（Apple官方）",
    "url": "https://developer.apple.com/design/human-interface-guidelines/",
+   "type": "official"
+  },
+  {
+   "title": "Apple 设计总入口（Design：HIG/SF Symbols/Design resources 汇总）",
+   "url": "https://developer.apple.com/design/",
    "type": "official"
   }
  ]

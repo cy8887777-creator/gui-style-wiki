@@ -5,7 +5,7 @@ en: Palace / Imperial
 family: chinese
 era: 2010s
 mode: both
-tags: ["高饱和", "几何", "渐变"]
+tags: ["高饱和", "几何", "渐变", "红金二元"]
 best_for: ["文博文创", "高端国宴", "历史纪录片", "春节营销"]
 avoid_for: ["轻快日用品", "极简品牌"]
 source: known

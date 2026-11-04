@@ -23,6 +23,10 @@ window.DSW.card["stripe"]["cases"]={
   {
    "id": "aurora",
    "txt": "极光渐变是它的核心手法之一；Stripe 风还包括网格底与文档排版体系"
+  },
+  {
+   "id": "vercel-geist",
+   "txt": "同为 SaaS 官网审美范式：Geist 是黑白灰的工程极简（渐变只做极微妙的点缀、层次靠灰阶与描边）；Stripe 风以高饱和渐变极光带示人，白底细线网格+三栏文档排版——一个冷静素面，一个渐变霓裳"
   }
  ],
  "references": [

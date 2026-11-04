@@ -3,8 +3,13 @@ window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["m
 window.DSW.card["material-design"]["cases"]={
  "real_cases": [
   {
-   "name": "Gmail",
-   "desc": "Google 邮箱服务，网页版与 iOS 端先后换用 Material Design 3（Material You）新界面：药丸形大圆角搜索框、胶囊 FAB 式撰写按钮，配合 M3 主紫色调动态取色，是 M3 在 Google 旗舰产品上的标杆落地。",
+   "name": "Material Design 3 官方规范站",
+   "desc": "本风格来源：Google 2014 I/O 发布、Matias Duarte 主导的设计语言官方规范站——纸片层级/z1-z24 阴影档/FAB/波纹/Roboto 五组字阶与 M3 动态取色全部定义于此，本卡指纹的出处本体（实开验证 HTTP 200）。",
+   "url": "https://m3.material.io/"
+  },
+  {
+   "name": "Gmail 的 Material You 落地",
+   "desc": "Google 邮箱服务，网页版与 iOS 端先后换用 Material Design 3（Material You）新界面：药丸形大圆角搜索框、胶囊 FAB 式撰写按钮，配合 M3 主紫色调动态取色，是 M3 在 Google 旗舰产品上的标杆落地（9to5google 实测 200 报道页）。",
    "url": "https://9to5google.com/2022/06/28/gmail-web-material-you-classic/"
   }
  ],
@@ -31,9 +36,18 @@ window.DSW.card["material-design"]["cases"]={
   {
    "id": "flat-2x",
    "txt": "Material 是扁平 2.0 思想的系统化规范版（层级阴影有严格规则）"
+  },
+  {
+   "id": "apple-hig",
+   "txt": "同为双雄平台宪法：Apple HIG 是 iOS 的原生语言（毛玻璃材质、SF 字体、内容即界面的沉浸减法）；Material 是安卓宪法（纸片层级隐喻、Roboto、FAB+波纹的显性反馈、规范开源跨平台输出）——一个封闭生态打磨减法，一套开放规范做乘法"
   }
  ],
  "references": [
+  {
+   "title": "Material Design 3 官方规范站（Styles：color/shape/typography 总入口）",
+   "url": "https://m3.material.io/styles",
+   "type": "official"
+  },
   {
    "title": "安卓Android Material Design使用教程（Pixso）",
    "url": "https://pixso.cn/designskills/android-material-design/",

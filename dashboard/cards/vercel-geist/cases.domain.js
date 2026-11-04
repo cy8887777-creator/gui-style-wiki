@@ -46,6 +46,10 @@ window.DSW.card["vercel-geist"]["cases"]={
   {
    "id": "monochrome",
    "txt": "同黑白纪律；Geist 是有完整组件系统的工程化版本"
+  },
+  {
+   "id": "linear-style",
+   "txt": "同为当代工具暗色审美：Linear 风近黑底叠品牌紫光晕、氛围感先行；Geist 是纯黑白灰十档、层次全靠 1px 细线与字阶、零彩色装饰（品牌蓝只给链接与主操作）——一个暗夜氛围灯，一个日光工程图"
   }
  ],
  "references": [

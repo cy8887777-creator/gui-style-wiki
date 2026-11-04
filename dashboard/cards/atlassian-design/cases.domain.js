@@ -23,6 +23,10 @@ window.DSW.card["atlassian-design"]["cases"]={
   {
    "id": "carbon",
    "txt": "同为 B 端硬核：Atlassian 表格文化更密；Carbon 网格仪式更重"
+  },
+  {
+   "id": "polaris",
+   "txt": "同为 SaaS 后台体系：Polaris 是 Shopify 商家后台的语言（更柔的圆角、绿色品牌面、面向电商运营者）；Atlassian 是开发者/项目经理的工具语言（2-4px 直角感、海军蓝+单蓝、表格与看板密度更高）"
   }
  ],
  "references": [
@@ -34,11 +38,6 @@ window.DSW.card["atlassian-design"]["cases"]={
   {
    "title": "Atlaskit 经典 N/B 系列色板原值（@atlaskit/theme 官方包 colors 模块）",
    "url": "https://cdn.jsdelivr.net/npm/@atlaskit/theme@11/dist/esm/colors.js",
-   "type": "official"
-  },
-  {
-   "title": "Atlaskit 设计令牌官方数据：色板（同包含字阶/间距/圆角/动效 palette，@atlaskit/tokens 官方包）",
-   "url": "https://cdn.jsdelivr.net/npm/@atlaskit/tokens@20.8.2/dist/es2019/artifacts/palettes-raw/palette.js",
    "type": "official"
   },
   {

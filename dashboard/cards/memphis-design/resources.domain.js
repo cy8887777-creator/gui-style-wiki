@@ -5,7 +5,8 @@ window.DSW.card["memphis-design"]["resources"]={
   {
    "name": "Memphis Pack 装饰图形组件包",
    "url": "https://vanilla-breeze.com/docs/packs/memphis/",
-   "type": "组件库"
+   "type": "组件库",
+   "note": "Vanilla Breeze Memphis Pack 装饰图形组件包：波浪/圆点/锯齿/几何碎块等孟菲斯元素合集……复刻装饰层直接下载 SVG 拼贴；HTTP 200 实开验证"
   },
   {
    "name": "Free Vector Shapes 抽象/孟菲斯免费矢量图形包",
@@ -16,7 +17,8 @@ window.DSW.card["memphis-design"]["resources"]={
   {
    "name": "memphis-shapes 孟菲斯图形 p5.js 生成器",
    "url": "https://github.com/artomweb/memphis-shapes",
-   "type": "工具"
+   "type": "工具",
+   "note": "memphis-shapes p5.js 孟菲斯图形生成器：参数化产出随机三角/波浪/圆点组合……批量造不重复的孟菲斯装饰底纹；GitHub 200 实开验证"
   }
  ]
 };

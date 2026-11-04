@@ -3,12 +3,6 @@ window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["a
 window.DSW.card["ant-design"]["resources"]={
  "resources": [
   {
-   "name": "Ant Design 组件库",
-   "url": "https://ant.design/",
-   "type": "组件库",
-   "note": "蚂蚁 Ant Design 官网：设计价值观 + 组件文档"
-  },
-  {
    "name": "Ant Design Pro 中后台脚手架",
    "url": "https://pro.ant.design/",
    "type": "脚手架",
@@ -33,58 +27,10 @@ window.DSW.card["ant-design"]["resources"]={
    "note": "官方为 AI 提供的资源。官方 CLI npm 包（含 antd mcp 与 antd setup），npm latest=6.6.8 于 2026-10-26 发布，MIT，完全离线元数据"
   },
   {
-   "name": "ant-design/antd-skill（GitHub 官方仓库）",
-   "url": "https://github.com/ant-design/antd-skill",
-   "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。官方 skill 仓库：skills/ant-design 决策指南（已录入）+ skills/antd 现行 skill 的旧修订（7 工具版，2026-03-27 后未更新）"
-  },
-  {
-   "name": "CLI 完整参考（docs/react/cli 渲染页）",
-   "url": "https://ant.design/docs/react/cli",
-   "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。官方 CLI 18 条命令完整参考（渲染页）"
-  },
-  {
-   "name": "LLMs.txt 官方指南（docs/react/llms 渲染页）",
-   "url": "https://ant.design/docs/react/llms",
-   "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。官方 LLMs 资源指南（渲染页），索引 llms-full.txt / llms-full-cn.txt / llms-semantic(-cn).md / components/<name>.md 等全部 AI 文档端点"
-  },
-  {
-   "name": "design.md 官方指南（docs/react/design-md 渲染页）",
-   "url": "https://ant.design/docs/react/design-md",
-   "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。design.md 的官方介绍与使用文档（渲染页）"
-  },
-  {
-   "name": "官方 MCP 端点（docs/react/mcp 渲染页）",
-   "url": "https://ant.design/docs/react/mcp",
-   "type": "官方AI资源",
-   "note": "官方为 AI 提供的资源。启动命令 npx -y @ant-design/cli mcp；8 工具 antd_list/info/doc/demo/token/design_md/semantic/changelog + 2 提示词 antd-expert/antd-page-generator；antd setup --client claude|cursor|vscode|codex 一键写入配置（渲染页）"
-  },
-  {
-   "name": "For Agents 官方提示词页",
-   "url": "https://ant.design/docs/react/for-agents",
-   "type": "官方AI资源",
-   "note": "官方 ready-to-use prompt 所在页；ant-design-C.txt 内容来源（渲染页）"
-  },
-  {
-   "name": "ant-design-cli 内 antd SKILL.md（GitHub 渲染页）",
-   "url": "https://github.com/ant-design/ant-design-cli/blob/main/skills/antd/SKILL.md",
-   "type": "官方AI资源",
-   "note": "For Agents 页引用的官方 Skill 正文（cli 仓库现行版）"
-  },
-  {
    "name": "Ant Motion 官方动效方案",
    "url": "https://motion.ant.design/",
    "type": "动效库",
    "note": "Ant Design 官方动效规范与 React 动效组件：动效三档时长与预置缓动的出处"
-  },
-  {
-   "name": "AntV 数据可视化体系",
-   "url": "https://antv.antgroup.com/",
-   "type": "图表库",
-   "note": "蚂蚁企业级图表/图可视化方案（G2、G6、S2、L7）：中后台里表格之外的第二主角"
   },
   {
    "name": "Ant Design 主题编辑器",

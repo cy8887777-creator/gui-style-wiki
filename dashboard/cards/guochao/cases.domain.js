@@ -3,12 +3,17 @@ window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["g
 window.DSW.card["guochao"]["cases"]={
  "real_cases": [
   {
+   "name": "李宁官网（中国李宁）",
+   "desc": "本风格来源（引爆载体）：2018 年 2 月李宁「悟道」系列首登纽约时装周——「中国李宁」方框大字与苏绣卫衣引爆「国潮元年」，国潮自此从球鞋圈进入主流设计语汇；李宁官网首页现仍以「中国李宁」支线为主视觉入口（实开 200，页面含「中国李宁」字样）。",
+   "url": "https://www.lining.com/"
+  },
+  {
    "name": "花西子官网·品牌介绍(东方雅韵)",
    "desc": "东方彩妆品牌花西子官网品牌页。特征:以园林轩窗为logo母题、页面用\"花西子印章\"图形强调品牌标识;品牌色取中国色\"花西子黛\"配花西子粉;宋体书法感标题配现代黑体排版,传统纹样×现代版式,国潮美妆代表。",
    "url": "https://huaxizi.com/brand-intro/"
   }
  ],
- "real_cases_evidence": "2026-10-26 web_fetch 访问 https://huaxizi.com/brand-intro/ 成功(HTTP 200),页面含\"花西子印章\"图片、logo=园林轩窗、品牌色花西子黛+粉、东方雅韵栏目等可指认特征。继续核实李宁专题页与故宫文创。",
+ "real_cases_evidence": "2026-10-26 web_fetch 访问 https://huaxizi.com/brand-intro/ 成功(HTTP 200),页面含\"花西子印章\"图片、logo=园林轩窗、品牌色花西子黛+粉、东方雅韵栏目等可指认特征。继续核实李宁专题页与故宫文创。2026-11-04 批2复验（Invoke-WebRequest）：lining.com 200 且页面含「中国李宁」字样，收为首案（2018 悟道纽约周=国潮元年，与卡内 lineage 一致）；huaxizi.com/brand-intro/ 承①口径保留降位；lining.com.cn 超时、cn 子域无解析，不录。",
  "case_images": [
   {
    "img": "https://oss.artdesign.org.cn/Upload/article/2024/12/04/92698/92698-2032506-20241204120850.png",
@@ -42,11 +47,6 @@ window.DSW.card["guochao"]["cases"]={
    "title": "解读国潮设计：在日用家常中彰显文化意蕴（中国新闻网）",
    "url": "http://www.chinanews.com.cn/cul/2022/03-25/9711216.shtml",
    "type": "article"
-  },
-  {
-   "title": "国潮（百度百科）",
-   "url": "https://baike.baidu.com/item/%E5%9B%BD%E6%BD%AE",
-   "type": "wiki"
   },
   {
    "title": "《国风逐星，航天华夏》国潮界面作品（腾讯设计开放平台）",

@@ -41,14 +41,13 @@ window.DSW.card["fluent"]["cases"]={
   {
    "id": "aero-glass",
    "txt": "Aero 是它的 2006 祖父：同样的玻璃直觉，Fluent 用 Mica 更克制"
+  },
+  {
+   "id": "metro",
+   "txt": "同是微软亲儿子：Metro 是 Win8 的前代——纯色磁贴、零材质零阴影、直线直角的扁平回零；Fluent 是 2017 接班人，重新引入光影、Mica/Acrylic 材质与深度层次——一个扁平极简，一个光影归来"
   }
  ],
  "references": [
-  {
-   "title": "Fluent 2 design principles（Microsoft Learn 官方）",
-   "url": "https://learn.microsoft.com/en-us/windows/apps/design/design-principles",
-   "type": "official"
-  },
   {
    "title": "Materials used in Windows apps：Mica/Acrylic/Smoke 材质分工（官方）",
    "url": "https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials",

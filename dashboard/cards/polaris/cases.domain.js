@@ -23,6 +23,10 @@ window.DSW.card["polaris"]["cases"]={
   {
    "id": "ant-design",
    "txt": "同赛道：Polaris 墨绿更温和，文案规范是独门"
+  },
+  {
+   "id": "carbon",
+   "txt": "同为大型后台体系气质两极：Carbon 是 IBM 的工程秩序（直角 0、2×2 网格纪律、Plex 三档字重）；Polaris 是给商家的温柔兜底（8px 圆角、墨绿一屏一颗、友好文案与组件同级）——一个服从机器，一个体贴人"
   }
  ],
  "references": [

@@ -23,6 +23,10 @@ window.DSW.card["carbon"]["cases"]={
   {
    "id": "ant-design",
    "txt": "同赛道：Carbon 网格纪律更严（2×2）、字重更工程"
+  },
+  {
+   "id": "material-design",
+   "txt": "同为巨头企业体系：Material 讲纸片隐喻——elevation 阴影、浮动按钮、圆角与波纹反馈都有'软'的一面；Carbon 零圆角、极轻阴影靠灰阶边框分层、按钮每屏一颗 primary，一切服从 2×2 网格的可计算秩序——一个纸感，一个工程感"
   }
  ],
  "real_cases": [
@@ -68,21 +72,6 @@ window.DSW.card["carbon"]["cases"]={
    "title": "Carbon 官方 2x Grid 规范（8px mini unit 与间距阶梯）",
    "url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid",
    "type": "official"
-  },
-  {
-   "title": "Carbon 官方 Color 规范（色板主题与语义 token）",
-   "url": "https://www.carbondesignsystem.com/building-blocks/foundations/color",
-   "type": "official"
-  },
-  {
-   "title": "Carbon Design System（UI Guideline）",
-   "url": "https://www.uiguideline.com/systems/carbon-design-system",
-   "type": "article"
-  },
-  {
-   "title": "Carbon Design System UI Kit（UI Store Design）",
-   "url": "https://www.uistore.design/items/carbon-design-system/",
-   "type": "article"
   }
  ]
 };

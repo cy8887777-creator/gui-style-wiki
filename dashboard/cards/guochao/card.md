@@ -5,7 +5,7 @@ en: Guochao / China-Chic
 family: chinese
 era: 2010s
 mode: both
-tags: ["高饱和", "手绘", "几何"]
+tags: ["高饱和", "手绘", "几何", "红金主色"]
 best_for: ["国货品牌", "文化 IP", "节日营销", "餐饮老字号年轻化"]
 avoid_for: ["外资极简品牌", "北欧风产品"]
 source: known

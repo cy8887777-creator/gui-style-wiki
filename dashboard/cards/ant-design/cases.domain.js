@@ -1,4 +1,4 @@
-﻿/* 域真源：ant-design / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
+/* 域真源：ant-design / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["ant-design"]=window.DSW.card["ant-design"]||{};
 window.DSW.card["ant-design"]["cases"]={
  "real_cases": [
@@ -47,6 +47,16 @@ window.DSW.card["ant-design"]["cases"]={
   }
  ],
  "lineage": "官方 ant.design；蚂蚁 2015 开源。",
+ "confuse": [
+  {
+   "id": "element-plus",
+   "txt": "同为中文中后台蓝系组件库：Element 系是 Vue 生态默认口音（Element 蓝 #409EFF、4px 小圆角、更扁的单层阴影）；Ant Design 是 React 生态口音（拂晓蓝 #1677FF、6px 圆角、官方三层复合浅影）——国内 B 端两套普通话，看技术栈与阴影层数即可分"
+  },
+  {
+   "id": "arco",
+   "txt": "同为国内大厂企业级体系：Arco 是字节系口音（字节蓝 #165DFF、标题 500 轻字重、间距更松、暗色一等公民）；Ant Design 是蚂蚁系口音（拂晓蓝、600 标题字重、密度中高、生态与中文语汇最深）"
+  }
+ ],
  "references": [
   {
    "title": "Ant Design 设计价值观（官方规范）",
@@ -59,11 +69,6 @@ window.DSW.card["ant-design"]["cases"]={
    "type": "official"
   },
   {
-   "title": "Ant Design Pro入门（CSDN）",
-   "url": "https://blog.csdn.net/MC_666/article/details/129161924",
-   "type": "article"
-  },
-  {
    "title": "Ant Design 实践案例（官方：语雀/OceanBase/蚂蚁金融科技出处页）",
    "url": "https://ant.design/docs/spec/cases-cn",
    "type": "official"
@@ -71,11 +76,6 @@ window.DSW.card["ant-design"]["cases"]={
   {
    "title": "Ant Design 色彩（官方规范子页：中性阶/功能色/预设色板）",
    "url": "https://ant.design/docs/spec/colors-cn",
-   "type": "official"
-  },
-  {
-   "title": "Ant Design 官方资源总览（设计资源/工具/文章索引）",
-   "url": "https://ant.design/docs/resources-cn",
    "type": "official"
   }
  ]

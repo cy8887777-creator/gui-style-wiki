@@ -23,6 +23,10 @@ window.DSW.card["arco"]["cases"]={
   {
    "id": "ant-design",
    "txt": "同赛道：Arco 字重更轻、暗色更成熟；AntD 生态更深"
+  },
+  {
+   "id": "tdesign",
+   "txt": "同为国内大厂中后台新声：TDesign 是腾讯口音（品牌蓝 #0052D9、多技术栈通吃）；Arco 是字节口音（字节蓝 #165DFF、轻字重标题与松间距、暗色一等公民）——看厂牌色值与标题字重即分"
   }
  ],
  "references": [

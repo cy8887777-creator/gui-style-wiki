@@ -21,8 +21,12 @@ window.DSW.card["figma-style"]["cases"]={
  "lineage": "figma.com 2016- 产品语言。",
  "confuse": [
   {
-   "id": "",
-   "txt": "Sketch 是前代对手：Figma 以协作与网页化胜出"
+   "id": "linear-style",
+   "txt": "同为当代工具软件审美：Linear 是项目管理 SaaS 的克制暗面板（紫蓝品牌、密排元数据、键盘优先、无画布）；Figma 风是画布工作台——暗灰画布+亮色选框四角锚点+多彩协作光标+等宽坐标标注，一个清单流，一个选区流"
+  },
+  {
+   "id": "vercel-geist",
+   "txt": "同为开发者工具语汇：Geist 是极简黑白工程面板（Inter+等宽、去彩色装饰、灰阶层次）；Figma 风以五色几何品牌与多彩协作光标示人，色彩被用来标记人与身份——一个去色求冷静，一个用色标身份"
   }
  ],
  "references": [
@@ -30,11 +34,6 @@ window.DSW.card["figma-style"]["cases"]={
    "title": "Figma官网",
    "url": "https://www.figma.com/",
    "type": "official"
-  },
-  {
-   "title": "Figma是什么软件？核心功能与适用场景（墨刀）",
-   "url": "https://modao.cc/ad/blog/figma-features.html",
-   "type": "article"
   },
   {
    "title": "Figma 帮助中心：文本属性（Inter 为默认字体）",

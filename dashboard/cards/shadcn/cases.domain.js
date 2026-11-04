@@ -3,6 +3,11 @@ window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["s
 window.DSW.card["shadcn"]["cases"]={
  "real_cases": [
   {
+   "name": "shadcn/ui 官网与组件集",
+   "desc": "本风格来源：shadcn 2023 年 1 月发布的复制粘贴制组件集官网，默认 zinc 主题（#09090B 近黑主按钮、#E4E4E7 1px 边框、Inter+等宽 kbd、8px 控件圆角）即本卡风格的定义本体（实开验证 HTTP 200）。",
+   "url": "https://ui.shadcn.com/"
+  },
+  {
    "name": "Dub",
    "desc": "短链接与联盟归因平台，shadcn 生态默认 zinc 主题代表站：白底黑字，#18181B 近黑主按钮，#E4E4E7 1px 细边框卡片，#71717A 次级灰文字，Inter 字体、8px 按钮圆角，几乎无阴影无彩色。",
    "url": "https://dub.co"
@@ -36,12 +41,21 @@ window.DSW.card["shadcn"]["cases"]={
   {
    "id": "vercel-geist",
    "txt": "同黑白气质：shadcn 是代码分发模式，Geist 是品牌系统"
+  },
+  {
+   "id": "ant-design",
+   "txt": "同为 React 中后台常用：Ant Design 是开箱 npm 组件库（拂晓蓝品牌主色、主题 token 换肤、官方发制服）；shadcn/ui 是复制进项目源码的组件集（黑白灰 zinc、Tailwind 原子类直接改、自己裁衣）——所有权与品牌色的立场即分"
   }
  ],
  "references": [
   {
    "title": "shadcn/ui 官方文档",
    "url": "https://ui.shadcn.com/",
+   "type": "official"
+  },
+  {
+   "title": "shadcn-ui/ui 官方仓库（组件源码+官方 skill）",
+   "url": "https://github.com/shadcn-ui/ui",
    "type": "official"
   }
  ]
