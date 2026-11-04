@@ -1,7 +1,7 @@
 /* 域真源：yuque / cases — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["yuque"]=window.DSW.card["yuque"]||{};
 window.DSW.card["yuque"]["cases"]={
- "lineage": "2016-2017 蚂蚁内部孵化（玉伯发起，替代 Confluence）；2017 年夏转富文本编辑器破圈；2018 年对外开放；2019 年商业化；2022 年独立 App+小记卡片；docbase'像书一样组织文档'是其结构发明。",
+ "lineage": "2016-2017 蚂蚁内部孵化（玉伯发起，替代 Confluence/Wiki）；0.1 版 Google Docs 复刻不受认可，随后转向 docbase——'像书一样结构化地组织文档'；2018 年对外开放，2019 年初步商业化；2022 年发布 App+小记+新定位'构建你的数字花园'。",
  "confuse": [
   {
    "id": "notion-style",
@@ -23,36 +23,41 @@ window.DSW.card["yuque"]["cases"]={
    "type": "official"
   },
   {
-   "title": "语雀大会 2021 玉伯：语雀的历史与未来（官方演讲）",
-   "url": "https://www.bilibili.com/video/BV1Cq4y1E7Qv/",
-   "type": "official"
+   "title": "三五环 No.100 跟玉伯聊聊语雀的孵化、成长与飞行（创始人访谈文字实录）",
+   "url": "https://www.sohu.com/a/622710912_694193",
+   "type": "article"
   },
   {
-   "title": "三五环 No.100 跟玉伯聊聊语雀的孵化、成长与飞行（创始人访谈）",
-   "url": "https://music.163.com/program?id=2515580982",
+   "title": "36氪专访｜蚂蚁语雀：在线协同工具，需要'叫好又叫座'（产品负责人镜同专访）",
+   "url": "https://new.qq.com/rain/a/20221117A01HXE00",
    "type": "article"
+  },
+  {
+   "title": "语雀大会 2021 玉伯：语雀的历史与未来（官方演讲实录）",
+   "url": "https://www.bilibili.com/video/BV1Cq4y1E7Qv/",
+   "type": "official"
   }
  ],
  "real_cases": [
   {
    "name": "语雀主站",
-   "desc": "本风格来源：白纸文档+知识树三栏+语雀绿主按钮的书卷气知识库本体（出处=官方站）",
+   "desc": "本风格来源：白纸文档+知识树三栏+绿 600 主按钮的书卷气知识库本体（出处=官方站）",
    "url": "https://www.yuque.com/"
   },
   {
    "name": "语雀帮助中心",
-   "desc": "官方帮助知识库：语雀自己用知识库组织产品文档的原生样本",
-   "url": "https://www.yuque.com/about/help"
+   "desc": "官方帮助知识库：语雀用自家知识库组织产品文档的原生样本",
+   "url": "https://www.yuque.com/help"
   },
   {
    "name": "语雀官方博客「语雀的天空」",
-   "desc": "官方团队知识库：公开知识库+目录编排的真实产品页（slogan：海阔凭鱼跃，天高语雀飞）",
+   "desc": "官方团队公开知识库：目录编排+文档树的真实产品页",
    "url": "https://www.yuque.com/yuque/blog"
   },
   {
-   "name": "阿里双 11 互动设计公开文档",
-   "desc": "语雀上的真实公开文档案例：团队用文档页做设计复盘分享，单栏正文+目录大纲排版",
-   "url": "https://www.yuque.com/wangyang-haicc/urazq3/xkf9tnfx2rehwagc"
+   "name": "语雀博客公开文档《语雀 MCP 安装与使用指南-Windows 版》",
+   "desc": "真实公开文档页：单栏限宽正文+目录大纲+蓝色正文链接的活样本（本卡链接色 CSS 实证取材页）",
+   "url": "https://www.yuque.com/yuque/blog/lh9nfocqh1nqf0c0"
   }
  ]
 };
