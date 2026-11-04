@@ -14,11 +14,6 @@ window.DSW.card["keep"]["cases"]={
  ],
  "references": [
   {
-   "title": "Keep 官方新闻动态（KS 智能健身/智慧跑道/硬件发布）",
-   "url": "https://gotokeep.com/news",
-   "type": "official"
-  },
-  {
    "title": "Keep 关于我们（使命愿景与「自律给我自由」企业文化）",
    "url": "https://gotokeep.com/about",
    "type": "official"

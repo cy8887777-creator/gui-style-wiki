@@ -36,18 +36,8 @@ window.DSW.card["japandi"]["cases"]={
    "type": "article"
   },
   {
-   "title": "Dezeen Japandi 专题索引：设计媒体确认的 Japandi 类目",
-   "url": "https://www.dezeen.com/tag/japandi/",
-   "type": "design-media"
-  },
-  {
    "title": "Seven Japandi interiors that blend Japanese and Scandinavian design（Dezeen 合集）",
    "url": "https://www.dezeen.com/2021/01/30/seven-minimalist-japandi-projects-japanese-scandinavian-design-lookbooks/",
-   "type": "design-media"
-  },
-  {
-   "title": "OEO Studio adds Nordic influences to Japandi-style apartment in Tokyo（Dezeen）",
-   "url": "https://www.dezeen.com/2022/09/01/oeo-studio-nordic-influences-japandi-apartment-tokyo/",
    "type": "design-media"
   }
  ],
