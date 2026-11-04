@@ -5,7 +5,7 @@ en: Grunge
 family: postmodern-pop
 era: 1990s
 mode: dark
-tags: ["拼贴", "低饱和", "手绘"]
+tags: ["拼贴", "低饱和", "手绘", "撕裂纸边", "打字机体"]
 best_for: ["摇滚乐队", "独立厂牌", "极限运动", "反主流内容"]
 avoid_for: ["大众消费", "医疗教育"]
 source: known

@@ -5,7 +5,7 @@ en: Dada
 family: postmodern-pop
 era: 1910s
 mode: light
-tags: ["拼贴", "高对比"]
+tags: ["拼贴", "高对比", "打字机", "新闻纸", "错位排版"]
 best_for: ["文化批评", "艺术展览", "先锋音乐", "讽刺内容"]
 avoid_for: ["商业推广（气质相克）", "儿童"]
 source: known

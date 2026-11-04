@@ -5,7 +5,7 @@ en: Low Poly
 family: ai-spatial
 era: 2010s
 mode: light
-tags: ["几何", "渐变", "高饱和"]
+tags: ["几何", "渐变", "高饱和", "三角棱面", "低面数"]
 best_for: ["游戏宣传", "科技品牌插画", "地产可视化", "数据艺术"]
 avoid_for: ["手作感品牌", "摄影向"]
 source: known

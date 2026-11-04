@@ -5,7 +5,7 @@ en: Handcrafted / Artisanal
 family: postmodern-pop
 era: 2010s
 mode: light
-tags: ["手绘", "低饱和", "大量留白"]
+tags: ["手绘", "低饱和", "大量留白", "牛皮纸", "手缝线迹"]
 best_for: ["咖啡烘焙", "手作品牌", "烘焙坊", "文创杂货"]
 avoid_for: ["硬核工程工具", "电竞"]
 source: known

@@ -5,7 +5,7 @@ en: Acid Graphics
 family: neon-nostalgia
 era: 2020s
 mode: dark
-tags: ["高饱和", "3D 质感", "拼贴"]
+tags: ["高饱和", "3D 质感", "拼贴", "液态铬", "荧光撞色"]
 best_for: ["电子音乐", "潮牌联名", "青年文化活动", "先锋实验项目"]
 avoid_for: ["医疗金融", "儿童", "阅读产品"]
 source: known

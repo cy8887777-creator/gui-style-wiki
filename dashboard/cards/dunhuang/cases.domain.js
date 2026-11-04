@@ -23,6 +23,10 @@ window.DSW.card["dunhuang"]["cases"]={
   {
    "id": "guochao",
    "txt": "国潮是都市街头的红金；敦煌是洞窟里风沙褪过的土色矿彩"
+  },
+  {
+   "id": "ink-wash",
+   "txt": "水墨是纸上的黑白灰笔墨；敦煌是洞窟壁画的重彩——土红石青与飘带藻井"
   }
  ],
  "references": [

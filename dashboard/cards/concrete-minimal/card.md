@@ -5,7 +5,7 @@ en: Concrete Minimalism
 family: brutalist
 era: 2020s
 mode: both
-tags: ["低饱和", "直角", "无阴影"]
+tags: ["低饱和", "直角", "无阴影", "混凝土肌理", "水泥灰"]
 best_for: ["建筑事务所", "家居品牌", "美术馆", "摄影集"]
 avoid_for: ["儿童", "促销内容"]
 source: known

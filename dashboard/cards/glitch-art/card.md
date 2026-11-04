@@ -5,7 +5,7 @@ en: Glitch Art
 family: neon-nostalgia
 era: 2010s
 mode: both
-tags: ["高对比", "拼贴", "像素"]
+tags: ["高对比", "拼贴", "像素", "故障撕裂", "扫描线"]
 best_for: ["音乐视觉", "游戏彩蛋", "艺术项目", "科技活动邀请函"]
 avoid_for: ["正文阅读", "无障碍场景", "企业产品"]
 source: known

@@ -5,7 +5,7 @@ en: Letterpress
 family: postmodern-pop
 era: 2010s
 mode: light
-tags: ["低饱和", "高对比", "手绘"]
+tags: ["低饱和", "高对比", "手绘", "压痕质感", "棉纸纹理"]
 best_for: ["婚礼请柬", "精品包装", "名片", "高端菜单"]
 avoid_for: ["屏幕动效主导的产品"]
 source: known

@@ -5,7 +5,7 @@ en: Diegetic UI
 family: scifi-fui
 era: 2010s
 mode: both
-tags: ["等宽字", "3D 质感", "高对比"]
+tags: ["等宽字", "3D 质感", "高对比", "磨损做旧", "警示斜纹"]
 best_for: ["游戏世界观", "影视概念设计", "沉浸式展览", "主题乐园"]
 avoid_for: ["真实产品界面（可读性成本高）"]
 source: known

@@ -5,7 +5,7 @@ en: Dieselpunk
 family: retrofuture
 era: 1920s
 mode: dark
-tags: ["低饱和", "3D 质感", "直角"]
+tags: ["低饱和", "3D 质感", "直角", "铆钉", "黄铜"]
 best_for: ["战争/工业游戏", "重型机械品牌", "复古科幻影视概念/插画项目", "密室主题"]
 avoid_for: ["轻快消费品牌", "健康应用", "儿童"]
 source: known

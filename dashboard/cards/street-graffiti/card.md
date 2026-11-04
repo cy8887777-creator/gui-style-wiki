@@ -5,7 +5,7 @@ en: Street Graffiti
 family: postmodern-pop
 era: 1980s
 mode: dark
-tags: ["手绘", "高饱和", "拼贴"]
+tags: ["手绘", "高饱和", "拼贴", "喷漆滴流", "荧光漆"]
 best_for: ["街舞嘻哈", "滑板品牌", "球鞋文化", "青年活动"]
 avoid_for: ["金融政务", "奢侈品正装线"]
 source: known

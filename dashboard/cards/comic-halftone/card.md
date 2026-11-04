@@ -5,7 +5,7 @@ en: Comic / Halftone
 family: postmodern-pop
 era: 1960s
 mode: light
-tags: ["高对比", "拼贴"]
+tags: ["高对比", "拼贴", "网点", "粗描边", "拟声词"]
 best_for: ["潮牌联名", "漫画IP活动", "青年向内容", "游戏技能反馈"]
 avoid_for: ["奢侈品", "极简工具"]
 source: known

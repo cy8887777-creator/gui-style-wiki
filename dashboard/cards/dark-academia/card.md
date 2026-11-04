@@ -5,7 +5,7 @@ en: Dark Academia
 family: postmodern-pop
 era: 2020s
 mode: dark
-tags: ["低饱和", "高对比", "渐变"]
+tags: ["低饱和", "高对比", "渐变", "古典衬线", "烛光暖调"]
 best_for: ["书店出版", "咖啡馆", "文学内容", "秋季营销"]
 avoid_for: ["儿童", "运动品牌"]
 source: known

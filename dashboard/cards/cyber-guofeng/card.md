@@ -5,7 +5,7 @@ en: Cyber Guofeng
 family: chinese
 era: 2020s
 mode: dark
-tags: ["霓虹发光", "几何", "等宽字"]
+tags: ["霓虹发光", "几何", "等宽字", "竖排文字", "东方纹样"]
 best_for: ["国风游戏", "电子国风音乐", "文化科技展", "数字文创"]
 avoid_for: ["传统正庄场合", "老年向产品"]
 source: known

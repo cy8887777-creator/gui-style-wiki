@@ -5,7 +5,7 @@ en: Editorial
 family: swiss-minimal
 era: 2010s
 mode: light
-tags: ["网格", "高对比", "大量留白"]
+tags: ["网格", "高对比", "大量留白", "衬线标题", "首字下沉"]
 best_for: ["深度内容", "数字杂志", "品牌刊物", "年报"]
 avoid_for: ["工具后台", "游戏娱乐"]
 source: known

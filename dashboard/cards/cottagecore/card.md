@@ -5,7 +5,7 @@ en: Cottagecore
 family: nature-wellness
 era: 2020s
 mode: light
-tags: ["低饱和", "手绘", "大量留白"]
+tags: ["低饱和", "手绘", "大量留白", "粉彩", "棉麻质感"]
 best_for: ["烘焙餐饮", "民宿农场", "亲子内容", "手作文创"]
 avoid_for: ["硬核科技", "夜生活"]
 source: known

@@ -5,7 +5,7 @@ en: Generative Art
 family: ai-spatial
 era: 2010s
 mode: both
-tags: ["渐变", "等宽字", "像素"]
+tags: ["渐变", "等宽字", "像素", "粒子流场", "算法生成"]
 best_for: ["数字艺术", "品牌动态资产", "音乐可视化", "科技发布会"]
 avoid_for: ["传统行业正式场合", "儿童内容", "功能优先的常规产品界面"]
 source: known

@@ -5,7 +5,7 @@ en: Corporate Memphis / Alegria
 family: postmodern-pop
 era: 2010s
 mode: light
-tags: ["高饱和", "手绘", "有机形状"]
+tags: ["高饱和", "手绘", "有机形状", "扁平小人", "无描边平涂"]
 best_for: ["企业官网", "招聘页", "SaaS 营销", "社区产品"]
 avoid_for: ["追求差异化的品牌（已是默认脸）", "高端/奢侈品牌"]
 source: known

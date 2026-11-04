@@ -5,7 +5,7 @@ en: Dark Fantasy
 family: scifi-fui
 era: 2010s
 mode: dark
-tags: ["低饱和", "渐变", "几何"]
+tags: ["低饱和", "渐变", "几何", "哥特", "暗角"]
 best_for: ["魂类游戏", "暗黑主题活动", "金属乐", "威士忌品牌"]
 avoid_for: ["儿童", "轻快消费品"]
 source: known
