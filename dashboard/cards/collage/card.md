@@ -5,7 +5,7 @@ en: Collage
 family: postmodern-pop
 era: 1910s
 mode: light
-tags: ["拼贴", "手绘", "高对比"]
+tags: ["拼贴", "手绘", "高对比", "撕纸白边", "字体混排"]
 best_for: ["杂志封面", "纪录片海报", "旅行日志", "乐队专辑"]
 avoid_for: ["极简品牌", "数据产品"]
 source: known

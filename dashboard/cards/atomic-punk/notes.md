@@ -16,7 +16,7 @@
 
 **Microgramma/Eurostile 一系前身字形**
 
-卡内把这系字体标注为 Microgramma/Eurostile 前身——Novarese 与 Butti 在都灵 Nebiolo 字厂开发的方正几何无衬线（Curio 文章可证），正是 50-60 年代招贴与火箭图解的标题排印；「尾翼」指字身的鳍状装饰，全大写只给标题与短标签。
+卡内把这系字体标注为 Microgramma/Eurostile 前身——都灵 Nebiolo 字厂的方正几何无衬线（Curio 文章可证），50-60 年代招贴与火箭图解的标题排印；「尾翼」指字身的鳍状装饰，全大写只给标题短标签。
 
 ## 4
 

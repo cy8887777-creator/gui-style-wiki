@@ -5,7 +5,7 @@ en: Big Typography / Oversized Type
 family: swiss-minimal
 era: 2020s
 mode: both
-tags: ["高对比", "大量留白"]
+tags: ["高对比", "大量留白", "超大字号", "特粗字重", "出血裁切"]
 best_for: ["活动页", "作品集", "品牌宣言", "海报式落地页"]
 avoid_for: ["表单工具", "数据后台"]
 source: known

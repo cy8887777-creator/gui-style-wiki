@@ -49,11 +49,6 @@ window.DSW.card["biomimetic"]["cases"]={
    "title": "Gooey Effect 有机融合滤镜技法（CSS-Tricks）",
    "url": "https://css-tricks.com/gooey-effect/",
    "type": "article"
-  },
-  {
-   "title": "仿生学（百度百科）",
-   "url": "https://baike.baidu.com/item/%E4%BB%BF%E7%94%9F%E5%AD%A6",
-   "type": "article"
   }
  ],
  "real_cases": [

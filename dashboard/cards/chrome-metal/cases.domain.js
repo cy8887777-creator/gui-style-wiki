@@ -44,11 +44,6 @@ window.DSW.card["chrome-metal"]["cases"]={
    "title": "如何将 Y2K 运用到网站设计？从四方面告诉你！",
    "url": "https://pixso.cn/designskills/y2k-aesthetic-web-design/",
    "type": "article"
-  },
-  {
-   "title": "Y2K是什么风格？复古风卷土重来！",
-   "url": "https://pixso.cn/designskills/y2k-style/",
-   "type": "article"
   }
  ],
  "real_cases": [

@@ -23,6 +23,10 @@ window.DSW.card["bento-grid"]["cases"]={
   {
    "id": "swiss-style",
    "txt": "瑞士网格是排版骨架不装卡片；Bento 每格都是独立圆角容器"
+  },
+  {
+   "id": "metro",
+   "txt": "Metro 直角瓦片无缝贴边、排版代替卡片；Bento 圆角卡片大小格拼合、格底深浅交替"
   }
  ],
  "references": [

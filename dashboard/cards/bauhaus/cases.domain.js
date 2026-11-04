@@ -31,16 +31,6 @@ window.DSW.card["bauhaus"]["cases"]={
  ],
  "references": [
   {
-   "title": "百年包豪斯 (Bauhaus) 对当今 UX 设计的启发与影响",
-   "url": "https://m.sohu.com/a/364433411_670669/",
-   "type": "article"
-  },
-  {
-   "title": "Bauhaus 100 years: how relevant is it today?",
-   "url": "https://davidtrubridge.com/blogs/journal/bauhaus-100-years-how-relevant-is-it-today",
-   "type": "article"
-  },
-  {
    "title": "魏玛包豪斯大学课程页《Form und Farbe》：伊顿方=红、三角=黄、圆=蓝",
    "url": "https://www.uni-weimar.de/kunst-und-gestaltung/wiki/Form_und_Farbe?oldid=341",
    "type": "official"

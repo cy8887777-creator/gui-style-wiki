@@ -34,6 +34,11 @@ window.DSW.card["aurora"]["cases"]={
    "title": "Aurora UI: The CSS Gradient Recipe, Real Examples, and When It Breaks",
    "url": "https://superdesign.dev/styles/aurora",
    "type": "article"
+  },
+  {
+   "title": "Stripe 2019 年度信（官网改版首发极光渐变的官方记录）",
+   "url": "https://stripe.com/annual-updates/2019",
+   "type": "official"
   }
  ],
  "real_cases": [

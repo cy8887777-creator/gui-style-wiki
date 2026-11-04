@@ -23,6 +23,10 @@ window.DSW.card["ascii-art"]["cases"]={
   {
    "id": "pixel-art-ui",
    "txt": "像素用方块图形；ASCII 用字符本身做图——文字即像素"
+  },
+  {
+   "id": "bbs",
+   "txt": "BBS 用制表符框线搭页面骨架，是论坛界面；ASCII 艺术拿字符拼画，字符即作品"
   }
  ],
  "references": [

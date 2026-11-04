@@ -5,7 +5,7 @@ en: Anti-Design
 family: brutalist
 era: 2020s
 mode: both
-tags: ["拼贴", "高饱和", "极繁"]
+tags: ["拼贴", "高饱和", "极繁", "错位排版", "破图乱码"]
 best_for: ["音乐人主页", "潮牌", "艺术展", "独立创作"]
 avoid_for: ["企业产品", "电商转化", "无障碍场景"]
 source: known

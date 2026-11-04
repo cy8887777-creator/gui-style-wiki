@@ -5,7 +5,7 @@ en: Mac OS X Aqua
 family: glass-gloss
 era: 2000s
 mode: light
-tags: ["渐变", "高饱和", "大圆角"]
+tags: ["渐变", "高饱和", "大圆角", "果冻质感", "蓝白条纹"]
 best_for: ["苹果主题项目", "2000s 怀旧产品", "音乐播放器界面"]
 avoid_for: ["现代系统设计", "信息密集工具"]
 source: known

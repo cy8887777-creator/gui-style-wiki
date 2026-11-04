@@ -5,7 +5,7 @@ en: Blue Porcelain
 family: chinese
 era: 2010s
 mode: light
-tags: ["低饱和", "几何", "有机形状"]
+tags: ["低饱和", "几何", "有机形状", "钴蓝", "缠枝纹"]
 best_for: ["茶器品牌", "中式婚礼", "文创瓷器", "雅集空间"]
 avoid_for: ["电竞娱乐", "快餐品牌"]
 source: known

@@ -5,7 +5,7 @@ en: Aurora UI
 family: glass-gloss
 era: 2020s
 mode: dark
-tags: ["渐变", "柔影", "霓虹发光"]
+tags: ["渐变", "柔影", "霓虹发光", "弥散光", "暗夜光晕"]
 best_for: ["科技品牌页", "AI 产品", "金融科技", "创作工具营销页"]
 avoid_for: ["内容阅读", "儿童", "电商列表"]
 source: csv

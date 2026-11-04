@@ -5,7 +5,7 @@ en: Analog Horror
 family: scifi-fui
 era: 2020s
 mode: dark
-tags: ["等宽字", "高对比", "拼贴"]
+tags: ["等宽字", "高对比", "拼贴", "VHS 噪点", "恐怖氛围"]
 best_for: ["ARG 游戏", "恐怖短片", "音乐视觉", "万圣节活动"]
 avoid_for: ["儿童", "医疗场景", "信任敏感型品牌（金融/母婴/日用）"]
 source: known

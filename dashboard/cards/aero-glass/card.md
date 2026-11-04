@@ -5,7 +5,7 @@ en: Windows Aero Glass
 family: glass-gloss
 era: 2000s
 mode: light
-tags: ["玻璃透明", "渐变", "柔影"]
+tags: ["玻璃透明", "渐变", "柔影", "毛玻璃", "发光描边"]
 best_for: ["复古系统主题", "怀旧概念页", "Windows 主题项目"]
 avoid_for: ["现代极简产品", "性能受限场景"]
 source: known

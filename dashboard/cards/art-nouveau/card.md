@@ -5,7 +5,7 @@ en: Art Nouveau
 family: postmodern-pop
 era: 1890s
 mode: light
-tags: ["手绘", "有机形状", "低饱和"]
+tags: ["手绘", "有机形状", "低饱和", "藤蔓线条", "花体衬线"]
 best_for: ["茶饮美妆", "文化展览", "婚礼请柬", "书店品牌"]
 avoid_for: ["科技产品", "电竞游戏"]
 source: known

@@ -5,7 +5,7 @@ en: Baroque
 family: postmodern-pop
 era: 1600s
 mode: dark
-tags: ["低饱和", "几何", "渐变"]
+tags: ["低饱和", "几何", "渐变", "涡卷纹样", "暗底鎏金"]
 best_for: ["奢侈品牌", "金属音乐", "高级会所", "游戏华丽 UI"]
 avoid_for: ["轻快消费品", "儿童"]
 source: known

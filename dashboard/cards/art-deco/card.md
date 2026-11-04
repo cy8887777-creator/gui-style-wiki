@@ -5,7 +5,7 @@ en: Art Deco
 family: postmodern-pop
 era: 1920s
 mode: dark
-tags: ["几何", "高对比", "渐变"]
+tags: ["几何", "高对比", "渐变", "中轴对称", "黑金配色", "扇形旭日"]
 best_for: ["酒店餐饮", "高端晚会", "珠宝腕表", "地产项目"]
 avoid_for: ["儿童产品", "工具软件"]
 source: known

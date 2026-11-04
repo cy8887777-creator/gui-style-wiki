@@ -5,7 +5,7 @@ en: Atompunk / Atomic Age
 family: retrofuture
 era: 1950s
 mode: both
-tags: ["低饱和", "几何", "霓虹发光"]
+tags: ["低饱和", "几何", "霓虹发光", "星爆图形", "镀铬烤漆"]
 best_for: ["复古科幻游戏", "主题餐厅", "播客节目", "辐射类同人"]
 avoid_for: ["严肃科普以外的航天产品", "医疗健康"]
 source: known

@@ -5,7 +5,7 @@ en: 3D & Hyperrealism
 family: skeuomorph
 era: 2020s
 mode: dark
-tags: ["3D 质感", "渐变", "柔影"]
+tags: ["3D 质感", "渐变", "柔影", "光线追踪", "景深虚化"]
 best_for: ["高端电商", "发布会页面", "奢侈品数字展厅", "硬件品牌"]
 avoid_for: ["性能敏感场景", "内容阅读", "无障碍优先"]
 source: csv

@@ -5,7 +5,7 @@ en: City Pop
 family: neon-nostalgia
 era: 1980s
 mode: both
-tags: ["渐变", "高饱和", "低饱和"]
+tags: ["渐变", "高饱和", "低饱和", "落日天幕", "棕榈泳池"]
 best_for: ["音乐歌单封面", "咖啡品牌", "夜间活动", "日系生活方式"]
 avoid_for: ["硬科技", "儿童"]
 source: known

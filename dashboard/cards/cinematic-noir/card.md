@@ -5,7 +5,7 @@ en: Film Noir / Cinematic
 family: postmodern-pop
 era: 1940s
 mode: dark
-tags: ["高对比", "渐变", "等宽字"]
+tags: ["高对比", "渐变", "等宽字", "百叶窗光影", "黑白灰"]
 best_for: ["侦探游戏", "爵士酒吧", "纪录片开场", "手表男士品牌"]
 avoid_for: ["儿童", "医疗健康"]
 source: known

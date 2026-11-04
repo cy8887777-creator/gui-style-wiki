@@ -39,21 +39,6 @@ window.DSW.card["cinematic-noir"]["cases"]={
    "title": "Film Noir Foundation 官网（noir 修复与教育机构）",
    "url": "https://www.filmnoirfoundation.org/",
    "type": "official"
-  },
-  {
-   "title": "Filmsite 电影史：Film Noir 第二部（叙事与子型深读）",
-   "url": "https://www.filmsite.org/filmnoir2.html",
-   "type": "article"
-  },
-  {
-   "title": "Filmsite：影史百大黑色电影（100 Greatest Film Noirs）",
-   "url": "https://www.filmsite.org/bestfilmnoirs.html",
-   "type": "article"
-  },
-  {
-   "title": "Film Noir Foundation：NOIR CITY 杂志页",
-   "url": "https://www.filmnoirfoundation.org/noircitymagazine.html",
-   "type": "official"
   }
  ],
  "real_cases": [

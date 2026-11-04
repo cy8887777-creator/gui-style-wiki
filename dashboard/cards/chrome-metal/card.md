@@ -5,7 +5,7 @@ en: Chrome / Metallic Type
 family: glass-gloss
 era: 1980s
 mode: dark
-tags: ["渐变", "高对比", "3D 质感"]
+tags: ["渐变", "高对比", "3D 质感", "地平线反光带", "液态金属"]
 best_for: ["音乐专辑页", "机车汽车品牌", "活动海报", "潮流服饰"]
 avoid_for: ["医疗教育", "轻阅读产品"]
 source: known

@@ -18,6 +18,10 @@ window.DSW.card["chalkboard"]["cases"]={
   {
    "id": "handcrafted",
    "txt": "手作是纸品工艺；黑板是它的重复使用版本——字可以天天换"
+  },
+  {
+   "id": "sketch-wireframe",
+   "txt": "手绘线框是未完成的铅笔骨架草图；黑板是完成态风格——粉笔、木框、粉尘都是成品质感"
   }
  ],
  "references": [

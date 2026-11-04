@@ -23,6 +23,10 @@ window.DSW.card["blueprint"]["cases"]={
   {
    "id": "wireframe-lineart",
    "txt": "线框是 3D 结构显示；蓝图是 2D 制图规范（有图框/比例/标注体系）"
+  },
+  {
+   "id": "sketch-wireframe",
+   "txt": "手绘线框是故意抖动的铅笔草图，要未完成感；蓝图是直尺精确线加图框标题栏，要制图规范感"
   }
  ],
  "real_cases": [
@@ -60,16 +64,6 @@ window.DSW.card["blueprint"]["cases"]={
    "type": "article"
   },
   {
-   "title": "什么是 Cyanotype Blueprint？晒图工艺风格指南（Curio）",
-   "url": "https://designbycurio.com/zh/learn/blueprint-cyanotype-drafting",
-   "type": "design-media"
-  },
-  {
-   "title": "什么是 Anna Atkins Cyanotype？1843 蓝晒与摄影史第一本摄影插图书（Curio）",
-   "url": "https://designbycurio.com/zh/learn/cyanotype-anna-atkins-1843",
-   "type": "design-media"
-  },
-  {
    "title": "ISO 128-20 技术制图图线规范条目（EVS 标准库，1996 版）",
    "url": "https://www.evs.ee/en/iso-128-20-1996",
    "type": "official"
@@ -77,11 +71,6 @@ window.DSW.card["blueprint"]["cases"]={
   {
    "title": "ISO 7200 标题栏数据字段规范条目（EVS 标准库）",
    "url": "https://www.evs.ee/en/iso-7200-2004",
-   "type": "official"
-  },
-  {
-   "title": "ISO 3098-5 制图字体 CAD 字母数字规范条目（EVS 标准库）",
-   "url": "https://www.evs.ee/en/iso-3098-5-1997",
    "type": "official"
   }
  ]

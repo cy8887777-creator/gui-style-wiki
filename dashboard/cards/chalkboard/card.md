@@ -5,7 +5,7 @@ en: Chalkboard
 family: postmodern-pop
 era: 2010s
 mode: dark
-tags: ["手绘", "低饱和", "高对比"]
+tags: ["手绘", "低饱和", "高对比", "粉笔手写", "粉尘颗粒"]
 best_for: ["咖啡餐饮", "今日推荐模块", "教育应用", "小酒馆"]
 avoid_for: ["数据密集工具"]
 source: known

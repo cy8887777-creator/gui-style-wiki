@@ -41,11 +41,6 @@ window.DSW.card["city-pop"]["cases"]={
    "type": "article"
   },
   {
-   "title": "DBpedia：City pop 词条与衍生流派谱系",
-   "url": "https://dbpedia.org/page/City_pop",
-   "type": "article"
-  },
-  {
    "title": "Light in the Attic：《Pacific Breeze: Japanese City Pop, AOR & Boogie 1976-1986》官方合辑页",
    "url": "https://lightintheattic.net/products/pacific-breeze-japanese-city-pop-aor-boogie-1976-1986",
    "type": "official"

@@ -9,12 +9,6 @@ window.DSW.card["3d-hyperrealism"]["resources"]={
    "note": "CC0 HDR 环境贴图与 PBR 贴图库，卡内 HDR 环境光与材质贴图的首选来源（实测 200）"
   },
   {
-   "name": "AmbientCG CC0 PBR 材质库",
-   "url": "https://ambientcg.com",
-   "type": "素材",
-   "note": "CC0 PBR 材质/HDRI/模型，免署名可商用（实测 200）"
-  },
-  {
    "name": "BlenderKit Blender 资产库",
    "url": "https://www.blenderkit.com",
    "type": "素材",

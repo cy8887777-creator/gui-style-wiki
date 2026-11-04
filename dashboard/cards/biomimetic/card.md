@@ -5,7 +5,7 @@ en: Biomimetic / Organic 2.0
 family: nature-wellness
 era: 2020s
 mode: both
-tags: ["渐变", "有机形状", "柔影"]
+tags: ["渐变", "有机形状", "柔影", "菌丝脉络", "呼吸形变"]
 best_for: ["生物科技", "生成艺术项目", "健康监测", "前沿品牌"]
 avoid_for: ["传统金融", "政务"]
 source: csv
