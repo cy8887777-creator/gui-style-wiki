@@ -32,7 +32,7 @@ demo_pages:
 - **年代**：2010s
 - **来历与演化**：1960s 计算机图形实验（Béla Julesz 等）→ 2001 Processing 语言（Casey Reas/Fry） democratize → 2021 Art Blocks 生成平台引爆市场。p5.js/TD/blender geometry nodes 是当代工具链；噪声函数（Perlin/Simplex）是公共语法。
 - **vs glitch-art**：故障是破坏现成图像；生成是从零按规则生长
-- **vs **：动态排版动的是字；生成艺术动的是形态系统
+- **vs big-typography**：big-typography 动的是字的大小与排布；生成艺术动的是形态系统（粒子/流场/规则）
 
 ## 3 GUI 实现层
 

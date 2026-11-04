@@ -20,8 +20,8 @@ window.DSW.card["generative-art"]["cases"]={
    "txt": "故障是破坏现成图像；生成是从零按规则生长"
   },
   {
-   "id": "",
-   "txt": "动态排版动的是字；生成艺术动的是形态系统"
+   "id": "big-typography",
+   "txt": "big-typography 动的是字的大小与排布；生成艺术动的是形态系统（粒子/流场/规则）"
   }
  ],
  "references": [
