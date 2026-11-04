@@ -46,6 +46,11 @@ window.DSW.card["retro-state"]["cases"]={
    "title": "上市七十周年，贵州茅台五星商标重现历史经典（搜狐）",
    "url": "https://www.sohu.com/a/921652520_121873450",
    "type": "article"
+  },
+  {
+   "title": "站酷 ZCOOL「国营复古」作品检索（站酷设计师社区现成作品聚合）",
+   "url": "https://www.zcool.com.cn/search/content?kw=%E5%9B%BD%E8%90%A5%E5%A4%8D%E5%8F%A4",
+   "type": "design-media"
   }
  ]
 };

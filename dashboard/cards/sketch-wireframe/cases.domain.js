@@ -21,11 +21,6 @@ window.DSW.card["sketch-wireframe"]["cases"]={
  ],
  "references": [
   {
-   "title": "Hand-drawn wireframe 手绘线框组件（Figma 社区）",
-   "url": "https://www.figma.com/community/file/1503538639582936779/hand-drawn-wireframe",
-   "type": "article"
-  },
-  {
    "title": "线框图标签文章合集（Genie Chen）",
    "url": "https://www.geniechen.me/tag/wireframe/",
    "type": "article"
@@ -33,11 +28,6 @@ window.DSW.card["sketch-wireframe"]["cases"]={
   {
    "title": "Balsamiq 官网：有意低保真线框，让团队讨论想法而非像素",
    "url": "https://balsamiq.com/product/",
-   "type": "official"
-  },
-  {
-   "title": "Wired Elements 官网：手绘随机感，每次渲染都不相同",
-   "url": "https://wiredjs.com/",
    "type": "official"
   },
   {
@@ -67,4 +57,5 @@ window.DSW.card["sketch-wireframe"]["cases"]={
    "desc": "设计社区的手绘线框组件套件：抖动线与占位语汇可直接复用",
    "url": "https://www.figma.com/community/file/1503538639582936779/hand-drawn-wireframe"
   }
- ]};
+ ]
+};

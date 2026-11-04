@@ -39,21 +39,6 @@ window.DSW.card["handcrafted"]["cases"]={
    "title": "SEATED: A Digital Experience With Texture and Taste（Abduzeedo）",
    "url": "https://abduzeedo.com/built-nothing-seated-serves-digital-experience-texture-and-taste",
    "type": "article"
-  },
-  {
-   "title": "Caveat 手写体官方元数据（Google Fonts 字体仓库）",
-   "url": "https://github.com/google/fonts/blob/main/ofl/caveat/METADATA.pb",
-   "type": "official"
-  },
-  {
-   "title": "Letterpress 凸版印刷定义（DBpedia 知识库）",
-   "url": "https://dbpedia.org/page/Letterpress_printing",
-   "type": "article"
-  },
-  {
-   "title": "牛皮纸 Kraft Paper 定义（DBpedia 知识库）",
-   "url": "https://dbpedia.org/page/Kraft_paper",
-   "type": "article"
   }
  ],
  "real_cases": [

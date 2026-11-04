@@ -31,16 +31,6 @@ window.DSW.card["spatial-ui"]["cases"]={
    "type": "official"
   },
   {
-   "title": "Design widgets for visionOS（WWDC25 官方视频）",
-   "url": "https://developer.apple.com/videos/play/wwdc2025/255/",
-   "type": "official"
-  },
-  {
-   "title": "Reimagining Home: A New Home Interface Framework for the Apple Vision Pro（Princeton 学位论文）",
-   "url": "https://theses-dissertations.princeton.edu/entities/publication/63431840-503a-4f74-9a79-bcc1ae63f647/full",
-   "type": "article"
-  },
-  {
    "title": "Principles of spatial design（WWDC23 官方视频，含讲稿）",
    "url": "https://developer.apple.com/videos/play/wwdc2023/10072/",
    "type": "official"
@@ -51,18 +41,8 @@ window.DSW.card["spatial-ui"]["cases"]={
    "type": "official"
   },
   {
-   "title": "Design for spatial input（WWDC23 官方视频，含讲稿）",
-   "url": "https://developer.apple.com/videos/play/wwdc2023/10073/",
-   "type": "official"
-  },
-  {
    "title": "Materials（Apple HIG 材质章：玻璃的行为与自适应光照）",
    "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
-   "type": "official"
-  },
-  {
-   "title": "Ornaments（Apple HIG：悬浮于窗口边缘的空间工具条）",
-   "url": "https://developer.apple.com/design/human-interface-guidelines/ornaments",
    "type": "official"
   }
  ],

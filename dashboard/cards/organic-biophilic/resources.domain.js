@@ -9,12 +9,6 @@ window.DSW.card["organic-biophilic"]["resources"]={
    "note": "免费 SVG 素材生成器全家桶：blob 有机形、波浪、斑点与渐晕，导出即用"
   },
   {
-   "name": "GetWaves 波浪 SVG 生成器",
-   "url": "https://getwaves.io/",
-   "type": "工具",
-   "note": "极简 SVG 波浪生成器：两三步出草丘/水面曲线分隔，颜色深度可调"
-  },
-  {
    "name": "Fraunces 有机感衬线字体",
    "url": "https://github.com/google/fonts/tree/main/ofl/fraunces",
    "type": "字体",

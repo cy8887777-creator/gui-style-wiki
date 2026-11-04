@@ -51,11 +51,6 @@ window.DSW.card["retro-70s"]["cases"]={
    "title": "Fonts In Use Cooper Black 字体词条",
    "url": "https://fontsinuse.com/typefaces/7357/cooper-black",
    "type": "design-media"
-  },
-  {
-   "title": "Portfoglio — Made in Webflow 复古作品集网站",
-   "url": "https://webflow.com/made-in-webflow/website/portfoglio-1e7608",
-   "type": "article"
   }
  ]
 };

@@ -53,18 +53,8 @@ window.DSW.card["retro-hongkong"]["cases"]={
  ],
  "references": [
   {
-   "title": "复古港风：一种源自上世纪80/90年代香港的风格（百度百科）",
-   "url": "https://baike.baidu.com/item/%E5%A4%8D%E5%8F%A4%E6%B8%AF%E9%A3%8E/68403330",
-   "type": "article"
-  },
-  {
    "title": "M+《NEONSIGNS.HK 探索霓虹》香港霓虹招牌网上展览",
    "url": "https://www.neonsigns.hk/?lang=zh-hant",
-   "type": "official"
-  },
-  {
-   "title": "「自由香港楷書」（李漢港楷）开源字体项目仓库",
-   "url": "https://github.com/freehkfonts/freehkkai",
    "type": "official"
   },
   {

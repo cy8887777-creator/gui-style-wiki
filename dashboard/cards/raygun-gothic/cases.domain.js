@@ -45,17 +45,21 @@ window.DSW.card["raygun-gothic"]["cases"]={
   {
    "id": "atomic-punk",
    "txt": "原子朋克绑定 50s 核能时代；Raygun Gothic 更早更泛，管它能源是什么"
+  },
+  {
+   "id": "cassette-futurism",
+   "txt": "Cassette Futurism 是 70-80s 阴极射线管+按键面板的近未来官僚美学，屏幕是绿字黑底；Raygun Gothic 是 30-50s 铬合金流线+原子时代的乐观科幻，仰角火箭与镀铬弧线是主角——一个机房值班，一个登月海报"
   }
  ],
  "references": [
   {
-   "title": "Raygun Gothic Design Spec（DESIGN.md 风格库渲染页）",
-   "url": "https://designmd.app/library/raygun-gothic",
-   "type": "official"
-  },
-  {
    "title": "什么是 Atompunk / Raygun Gothic（Curio 风格学院，吉布森命名溯源与母题词汇）",
    "url": "https://designbycurio.com/zh/learn/atompunk-raygun-gothic",
+   "type": "design-media"
+  },
+  {
+   "title": "The Pulp Magazines Project 黄金时代低俗杂志封面画廊（30-50s 原刊扫描档）",
+   "url": "https://www.pulpmags.org/cover-gallery.html",
    "type": "design-media"
   }
  ]

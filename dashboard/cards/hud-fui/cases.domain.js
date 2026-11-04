@@ -41,11 +41,6 @@ window.DSW.card["hud-fui"]["cases"]={
    "type": "official"
   },
   {
-   "title": "HUDS+GUIS 影视 FUI 社区",
-   "url": "https://www.hudsandguis.com/",
-   "type": "design-media"
-  },
-  {
    "title": "Territory Studio《银翼杀手 2049》FUI 项目",
    "url": "https://territorystudio.com/project/blade-runner-2049/",
    "type": "official"

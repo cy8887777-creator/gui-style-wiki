@@ -58,16 +58,6 @@ window.DSW.card["dark-fantasy"]["cases"]={
  ],
  "references": [
   {
-   "title": "Cinzel 字体官方介绍（Fontsource）",
-   "url": "https://fontsource.org/fonts/cinzel/about",
-   "type": "official"
-  },
-  {
-   "title": "EB Garamond 字体官方介绍（Fontsource）",
-   "url": "https://fontsource.org/fonts/eb-garamond/about",
-   "type": "official"
-  },
-  {
    "title": "9组恶灵骑士UI界面风格探索（优设）",
    "url": "https://www.uisdc.com/group/619041.html",
    "type": "article"

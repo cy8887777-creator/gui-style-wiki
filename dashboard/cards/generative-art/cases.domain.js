@@ -26,16 +26,6 @@ window.DSW.card["generative-art"]["cases"]={
  ],
  "references": [
   {
-   "title": "DOM1 生成艺术藏品档案（HEK House of Electronic Arts）",
-   "url": "https://hek.ch/en/collection/artworks/dom1-184/",
-   "type": "article"
-  },
-  {
-   "title": "生成藝術在圖形設計中的應用研究（CNKI）",
-   "url": "https://cnki.sris.com.tw/KCMS/detail/detail.aspx?filename=1023078805.nh&dbcode=CMFD&dbname=CMFD2026",
-   "type": "article"
-  },
-  {
    "title": "p5.js noise() 官方参考",
    "url": "https://p5js.org/reference/p5/noise/",
    "type": "official"
@@ -53,11 +43,6 @@ window.DSW.card["generative-art"]["cases"]={
   {
    "title": "Art Blocks 官方文档：链上确定性生成",
    "url": "https://docs.artblocks.io/",
-   "type": "official"
-  },
-  {
-   "title": "p5.js 官方示例库",
-   "url": "https://p5js.org/examples/",
    "type": "official"
   }
  ],

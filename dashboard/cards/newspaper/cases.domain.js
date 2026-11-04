@@ -44,6 +44,11 @@ window.DSW.card["newspaper"]["cases"]={
    "title": "SND 年度新闻设计大赛（Best of Design Competitions）",
    "url": "https://snd.org/best-of-design-competitions/",
    "type": "official"
+  },
+  {
+   "title": "Today's Front Pages 全球报纸头版每日档案（Freedom Forum）",
+   "url": "https://frontpages.freedomforum.org/",
+   "type": "design-media"
   }
  ],
  "real_cases": [

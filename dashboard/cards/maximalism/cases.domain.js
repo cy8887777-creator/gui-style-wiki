@@ -11,11 +11,6 @@ window.DSW.card["maximalism"]["cases"]={
    "img": "../assets/cases/maximalism/maximalism-2.jpg",
    "page": "https://joshwarner.design",
    "caption": "Product by day, Art by night：金色手写体与立体雕塑的极繁排版（Refero）"
-  },
-  {
-   "img": "../assets/cases/maximalism/maximalism-3.jpg",
-   "page": "",
-   "caption": "TRUE TERRORS 编辑部风格页面：密排大字报式极繁设计（截图存档，原站链接待补）"
   }
  ],
  "lineage": "CSV #57 相邻条目 + More is More 设计史脉络；待核验。",
@@ -36,19 +31,9 @@ window.DSW.card["maximalism"]["cases"]={
    "type": "article"
   },
   {
-   "title": "Behance Maximalist Folio 风格指南",
-   "url": "https://designbycurio.com/zh/learn/behance-maximalist-folio",
-   "type": "article"
-  },
-  {
    "title": "ArchDaily：什么是极繁主义",
    "url": "https://www.archdaily.com/1007027/maximalism-what-it-is-and-why-you-need-to-know-it",
    "type": "design-media"
-  },
-  {
-   "title": "风格谱：极繁主义视觉特征与识别指南",
-   "url": "https://styleatlas.art/styles/maximalism/",
-   "type": "article"
   },
   {
    "title": "Behance Maximalist Portfolio 设计系统与 DESIGN.md（Curio）",

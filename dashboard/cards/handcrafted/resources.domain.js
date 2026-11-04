@@ -27,24 +27,6 @@ window.DSW.card["handcrafted"]["resources"]={
    "note": "卡内手写标题候选（OFL 开源），仓库含 METADATA.pb 与字重文件"
   },
   {
-   "name": "Rough.js 官网（API 与在线演示）",
-   "url": "https://roughjs.com",
-   "type": "组件库",
-   "note": "<9kB gzipped 手绘图形库的官方主页：完整 API 文档与 live demo"
-  },
-  {
-   "name": "Wired Elements 官网",
-   "url": "https://wiredjs.com",
-   "type": "组件库",
-   "note": "手绘风 UI 组件官方站：在线可交互的组件演示页"
-  },
-  {
-   "name": "Excalidraw 官方托管版",
-   "url": "https://excalidraw.com",
-   "type": "工具",
-   "note": "开箱即用的手绘风白板应用，可做示意贴图与手绘素材"
-  },
-  {
    "name": "Lost and Taken 免费纹理库",
    "url": "https://lostandtaken.com",
    "type": "素材",

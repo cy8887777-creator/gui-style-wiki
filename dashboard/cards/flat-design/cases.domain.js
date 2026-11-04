@@ -36,24 +36,9 @@ window.DSW.card["flat-design"]["cases"]={
    "type": "article"
   },
   {
-   "title": "Flat Illustration Style: What It Is and When to Use It",
-   "url": "https://pixels.market/blog/flat-illustration-style",
-   "type": "article"
-  },
-  {
    "title": "微软 2012 官方 Metro 指南：内容先于铬、去渐变去纹理",
    "url": "https://learn.microsoft.com/en-us/previous-versions/windows/hh974584(v=win.10)",
    "type": "official"
-  },
-  {
-   "title": "即时设计：什么是扁平化设计风格？（中文科普）",
-   "url": "https://js.design/special/article/what-is-flat-design-style.html",
-   "type": "article"
-  },
-  {
-   "title": "Designmodo：Making it Work — Flat Design and Color Trends",
-   "url": "https://designmodo.com/flat-design-colors/",
-   "type": "article"
   },
   {
    "title": "Designmodo：Principles of Flat Design",

@@ -37,12 +37,6 @@ window.DSW.card["newspaper"]["resources"]={
    "url": "https://github.com/google/fonts/tree/main/ofl/notoserifsc",
    "type": "字体",
    "note": "卡内指定的中文报头/正文衬线字体，GitHub google/fonts 官方目录页"
-  },
-  {
-   "name": "Today's Front Pages 全球报纸头版档案（Freedom Forum）",
-   "url": "https://frontpages.freedomforum.org/",
-   "type": "档案",
-   "note": "每日收录全球真实报纸头版的免费档案库：报纸版式研究一手素材"
   }
  ]
 };

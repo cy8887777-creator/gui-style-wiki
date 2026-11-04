@@ -36,11 +36,6 @@ window.DSW.card["letterpress"]["cases"]={
    "type": "official"
   },
   {
-   "title": "精选10款时尚大气的活版风格名片设计作品欣赏（06PS）",
-   "url": "http://m.06ps.com/zuopin/2602/366.html",
-   "type": "article"
-  },
-  {
    "title": "活版印刷定义：relief printing 凸版印刷技法（DBpedia 知识库）",
    "url": "https://dbpedia.org/page/Letterpress_printing",
    "type": "article"

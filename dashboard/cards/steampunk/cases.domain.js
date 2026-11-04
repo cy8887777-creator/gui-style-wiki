@@ -31,11 +31,6 @@ window.DSW.card["steampunk"]["cases"]={
  ],
  "references": [
   {
-   "title": "蒸汽朋克游戏库（游民星空）",
-   "url": "https://ku.gamersky.com/2024/zheng-qi-peng-ke/",
-   "type": "wiki"
-  },
-  {
    "title": "蒸汽朋克定义与命名史（The Steampunk Explorer）",
    "url": "https://steampunk-explorer.com/articles/what-steampunk",
    "type": "article"

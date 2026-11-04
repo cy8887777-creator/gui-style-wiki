@@ -33,16 +33,11 @@ window.DSW.card["high-tech"]["cases"]={
   {
    "title": "高科技风格（中国大百科全书数据库）",
    "url": "https://www.zgbk.com/ecph/words?SiteID=1&ID=18o7V9&Type=bkzyb",
-   "type": "wiki"
+   "type": "article"
   },
   {
    "title": "Dieter Rams 设计十原则（Vitsœ 官方页）",
    "url": "https://www.vitsoe.com/us/about/good-design",
-   "type": "official"
-  },
-  {
-   "title": "DSEG 七段数码管字体官方页（keshikan）",
-   "url": "https://www.keshikan.net/fonts.html",
    "type": "official"
   },
   {

@@ -53,33 +53,13 @@ window.DSW.card["ukiyo-e"]["cases"]={
  ],
  "references": [
   {
-   "title": "浮世绘——江户世风民情的写照",
-   "url": "https://www.nippon.com/cn/views/b02305/",
-   "type": "article"
-  },
-  {
    "title": "浮世絵にインスパイアされたUIコンポーネント -Hinomaru Ink UI Kit（COLISS）",
    "url": "https://coliss.com/articles/build-websites/operation/work/hinomaru-ink-ui-kit.html",
    "type": "design-media"
   },
   {
-   "title": "ShiUI GitHub 仓库（浮世绘风 UI 组件系统）",
-   "url": "https://github.com/psychosomat/ShiUI",
-   "type": "official"
-  },
-  {
-   "title": "Under the Wave off Kanagawa 藏品页（大都会艺术博物馆开放收藏，JP1847）",
-   "url": "https://www.metmuseum.org/art/collection/search/45434",
-   "type": "official"
-  },
-  {
-   "title": "Japonisme（大都会 Heilbrunn 艺术史时间线专文：浮世绘与印象派）",
-   "url": "https://www.metmuseum.org/toah/hd/jpon/hd_jpon.htm",
-   "type": "article"
-  },
-  {
-   "title": "すみだ北斎美術館（墨田北斋美术馆官方网站：北斋与浮世绘专题馆藏）",
-   "url": "https://hokusai-museum.jp/",
+   "title": "Japonisme（Tate 官方术语条目：浮世绘对西方现代绘画的影响）",
+   "url": "https://www.tate.org.uk/art/art-terms/japonisme",
    "type": "official"
   }
  ]

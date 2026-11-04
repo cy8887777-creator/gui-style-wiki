@@ -46,11 +46,6 @@ window.DSW.card["mac-platinum"]["cases"]={
    "type": "article"
   },
   {
-   "title": "Mac视觉史vol.2：90年代失败操作系统大赏（优设）",
-   "url": "https://www.uisdc.com/mac-visual-histroy-vol02",
-   "type": "article"
-  },
-  {
    "title": "WinWorld：Mac OS 9.0 产品档案页",
    "url": "https://winworldpc.com/product/mac-os-9/90",
    "type": "design-media"

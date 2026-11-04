@@ -23,7 +23,8 @@ window.DSW.card["ai-native"]["resources"]={
   {
    "name": "v0 AI 生成界面工具",
    "url": "https://v0.dev/",
-   "type": "工具"
+   "type": "工具",
+   "note": "v0：Vercel 官方\"提示词生成界面\"工具，输入描述直接产出 React/Tailwind 页面……观察其生成结果的骨架屏、流式渲染与对话侧栏语法，就是 AI-native 的活教材；HTTP 200 实开验证"
   },
   {
    "name": "Vercel AI Chatbot 模板",
@@ -36,12 +37,6 @@ window.DSW.card["ai-native"]["resources"]={
    "url": "https://github.com/assistant-ui/assistant-ui",
    "type": "组件库",
    "note": "TypeScript/React 的 AI 聊天组件库：把气泡、流式、打字点等对话原语封装为现成组件"
-  },
-  {
-   "name": "CopilotKit",
-   "url": "https://github.com/CopilotKit/CopilotKit",
-   "type": "组件库",
-   "note": "Agent 与生成式 UI 前端栈：把对话界面嵌入任意 React 应用的开源方案（AG-UI 协议发起者）"
   }
  ]
 };

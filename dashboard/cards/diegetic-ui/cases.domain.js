@@ -41,19 +41,9 @@ window.DSW.card["diegetic-ui"]["cases"]={
    "type": "official"
   },
   {
-   "title": "HUDS+GUIS 影视 FUI 社区",
-   "url": "https://www.hudsandguis.com/",
-   "type": "design-media"
-  },
-  {
    "title": "《异形：夺命舰》复古科幻 UI 评析（HUDS+GUIS）",
    "url": "https://www.hudsandguis.com/home/2025/alien-romulus",
    "type": "design-media"
-  },
-  {
-   "title": "Territory Studio 屏幕图形项目总览（官方分类页）",
-   "url": "https://territorystudio.com/project-category/screen-graphics/",
-   "type": "official"
   }
  ],
  "real_cases": [

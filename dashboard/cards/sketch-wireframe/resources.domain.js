@@ -31,6 +31,12 @@ window.DSW.card["sketch-wireframe"]["resources"]={
    "url": "https://roughnotation.com/",
    "type": "组件库",
    "note": "给页面元素加手绘圈注、下划线与箭头的 JS 库，对应手写批注母题"
+  },
+  {
+   "name": "Hand-drawn Wireframe 手绘线框 Figma 免费组件包",
+   "url": "https://www.figma.com/community/file/1503538639582936779/hand-drawn-wireframe",
+   "type": "Figma Kit",
+   "note": "Figma 社区的手绘线框组件包：铅笔描边按钮/输入框/占位图形全套可复制……画低保真稿时直接拖用，不用手画抖动线；HTTP 200 实开验证"
   }
  ]
 };

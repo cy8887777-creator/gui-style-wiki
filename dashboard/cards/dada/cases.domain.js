@@ -53,11 +53,6 @@ window.DSW.card["dada"]["cases"]={
  ],
  "references": [
   {
-   "title": "Dada 网页设计运动（Zondev）",
-   "url": "https://webdesign.zondev.top/movements/dada",
-   "type": "article"
-  },
-  {
    "title": "Tate 艺术术语词条：达达",
    "url": "https://www.tate.org.uk/art/art-terms/dada",
    "type": "article"
@@ -73,8 +68,8 @@ window.DSW.card["dada"]["cases"]={
    "type": "article"
   },
   {
-   "title": "达达（Dada）：视觉特征、历史与 AI Prompt（风格谱 Style Atlas）",
-   "url": "https://styleatlas.art/styles/dada/",
+   "title": "International Dada Archive 国际达达档案（爱荷华大学图书馆，原刊 digitized 档案）",
+   "url": "https://dada.lib.uiowa.edu/",
    "type": "design-media"
   }
  ]

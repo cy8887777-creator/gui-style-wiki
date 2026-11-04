@@ -13,12 +13,6 @@ window.DSW.card["spatial-ui"]["resources"]={
    "url": "https://developer.apple.com/design/resources/",
    "type": "Figma Kit",
    "note": "苹果官方设计资源下载总页：含 visionOS 在内各平台模板"
-  },
-  {
-   "name": "visionOS 开发者官网",
-   "url": "https://developer.apple.com/visionos/",
-   "type": "文档",
-   "note": "visionOS 开发与设计资源总入口，含示例与发布说明"
   }
  ]
 };

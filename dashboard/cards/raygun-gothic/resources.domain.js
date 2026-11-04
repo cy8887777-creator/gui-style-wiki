@@ -11,13 +11,8 @@ window.DSW.card["raygun-gothic"]["resources"]={
   {
    "name": "Michroma 复古科幻显示字体",
    "url": "https://github.com/google/fonts/tree/main/ofl/michroma",
-   "type": "字体"
-  },
-  {
-   "name": "The Pulp Magazines Project 封面画廊",
-   "url": "https://www.pulpmags.org/cover-gallery.html",
-   "type": "档案",
-   "note": "1900s-40s 纸浆杂志封面扫描画廊，查 pulp 套色封面母题的第一手档案（实测 200）"
+   "type": "字体",
+   "note": "Google Fonts 官方仓库的 Michroma：OFL 开源宽方几何显示字，镀铬太空时代味……星际海报大标题与按钮标签直接引入；GitHub 200 实开验证"
   },
   {
    "name": "ara-mkr/claude-artisan 开源风格目录",

@@ -15,18 +15,6 @@ window.DSW.card["terminal-aesthetic"]["resources"]={
    "note": "21k+ 星的网页终端模拟器，真实 ANSI 色与光标行为"
   },
   {
-   "name": "terminalize 终端风 CSS 微框架",
-   "url": "https://github.com/pabletos/terminalize",
-   "type": "组件库",
-   "note": "CSS3 微框架，快速把页面做出终端命令行质感"
-  },
-  {
-   "name": "cool-retro-term CRT 终端模拟器",
-   "url": "https://github.com/Swordfish90/cool-retro-term",
-   "type": "工具",
-   "note": "复刻老式 CRT 的终端模拟器：磷光辉光、扫描线、暗角齐全，屏幕质感的参考样板"
-  },
-  {
    "name": "terminal.sexy 终端配色设计器",
    "url": "https://terminal.sexy",
    "type": "工具",
@@ -43,12 +31,6 @@ window.DSW.card["terminal-aesthetic"]["resources"]={
    "url": "https://github.com/JetBrains/JetBrainsMono",
    "type": "字体",
    "note": "为代码而生的开源等宽体，本卡现代路线的默认字体"
-  },
-  {
-   "name": "IBM Plex 字体家族",
-   "url": "https://github.com/IBM/plex",
-   "type": "字体",
-   "note": "IBM 官方开源字体家族，Plex Mono 为本卡备选现代等宽体"
   },
   {
    "name": "VT323 点阵终端字体",

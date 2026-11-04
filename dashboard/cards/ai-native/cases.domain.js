@@ -23,6 +23,10 @@ window.DSW.card["ai-native"]["cases"]={
   {
    "id": "notion-style",
    "txt": "Notion 块是人写的静态；AI 气泡是流式生成的活字"
+  },
+  {
+   "id": "linear-style",
+   "txt": "同为暗色高对比的现代 SaaS 皮：Linear 是键盘流+信息密度的静态仪表盘，颜色只做状态标注；AI-native 的主角是对话流——打字机输出、生成占位骨架、工具调用卡片是核心语法，静止排版只是底色"
   }
  ],
  "references": [

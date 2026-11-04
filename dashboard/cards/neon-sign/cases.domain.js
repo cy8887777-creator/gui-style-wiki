@@ -23,6 +23,10 @@ window.DSW.card["neon-sign"]["cases"]={
   {
    "id": "synthwave",
    "txt": "合成器是 80s 复古滤镜；霓虹灯牌是真实的市井光源，字是手写弯曲的"
+  },
+  {
+   "id": "retro-hongkong",
+   "txt": "复古港风是整条街的招牌森林：北魏楷书大字、红绿霓虹与市井 LED 混杂成街景；霓虹灯牌卡聚焦灯管本体——手写弯管字、玻璃管光晕与暗墙反射，复刻单位是\"一块牌\"而不是\"一条街\""
   }
  ],
  "real_cases": [
@@ -50,18 +54,8 @@ window.DSW.card["neon-sign"]["cases"]={
    "type": "article"
   },
   {
-   "title": "Neon Sign — Free Component for Framer（官方组件市场）",
-   "url": "https://www.framer.com/marketplace/components/neon-sign/",
-   "type": "official"
-  },
-  {
    "title": "CSS text-shadow 属性，支持逗号分隔多层阴影列表（MDN 官方文档）",
    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-shadow",
-   "type": "official"
-  },
-  {
-   "title": "Google Fonts 托管的 Neonderthaw、Pacifico、Tilt Neon",
-   "url": "https://fonts.googleapis.com/css2?family=Neonderthaw&family=Pacifico&family=Tilt+Neon&display=swap",
    "type": "official"
   },
   {

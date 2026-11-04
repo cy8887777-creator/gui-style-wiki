@@ -58,16 +58,6 @@ window.DSW.card["dark-academia"]["cases"]={
    "type": "article"
   },
   {
-   "title": "14 Editorial Web Design and Art-Inspired UI Trends（daisyUI）",
-   "url": "https://trends.daisyui.com/editorial-art-inspired-ui/",
-   "type": "article"
-  },
-  {
-   "title": "暗黑学院风的特征、配色与 Web 设计应用（webclips）",
-   "url": "https://webclips.jp/design/dark-academia/",
-   "type": "design-media"
-  },
-  {
    "title": "Dark Academia UI 设计风格页：原则与字体建议（daisyUI Trends）",
    "url": "https://trends.daisyui.com/trend/dark-academia/",
    "type": "design-media"

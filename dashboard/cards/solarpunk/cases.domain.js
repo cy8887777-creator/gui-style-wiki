@@ -31,11 +31,6 @@ window.DSW.card["solarpunk"]["cases"]={
  ],
  "references": [
   {
-   "title": "《太阳朋克：浮岛家园》多平台发售 浮岛生存建设",
-   "url": "https://news.17173.com/content/06092026/160248401.shtml",
-   "type": "article"
-  },
-  {
    "title": "什么是 Solarpunk Greenhouse？设计风格指南与案例（Curio）",
    "url": "https://designbycurio.com/zh/learn/solarpunk-greenhouse-2020",
    "type": "design-media"
@@ -43,16 +38,6 @@ window.DSW.card["solarpunk"]["cases"]={
   {
    "title": "什么是 Solarpunk (2035)？设计风格指南与案例（Curio）",
    "url": "https://designbycurio.com/zh/learn/solarpunk-2035",
-   "type": "design-media"
-  },
-  {
-   "title": "什么是 Solarpunk Lagos？设计风格指南与案例（Curio）",
-   "url": "https://designbycurio.com/zh/learn/solarpunk-lagos-2050",
-   "type": "design-media"
-  },
-  {
-   "title": "什么是 Solarpunk Utopia Poster (2014)？设计风格指南与案例（Curio）",
-   "url": "https://designbycurio.com/zh/learn/solarpunk-utopia-poster-2014",
    "type": "design-media"
   },
   {

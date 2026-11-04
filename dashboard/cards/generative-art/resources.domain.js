@@ -9,12 +9,6 @@ window.DSW.card["generative-art"]["resources"]={
    "note": "免费开源的创意编码 JS 库：noise() 等生成语法的实现基座，官网含 reference 与示例"
   },
   {
-   "name": "OpenProcessing 创意编程社区",
-   "url": "https://openprocessing.org/",
-   "type": "社区",
-   "note": "p5.js/Processing sketches 社区：海量可 fork 的生成算法源码"
-  },
-  {
    "name": "awesome-generative-art 资源清单",
    "url": "https://github.com/kosmos/awesome-generative-art",
    "type": "素材",

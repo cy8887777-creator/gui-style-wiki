@@ -31,11 +31,6 @@ window.DSW.card["op-art"]["cases"]={
  ],
  "references": [
   {
-   "title": "欧普艺术 (Op Art) — StyleKit 风格库",
-   "url": "https://www.stylekit.top/zh/styles/op-art",
-   "type": "article"
-  },
-  {
    "title": "Tate 艺术术语：欧普艺术用几何制造视觉效应",
    "url": "https://www.tate.org.uk/art/art-terms/o/op-art",
    "type": "official"

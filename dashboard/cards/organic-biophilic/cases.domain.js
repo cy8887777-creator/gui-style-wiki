@@ -31,34 +31,14 @@ window.DSW.card["organic-biophilic"]["cases"]={
  ],
  "references": [
   {
-   "title": "设计如何“有机”？（《艺术与设计》）",
-   "url": "http://www.artdesign.org.cn/article/view/id/33085",
-   "type": "article"
-  },
-  {
    "title": "MOOOOR 自然风网站精选（Communication Arts）",
    "url": "https://www.commarts.com/webpicks/moooor",
    "type": "article"
   },
   {
-   "title": "有机现代主义（百度百科）",
-   "url": "https://baike.baidu.com/item/%e6%9c%89%e6%a9%9f%e7%8f%be%e4%bb%a3%e4%b8%bb%e7%be%a9/1576077",
-   "type": "article"
-  },
-  {
-   "title": "亲生物设计 14 模式（Terrapin Bright Green）",
-   "url": "https://www.terrapinbrightgreen.com/reports/14-patterns/",
-   "type": "official"
-  },
-  {
    "title": "自然主义 UI 设计（《艺术与设计》）",
    "url": "https://artdesign.org.cn/article/view/id/99595",
    "type": "article"
-  },
-  {
-   "title": "亲生命设计的经济学（The Economics of Biophilia，Terrapin Bright Green）",
-   "url": "https://www.terrapinbrightgreen.com/report/economics-of-biophilia/",
-   "type": "official"
   }
  ],
  "real_cases": [

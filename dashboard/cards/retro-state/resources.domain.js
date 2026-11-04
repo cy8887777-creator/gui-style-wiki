@@ -5,18 +5,14 @@ window.DSW.card["retro-state"]["resources"]={
   {
    "name": "ZCOOL QingKe HuangYou 站酷庆科黄油体",
    "url": "https://github.com/google/fonts/tree/main/ofl/zcoolqingkehuangyou",
-   "type": "字体"
+   "type": "字体",
+   "note": "Google Fonts 官方仓库的站酷庆科黄油体：OFL 开源粗圆黑体，国营标语牌味……复古口号大字直接引入 web font；GitHub 200 实开验证"
   },
   {
    "name": "jaywcjlove/free-font 可商用免费字体合集",
    "url": "https://github.com/jaywcjlove/free-font",
-   "type": "字体"
-  },
-  {
-   "name": "站酷 ZCOOL「国营复古」项目检索",
-   "url": "https://www.zcool.com.cn/search/content?kw=%E5%9B%BD%E8%90%A5%E5%A4%8D%E5%8F%A4",
-   "type": "工具",
-   "note": "站酷搜索页：检索国营复古/供销社风的真实设计项目作参考（结果由页面动态加载，页面实测 200）"
+   "type": "字体",
+   "note": "GitHub 高星免费可商用中文字体合集仓库：按风格分类收录数百款……挑国营复古标题字/美术字的仓库级入口；GitHub 200 实开验证"
   }
  ]
 };

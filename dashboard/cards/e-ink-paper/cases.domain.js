@@ -36,16 +36,6 @@ window.DSW.card["e-ink-paper"]["cases"]={
    "type": "article"
   },
   {
-   "title": "海信Hi Reader（百科条目）",
-   "url": "https://baike.baidu.com/item/%E6%B5%B7%E4%BF%A1Hi%20Reader",
-   "type": "article"
-  },
-  {
-   "title": "inkflux：为墨水屏设计的极简阅读前端（开源项目）",
-   "url": "https://github.com/corderop/inkflux",
-   "type": "official"
-  },
-  {
    "title": "E Ink 官方技术页：电子墨水原理与刷新 FAQ",
    "url": "https://www.eink.com/tech/detail/How_it_works",
    "type": "official"

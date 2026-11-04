@@ -24,11 +24,6 @@ window.DSW.card["skeuomorphism"]["cases"]={
    "type": "article"
   },
   {
-   "title": "拟真（skeuomorphism）百科条目",
-   "url": "https://baike.baidu.com/item/%E6%8B%9F%E7%9C%9F/7799745",
-   "type": "wiki"
-  },
-  {
    "title": "Apple HIG《Designing for iOS》：iOS 7 后官方设计原则页",
    "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-ios",
    "type": "official"

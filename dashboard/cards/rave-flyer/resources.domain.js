@@ -11,7 +11,8 @@ window.DSW.card["rave-flyer"]["resources"]={
   {
    "name": "Rubik Glitch 故障感显示字体",
    "url": "https://github.com/google/fonts/tree/main/ofl/rubikglitch",
-   "type": "字体"
+   "type": "字体",
+   "note": "Google Fonts 官方仓库的 Rubik Glitch：OFL 开源故障感显示字，同族三个 glitch 变体……锐舞标题做信号干扰感直接引入 web font；GitHub 200 实开验证"
   },
   {
    "name": "Anton 超窄重磅显示字体（OFL 开源）",

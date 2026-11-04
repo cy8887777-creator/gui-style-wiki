@@ -33,11 +33,6 @@ window.DSW.card["web2-retro"]["cases"]={
  ],
  "references": [
   {
-   "title": "Frutiger Aero Archive（Web 2.0 光泽风格档案馆）",
-   "url": "https://frutigeraeroarchive.org/",
-   "type": "design-media"
-  },
-  {
    "title": "微软官方字体页：Verdana（Matthew Carter 屏显字体）",
    "url": "https://learn.microsoft.com/en-us/typography/font-list/verdana",
    "type": "official"
@@ -50,11 +45,6 @@ window.DSW.card["web2-retro"]["cases"]={
   {
    "title": "CSS-Tricks Button Maker（2010 果冻渐变按钮配方）",
    "url": "https://css-tricks.com/css3-button-maker/",
-   "type": "design-media"
-  },
-  {
-   "title": "优设：这座网页设计博物馆，让我回到拨号才能上网冲浪的千禧年",
-   "url": "https://www.uisdc.com/web-design-museum",
    "type": "design-media"
   }
  ]
