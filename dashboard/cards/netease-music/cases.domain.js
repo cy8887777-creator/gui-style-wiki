@@ -2,6 +2,16 @@
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["netease-music"]=window.DSW.card["netease-music"]||{};
 window.DSW.card["netease-music"]["cases"]={
  "lineage": "2013 年上线即反命题定位（主设计师原话）；2017 乐评专列出圈；2018 logo 圆角化重设计；2019 官方减红改纯白；2023 十年首次播放器样式调整（九款样式）；'音乐的力量'。",
+ "confuse": [
+  {
+   "id": "douyin",
+   "txt": "同为音乐与内容交织的国民 App：抖音是竖屏全屏'看'的沉浸流，界面退位给视频；网易云是横版封面货架+黑胶唱机的'听'社区，UI 永远为乐评与歌单留版面"
+  },
+  {
+   "id": "skeuomorphism",
+   "txt": "同为拟物质感：拟物主义全界面材质拟真（皮革木纹金属无所不包）；网易云把拟物收进播放页一台黑胶唱机，其余界面白纸轻投影——'拟物只此一件'是排他条款"
+  }
+ ],
  "real_cases": [
   {
    "name": "网易云音乐 Web 版（官方站）",

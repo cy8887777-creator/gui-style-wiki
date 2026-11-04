@@ -2,12 +2,17 @@
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["keep"]=window.DSW.card["keep"]||{};
 window.DSW.card["keep"]["cases"]={
  "lineage": "2015 年上线'移动健身教练'；4.0'自由运动场'→7.0'大容器'（课程+直播+硬件）→9.0/9.1 AI 教练卡卡；女性用户 55.29%，实体奖牌=社交名片。",
- "references": [
+ "confuse": [
   {
-   "title": "Keep 官网（'自律给我自由'+课程卡/数据卡样例）",
-   "url": "https://gotokeep.com/",
-   "type": "official"
+   "id": "esports-hud",
+   "txt": "同为深底荧光强调：电竞 HUD 把荧光当仪表竞赛语言，霓虹描边+数据炫技满屏；Keep 的荧光绿只是信号灯剂量——数据服务训练与成就反馈，界面本体哑光克制"
   },
+  {
+   "id": "glassmorphism",
+   "txt": "同为现代 App 质感：玻璃拟态靠全屏毛玻璃层叠建立层级；Keep 明确不做玻璃拟态/霓虹铺底——层级靠哑光平面、轻投影与荧光绿微光晕完成"
+  }
+ ],
+ "references": [
   {
    "title": "Keep 官方新闻动态（KS 智能健身/智慧跑道/硬件发布）",
    "url": "https://gotokeep.com/news",
