@@ -36,9 +36,9 @@ window.DSW.card["aurora"]["cases"]={
    "type": "article"
   },
   {
-   "title": "Stripe 2019 年度信（官网改版首发极光渐变的官方记录）",
-   "url": "https://stripe.com/annual-updates/2019",
-   "type": "official"
+   "title": "极光风 UI 设计教程（Pixso 设计学堂：音乐 App 登录页与专辑页案例、渐变光雾绘制过程）",
+   "url": "https://pixso.cn/designskills/jiguangfengui/",
+   "type": "article"
   }
  ],
  "real_cases": [
