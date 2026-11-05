@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="热搜广场 ReBo 发现页演示（虚构数据）：热搜榜两段式、话题词条流、信息流九宫格卡">
+<title>发现 · 热搜广场 ReBo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+:root{--bg:#F2F3F5;--card:#FFFFFF;--ink:#333333;--sub:#999999;--line:#F4F5F7;--red:#E6162D;--or:#FF6A00;--ho:#F39800;--gd:#FFD43F}
+html{-webkit-text-size-adjust:100%}
+body{font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:92px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sf{fill:currentColor;stroke:none}
+.wb-press{transition:transform .16s ease}
+.wb-press:active,.wb-press.wb-pressing{transform:scale(.95)}
+.wb-status{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 16px 0 24px;background:var(--card);font-size:14px;font-weight:600}
+.wb-status-r{display:flex;align-items:center;gap:6px}
+.wb-top{position:sticky;top:0;z-index:40;background:var(--card);box-shadow:0 1px 8px rgba(51,51,51,.06)}
+.wb-nav{display:flex;align-items:flex-end;justify-content:space-between;padding:10px 20px 0}
+.wb-nav b{position:relative;font-size:16px;font-weight:400;line-height:1;padding-bottom:9px}
+.wb-nav b.on{font-size:17px;font-weight:700;color:var(--or)}
+.wb-nav b.on i{position:absolute;left:50%;bottom:0;width:20px;height:3px;border-radius:2px;background:var(--or);transform:translateX(-50%)}
+.wb-search{display:flex;align-items:center;gap:7px;height:34px;margin:4px 16px 10px;padding:0 12px;background:var(--bg);border-radius:8px;color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden}
+.wb-block{background:var(--card);border-radius:8px;margin:8px 10px 0;overflow:hidden}
+.wb-seclabel{display:flex;align-items:center;gap:6px;padding:12px 14px 8px;font-size:17px;font-weight:700}
+.wb-sub{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:400;color:var(--sub)}
+.wb-refresh{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+.wb-hotlist{list-style:none;padding-bottom:4px}
+.wb-hotrow{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;font-variant-numeric:tabular-nums}
+.wb-hotrow+.wb-hotrow{border-top:1px solid var(--line)}
+.wb-hotrow.wb-pin{height:46px;background:rgba(255,106,0,.05)}
+.wb-rank{flex:none;width:24px;font-style:normal;font-size:14px;font-weight:600;color:var(--sub)}
+.wb-rank.r1,.wb-rank.r2,.wb-rank.r3{font-size:19px;font-weight:800;color:var(--or)}
+.wb-pinb{flex:none;font-style:normal;font-size:10px;font-weight:600;line-height:14px;padding:0 4px;border:1px solid rgba(255,106,0,.45);border-radius:4px;color:var(--or)}
+.wb-wcell{flex:1;display:flex;align-items:center;gap:6px;min-width:0}
+.wb-word{flex:0 1 auto;min-width:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-pin .wb-word{font-size:15px}
+.wb-tag{flex:none;font-style:normal;min-width:14px;height:14px;padding:0 3px;border-radius:4px;font-size:10px;line-height:14px;text-align:center;color:#FFFFFF;font-weight:700}
+.wb-t-bao{background:var(--red)}.wb-t-fei{background:var(--or)}.wb-t-re{background:var(--ho)}.wb-t-ad{background:var(--sub)}
+.wb-t-new{background:var(--gd);opacity:0}
+.wb-tag-go.wb-t-new{animation:wbFade .5s ease .4s forwards}
+@keyframes wbFade{to{opacity:1}}
+.wb-heat{flex:none;font-style:normal;font-size:12px;color:var(--sub)}
+.wb-topics{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 14px}
+.wb-topic{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:7px 10px;background:var(--bg);border-radius:8px;font-size:15px}
+.wb-topic b{min-width:0;font-weight:600;color:var(--or);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-topic .wb-tv{flex:none;font-style:normal;font-size:12px;color:var(--sub)}
+.wb-card{background:var(--card);border-radius:8px;margin:8px 10px 0;padding:14px}
+.wb-chead{display:flex;align-items:center;gap:10px}
+.wb-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:16px;font-weight:700;font-style:normal}
+.wb-cinfo{flex:1;min-width:0}
+.wb-cname{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-cmeta{margin-top:1px;font-size:12px;color:var(--sub)}
+.wb-follow{flex:none;font-size:12px;font-weight:600;line-height:1;padding:7px 11px;border:1px solid var(--or);border-radius:4px;color:var(--or)}
+.wb-follow.fd{border-color:var(--line);color:var(--sub);font-weight:400}
+.wb-ctext{margin-top:10px;font-size:15px;line-height:1.7;word-break:break-word}
+.wb-h{color:var(--or)}
+.wb-grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:10px}
+.wb-grid9 i{display:block;aspect-ratio:1/1;border-radius:4px}
+.wb-acts{display:flex;margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
+.wb-act{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:30px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.wb-act+.wb-act{border-left:1px solid var(--line)}
+.wb-act.on{color:var(--red)}
+.wb-act.on svg path{fill:var(--red)}
+.wb-act.wb-pop svg{animation:wbPop .45s ease}
+@keyframes wbPop{40%{transform:scale(1.4)}}
+::selection{background:rgba(255,106,0,.18)}
+/* 悬停反馈：仅桌面预览生效，触屏无 hover 不受影响 */
+@media (hover:hover){.wb-refresh:hover,.wb-act:hover{color:var(--ink)}.wb-follow:not(.fd):hover{background:rgba(255,106,0,.06)}}
+.wb-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:var(--card);border-top:1px solid var(--line);padding:7px 0;padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+.wb-tab{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--sub)}
+.wb-tab.on{color:var(--or);font-weight:600}
+.wb-dot{position:absolute;top:0;left:calc(50% + 7px);width:8px;height:8px;border-radius:50%;background:var(--red);border:1px solid #FFFFFF}
+.wb-fab{position:fixed;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border-radius:50%;background:var(--or);color:#FFFFFF;font-size:30px;font-weight:300;line-height:1;box-shadow:0 6px 16px rgba(255,106,0,.32)}
+@media (prefers-reduced-motion:reduce){
+.wb-press,.wb-press:active,.wb-press.wb-pressing{transition:none;transform:none}
+.wb-t-new,.wb-tag-go.wb-t-new{opacity:1;animation:none}
+.wb-act.wb-pop svg{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wb-status"><span>9:41</span><span class="wb-status-r"><svg viewBox="0 0 18 12" width="17" height="12" aria-hidden="true"><rect x="1" y="7.6" width="2.8" height="3.2" rx=".8"/><rect x="5.4" y="5.6" width="2.8" height="5.2" rx=".8"/><rect x="9.8" y="3.4" width="2.8" height="7.4" rx=".8"/><rect x="14.2" y="1.2" width="2.8" height="9.6" rx=".8"/></svg><svg viewBox="0 0 18 13" width="17" height="12" aria-hidden="true"><path d="M1.6 4.6a11.2 11.2 0 0 1 14.8 0"/><path d="M4.1 7.3a7.4 7.4 0 0 1 9.8 0"/><path d="M6.6 9.9a3.8 3.8 0 0 1 4.8 0"/><circle class="sf" cx="9" cy="11.7" r="1"/></svg><svg viewBox="0 0 25 12" width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2.5"/><rect class="sf" x="3" y="3" width="12.5" height="6" rx="1"/><path d="M23 4v4" stroke-width="2"/></svg></span></div>
+<header class="wb-top">
+<nav class="wb-nav" role="tablist" aria-label="顶部段导航"><b>首页</b><b>视频</b><b class="on" role="tab" aria-selected="true">发现<i></i></b><b>消息</b><b>我</b></nav>
+<div class="wb-search"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><path d="M13.6 13.6 18 18"/></svg>大家都在搜：AI芯片发布会现场直击</div>
+</header>
+<main>
+<section class="wb-block" aria-label="热搜榜">
+  <div class="wb-seclabel"><svg viewBox="0 0 20 20" width="16" height="16" style="color:var(--or)" aria-hidden="true"><path d="M10 2.8c2.2 2.5 4.4 4.5 4.4 7.3a4.4 4.4 0 1 1-8.8 0c0-1.2.4-2.4 1.2-3.4.4.8.9 1.3 1.7 1.7.2-2 1-3.9 1.5-5.6z"/></svg>热搜榜<span class="wb-sub"><span>更新于 09:30</span><button class="wb-refresh wb-press" id="wbRefresh" type="button"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.5-3.7"/><path d="M13.4 1.9v2.6h-2.6"/></svg>换一换</button></span></div>
+  <ol class="wb-hotlist" id="wbHotList">
+    <!-- 置顶段 -->
+    <li class="wb-hotrow wb-pin" aria-label="置顶：夜间马拉松交通管制与绕行通告，分级热，实时热度2,036,114"><i class="wb-pinb">置顶</i><span class="wb-wcell"><span class="wb-word">夜间马拉松交通管制与绕行通告</span><i class="wb-tag wb-t-re">热</i></span><i class="wb-heat">2,036,114</i></li>
+    <!-- 序号段：前三位橙红放大 -->
+    <li class="wb-hotrow" aria-label="热搜第1位：新星演唱会官宣，分级爆，实时热度45,829,136"><i class="wb-rank r1">1</i><span class="wb-wcell"><span class="wb-word">新星演唱会官宣</span><i class="wb-tag wb-t-bao">爆</i></span><i class="wb-heat">45,829,136</i></li>
+    <li class="wb-hotrow" aria-label="热搜第2位：城市夜跑马拉松，分级沸，实时热度28,364,022"><i class="wb-rank r2">2</i><span class="wb-wcell"><span class="wb-word">城市夜跑马拉松</span><i class="wb-tag wb-t-fei">沸</i></span><i class="wb-heat">28,364,022</i></li>
+    <li class="wb-hotrow" aria-label="热搜第3位：AI芯片发布，分级新，实时热度12,940,771"><i class="wb-rank r3">3</i><span class="wb-wcell"><span class="wb-word">AI芯片发布</span><i class="wb-tag wb-t-new">新</i></span><i class="wb-heat">12,940,771</i></li>
+    <li class="wb-hotrow" aria-label="热搜第4位：老城门灯光秀，分级沸，实时热度8,451,203"><i class="wb-rank">4</i><span class="wb-wcell"><span class="wb-word">老城门灯光秀</span><i class="wb-tag wb-t-fei">沸</i></span><i class="wb-heat">8,451,203</i></li>
+    <li class="wb-hotrow" aria-label="热搜第5位：深夜食堂纪录片，分级热，实时热度7,318,664"><i class="wb-rank">5</i><span class="wb-wcell"><span class="wb-word">深夜食堂纪录片</span><i class="wb-tag wb-t-re">热</i></span><i class="wb-heat">7,318,664</i></li>
+    <li class="wb-hotrow" aria-label="热搜第6位：滨江晨雾摄影大赛，分级热，实时热度6,204,918"><i class="wb-rank">6</i><span class="wb-wcell"><span class="wb-word">滨江晨雾摄影大赛</span><i class="wb-tag wb-t-re">热</i></span><i class="wb-heat">6,204,918</i></li>
+    <li class="wb-hotrow" aria-label="热搜第7位：市立博物馆夜场开放，分级新，实时热度5,436,207"><i class="wb-rank">7</i><span class="wb-wcell"><span class="wb-word">市立博物馆夜场开放</span><i class="wb-tag wb-t-new">新</i></span><i class="wb-heat">5,436,207</i></li>
+    <li class="wb-hotrow" aria-label="热搜第8位：星空露营节，分级热，实时热度4,982,150"><i class="wb-rank">8</i><span class="wb-wcell"><span class="wb-word">星空露营节</span><i class="wb-tag wb-t-re">热</i></span><i class="wb-heat">4,982,150</i></li>
+    <li class="wb-hotrow" aria-label="热搜第9位：云上书房·晚安阅读节，商业推广，实时热度4,120,966"><i class="wb-rank">9</i><span class="wb-wcell"><span class="wb-word">云上书房·晚安阅读节</span><i class="wb-tag wb-t-ad">商</i></span><i class="wb-heat">4,120,966</i></li>
+    <li class="wb-hotrow" aria-label="热搜第10位：高铁环线新站启用，分级热，实时热度3,445,099"><i class="wb-rank">10</i><span class="wb-wcell"><span class="wb-word">高铁环线新站启用</span><i class="wb-tag wb-t-re">热</i></span><i class="wb-heat">3,445,099</i></li>
+    <li class="wb-hotrow" aria-label="热搜第11位：无人机灯光秀彩排，分级新，实时热度2,938,412"><i class="wb-rank">11</i><span class="wb-wcell"><span class="wb-word">无人机灯光秀彩排</span><i class="wb-tag wb-t-new">新</i></span><i class="wb-heat">2,938,412</i></li>
+    <li class="wb-hotrow" aria-label="热搜第12位：城南旧书市集，分级热，实时热度2,411,360"><i class="wb-rank">12</i><span class="wb-wcell"><span class="wb-word">城南旧书市集</span><i class="wb-tag wb-t-re">热</i></span><i class="wb-heat">2,411,360</i></li>
+    <li class="wb-hotrow" aria-label="热搜第13位：老街咖啡烘焙大赛，分级热，实时热度1,873,225"><i class="wb-rank">13</i><span class="wb-wcell"><span class="wb-word">老街咖啡烘焙大赛</span><i class="wb-tag wb-t-re">热</i></span><i class="wb-heat">1,873,225</i></li>
+    <li class="wb-hotrow" aria-label="热搜第14位：市民合唱团招募，实时热度1,204,887"><i class="wb-rank">14</i><span class="wb-wcell"><span class="wb-word">市民合唱团招募</span></span><i class="wb-heat">1,204,887</i></li>
+    <li class="wb-hotrow" aria-label="热搜第15位：夜航船票开售，实时热度964,310"><i class="wb-rank">15</i><span class="wb-wcell"><span class="wb-word">夜航船票开售</span></span><i class="wb-heat">964,310</i></li>
+  </ol>
+</section>
+<section class="wb-block" aria-label="热门话题">
+  <div class="wb-seclabel">热门话题<span class="wb-sub"><span>按 24 小时讨论量</span></span></div>
+  <div class="wb-topics">
+    <span class="wb-topic wb-press" aria-label="话题 城市夜跑马拉松，分级热，24小时讨论量5,208.4万"><b>#城市夜跑马拉松#</b><i class="wb-tag wb-t-re">热</i><i class="wb-tv">5,208.4万</i></span>
+    <span class="wb-topic wb-press" aria-label="话题 新星演唱会官宣，分级爆，24小时讨论量4,582.9万"><b>#新星演唱会官宣#</b><i class="wb-tag wb-t-bao">爆</i><i class="wb-tv">4,582.9万</i></span>
+    <span class="wb-topic wb-press" aria-label="话题 AI芯片发布，分级新，24小时讨论量1,294.0万"><b>#AI芯片发布#</b><i class="wb-tag wb-t-new">新</i><i class="wb-tv">1,294.0万</i></span>
+    <span class="wb-topic wb-press" aria-label="话题 老城门灯光秀，分级沸，24小时讨论量845.1万"><b>#老城门灯光秀#</b><i class="wb-tag wb-t-fei">沸</i><i class="wb-tv">845.1万</i></span>
+    <span class="wb-topic wb-press" aria-label="话题 深夜食堂纪录片，分级热，24小时讨论量731.8万"><b>#深夜食堂纪录片#</b><i class="wb-tag wb-t-re">热</i><i class="wb-tv">731.8万</i></span>
+    <span class="wb-topic wb-press" aria-label="话题 星空露营节，分级新，24小时讨论量986.4万"><b>#星空露营节#</b><i class="wb-tag wb-t-new">新</i><i class="wb-tv">986.4万</i></span>
+  </div>
+</section>
+<article class="wb-card">
+  <div class="wb-chead">
+    <i class="wb-avatar" style="background:linear-gradient(135deg,#FF6A00,#E6162D)">夜</i>
+    <div class="wb-cinfo"><div class="wb-cname">夜跑团 · 城南分会</div><div class="wb-cmeta">32分钟前 · 来自 ReBo 手机客户端</div></div>
+    <button class="wb-follow wb-press" type="button">＋ 关注</button>
+  </div>
+  <p class="wb-ctext">城市夜跑马拉松今晚 19:30 准点开跑！从滨江公园灯塔广场出发，沿江十公里直通老城门，沿途 6 个荧光补给站全部亮灯。<span class="wb-h">#城市夜跑马拉松#</span> 没报上名的朋友可到起点观赛区领夜跑手环，完赛奖牌与电子证书将在赛后 48 小时内发放，终点老城门见，一起把江岸点亮。</p>
+  <div class="wb-grid9">
+    <i role="img" aria-label="夜色江面" style="background:linear-gradient(150deg,#2F2F34,#52525A)"></i><i role="img" aria-label="暖光路灯" style="background:linear-gradient(150deg,#F39800,#FF6A00)"></i><i role="img" aria-label="荧光拱门" style="background:linear-gradient(150deg,#E6162D,#8F111D)"></i>
+    <i role="img" aria-label="补给灯串" style="background:linear-gradient(150deg,#FFD43F,#F39800)"></i><i role="img" aria-label="江畔栏杆" style="background:linear-gradient(150deg,#8A8A90,#C9CBCF)"></i><i role="img" aria-label="起跑夜空" style="background:linear-gradient(150deg,#1F1F24,#3A3A42)"></i>
+    <i role="img" aria-label="灯塔光束" style="background:radial-gradient(120% 80% at 70% 15%,rgba(255,212,63,.55),rgba(255,212,63,0) 55%),linear-gradient(150deg,#4A4A52,#26262C)"></i><i role="img" aria-label="晚霞江面" style="background:linear-gradient(150deg,#FF6A00,#C2410F)"></i><i role="img" aria-label="跑者剪影" style="background:radial-gradient(110% 80% at 30% 25%,rgba(255,106,0,.5),rgba(255,106,0,0) 55%),linear-gradient(150deg,#3E3E46,#1F1F24)"></i>
+  </div>
+  <div class="wb-acts">
+    <button class="wb-act wb-press" type="button" aria-label="转发 2341 次"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 16v-3.4C5 9 7.6 7 10.7 7H15"/><path d="M12.2 3.6 15.6 7l-3.4 3.4"/></svg><i class="wb-n">2,341</i></button>
+    <button class="wb-act wb-press" type="button" aria-label="评论 8726 条"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3.2 7.1a2.6 2.6 0 0 1 2.6-2.6h8.4a2.6 2.6 0 0 1 2.6 2.6v4.6a2.6 2.6 0 0 1-2.6 2.6H8.6L5 16.9v-2.7a2.6 2.6 0 0 1-1.8-2.5z"/><circle class="sf" cx="7" cy="9.4" r=".9"/><circle class="sf" cx="10" cy="9.4" r=".9"/><circle class="sf" cx="13" cy="9.4" r=".9"/></svg><i class="wb-n">8,726</i></button>
+    <button class="wb-act wb-press wb-act-like" type="button" data-n="41032" aria-label="点赞 41032 次"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 16.8C5.9 13.7 3.1 11 3.1 8.3c0-2 1.5-3.6 3.4-3.6 1.4 0 2.6.7 3.5 2 .9-1.3 2.1-2 3.5-2 1.9 0 3.4 1.6 3.4 3.6 0 2.7-2.8 5.4-6.9 8.5z"/></svg><i class="wb-n">41,032</i></button>
+  </div>
+</article>
+<article class="wb-card">
+  <div class="wb-chead">
+    <i class="wb-avatar" style="background:linear-gradient(135deg,#F39800,#E6162D)">星</i>
+    <div class="wb-cinfo"><div class="wb-cname">新星现场</div><div class="wb-cmeta">1小时前 · 来自 ReBo 网页版</div></div>
+    <button class="wb-follow wb-press" type="button">＋ 关注</button>
+  </div>
+  <p class="wb-ctext"><span class="wb-h">#新星演唱会官宣#</span> 首批阵容正式揭晓！城市体育场连开两晚，环场音束、灯牌墙全面升级，预售 12:00 准点开抢，老粉优先购通道同步开启。转发本条并晒出你的应援灯牌，抽 10 位送内场票与限量周边，开演前一小时场外还有千人合唱暖场，一起把应援灯海点亮。</p>
+  <div class="wb-grid9">
+    <i role="img" aria-label="主视觉灯牌" style="background:linear-gradient(150deg,#FFD43F,#F39800)"></i><i role="img" aria-label="金色灯海" style="background:radial-gradient(110% 80% at 65% 20%,rgba(255,212,63,.6),rgba(255,212,63,0) 55%),linear-gradient(150deg,#5A5A62,#2A2A30)"></i><i role="img" aria-label="红色应援" style="background:linear-gradient(150deg,#E6162D,#7F0E1A)"></i>
+    <i role="img" aria-label="看台座席" style="background:linear-gradient(150deg,#3A3A42,#6A6A72)"></i><i role="img" aria-label="舞台侧光" style="background:linear-gradient(150deg,#F39800,#C2410F)"></i><i role="img" aria-label="环场音束" style="background:linear-gradient(150deg,#FF6A00,#E6162D)"></i>
+    <i role="img" aria-label="场馆夜色" style="background:linear-gradient(150deg,#2A2A30,#4A4A52)"></i><i role="img" aria-label="出口灯箱" style="background:linear-gradient(150deg,#FFD43F,#FF6A00)"></i><i role="img" aria-label="散场人流" style="background:radial-gradient(110% 85% at 30% 30%,rgba(255,106,0,.45),rgba(255,106,0,0) 55%),linear-gradient(150deg,#3E3E46,#1F1F24)"></i>
+  </div>
+  <div class="wb-acts">
+    <button class="wb-act wb-press" type="button" aria-label="转发 6208 次"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M5 16v-3.4C5 9 7.6 7 10.7 7H15"/><path d="M12.2 3.6 15.6 7l-3.4 3.4"/></svg><i class="wb-n">6,208</i></button>
+    <button class="wb-act wb-press" type="button" aria-label="评论 12457 条"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3.2 7.1a2.6 2.6 0 0 1 2.6-2.6h8.4a2.6 2.6 0 0 1 2.6 2.6v4.6a2.6 2.6 0 0 1-2.6 2.6H8.6L5 16.9v-2.7a2.6 2.6 0 0 1-1.8-2.5z"/><circle class="sf" cx="7" cy="9.4" r=".9"/><circle class="sf" cx="10" cy="9.4" r=".9"/><circle class="sf" cx="13" cy="9.4" r=".9"/></svg><i class="wb-n">12,457</i></button>
+    <button class="wb-act wb-press wb-act-like" type="button" data-n="31024" aria-label="点赞 31024 次"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 16.8C5.9 13.7 3.1 11 3.1 8.3c0-2 1.5-3.6 3.4-3.6 1.4 0 2.6.7 3.5 2 .9-1.3 2.1-2 3.5-2 1.9 0 3.4 1.6 3.4 3.6 0 2.7-2.8 5.4-6.9 8.5z"/></svg><i class="wb-n">31,024</i></button>
+  </div>
+</article>
+</main>
+<nav class="wb-tabbar" aria-label="底部导航">
+  <button class="wb-tab wb-press" type="button" aria-label="首页"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M4.5 10.8 12 4.5l7.5 6.3"/><path d="M6.5 9.6V19h4.2v-4.6h2.6V19h4.2V9.6"/></svg>首页</button>
+  <button class="wb-tab wb-press" type="button" aria-label="视频"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10.2 9.3v5.4l4.6-2.7z"/></svg>视频</button>
+  <button class="wb-tab wb-press on" type="button" aria-label="发现" aria-current="page"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.2 8.8-1.8 4.6-4.6 1.8 1.8-4.6z"/></svg>发现</button>
+  <button class="wb-tab wb-press" type="button" aria-label="消息，有新通知"><i class="wb-dot"></i><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M4 7A2.5 2.5 0 0 1 6.5 4.5h11A2.5 2.5 0 0 1 20 7v6a2.5 2.5 0 0 1-2.5 2.5H10.6L6 19.2v-3.8A2.5 2.5 0 0 1 4 13z"/></svg>消息</button>
+  <button class="wb-tab wb-press" type="button" aria-label="我"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><circle cx="12" cy="8.3" r="3.6"/><path d="M5 19.5a7 7 0 0 1 14 0"/></svg>我</button>
+</nav>
+<button class="wb-fab wb-press" type="button" aria-label="发布博文">＋</button>
+<script>
+(function(){
+'use strict';
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function each(list,fn){Array.prototype.forEach.call(list,fn);}
+/* “新”标签：进入视口后淡入，reduced-motion 直接显示 */
+var news=document.querySelectorAll('.wb-t-new');
+if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(es){each(es,function(e){if(e.isIntersecting){e.target.classList.add('wb-tag-go');io.unobserve(e.target);}});},{threshold:.4});
+  each(news,function(t){io.observe(t);});
+}else{each(news,function(t){t.classList.add('wb-tag-go');});}
+/* 按压缩缩放（Pointer 兜底） */
+if(window.PointerEvent&&!reduce){
+  document.addEventListener('pointerdown',function(e){var t=e.target.closest('.wb-press');if(t)t.classList.add('wb-pressing');},true);
+  document.addEventListener('pointerup',function(e){var t=e.target.closest('.wb-press');if(t)t.classList.remove('wb-pressing');},true);
+  document.addEventListener('pointercancel',function(){each(document.querySelectorAll('.wb-pressing'),function(t){t.classList.remove('wb-pressing');});},true);
+}
+/* 点赞：红心弹跳 + 计数 +1，再点回退 */
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+each(document.querySelectorAll('.wb-act-like'),function(b){
+  b.addEventListener('click',function(){
+    var on=!b.classList.contains('on');
+    var c=parseInt(b.getAttribute('data-n'),10)||0;
+    c=on?c+1:Math.max(0,c-1);
+    b.classList.toggle('on',on);
+    b.setAttribute('data-n',c);
+    b.querySelector('.wb-n').textContent=fmt(c);
+    if(on&&!reduce){b.classList.remove('wb-pop');void b.offsetWidth;b.classList.add('wb-pop');}
+  });
+});
+/* 关注：橙描边 ↔ 已关注 */
+each(document.querySelectorAll('.wb-follow'),function(b){
+  b.addEventListener('click',function(){var f=b.classList.toggle('fd');b.textContent=f?'已关注':'＋ 关注';});
+});
+/* 换一换：重排序号段并按新次序回填 1-15 与前三档橙红 */
+var list=document.getElementById('wbHotList'),btn=document.getElementById('wbRefresh');
+if(list&&btn){btn.addEventListener('click',function(){
+  var rows=Array.prototype.slice.call(list.querySelectorAll('.wb-hotrow:not(.wb-pin)'));
+  for(var i=rows.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=rows[i];rows[i]=rows[j];rows[j]=t;}
+  each(rows,function(r){list.appendChild(r);});
+  each(rows,function(r,k){var rk=r.querySelector('.wb-rank');rk.textContent=k+1;rk.className='wb-rank'+(k<3?' r'+(k+1):'');});
+});}
+})();
+</script>
+</body>
+</html>

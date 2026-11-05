@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星米 OS AstroMi · 移动端演示</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:#1A1A1A;background:#EEF1F6;line-height:1.55}
+.ic{width:1em;height:1em;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.screen{position:relative;width:100%;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.desk{position:relative;z-index:2;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;padding:10px 20px 24px}
+.statusbar{position:relative;z-index:6;height:46px;display:flex;align-items:center;justify-content:space-between;padding:8px 22px 0;font-size:15px;font-weight:600}
+.sb-r{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700}
+.sig{display:flex;align-items:flex-end;gap:1.5px}
+.sig i{width:3px;border-radius:1px;background:currentColor}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:10px}
+.batt{width:24px;height:12px;border:1px solid currentColor;border-radius:3.5px;position:relative}
+.batt::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:62%;background:currentColor;border-radius:2px}
+.batt::after{content:"";position:absolute;right:-4px;top:3.5px;width:2px;height:5px;border-radius:0 2px 2px 0;background:currentColor;opacity:.45}
+.chip{position:absolute;top:56px;right:14px;z-index:6;font-size:11px;letter-spacing:.06em;color:#FFFFFFE6;background:#FFFFFF26;border:1px solid #FFFFFF47;border-radius:999px;padding:4px 11px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.chip.dark{color:#B8BAC6;background:#FFFFFF12;border-color:#FFFFFF1F}
+.num-thin{font-weight:100;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.glass-widget{background:#FFFFFF29;border:1px solid #FFFFFF5C;border-radius:26px;box-shadow:0 10px 30px #122A5C26;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
+.n-glass{background:#2E2E386B;border:1px solid #FFFFFF1F;border-radius:26px;box-shadow:0 12px 34px #00000059;backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25)}
+.clock-widget{margin-top:7vh;width:min(330px,88%);padding:24px 26px 20px;color:#FFF;animation:rise .8s cubic-bezier(.22,1.2,.36,1) both}
+.cw-date{font-size:14px;font-weight:500;opacity:.92}
+.cw-time{font-size:74px;line-height:1.06;margin-top:4px}
+.cw-sub{font-size:13px;opacity:.85;margin-top:8px;display:flex;align-items:center;gap:6px}
+.cw-sub .ic{font-size:15px}
+.wrow{display:flex;gap:12px;width:min(330px,88%);margin-top:12px}
+.ww{flex:1;padding:14px 16px;color:#FFF;animation:rise .8s cubic-bezier(.22,1.2,.36,1) .08s both}
+.ww .wk{font-size:12px;opacity:.8}
+.ww .wv{font-size:21px;font-weight:600;margin-top:6px;display:flex;align-items:center;gap:6px}
+.ww .wm{font-size:12px;opacity:.8;margin-top:3px}
+.dots{display:flex;gap:6px;margin-top:auto;padding:10px 0 16px}
+.dots i{width:6px;height:6px;border-radius:3px;background:#FFFFFF73;cursor:pointer;transition:all .4s cubic-bezier(.3,1.3,.4,1)}
+.dots i.on{width:18px;background:#FFF}
+.dock{position:relative;z-index:4;display:flex;gap:13px;padding:12px 15px;border-radius:30px;background:#FFFFFF33;border:1px solid #FFFFFF6B;box-shadow:0 12px 32px #122A5C2E;backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5)}
+.dock-icon{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;color:#FFF;font-size:28px;cursor:pointer}
+.ripple-host{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#FFFFFF8C,#FFFFFF00 66%);transform:scale(0);animation:rip .62s cubic-bezier(.2,.7,.35,1) forwards}
+.row .ripple{background:radial-gradient(circle,#2A63F51F,#2A63F500 66%)}
+@keyframes rip{from{transform:scale(0);opacity:1}to{transform:scale(1);opacity:0}}
+.squish{transition:transform .5s cubic-bezier(.32,1.55,.5,1),border-radius .5s cubic-bezier(.32,1.55,.5,1)}
+.squish.pressing{transform:scale(.9);border-radius:calc(var(--r,16px)*.5)}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translate3d(-5%,-3%,0) rotate(-10deg)}to{transform:translate3d(6%,4%,0) rotate(8deg) scale(1.1)}}
+@keyframes ribbon{from{transform:rotate(-15deg) translateX(-4%)}to{transform:rotate(-8deg) translateX(5%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.8 4h2.7l1.4 3.6-2 1.6a11.5 11.5 0 0 0 5.9 5.9l1.6-2 3.6 1.4v2.7A2.3 2.3 0 0 1 17.7 19 14.7 14.7 0 0 1 5 6.3 2.3 2.3 0 0 1 6.8 4z"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M4.5 7A2.5 2.5 0 0 1 7 4.5h10A2.5 2.5 0 0 1 19.5 7v6a2.5 2.5 0 0 1-2.5 2.5H9.8L5 19.5V7z"/><path d="M8.5 9.5h7M8.5 12h4.5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M4.5 12h15M12 4.5c2.8 3.3 2.8 11.7 0 15-2.8-3.3-2.8-11.7 0-15z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M8.5 7l1.3-2h4.4l1.3 2H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="12.8" r="3.2"/></symbol>
+<symbol id="i-bright" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></symbol>
+</defs></svg>
+<section class="screen" id="s-desk">
+<style>
+.wallpaper{position:absolute;inset:0;background:linear-gradient(165deg,#6FB1FF,#8E7BFF 44%,#54C8E9)}
+.wallpaper::before,.wallpaper::after{content:"";position:absolute;width:130%;height:58%;border-radius:50%;filter:blur(46px);opacity:.8}
+.wallpaper::before{top:-14%;left:-20%;background:radial-gradient(closest-side,#4B7BFF,transparent 72%),radial-gradient(closest-side at 70% 60%,#A86BFF,transparent 70%);animation:drift 16s ease-in-out infinite alternate}
+.wallpaper::after{bottom:-18%;right:-24%;background:radial-gradient(closest-side,#3ED6E0,transparent 70%);animation:drift 21s ease-in-out infinite alternate-reverse}
+.ribbon{position:absolute;top:32%;left:-35%;width:170%;height:24%;filter:blur(28px);background:linear-gradient(90deg,#3ED6E000,#3ED6E080 28%,#A86BFF8C 60%,#4B7BFF00);animation:ribbon 19s ease-in-out infinite alternate}
+</style>
+<div class="wallpaper"></div><div class="ribbon"></div>
+<header class="statusbar" style="color:#FFF"><span data-clock>09:41</span><span class="sb-r"><span>5G</span><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></header>
+<span class="chip">01 · 桌面</span>
+<div class="desk">
+<div class="glass-widget clock-widget"><div class="cw-date">11月6日 星期五 · 农历九月廿二</div><div class="cw-time num-thin" data-clock>09:41</div><div class="cw-sub"><svg class="ic"><use href="#i-bright"/></svg>星云市 · 晴 23° · 空气优</div></div>
+<div class="wrow">
+<div class="glass-widget ww"><div class="wk">天气</div><div class="wv"><svg class="ic" style="font-size:20px"><use href="#i-bright"/></svg>23°</div><div class="wm">晴 · 18°~26°</div></div>
+<div class="glass-widget ww"><div class="wk">日历</div><div class="wv num-thin" style="font-weight:300;font-size:24px">6</div><div class="wm">十一月 · 周五 · 1 项日程</div></div>
+</div>
+<div class="dots"><i class="on squish" style="--r:3px"></i><i class="squish" style="--r:3px"></i><i class="squish" style="--r:3px"></i></div>
+<nav class="dock">
+<div class="dock-icon squish ripple-host" style="--r:17px;background:#FF6900"><svg class="ic"><use href="#i-store"/></svg></div>
+<div class="dock-icon squish ripple-host" style="--r:17px;background:#5AD439"><svg class="ic"><use href="#i-phone"/></svg></div>
+<div class="dock-icon squish ripple-host" style="--r:17px;background:#5AD439"><svg class="ic"><use href="#i-msg"/></svg></div>
+<div class="dock-icon squish ripple-host" style="--r:17px;background:#34C7B4"><svg class="ic"><use href="#i-globe"/></svg></div>
+<div class="dock-icon squish ripple-host" style="--r:17px;background:#7A7F8A"><svg class="ic"><use href="#i-camera"/></svg></div>
+</nav>
+</div>
+</section>
+<section class="screen" id="s-set" style="background:#FFF">
+<style>
+.page-title{font-size:34px;font-weight:700;line-height:1.2;letter-spacing:.01em;padding:12px 20px 14px}
+.search-pill{display:flex;align-items:center;gap:8px;height:42px;margin:0 20px;border-radius:21px;padding:0 14px;background:#78788017;border:1px solid #00000014;color:#999;font-size:15px;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.group-label{font-size:13px;color:#999;padding:18px 24px 8px}
+.hairline-list .row{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;padding:12px 20px;cursor:pointer}
+.hairline-list .row+.row::before{content:"";position:absolute;top:0;left:62px;right:0;height:1px;background:#00000014}
+.tile{width:30px;height:30px;border-radius:8.5px;display:grid;place-items:center;color:#FFF;font-size:17px;flex:none}
+.row-t{flex:1;font-size:16px}
+.row-meta{font-size:14px;color:#999}
+.chev{width:7px;height:7px;border-top:2px solid #C6C6CB;border-right:2px solid #C6C6CB;transform:rotate(45deg);border-radius:1.5px;margin-left:4px;flex:none}
+.toggle{width:46px;height:27px;border-radius:14px;background:#D8D8DD;position:relative;flex:none;cursor:pointer;transition:background .4s cubic-bezier(.3,1.2,.4,1)}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#FFF;box-shadow:0 1px 3px #00000038;transition:left .4s cubic-bezier(.25,1.35,.45,1)}
+.toggle.on{background:#2A63F5}
+.toggle.on::after{left:21px}
+.alpha-index{position:absolute;right:3px;top:55%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:2.5px;padding:9px 5px;border-radius:11px;font-size:10px;line-height:1;color:#8A8F98}
+.alpha-index span{padding:1.5px 4px;border-radius:6px;cursor:pointer}
+.alpha-index span.act{background:#2A63F5;color:#FFF;font-weight:700}
+</style>
+<header class="statusbar"><span data-clock>09:41</span><span class="sb-r"><span>5G</span><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></header>
+<span class="chip dark" style="color:#6D6D72;background:#78788017;border-color:#00000014">02 · 设置</span>
+<h1 class="page-title">设置</h1>
+<div class="search-pill squish ripple-host" style="--r:21px"><svg class="ic" style="font-size:17px"><use href="#i-search"/></svg>搜索设置项</div>
+<div class="alpha-index"><span>A</span><span>B</span><span>C</span><span>D</span><span>G</span><span>J</span><span>K</span><span>L</span><span>N</span><span>S</span><span>T</span><span class="act">W</span><span>X</span><span>Z</span></div>
+<div class="group-label">无线与网络</div>
+<div class="hairline-list">
+<div class="row ripple-host"><span class="tile" style="background:#34C7B4"><svg class="ic"><use href="#i-wifi"/></svg></span><span class="row-t">WLAN</span><span class="row-meta">星米-5G</span><span class="chev"></span></div>
+<div class="row ripple-host"><span class="tile" style="background:#5E5CE6"><svg class="ic"><use href="#i-bt"/></svg></span><span class="row-t">蓝牙</span><span class="row-meta">星米 Buds</span><span class="chev"></span></div>
+<div class="row ripple-host"><span class="tile" style="background:#D9A03C"><svg class="ic"><use href="#i-globe"/></svg></span><span class="row-t">个人热点</span><span class="toggle"></span></div>
+</div>
+<div class="group-label">显示与亮度</div>
+<div class="hairline-list">
+<div class="row ripple-host"><span class="tile" style="background:#D9A03C"><svg class="ic"><use href="#i-bright"/></svg></span><span class="row-t">亮度</span><span class="row-meta">自动调节</span><span class="chev"></span></div>
+<div class="row ripple-host"><span class="tile" style="background:#46508C"><svg class="ic"><use href="#i-moon"/></svg></span><span class="row-t">深色模式</span><span class="row-meta">日落后开启</span><span class="toggle on"></span></div>
+</div>
+<div class="group-label">声音与触感</div>
+<div class="hairline-list">
+<div class="row ripple-host"><span class="tile" style="background:#34C7B4"><svg class="ic"><use href="#i-vol"/></svg></span><span class="row-t">音量</span><span class="row-meta">60%</span><span class="chev"></span></div>
+<div class="row ripple-host"><span class="tile" style="background:#E0679A"><svg class="ic"><use href="#i-note"/></svg></span><span class="row-t">来电铃声</span><span class="row-meta">星尘</span><span class="chev"></span></div>
+</div>
+<div class="group-label">系统</div>
+<div class="hairline-list">
+<div class="row ripple-host"><span class="tile" style="background:#8A6FC0"><svg class="ic"><use href="#i-clock"/></svg></span><span class="row-t">屏幕使用时间</span><span class="row-meta">今日 3 小时 12 分</span><span class="chev"></span></div>
+<div class="row ripple-host"><span class="tile" style="background:#7A7F8A"><svg class="ic"><use href="#i-gear"/></svg></span><span class="row-t">系统更新</span><span class="row-meta">AstroMi 3.0.1</span><span class="chev"></span></div>
+<div class="row ripple-host"><span class="tile" style="background:#FF6900"><svg class="ic"><use href="#i-store"/></svg></span><span class="row-t">关于星米 OS</span><span class="row-meta">AstroMi 3.0</span><span class="chev"></span></div>
+</div>
+<div class="group-label" style="padding-top:22px">已登录 星米账号 · AstroMi ID</div>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L21 21"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.5 13a8.5 8.5 0 0 1 11 0"/><path d="M9.8 16.4a4.2 4.2 0 0 1 4.4 0"/><circle cx="12" cy="19.2" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 8l10 8-5 4V4l5 4-10 8"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 8.5 4 4 0 0 1 17.5 18H7z"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 14a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 4.5 4 4 0 0 1 17.5 14H7z"/><path d="M8.5 17l-1 2.5M12.5 17l-1 2.5M16.5 17l-1 2.5"/></symbol>
+</defs></svg>
+<section class="screen" id="s-wx">
+<style>
+.weather-sky{position:absolute;inset:0;background:linear-gradient(180deg,#8EC5FF,#3D7BFF)}
+.weather-sky::before{content:"";position:absolute;inset:-35%;background:radial-gradient(58% 38% at 28% 22%,#FFFFFF80,transparent 70%),radial-gradient(52% 34% at 78% 62%,#FFFFFF42,transparent 72%);animation:drift 17s ease-in-out infinite alternate}
+.wx{position:relative;z-index:2;color:#FFF;padding:4px 24px 0}
+.wx .city{font-size:21px;font-weight:600}
+.wx .wdate{font-size:13px;opacity:.85;margin-top:2px}
+.wx .cond{font-size:15px;opacity:.92;margin-top:6px}
+.temp-hero{font-weight:100;font-size:96px;line-height:1;letter-spacing:-.035em;margin-top:10px}
+.glassy{background:#FFFFFF33;border:1px solid #FFFFFF4D;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.glass-strip{margin:18px 16px 0;display:flex;gap:4px;overflow-x:auto;padding:13px 8px;border-radius:22px;scrollbar-width:none}
+.glass-strip::-webkit-scrollbar{display:none}
+.hour{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#FFF}
+.hour .h{font-size:12px;opacity:.85}.hour .ic{font-size:19px}.hour .ht{font-size:14px;font-weight:600}
+.wxcard{margin:12px 16px 0;padding:13px 18px;display:flex;justify-content:space-between;border-radius:20px;color:#FFF}
+.dx .dk{font-size:12px;opacity:.78}.dx .dv{font-size:15px;font-weight:600;margin-top:2px}
+.days{margin:12px 16px 0;padding:4px 18px;border-radius:20px;color:#FFF}
+.drow{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px}
+.drow+.drow{border-top:1px solid #FFFFFF26}
+.drow .d{width:44px;opacity:.9}.drow .ic{font-size:18px}
+.drange{flex:1;height:4px;border-radius:2px;background:#FFFFFF40;position:relative}
+.drange i{position:absolute;top:0;bottom:0;border-radius:2px;background:linear-gradient(90deg,#BDE3FF,#FFD9A0)}
+.drow .dt{width:78px;text-align:right;font-variant-numeric:tabular-nums;opacity:.95}
+.frost-tab{position:relative;z-index:5;align-self:center;display:flex;gap:4px;padding:5px;border-radius:999px;margin-top:auto;margin-bottom:calc(20px + env(safe-area-inset-bottom))}
+.ftab{padding:9px 21px;border-radius:999px;font-size:14px;font-weight:500;color:#FFFFFFD9;cursor:pointer}
+.ftab.act{background:#FFFFFFEB;color:#1A1A1A;font-weight:600;box-shadow:0 2px 10px #18346E29}
+</style>
+<div class="weather-sky"></div>
+<header class="statusbar" style="color:#FFF"><span data-clock>09:41</span><span class="sb-r"><span>5G</span><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></header>
+<span class="chip">03 · 天气</span>
+<div class="wx">
+<div class="city">星云市</div>
+<div class="wdate">11月6日 星期五 · 农历九月廿二</div>
+<div class="temp-hero num-thin">23°</div>
+<div class="cond">晴 · 最高 26° 最低 18° · 体感 24°</div>
+</div>
+<div class="glass-strip glassy ripple-host" style="--r:22px">
+<div class="hour"><span class="h">现在</span><svg class="ic"><use href="#i-bright"/></svg><span class="ht">23°</span></div>
+<div class="hour"><span class="h">14时</span><svg class="ic"><use href="#i-bright"/></svg><span class="ht">24°</span></div>
+<div class="hour"><span class="h">15时</span><svg class="ic"><use href="#i-cloud"/></svg><span class="ht">24°</span></div>
+<div class="hour"><span class="h">16时</span><svg class="ic"><use href="#i-bright"/></svg><span class="ht">23°</span></div>
+<div class="hour"><span class="h">17时</span><svg class="ic"><use href="#i-cloud"/></svg><span class="ht">22°</span></div>
+<div class="hour"><span class="h">18时</span><svg class="ic"><use href="#i-rain"/></svg><span class="ht">20°</span></div>
+<div class="hour"><span class="h">19时</span><svg class="ic"><use href="#i-rain"/></svg><span class="ht">19°</span></div>
+<div class="hour"><span class="h">20时</span><svg class="ic"><use href="#i-cloud"/></svg><span class="ht">18°</span></div>
+</div>
+<div class="wxcard glassy"><div class="dx"><div class="dk">湿度</div><div class="dv">46%</div></div><div class="dx"><div class="dk">风力</div><div class="dv">东南 2 级</div></div><div class="dx"><div class="dk">紫外线</div><div class="dv">弱</div></div><div class="dx"><div class="dk">能见度</div><div class="dv">24 km</div></div></div>
+<div class="days glassy">
+<div class="drow"><span class="d">今天</span><svg class="ic"><use href="#i-bright"/></svg><span class="drange"><i style="left:15%;right:8%"></i></span><span class="dt">18° / 26°</span></div>
+<div class="drow"><span class="d">周六</span><svg class="ic"><use href="#i-cloud"/></svg><span class="drange"><i style="left:23%;right:23%"></i></span><span class="dt">17° / 24°</span></div>
+<div class="drow"><span class="d">周日</span><svg class="ic"><use href="#i-rain"/></svg><span class="drange"><i style="left:15%;right:46%"></i></span><span class="dt">16° / 21°</span></div>
+<div class="drow"><span class="d">周一</span><svg class="ic"><use href="#i-bright"/></svg><span class="drange"><i style="left:23%;right:31%"></i></span><span class="dt">17° / 23°</span></div>
+</div>
+<div class="frost-tab glassy">
+<div class="ftab act squish ripple-host" style="--r:999px">每小时</div>
+<div class="ftab squish ripple-host" style="--r:999px">7 天</div>
+<div class="ftab squish ripple-host" style="--r:999px">生活指数</div>
+</div>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3l4.5 3.8V5.7L7 9.5H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.8a8 8 0 0 1 0 10.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18.5V6l10-2v12"/><circle cx="7" cy="18.5" r="2"/><circle cx="17" cy="16" r="2"/></symbol>
+</defs></svg>
+<section class="screen night" id="s-night">
+<style>
+.night{background:#1C1C1E;color:#D6D6DA}
+.night-wall{position:absolute;inset:0;background:linear-gradient(180deg,#131A33,#242048 46%,#2C2049 76%,#1C1C1E)}
+.night-wall::before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 18% 14%,#FFFFFFCC,transparent 60%),radial-gradient(1px 1px at 42% 8%,#FFFFFF99,transparent 60%),radial-gradient(1.5px 1.5px at 66% 18%,#FFFFFFBF,transparent 60%),radial-gradient(1px 1px at 84% 9%,#FFFFFF99,transparent 60%),radial-gradient(1px 1px at 30% 26%,#FFFFFF73,transparent 60%),radial-gradient(1.5px 1.5px at 55% 30%,#FFFFFF80,transparent 60%)}
+.night-wall::after{content:"";position:absolute;top:-12%;left:-30%;width:160%;height:42%;filter:blur(40px);opacity:.5;background:linear-gradient(90deg,#5A6EFF00,#6058DC80 40%,#34AADC52 72%,#34AADC00);animation:ribbon 24s ease-in-out infinite alternate-reverse}
+.night .clock-widget{color:#E9EAF2}
+.night .cw-date,.night .cw-sub{color:#9EA0AC;opacity:1}
+.night .ww{color:#D6D6DA}
+.night .wv{color:#E4E5EE}
+.n-dock{background:#3A3A446B;border-color:#FFFFFF1F;box-shadow:0 12px 32px #00000066}
+.sbar{height:4px;border-radius:2px;background:#FFFFFF1A;margin-top:8px}
+.sbar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#5A6CFF,#9A6CFF)}
+.media{display:flex;align-items:center;gap:12px;width:min(330px,88%);margin-top:12px;padding:12px 14px;animation:rise .8s cubic-bezier(.22,1.2,.36,1) .16s both}
+.m-tile{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#C9CDF4;font-size:20px;flex:none;background:#3A3E5C}
+.m-info{flex:1}
+.m-t{font-size:14px;font-weight:600;color:#E4E5EE}
+.m-s{font-size:12px;color:#9EA0AC;margin-top:2px}
+.m-play{width:38px;height:38px;border-radius:50%;background:#FFFFFF1F;border:1px solid #FFFFFF2E;display:grid;place-items:center;flex:none;cursor:pointer}
+.m-play i{width:0;height:0;border-left:10px solid #E4E5EE;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+</style>
+<div class="night-wall"></div>
+<header class="statusbar" style="color:#C9CAD4"><span data-clock>23:07</span><span class="sb-r"><span>5G</span><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></header>
+<span class="chip dark">04 · 夜态</span>
+<div class="desk">
+<div class="n-glass clock-widget"><div class="cw-date">11月6日 星期五 · 夜间模式</div><div class="cw-time num-thin" data-clock>23:07</div><div class="cw-sub"><svg class="ic"><use href="#i-moon"/></svg>就寝模式已开启 · 明早 7:00 唤醒</div></div>
+<div class="wrow">
+<div class="n-glass ww"><div class="wk">天色</div><div class="wv"><svg class="ic" style="font-size:20px"><use href="#i-moon"/></svg>18°</div><div class="wm">晴夜 · 14°~24°</div></div>
+<div class="n-glass ww"><div class="wk">睡眠</div><div class="wv" style="font-size:18px">7 小时 32 分</div><div class="sbar"><i style="width:62%"></i></div><div class="wm">深睡占比 62% · 目标 8 小时</div></div>
+</div>
+<div class="n-glass media ripple-host"><div class="m-tile"><svg class="ic"><use href="#i-note"/></svg></div><div class="m-info"><div class="m-t">星尘电台 · 夜航频道</div><div class="m-s">深度助眠白噪音</div></div><div class="m-play squish" style="--r:999px"><i></i></div></div>
+<div class="dots"><i class="on squish" style="--r:3px"></i><i class="squish" style="--r:3px"></i><i class="squish" style="--r:3px"></i></div>
+<nav class="dock n-dock">
+<div class="dock-icon squish ripple-host" style="--r:17px;background:#FF6900"><svg class="ic"><use href="#i-store"/></svg></div>
+<div class="dock-icon squish ripple-host" style="--r:17px;background:#5AD439"><svg class="ic"><use href="#i-phone"/></svg></div>
+<div class="dock-icon squish ripple-host" style="--r:17px;background:#5AD439"><svg class="ic"><use href="#i-msg"/></svg></div>
+<div class="dock-icon squish ripple-host" style="--r:17px;background:#34C7B4"><svg class="ic"><use href="#i-globe"/></svg></div>
+<div class="dock-icon squish ripple-host" style="--r:17px;background:#7A7F8A"><svg class="ic"><use href="#i-camera"/></svg></div>
+</nav>
+</div>
+</section>
+<script>
+(function(){"use strict";
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function pad(n){return n<10?"0"+n:""+n}
+function tick(){var d=new Date(),t=pad(d.getHours())+":"+pad(d.getMinutes()),e=document.querySelectorAll("[data-clock]");for(var i=0;i<e.length;i++)e[i].textContent=t}
+tick();setInterval(tick,15000);
+function clearPress(){var p=document.querySelectorAll(".pressing");for(var i=0;i<p.length;i++)p[i].classList.remove("pressing")}
+document.addEventListener("pointerdown",function(e){
+var h=e.target.closest(".squish,.ripple-host");if(!h)return;
+if(h.classList.contains("squish"))h.classList.add("pressing");
+if(rm)return;
+var r=h.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,x=document.createElement("span");
+x.className="ripple";x.style.width=x.style.height=s+"px";
+x.style.left=(e.clientX-r.left-s/2)+"px";x.style.top=(e.clientY-r.top-s/2)+"px";
+h.appendChild(x);setTimeout(function(){x.remove()},720)},true);
+["pointerup","pointercancel","pointerleave"].forEach(function(t){document.addEventListener(t,clearPress)});
+document.addEventListener("scroll",clearPress,true);
+function group(sel,cls,mark){var g=document.querySelectorAll(sel);for(var i=0;i<g.length;i++)g[i].addEventListener("click",function(e){
+var t=e.target.closest(cls);if(!t)return;var m=mark.slice(1),s=t.parentNode.querySelectorAll(mark);
+for(var j=0;j<s.length;j++)s[j].classList.remove(m);t.classList.add(m)})}
+group(".frost-tab",".ftab",".act");group(".alpha-index","span",".act");group(".dots","i",".on");
+var tg=document.querySelectorAll(".toggle");for(var i=0;i<tg.length;i++)tg[i].addEventListener("click",function(){this.classList.toggle("on")});
+})();
+</script>
+</body>
+</html>
