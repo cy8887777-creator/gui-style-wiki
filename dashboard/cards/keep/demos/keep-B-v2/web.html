@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燃迹 BurnTrace · 课程与数据</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--g:#7ED321;--g2:#9BE15D;--ink:#222327;--sub:#90939A;--line:#E9EAED;--dg:#131316;--dc:#1B1B1F}
+button{border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+html,body{background:#0B0B0D}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;color:#ECEDEF}
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:44px 16px;background:radial-gradient(900px 640px at 70% 8%,#17171B 0%,rgba(23,23,27,0) 70%),#0B0B0D}
+.phone{width:402px;padding:11px;border-radius:48px;background:linear-gradient(180deg,#1C1C20,#121215);box-shadow:0 34px 90px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.06)}
+.screen{height:830px;border-radius:38px;overflow:hidden;background:#F4F5F7;color:#222327;position:relative}
+.scroller{height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.ic{width:14px;height:14px;flex:none}
+.stagecap{font-size:12px;color:rgba(237,239,241,.38);letter-spacing:2px}
+.head{position:sticky;top:0;z-index:30;background:rgba(244,245,247,.95);padding:12px 16px 10px;border-bottom:1px solid rgba(233,234,237,.7)}
+.status{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;margin-bottom:12px}
+.sright{display:flex;align-items:center;gap:6px}
+.sig{display:flex;align-items:flex-end;gap:1.5px}
+.sig i{width:3px;border-radius:1px;background:#222327}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:10px}
+.batt{width:21px;height:11px;border:1px solid rgba(34,35,39,.4);border-radius:3.5px;position:relative;padding:1.5px}
+.batt::before{content:"";display:block;height:100%;width:72%;background:#222327;border-radius:1.5px}
+.batt::after{content:"";position:absolute;right:-3.5px;top:3px;width:2px;height:5px;border-radius:0 2px 2px 0;background:rgba(34,35,39,.4)}
+.headrow{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px}
+.brandmark{width:28px;height:28px;border-radius:9px;background:#3C3C50;color:#D7DBE6;display:flex;align-items:center;justify-content:center}
+.brandmark .ic{width:15px;height:15px}
+h1{font-size:17px;font-weight:800;color:#1C1D21;letter-spacing:.3px}
+.hello{font-size:10.5px;color:var(--sub);margin-top:1px}
+.ka{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 7px;font-size:12px;font-weight:700;color:#222327}
+.kav{width:20px;height:20px;border-radius:50%;background:rgba(126,211,33,.15);color:#3E7D12;display:flex;align-items:center;justify-content:center}
+.kav .ic{width:12px;height:12px}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 0}
+.entry{background:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;text-align:left}
+.entry .eic{width:34px;height:34px;border-radius:12px;background:rgba(126,211,33,.14);color:#3E7D12;display:flex;align-items:center;justify-content:center}
+.entry b{display:block;font-size:14px;font-weight:700}
+.entry .es{display:block;font-size:11px;color:var(--sub);font-weight:500;margin-top:1px}
+.go{margin:12px 16px 0;display:flex;align-items:center;justify-content:space-between;width:calc(100% - 32px);background:var(--g);border-radius:18px;padding:14px 16px;color:#10160B;text-align:left;box-shadow:0 10px 26px rgba(126,211,33,.3);transition:transform .18s ease;animation:gob 2.8s ease-in-out 1.2s infinite}
+.go .gt{display:block;font-size:21px;font-weight:800;letter-spacing:1px}
+.go .gs{display:block;font-size:11px;color:rgba(16,22,11,.7);margin-top:3px}
+.go .play{width:40px;height:40px;border-radius:50%;background:#10160B;display:flex;align-items:center;justify-content:center;color:var(--g2)}
+.go.pressed{transform:scale(.97)}
+@keyframes gob{0%,100%{box-shadow:0 10px 26px rgba(126,211,33,.3)}50%{box-shadow:0 12px 32px rgba(126,211,33,.48)}}
+.kacard{margin:12px 16px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.kacard .bot{flex:none;width:30px;height:30px;border-radius:10px;background:#3C3C50;color:#D7DBE6;display:flex;align-items:center;justify-content:center}
+.kab{flex:1}
+.kab b{font-size:12.5px;color:#222327}
+.kab p{font-size:12px;color:#5C5F66;line-height:1.65;margin-top:3px}
+.chips{display:flex;gap:8px;margin-top:9px}
+.chip{font-size:11px;font-weight:700;color:#3E7D12;border:1px solid rgba(126,211,33,.42);border-radius:999px;padding:4px 11px;background:rgba(126,211,33,.08)}
+.filters{display:flex;gap:8px;padding:14px 16px 0;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.cap{flex:none;font-size:12px;font-weight:700;color:#5C5F66;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px}
+.cap.on{background:rgba(126,211,33,.14);border-color:rgba(126,211,33,.55);color:#3E7D12}
+.sec{display:flex;align-items:baseline;justify-content:space-between;padding:18px 18px 10px}
+.sec h2{font-size:16px;font-weight:800;color:#1C1D21}
+.sec .more{font-size:11px;color:var(--sub)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.ccard{background:#fff;border-radius:16px;overflow:hidden}
+.cover{position:relative;height:104px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.cv1{background:linear-gradient(150deg,#2E4A22,#141B10)}
+.cv2{background:linear-gradient(150deg,#1F3A3F,#0E1618)}
+.cv3{background:linear-gradient(150deg,#26303E,#10141B)}
+.cv4{background:linear-gradient(150deg,#3A4028,#171A10)}
+.cv5{background:linear-gradient(150deg,#20342B,#0F1712)}
+.cv6{background:linear-gradient(150deg,#2C3A2E,#121711)}
+.sil{position:relative;width:74px;height:72px}
+.sil::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:rgba(8,10,6,.6)}
+.sil::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:58px;height:42px;border-radius:28px 28px 6px 6px;background:rgba(8,10,6,.6)}
+.pbtn{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:rgba(126,211,33,.92);display:flex;align-items:center;justify-content:center;color:#10160B}
+.pbtn .ic{width:12px;height:12px}
+.ftag{position:absolute;left:8px;top:8px;font-size:10px;font-weight:800;color:#10160B;background:rgba(155,225,93,.92);border-radius:6px;padding:3px 8px}
+.cbody{padding:10px 12px 12px}
+.cbody h3{font-size:13px;font-weight:800;color:#222327;line-height:1.35}
+.coach{font-size:10.5px;color:var(--sub);margin-top:2px}
+.meta{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:10.5px;color:#5C5F66;flex-wrap:wrap}
+.meta .ic{width:11px;height:11px}
+.meta span{display:inline-flex;align-items:center;gap:3px}
+.lvl{font-weight:800;color:#3E7D12}
+.freebar{margin:16px 16px 12px;display:flex;align-items:center;justify-content:space-between;background:#101013;border-radius:16px;padding:12px 14px}
+.freebar b{font-size:14px;color:#EAF9DC}
+.freebar b em{font-style:normal;color:var(--g2);font-weight:700;margin-left:6px;font-size:12px}
+.freebar span{font-size:11px;color:rgba(234,249,220,.5)}
+.dwrap{margin-top:26px;background:var(--dg);border-radius:30px;padding:20px 16px 4px;color:#EDEFF2;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:0 2px}
+.dhead h2{font-size:17px;font-weight:800;color:#fff}
+.dhead span{font-size:11px;color:rgba(237,239,241,.42)}
+.dtabs{display:flex;gap:6px;background:#1D1D22;border-radius:12px;padding:4px;margin:14px 0 14px}
+.dtab{flex:1;text-align:center;font-size:12px;font-weight:700;color:rgba(237,239,241,.5);padding:8px 0;border-radius:9px}
+.dtab.on{background:#26262C;color:var(--g2)}
+.dash{display:flex;gap:14px;align-items:center;background:var(--dc);border-radius:18px;padding:16px}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{transform:rotate(-90deg);display:block}
+.rbase{fill:none;stroke:#2A2A31;stroke-width:9}
+.rval{fill:none;stroke:var(--g);stroke-width:9;stroke-linecap:round;stroke-dasharray:310 327}
+.js .rval{stroke-dashoffset:310;transition:stroke-dashoffset .9s ease .15s}
+.js .in .rval{stroke-dashoffset:0}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rc b{font-size:30px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.rc span{font-size:9.5px;color:rgba(237,239,241,.45);margin-top:2px}
+.dstats{flex:1;display:flex;flex-direction:column;gap:9px}
+.dstat{display:flex;justify-content:space-between;align-items:baseline}
+.dstat .k{font-size:11px;color:rgba(237,239,241,.45)}
+.dstat .v{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.dstat .v i{font-style:normal;font-size:10px;font-weight:500;color:rgba(237,239,241,.45);margin-left:3px}
+.dstat .v.g{color:var(--g2)}
+.track{margin-top:12px;background:var(--dc);border-radius:18px;padding:14px 14px 10px}
+.th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.th b{font-size:13px;font-weight:800;color:#fff}
+.th span{font-size:10.5px;color:rgba(237,239,241,.42)}
+.route{width:100%;display:block}
+.rtb{fill:none;stroke:rgba(155,225,93,.16);stroke-width:5;stroke-linecap:round}
+.rtm{fill:none;stroke:var(--g2);stroke-width:2;stroke-linecap:round}
+.panel{background:var(--dc);border-radius:18px;padding:15px 14px;margin-top:12px}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ph b{font-size:13px;font-weight:800;color:#fff}
+.yoy{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--g2);background:rgba(126,211,33,.12);border-radius:8px;padding:4px 9px}
+.yoy .up{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:6px solid var(--g2)}
+.radar{display:flex;justify-content:center}
+.radar text{fill:rgba(237,239,241,.55);font-size:10px;font-family:inherit}
+.radar .rv{fill:var(--g2);font-size:8.5px;font-weight:700}
+.rgrid{fill:none;stroke:#26262C}
+.rcur{fill:rgba(126,211,33,.2);stroke:var(--g2);stroke-width:1.6}
+.js .rcur{opacity:0;transition:opacity .6s ease .35s}
+.js .in .rcur{opacity:1}
+.rprev{fill:rgba(155,225,93,.08);stroke:rgba(155,225,93,.35);stroke-width:1;stroke-dasharray:3 3}
+.legend{display:flex;gap:16px;justify-content:center;margin-top:4px;font-size:10.5px;color:rgba(237,239,241,.5)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;background:rgba(126,211,33,.85);vertical-align:-1px}
+.legend .l2 i{background:rgba(155,225,93,.25)}
+.trend{display:flex;gap:7px;align-items:flex-end;margin-top:8px}
+.tcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:132px}
+.tcol b{font-size:9.5px;font-weight:700;color:rgba(237,239,241,.5)}
+.tcol b.tg{color:var(--g2);font-weight:800}
+.bar{width:22px;border-radius:6px;background:#26262C}
+.bar.g{background:linear-gradient(180deg,var(--g2),var(--g))}
+.js .grow{transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.js .in .grow{transform:scaleY(1)}
+.td{font-size:9.5px;color:rgba(237,239,241,.4)}
+.tfoot{margin-top:10px;font-size:10.5px;color:rgba(237,239,241,.42);text-align:center}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:0 16px}
+.wcell{background:#fff;border-radius:12px;padding:8px 3px 7px;text-align:center}
+.wcell .wd{display:block;font-size:9px;color:var(--sub)}
+.wcell .dn{display:block;font-size:13px;font-weight:800;color:#222327;margin:3px 0 5px}
+.wplan{border-top:1px dashed var(--line);padding-top:4px;font-size:8.5px;line-height:1.45;color:#5C5F66}
+.wplan b{display:block;font-size:9px;color:#3E7D12;font-weight:800}
+.wcell.today{background:rgba(126,211,33,.12);box-shadow:inset 0 0 0 1px rgba(126,211,33,.45)}
+.wcell.rest .wplan b{color:var(--sub)}
+.dd{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--g);margin-top:2px}
+.medstrip{display:flex;gap:8px;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none}
+.medstrip::-webkit-scrollbar{display:none}
+.medc{flex:none;display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:9px 12px}
+.medc svg{width:16px;height:16px;color:#D9A93F}
+.medc b{font-size:12px;font-weight:800;color:#222327;display:block}
+.medc span{font-size:10px;color:var(--sub)}
+.feed{padding:0 16px}
+.post{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.prow{display:flex;gap:10px;align-items:center}
+.ava{width:36px;height:36px;border-radius:50%;background:#E3E5E9;color:#5C5F66;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.pinfo{flex:1}
+.pinfo b{font-size:13px;font-weight:800;color:#222327}
+.pinfo span{display:block;font-size:10.5px;color:var(--sub);margin-top:1px}
+.mchip{display:inline-flex;align-items:center;gap:4px;background:rgba(232,193,90,.16);color:#8A6A1F;font-size:10px;font-weight:800;border-radius:8px;padding:3px 8px}
+.mchip svg{width:11px;height:11px}
+.pbody{margin:8px 0 0;font-size:12px;color:#5C5F66;line-height:1.65}
+.pstats{display:flex;gap:12px;margin-top:8px;font-size:10.5px;color:var(--sub)}
+.endnote{text-align:center;font-size:11px;color:var(--sub);padding:14px 0 20px}
+.nav{position:sticky;bottom:0;z-index:30;display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:8px 8px 14px}
+.tabx{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:var(--sub);font-weight:700}
+.tabx .ic{width:20px;height:20px}
+.tabx.on{color:#222327}
+.tabx.on .ic{color:#3E7D12}
+.js .fade{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.js .in .fade{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="i-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 9v6M9 6v12M15 6v12M19 9v6M9 12h6"/></g></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 9.5h7M8.5 13h4.5"/></g></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 12.5h4l2.2-5.5 4 10 2.3-4.5H21"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v3.5M15.5 3.5v3.5"/></g></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9.5" cy="8.5" r="3"/><path d="M4 19c.6-3 2.6-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M17.5 14.6c2.2.4 3.4 1.8 3.9 4"/></g></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.6 3.5-5.2 7-5.2s6.2 1.6 7 5.2"/></g></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M9 7.2v9.6c0 .8.9 1.3 1.6.9l7.2-4.8c.6-.4.6-1.4 0-1.8L10.6 6.3c-.7-.4-1.6.1-1.6.9z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.5c.7 2.6 3.7 4.1 3.7 7.6a3.7 3.7 0 1 1-7.4 0c0-1.4.5-2.6 1.4-3.8.3 1 .9 1.8 1.9 2.3-.4-2.2-.2-4.2.4-6.1z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><path d="M12 8v4.2l2.8 1.8"/></g></symbol>
+<symbol id="i-lvl" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" d="M5 19v-3.5M10 19v-7M15 19V6M20 19v-5"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="8" width="14" height="10.5" rx="4"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1" fill="currentColor" stroke="none"/></g><circle cx="9.5" cy="13" r="1.2" fill="currentColor"/><circle cx="14.5" cy="13" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9" r="4.6"/><path d="M9.4 12.6 8 20.5l4-2.2 4 2.2-1.4-7.9"/></g></symbol>
+</defs></svg>
+<div class="stage">
+<div class="phone">
+<div class="screen"><div class="scroller" id="scr">
+<header class="head">
+ <div class="status"><span>9:41</span><span class="sright"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
+ <div class="headrow">
+  <div class="brand"><span class="brandmark"><svg class="ic"><use href="#i-flame"/></svg></span><div><h1>燃迹 BurnTrace</h1><div class="hello">周四 11.06 · 自律给我自由</div></div></div>
+  <button class="ka" aria-label="AI 助手卡卡"><span class="kav"><svg class="ic"><use href="#i-bot"/></svg></span>卡卡</button>
+ </div>
+</header>
+<section class="entries">
+ <button class="entry"><span class="eic"><svg class="ic"><use href="#i-run"/></svg></span><span><b>课程</b><span class="es">已更新 128 节</span></span></button>
+ <button class="entry"><span class="eic"><svg class="ic"><use href="#i-plan"/></svg></span><span><b>计划</b><span class="es">本周 5 练 · 已完成 3</span></span></button>
+</section>
+<button class="go" id="go"><span><span class="gt">一键 GO</span><span class="gs">今日推荐 · 燃脂跳绳入门 D2 · 20 分钟</span></span><span class="play"><svg class="ic"><use href="#i-play"/></svg></span></button>
+<div class="kacard">
+ <span class="bot"><svg class="ic"><use href="#i-bot"/></svg></span>
+ <div class="kab"><b>卡卡 · 昨夜深睡 6 时 42 分</b><p>恢复良好，状态在线。今天完成 1 节课就能跟上本周节奏，轻装上阵就好。</p><div class="chips"><span class="chip">跟练 20 分钟</span><span class="chip">换个轻量的</span></div></div>
+</div>
+<div class="filters">
+ <button class="cap on">难度</button><button class="cap">部位</button><button class="cap">时长</button>
+</div>
+<div class="sec"><h2>真人教练课</h2><span class="more">全部 128 节</span></div>
+<div class="cgrid" data-in>
+<div class="ccard fade"><div class="cover cv1"><span class="ftag">免费</span><span class="pbtn"><svg class="ic"><use href="#i-play"/></svg></span><div class="sil"></div></div><div class="cbody"><h3>燃脂跳绳入门</h3><div class="coach">教练 林一 · 跳绳燃脂</div><div class="meta"><span class="lvl"><svg class="ic"><use href="#i-lvl"/></svg>D2 初学</span><span><svg class="ic"><use href="#i-clock"/></svg>20 分钟</span><span><svg class="ic"><use href="#i-flame"/></svg>186 千卡</span></div></div></div>
+<div class="ccard fade" style="transition-delay:.06s"><div class="cover cv2"><span class="pbtn"><svg class="ic"><use href="#i-play"/></svg></span><div class="sil"></div></div><div class="cbody"><h3>夜跑节奏 5 km</h3><div class="coach">教练 陈野 · 路跑进阶</div><div class="meta"><span class="lvl"><svg class="ic"><use href="#i-lvl"/></svg>D3 进阶</span><span><svg class="ic"><use href="#i-clock"/></svg>26 分钟</span><span><svg class="ic"><use href="#i-flame"/></svg>412 千卡</span></div></div></div>
+<div class="ccard fade" style="transition-delay:.12s"><div class="cover cv3"><span class="pbtn"><svg class="ic"><use href="#i-play"/></svg></span><div class="sil"></div></div><div class="cbody"><h3>上肢力量塑造</h3><div class="coach">教练 铁成 · 力量塑形</div><div class="meta"><span class="lvl"><svg class="ic"><use href="#i-lvl"/></svg>D3 进阶</span><span><svg class="ic"><use href="#i-clock"/></svg>35 分钟</span><span><svg class="ic"><use href="#i-flame"/></svg>328 千卡</span></div></div></div>
+<div class="ccard fade" style="transition-delay:.18s"><div class="cover cv4"><span class="pbtn"><svg class="ic"><use href="#i-play"/></svg></span><div class="sil"></div></div><div class="cbody"><h3>HIIT 燃脂进阶</h3><div class="coach">教练 洛卡 · 高强间歇</div><div class="meta"><span class="lvl"><svg class="ic"><use href="#i-lvl"/></svg>D3 进阶</span><span><svg class="ic"><use href="#i-clock"/></svg>24 分钟</span><span><svg class="ic"><use href="#i-flame"/></svg>355 千卡</span></div></div></div>
+</div>
+<div class="freebar"><b>免费课<em>本周上新 12 节</em></b><span>零门槛开练</span></div>
+<div class="cgrid" data-in>
+<div class="ccard fade"><div class="cover cv5"><span class="ftag">免费</span><span class="pbtn"><svg class="ic"><use href="#i-play"/></svg></span><div class="sil"></div></div><div class="cbody"><h3>核心唤醒</h3><div class="coach">教练 苏离 · 核心激活</div><div class="meta"><span class="lvl"><svg class="ic"><use href="#i-lvl"/></svg>D2 初学</span><span><svg class="ic"><use href="#i-clock"/></svg>15 分钟</span><span><svg class="ic"><use href="#i-flame"/></svg>96 千卡</span></div></div></div>
+<div class="ccard fade" style="transition-delay:.06s"><div class="cover cv6"><span class="ftag">免费</span><span class="pbtn"><svg class="ic"><use href="#i-play"/></svg></span><div class="sil"></div></div><div class="cbody"><h3>睡前拉伸放松</h3><div class="coach">教练 温宁 · 恢复拉伸</div><div class="meta"><span class="lvl"><svg class="ic"><use href="#i-lvl"/></svg>D2 初学</span><span><svg class="ic"><use href="#i-clock"/></svg>12 分钟</span><span><svg class="ic"><use href="#i-flame"/></svg>61 千卡</span></div></div></div>
+</div>
+<section class="dwrap" id="dwrap" data-in>
+ <div class="dhead"><h2>我的数据</h2><span>本周 · 11.03 – 11.09</span></div>
+ <div class="dtabs"><button class="dtab on">健康状态</button><button class="dtab">雷达周报</button><button class="dtab">7 日趋势</button></div>
+ <div class="dash">
+  <div class="ring"><svg viewBox="0 0 118 118" width="118" height="118"><circle class="rbase" cx="59" cy="59" r="52"/><circle class="rval" cx="59" cy="59" r="52"/></svg><div class="rc"><b id="kcal">569</b><span>/600 目标千卡</span></div></div>
+  <div class="dstats">
+   <div class="dstat"><span class="k">今日时长</span><span class="v">49<i>分钟</i></span></div>
+   <div class="dstat"><span class="k">里程</span><span class="v g"><span id="km">5.2</span><i>km</i></span></div>
+   <div class="dstat"><span class="k">配速</span><span class="v">4'56''<i>/km</i></span></div>
+   <div class="dstat"><span class="k">心率均值</span><span class="v">132<i>bpm</i></span></div>
+  </div>
+ </div>
+ <div class="track">
+  <div class="th"><b>夜跑轨迹 · 21:40</b><span>步频 168 · 爬升 42 m</span></div>
+  <svg class="route" viewBox="0 0 320 84"><path class="rtb" d="M14 64 C 44 22 76 74 112 52 C 142 33 150 14 186 26 C 220 37 224 62 252 50 C 278 39 290 26 304 18"/><path class="rtm" d="M14 64 C 44 22 76 74 112 52 C 142 33 150 14 186 26 C 220 37 224 62 252 50 C 278 39 290 26 304 18"/><circle cx="14" cy="64" r="3.5" fill="#FFFFFF"/><circle cx="304" cy="18" r="3.5" fill="#9BE15D"/></svg>
+ </div>
+ <div class="panel">
+  <div class="ph"><b>五维雷达 · 周报</b><span class="yoy"><i class="up"></i>综合 +6.9%</span></div>
+  <div class="radar"><svg viewBox="0 0 180 172" width="210" height="200">
+   <polygon class="rgrid" points="90,28 148.9,70.8 126.5,140.2 53.5,140.2 31.1,70.8"/>
+   <polygon class="rgrid" points="90,43.5 134.2,75.6 117.3,127.6 62.7,127.6 45.8,75.6"/>
+   <polygon class="rgrid" points="90,59 119.5,80.4 108.2,115.1 71.8,115.1 60.5,80.4"/>
+   <polygon class="rgrid" points="90,74.5 104.7,85.2 99.1,102.5 80.9,102.5 75.3,85.2"/>
+   <path class="rgrid" d="M90 90V28M90 90l58.9-19.2M90 90l36.5 50.2M90 90l-36.5 50.2M90 90l-58.9-19.2"/>
+   <polygon class="rprev" points="90,45.4 130.2,77 117,127.1 70,117.6 54,74.8"/>
+   <polygon class="rcur" points="90,41.6 132.4,76.2 119.5,130.6 68.8,119.1 52.2,67.7"/>
+   <text x="90" y="18" text-anchor="middle">耐力</text>
+   <text x="152" y="68" text-anchor="start">速度</text>
+   <text x="128" y="154" text-anchor="middle">恢复</text>
+   <text x="52" y="154" text-anchor="middle">柔韧</text>
+   <text x="28" y="68" text-anchor="end">力量</text>
+   <text class="rv" x="90" y="37" text-anchor="middle">78</text>
+   <text class="rv" x="137" y="73" text-anchor="middle">72</text>
+   <text class="rv" x="124" y="140" text-anchor="middle">81</text>
+   <text class="rv" x="63" y="113" text-anchor="middle">58</text>
+   <text class="rv" x="47" y="62" text-anchor="middle">64</text>
+  </svg></div>
+  <div class="legend"><span><i></i>本周</span><span class="l2"><i></i>上周</span></div>
+ </div>
+ <div class="panel">
+  <div class="ph"><b>近 7 日趋势</b><span class="yoy"><i class="up"></i>周均 +19.2%</span></div>
+  <div class="trend">
+   <div class="tcol"><b>430</b><span class="bar grow" style="height:65px;transition-delay:.04s"></span><span class="td">10.31</span></div>
+   <div class="tcol"><b>520</b><span class="bar grow" style="height:78px;transition-delay:.1s"></span><span class="td">11.01</span></div>
+   <div class="tcol"><b>380</b><span class="bar grow" style="height:57px;transition-delay:.16s"></span><span class="td">11.02</span></div>
+   <div class="tcol"><b>640</b><span class="bar grow" style="height:96px;transition-delay:.22s"></span><span class="td">11.03</span></div>
+   <div class="tcol"><b>470</b><span class="bar grow" style="height:70px;transition-delay:.28s"></span><span class="td">11.04</span></div>
+   <div class="tcol"><b>560</b><span class="bar grow" style="height:84px;transition-delay:.34s"></span><span class="td">昨日</span></div>
+   <div class="tcol"><b class="tg">569</b><span class="bar g grow" style="height:85px;transition-delay:.4s"></span><span class="td">今日</span></div>
+  </div>
+  <div class="tfoot">周均 510 千卡 · 较上周 +82</div>
+ </div>
+</section>
+<div class="sec"><h2>本周日程</h2><span class="more">按计划走，不追不赶</span></div>
+<div class="week">
+<div class="wcell"><span class="wd">周一</span><span class="dn">03</span><span class="wplan"><b>D2·20′</b>≈186 千卡<i class="dd"></i></span></div>
+<div class="wcell"><span class="wd">周二</span><span class="dn">04</span><span class="wplan"><b>D3·26′</b>≈412 千卡<i class="dd"></i></span></div>
+<div class="wcell rest"><span class="wd">周三</span><span class="dn">05</span><span class="wplan"><b>休息</b>恢复日</span></div>
+<div class="wcell today"><span class="wd">周四</span><span class="dn">06</span><span class="wplan"><b>D2·15′</b>≈96 千卡<i class="dd"></i></span></div>
+<div class="wcell"><span class="wd">周五</span><span class="dn">07</span><span class="wplan"><b>D3·24′</b>≈355 千卡</span></div>
+<div class="wcell"><span class="wd">周六</span><span class="dn">08</span><span class="wplan"><b>D3·45′</b>≈520 千卡</span></div>
+<div class="wcell rest"><span class="wd">周日</span><span class="dn">09</span><span class="wplan"><b>休息</b>恢复日</span></div>
+</div>
+<div class="sec"><h2>社区 · 完成训练</h2><span class="more">今日 2.4 万条打卡</span></div>
+<div class="medstrip">
+ <div class="medc"><svg><use href="#i-medal"/></svg><span><b>首周全勤</b><span>已达成 · 10 月</span></span></div>
+ <div class="medc"><svg><use href="#i-medal"/></svg><span><b>连续 12 天</b><span>进行中 · 还差 2 天升级</span></span></div>
+ <div class="medc"><svg><use href="#i-medal"/></svg><span><b>百公里俱乐部</b><span>累计 103.6 km</span></span></div>
+</div>
+<div class="feed">
+ <div class="post"><div class="prow"><span class="ava">岚</span><div class="pinfo"><b>阿岚</b><span>21:12 · 完成「燃脂跳绳入门 D2」</span></div><span class="mchip"><svg><use href="#i-medal"/></svg>连续 12 天</span></div><p class="pbody">20 分钟 · 186 千卡 · 跟完不喘，明天见。</p><div class="pstats"><span>236 人点赞</span><span>18 条评论</span></div></div>
+ <div class="post"><div class="prow"><span class="ava">野</span><div class="pinfo"><b>陈野</b><span>20:35 · 完成「夜跑节奏 5 km D3」</span></div></div><p class="pbody">26 分钟 · 5.2 km · 配速 4'56'' · 心率平稳，夜风正好。</p><div class="pstats"><span>189 人点赞</span><span>32 条评论</span></div></div>
+ <div class="post"><div class="prow"><span class="ava">苏</span><div class="pinfo"><b>苏离</b><span>18:02 · 完成「核心唤醒 D2」</span></div></div><p class="pbody">今天只练了 15 分钟 · 96 千卡，记下了就是前进。</p><div class="pstats"><span>97 人点赞</span><span>6 条评论</span></div></div>
+</div>
+<div class="endnote">不催不卷，练到就好 —— 燃迹，自律给我自由。</div>
+<nav class="nav">
+ <button class="tabx on"><svg class="ic"><use href="#i-run"/></svg>课程</button>
+ <button class="tabx"><svg class="ic"><use href="#i-pulse"/></svg>运动</button>
+ <button class="tabx"><svg class="ic"><use href="#i-cal"/></svg>日程</button>
+ <button class="tabx"><svg class="ic"><use href="#i-users"/></svg>社区</button>
+ <button class="tabx"><svg class="ic"><use href="#i-user"/></svg>我的</button>
+</nav>
+</div></div>
+</div>
+<div class="stagecap">燃迹 BURNTRACE · 克制派运动科技 · 深浅双轨演示</div>
+</div>
+<script>
+"use strict";
+document.documentElement.classList.add("js");
+function roll(el,to,dec,dur){var t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/dur,1);p=1-Math.pow(1-p,3);el.textContent=(to*p).toFixed(dec);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");if(e.target.id==="dwrap"){roll(document.getElementById("kcal"),569,0,900);roll(document.getElementById("km"),5.2,1,900)}io.unobserve(e.target)}})},{threshold:.2});
+document.querySelectorAll("[data-in]").forEach(function(n){io.observe(n)});
+function solo(group,cls){document.querySelectorAll(group).forEach(function(x){x.addEventListener("click",function(){document.querySelectorAll(group).forEach(function(y){y.classList.remove(cls)});this.classList.add(cls)})})}
+solo(".cap","on");solo(".tabx","on");solo(".dtab","on");
+var go=document.getElementById("go");
+go.addEventListener("click",function(){go.classList.add("pressed");setTimeout(function(){go.classList.remove("pressed")},320)});
+</script>
+</body>
+</html>
