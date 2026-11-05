@@ -38,6 +38,7 @@ def main():
             print(f'  [提示] {slug} 缺域文件: {",".join(missing)}（该域渲染为空）')
             warns += 1
         styles.append(s)
+    styles.sort(key=lambda s: -(s.get('heat') if isinstance(s.get('heat'), (int, float)) else 0))
     manifest = []
     for s in styles:
         light = {k: s.get(k) for k in LIGHT if k in s}
