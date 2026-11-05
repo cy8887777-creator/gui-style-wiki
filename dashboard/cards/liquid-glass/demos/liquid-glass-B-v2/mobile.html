@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E7490">
+<title>澄镜 OS ClairOS · 液态玻璃控制中心（移动端）</title>
+<!--
+  澄镜 OS ClairOS · 液态玻璃 Liquid Glass · 移动端满屏演示
+  分段：①底景渐变＋漂移光斑（固定层） ②玻璃状态胶囊 ③玻璃控制中心 2×2 ④玻璃媒体播放卡 ⑤玻璃透过式音量滑块 ⑥降级说明
+  玻璃配方：双层 backdrop-filter（面板 blur5 / 边缘 10px 折射环 blur18）＋ RGB 色散细边 ＋ 顶缘高光弧 ＋ feDisplacementMap 位移涟边
+  降级：reduced-motion 停漂移与形变；低内存/低核/无 backdrop-filter → .lg-fb 单层普通模糊＋提高不透明度
+-->
+<style>
+/* ============ 令牌：色板与曲线 ============ */
+:root{
+  --sea:#0E7490; --rose:#F472B6; --abyss:#062B33; --glow:#67E8F9; --ink:#0F172A;
+  --arc:rgba(255,255,255,.55);
+  --glass:rgba(255,255,255,.08);
+  --gel:cubic-bezier(.34,1.56,.64,1);
+  --snap:cubic-bezier(.32,0,.2,1);
+  --r-xl:30px; --r-lg:28px; --r-md:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{height:100%}
+body{
+  min-height:100dvh; color:#fff; background:var(--abyss);
+  font-family:system-ui,"PingFang SC","HarmonyOS Sans SC","MiSans","Source Han Sans SC","Microsoft YaHei",sans-serif;
+  font-size:14px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;user-select:none;-webkit-user-select:none}
+svg{display:block}
+::selection{background:rgba(103,232,249,.45)}
+.lg-disp{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* ============ ① 底景：深海青→霞粉 渐变 ＋ 漂移光斑（固定层） ============ */
+.lg-scene{
+  position:fixed; inset:0; z-index:0; overflow:hidden;
+  background:
+    radial-gradient(95% 55% at 16% -8%, rgba(103,232,249,.5), transparent 60%),
+    radial-gradient(115% 65% at 92% 106%, rgba(244,114,182,.78), transparent 62%),
+    linear-gradient(167deg, #0E7490 0%, #0E7490 30%, #062B33 64%, #F472B6 100%);
+  transition:filter .45s var(--snap);
+}
+body.night .lg-scene{filter:brightness(.72) saturate(1.06)}
+.lg-aurora{position:absolute;border-radius:50%;filter:blur(54px);opacity:.55;pointer-events:none;will-change:transform}
+.lg-aurora.a1{width:300px;height:300px;left:-80px;top:11%;background:radial-gradient(circle,#67E8F9,transparent 64%)}
+.lg-aurora.a2{width:340px;height:340px;right:-120px;top:37%;background:radial-gradient(circle,#F472B6,transparent 62%);opacity:.5}
+.lg-aurora.a3{width:260px;height:260px;left:22%;bottom:-90px;background:radial-gradient(circle,rgba(255,255,255,.85),#67E8F9 46%,transparent 70%);opacity:.38}
+.lg-drift{animation:drift 26s ease-in-out infinite alternate}
+.lg-aurora.a2.lg-drift{animation-duration:34s;animation-direction:alternate-reverse}
+.lg-aurora.a3.lg-drift{animation-duration:21s}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(34px,-28px,0) scale(1.14)}
+  100%{transform:translate3d(-20px,22px,0) scale(.94)}
+}
+
+/* ============ 满幅竖排容器（原生满屏，不写死宽度） ============ */
+.wrap{
+  position:relative; z-index:1; width:100%; max-width:520px; margin:0 auto;
+  min-height:100dvh; display:flex; flex-direction:column; gap:13px;
+  padding:calc(12px + env(safe-area-inset-top)) 15px calc(16px + env(safe-area-inset-bottom));
+}
+
+/* ============ 玻璃核心：双层 backdrop-filter ＋ 折射环 ＋ RGB 色散细边 ＋ 顶缘高光弧 ============ */
+.lg-capsule,.lg-pillgrid,.lg-media,.lg-slider{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),var(--glass) 45%,rgba(255,255,255,.10));
+  border-radius:var(--r-lg);
+  backdrop-filter:blur(5px) saturate(1.65) brightness(1.1);
+  -webkit-backdrop-filter:blur(5px) saturate(1.65) brightness(1.1);
+  box-shadow:0 18px 44px rgba(6,43,51,.38),inset 0 1px 0 rgba(255,255,255,.25);
+}
+/* 透镜形变边：仅边缘 10px 环做重度折射（多层 backdrop-filter），中心保持通透 */
+.lg-capsule::before,.lg-pillgrid::before,.lg-media::before,.lg-slider::before{
+  content:""; position:absolute; inset:0; z-index:0; border-radius:inherit; padding:10px;
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(18px) saturate(1.75) brightness(1.06);
+  -webkit-backdrop-filter:blur(18px) saturate(1.75) brightness(1.06);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  pointer-events:none;
+}
+/* RGB 色散细边：青—白—粉 渐变细环，feDisplacementMap 轻微扰动，非静态磨砂框 */
+.lg-capsule::after,.lg-pillgrid::after,.lg-media::after,.lg-slider::after{
+  content:""; position:absolute; inset:0; z-index:3; border-radius:inherit; padding:1.4px;
+  background:linear-gradient(118deg,rgba(103,232,249,.8),rgba(255,255,255,.45) 26%,rgba(255,255,255,.12) 48%,rgba(244,114,182,.65) 78%,rgba(103,232,249,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  mix-blend-mode:screen;
+  filter:url(#lgDisp);
+  pointer-events:none;
+}
+.lg-capsule>*,.lg-pillgrid>*,.lg-media>*,.lg-slider>*{position:relative;z-index:1}
+/* 顶缘高光弧：全玻璃最亮处，弧形贴顶 */
+.lg-hilite{
+  position:absolute; top:0; left:7%; right:7%; height:42%; z-index:2; pointer-events:none;
+  background:radial-gradient(115% 100% at 50% -14%,var(--arc),rgba(255,255,255,.16) 46%,transparent 74%);
+}
+
+/* ============ ② 玻璃状态胶囊 ============ */
+.lg-capsule{border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:9px 16px 9px 20px}
+.lg-capsule .tm{font-size:16.5px;font-weight:700}
+.lg-capsule .rt{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:rgba(255,255,255,.92)}
+.lg-capsule .rt svg{width:25px;height:13px}
+
+/* ============ 品牌区：正文压在底景上，不压玻璃 ============ */
+.brand{padding:12px 6px 0;text-shadow:0 1px 12px rgba(6,43,51,.45)}
+.brand .k{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.34em;color:rgba(255,255,255,.85)}
+.brand .k svg{width:17px;height:17px;color:rgba(255,255,255,.9)}
+.brand h1{font-size:21.5px;font-weight:800;letter-spacing:.02em;line-height:1.25;margin:5px 0 4px}
+.brand .s{font-size:12.5px;color:rgba(255,255,255,.82)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 4px 0}
+.chips i{
+  font-style:normal; font-size:11px; padding:5px 11px; border-radius:999px;
+  color:rgba(255,255,255,.9);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.2);
+  text-shadow:0 1px 4px rgba(6,43,51,.4);
+}
+
+/* ============ 分区小标 ============ */
+.cap-row{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}
+.cap-row b{font-size:13px;font-weight:800;letter-spacing:.05em}
+.cap-row .q{
+  font-size:10.5px; padding:3px 9px; border-radius:999px;
+  background:rgba(103,232,249,.16); color:rgba(255,255,255,.92);
+  box-shadow:inset 0 0 0 1px rgba(103,232,249,.38);
+}
+
+/* ============ ③ 玻璃控制中心 2×2 胶囊组 ============ */
+.lg-pillgrid{border-radius:var(--r-xl);padding:14px}
+.lg-pillgrid .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{
+  display:flex; flex-direction:column; align-items:flex-start; gap:7px;
+  min-height:68px; padding:12px 14px 11px; border-radius:var(--r-md);
+  background:rgba(255,255,255,.10); text-align:left;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(6,43,51,.12);
+}
+.pill svg{width:22px;height:22px;transition:filter .25s var(--snap)}
+.pill .pl{font-size:13px;font-weight:700;letter-spacing:.02em}
+.pill em{font-style:normal;font-size:11.5px;color:rgba(255,255,255,.75)}
+.pill.on{
+  background:linear-gradient(158deg,rgba(103,232,249,.3),rgba(103,232,249,.1) 55%,rgba(103,232,249,.16));
+  box-shadow:inset 0 0 0 1px rgba(103,232,249,.4),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.pill.on em{color:rgba(255,255,255,.92)}
+.pill.on svg{filter:drop-shadow(0 0 7px rgba(103,232,249,.7))}
+
+/* ============ ④ 玻璃媒体播放卡：有机圆角随内容自适应 ============ */
+.lg-media{border-radius:32px 40px 32px 42px / 40px 32px 44px 32px;padding:15px 16px 16px}
+.now{display:flex;align-items:center;gap:12px}
+.lg-cover{
+  position:relative; flex:0 0 54px; width:54px; height:54px; overflow:hidden;
+  border-radius:18px 15px 18px 15px;
+  background:
+    radial-gradient(130% 130% at 18% 12%,rgba(255,255,255,.5),transparent 42%),
+    linear-gradient(142deg,#67E8F9 0%,#0E7490 48%,#F472B6 100%);
+  box-shadow:0 8px 18px rgba(6,43,51,.35),inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.lg-cover::after{
+  content:""; position:absolute; inset:0; margin:auto; width:22px; height:22px; border-radius:50%;
+  background:radial-gradient(circle,#062B33 0 36%,rgba(255,255,255,.4) 42% 50%,transparent 52%);
+}
+.lg-cover::before{
+  content:""; position:absolute; top:-40%; left:-60%; width:60%; height:180%; transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  animation:sheen 7s ease-in-out 1.2s infinite;
+}
+@keyframes sheen{0%,72%{left:-60%}92%,100%{left:120%}}
+.meta{flex:1;min-width:0}
+.meta strong{display:block;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span{display:block;font-size:11.5px;color:rgba(255,255,255,.78);margin-top:2px}
+.eq{display:flex;align-items:flex-end;gap:2.5px;height:16px;flex:0 0 auto}
+.eq i{width:3px;height:34%;border-radius:2px;transform-origin:bottom;background:linear-gradient(180deg,#67E8F9,#F472B6)}
+.eq i:nth-child(2){height:72%}
+.eq i:nth-child(3){height:52%}
+.playing .eq i{animation:eqj .85s ease-in-out infinite alternate}
+.playing .eq i:nth-child(2){animation-delay:.14s}
+.playing .eq i:nth-child(3){animation-delay:.28s}
+@keyframes eqj{from{transform:scaleY(.4)}to{transform:scaleY(1.3)}}
+.prog{margin:13px 2px 0}
+.bar{position:relative;height:5px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;box-shadow:inset 0 1px 1px rgba(6,43,51,.28)}
+.bar i{position:relative;display:block;height:100%;width:46%;border-radius:inherit;background:linear-gradient(90deg,rgba(103,232,249,.9),#F472B6)}
+.bar i::after{
+  content:""; position:absolute; right:0; top:-2px; width:2px; height:calc(100% + 4px);
+  background:rgba(255,255,255,.75); border-radius:2px; box-shadow:0 0 6px rgba(255,255,255,.6);
+}
+.t{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:rgba(255,255,255,.75)}
+.ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:12px}
+.ctl button{
+  display:grid; place-items:center; width:48px; height:48px; border-radius:999px;
+  background:rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(6,43,51,.14);
+}
+.ctl svg{width:22px;height:22px}
+.ctl .main{
+  position:relative; width:58px; height:58px;
+  background:rgba(255,255,255,.9); color:var(--ink);
+  box-shadow:0 10px 22px rgba(6,43,51,.32),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.main::after{content:"";position:absolute;inset:-6px;border-radius:999px;box-shadow:0 0 0 0 rgba(103,232,249,.35);pointer-events:none}
+.main.playing::after{animation:halo 2.2s ease-out infinite}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(103,232,249,.4)}70%,100%{box-shadow:0 0 0 16px rgba(103,232,249,0)}}
+.main .ic-pause{display:none}
+.main.playing .ic-play{display:none}
+.main.playing .ic-pause{display:block}
+
+/* ============ ⑤ 玻璃透过式音量滑块：值与拇指透过轨道可见 ============ */
+.lg-slider{border-radius:var(--r-lg);padding:14px 16px 15px}
+.slrow{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.slrow svg{width:20px;height:20px}
+.slrow .lab{font-size:13px;font-weight:700}
+.slrow .cap{margin-left:auto;font-size:11px;color:rgba(255,255,255,.72)}
+.lg-track{
+  position:relative; height:48px; border-radius:999px; cursor:pointer;
+  background:rgba(255,255,255,.10);
+  box-shadow:inset 0 2px 7px rgba(6,43,51,.32),inset 0 1px 0 rgba(255,255,255,.24);
+  backdrop-filter:blur(3px) saturate(1.45);
+  -webkit-backdrop-filter:blur(3px) saturate(1.45);
+  touch-action:none; user-select:none; -webkit-user-select:none;
+}
+.lg-track::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(255,255,255,.14) calc(25% - 1px) 25%);
+}
+.lg-track .fill{
+  position:absolute; left:0; top:0; bottom:0; z-index:1; width:64%;
+  background:linear-gradient(90deg,rgba(103,232,249,.32),rgba(244,114,182,.34));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.lg-track .val{
+  position:absolute; right:18px; top:50%; transform:translateY(-50%); z-index:2;
+  font-size:15px; font-weight:800; color:#fff;
+  text-shadow:0 1px 4px rgba(6,43,51,.5);
+}
+.lg-thumb{
+  position:absolute; top:50%; left:64%; z-index:3; width:38px; height:38px; margin:-19px 0 0 -19px;
+  border-radius:50%;
+  background:radial-gradient(120% 120% at 30% 18%,rgba(255,255,255,.62),rgba(255,255,255,.16) 58%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.42),0 7px 16px rgba(6,43,51,.4);
+  backdrop-filter:blur(6px) saturate(1.6);
+  -webkit-backdrop-filter:blur(6px) saturate(1.6);
+  transition:transform .3s var(--gel);
+}
+.lg-thumb.grab{transform:scale(1.16);transition-duration:.15s;transition-timing-function:var(--snap)}
+.scale{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:rgba(255,255,255,.6)}
+
+/* ============ ⑥ 降级说明 ＋ 主屏指示条 ============ */
+.lg-note{margin:2px 4px 0;font-size:11px;line-height:1.75;color:rgba(255,255,255,.78);text-shadow:0 1px 6px rgba(6,43,51,.4)}
+.lg-note b{color:rgba(255,255,255,.95)}
+.home{width:118px;height:5px;border-radius:99px;background:rgba(255,255,255,.72);margin:10px auto 0;box-shadow:0 1px 4px rgba(6,43,51,.3)}
+
+/* ============ 凝胶触碰形变：按压快、回弹一次性弹簧 ≤300ms，无循环 ============ */
+[data-gel]{transition:transform .3s var(--gel)}
+[data-gel].gel{transform:scale(.93);transition:transform .15s var(--snap)}
+.pill.gel{transform:scale(.95)}
+.ctl button.gel{transform:scale(.9)}
+
+/* ============ 焦点可见性 / 悬停 ============ */
+.pill:focus-visible,.ctl button:focus-visible,.lg-slider:focus-visible{outline:2px solid rgba(103,232,249,.95);outline-offset:3px}
+@media (hover:hover){
+  .pill:hover{background-color:rgba(255,255,255,.15)}
+  .ctl button:hover{background:rgba(255,255,255,.18)}
+  .pill.on:hover{background:linear-gradient(158deg,rgba(103,232,249,.36),rgba(103,232,249,.14) 55%,rgba(103,232,249,.2))}
+}
+
+/* ============ 降级：lg-fb = 普通模糊 ＋ 提高不透明度，关闭折射环/色散位移/漂移 ============ */
+.lg-fb .lg-capsule,.lg-fb .lg-pillgrid,.lg-fb .lg-media,.lg-fb .lg-slider{
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  background:rgba(255,255,255,.17);
+  box-shadow:0 14px 34px rgba(6,43,51,.35),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.lg-fb .lg-capsule::before,.lg-fb .lg-pillgrid::before,.lg-fb .lg-media::before,.lg-fb .lg-slider::before{display:none}
+.lg-fb .lg-capsule::after,.lg-fb .lg-pillgrid::after,.lg-fb .lg-media::after,.lg-fb .lg-slider::after{filter:none;opacity:.8}
+.lg-fb .lg-hilite{opacity:.55}
+.lg-fb .lg-aurora{opacity:.38;filter:blur(72px)}
+.lg-fb .lg-drift,.lg-fb .lg-cover::before,.lg-fb .main.playing::after{animation:none}
+.lg-fb .lg-track{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.15)}
+.lg-fb .lg-thumb{backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.7),rgba(255,255,255,.3) 60%)}
+.lg-rm .lg-drift{animation:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .lg-capsule,.lg-pillgrid,.lg-media,.lg-slider{background:rgba(255,255,255,.2)}
+  .lg-capsule::before,.lg-pillgrid::before,.lg-media::before,.lg-slider::before{display:none}
+  .lg-track{background:rgba(255,255,255,.16)}
+}
+@media (prefers-reduced-motion:reduce){
+  .lg-drift,.lg-cover::before,.main.playing::after,.playing .eq i{animation:none!important}
+  [data-gel],.lg-thumb{transition:none!important}
+}
+
+/* ============ 适配 ============ */
+@media (max-width:359px){
+  .wrap{padding-inline:11px;gap:11px}
+  .slrow .cap{display:none}
+}
+@media (min-width:521px){
+  body{padding:26px 0}
+  .wrap{min-height:auto;border-radius:44px;padding:22px 20px 26px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="lgDisp" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="lg-scene" aria-hidden="true">
+  <i class="lg-aurora a1 lg-drift"></i>
+  <i class="lg-aurora a2 lg-drift"></i>
+  <i class="lg-aurora a3 lg-drift"></i>
+</div>
+<main class="wrap">
+  <header class="lg-capsule" aria-label="系统状态胶囊">
+    <span class="lg-hilite" aria-hidden="true"></span>
+    <span class="tm lg-disp" id="clock" role="timer" aria-label="当前时间">08:52</span>
+    <span class="rt">
+      <svg viewBox="0 0 28 14" aria-hidden="true"><rect x="1" y="1.5" width="21.5" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".85"/><rect x="3.2" y="3.7" width="14.2" height="6.6" rx="1.8" fill="currentColor"/><path d="M24.6 4.6v4.8c1.3-.4 2-1.3 2-2.4s-.7-2-2-2.4z" fill="currentColor" opacity=".85"/></svg>
+      <b class="lg-disp">82%</b>
+    </span>
+  </header>
+  <div class="brand">
+    <p class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M5.4 13.4c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0"/></svg>澄镜 OS</p>
+    <h1>液态玻璃控制中心</h1>
+    <p class="s">ClairOS · 自深海青到霞粉的一次折射</p>
+    <div class="chips" aria-hidden="true"><i>折射</i><i>色散</i><i>凝胶回弹</i><i>透过可读</i></div>
+  </div>
+  <section class="lg-pillgrid" aria-label="玻璃控制中心">
+    <span class="lg-hilite" aria-hidden="true"></span>
+    <p class="cap-row"><b>快捷开关</b><span>轻点切换 · 触点 ≥44px</span></p>
+    <div class="grid">
+      <button class="pill on" data-gel type="button" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6a12.6 12.6 0 0 1 16 0"/><path d="M7 13a8.2 8.2 0 0 1 10 0"/><path d="M9.9 16.3a4 4 0 0 1 4.2 0"/><circle cx="12" cy="19.2" r="1.25" fill="currentColor" stroke="none"/></svg>
+        <span class="pl">无线局域网</span><em>澄镜-5G 已连接</em>
+      </button>
+      <button class="pill on" data-gel type="button" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.4l9.6 7.2L12 19.4V4.6l4.6 3.8L7 15.6"/></svg>
+        <span class="pl">蓝牙</span><em>澄镜 Buds 已连</em>
+      </button>
+      <button class="pill" data-gel type="button" aria-pressed="false" data-fx="night">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.6 13.6A7.9 7.9 0 1 1 10.4 4.4a6.3 6.3 0 0 0 9.2 9.2z"/></svg>
+        <span class="pl">专注</span><em>关闭</em>
+      </button>
+      <button class="pill" data-gel type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.3"/><path d="M12 3.4v2.1M12 18.5v2.1M3.4 12h2.1M18.5 12h2.1M5.9 5.9l1.5 1.5M16.6 16.6l1.5 1.5M18.1 5.9l-1.5 1.5M7.4 16.6l-1.5 1.5"/></svg>
+        <span class="pl">亮度</span><em>自动调节</em>
+      </button>
+    </div>
+  </section>
+  <section class="lg-media" aria-label="玻璃媒体播放卡">
+    <span class="lg-hilite" aria-hidden="true"></span>
+    <p class="cap-row"><b>正在播放</b><span class="q lg-disp">Hi-Res 母带</span></p>
+    <div class="now">
+      <span class="lg-cover" aria-hidden="true"></span>
+      <div class="meta">
+        <strong>潮汐信笺</strong>
+        <span>深海电台 · 澄镜原声</span>
+      </div>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <div class="prog">
+      <div class="bar" id="pbar" role="progressbar" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46"><i id="pfill"></i></div>
+      <div class="t"><span class="lg-disp" id="tcur">1:44</span><span class="lg-disp" id="tdur">3:44</span></div>
+    </div>
+    <div class="ctl">
+      <button class="skip" data-gel type="button" aria-label="上一曲">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M17.8 6.8v10.4L10.6 12z" fill="currentColor" stroke="none"/><path d="M7.4 6.6v10.8"/></svg>
+      </button>
+      <button class="main" id="play" data-gel type="button" aria-label="播放">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-play" d="M8.6 5.6v12.8L19.2 12z" fill="currentColor"/><path class="ic-pause" d="M8.7 6.2v11.6M15.3 6.2v11.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="skip" data-gel type="button" aria-label="下一曲">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.2 6.8v10.4L13.4 12z" fill="currentColor" stroke="none"/><path d="M16.6 6.6v10.8"/></svg>
+      </button>
+    </div>
+  </section>
+  <section class="lg-slider" id="vol" role="slider" tabindex="0" aria-label="透过玻璃的音量滑块" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-valuetext="64%" aria-orientation="horizontal">
+    <span class="lg-hilite" aria-hidden="true"></span>
+    <div class="slrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 9.4v5.2h3.2l4.4 3.8V5.6L7.8 9.4z" fill="currentColor" stroke-width="1.4"/><path d="M15.6 9.2a4.4 4.4 0 0 1 0 5.6"/><path d="M18 6.6a8.2 8.2 0 0 1 0 10.8"/></svg>
+      <span class="lab">音量</span>
+      <span class="cap">拇指与数值透过玻璃轨道可见</span>
+    </div>
+    <div class="lg-track" id="vtrack">
+      <i class="fill" id="vfill"></i>
+      <b class="lg-disp val" id="vval">64</b>
+      <span class="lg-thumb" id="vthumb" aria-hidden="true"></span>
+    </div>
+    <div class="scale lg-disp" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+  </section>
+  <p class="lg-note"><b>降级说明</b>：低内存（≤4GB）、低性能核数设备或不支持多层背景滤镜的浏览器会自动切入 lg-fb 降级——玻璃改为单层普通模糊并提高不透明度，边缘折射环、RGB 色散细边与位移滤镜关闭，光斑停止漂移；系统「减弱动态效果」开启时同样停用漂移、扫光、均衡器与凝胶形变，仅保留即时状态切换。</p>
+  <div class="home" aria-hidden="true"></div>
+</main>
+<script>(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+/* ② 状态胶囊：跟随真实时钟 */
+var clock=$('#clock');
+function tickClock(){var d=new Date();clock.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+tickClock();setInterval(tickClock,20000);
+/* 凝胶触碰形变：按压 150ms 进入，松手 300ms 弹簧回弹（单次，无循环），轻触觉反馈 */
+document.querySelectorAll('[data-gel]').forEach(function(el){
+  el.addEventListener('pointerdown',function(){
+    el.classList.add('gel');
+    if(navigator.vibrate)navigator.vibrate(6);
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(t){
+    el.addEventListener(t,function(){el.classList.remove('gel')});
+  });
+});
+/* ③ 快捷胶囊开关：专注模式联动压暗底景光斑 */
+document.querySelectorAll('.pill').forEach(function(b){
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',String(on));
+    b.classList.toggle('on',on);
+    if(b.dataset.fx==='night'){
+      document.body.classList.toggle('night',on);
+      b.querySelector('em').textContent=on?'深度专注':'关闭';
+    }
+  });
+});
+/* ④ 媒体卡：播放/暂停 ＋ 进度滴答（后台标签页暂停计时） */
+var pb=$('#play'),fill=$('#pfill'),bar=$('#pbar'),tcur=$('#tcur'),tdur=$('#tdur');
+var cur=104,dur=224,playing=false;
+function fmt(s){s=Math.round(s);return (s/60|0)+':'+String(s%60).padStart(2,'0')}
+tdur.textContent=fmt(dur);
+pb.addEventListener('click',function(){
+  playing=!playing;
+  pb.classList.toggle('playing',playing);
+  pb.setAttribute('aria-label',playing?'暂停':'播放');
+});
+setInterval(function(){
+  if(!playing||document.hidden)return;
+  cur++;if(cur>=dur)cur=0;
+  fill.style.width=(cur/dur*100).toFixed(1)+'%';
+  tcur.textContent=fmt(cur);
+  bar.setAttribute('aria-valuenow',String(Math.round(cur/dur*100)));
+},1000);
+/* ⑤ 玻璃透过式音量滑块：指针拖拽 ＋ 方向键/Home/End */
+var sl=$('#vol'),tr=$('#vtrack'),th=$('#vthumb'),vf=$('#vfill'),vv=$('#vval');
+var vol=64;
+function setV(x){
+  vol=Math.max(0,Math.min(100,Math.round(x)));
+  th.style.left=vol+'%';vf.style.width=vol+'%';vv.textContent=vol;
+  sl.setAttribute('aria-valuenow',String(vol));
+  sl.setAttribute('aria-valuetext',vol+'%');
+}
+function fromE(e){var r=tr.getBoundingClientRect();setV((e.clientX-r.left)/r.width*100)}
+tr.addEventListener('pointerdown',function(e){
+  tr.setPointerCapture(e.pointerId);
+  th.classList.add('grab');fromE(e);
+  tr.addEventListener('pointermove',fromE);
+});
+['pointerup','pointercancel'].forEach(function(t){
+  tr.addEventListener(t,function(){th.classList.remove('grab');tr.removeEventListener('pointermove',fromE)});
+});
+sl.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setV(vol-2);e.preventDefault()}
+  else if(e.key==='ArrowRight'||e.key==='ArrowUp'){setV(vol+2);e.preventDefault()}
+  else if(e.key==='Home'){setV(0);e.preventDefault()}
+  else if(e.key==='End'){setV(100);e.preventDefault()}
+});
+setV(64);
+/* 降级判定：低内存 / 低核数 / 不支持 backdrop-filter → lg-fb；减弱动态 → lg-rm（并监听变更） */
+var low=(navigator.deviceMemory&&navigator.deviceMemory<=4)||
+        (navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||
+        !(window.CSS&&CSS.supports&&CSS.supports('backdrop-filter'));
+if(low)document.documentElement.classList.add('lg-fb');
+var mqr=matchMedia('(prefers-reduced-motion: reduce)');
+var onRm=function(e){document.documentElement.classList.toggle('lg-rm',e.matches)};
+if(mqr.addEventListener){mqr.addEventListener('change',onRm);onRm(mqr)}
+})();</script>
+</body>
+</html>

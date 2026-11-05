@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#4A3226"/>
+<title>木匠铺 Carpenter · 拟物工具台</title>
+<style>
+/* ============================================================
+   木匠铺 Carpenter · skeuomorphism-B-v2 · 移动端 390 原生满屏
+   色板 #4A3226 木台面 #5D4037 皮革棕 #6D4C41 皮革亮部
+        #2E7D32 毛毡绿 #E8E0D0 缝线米 #B8B2A4 金属灰
+        #F5F0E4 纸面 #3B2A1F 材质本色压深
+   纪律 光源统一上方顶亮底暗 · 投影短而实带接触影 · 热区≥44px
+        按下下沉 1-2px 投影收紧 · 圆角 8-16px · 拟物十件套
+   ============================================================ */
+:root{
+  /* 木台面竖纹：三层细纹 + 慢变宽纹 + 顶亮底暗受光 */
+  --wood:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,rgba(0,0,0,0) 2px 9px,rgba(255,255,255,.05) 9px 11px,rgba(0,0,0,0) 11px 27px),
+    repeating-linear-gradient(90deg,rgba(59,42,31,.32) 0 1px,rgba(0,0,0,0) 1px 14px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 46px,rgba(0,0,0,0) 46px 104px),
+    linear-gradient(180deg,rgba(255,255,255,.09),rgba(0,0,0,.05) 32%,rgba(0,0,0,.34)),
+    #4A3226;
+  /* 皮革颗粒：灰度噪声叠加 overlay，纸面复用作纤维 */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+}
+/* ---- 基础 ---- */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--wood);color:#3B2A1F;font-size:14px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px dashed rgba(232,224,208,.8);outline-offset:3px;border-radius:8px}
+::selection{background:rgba(93,64,55,.4);color:#F5F0E4}
+/* ---- 滚动容器：JS 惯性 0.998 + 越界回弹；reduced-motion 退回原生 ---- */
+#scroller{position:fixed;inset:0;overflow:hidden;touch-action:none}
+#page{will-change:transform}
+html.rm #scroller{overflow-y:auto;touch-action:auto}
+html.rm #page{transform:none !important}
+/* ---- 木台面 .wood-desk：全宽流式根 ---- */
+.wood-desk{
+  min-height:100vh;min-height:100dvh;
+  padding:calc(20px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:18px;
+  background:var(--wood);
+}
+/* ---- 皮革封面 #5D4037：亮部 #6D4C41 顶光 + 颗粒 ---- */
+.leather-book{
+  position:relative;border-radius:14px;padding:30px 20px 24px;text-align:center;
+  border:1px solid #3B2A1F;
+  background:linear-gradient(180deg,#6D4C41,#5D4037 52%,#4e3730);
+  box-shadow:0 2px 4px rgba(0,0,0,.45),0 9px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -4px 8px rgba(0,0,0,.35);
+}
+.leather-book::after{
+  content:"";position:absolute;inset:0;border-radius:13px;pointer-events:none;opacity:.6;mix-blend-mode:overlay;
+  background:var(--grain);
+}
+/* ---- 缝线 #E8E0D0：双道虚线走线 ---- */
+.stitching{position:absolute;border:2px dashed rgba(232,224,208,.66);border-radius:9px;pointer-events:none}
+.s1{inset:7px}
+.s2{inset:12px;border-color:rgba(232,224,208,.26);border-radius:7px}
+/* ---- 金属包角：135° 受光 + 顶缘高光，四角镜像 ---- */
+.metal-corner{
+  position:absolute;width:26px;height:26px;pointer-events:none;border-radius:7px 3px 3px 3px;
+  background:linear-gradient(135deg,rgba(238,232,218,.95),rgba(184,178,164,.4) 55%,rgba(59,42,31,.25));
+  box-shadow:0 1px 2px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 1px rgba(0,0,0,.3);
+}
+.c1{top:4px;left:4px}
+.c2{top:4px;right:4px;transform:scaleX(-1)}
+.c3{bottom:4px;left:4px;transform:scaleY(-1)}
+.c4{bottom:4px;right:4px;transform:scale(-1,-1)}
+/* ---- 刻印 .imprint-label：1px 亮/暗错位压印 ---- */
+.imprint-label{color:#3B2A1F;text-shadow:0 1px 1px rgba(255,255,255,.22),0 -1px 1px rgba(0,0,0,.5)}
+.brand{position:relative;font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif;font-size:21px;font-weight:600;letter-spacing:.16em}
+.brand .en{font-size:16px;letter-spacing:.08em}
+.brand-sub{position:relative;margin-top:9px;font-size:11px;letter-spacing:.44em;text-indent:.44em;color:rgba(59,42,31,.88)}
+.inlay{width:74px;height:3px;margin:13px auto 12px;border-radius:2px;background:linear-gradient(180deg,rgba(232,224,208,.72),rgba(59,42,31,.42));box-shadow:0 1px 1px rgba(0,0,0,.32)}
+/* ---- 商标布标：米布小垫内缝线 ---- */
+.patch{
+  position:relative;display:inline-block;padding:7px 20px;border-radius:8px;
+  background:linear-gradient(180deg,#efe9da,#E8E0D0 55%,#d3cbb7);
+  border:1px solid rgba(59,42,31,.35);
+  box-shadow:0 2px 3px rgba(0,0,0,.4),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(59,42,31,.22);
+  font-size:11px;letter-spacing:.34em;text-indent:.34em;color:#5D4037;
+}
+.patch::before{content:"";position:absolute;inset:3px;border:1px dashed rgba(93,64,55,.4);border-radius:5px;pointer-events:none}
+.est{position:relative;display:block;margin-top:12px;font-size:9px;letter-spacing:.5em;text-indent:.5em;color:rgba(232,224,208,.42)}
+/* ---- 丝带书签：皮色裁角垂带 ---- */
+.ribbon{
+  position:absolute;top:-3px;right:44px;width:15px;height:48px;pointer-events:none;
+  background:linear-gradient(180deg,#6D4C41,#5D4037 55%,#3B2A1F);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
+}
+</style>
+<style>
+/* ---- 纸页记事卡：#F5F0E4 纸面 + Georgia 衬线 + 横刻度对齐行高 ---- */
+.paper-page{
+  position:relative;border-radius:12px;border:1px solid rgba(59,42,31,.4);
+  padding:22px 18px 24px 58px;
+  font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,0) 40px,rgba(93,64,55,.42) 40px,rgba(93,64,55,.42) 41px,rgba(0,0,0,0) 41px),
+    repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 27px,rgba(59,42,31,.15) 27px 28px),
+    linear-gradient(180deg,#F5F0E4,#f0eadb 62%,#e6dfcd);
+  background-position:0 0,0 22px,0 0;
+  box-shadow:0 2px 4px rgba(0,0,0,.4),0 7px 13px rgba(0,0,0,.24),inset 0 1px 0 #fff,inset 0 -3px 6px rgba(59,42,31,.16);
+}
+/* 纸纤维：噪点 multiply 轻压 */
+.paper-page::after{
+  content:"";position:absolute;inset:0;border-radius:11px;pointer-events:none;opacity:.25;mix-blend-mode:multiply;
+  background:var(--grain);
+}
+.paper-head{font-size:16px;font-weight:700;letter-spacing:.12em;line-height:28px}
+.paper-date{display:block;font-size:11px;letter-spacing:.12em;color:#6b5f4e;line-height:28px}
+.task{display:flex;align-items:center;gap:10px;height:28px;font-size:14px}
+/* 勾选框：压凹小方框，完成态内嵌手绘勾 */
+.task .box{
+  flex:0 0 15px;width:15px;height:15px;border:2px solid rgba(59,42,31,.45);border-radius:4px;
+  background:rgba(255,255,255,.3);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.14),0 1px 0 rgba(255,255,255,.55);
+  display:grid;place-items:center;overflow:hidden;
+}
+.task .box svg{width:11px;height:11px;display:none}
+.task.done .box svg{display:block}
+.task.doing .box{border-color:#5D4037}
+.task.doing .box::after{content:"";width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a6d4f,#5D4037)}
+.task .note{margin-left:auto;font-size:11px;color:#7a6d59;letter-spacing:.06em;white-space:nowrap}
+/* 压印文字 .pressed-text：1px 亮在下、暗在上错位 */
+.pressed-text{color:#453B2E;text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1px 0 rgba(59,42,31,.22)}
+.paper-note{margin-top:9px;font-size:12px;color:#6b5f4e;letter-spacing:.05em}
+/* 折角 .dog-ear：右下 315° 米色折页 + 短接触影 */
+.dog-ear{
+  position:absolute;right:-1px;bottom:-1px;width:36px;height:36px;border-radius:0 0 11px 0;
+  background:linear-gradient(315deg,#E8E0D0 0 46%,rgba(232,224,208,0) 54%);
+  filter:drop-shadow(-3px -3px 2px rgba(0,0,0,.22));
+}
+.pageno{position:absolute;right:46px;bottom:9px;font-size:10px;letter-spacing:.22em;color:#6b5f4e}
+/* ---- 金属播放器：#B8B2A4 拉丝面板横胶囊 ---- */
+.player{position:relative}
+.brushed-panel{
+  position:relative;display:flex;align-items:center;gap:13px;
+  padding:13px 26px 13px 14px;border-radius:16px;border:1px solid rgba(59,42,31,.6);
+  background:
+    repeating-linear-gradient(180deg,rgba(255,255,255,.09) 0 1px,rgba(0,0,0,.05) 1px 2px,rgba(0,0,0,0) 2px 4px),
+    linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.05) 40%,rgba(0,0,0,.12) 64%,rgba(0,0,0,.3)),
+    #B8B2A4;
+  box-shadow:0 3px 6px rgba(0,0,0,.42),0 9px 14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.3);
+}
+/* 四角螺丝：穹面 + 错位一字槽 */
+.screw{
+  position:absolute;width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#ede8da,#B8B2A4 48%,#6e695d 92%);
+  box-shadow:0 1px 2px rgba(0,0,0,.5),inset 0 -1px 1px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.6);
+}
+.screw::after{
+  content:"";position:absolute;left:1.5px;right:1.5px;top:50%;height:1.6px;margin-top:-.8px;border-radius:1px;
+  background:rgba(59,42,31,.78);box-shadow:0 1px 0 rgba(255,255,255,.35);
+}
+.screw.s1{top:6px;left:6px}
+.screw.s2{top:6px;right:6px}.screw.s2::after{transform:rotate(64deg)}
+.screw.s3{bottom:6px;left:6px}.screw.s3::after{transform:rotate(-38deg)}
+.screw.s4{bottom:6px;right:6px}.screw.s4::after{transform:rotate(21deg)}
+/* 单旋钮 .knob：锥形滚花环 + 穹面 + 指示点，--rot 由 JS 写入 */
+.knob-wrap{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px}
+.knob{
+  position:relative;width:58px;height:58px;border-radius:50%;touch-action:none;user-select:none;
+  background:repeating-conic-gradient(#a8a193 0 5deg,#6f6a5d 5deg 10deg);
+  box-shadow:0 3px 6px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.5),inset 0 -2px 4px rgba(0,0,0,.4);
+  transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg));
+}
+.knob::before{
+  content:"";position:absolute;inset:9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#F0EBDD,#B8B2A4 56%,#7a7466 96%);
+  box-shadow:0 2px 4px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.55),inset 0 -2px 5px rgba(0,0,0,.3);
+}
+.knob::after{
+  content:"";position:absolute;top:13px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#4a4038,#17100a);box-shadow:0 1px 1px rgba(255,255,255,.45);
+}
+.knob.down{--dy:1.5px;box-shadow:0 1px 2px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 3px rgba(0,0,0,.4)}
+.panel-label{font-size:10px;letter-spacing:.12em;color:#575146;text-shadow:0 1px 0 rgba(255,255,255,.42)}
+.panel-label b{font-size:11px}
+.track-info{flex:1 1 auto;min-width:0}
+.t-title{font-size:12px;letter-spacing:.05em;color:#4c473d;text-shadow:0 1px 0 rgba(255,255,255,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot{position:relative;height:8px;margin-top:7px;border-radius:4px;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.16));box-shadow:inset 0 1px 2px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.42)}
+.slot-fill{position:absolute;left:1px;top:1px;bottom:1px;border-radius:3px;min-width:10px;background:linear-gradient(180deg,#efe9da,#B8B2A4 58%,#8f8a7c);box-shadow:0 1px 1px rgba(0,0,0,.32)}
+.slot-fill::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#B8B2A4 60%,#6b665a);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.t-time{margin-top:6px;font-size:9px;letter-spacing:.1em;color:#575146;text-shadow:0 1px 0 rgba(255,255,255,.4);white-space:nowrap;overflow:hidden}
+/* 播放控制：金属圆键，实心 SVG 零线性图标 */
+.ctrl{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+.btn-metal{
+  display:grid;place-items:center;border-radius:50%;border:1px solid rgba(59,42,31,.5);user-select:none;touch-action:manipulation;
+  background:radial-gradient(circle at 35% 28%,#DAD5C7,#B8B2A4 56%,#8a8578);
+  box-shadow:0 2px 4px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(0,0,0,.25);
+}
+.btn-sm{width:44px;height:44px}
+.btn-lg{width:48px;height:48px}
+.btn-metal svg{fill:#3B2A1F;filter:drop-shadow(0 1px 0 rgba(255,255,255,.5))}
+.btn-sm svg{width:13px;height:13px}
+.btn-lg svg{width:17px;height:17px}
+.btn-metal.down,.btn-metal:active{transform:translateY(2px);box-shadow:0 1px 1px rgba(0,0,0,.4),inset 0 2px 4px rgba(0,0,0,.32)}
+.ic-pause{display:none}
+.playing .ic-pause{display:block}
+.playing .ic-play{display:none}
+/* 按下下沉通用：1-2px 位移 + 投影收紧 */
+.press{user-select:none;transition:transform .09s ease,box-shadow .09s ease}
+.knob{transition:box-shadow .12s ease}
+</style>
+<style>
+/* ---- 毛毡开关垫：#2E7D32 短绒噪点 + 米色缝线内框 ---- */
+:root{--feltgrain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23f)' opacity='0.3'/%3E%3C/svg%3E")}
+.workbench{position:relative}
+.felt-pad{
+  position:relative;border-radius:14px;border:1px solid #1d4d20;padding:24px 16px 18px;text-align:center;
+  background:linear-gradient(180deg,#3a9142,#2E7D32 55%,#256b29);
+  box-shadow:0 3px 6px rgba(0,0,0,.42),0 9px 16px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -4px 8px rgba(0,0,0,.3);
+}
+.felt-pad::before{content:"";position:absolute;inset:0;border-radius:13px;pointer-events:none;opacity:.5;mix-blend-mode:overlay;background:var(--feltgrain)}
+.felt-pad::after{content:"";position:absolute;inset:8px;border:2px dashed rgba(232,224,208,.5);border-radius:9px;pointer-events:none}
+.pad-title{position:relative;font-size:15px;font-weight:600;letter-spacing:.32em;text-indent:.32em;color:rgba(238,231,214,.92);text-shadow:0 -1px 1px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.14)}
+.pad-sub{position:relative;margin-top:8px;font-size:9px;letter-spacing:.4em;text-indent:.4em;color:rgba(232,224,208,.5)}
+.pad-row{position:relative;display:flex;justify-content:space-evenly;align-items:flex-start;margin-top:18px}
+/* 拨杆开关：整钮热区 ≥44px，横排三路 */
+.toggle{
+  display:flex;flex-direction:column;align-items:center;gap:9px;padding:8px 10px;
+  min-width:100px;min-height:64px;border-radius:12px;user-select:none;touch-action:manipulation;
+}
+.led{width:6px;height:6px;border-radius:50%;background:#123312;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.toggle.on .led{background:radial-gradient(circle at 35% 30%,#fff8e2,#dccfa6);box-shadow:0 0 7px rgba(232,224,208,.8),inset 0 1px 1px rgba(255,255,255,.6)}
+/* 轨道 .toggle-track：凹槽暗绿， ON 后微透暖光 */
+.toggle-track{
+  position:relative;width:62px;height:30px;border-radius:15px;
+  background:linear-gradient(180deg,rgba(9,30,12,.68),rgba(9,30,12,.34));
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.55),inset 0 -1px 1px rgba(255,255,255,.14),0 1px 0 rgba(255,255,255,.14);
+  transition:transform .09s ease,box-shadow .2s ease;
+}
+.toggle.down .toggle-track{transform:translateY(1px)}
+/* 拨杆 .lever：滚花握纹穹面，行程 24px */
+.lever{
+  position:absolute;top:2px;left:2px;width:34px;height:26px;border-radius:11px;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 2px,rgba(0,0,0,.1) 2px 4px),
+    radial-gradient(circle at 35% 28%,#F0EBDD,#c9c3b2 62%,#99937f);
+  box-shadow:0 2px 3px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 2px rgba(0,0,0,.25);
+  transition:transform .22s cubic-bezier(.3,1.4,.5,1);
+}
+.toggle.on .lever{transform:translateX(24px)}
+.pad-label{font-size:11px;letter-spacing:.3em;text-indent:.3em;color:rgba(238,231,214,.85);text-shadow:0 -1px 1px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.1)}
+/* 总闸宽轨：行程 80px */
+.pad-row.master{margin-top:12px}
+.toggle.wide{min-height:56px}
+.toggle.wide .toggle-track{width:128px}
+.toggle.wide .lever{width:44px;border-radius:13px}
+.toggle.wide.on .lever{transform:translateX(80px)}
+.pad-foot{position:relative;margin-top:16px;font-size:9px;letter-spacing:.3em;text-indent:.3em;color:rgba(232,224,208,.45)}
+/* ---- 缝线页脚：虚线走线 + 铆钉排 + 刻字 ---- */
+.desk-footer{position:relative;text-align:center}
+.stitch-line{border:0;border-top:2px dashed rgba(232,224,208,.3)}
+.rivets{margin:15px 0 11px}
+.rivet{
+  display:inline-block;width:9px;height:9px;margin:0 8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#d3cdbf,#938e80 55%,#5a5548);
+  box-shadow:0 1px 2px rgba(0,0,0,.55),inset 0 1px 1px rgba(255,255,255,.5);
+}
+.foot-note{font-size:10px;letter-spacing:.32em;text-indent:.32em;color:rgba(232,224,208,.4)}
+/* ---- 降级与桌面预览 ---- */
+html.rm *,html.rm *::before,html.rm *::after{transition:none !important;animation:none !important}
+@media (hover:hover){
+  .btn-metal:hover{filter:brightness(1.04)}
+  .toggle:hover .lever{filter:brightness(1.04)}
+}
+@media (min-width:480px){#page{max-width:540px;margin:0 auto}}
+</style>
+</head>
+<body>
+<div id="scroller">
+  <main id="page" class="wood-desk">
+    <header class="leather-book">
+  <i class="ribbon"></i>
+  <i class="metal-corner c1"></i><i class="metal-corner c2"></i><i class="metal-corner c3"></i><i class="metal-corner c4"></i>
+  <i class="stitching s1"></i><i class="stitching s2"></i>
+  <h1 class="brand imprint-label">木匠铺 <span class="en">Carpenter</span></h1>
+  <p class="brand-sub imprint-label">手作质感工具台</p>
+  <div class="inlay"></div>
+  <span class="patch">工房手帐</span>
+  <p class="est">EST. 1987 · 工坊编号 42</p>
+</header>
+    <section class="paper-page" aria-label="纸页记事卡">
+  <h2 class="paper-head pressed-text">本日工单</h2>
+  <span class="paper-date">一九八七年 · 十月十七 · 晴</span>
+  <div class="task done"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11l4.2 4.6L16 4.5" fill="none" stroke="#5D4037" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pressed-text">打磨橡木桌面，四角倒圆</span><span class="note">油蜡已封</span></div>
+  <div class="task done"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11l4.2 4.6L16 4.5" fill="none" stroke="#5D4037" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pressed-text">给合页铰链上蜡</span><span class="note">起落顺滑</span></div>
+  <div class="task doing"><span class="box"></span><span class="pressed-text">组装抽屉滑轨</span><span class="note">今日交</span></div>
+  <div class="task"><span class="box"></span><span class="pressed-text">雕刻 Carp 徽样</span><span class="note">拓印两份</span></div>
+  <div class="task"><span class="box"></span><span class="pressed-text">复核榫眼深度</span><span class="note">明晨验</span></div>
+  <p class="paper-note pressed-text">— 铅笔留痕：慢工出细活，胶未干前勿移动。</p>
+  <i class="dog-ear"></i>
+  <span class="pageno">· 42 ·</span>
+</section>
+    <section class="player" aria-label="金属播放器">
+  <div class="brushed-panel">
+    <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
+    <div class="knob-wrap">
+      <button class="knob press" id="knob" type="button" style="--rot:-54deg" role="slider" aria-label="增益旋钮" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"></button>
+      <span class="panel-label">增益 <b id="knobVal">42</b></span>
+    </div>
+    <div class="track-info">
+      <p class="t-title">车间电台 · 慢工出细活</p>
+      <div class="slot"><i class="slot-fill" id="slotFill" style="width:36%"></i></div>
+      <p class="t-time"><span id="tCur">01:30</span> / 04:10 · CARPENTER AUDIO</p>
+    </div>
+    <div class="ctrl">
+      <button class="btn-metal press btn-sm" type="button" aria-label="上一首"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
+      <button class="btn-metal press btn-lg" id="btnPlay" type="button" aria-label="播放"><svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5l9.5 5.5-9.5 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button>
+      <button class="btn-metal press btn-sm" type="button" aria-label="下一首"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+    </div>
+  </div>
+</section>
+    <section class="workbench" aria-label="毛毡开关垫">
+      <div class="felt-pad">
+        <h2 class="pad-title">电源开关垫</h2>
+        <p class="pad-sub">FELT SWITCH PAD · 三路</p>
+        <div class="pad-row">
+          <button class="toggle on" type="button" aria-pressed="true">
+            <i class="led"></i>
+            <span class="toggle-track"><i class="lever"></i></span>
+            <span class="pad-label">台 灯</span>
+          </button>
+          <button class="toggle" type="button" aria-pressed="false">
+            <i class="led"></i>
+            <span class="toggle-track"><i class="lever"></i></span>
+            <span class="pad-label">排 风</span>
+          </button>
+          <button class="toggle" type="button" aria-pressed="false">
+            <i class="led"></i>
+            <span class="toggle-track"><i class="lever"></i></span>
+            <span class="pad-label">加 热</span>
+          </button>
+        </div>
+        <div class="pad-row master">
+          <button class="toggle wide on" type="button" aria-pressed="true">
+            <i class="led"></i>
+            <span class="toggle-track"><i class="lever"></i></span>
+            <span class="pad-label">总 闸 · MASTER</span>
+          </button>
+        </div>
+        <p class="pad-foot">毛毡减振底垫 · 拨杆行程 24px · 手感扎实</p>
+      </div>
+    </section>
+    <footer class="desk-footer">
+      <hr class="stitch-line" />
+      <div class="rivets"><i class="rivet"></i><i class="rivet"></i><i class="rivet"></i><i class="rivet"></i><i class="rivet"></i></div>
+      <p class="foot-note">木匠铺 CARPENTER · 拟物质感演示 · B-v2</p>
+    </footer>
+  </main>
+</div>
+<script>
+/* 木匠铺 · 交互：拨杆切换 / 旋钮拖动 / 按下下沉 / 惯性滚动 0.998 */
+(function(){
+"use strict";
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(rm)document.documentElement.classList.add("rm");
+function $(s){return document.querySelector(s)}
+/* 拨杆开关：点击切换，回写 aria-pressed */
+document.querySelectorAll(".toggle").forEach(function(t){
+  t.addEventListener("click",function(){
+    var on=t.classList.toggle("on");
+    t.setAttribute("aria-pressed",on?"true":"false");
+  });
+});
+/* 按下下沉：pointerdown 加 .down，位移 1-2px、投影收紧（样式见 CSS） */
+document.querySelectorAll(".press,.toggle").forEach(function(el){
+  el.addEventListener("pointerdown",function(){el.classList.add("down")});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    el.addEventListener(ev,function(){el.classList.remove("down")});
+  });
+});
+/* 播放键：播放/暂停切换，进度与时间缓慢推进 */
+var play=$("#btnPlay"),fill=$("#slotFill"),tcur=$("#tCur");
+var playing=false,timer=null,sec=90,TOTAL=250;
+function fmt(s){s=Math.round(s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+play.addEventListener("click",function(){
+  playing=!playing;
+  play.classList.toggle("playing",playing);
+  play.setAttribute("aria-label",playing?"暂停":"播放");
+  if(timer){clearInterval(timer);timer=null}
+  if(playing)timer=setInterval(function(){
+    sec++;if(sec>=TOTAL)sec=0;
+    fill.style.width=(sec/TOTAL*100).toFixed(1)+"%";
+    tcur.textContent=fmt(sec);
+  },250);
+});
+/* 旋钮：水平拖动映射 -135°..135°，增益 0..100 */
+var knob=$("#knob"),kv=$("#knobVal"),rot=-54,kd=null;
+function setRot(r){
+  rot=Math.max(-135,Math.min(135,r));
+  knob.style.setProperty("--rot",rot+"deg");
+  var v=Math.round((rot+135)/270*100);
+  kv.textContent=v;
+  knob.setAttribute("aria-valuenow",v);
+}
+setRot(rot);
+knob.addEventListener("pointerdown",function(e){
+  kd={x:e.clientX,r:rot};
+  try{knob.setPointerCapture(e.pointerId)}catch(_){}
+  e.stopPropagation();
+});
+knob.addEventListener("pointermove",function(e){if(kd)setRot(kd.r+(e.clientX-kd.x)*0.7)});
+["pointerup","pointercancel"].forEach(function(ev){
+  knob.addEventListener(ev,function(){kd=null});
+});
+/* 惯性滚动：衰减 0.998，越界橡皮筋回弹；reduced-motion 用原生滚动 */
+var sc=$("#scroller"),pg=$("#page");
+if(!rm){
+  var y=0,v=0,max=1,raf=0,drag=false,sy=0,acc=0,ly=0,lt=0;
+  function measure(){max=Math.max(1,pg.offsetHeight-sc.clientHeight)}
+  function apply(){pg.style.transform="translate3d(0,"+(-y)+"px,0)"}
+  function wake(){if(!raf)raf=requestAnimationFrame(loop)}
+  function loop(){
+    if(!drag){
+      y+=v;v*=0.998;
+      if(y<0){y+=(0-y)*0.22;v*=0.82}
+      else if(y>max){y+=(max-y)*0.22;v*=0.82}
+      var settled=Math.abs(v)<0.12&&y>=-0.4&&y<=max+0.4;
+      if(settled){v=0;y=Math.max(0,Math.min(max,y));apply();raf=0;return}
+    }
+    apply();
+    raf=requestAnimationFrame(loop);
+  }
+  measure();wake();
+  addEventListener("resize",function(){measure();y=Math.min(y,max);apply();wake()});
+  sc.addEventListener("wheel",function(e){
+    e.preventDefault();
+    var d=e.deltaY||0;if(e.deltaMode===1)d*=40;
+    v=Math.max(-120,Math.min(120,v+d));
+    wake();
+  },{passive:false});
+  sc.addEventListener("touchstart",function(e){
+    if(e.target.closest(".knob"))return;
+    drag=true;v=0;sy=y;acc=0;
+    ly=e.touches[0].clientY;lt=Date.now();
+    measure();wake();
+  },{passive:true});
+  sc.addEventListener("touchmove",function(e){
+    if(!drag)return;
+    var ny=e.touches[0].clientY,dy=ly-ny;
+    ly=ny;
+    var t=Date.now();
+    v=v*0.55+dy*0.45*(16/Math.max(8,t-lt+6));
+    lt=t;
+    acc+=dy;y=sy+acc;
+    if(y<0)y*=0.35;
+    else if(y>max)y=max+(y-max)*0.35;
+  },{passive:true});
+  ["touchend","touchcancel"].forEach(function(ev){
+    sc.addEventListener(ev,function(){if(drag){drag=false;wake()}},{passive:true});
+  });
+}
+})();
+</script>
+</body>
+</html>
