@@ -81,6 +81,7 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
   border-radius:42% 58% 62% 38% / 55% 44% 56% 45%;
   mix-blend-mode:screen; filter:saturate(1.25);
   animation:morph 9s ease-in-out infinite alternate, drift 16s ease-in-out infinite alternate;
+  will-change:transform,translate,scale,border-radius;
 }
 .blob::after{
   content:""; position:absolute; inset:8%;
@@ -98,9 +99,9 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
   border-radius:50%;
 }
 @keyframes morph{
-  0%{border-radius:42% 58% 62% 38% / 55% 44% 56% 45%; rotate:0deg}
-  50%{border-radius:62% 38% 44% 56% / 42% 62% 38% 58%; rotate:8deg}
-  100%{border-radius:38% 62% 55% 45% / 60% 38% 55% 45%; rotate:-6deg}
+  0%{border-radius:42% 58% 62% 38% / 55% 44% 56% 45%; rotate:0deg; scale:1}
+  50%{border-radius:62% 38% 44% 56% / 42% 62% 38% 58%; rotate:8deg; scale:1.035}
+  100%{border-radius:38% 62% 55% 45% / 60% 38% 55% 45%; rotate:-6deg; scale:.985}
 }
 @keyframes drift{from{translate:0 0}to{translate:22px -28px}}
 
@@ -113,16 +114,18 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
 .hero .meta-tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px}
 .hero .meta-tags .tag:first-child{color:var(--acid); border-color:rgba(214,255,63,.55)}
 .hero-title{position:relative; z-index:3; line-height:0}
-.hero-title svg{width:100%; overflow:visible; filter:}.en-line{position:relative; margin-top:12px;
+.hero-title svg{width:100%; overflow:visible}
+.en-line{
+  position:relative; margin-top:12px;
   font-family:var(--disp); font-style:italic; font-weight:900;
   font-size:clamp(27px, 8.7vw, 34px); letter-spacing:1px; line-height:1.08;
-  ;
-  background-size:220% 100%;
-  ; ; 
-  animation:sheen 6s ease-in-out infinite, glitch 7s steps(1) infinite;
-  filter:;color:#FFFFFF}
-@supports (background-clip:text) or (-webkit-background-clip:text){.en-line{;color:#FFFFFF}
-@supports (background-clip:text) or (-webkit-background-clip:text){.en-line{background:linear-gradient(100deg, #FFFFFF 0%, #C7D3E4 18%, #8D9BAF 32%, #FFFFFF 46%, #D6FF3F 60%, #8D9BAF 72%, #F4EFFF 86%, #8B5CF6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}}}
+  color:#FFFFFF; background-size:220% 100%;
+  animation:sheen 6s ease-in-out infinite, glitch 7s steps(1) infinite, riseIn .24s cubic-bezier(.2,0,0,1) backwards;
+  animation-delay:0s, 0s, .12s;
+}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  .en-line{background:linear-gradient(100deg, #FFFFFF 0%, #C7D3E4 18%, #8D9BAF 32%, #FFFFFF 46%, #D6FF3F 60%, #8D9BAF 72%, #F4EFFF 86%, #8B5CF6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
 .en-ghost{
   position:absolute; left:4px; top:4px; z-index:-1;
   font-family:var(--disp); font-style:italic; font-weight:900;
@@ -137,28 +140,40 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
   95%{transform:none; clip-path:inset(28% 0 42% 0); text-shadow:-5px 0 var(--acid)}
   97%{clip-path:none}
 }
+/* 首屏进场：一次淡入上移 + 小幅 stagger（同向 14px，主曲线 cubic-bezier(.2,0,0,1)，0 overshoot） */
+@keyframes riseIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+.hero-inner > .meta-tags{animation:riseIn .24s cubic-bezier(.2,0,0,1) backwards; animation-delay:0s}
+.hero-inner > .hero-title{animation:riseIn .24s cubic-bezier(.2,0,0,1) backwards; animation-delay:.05s}
+.hero-inner > .hero-cta{animation:riseIn .24s cubic-bezier(.2,0,0,1) backwards; animation-delay:.2s}
+.hero-inner > .hero-note{animation:riseIn .24s cubic-bezier(.2,0,0,1) backwards; animation-delay:.26s}
 .hero-cta{display:flex; flex-direction:column; gap:16px; margin-top:28px}
 .btn-acid{
   display:block; text-align:center; background:var(--acid); color:var(--ink); text-decoration:none;
-  font-weight:700; font-size:13px; letter-spacing:3px; padding:16px; border-radius:3px;
+  font-weight:700; font-size:13px; letter-spacing:1.5px; padding:16px; border-radius:3px;
   transform:skewX(-6deg); box-shadow:5px 5px 0 var(--volt);
-  transition:transform .18s cubic-bezier(.2,.9,.1,1), box-shadow .18s;
+  transition:transform .16s cubic-bezier(.2,0,0,1), box-shadow .16s cubic-bezier(.2,0,0,1);
 }
 .btn-acid span{display:inline-block; transform:skewX(6deg)}
-.btn-acid:active{transform:skewX(-6deg) translate(-2px,-2px); box-shadow:8px 8px 0 var(--volt)}
+.btn-acid:active{transform:skewX(-6deg) scale(.975); box-shadow:2px 2px 0 var(--volt)}
 .btn-ghost{
-  display:block; text-align:center; text-decoration:none; font-size:11px; letter-spacing:3px; padding:16px;
+  display:block; text-align:center; text-decoration:none; font-size:11px; letter-spacing:1px; padding:16px;
   border:1px solid rgba(199,211,228,.55); border-radius:3px; color:var(--chrome2);
-  transform:skewX(-6deg); transition:.2s;
+  transform:skewX(-6deg);
+  transition:border-color .09s cubic-bezier(.2,0,0,1), color .09s cubic-bezier(.2,0,0,1),
+             box-shadow .09s cubic-bezier(.2,0,0,1), transform .16s cubic-bezier(.2,0,0,1);
 }
 .btn-ghost span{display:inline-block; transform:skewX(6deg)}
-.btn-ghost:active{border-color:var(--acid); color:var(--acid)}
+.btn-ghost:active{transform:skewX(-6deg) scale(.975); border-color:var(--acid); color:var(--acid); box-shadow:4px 4px 0 rgba(139,92,246,.5)}
 .hero-note{
   margin-top:20px; font-size:11px; color:var(--dim); line-height:1.9;
   border-left:2px solid var(--volt); padding-left:12px;
 }
+.hero-note .ic{
+  width:1.15em; height:1.15em; vertical-align:-0.2em; margin-right:.35em;
+  fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:miter;
+}
 .side-labels span{
-  position:absolute; z-index:4; font-size:9px; letter-spacing:2px; color:var(--paper);
+  position:absolute; z-index:4; font-size:10px; letter-spacing:2px; color:var(--paper);
   border:1px solid rgba(244,239,255,.35); padding:4px 8px; background:rgba(20,16,36,.4); pointer-events:none;
 }
 .side-labels .lb1{top:46px; right:10px; transform:rotate(90deg); transform-origin:right top; mix-blend-mode:difference}
@@ -182,7 +197,7 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
   box-shadow:0 10px 36px rgba(214,255,63,.22);
 }
 .strip .in{display:inline-block; white-space:nowrap; animation:mq 24s linear infinite}
-.strip .in span{font-weight:700; font-size:11px; letter-spacing:2px; color:var(--ink)}
+.strip .in span{font-weight:700; font-size:11px; letter-spacing:1px; color:var(--ink)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* 分区 */
@@ -200,11 +215,12 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
 .lineup-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .card{
   position:relative; overflow:hidden; border-radius:6px; padding:16px 12px;
-  background:linear-gradient(180deg, rgba(34,26,62,.88), rgba(20,16,36,.94));
+  background:rgba(34,26,62,.88);
   border:1px solid rgba(139,92,246,.3);
-  transition:transform .25s cubic-bezier(.2,.9,.1,1), border-color .25s, box-shadow .25s;
+  transition:border-color .26s cubic-bezier(.2,0,0,1), box-shadow .26s cubic-bezier(.2,0,0,1);
 }
-.card:active{transform:translateY(-3px); border-color:rgba(214,255,63,.65)}
+.card:active{border-color:rgba(214,255,63,.65); box-shadow:0 14px 30px rgba(0,0,0,.45), 5px 5px 0 rgba(139,92,246,.4)}
+.card:active h3{text-shadow:2px 0 var(--acid), -2px 0 var(--volt)}
 .card::before{
   content:""; position:absolute; top:0; left:0; height:2px; width:100%;
   background:linear-gradient(90deg, var(--acid), var(--volt));
@@ -223,7 +239,8 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
 .card .blob-mini::after{content:""; position:absolute; inset:8%; border-radius:inherit; background:radial-gradient(36% 28% at 32% 26%, rgba(255,255,255,.85), transparent 70%)}
 .card h3{
   font-family:var(--serif); font-weight:900; font-style:italic; font-size:18px;
-  transform:skewX(-6deg); display:inline-block; letter-spacing:.5px;
+  transform:skewX(-6deg); display:inline-block; letter-spacing:1px;
+  transition:text-shadow .26s cubic-bezier(.2,0,0,1);
 }
 .card .role{margin-top:8px; font-size:9px; letter-spacing:1.5px; color:var(--acid)}
 .card:nth-child(even) .role{color:var(--volt-soft)}
@@ -242,7 +259,7 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
 .tiers{display:grid; grid-template-columns:1fr; gap:18px}
 .tier{
   position:relative; overflow:hidden; border-radius:8px; padding:22px 18px;
-  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  background:var(--panel2);
   border:1px solid rgba(199,211,228,.16); display:flex; flex-direction:column;
 }
 .tier .name{font-family:var(--serif); font-style:italic; font-weight:900; font-size:17px; letter-spacing:1px}
@@ -254,8 +271,12 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
 .tier .buy{
   display:block; text-align:center; padding:12px 0; margin-top:18px;
   border:1px solid rgba(214,255,63,.7); border-radius:4px; color:var(--acid);
-  font-weight:700; font-size:12px; letter-spacing:4px; text-decoration:none;
+  font-weight:700; font-size:12px; letter-spacing:1px; text-decoration:none;
+  transition:background-color .09s cubic-bezier(.2,0,0,1), color .09s cubic-bezier(.2,0,0,1),
+             border-color .09s cubic-bezier(.2,0,0,1), box-shadow .16s cubic-bezier(.2,0,0,1),
+             transform .16s cubic-bezier(.2,0,0,1);
 }
+.tier:not(.sold) .buy:active{transform:scale(.985); background:var(--acid); color:var(--ink); box-shadow:4px 4px 0 rgba(139,92,246,.8)}
 .tier.hot{
   background:linear-gradient(165deg, var(--acid-soft), var(--acid) 46%, #B8E62E);
   border:none; color:var(--ink); transform:rotate(-1deg);
@@ -269,7 +290,7 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
 .tier.hot .buy{background:var(--ink); border-color:var(--ink); color:var(--acid)}
 .badge{
   position:absolute; top:-12px; right:14px; background:var(--volt); color:#FFFFFF;
-  font-size:9px; font-weight:700; letter-spacing:2px; padding:4px 10px; border-radius:2px;
+  font-size:10px; font-weight:700; letter-spacing:2px; padding:4px 10px; border-radius:2px;
   transform:rotate(3deg); box-shadow:2px 2px 0 rgba(20,16,36,.55); z-index:2;
 }
 .tier.sold{filter:grayscale(.55); border-style:dashed}
@@ -277,7 +298,7 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
 .tier.sold .buy{opacity:.45}
 .soldout{
   position:absolute; top:18px; right:-30px; background:var(--volt); color:#FFFFFF;
-  font-size:9px; font-weight:700; letter-spacing:3px; padding:4px 38px;
+  font-size:10px; font-weight:700; letter-spacing:2px; padding:4px 38px;
   transform:rotate(32deg); box-shadow:0 5px 14px rgba(0,0,0,.4); z-index:2;
 }
 
@@ -287,7 +308,7 @@ a:focus-visible{outline:2px solid var(--acid); outline-offset:3px}
   border:1px solid rgba(199,211,228,.18); border-radius:8px; padding:22px 18px;
   background:rgba(23,18,48,.62); position:relative; overflow:hidden;
 }
-.panel h3{font-size:12px; letter-spacing:2px; color:var(--acid); margin-bottom:12px}
+.panel h3{font-size:12px; letter-spacing:1px; color:var(--acid); margin-bottom:12px}
 .panel h3::before{content:"▚ "; color:var(--volt)}
 .panel p{font-size:12px; color:var(--dim); line-height:2}
 .panel b{color:var(--paper)}
@@ -302,6 +323,7 @@ footer{
 .warn{color:var(--acid); animation:blink 2.4s steps(2) infinite}
 
 @media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important; transition:none!important}
 }
 </style>
@@ -386,7 +408,7 @@ footer{
         <a class="btn-acid" href="#tickets"><span>抢购早鸟票 ¥268</span></a>
         <a class="btn-ghost" href="#lineup"><span>查看阵容 LINE-UP</span></a>
       </div>
-      <p class="hero-note">⚠ 18+ 凭证入场 · 双日通票含地下通道接驳 · 雨衣由主办方发放（真的会下酸雨）</p>
+      <p class="hero-note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></svg>18+ 凭证入场 · 双日通票含地下通道接驳 · 雨衣由主办方发放（真的会下酸雨）</p>
     </div>
   </section>
 
