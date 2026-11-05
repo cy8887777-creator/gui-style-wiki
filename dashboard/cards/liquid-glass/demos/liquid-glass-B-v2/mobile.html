@@ -108,6 +108,9 @@ body.night .lg-scene{filter:brightness(.72) saturate(1.06)}
 
 /* ============ ② 玻璃状态胶囊 ============ */
 .lg-capsule{border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:9px 16px 9px 20px}
+/* 状态胶囊去玻璃化：中性半透明实底（玻璃层预算让给控制中心/媒体/滑块） */
+.lg-capsule{background:rgba(13,38,45,.62);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 2px 8px rgba(6,43,51,.3)}
+.lg-capsule::before,.lg-capsule::after{display:none}
 .lg-capsule .tm{font-size:16.5px;font-weight:700}
 .lg-capsule .rt{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:rgba(255,255,255,.92)}
 .lg-capsule .rt svg{width:25px;height:13px}
@@ -172,7 +175,7 @@ body.night .lg-scene{filter:brightness(.72) saturate(1.06)}
 .lg-cover::before{
   content:""; position:absolute; top:-40%; left:-60%; width:60%; height:180%; transform:rotate(18deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
-  animation:sheen 7s ease-in-out 1.2s infinite;
+  animation:sheen 7s ease-in-out 1.2s 1;
 }
 @keyframes sheen{0%,72%{left:-60%}92%,100%{left:120%}}
 .meta{flex:1;min-width:0}
@@ -259,8 +262,8 @@ body.night .lg-scene{filter:brightness(.72) saturate(1.06)}
 .home{width:118px;height:5px;border-radius:99px;background:rgba(255,255,255,.72);margin:10px auto 0;box-shadow:0 1px 4px rgba(6,43,51,.3)}
 
 /* ============ 凝胶触碰形变：按压快、回弹一次性弹簧 ≤300ms，无循环 ============ */
-[data-gel]{transition:transform .3s var(--gel)}
-[data-gel].gel{transform:scale(.93);transition:transform .15s var(--snap)}
+[data-gel]{transition:transform .3s var(--gel),filter .3s var(--gel)}
+[data-gel].gel{transform:scale(.93);filter:brightness(1.22);transition:transform .15s var(--snap),filter .1s var(--snap)}
 .pill.gel{transform:scale(.95)}
 .ctl button.gel{transform:scale(.9)}
 
@@ -293,7 +296,8 @@ body.night .lg-scene{filter:brightness(.72) saturate(1.06)}
 }
 @media (prefers-reduced-motion:reduce){
   .lg-drift,.lg-cover::before,.main.playing::after,.playing .eq i{animation:none!important}
-  [data-gel],.lg-thumb{transition:none!important}
+  [data-gel],.lg-thumb,.lg-scene,.pill svg{transition:none!important}
+  [data-gel].gel,.lg-thumb.grab{transform:none!important}
 }
 
 /* ============ 适配 ============ */
@@ -459,6 +463,7 @@ function fromE(e){var r=tr.getBoundingClientRect();setV((e.clientX-r.left)/r.wid
 tr.addEventListener('pointerdown',function(e){
   tr.setPointerCapture(e.pointerId);
   th.classList.add('grab');fromE(e);
+  if(navigator.vibrate)navigator.vibrate(6);
   tr.addEventListener('pointermove',fromE);
 });
 ['pointerup','pointercancel'].forEach(function(t){
