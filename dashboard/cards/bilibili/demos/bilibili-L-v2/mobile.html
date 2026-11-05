@@ -67,6 +67,7 @@ svg{flex:none}
 .dm-input{flex:1;min-width:0;border:none;outline:none;font-size:13px;padding:6px 10px;color:var(--t0);background:var(--bg);border-radius:var(--r)}
 .btn-send{background:var(--blue);color:#FFFFFF;font-size:13px;padding:6px 16px;border-radius:var(--r)}
 .btn-send:hover{background:var(--blue-h)}
+.btn-send:active,.btn-follow:active,.dm-toggle:active,.m-act:active{transform:translateY(1px)}
 
 .m-title{margin:10px 0 2px;font-size:15px;line-height:1.5;font-weight:600;color:var(--t0);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tag{display:inline-block;vertical-align:2px;font-size:11px;font-weight:500;line-height:1;padding:2px 5px;border-radius:4px;margin-right:6px}
@@ -118,13 +119,22 @@ svg{flex:none}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:7px 0 6px;font-size:12px;color:var(--t1);min-width:0}
 .tab.on{color:var(--blue)}
 .tab-pub{flex:1.1;display:flex;align-items:flex-end;justify-content:center;position:relative}
-.pub{width:48px;height:48px;border-radius:50%;background:var(--pink);color:#FFFFFF;border:4px solid #FFFFFF;margin-top:-20px;display:flex;align-items:center;justify-content:center}
-.pub:active{background:var(--pink-h)}
+.pub{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#FFFFFF;border:4px solid #FFFFFF;margin-top:-20px;display:flex;align-items:center;justify-content:center}
+.pub:active{background:var(--blue-h)}
 .body-pad{height:64px}
 
 /* 扁平 toast：白底描边，无投影 */
-.toast{position:fixed;left:50%;top:104px;transform:translate(-50%,-8px);background:#FFFFFF;border:1px solid var(--line);color:var(--t0);font-size:13px;padding:8px 16px;border-radius:var(--r);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;white-space:nowrap}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:104px;transform:translate(-50%,-8px);background:#FFFFFF;border:1px solid var(--line);color:var(--t0);font-size:13px;padding:8px 16px;border-radius:var(--r);opacity:0;pointer-events:none;transition:opacity .16s ease-in,transform .16s ease-in;z-index:99;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0);transition:opacity .22s ease-out,transform .22s ease-out}
+
+/* prefers-reduced-motion：弹幕由 JS 降级为静态；UI 反馈去位移 */
+@media (prefers-reduced-motion:reduce){
+  .btn-send:active,.btn-follow:active,.dm-toggle:active,.m-act:active{transform:none}
+  .toast,.toast.show{transition:none}
+  .ld i{animation:none;opacity:.55}
+  .m-act .spin{animation:none}
+  .logo .shy-hands,.logo .shy-blush{transition:none}
+}
 </style>
 </head>
 <body>
@@ -396,6 +406,7 @@ function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeo
 
 /* ---------- 弹幕引擎（与 Web 同构：右→左 / 顶·底 / 逆向 / 高级定位，车道防挡） ---------- */
 var layer=$("dmLayer");
+var REDUCE=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var POOL=["前方高能预警","3、2、1，点火！","泪目了","这是青春啊","爷青回","2005年的夏天回来了","666666","弹幕护体","进度条撑住","画质封神","每年夏天都要来看一次","浪漫至死不渝","第一次来，签到","有生之年系列","DNA动了","安可！再来一遍","许愿池：明年一起看","保护up主","完结撒花","下次一定","白嫖党报道","2333333","awsl","起鸡皮疙瘩了","一整个爱住","打卡第七年","文化输出现场","这一幕我要循环一百遍"];
 function pick(a){return a[(Math.random()*a.length)|0]}
 var LANE_H=24,lanes=0,state=[],items=[],lastT=0,raf=0,enabled=true,interval=850,timer=0,lastW=0;
@@ -416,7 +427,7 @@ function spawn(text,opt){opt=opt||{};if(!enabled&&!opt.user)return;
   else if(m==="top"||m==="bottom"){var L2=freeLane(m);if(L2<0){if(el.parentNode)el.parentNode.removeChild(el);return}
     it.lane=L2;state[L2]={hold:performance.now()+it.hold+400};it.x=(W-w)/2;it.y=m==="top"?L2*LANE_H+3:H-(L2+1)*LANE_H-5}
   else{it.x=W*(.18+Math.random()*.26);it.y=H*.36}
-  el.style.top=it.y+"px";el.style.transform="translateX("+it.x+"px)";el.style.opacity=(m==="scroll"||m==="reverse")?"1":"0";
+  el.style.top=it.y+"px";el.style.transform="translateX("+it.x+"px)";el.style.opacity=(REDUCE||m==="scroll"||m==="reverse")?"1":"0";
   items.push(it)}
 function tick(t){var dt=Math.min(60,t-(lastT||t));lastT=t;var W=layer.clientWidth;
   items=items.filter(function(it){var el=it.el;
@@ -426,9 +437,10 @@ function tick(t){var dt=Math.min(60,t-(lastT||t));lastT=t;var W=layer.clientWidt
       if(it.life>=it.hold){if(el.parentNode)el.parentNode.removeChild(el);if(it.lane>=0&&state[it.lane]&&state[it.lane].hold)state[it.lane]=null;return false}}
     el.style.transform="translateX("+it.x+"px)";return true});
   raf=requestAnimationFrame(tick)}
-function schedule(){clearInterval(timer);timer=setInterval(function(){if(!document.hidden)spawn()},interval)}
+function schedule(){clearInterval(timer);if(REDUCE)return;timer=setInterval(function(){if(!document.hidden)spawn()},interval)}
 measure();
-if(layer.clientWidth>0){raf=requestAnimationFrame(tick);schedule();
+if(layer.clientWidth>0&&REDUCE){for(var i=0;i<5;i++)spawn(null,{mode:"top"})}
+else if(layer.clientWidth>0){raf=requestAnimationFrame(tick);schedule();
   for(var i=0;i<8;i++)spawn(null,{x:layer.clientWidth*(.1+Math.random()*.78)});
   setTimeout(function(){spawn("▲ 高能预警：3、2、1，点火了！",{adv:true,mode:"adv"})},2400)}
 window.addEventListener("resize",function(){if(layer.clientWidth!==lastW){state=[];measure()}});
@@ -440,7 +452,7 @@ $("dmDensity").addEventListener("change",function(){interval=+this.value;schedul
 $("dmOpa").addEventListener("input",function(){layer.style.opacity=this.value/100});
 function sendDm(){var inp=$("dmInput"),v=inp.value.trim();
   if(!v){toast("先输入弹幕内容哦 (・-・*)");return}
-  spawn(v,{user:true,mode:"scroll",x:layer.clientWidth});inp.value="";toast("弹幕发射成功 (゜-゜)つロ")}
+  spawn(v,{user:true,mode:REDUCE?"top":"scroll",x:layer.clientWidth});inp.value="";toast("弹幕发射成功 (゜-゜)つロ")}
 $("dmSend").addEventListener("click",sendDm);
 $("dmInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendDm()});
 

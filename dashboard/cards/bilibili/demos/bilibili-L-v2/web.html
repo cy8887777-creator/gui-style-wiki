@@ -42,8 +42,9 @@ svg{flex:none}
 .vip:hover{color:var(--pink-h)}
 .avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--bg2)}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.btn-post{background:var(--pink);color:#FFFFFF;height:34px;padding:0 16px;border-radius:var(--r);font-size:14px}
-.btn-post:hover{background:var(--pink-h)}
+.btn-post{background:var(--blue);color:#FFFFFF;height:34px;padding:0 16px;border-radius:var(--r);font-size:14px}
+.btn-post:hover{background:var(--blue-h)}
+.btn-post:active,.btn-search:active,.btn-send:active,.btn-follow:active,.dm-toggle:active,.act:active{transform:translateY(1px)}
 
 /* ===== 分区导航横条 ===== */
 .channelline{background:#FFFFFF;border-bottom:1px solid var(--line)}
@@ -107,6 +108,7 @@ svg{flex:none}
 .p-chip{font-size:12px;line-height:1;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.22)}
 .p-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(0,0,0,.25);color:#FFFFFF;display:flex;align-items:center;justify-content:center;transition:transform .2s}
 .p-play:hover{transform:translate(-50%,-50%) scale(1.08)}
+.p-play:active{transform:translate(-50%,-50%) scale(.97)}
 .p-ctrl{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0));color:#FFFFFF;font-size:13px}
 .prog{height:3px;background:rgba(255,255,255,.3);border-radius:2px;position:relative;margin-bottom:8px;cursor:pointer}
 .prog-fill{position:absolute;left:0;top:0;bottom:0;width:34%;background:var(--blue);border-radius:2px}
@@ -133,7 +135,7 @@ svg{flex:none}
 
 /* 三连动作区 */
 .actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.act{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--t1);border:1px solid var(--line);background:#FFFFFF;border-radius:var(--r);padding:6px 14px;transition:color .15s,border-color .15s}
+.act{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--t1);border:1px solid var(--line);background:#FFFFFF;border-radius:var(--r);padding:6px 14px;transition:color .15s,border-color .15s,transform .1s}
 .act:hover{color:var(--blue);border-color:var(--blue)}
 .act.on{color:var(--blue);border-color:var(--blue)}
 .act b{font-weight:400}
@@ -187,8 +189,18 @@ svg{flex:none}
 .foot-links a:hover{color:var(--blue)}
 
 /* 扁平 toast：白底描边，无投影 */
-.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-8px);background:#FFFFFF;border:1px solid var(--line);color:var(--t0);font-size:13px;padding:8px 16px;border-radius:var(--r);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-8px);background:#FFFFFF;border:1px solid var(--line);color:var(--t0);font-size:13px;padding:8px 16px;border-radius:var(--r);opacity:0;pointer-events:none;transition:opacity .16s ease-in,transform .16s ease-in;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0);transition:opacity .22s ease-out,transform .22s ease-out}
+
+/* prefers-reduced-motion：弹幕由 JS 降级为静态；UI 反馈去位移去缩放 */
+@media (prefers-reduced-motion:reduce){
+  .card:hover .cover img{transform:none}
+  .p-play:hover,.p-play:active{transform:translate(-50%,-50%)}
+  .btn-post:active,.btn-search:active,.btn-send:active,.btn-follow:active,.dm-toggle:active,.act:active{transform:none}
+  .toast,.toast.show{transition:none}
+  .ld i{animation:none;opacity:.55}
+  .act .spin{animation:none}
+}
 
 @media (max-width:1100px){
   .grid{grid-template-columns:repeat(4,1fr)}
@@ -572,6 +584,7 @@ function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeo
 
 /* ---------- 弹幕引擎：右→左匀速 / 顶·底静止 / 逆向 / 高级定位，车道分配智能防挡 ---------- */
 var layer=$("dmLayer"),player=$("player");
+var REDUCE=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var POOL=["前方高能预警","3、2、1，点火！","泪目了","这是青春啊","爷青回","2005年的夏天回来了","666666","弹幕护体","进度条撑住","画质封神","每年夏天都要来看一次","浪漫至死不渝","第一次来，签到","有生之年系列","DNA动了","安可！再来一遍","山顶的朋友举起双手","许愿池：明年一起看","保护up主","完结撒花","下次一定","白嫖党报道","2333333","awsl","起鸡皮疙瘩了","一整个爱住","打卡第七年","后面的朋友不要挡镜头","文化输出现场","这一幕我要循环一百遍"];
 function pick(a){return a[(Math.random()*a.length)|0]}
 var LANE_H=26,lanes=0,state=[],items=[],lastT=0,raf=0,enabled=true,interval=850,timer=0,lastW=0;
@@ -592,7 +605,7 @@ function spawn(text,opt){opt=opt||{};if(!enabled&&!opt.user)return;
   else if(m==="top"||m==="bottom"){var L2=freeLane(m);if(L2<0){if(el.parentNode)el.parentNode.removeChild(el);return}
     it.lane=L2;state[L2]={hold:performance.now()+it.hold+400};it.x=(W-w)/2;it.y=m==="top"?L2*LANE_H+4:H-(L2+1)*LANE_H-6}
   else{it.x=W*(.18+Math.random()*.26);it.y=H*.36}
-  el.style.top=it.y+"px";el.style.transform="translateX("+it.x+"px)";el.style.opacity=(m==="scroll"||m==="reverse")?"1":"0";
+  el.style.top=it.y+"px";el.style.transform="translateX("+it.x+"px)";el.style.opacity=(REDUCE||m==="scroll"||m==="reverse")?"1":"0";
   items.push(it)}
 function tick(t){var dt=Math.min(60,t-(lastT||t));lastT=t;var W=layer.clientWidth;
   items=items.filter(function(it){var el=it.el;
@@ -602,9 +615,10 @@ function tick(t){var dt=Math.min(60,t-(lastT||t));lastT=t;var W=layer.clientWidt
       if(it.life>=it.hold){if(el.parentNode)el.parentNode.removeChild(el);if(it.lane>=0&&state[it.lane]&&state[it.lane].hold)state[it.lane]=null;return false}}
     el.style.transform="translateX("+it.x+"px)";return true});
   raf=requestAnimationFrame(tick)}
-function schedule(){clearInterval(timer);timer=setInterval(function(){if(!document.hidden)spawn()},interval)}
+function schedule(){clearInterval(timer);if(REDUCE)return;timer=setInterval(function(){if(!document.hidden)spawn()},interval)}
 measure();
-if(layer.clientWidth>0){raf=requestAnimationFrame(tick);schedule();
+if(layer.clientWidth>0&&REDUCE){for(var i=0;i<5;i++)spawn(null,{mode:"top"})}
+else if(layer.clientWidth>0){raf=requestAnimationFrame(tick);schedule();
   for(var i=0;i<12;i++)spawn(null,{x:layer.clientWidth*(.1+Math.random()*.78)});
   setTimeout(function(){spawn("▲ 高能预警：3、2、1，点火了！",{adv:true,mode:"adv"})},2400)}
 window.addEventListener("resize",function(){if(layer.clientWidth!==lastW){state=[];measure()}});
@@ -616,7 +630,7 @@ $("dmDensity").addEventListener("change",function(){interval=+this.value;schedul
 $("dmOpa").addEventListener("input",function(){layer.style.opacity=this.value/100});
 function sendDm(){var inp=$("dmInput"),v=inp.value.trim();
   if(!v){toast("先输入弹幕内容哦 (・-・*)");return}
-  spawn(v,{user:true,mode:"scroll",x:layer.clientWidth});inp.value="";toast("弹幕发射成功 (゜-゜)つロ")}
+  spawn(v,{user:true,mode:REDUCE?"top":"scroll",x:layer.clientWidth});inp.value="";toast("弹幕发射成功 (゜-゜)つロ")}
 $("dmSend").addEventListener("click",sendDm);
 $("dmInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendDm()});
 
