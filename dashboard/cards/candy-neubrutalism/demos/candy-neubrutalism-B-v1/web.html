@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团子星球 · 把快乐捏成团子</title>
+<meta name="description" content="团子星球是上海的一间三人潮玩小工作室，每周五晚八点上新软糖怪兽盲盒、毛绒和贴纸。">
+<style>
+  :root{
+    --ink:#000000;
+    --muted:#4a4a4a;
+    --paper:#ffffff;
+    --cream:#FDF7C4;
+    --pink-lt:#FCE9F3;
+    --lavender:#EEE6FE;
+    --mint:#DEFCE9;
+    --sky:#DCEBFE;
+    --candy-pink:#FC64AB;
+    --candy-yellow:#FACC00;
+    --candy-purple:#A985FF;
+    --line:2px solid #000;
+    --shadow:4px 4px 0 #000;
+    --shadow-sm:2px 2px 0 #000;
+    --r-sm:8px;
+    --r-md:12px;
+    --r-lg:15px;
+    --ease:cubic-bezier(.4,0,.2,1);
+    --font:"Rubik","Poppins","DM Sans","Manrope","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  :focus-visible{outline:3px solid #000;outline-offset:3px;border-radius:4px}
+
+  /* ---------- 通用控件 ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    border:var(--line);border-radius:999px;
+    padding:14px 28px;font-family:var(--font);
+    font-weight:800;font-size:16px;line-height:1;cursor:pointer;
+    background:var(--paper);color:var(--ink);
+    box-shadow:var(--shadow);
+    transition:transform 80ms var(--ease),box-shadow 80ms var(--ease);
+  }
+  .btn:hover{transform:translate(4px,4px);box-shadow:0 0 0 #000}
+  .btn:active{transform:translate(0,0);box-shadow:var(--shadow);transition-duration:150ms}
+  .btn-primary{background:var(--candy-yellow)}
+  .btn-purple{background:var(--candy-purple)}
+  .btn-pink{background:var(--candy-pink)}
+  .btn .ic{width:20px;height:20px;flex:none}
+  .icon-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:42px;height:42px;border:var(--line);border-radius:var(--r-md);
+    background:var(--paper);cursor:pointer;color:var(--ink);
+    box-shadow:var(--shadow-sm);
+    transition:transform 80ms var(--ease),box-shadow 80ms var(--ease);
+  }
+  .icon-btn:hover{transform:translate(2px,2px);box-shadow:0 0 0 #000}
+  .icon-btn:active{transform:translate(0,0);box-shadow:var(--shadow-sm);transition-duration:150ms}
+  .icon-btn .ic{width:20px;height:20px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    border:var(--line);border-radius:999px;
+    background:var(--paper);box-shadow:var(--shadow-sm);
+    padding:7px 16px;font-size:13px;font-weight:700;
+  }
+  .kicker .ic{width:16px;height:16px}
+  .card{
+    border:var(--line);border-radius:var(--r-lg);
+    background:var(--paper);box-shadow:var(--shadow);
+    transition:transform 80ms var(--ease),box-shadow 80ms var(--ease);
+  }
+  .card:hover{transform:translate(4px,4px);box-shadow:0 0 0 #000}
+  .h2{font-size:34px;font-weight:900;line-height:1.25;letter-spacing:.5px}
+  .h2 .squiggle{width:56px;height:12px;margin-top:10px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
+  .sec-link{
+    display:inline-flex;align-items:center;gap:8px;flex:none;
+    font-weight:700;font-size:15px;padding:10px 18px;
+    border:var(--line);border-radius:999px;background:var(--paper);
+    box-shadow:var(--shadow-sm);
+    transition:transform 80ms var(--ease),box-shadow 80ms var(--ease);
+  }
+  .sec-link:hover{transform:translate(2px,2px);box-shadow:0 0 0 #000}
+  .sec-link .ic{width:16px;height:16px}
+
+  /* ---------- 首屏进场：一次淡入上移 + 同向小 stagger，总量 < 400ms ---------- */
+  @keyframes rise{
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .rise{animation:rise 200ms var(--ease) both}
+  .d1{animation-delay:0ms}
+  .d2{animation-delay:60ms}
+  .d3{animation-delay:120ms}
+  .d4{animation-delay:180ms}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);border-bottom:var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;gap:28px;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;flex:none}
+  .brand .logo-mark{width:34px;height:34px}
+  .nav{display:flex;gap:6px;margin:0 auto}
+  .nav a{
+    padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;
+    border:2px solid transparent;
+    transition:background-color 80ms var(--ease),border-color 80ms var(--ease);
+  }
+  .nav a:hover{background:var(--cream);border-color:#000}
+  .topbar-acts{display:flex;gap:12px;flex:none;align-items:center}
+  .bag-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    border:var(--line);border-radius:999px;background:var(--paper);
+    padding:9px 18px;font-weight:700;font-size:14px;cursor:pointer;
+    box-shadow:var(--shadow-sm);
+    transition:transform 80ms var(--ease),box-shadow 80ms var(--ease);
+  }
+  .bag-btn:hover{transform:translate(2px,2px);box-shadow:0 0 0 #000}
+  .bag-btn .ic{width:18px;height:18px}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--cream);border-bottom:var(--line)}
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:56px;
+    align-items:center;padding:76px 0 92px;
+  }
+  .hero h1{
+    font-size:62px;font-weight:900;line-height:1.15;
+    letter-spacing:1px;margin:26px 0 20px;
+  }
+  .hero-sub{font-size:18px;color:var(--ink);max-width:30em;margin-bottom:28px}
+  .hero-cta{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .hero-note{
+    display:flex;align-items:center;gap:8px;
+    margin-top:18px;font-size:14px;color:var(--muted);
+  }
+  .hero-note .ic{width:16px;height:16px;flex:none}
+  .hero-chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    border:var(--line);border-radius:999px;background:var(--paper);
+    padding:7px 14px;font-size:13px;font-weight:700;
+  }
+  .chip .ic{width:15px;height:15px;flex:none}
+  .hero-art{position:relative;padding:10px 0}
+  .hero-art .mascot{width:100%;max-width:430px;margin:0 auto}
+  .hero-sticker{
+    position:absolute;top:6px;right:8px;
+    transform:rotate(3deg);
+    background:var(--paper);border:var(--line);border-radius:999px;
+    box-shadow:var(--shadow-sm);
+    padding:8px 16px;font-size:13px;font-weight:800;
+  }
+  .hero-sticker b{color:var(--candy-pink)}
+  .hero-squiggle{position:absolute;left:4px;bottom:22px;width:64px;height:14px}
+
+  /* ---------- 服务承诺：不对称卡组 ---------- */
+  .promise{padding:96px 0}
+  .promise-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:26px}
+  .promise-col{display:grid;gap:26px;align-content:start}
+  .p-card{padding:30px 32px;position:relative}
+  .p-card.wide{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;background:var(--mint)}
+  .p-card.sky{background:var(--sky)}
+  .p-card.cream{background:var(--cream)}
+  .p-ic{
+    width:64px;height:64px;flex:none;
+    border:var(--line);border-radius:var(--r-md);
+    background:var(--paper);box-shadow:var(--shadow-sm);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .p-ic .ic{width:32px;height:32px}
+  .p-card h3{font-size:21px;font-weight:800;margin-bottom:10px}
+  .p-card p{font-size:15px;color:var(--muted)}
+  .p-num{
+    position:absolute;top:22px;right:24px;
+    font-size:13px;font-weight:800;
+    border:var(--line);border-radius:999px;background:var(--paper);
+    box-shadow:var(--shadow-sm);padding:3px 12px;
+  }
+  .p-card.wide .p-body h3{padding-right:64px}
+
+  /* ---------- 本周上架：主推加宽 + 普通卡 ---------- */
+  .drops{padding:88px 0 100px}
+  .drops-grid{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:22px;align-items:stretch}
+  .prod{display:flex;flex-direction:column;overflow:hidden}
+  .prod-art{
+    position:relative;border-bottom:var(--line);
+    height:196px;display:flex;align-items:center;justify-content:center;
+  }
+  .prod-art svg{height:150px;width:auto}
+  .art-cream{background:var(--cream)}
+  .art-mint{background:var(--mint)}
+  .art-sky{background:var(--sky)}
+  .art-lav{background:var(--lavender)}
+  .flag{
+    position:absolute;top:14px;left:14px;
+    border:2px solid #000;border-radius:999px;
+    background:var(--paper);box-shadow:var(--shadow-sm);
+    padding:4px 12px;font-size:12px;font-weight:800;
+  }
+  .flag-pink{background:var(--candy-pink)}
+  .prod-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .prod-body h3{font-size:16px;font-weight:800;line-height:1.4}
+  .prod-body p{font-size:13px;color:var(--muted);line-height:1.6;flex:1}
+  .prod-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .price{font-size:22px;font-weight:900}
+  .price small{font-size:13px;font-weight:700;color:var(--muted);margin-left:6px}
+  .buy{
+    width:40px;height:40px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    border:var(--line);border-radius:var(--r-md);
+    background:var(--paper);box-shadow:var(--shadow-sm);color:var(--ink);
+    transition:transform 80ms var(--ease),box-shadow 80ms var(--ease);
+  }
+  .buy:hover{transform:translate(2px,2px);box-shadow:0 0 0 #000}
+  .buy:active{transform:translate(0,0);box-shadow:var(--shadow-sm);transition-duration:150ms}
+  .buy .ic{width:18px;height:18px}
+  .prod-feature .prod-body h3{font-size:19px}
+
+  /* ---------- 本季主打：薰衣草大面 ---------- */
+  .season{background:var(--lavender);border-top:var(--line);border-bottom:var(--line)}
+  .season-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;
+    align-items:center;padding:96px 0;
+  }
+  .season h2{margin:22px 0 16px}
+  .season-lede{font-size:16px;margin-bottom:26px;max-width:32em}
+  .flavors{list-style:none;display:grid;gap:12px;margin-bottom:30px}
+  .flavor{
+    display:flex;align-items:center;gap:14px;
+    background:var(--paper);border:var(--line);border-radius:var(--r-md);
+    padding:12px 18px;
+  }
+  .flavor svg{width:40px;height:40px;flex:none}
+  .flavor b{font-size:15px;font-weight:800;flex:none}
+  .flavor span{font-size:14px;color:var(--muted)}
+  .flavor-hidden{background:var(--paper);box-shadow:var(--shadow-sm)}
+  .flavor-hidden b em{font-style:normal;color:var(--candy-pink)}
+  .season-cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .season-cta .tip{font-size:14px;color:var(--muted)}
+  .lineup-card{padding:34px 30px 26px;background:var(--paper)}
+  .lineup-card svg{width:100%;height:auto}
+  .lineup-names{
+    display:flex;justify-content:space-between;gap:8px;
+    margin-top:16px;font-size:13px;font-weight:700;
+  }
+  .lineup-names i{font-style:normal;color:var(--muted);font-weight:600}
+  .lineup-sticker{
+    margin:18px auto 0;width:max-content;
+    transform:rotate(-2deg);
+    border:var(--line);border-radius:999px;background:var(--pink-lt);
+    box-shadow:var(--shadow-sm);padding:6px 16px;
+    font-size:12px;font-weight:800;
+  }
+
+  /* ---------- 订阅 CTA ---------- */
+  .cta{background:var(--pink-lt);border-bottom:var(--line)}
+  .cta-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;
+    align-items:center;padding:88px 0 92px;
+  }
+  .cta h2{margin:20px 0 14px}
+  .cta-lede{font-size:16px;max-width:30em}
+  .cta-fine{margin-top:16px;font-size:13px;color:var(--muted)}
+  .cta-fine b{color:var(--ink)}
+  .form-card{padding:28px 30px;background:var(--paper)}
+  .form-card label{display:block;font-size:14px;font-weight:800;margin-bottom:10px}
+  .form-row{display:flex;gap:14px}
+  .form-row input{
+    flex:1;min-width:0;
+    border:var(--line);border-radius:999px;
+    padding:13px 22px;font-family:var(--font);font-size:15px;color:var(--ink);
+    background:var(--paper);
+    transition:box-shadow 80ms var(--ease);
+  }
+  .form-row input::placeholder{color:#8a8a8a}
+  .form-row input:focus{outline:none;box-shadow:3px 3px 0 #000}
+  .form-note{margin-top:14px;font-size:13px;color:var(--muted)}
+  .form-note b{color:var(--ink)}
+
+  /* ---------- 页脚 ---------- */
+  .footer{padding:60px 0 40px}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+  .footer .brand{margin-bottom:14px}
+  .footer-blurb{font-size:14px;color:var(--muted);max-width:24em}
+  .footer h4{font-size:14px;font-weight:800;margin-bottom:14px}
+  .footer ul{list-style:none;display:grid;gap:9px}
+  .footer ul a{
+    font-size:14px;color:var(--muted);
+    border-bottom:2px solid transparent;
+    transition:color 80ms var(--ease),border-color 80ms var(--ease);
+  }
+  .footer ul a:hover{color:var(--ink);border-color:#000}
+  .footer-base{
+    margin-top:48px;padding-top:22px;border-top:var(--line);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:13px;color:var(--muted);
+  }
+
+  /* ---------- 窄屏兜底（仅 max-width，不做 390 定宽） ---------- */
+  @media (max-width:1020px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero h1{font-size:48px}
+    .promise-grid{grid-template-columns:1fr}
+    .drops-grid{grid-template-columns:1fr 1fr}
+    .season-grid,.cta-grid{grid-template-columns:1fr;gap:36px}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .nav{display:none}
+  }
+  @media (max-width:640px){
+    .drops-grid{grid-template-columns:1fr}
+    .hero h1{font-size:38px}
+    .sec-head{flex-direction:column;align-items:flex-start}
+  }
+
+  /* ---------- 动效减量 ---------- */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation:none!important;
+      transition:none!important;
+      scroll-behavior:auto!important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 图标库：全部内联 SVG，黑描边勾线 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="-16 -16 32 32">
+      <path d="M0 -14 L3.5 -4.9 L13.3 -4.3 L5.7 1.9 L8.2 11.3 L0 6 L-8.2 11.3 L-5.7 1.9 L-13.3 -4.3 L-3.5 -4.9 Z"
+        fill="#FACC00" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-squiggle" viewBox="0 0 56 12">
+      <path d="M2 8 Q8 2 14 8 T26 8 T38 8 T50 8" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M15.5 15.5 L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24">
+      <path d="M5 8 H19 L17.6 20.4 A2.4 2.4 0 0 1 15.2 22.5 H8.8 A2.4 2.4 0 0 1 6.4 20.4 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M8.5 8 V6.5 A3.5 3.5 0 0 1 15.5 6.5 V8" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12 H20 M13 5 L20 12 L13 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24">
+      <rect x="2" y="7" width="12" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M14 10 H18 L21 13 V16 H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="6.5" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="17" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M3 10 H21 M8 3 V7 M16 3 V7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-seal" viewBox="0 0 24 24">
+      <circle cx="12" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M9.5 10 L11.3 11.8 L14.8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8.5 15.4 L6.8 21 L12 18.6 L17.2 21 L15.5 15.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-parcel" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M3 12 H21 M12 7 V12" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M8.5 7 L10.5 3.5 H13.5 L15.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20 C6 15.5 3 12.5 3 9 A4.6 4.6 0 0 1 12 7 A4.6 4.6 0 0 1 21 9 C21 12.5 18 15.5 12 20 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M5.5 17 H18.5 M6.5 17 V11 A5.5 5.5 0 0 1 17.5 11 V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M9.8 20 A2.3 2.3 0 0 0 14.2 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="团子星球首页">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="12" cy="10" r="6" fill="#DEFCE9" stroke="#000" stroke-width="2"/>
+        <circle cx="28" cy="10" r="6" fill="#DEFCE9" stroke="#000" stroke-width="2"/>
+        <circle cx="20" cy="22" r="14" fill="#DEFCE9" stroke="#000" stroke-width="2"/>
+        <circle cx="15" cy="20" r="2" fill="#000"/>
+        <circle cx="25" cy="20" r="2" fill="#000"/>
+        <path d="M16 26 Q20 30 24 26" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="11" cy="25" r="2.6" fill="#FC64AB" opacity=".32"/>
+        <circle cx="29" cy="25" r="2.6" fill="#FC64AB" opacity=".32"/>
+      </svg>
+      团子星球
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#drops">新品上架</a>
+      <a href="#season">果味系列</a>
+      <a href="#drops">毛绒周边</a>
+      <a href="#promise">售后承诺</a>
+    </nav>
+    <div class="topbar-acts">
+      <button class="icon-btn" type="button" aria-label="搜索怪兽">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      </button>
+      <button class="bag-btn" type="button">
+        <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>
+        购物袋（2）
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero：奶油黄大面 + 白 + 薄荷吉祥物，浅糖果主色三种 -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="rise d1">
+          <span class="kicker">
+            <svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>
+            原创潮玩工作室 · 上海
+          </span>
+        </div>
+        <div class="rise d2">
+          <h1>把快乐捏成团子</h1>
+        </div>
+        <div class="rise d3">
+          <p class="hero-sub">
+            团子星球是三个人的小工作室。每只软糖怪兽都从一块黏土开始：
+            捏型、翻模、上色，最后装进盲盒，漂到你的桌面上。
+          </p>
+        </div>
+        <div class="rise d4">
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#drops">
+              逛逛本周新品
+              <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn" href="#season">看看果味系列</a>
+          </div>
+          <p class="hero-note">
+            <svg class="ic" aria-hidden="true"><use href="#i-squiggle"/></svg>
+            新朋友下单备注「团子」，随盒多塞一张果酱贴纸。
+          </p>
+          <div class="hero-chips">
+            <span class="chip">
+              <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
+              每周五 20:00 上新
+            </span>
+            <span class="chip">
+              <svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>
+              顺丰包邮
+            </span>
+            <span class="chip">
+              <svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>
+              磕碰包补发
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art rise d3">
+        <span class="hero-sticker">第 42 期 · <b>薄荷味团团</b></span>
+        <svg class="mascot" viewBox="0 0 380 340" role="img" aria-label="软团团，一只薄荷味的软糖怪兽，咧嘴笑着">
+          <ellipse cx="196" cy="310" rx="132" ry="14" fill="#000"/>
+          <circle cx="128" cy="94" r="25" fill="#DEFCE9" stroke="#000" stroke-width="3"/>
+          <circle cx="256" cy="94" r="25" fill="#DEFCE9" stroke="#000" stroke-width="3"/>
+          <rect x="86" y="72" width="212" height="228" rx="86" fill="#DEFCE9" stroke="#000" stroke-width="3"/>
+          <rect x="50" y="166" width="46" height="78" rx="23" fill="#DEFCE9" stroke="#000" stroke-width="3" transform="rotate(16 73 205)"/>
+          <rect x="284" y="166" width="46" height="78" rx="23" fill="#DEFCE9" stroke="#000" stroke-width="3" transform="rotate(-16 307 205)"/>
+          <ellipse cx="192" cy="238" rx="64" ry="46" fill="#FDF7C4" stroke="#000" stroke-width="3"/>
+          <rect x="118" y="288" width="52" height="26" rx="13" fill="#DEFCE9" stroke="#000" stroke-width="3"/>
+          <rect x="214" y="288" width="52" height="26" rx="13" fill="#DEFCE9" stroke="#000" stroke-width="3"/>
+          <circle cx="158" cy="152" r="9" fill="#000"/>
+          <circle cx="226" cy="152" r="9" fill="#000"/>
+          <circle cx="161" cy="148" r="3" fill="#fff"/>
+          <circle cx="229" cy="148" r="3" fill="#fff"/>
+          <circle cx="130" cy="176" r="13" fill="#FC64AB" opacity=".28"/>
+          <circle cx="254" cy="176" r="13" fill="#FC64AB" opacity=".28"/>
+          <path d="M164 174 Q192 204 220 174" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+          <path d="M175 185 L175 197 L186 187 Z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M209 185 L209 197 L198 187 Z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M186 236 Q192 242 198 236" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M0 -14 L3.5 -4.9 L13.3 -4.3 L5.7 1.9 L8.2 11.3 L0 6 L-8.2 11.3 L-5.7 1.9 L-13.3 -4.3 L-3.5 -4.9 Z"
+            transform="translate(284 56) rotate(14) scale(1.05)"
+            fill="#FACC00" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <svg class="hero-squiggle" viewBox="0 0 56 12" aria-hidden="true"><use href="#i-squiggle"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务承诺：一宽两窄的不对称卡组 -->
+  <section class="promise" id="promise">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2">在团子星球买东西，不折腾
+          <svg class="squiggle" viewBox="0 0 56 12" aria-hidden="true"><use href="#i-squiggle"/></svg>
+        </h2>
+        <span class="kicker">
+          <svg class="ic" aria-hidden="true"><use href="#i-seal"/></svg>
+          三条都写进售后说明里
+        </span>
+      </div>
+      <div class="promise-grid">
+        <article class="card p-card wide">
+          <div class="p-ic">
+            <svg class="ic" aria-hidden="true"><use href="#i-seal"/></svg>
+          </div>
+          <div class="p-body">
+            <span class="p-num">01</span>
+            <h3>每只怪兽都有出厂编号</h3>
+            <p>随盒附一张手写身份卡，写着它的名字、口味和出生的那一周。收到疑似仿冒品？拍两张照片发给我们，免费换正版，运费我们出。</p>
+          </div>
+        </article>
+        <div class="promise-col">
+          <article class="card p-card sky">
+            <span class="p-num">02</span>
+            <div class="p-ic" style="margin-bottom:16px">
+              <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
+            </div>
+            <h3>周五 20:00 准时上新</h3>
+            <p>上新预告提前三天发在公众号。这周没抢到别急，下周五还有新的。</p>
+          </article>
+          <article class="card p-card cream">
+            <span class="p-num">03</span>
+            <div class="p-ic" style="margin-bottom:16px">
+              <svg class="ic" aria-hidden="true"><use href="#i-parcel"/></svg>
+            </div>
+            <h3>快递磕碰，免费补发</h3>
+            <p>怪兽被压扁了不用退货、不用扯皮。拍两张照片，新的一只已经在路上。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 本周上架：主推整盒端 + 三张单品卡 -->
+  <section class="drops" id="drops">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2">本周上架 · 第 42 期
+          <svg class="squiggle" viewBox="0 0 56 12" aria-hidden="true"><use href="#i-squiggle"/></svg>
+        </h2>
+        <a class="sec-link" href="#drops">
+          看上新日历
+          <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+      <div class="drops-grid">
+
+        <article class="card prod prod-feature">
+          <div class="prod-art art-cream">
+            <span class="flag flag-pink">必出隐藏款</span>
+            <svg viewBox="0 0 140 140" role="img" aria-label="整盒盲盒，盒盖上一只薄荷团团探出头">
+              <circle cx="70" cy="46" r="25" fill="#DEFCE9" stroke="#000" stroke-width="3"/>
+              <circle cx="61" cy="42" r="3.2" fill="#000"/>
+              <circle cx="79" cy="42" r="3.2" fill="#000"/>
+              <circle cx="52" cy="50" r="4.5" fill="#FC64AB" opacity=".3"/>
+              <circle cx="88" cy="50" r="4.5" fill="#FC64AB" opacity=".3"/>
+              <rect x="28" y="62" width="84" height="58" rx="12" fill="#fff" stroke="#000" stroke-width="3"/>
+              <text x="70" y="108" text-anchor="middle" font-size="32" font-weight="900" fill="#000" font-family="inherit">?</text>
+              <rect x="22" y="56" width="96" height="18" rx="8" fill="#FC64AB" stroke="#000" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <h3>整盒端 · 果味系列 12 只装</h3>
+            <p>一次端走整盒，12 只里必出 1 只隐藏「青苹果团」，比单抽省 48 元。</p>
+            <div class="prod-foot">
+              <span class="price">¥780<small>约 ¥65 只</small></span>
+              <a class="buy" href="#top" aria-label="把整盒端加进购物袋">
+                <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card prod">
+          <div class="prod-art art-mint">
+            <span class="flag">本周限定</span>
+            <svg viewBox="0 0 140 140" role="img" aria-label="单抽盲盒，粉色盒盖压着一个问号">
+              <circle cx="70" cy="48" r="24" fill="#DEFCE9" stroke="#000" stroke-width="3"/>
+              <circle cx="62" cy="44" r="3" fill="#000"/>
+              <circle cx="78" cy="44" r="3" fill="#000"/>
+              <rect x="32" y="64" width="76" height="56" rx="12" fill="#FDF7C4" stroke="#000" stroke-width="3"/>
+              <text x="70" y="108" text-anchor="middle" font-size="30" font-weight="900" fill="#000" font-family="inherit">?</text>
+              <rect x="26" y="58" width="88" height="17" rx="8" fill="#FACC00" stroke="#000" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <h3>软团团 · 单抽盲盒</h3>
+            <p>薄荷味常规款，1/72 概率抽中隐藏款。</p>
+            <div class="prod-foot">
+              <span class="price">¥69</span>
+              <a class="buy" href="#top" aria-label="把单抽盲盒加进购物袋">
+                <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card prod">
+          <div class="prod-art art-sky">
+            <span class="flag">限量 300 个</span>
+            <svg viewBox="0 0 140 140" role="img" aria-label="云朵造型的毛绒挂件，正眯眼打盹">
+              <path d="M70 30 V18" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="70" cy="14" r="5.5" fill="none" stroke="#000" stroke-width="3"/>
+              <path d="M30 96 Q14 96 14 80 Q14 66 28 64 Q28 46 46 44 Q52 30 70 30 Q88 30 94 44 Q112 44 114 62 Q128 66 128 80 Q128 96 112 96 Z"
+                fill="#DCEBFE" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M50 68 Q55 73 60 68" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+              <path d="M78 68 Q83 73 88 68" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+              <path d="M64 78 Q69 83 74 78" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="44" cy="78" r="6" fill="#FC64AB" opacity=".28"/>
+              <circle cx="94" cy="78" r="6" fill="#FC64AB" opacity=".28"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <h3>云朵打盹 · 毛绒挂件</h3>
+            <p>短毛绒，挂在包上正好垫手。</p>
+            <div class="prod-foot">
+              <span class="price">¥89</span>
+              <a class="buy" href="#top" aria-label="把云朵挂件加进购物袋">
+                <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card prod">
+          <div class="prod-art art-lav">
+            <span class="flag">36 张入</span>
+            <svg viewBox="0 0 140 140" role="img" aria-label="果酱贴纸包，封口印着一颗星星">
+              <rect x="34" y="30" width="72" height="86" rx="12" fill="#fff" stroke="#000" stroke-width="3"/>
+              <path d="M34 42 A12 12 0 0 1 46 30 H94 A12 12 0 0 1 106 42 V52 H34 Z" fill="#A985FF" stroke="#000" stroke-width="3"/>
+              <path d="M0 -14 L3.5 -4.9 L13.3 -4.3 L5.7 1.9 L8.2 11.3 L0 6 L-8.2 11.3 L-5.7 1.9 L-13.3 -4.3 L-3.5 -4.9 Z"
+                transform="translate(70 82) scale(1.35)"
+                fill="#FACC00" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="48" cy="102" r="4" fill="#05E17A" stroke="#000" stroke-width="2"/>
+              <circle cx="92" cy="102" r="4" fill="#FC64AB" stroke="#000" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <h3>果酱季节 · 贴纸包</h3>
+            <p>防水铜版纸，贴水杯和笔记本电脑都行。</p>
+            <div class="prod-foot">
+              <span class="price">¥19</span>
+              <a class="buy" href="#top" aria-label="把贴纸包加进购物袋">
+                <svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 本季主打：薰衣草大面 + 香芋紫主按钮 -->
+  <section class="season" id="season">
+    <div class="wrap season-grid">
+      <div>
+        <span class="kicker">
+          <svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>
+          本季主打 · 果味系列
+        </span>
+        <h2 class="h2">三个口味，一只隐藏</h2>
+        <p class="season-lede">
+          秋季限定全系列：三款常规口味外加隐藏款。整盒 12 只必出隐藏，
+          集齐三只常规款再晒单，就送限定果酱贴纸一张。
+        </p>
+        <ul class="flavors">
+          <li class="flavor">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="21" r="14" fill="#DEFCE9" stroke="#000" stroke-width="2.5"/>
+              <circle cx="15" cy="19" r="2" fill="#000"/>
+              <circle cx="25" cy="19" r="2" fill="#000"/>
+              <path d="M16 25 Q20 28 24 25" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <b>薄荷团团</b>
+            <span>清醒担当，永远像刚刷完牙。</span>
+          </li>
+          <li class="flavor">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="21" r="14" fill="#FCE9F3" stroke="#000" stroke-width="2.5"/>
+              <circle cx="15" cy="19" r="2" fill="#000"/>
+              <circle cx="25" cy="19" r="2" fill="#000"/>
+              <path d="M16 25 Q20 28 24 25" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="11" cy="23" r="2.6" fill="#FC64AB" opacity=".4"/>
+              <circle cx="29" cy="23" r="2.6" fill="#FC64AB" opacity=".4"/>
+            </svg>
+            <b>蜜桃泡泡</b>
+            <span>社交担当，见谁都要贴贴。</span>
+          </li>
+          <li class="flavor">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="21" r="14" fill="#EEE6FE" stroke="#000" stroke-width="2.5"/>
+              <circle cx="15" cy="19" r="2" fill="#000"/>
+              <circle cx="25" cy="19" r="2" fill="#000"/>
+              <path d="M17 25 Q20 27.5 23 25" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <b>香芋啵啵</b>
+            <span>慢半拍，但记性最好。</span>
+          </li>
+          <li class="flavor flavor-hidden">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="21" r="14" fill="#fff" stroke="#000" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <text x="20" y="26" text-anchor="middle" font-size="16" font-weight="900" fill="#000">?</text>
+            </svg>
+            <b><em>青苹果团 · 隐藏款</em></b>
+            <span>1/72，整盒必出一只。</span>
+          </li>
+        </ul>
+        <div class="season-cta">
+          <a class="btn btn-purple" href="#drops">
+            看看整个系列
+            <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <span class="tip">晒单换贴纸的活动到 12 月 31 日截止。</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="card lineup-card">
+          <svg viewBox="0 0 320 210" role="img" aria-label="果味系列三只团子的合影：薄荷团团、蜜桃泡泡、香芋啵啵">
+            <ellipse cx="160" cy="176" rx="126" ry="11" fill="#000"/>
+            <circle cx="42" cy="66" r="12" fill="#DEFCE9" stroke="#000" stroke-width="3"/>
+            <circle cx="86" cy="66" r="12" fill="#DEFCE9" stroke="#000" stroke-width="3"/>
+            <rect x="22" y="60" width="84" height="106" rx="38" fill="#DEFCE9" stroke="#000" stroke-width="3"/>
+            <circle cx="46" cy="102" r="5" fill="#000"/>
+            <circle cx="82" cy="102" r="5" fill="#000"/>
+            <path d="M56 116 Q64 124 72 116" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="36" cy="112" r="6.5" fill="#FC64AB" opacity=".28"/>
+            <circle cx="92" cy="112" r="6.5" fill="#FC64AB" opacity=".28"/>
+            <circle cx="146" cy="58" r="12" fill="#FCE9F3" stroke="#000" stroke-width="3"/>
+            <circle cx="190" cy="58" r="12" fill="#FCE9F3" stroke="#000" stroke-width="3"/>
+            <rect x="124" y="50" width="88" height="116" rx="40" fill="#FCE9F3" stroke="#000" stroke-width="3"/>
+            <circle cx="150" cy="96" r="5" fill="#000"/>
+            <circle cx="186" cy="96" r="5" fill="#000"/>
+            <path d="M158 110 Q168 120 178 110" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="138" cy="108" r="7" fill="#FC64AB" opacity=".32"/>
+            <circle cx="198" cy="108" r="7" fill="#FC64AB" opacity=".32"/>
+            <path d="M0 -14 L3.5 -4.9 L13.3 -4.3 L5.7 1.9 L8.2 11.3 L0 6 L-8.2 11.3 L-5.7 1.9 L-13.3 -4.3 L-3.5 -4.9 Z"
+              transform="translate(212 44) rotate(12) scale(.8)"
+              fill="#FACC00" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="252" cy="68" r="12" fill="#EEE6FE" stroke="#000" stroke-width="3"/>
+            <circle cx="296" cy="68" r="12" fill="#EEE6FE" stroke="#000" stroke-width="3"/>
+            <rect x="230" y="62" width="84" height="104" rx="38" fill="#EEE6FE" stroke="#000" stroke-width="3"/>
+            <circle cx="254" cy="102" r="5" fill="#000"/>
+            <circle cx="290" cy="102" r="5" fill="#000"/>
+            <path d="M264 116 Q272 122 280 116" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="246" cy="112" r="6.5" fill="#FC64AB" opacity=".25"/>
+            <circle cx="298" cy="112" r="6.5" fill="#FC64AB" opacity=".25"/>
+          </svg>
+          <div class="lineup-names">
+            <span>薄荷团团</span>
+            <span>蜜桃泡泡</span>
+            <span>香芋啵啵</span>
+          </div>
+          <div class="lineup-sticker">隐藏款 · 青苹果团，1/72</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅 CTA：浅粉大面 + 糖果粉主按钮 -->
+  <section class="cta">
+    <div class="wrap cta-grid">
+      <div>
+        <span class="kicker">
+          <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>
+          上新闹钟
+        </span>
+        <h2 class="h2">上新前一小时，短信叫你</h2>
+        <p class="cta-lede">
+          一周只有一条：周五 19:00 发送当期链接，热门款不掐点也能赶上头一波。
+          随时回「退」就能关掉，不烦人。
+        </p>
+        <p class="cta-fine">已经有 <b data-count="28412">28,412</b> 位朋友设了闹钟。</p>
+      </div>
+      <form class="card form-card" id="remind-form" novalidate>
+        <label for="phone">手机号</label>
+        <div class="form-row">
+          <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="11 位手机号" autocomplete="tel">
+          <button class="btn btn-pink" type="submit">提醒我</button>
+        </div>
+        <p class="form-note" id="form-note">只用于上新提醒，不发广告，也不给别人的平台。</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="brand">
+          <svg class="logo-mark" style="width:30px;height:30px" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="22" r="14" fill="#DEFCE9" stroke="#000" stroke-width="2"/>
+            <circle cx="15" cy="20" r="2" fill="#000"/>
+            <circle cx="25" cy="20" r="2" fill="#000"/>
+            <path d="M16 26 Q20 30 24 26" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          团子星球
+        </span>
+        <p class="footer-blurb">上海的一间三人小工作室。捏怪兽、打包、发快递，都是我们自己来。</p>
+      </div>
+      <div>
+        <h4>逛逛</h4>
+        <ul>
+          <li><a href="#drops">本周新品</a></li>
+          <li><a href="#season">果味系列</a></li>
+          <li><a href="#drops">毛绒周边</a></li>
+          <li><a href="#drops">上新日历</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮忙</h4>
+        <ul>
+          <li><a href="#promise">发货与包装</a></li>
+          <li><a href="#promise">售后说明</a></li>
+          <li><a href="#promise">常见问题</a></li>
+          <li><a href="#promise">联系站长</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>工作室</h4>
+        <ul>
+          <li><a href="#top">我们的故事</a></li>
+          <li><a href="#top">摆摊计划</a></li>
+          <li><a href="#top">合作洽谈</a></li>
+          <li><a href="#top">来一起捏怪兽</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>2026 团子星球 Tuanzi Planet · 上海</span>
+      <span>每周五 20:00 上新 · 下期是第 43 期</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var counters = document.querySelectorAll('[data-count]');
+  if (reduced || !('IntersectionObserver' in window)) {
+    counters.forEach(function(el){
+      el.textContent = Number(el.getAttribute('data-count')).toLocaleString('zh-Hans-CN');
+    });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        var el = entry.target;
+        var target = Number(el.getAttribute('data-count'));
+        var started = null;
+        var dur = 800;
+        requestAnimationFrame(function tick(now){
+          if (started === null) started = now;
+          var p = Math.min(1, (now - started) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased).toLocaleString('zh-Hans-CN');
+          if (p < 1) requestAnimationFrame(tick);
+        });
+      });
+    }, { threshold: .6 });
+    counters.forEach(function(el){ io.observe(el); });
+  }
+
+  var form = document.getElementById('remind-form');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      var note = document.getElementById('form-note');
+      btn.textContent = '设好了';
+      note.textContent = '好，周五 19:00 见。想关掉就回一条「退」。';
+    });
+  }
+})();
+</script>
+</body>
+</html>
