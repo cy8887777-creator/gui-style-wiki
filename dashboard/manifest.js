@@ -1,225 +1,6 @@
 window.DSW_DATA = {
  "styles": [
   {
-   "id": "material-design",
-   "zh": "Google Material Design",
-   "en": "Material Design",
-   "family": "reference",
-   "era": "2014",
-   "mode": "both",
-   "tags": [
-    "柔影",
-    "大圆角",
-    "网格",
-    "高饱和"
-   ],
-   "best_for": [
-    "安卓应用",
-    "Google 生态产品",
-    "跨平台工具",
-    "中后台管理系统"
-   ],
-   "avoid_for": [
-    "拟物/复古项目",
-    "iOS 原生应用",
-    "游戏类应用"
-   ],
-   "gui_tier": "main",
-   "heat": 100,
-   "source": "ref",
-   "fp": [
-    "圆角 形状档4-28px+全圆",
-    "阴影 层级影 z1-z24",
-    "色彩 语义角色+动态取色",
-    "字体 Roboto 五组字阶",
-    "网格 8dp",
-    "组件 FAB 悬浮主操作",
-    "反馈 按压波纹 ripple",
-    "动效 emphasized 强缓动",
-    "密度 常规"
-   ],
-   "colors": [
-    {
-     "h": "#6750A4",
-     "name": "M3 主紫",
-     "use": "主操作"
-    },
-    {
-     "h": "#00BFA5",
-     "name": "teal",
-     "use": "次强调（旧版 M2 强调色，非 M3 基线）"
-    },
-    {
-     "h": "#F5F3F7",
-     "name": "M3 面",
-     "use": "表面"
-    }
-   ],
-   "cover": {
-    "t": "flat",
-    "bg": "#F5F3F7",
-    "fg": "#5E35B1",
-    "ac": "#00BFA5",
-    "x2": "#7C4DFF"
-   },
-   "summary": "Google 的系统语言：纸质层级、FAB 悬浮按钮、波纹反馈、Material You 动态取色。安卓世界的宪法——影子的深浅就是信息的轻重。",
-   "one": "Material Design：界面是一叠会发光的纸——影子的深浅，就是信息的轻重。",
-   "platforms": [
-    "web",
-    "web-admin"
-   ],
-   "feel": "明快、弹性、纸感秩序——影子深浅标记信息轻重，FAB 悬浮主操作，波纹反馈处处回应触摸，动态取色让界面随壁纸一起生长。",
-   "evolves_from": "flat-2x",
-   "official_site": "https://m3.material.io/"
-  },
-  {
-   "id": "apple-hig",
-   "zh": "苹果 HIG",
-   "en": "Apple Human Interface Guidelines",
-   "family": "reference",
-   "era": "2007",
-   "mode": "both",
-   "tags": [
-    "大圆角",
-    "柔影",
-    "大量留白",
-    "玻璃透明"
-   ],
-   "best_for": [
-    "iOS/macOS 应用",
-    "内容阅读型应用",
-    "效率工具应用"
-   ],
-   "avoid_for": [
-    "跨平台差异化需求强的产品",
-    "数据密集中后台",
-    "儿童教育产品",
-    "电商大促页面"
-   ],
-   "gui_tier": "main",
-   "heat": 97,
-   "source": "ref",
-   "fp": [
-    "原则 内容为主界面退后",
-    "圆角 10-16px",
-    "阴影 极轻少用",
-    "色数 中立面配语义色",
-    "明暗 亮暗双套成对",
-    "字体 SF系正文17px",
-    "图标 SF Symbols线性",
-    "密度 留白充足",
-    "控件 胶囊按钮系统形态",
-    "材质 玻璃功能层",
-    "导航 大标题折叠",
-    "动效 跟手可中断"
-   ],
-   "colors": [
-    {
-     "h": "#0071E3",
-     "name": "苹果官网按钮蓝（非 HIG systemBlue）",
-     "use": "营销按钮示例（HIG 语义色不写死 hex）"
-    },
-    {
-     "h": "#F5F5F7",
-     "name": "苹果灰白",
-     "use": "底"
-    },
-    {
-     "h": "#1D1D1F",
-     "name": "近黑",
-     "use": "文字"
-    }
-   ],
-   "cover": {
-    "t": "minimal",
-    "bg": "#F5F5F7",
-    "fg": "#1D1D1F",
-    "ac": "#0071E3",
-    "x2": "#1D1D1F"
-   },
-   "summary": "iOS/macOS 的宪法：Clarity/Deference/Depth 三原则（历史版 HIG 表述，现行官方页面文本已不出现）——界面退后让内容当主角。从 1987 年第一本 HIG 到 visionOS，苹果把「克制」做成了专利。",
-   "one": "苹果 HIG：界面退后，内容当主角——克制是最好的高级。",
-   "platforms": [
-    "web",
-    "mobile"
-   ],
-   "feel": "干净、克制、高级——界面退后让内容当主角，SF 字体与大标题折叠撑起秩序，玻璃材质只做功能层，留白就是修养。",
-   "official_site": "https://developer.apple.com/design/human-interface-guidelines/"
-  },
-  {
-   "id": "flat-design",
-   "zh": "扁平设计",
-   "en": "Flat Design",
-   "family": "swiss-minimal",
-   "era": "2010s",
-   "mode": "both",
-   "tags": [
-    "无阴影",
-    "高饱和",
-    "直角",
-    "禁渐变",
-    "几何色块"
-   ],
-   "best_for": [
-    "移动应用",
-    "工具类产品",
-    "企业官网",
-    "信息图表",
-    "儿童教育产品"
-   ],
-   "avoid_for": [
-    "奢侈品牌",
-    "沉浸式叙事",
-    "拟物风格产品"
-   ],
-   "gui_tier": "main",
-   "heat": 96,
-   "source": "csv",
-   "fp": [
-    "圆角 0-4px",
-    "阴影 无",
-    "渐变 禁",
-    "质感 无高光无纹理",
-    "色数 4-6 高饱和",
-    "形状 几何色块",
-    "字体 平台系统字",
-    "层级 排版替代边框",
-    "动效 即时短促换色"
-   ],
-   "colors": [
-    {
-     "h": "#2FA3C7",
-     "name": "湖蓝",
-     "use": "主色块"
-    },
-    {
-     "h": "#FFD54F",
-     "name": "明黄",
-     "use": "点缀形状"
-    },
-    {
-     "h": "#FFFFFF",
-     "name": "白",
-     "use": "文字与底"
-    }
-   ],
-   "cover": {
-    "t": "flat",
-    "bg": "#EAF4FB",
-    "fg": "#2C6E8F",
-    "ac": "#2FA3C7",
-    "x2": "#FFD54F"
-   },
-   "summary": "把拟物的高光和阴影一口气抹掉：纯色块、简单形状、清晰图标。iOS 7 与 Windows Metro 引爆的全球大转向——界面第一次承认自己是「屏」不是「物」。",
-   "one": "扁平设计（Flat Design）：把所有高光阴影擦掉——界面不再假装自己是桌子上的物件。",
-   "platforms": [
-    "web",
-    "web-admin"
-   ],
-   "feel": "清爽、直接、轻快——色块像剪纸一样干净。",
-   "evolves_from": "minimalism"
-  },
-  {
    "id": "ant-design",
    "zh": "阿里 Ant Design",
    "en": "Ant Design",
@@ -291,6 +72,179 @@ window.DSW_DATA = {
    ],
    "feel": "克制、规整、可预期——中性灰底白卡片上一抹拂晓蓝，表格数据当主角、主按钮一屏一颗，把复杂业务翻译成人人会用的中后台普通话。",
    "official_site": "https://ant.design/"
+  },
+  {
+   "id": "flat-design",
+   "zh": "扁平设计",
+   "en": "Flat Design",
+   "family": "swiss-minimal",
+   "era": "2010s",
+   "mode": "both",
+   "tags": [
+    "无阴影",
+    "高饱和",
+    "直角",
+    "禁渐变",
+    "几何色块"
+   ],
+   "best_for": [
+    "移动应用",
+    "工具类产品",
+    "企业官网",
+    "信息图表",
+    "儿童教育产品"
+   ],
+   "avoid_for": [
+    "奢侈品牌",
+    "沉浸式叙事",
+    "拟物风格产品"
+   ],
+   "gui_tier": "main",
+   "heat": 90,
+   "source": "csv",
+   "fp": [
+    "圆角 0-4px",
+    "阴影 无",
+    "渐变 禁",
+    "质感 无高光无纹理",
+    "色数 4-6 高饱和",
+    "形状 几何色块",
+    "字体 平台系统字",
+    "层级 排版替代边框",
+    "动效 即时短促换色"
+   ],
+   "colors": [
+    {
+     "h": "#2FA3C7",
+     "name": "湖蓝",
+     "use": "主色块"
+    },
+    {
+     "h": "#FFD54F",
+     "name": "明黄",
+     "use": "点缀形状"
+    },
+    {
+     "h": "#FFFFFF",
+     "name": "白",
+     "use": "文字与底"
+    }
+   ],
+   "cover": {
+    "t": "flat",
+    "bg": "#EAF4FB",
+    "fg": "#2C6E8F",
+    "ac": "#2FA3C7",
+    "x2": "#FFD54F"
+   },
+   "summary": "把拟物的高光和阴影一口气抹掉：纯色块、简单形状、清晰图标。iOS 7 与 Windows Metro 引爆的全球大转向——界面第一次承认自己是「屏」不是「物」。",
+   "one": "扁平设计（Flat Design）：把所有高光阴影擦掉——界面不再假装自己是桌子上的物件。",
+   "platforms": [
+    "web",
+    "web-admin"
+   ],
+   "feel": "清爽、直接、轻快——色块像剪纸一样干净。",
+   "evolves_from": "minimalism"
+  },
+  {
+   "id": "element-plus",
+   "zh": "饿了么 Element Plus",
+   "en": "Element Plus",
+   "family": "reference",
+   "era": "2021-",
+   "mode": "component-system",
+   "tags": [
+    "栅格",
+    "大量留白",
+    "无阴影",
+    "低饱和"
+   ],
+   "best_for": [
+    "中后台管理系统",
+    "B 端 SaaS",
+    "数据表格类产品",
+    "企业内部工具"
+   ],
+   "avoid_for": [
+    "品牌官网",
+    "营销落地页",
+    "移动端 App",
+    "儿童产品"
+   ],
+   "gui_tier": "main",
+   "heat": 88,
+   "source": "ref",
+   "fp": [
+    "圆角基准 4px",
+    "极浅阴影浅灰分隔线",
+    "主蓝派生浅蓝选中底",
+    "语义四色只表状态",
+    "白容器浮页面灰底",
+    "文字四级灰",
+    "控件高 40/32/24",
+    "输入框聚焦转主蓝",
+    "左导航顶栏内容区",
+    "筛选表格分页三段式",
+    "表格表单密排",
+    "系统栈正文 14px",
+    "动效 0.2-0.3s",
+    "页面零装饰"
+   ],
+   "colors": [
+    {
+     "h": "#409EFF",
+     "name": "品牌蓝",
+     "use": "主按钮/链接/选中"
+    },
+    {
+     "h": "#ECF5FF",
+     "name": "浅蓝",
+     "use": "选中底"
+    },
+    {
+     "h": "#F5F7FA",
+     "name": "底灰",
+     "use": "禁用/填充浅底（fill-color-light）"
+    },
+    {
+     "h": "#F2F3F5",
+     "name": "页面灰",
+     "use": "页面底（bg-color page）"
+    },
+    {
+     "h": "#303133",
+     "name": "主文字",
+     "use": "标题正文"
+    },
+    {
+     "h": "#67C23A",
+     "name": "成功绿",
+     "use": "状态"
+    },
+    {
+     "h": "#E6A23C",
+     "name": "警告橙",
+     "use": "状态"
+    },
+    {
+     "h": "#F56C6C",
+     "name": "危险红",
+     "use": "状态"
+    }
+   ],
+   "cover": {
+    "bg": "#ECF5FF",
+    "fg": "#303133",
+    "ac": "#409EFF"
+   },
+   "summary": "Element Plus：Element UI 的 Vue 3 重制版——饿了么系中后台的桌面端默认脸，#409EFF 主蓝、4px 圆角、表单表格密排。",
+   "one": "把 Vue 生态的中后台做成了流水线——你只管拼表单和表格。",
+   "platforms": [
+    "web",
+    "web-admin"
+   ],
+   "feel": "规整、工业、可预期——像一辆永远准点的班车。",
+   "official_site": "https://element-plus.org/zh-CN/"
   },
   {
    "id": "ecomm-promo",
@@ -460,6 +414,80 @@ window.DSW_DATA = {
    "official_site": "https://vant-ui.github.io/vant/"
   },
   {
+   "id": "apple-hig",
+   "zh": "苹果 HIG",
+   "en": "Apple Human Interface Guidelines",
+   "family": "reference",
+   "era": "2007",
+   "mode": "both",
+   "tags": [
+    "大圆角",
+    "柔影",
+    "大量留白",
+    "玻璃透明"
+   ],
+   "best_for": [
+    "iOS/macOS 应用",
+    "内容阅读型应用",
+    "效率工具应用"
+   ],
+   "avoid_for": [
+    "跨平台差异化需求强的产品",
+    "数据密集中后台",
+    "儿童教育产品",
+    "电商大促页面"
+   ],
+   "gui_tier": "main",
+   "heat": 85,
+   "source": "ref",
+   "fp": [
+    "原则 内容为主界面退后",
+    "圆角 10-16px",
+    "阴影 极轻少用",
+    "色数 中立面配语义色",
+    "明暗 亮暗双套成对",
+    "字体 SF系正文17px",
+    "图标 SF Symbols线性",
+    "密度 留白充足",
+    "控件 胶囊按钮系统形态",
+    "材质 玻璃功能层",
+    "导航 大标题折叠",
+    "动效 跟手可中断"
+   ],
+   "colors": [
+    {
+     "h": "#0071E3",
+     "name": "苹果官网按钮蓝（非 HIG systemBlue）",
+     "use": "营销按钮示例（HIG 语义色不写死 hex）"
+    },
+    {
+     "h": "#F5F5F7",
+     "name": "苹果灰白",
+     "use": "底"
+    },
+    {
+     "h": "#1D1D1F",
+     "name": "近黑",
+     "use": "文字"
+    }
+   ],
+   "cover": {
+    "t": "minimal",
+    "bg": "#F5F5F7",
+    "fg": "#1D1D1F",
+    "ac": "#0071E3",
+    "x2": "#1D1D1F"
+   },
+   "summary": "iOS/macOS 的宪法：Clarity/Deference/Depth 三原则（历史版 HIG 表述，现行官方页面文本已不出现）——界面退后让内容当主角。从 1987 年第一本 HIG 到 visionOS，苹果把「克制」做成了专利。",
+   "one": "苹果 HIG：界面退后，内容当主角——克制是最好的高级。",
+   "platforms": [
+    "web",
+    "mobile"
+   ],
+   "feel": "干净、克制、高级——界面退后让内容当主角，SF 字体与大标题折叠撑起秩序，玻璃材质只做功能层，留白就是修养。",
+   "official_site": "https://developer.apple.com/design/human-interface-guidelines/"
+  },
+  {
    "id": "minimalism",
    "zh": "极简主义",
    "en": "Minimalism",
@@ -531,104 +559,88 @@ window.DSW_DATA = {
    "evolves_from": "swiss-style"
   },
   {
-   "id": "element-plus",
-   "zh": "饿了么 Element Plus",
-   "en": "Element Plus",
+   "id": "weui",
+   "zh": "微信 WeUI 小程序规范",
+   "en": "WeUI",
    "family": "reference",
-   "era": "2021-",
-   "mode": "component-system",
+   "era": "2016-",
+   "mode": "both",
    "tags": [
-    "栅格",
-    "大量留白",
-    "无阴影",
-    "低饱和"
+    "微信绿",
+    "透明黑三级",
+    "cells 语法",
+    "半屏弹层",
+    "关怀模式"
    ],
    "best_for": [
-    "中后台管理系统",
-    "B 端 SaaS",
-    "数据表格类产品",
-    "企业内部工具"
+    "微信小程序与微信内 H5",
+    "政务/银行/民生服务轻应用",
+    "表单+流程型工具页",
+    "需官方可靠感的C端移动页面"
    ],
    "avoid_for": [
-    "品牌官网",
-    "营销落地页",
-    "移动端 App",
-    "儿童产品"
+    "需要独立品牌气质的 App 与营销页",
+    "B 端中后台/数据密集桌面系统",
+    "内容社区/电商卖场/游戏化页面",
+    "需要丰富动效与插画世界观的产品"
    ],
    "gui_tier": "main",
-   "heat": 80,
+   "heat": 84,
    "source": "ref",
    "fp": [
-    "圆角基准 4px",
-    "极浅阴影浅灰分隔线",
-    "主蓝派生浅蓝选中底",
-    "语义四色只表状态",
-    "白容器浮页面灰底",
-    "文字四级灰",
-    "控件高 40/32/24",
-    "输入框聚焦转主蓝",
-    "左导航顶栏内容区",
-    "筛选表格分页三段式",
-    "表格表单密排",
-    "系统栈正文 14px",
-    "动效 0.2-0.3s",
-    "页面零装饰"
+    "单列竖流骨架",
+    "纸面灰底铺白色分组",
+    "0.5px 内缩细线分层",
+    "文字透明黑三级禁纯黑",
+    "微信绿只管确认",
+    "链接蓝只管可点",
+    "警示红只表错误",
+    "彩板只做 10% 彩底标签",
+    "浮层仅 10% 黑投影",
+    "毛玻璃只给导航工具栏",
+    "主按钮圆角 8px",
+    "对话框半屏圆角 12px",
+    "半屏弹层 75% 配抓手条",
+    "cells 行高 56px 组距 8px",
+    "五级字号 22/17/15/14/12",
+    "17px 全库基准字号",
+    "字重只有 400/500 行高 1.4",
+    "系统字体栈零字体资产",
+    "动效两档 0.3s 与 1.5s",
+    "点击态 20% 黑状态层",
+    "排斥涟漪缩放弹性动画",
+    "导航右上预留微信胶囊"
    ],
    "colors": [
     {
-     "h": "#409EFF",
-     "name": "品牌蓝",
-     "use": "主按钮/链接/选中"
+     "h": "#07C160",
+     "name": "微信绿",
+     "use": "只给主按钮/开关/加载圈/输入光标（按下转深 #06AE56）"
     },
     {
-     "h": "#ECF5FF",
-     "name": "浅蓝",
-     "use": "选中底"
+     "h": "#576B95",
+     "name": "链接蓝",
+     "use": "弹窗按钮/取消/文字链接——'绿管确认、蓝管可点'微信独门分工"
     },
     {
-     "h": "#F5F7FA",
-     "name": "底灰",
-     "use": "禁用/填充浅底（fill-color-light）"
-    },
-    {
-     "h": "#F2F3F5",
-     "name": "页面灰",
-     "use": "页面底（bg-color page）"
-    },
-    {
-     "h": "#303133",
-     "name": "主文字",
-     "use": "标题正文"
-    },
-    {
-     "h": "#67C23A",
-     "name": "成功绿",
-     "use": "状态"
-    },
-    {
-     "h": "#E6A23C",
-     "name": "警告橙",
-     "use": "状态"
-    },
-    {
-     "h": "#F56C6C",
-     "name": "危险红",
-     "use": "状态"
+     "h": "#EDEDED",
+     "name": "纸面灰",
+     "use": "页面底（暗色 #111111）；文字三级透明黑 rgba(0,0,0,.9/.55/.3)"
     }
    ],
    "cover": {
-    "bg": "#ECF5FF",
-    "fg": "#303133",
-    "ac": "#409EFF"
+    "bg": "#EDEDED",
+    "fg": "#111111",
+    "ac": "#07C160"
    },
-   "summary": "Element Plus：Element UI 的 Vue 3 重制版——饿了么系中后台的桌面端默认脸，#409EFF 主蓝、4px 圆角、表单表格密排。",
-   "one": "把 Vue 生态的中后台做成了流水线——你只管拼表单和表格。",
+   "summary": "WeUI：微信官方设计系统、全体小程序的视觉底色——灰白纸面上'无风格即风格'的 C 端移动工具规范；'绿管确认、蓝管可点'的微信独门分工，国产设计系统里最早把适老化写进代码变量。",
+   "one": "界面尽量消失，让服务看起来就是微信的一部分——被设计过的元素一出现就越界了。",
    "platforms": [
-    "web",
-    "web-admin"
+    "mobile",
+    "web"
    ],
-   "feel": "规整、工业、可预期——像一辆永远准点的班车。",
-   "official_site": "https://element-plus.org/zh-CN/"
+   "feel": "干净、官方、可靠——像政务大厅而不是商场。",
+   "official_site": "https://weui.io/"
   },
   {
    "id": "glassmorphism",
@@ -773,90 +785,6 @@ window.DSW_DATA = {
    ],
    "feel": "素净、工程、可拥有——黑白灰靠 1px 边框分层，Inter 配等宽 kbd 键帽，代码复制进项目就长成你自己的设计系统。",
    "official_site": "https://ui.shadcn.com/"
-  },
-  {
-   "id": "weui",
-   "zh": "微信 WeUI 小程序规范",
-   "en": "WeUI",
-   "family": "reference",
-   "era": "2016-",
-   "mode": "both",
-   "tags": [
-    "微信绿",
-    "透明黑三级",
-    "cells 语法",
-    "半屏弹层",
-    "关怀模式"
-   ],
-   "best_for": [
-    "微信小程序与微信内 H5",
-    "政务/银行/民生服务轻应用",
-    "表单+流程型工具页",
-    "需官方可靠感的C端移动页面"
-   ],
-   "avoid_for": [
-    "需要独立品牌气质的 App 与营销页",
-    "B 端中后台/数据密集桌面系统",
-    "内容社区/电商卖场/游戏化页面",
-    "需要丰富动效与插画世界观的产品"
-   ],
-   "gui_tier": "main",
-   "heat": 80,
-   "source": "ref",
-   "fp": [
-    "单列竖流骨架",
-    "纸面灰底铺白色分组",
-    "0.5px 内缩细线分层",
-    "文字透明黑三级禁纯黑",
-    "微信绿只管确认",
-    "链接蓝只管可点",
-    "警示红只表错误",
-    "彩板只做 10% 彩底标签",
-    "浮层仅 10% 黑投影",
-    "毛玻璃只给导航工具栏",
-    "主按钮圆角 8px",
-    "对话框半屏圆角 12px",
-    "半屏弹层 75% 配抓手条",
-    "cells 行高 56px 组距 8px",
-    "五级字号 22/17/15/14/12",
-    "17px 全库基准字号",
-    "字重只有 400/500 行高 1.4",
-    "系统字体栈零字体资产",
-    "动效两档 0.3s 与 1.5s",
-    "点击态 20% 黑状态层",
-    "排斥涟漪缩放弹性动画",
-    "导航右上预留微信胶囊"
-   ],
-   "colors": [
-    {
-     "h": "#07C160",
-     "name": "微信绿",
-     "use": "只给主按钮/开关/加载圈/输入光标（按下转深 #06AE56）"
-    },
-    {
-     "h": "#576B95",
-     "name": "链接蓝",
-     "use": "弹窗按钮/取消/文字链接——'绿管确认、蓝管可点'微信独门分工"
-    },
-    {
-     "h": "#EDEDED",
-     "name": "纸面灰",
-     "use": "页面底（暗色 #111111）；文字三级透明黑 rgba(0,0,0,.9/.55/.3)"
-    }
-   ],
-   "cover": {
-    "bg": "#EDEDED",
-    "fg": "#111111",
-    "ac": "#07C160"
-   },
-   "summary": "WeUI：微信官方设计系统、全体小程序的视觉底色——灰白纸面上'无风格即风格'的 C 端移动工具规范；'绿管确认、蓝管可点'的微信独门分工，国产设计系统里最早把适老化写进代码变量。",
-   "one": "界面尽量消失，让服务看起来就是微信的一部分——被设计过的元素一出现就越界了。",
-   "platforms": [
-    "mobile",
-    "web"
-   ],
-   "feel": "干净、官方、可靠——像政务大厅而不是商场。",
-   "official_site": "https://weui.io/"
   },
   {
    "id": "xiaohongshu",
@@ -1017,6 +945,78 @@ window.DSW_DATA = {
    ],
    "feel": "冷、稳、可信的壳，装着热、闹、多彩的内容——金融信任感是底色。",
    "official_site": "https://design.alipay.com/"
+  },
+  {
+   "id": "material-design",
+   "zh": "Google Material Design",
+   "en": "Material Design",
+   "family": "reference",
+   "era": "2014",
+   "mode": "both",
+   "tags": [
+    "柔影",
+    "大圆角",
+    "网格",
+    "高饱和"
+   ],
+   "best_for": [
+    "安卓应用",
+    "Google 生态产品",
+    "跨平台工具",
+    "中后台管理系统"
+   ],
+   "avoid_for": [
+    "拟物/复古项目",
+    "iOS 原生应用",
+    "游戏类应用"
+   ],
+   "gui_tier": "main",
+   "heat": 78,
+   "source": "ref",
+   "fp": [
+    "圆角 形状档4-28px+全圆",
+    "阴影 层级影 z1-z24",
+    "色彩 语义角色+动态取色",
+    "字体 Roboto 五组字阶",
+    "网格 8dp",
+    "组件 FAB 悬浮主操作",
+    "反馈 按压波纹 ripple",
+    "动效 emphasized 强缓动",
+    "密度 常规"
+   ],
+   "colors": [
+    {
+     "h": "#6750A4",
+     "name": "M3 主紫",
+     "use": "主操作"
+    },
+    {
+     "h": "#00BFA5",
+     "name": "teal",
+     "use": "次强调（旧版 M2 强调色，非 M3 基线）"
+    },
+    {
+     "h": "#F5F3F7",
+     "name": "M3 面",
+     "use": "表面"
+    }
+   ],
+   "cover": {
+    "t": "flat",
+    "bg": "#F5F3F7",
+    "fg": "#5E35B1",
+    "ac": "#00BFA5",
+    "x2": "#7C4DFF"
+   },
+   "summary": "Google 的系统语言：纸质层级、FAB 悬浮按钮、波纹反馈、Material You 动态取色。安卓世界的宪法——影子的深浅就是信息的轻重。",
+   "one": "Material Design：界面是一叠会发光的纸——影子的深浅，就是信息的轻重。",
+   "platforms": [
+    "web",
+    "web-admin"
+   ],
+   "feel": "明快、弹性、纸感秩序——影子深浅标记信息轻重，FAB 悬浮主操作，波纹反馈处处回应触摸，动态取色让界面随壁纸一起生长。",
+   "evolves_from": "flat-2x",
+   "official_site": "https://m3.material.io/"
   },
   {
    "id": "ai-native",
@@ -1647,6 +1647,77 @@ window.DSW_DATA = {
    "official_site": "https://linear.app/"
   },
   {
+   "id": "arco",
+   "zh": "字节 Arco Design",
+   "en": "Arco Design",
+   "family": "reference",
+   "era": "2020",
+   "mode": "both",
+   "tags": [
+    "小圆角",
+    "网格",
+    "低饱和",
+    "轻字重标题"
+   ],
+   "best_for": [
+    "新一代中后台",
+    "企业级 SaaS",
+    "字节系产品",
+    "飞书生态应用",
+    "数据密集后台"
+   ],
+   "avoid_for": [
+    "营销落地页",
+    "儿童教育产品",
+    "重品牌 C 端",
+    "移动原生应用"
+   ],
+   "gui_tier": "main",
+   "heat": 68,
+   "source": "ref",
+   "fp": [
+    "圆角 0/2/4/8px",
+    "阴影 三档浅投影",
+    "色数 灰阶+字节蓝",
+    "标题 500 轻字重",
+    "密度 中偏松",
+    "动效 三档 0.1-0.3s",
+    "暗色模式一等公民"
+   ],
+   "colors": [
+    {
+     "h": "#165DFF",
+     "name": "字节蓝",
+     "use": "主操作"
+    },
+    {
+     "h": "#F2F3F5",
+     "name": "底灰",
+     "use": "页面"
+    },
+    {
+     "h": "#1D2129",
+     "name": "文字",
+     "use": "标题"
+    }
+   ],
+   "cover": {
+    "t": "dash",
+    "bg": "#F2F3F5",
+    "fg": "#1D2129",
+    "ac": "#165DFF",
+    "x2": "#FFFFFF"
+   },
+   "summary": "字节跳动的企业级系统：比 AntD 更轻的字重、更松的间距、字节系产品的底座。年轻一代的中后台语法。",
+   "one": "Arco Design：字节系的中后台口音——轻一点的字重，松一点的间距。",
+   "platforms": [
+    "web",
+    "web-admin"
+   ],
+   "feel": "轻、快、松——轻字重标题压住宽松间距，暗色模式从容不迫，新一代中后台没有旧企业软件的沉重感。",
+   "official_site": "https://arco.design/"
+  },
+  {
    "id": "weibo-hot",
    "zh": "微博 热搜广场",
    "en": "Weibo Hot-Search Plaza",
@@ -1729,77 +1800,6 @@ window.DSW_DATA = {
    ],
    "feel": "热闹、密集、议程优先——是报纸广场，不是杂志。",
    "official_site": "https://weibo.com/"
-  },
-  {
-   "id": "arco",
-   "zh": "字节 Arco Design",
-   "en": "Arco Design",
-   "family": "reference",
-   "era": "2020",
-   "mode": "both",
-   "tags": [
-    "小圆角",
-    "网格",
-    "低饱和",
-    "轻字重标题"
-   ],
-   "best_for": [
-    "新一代中后台",
-    "企业级 SaaS",
-    "字节系产品",
-    "飞书生态应用",
-    "数据密集后台"
-   ],
-   "avoid_for": [
-    "营销落地页",
-    "儿童教育产品",
-    "重品牌 C 端",
-    "移动原生应用"
-   ],
-   "gui_tier": "main",
-   "heat": 65,
-   "source": "ref",
-   "fp": [
-    "圆角 0/2/4/8px",
-    "阴影 三档浅投影",
-    "色数 灰阶+字节蓝",
-    "标题 500 轻字重",
-    "密度 中偏松",
-    "动效 三档 0.1-0.3s",
-    "暗色模式一等公民"
-   ],
-   "colors": [
-    {
-     "h": "#165DFF",
-     "name": "字节蓝",
-     "use": "主操作"
-    },
-    {
-     "h": "#F2F3F5",
-     "name": "底灰",
-     "use": "页面"
-    },
-    {
-     "h": "#1D2129",
-     "name": "文字",
-     "use": "标题"
-    }
-   ],
-   "cover": {
-    "t": "dash",
-    "bg": "#F2F3F5",
-    "fg": "#1D2129",
-    "ac": "#165DFF",
-    "x2": "#FFFFFF"
-   },
-   "summary": "字节跳动的企业级系统：比 AntD 更轻的字重、更松的间距、字节系产品的底座。年轻一代的中后台语法。",
-   "one": "Arco Design：字节系的中后台口音——轻一点的字重，松一点的间距。",
-   "platforms": [
-    "web",
-    "web-admin"
-   ],
-   "feel": "轻、快、松——轻字重标题压住宽松间距，暗色模式从容不迫，新一代中后台没有旧企业软件的沉重感。",
-   "official_site": "https://arco.design/"
   },
   {
    "id": "bento-grid",
