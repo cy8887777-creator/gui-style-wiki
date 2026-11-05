@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幻梦哔咔DB · 弹幕视频社区</title>
+<style>
+:root{--blue:#00AEEC;--pink:#FB7299;--bg:#FFFFFF;--grey:#F1F2F3;--ink:#18191C;--sub:#61666D;--deep:#1B1E27;--live:#FF4438}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:none;cursor:pointer;background:none}
+svg{display:block}
+/* ── 顶栏 ── */
+.db-topbar{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--grey);height:60px;display:flex;align-items:center;gap:16px;padding:0 24px}
+.db-logo{display:flex;align-items:center;gap:8px;flex:none}
+.db-logo svg{width:34px;height:34px}
+.db-logo b{font-size:19px;color:var(--blue);letter-spacing:.5px}
+.db-logo i{font-style:normal;font-size:12px;color:var(--sub);border:1px solid var(--grey);border-radius:4px;padding:1px 5px;margin-left:2px}
+.db-search{flex:1;max-width:520px;display:flex;align-items:center;background:var(--grey);border:1px solid transparent;border-radius:10px;height:38px;padding:0 6px 0 14px;transition:border-color .2s,background .2s}
+.db-search:focus-within{background:#fff;border-color:var(--blue)}
+.db-search input{flex:1;border:none;outline:none;background:none;font-size:14px;color:var(--ink)}
+.db-search input::placeholder{color:#9499A0}
+.db-search button{width:56px;height:28px;border-radius:8px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center}
+.db-nav{display:flex;gap:4px;margin-left:auto;flex:none}
+.db-nav a{padding:6px 14px;border-radius:8px;font-size:14px;color:var(--ink);transition:background .2s,color .2s}
+.db-nav a:hover,.db-nav a.on{color:var(--blue);background:rgba(0,174,236,.08)}
+/* ── 分区条 ── */
+.channels{max-width:1280px;margin:16px auto 0;padding:0 24px;display:flex;align-items:center;gap:8px;overflow-x:auto}
+.ch-tab{flex:none;padding:7px 18px;border-radius:20px;font-size:14px;color:var(--sub);background:var(--grey);transition:all .2s}
+.ch-tab:hover{color:var(--blue)}
+.ch-tab.on{background:var(--blue);color:#fff;font-weight:600}
+.ch-live{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--sub);flex:none;font-size:13px}
+.ch-live .dot{width:8px;height:8px;border-radius:50%;background:var(--live);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+/* ── 视频卡网格 ── */
+.grid{max-width:1280px;margin:16px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.v-card{border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+.v-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(24,25,28,.12)}
+.v-cover{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden}
+.v-cover .ph{position:absolute;inset:0;transition:transform .3s ease}
+.v-card:hover .ph{transform:scale(1.04)}
+.v-dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;border-radius:4px;padding:1px 6px}
+.v-badge{position:absolute;left:6px;top:6px;background:var(--pink);color:#fff;font-size:12px;border-radius:4px;padding:1px 6px}
+.v-title{margin:8px 2px 4px;font-size:14px;line-height:1.45;height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500}
+.v-meta{display:flex;align-items:center;gap:6px;padding:2px 2px 10px;color:var(--sub);font-size:12px}
+.v-ava{width:20px;height:20px;border-radius:50%;flex:none}
+.v-meta .num{display:inline-flex;align-items:center;gap:3px}
+.v-meta svg{width:12px;height:12px}
+/* ── 播放器区 ── */
+.player-zone{max-width:1280px;margin:20px auto 0;padding:0 24px;display:grid;grid-template-columns:1fr 340px;gap:20px}
+.player-main{min-width:0}
+.player-shell{position:relative;background:var(--deep);aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+.player-screen{position:absolute;inset:0}
+.dm-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.dm-track{position:absolute;left:100%;white-space:nowrap;font-size:18px;font-weight:600;color:#fff;text-shadow:0 0 2px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;animation:dmroll 9s linear infinite}
+@keyframes dmroll{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 100vw))}}
+.dm-t1{top:12%}.dm-t2{top:34%}.dm-t3{top:58%}
+.dm-t1{animation-duration:10s}.dm-t2{animation-duration:12s;animation-delay:2s}.dm-t3{animation-duration:11s;animation-delay:4s}
+.player-ctl{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(11,13,18,.85));padding:26px 14px 10px;display:flex;align-items:center;gap:12px;color:#fff;font-size:12px}
+.p-btn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;transition:color .2s}
+.p-btn:hover{color:var(--blue)}
+.p-btn svg{width:16px;height:16px}
+.p-bar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25);position:relative}
+.p-bar i{position:absolute;left:0;top:0;bottom:0;width:34%;background:var(--blue);border-radius:2px}
+.p-bar b{position:absolute;left:34%;top:50%;width:10px;height:10px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.p-chip{padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.14);transition:background .2s}
+.p-chip:hover{background:rgba(255,255,255,.28)}
+.p-chip.on{color:var(--blue)}
+.p-time{color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+/* ── 信息与操作 ── */
+.v-head{margin-top:14px}
+.v-head h1{font-size:20px;font-weight:600;line-height:1.4}
+.v-head .stat{margin-top:6px;color:var(--sub);font-size:13px;display:flex;gap:14px}
+.up-row{margin-top:12px;display:flex;align-items:center;gap:10px}
+.up-ava{width:44px;height:44px;border-radius:50%;flex:none}
+.up-info b{font-size:14px;display:block}
+.up-info span{font-size:12px;color:var(--sub)}
+.up-follow{margin-left:10px;padding:7px 22px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px;font-weight:500;transition:filter .2s}
+.up-follow:hover{filter:brightness(1.08)}
+.dm-send{margin-top:12px;display:flex;gap:10px}
+.dm-send input{flex:1;height:38px;border:1px solid #E3E5E7;border-radius:8px;padding:0 14px;outline:none;font-size:14px;color:var(--ink);transition:border-color .2s}
+.dm-send input:focus{border-color:var(--blue)}
+.dm-send button{height:38px;padding:0 24px;border-radius:8px;background:var(--blue);color:#fff;font-size:14px;font-weight:500;transition:filter .2s}
+.dm-send button:hover{filter:brightness(1.08)}
+.trio{margin-top:14px;display:flex;gap:12px}
+.trio button{flex:1;height:44px;border-radius:10px;background:var(--grey);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;transition:all .2s}
+.trio button svg{width:18px;height:18px}
+.trio button:hover{background:var(--pink);color:#fff}
+.trio button.hit{background:var(--pink);color:#fff;transform:scale(1.04)}
+.trio button.coin:hover,.trio button.coin.hit{background:var(--blue)}
+/* ── 右栏 ── */
+.side{min-width:0}
+.side h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--grey)}
+.side h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--live);animation:pulse 1.4s ease-in-out infinite}
+.dm-list{margin-top:8px;height:420px;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.dm-item{display:flex;gap:8px;font-size:13px;padding:7px 10px;border-radius:8px;background:var(--grey);animation:dmIn .4s ease}
+@keyframes dmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dm-item b{color:var(--sub);font-weight:400;flex:none}
+.dm-item span{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-hot{margin-top:18px}
+.side-hot h4{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--ink)}
+.hot-item{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:13px;color:var(--ink)}
+.hot-item i{font-style:normal;width:18px;height:18px;border-radius:4px;background:var(--grey);color:var(--sub);font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.hot-item:nth-child(-n+3) i{background:var(--pink);color:#fff}
+.hot-item:hover{color:var(--blue)}
+/* ── 评论 ── */
+.comments{max-width:1280px;margin:26px auto 0;padding:0 24px 60px;display:grid;grid-template-columns:1fr 340px;gap:20px}
+.c-box{min-width:0}
+.c-head{font-size:16px;font-weight:600;padding-bottom:12px;border-bottom:1px solid var(--grey);display:flex;gap:8px;align-items:baseline}
+.c-head span{font-size:12px;color:var(--sub);font-weight:400}
+.up-card{margin:16px 0;padding:16px;border:1px solid var(--grey);border-radius:10px;display:flex;gap:12px;align-items:flex-start}
+.up-card p{font-size:13px;color:var(--sub)}
+.c-item{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--grey)}
+.c-ava{width:38px;height:38px;border-radius:50%;flex:none}
+.c-body{min-width:0;flex:1}
+.c-body .who{font-size:13px;color:var(--sub)}
+.c-body .who em{font-style:normal;color:var(--blue);border:1px solid var(--blue);border-radius:3px;font-size:11px;padding:0 4px;margin-left:6px}
+.c-body p{font-size:14px;margin:4px 0 6px}
+.c-body .ops{display:flex;gap:16px;font-size:12px;color:var(--sub)}
+.c-body .ops button{display:inline-flex;align-items:center;gap:4px;color:var(--sub);font-size:12px}
+.c-body .ops button:hover{color:var(--blue)}
+.c-body .ops svg{width:13px;height:13px}
+.c-replies{margin-top:10px;padding:10px 14px;background:var(--grey);border-radius:8px;display:flex;flex-direction:column;gap:8px}
+.c-replies .r{font-size:13px;color:var(--ink)}
+.c-replies .r b{color:var(--sub);font-weight:400;margin-right:6px}
+.side-aside{min-width:0}
+.side-aside h4{font-size:14px;font-weight:600;margin-bottom:10px}
+.mini{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--grey)}
+.mini .mv{width:120px;aspect-ratio:16/9;border-radius:8px;flex:none;overflow:hidden;position:relative}
+.mini b{font-size:13px;font-weight:500;line-height:1.45;display:block}
+.mini span{font-size:12px;color:var(--sub)}
+/* ── 渐变封面相册 ── */
+.g1{background:linear-gradient(135deg,#0F2027,#203A43,#2C5364)}
+.g2{background:linear-gradient(135deg,#00AEEC33,#FB729966,#FFD86B)}
+.g3{background:linear-gradient(135deg,#1A2A6C,#B21F1F,#FDB750)}
+.g4{background:linear-gradient(135deg,#134E5E,#71B280)}
+.g5{background:linear-gradient(135deg,#42275A,#734B6D)}
+.g6{background:linear-gradient(135deg,#16222A,#3A6073)}
+.g7{background:linear-gradient(135deg,#2E8B8B33,#00AEEC88,#0F2027)}
+.g8{background:linear-gradient(135deg,#FF7E5F66,#FEB47B33,#1B1E27)}
+.g9{background:linear-gradient(135deg,#0F3443,#34E89E)}
+.g10{background:linear-gradient(135deg,#141E30,#243B55)}
+.g11{background:linear-gradient(135deg,#3E5151,#DECBA4)}
+.g12{background:linear-gradient(135deg,#0B486B33,#F5624D77,#161616)}
+/* 头像渐变 */
+.a1{background:linear-gradient(135deg,#00AEEC,#2C5364)}
+.a2{background:linear-gradient(135deg,#FB7299,#FDB750)}
+.a3{background:linear-gradient(135deg,#34E89E,#0F3443)}
+.a4{background:linear-gradient(135deg,#B21F1F,#FDB750)}
+.a5{background:linear-gradient(135deg,#42275A,#734B6D)}
+.a6{background:linear-gradient(135deg,#3A6073,#16222A)}
+/* 几何装饰(抽象方块致敬) */
+.geo{position:absolute;border-radius:4px;opacity:.5}
+.geo.a{width:26%;height:44%;left:37%;top:28%;background:rgba(255,255,255,.22);border-radius:10px}
+.geo.b{width:8%;height:14%;left:31%;top:38%;background:rgba(255,255,255,.35);transform:rotate(-28deg);border-radius:6px}
+.geo.c{width:8%;height:14%;left:61%;top:38%;background:rgba(255,255,255,.35);transform:rotate(28deg);border-radius:6px}
+.geo.d{width:10%;height:10%;left:45%;top:22%;background:rgba(255,255,255,.4);border-radius:50%}
+.ph-ring{position:absolute;width:14%;aspect-ratio:1;left:43%;top:38%;border-radius:50%;border:3px solid rgba(255,255,255,.55)}
+.ph-line{position:absolute;height:6%;width:46%;left:27%;top:64%;border-radius:3px;background:rgba(255,255,255,.3)}
+@media (prefers-reduced-motion:reduce){
+  .dm-track,.ch-live .dot,.side h3 .dot{animation:none}
+  .v-card:hover{transform:none}
+}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.player-zone,.comments{grid-template-columns:1fr}.side{order:-1}}
+</style>
+</head>
+<body>
+<header class="db-topbar" id="topbar">
+  <a class="db-logo" href="#">
+    <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="10" width="32" height="24" rx="6" stroke="#00AEEC" stroke-width="3"/><path d="M12 4l5 6M28 4l-5 6" stroke="#00AEEC" stroke-width="3" stroke-linecap="round"/><circle cx="15" cy="21" r="2.4" fill="#00AEEC"/><circle cx="25" cy="21" r="2.4" fill="#00AEEC"/><path d="M15 27c2 2 8 2 10 0" stroke="#00AEEC" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <b>幻梦哔咔DB</b><i>弹幕视频</i>
+  </a>
+  <div class="db-search">
+    <svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="9" cy="9" r="6" stroke="#9499A0" stroke-width="2"/><path d="M14 14l4 4" stroke="#9499A0" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="text" placeholder="搜视频、UP主、弹幕热词「今晚吃什么呢」">
+    <button aria-label="搜索"><svg viewBox="0 0 20 20" width="14" height="14" fill="none"><circle cx="9" cy="9" r="6" stroke="#fff" stroke-width="2"/><path d="M14 14l4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav class="db-nav">
+    <a href="#" class="on">首页</a>
+    <a href="#">分区</a>
+    <a href="#">直播</a>
+    <a href="#">关注</a>
+  </nav>
+</header>
+<nav class="channels" id="channels">
+  <a class="ch-tab on" href="#">推荐</a>
+  <a class="ch-tab" href="#">数码评测</a>
+  <a class="ch-tab" href="#">游戏实况</a>
+  <a class="ch-tab" href="#">生活vlog</a>
+  <a class="ch-tab" href="#">知识区</a>
+  <a class="ch-tab" href="#">影视剪辑</a>
+  <div class="ch-live"><span class="dot"></span>2.4 万人正在看直播</div>
+</nav>
+<section class="grid" id="grid">
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g1"><span class="geo a"></span><span class="geo d"></span><span class="ph-ring"></span></div><span class="v-dur">12:47</span></div>
+    <h3 class="v-title">把旗舰机拆到只剩主板：内部做工与散热布局深度解析</h3>
+    <div class="v-meta"><span class="v-ava a1"></span><span class="num"><i class="ico-play"></i>87.2万</span><span class="num"><i class="ico-dm"></i>4.1万</span></div>
+  </article>
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g3"><span class="geo b"></span><span class="geo c"></span><span class="geo a"></span></div><span class="v-dur">08:15</span></div>
+    <h3 class="v-title">速通纪录再次刷新： Boss 战零伤打法逐帧复盘</h3>
+    <div class="v-meta"><span class="v-ava a4"></span><span class="num"><i class="ico-play"></i>132.6万</span><span class="num"><i class="ico-dm"></i>9.8万</span></div>
+  </article>
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g4"><span class="geo d"></span><span class="ph-line"></span></div><span class="v-dur">21:03</span><span class="v-badge">热门</span></div>
+    <h3 class="v-title">独居第 800 天：把出租屋改造成让自己开心的样子</h3>
+    <div class="v-meta"><span class="v-ava a2"></span><span class="num"><i class="ico-play"></i>64.8万</span><span class="num"><i class="ico-dm"></i>2.3万</span></div>
+  </article>
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g9"><span class="geo a"></span><span class="ph-ring"></span><span class="geo b"></span></div><span class="v-dur">15:40</span></div>
+    <h3 class="v-title">十分钟讲透编译原理：你的代码是怎么变成 01 的</h3>
+    <div class="v-meta"><span class="v-ava a3"></span><span class="num"><i class="ico-play"></i>210.4万</span><span class="num"><i class="ico-dm"></i>12.6万</span></div>
+  </article>
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g10"><span class="geo c"></span><span class="geo a"></span></div><span class="v-dur">06:22</span></div>
+    <h3 class="v-title">两千元自行车通勤一个月：省钱账单与爆胎实录</h3>
+    <div class="v-meta"><span class="v-ava a6"></span><span class="num"><i class="ico-play"></i>45.9万</span><span class="num"><i class="ico-dm"></i>1.8万</span></div>
+  </article>
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g5"><span class="geo d"></span><span class="geo a"></span><span class="ph-line"></span></div><span class="v-dur">32:18</span><span class="v-badge">直播回放</span></div>
+    <h3 class="v-title">八小时开放世界全收集挑战·下半场：终于摸到隐藏结局</h3>
+    <div class="v-meta"><span class="v-ava a5"></span><span class="num"><i class="ico-play"></i>98.3万</span><span class="num"><i class="ico-dm"></i>15.2万</span></div>
+  </article>
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g2"><span class="geo a"></span><span class="ph-ring"></span><span class="geo d"></span></div><span class="v-dur">18:56</span><span class="v-badge">新品</span></div>
+    <h3 class="v-title">折叠屏二连测：屏幕折痕一年后会变成什么样</h3>
+    <div class="v-meta"><span class="v-ava a1"></span><span class="num"><i class="ico-play"></i>76.1万</span><span class="num"><i class="ico-dm"></i>3.4万</span></div>
+  </article>
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g6"><span class="geo b"></span><span class="geo c"></span></div><span class="v-dur">11:09</span></div>
+    <h3 class="v-title">萌新第一次打团本：全程被队友弹幕指挥的爆笑实录</h3>
+    <div class="v-meta"><span class="v-ava a4"></span><span class="num"><i class="ico-play"></i>156.7万</span><span class="num"><i class="ico-dm"></i>21.9万</span></div>
+  </article>
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g7"><span class="geo d"></span><span class="ph-line"></span></div><span class="v-dur">24:33</span></div>
+    <h3 class="v-title">凌晨四点的菜市场：摊主们不为人知的一天</h3>
+    <div class="v-meta"><span class="v-ava a2"></span><span class="num"><i class="ico-play"></i>312.5万</span><span class="num"><i class="ico-dm"></i>28.4万</span></div>
+  </article>
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g11"><span class="geo a"></span><span class="ph-ring"></span></div><span class="v-dur">09:41</span></div>
+    <h3 class="v-title">为什么天空是蓝色的？一场能看懂的瑞利散射讲解</h3>
+    <div class="v-meta"><span class="v-ava a3"></span><span class="num"><i class="ico-play"></i>88.9万</span><span class="num"><i class="ico-dm"></i>5.6万</span></div>
+  </article>
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g8"><span class="geo c"></span><span class="geo b"></span><span class="geo d"></span></div><span class="v-dur">14:02</span><span class="v-badge">合集</span></div>
+    <h3 class="v-title">老款手机暴改复古掌机：焊接翻车三连与最终成品</h3>
+    <div class="v-meta"><span class="v-ava a6"></span><span class="num"><i class="ico-play"></i>59.4万</span><span class="num"><i class="ico-dm"></i>2.7万</span></div>
+  </article>
+  <article class="v-card">
+    <div class="v-cover"><div class="ph g12"><span class="geo a"></span><span class="geo d"></span></div><span class="v-dur">27:55</span></div>
+    <h3 class="v-title">全剧情逐章解析：那些藏在台词里的十处伏笔</h3>
+    <div class="v-meta"><span class="v-ava a5"></span><span class="num"><i class="ico-play"></i>121.8万</span><span class="num"><i class="ico-dm"></i>7.3万</span></div>
+  </article>
+</section>
+<section class="player-zone" id="pzone">
+  <div class="player-main">
+    <div class="player-shell">
+      <div class="player-screen">
+        <span class="geo a" style="left:30%;top:34%;width:40%;height:32%;opacity:.35"></span>
+        <span class="geo b" style="left:24%;top:46%"></span>
+        <span class="geo c" style="left:67%;top:46%"></span>
+        <span class="geo d" style="left:47%;top:24%;opacity:.45"></span>
+        <div class="ph-ring" style="left:44%;top:40%;width:12%"></div>
+      </div>
+      <div class="dm-layer" id="dmLayer"></div>
+      <div class="player-ctl">
+        <button class="p-btn" id="pToggle" aria-label="播放/暂停"><svg viewBox="0 0 16 16"><path id="pIcon" d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button>
+        <span class="p-time">04:52 / 14:02</span>
+        <div class="p-bar"><i></i><b></b></div>
+        <span class="p-chip">1080P</span>
+        <span class="p-chip on" id="dmSwitch">弹幕 开</span>
+        <span class="p-chip">倍速</span>
+        <span class="p-btn" aria-label="全屏"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></span>
+      </div>
+    </div>
+    <div class="v-head" id="vhead">
+      <h1>老款手机暴改复古掌机：焊接翻车三连与最终成品【数码怀旧】</h1>
+      <div class="stat"><span>59.4万播放</span><span>2.7万弹幕</span><span>2026-10-30 发布</span><span>弹幕礼仪：文明发弹，玩梗适度</span></div>
+      <div class="up-row">
+        <span class="up-ava a6"></span>
+        <div class="up-info"><b>焊武帝工坊</b><span>58.2万粉丝 · 216 个视频</span></div>
+        <button class="up-follow">+ 关注</button>
+      </div>
+    </div>
+    <div class="dm-send" id="dmsend">
+      <input type="text" id="dmInput" placeholder="发个弹幕见证成品的诞生吧～" maxlength="60">
+      <button id="dmBtn">发送</button>
+    </div>
+    <div class="trio" id="trio">
+      <button id="likeBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10l4-7c1.5 0 2 1 2 2.5V9h6.5c1 0 1.8.9 1.5 2l-1.4 5.4A2 2 0 0 1 13.7 18H5m-2-8v8"/></svg>点赞 8.9万</button>
+      <button class="coin" id="coinBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5v9M7.5 8h5M7.5 12h5"/></svg>投币 1.2万</button>
+      <button id="starBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2l2.4 5 5.6.7-4.1 3.8 1.1 5.5L10 14.2 4.9 17l1.1-5.5L2 7.7l5.6-.7z"/></svg>收藏 3.6万</button>
+      <button id="shareBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 3l6 5-6 5v-3.5C6.5 9.5 4 12 3 15c0-5 3-8 8-8.5z"/></svg>转发 6427</button>
+    </div>
+  </div>
+  <aside class="side" id="side"></aside>
+</section>
+<section class="comments" id="comments">
+  <div class="c-box" id="cbox"></div>
+  <aside class="side-aside" id="caside"></aside>
+</section>
+<script>
+/* JS_IN_PLACEHOLDER */
+</script>
+</body>
+</html>
