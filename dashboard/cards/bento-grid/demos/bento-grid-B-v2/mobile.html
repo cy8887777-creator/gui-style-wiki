@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F3">
+<meta name="description" content="格子便当 BentoKit 功能总览：任务看板、专注计时、数据周报与 20+ 应用集成，一张格子桌面装下一天的工作。">
+<title>格子便当 BentoKit · 功能总览</title>
+<style>
+/* ===== 设计令牌：整页唯一色板与形状来源 =====
+   页底 #F5F5F3 / 格白 #FFFFFF / 浅灰格 #EFEFEC
+   深格与主字 #1D1D1F / 深格渐变端点 #3A3A3C / 次字 #6E6E73
+   强调蓝 #0A84FF 全页仅一处 / 柔影 rgba(0,0,0,.06) */
+:root{
+  --bg:#F5F5F3;
+  --cell:#FFFFFF;
+  --cell-gray:#EFEFEC;
+  --ink:#1D1D1F;
+  --ink-2:#3A3A3C;
+  --ink-3:#6E6E73;
+  --accent:#0A84FF;
+  --radius:18px;
+  --gap:12px;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);
+  --shadow-hover:0 2px 4px rgba(0,0,0,.05),0 18px 44px rgba(0,0,0,.10);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+/* ===== 基础重置 ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+html{
+  -webkit-text-size-adjust:100%;
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:14px;
+  line-height:1.6;
+  color:#1D1D1F;
+  background:#F5F5F3;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{
+  background:rgba(29,29,31,.10);
+}
+svg{
+  display:block;
+}
+button{
+  font:inherit;
+}
+
+/* ===== 页面骨架：390 满屏单列 ===== */
+.bento-page{
+  max-width:390px;
+  margin:0 auto;
+  min-height:100vh;
+  background:#F5F5F3;
+  padding:12px 12px calc(16px + env(safe-area-inset-bottom));
+}
+.bento-grid{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+/* ===== 格子基元：统一圆角 + 柔影 ===== */
+.bento-cell{
+  position:relative;
+  border-radius:18px;
+  background:#FFFFFF;
+  overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);
+  transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s cubic-bezier(.22,.61,.36,1);
+}
+.bento-cell:hover{
+  transform:scale(1.02);
+  box-shadow:0 2px 4px rgba(0,0,0,.05),0 18px 44px rgba(0,0,0,.10);
+}
+
+/* ===== 文字基元 ===== */
+.bento-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2px;
+  color:#6E6E73;
+}
+.bento-kicker::before{
+  content:"";
+  width:14px;
+  height:3px;
+  border-radius:2px;
+  background:currentColor;
+  opacity:.5;
+}
+.bento-num{
+  font-size:32px;
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-.5px;
+  font-variant-numeric:tabular-nums;
+}
+.bento-title{
+  font-size:17px;
+  font-weight:700;
+  line-height:1.4;
+  letter-spacing:.2px;
+}
+.bento-desc{
+  font-size:12px;
+  line-height:1.75;
+  color:#6E6E73;
+}
+
+/* ===== 色调变体：深色格 / 唯一强调蓝格 ===== */
+.is-dark{
+  background-color:#1D1D1F;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%);
+  color:#FFFFFF;
+}
+.is-dark .bento-kicker{
+  color:rgba(255,255,255,.52);
+}
+.is-dark .bento-desc{
+  color:rgba(255,255,255,.62);
+}
+.is-accent{
+  background-color:#0A84FF;
+  background-image:linear-gradient(160deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 55%);
+  color:#FFFFFF;
+}
+.is-accent .bento-kicker{
+  color:rgba(255,255,255,.75);
+}
+.is-accent .bento-desc{
+  color:rgba(255,255,255,.80);
+}
+
+/* ===== 顶栏：单行白底 logo + CTA ===== */
+.bento-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:11px 12px 11px 16px;
+}
+.bento-logo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+.bento-logo-mark{
+  width:27px;
+  height:27px;
+  border-radius:9px;
+  background:#1D1D1F;
+  color:#FFFFFF;
+  font-size:13px;
+  font-weight:700;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.bento-logo-name{
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.2px;
+  white-space:nowrap;
+}
+.bento-logo-name em{
+  font-style:normal;
+  font-weight:500;
+  font-size:11px;
+  letter-spacing:.4px;
+  color:#6E6E73;
+  margin-left:7px;
+}
+.nav-pill{
+  border:0;
+  appearance:none;
+  -webkit-appearance:none;
+  background:#EFEFEC;
+  color:#1D1D1F;
+  font-size:12px;
+  font-weight:600;
+  padding:8px 14px;
+  border-radius:999px;
+  cursor:pointer;
+}
+.nav-pill:hover{
+  background:rgba(0,0,0,.09);
+}
+
+/* ===== SEC1 深色主视觉格 ===== */
+.bento-hero{
+  padding:26px 20px 0;
+}
+.bento-hero .bento-kicker{
+  letter-spacing:2.5px;
+}
+.bento-hero .bento-title{
+  margin-top:12px;
+  font-size:23px;
+  line-height:1.42;
+  letter-spacing:.3px;
+}
+.bento-hero .bento-desc{
+  margin-top:8px;
+}
+.bento-hero-panel{
+  margin:22px -20px 0;
+  height:152px;
+  background-color:#3A3A3C;
+  background-image:linear-gradient(165deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 55%);
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  grid-template-rows:1.15fr 1fr;
+  gap:9px;
+  padding:13px 13px 0;
+}
+.bhp{
+  border-radius:11px;
+  background:rgba(255,255,255,.06);
+  padding:11px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0;
+  overflow:hidden;
+}
+.bhp-tall{
+  grid-row:1 / 3;
+}
+.dot-row{
+  display:flex;
+  gap:4px;
+}
+.dot-row i{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:rgba(255,255,255,.24);
+}
+.bhp-bar{
+  display:block;
+  height:7px;
+  border-radius:4px;
+  background:rgba(255,255,255,.13);
+  flex:none;
+}
+.bhp-bar.s1{width:88%;}
+.bhp-bar.s2{width:64%;}
+.bhp-bar.s3{width:44%;}
+.bhp-top{
+  flex-direction:row;
+  align-items:center;
+  gap:10px;
+}
+.bhp-ring{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,.12);
+  border-top-color:rgba(255,255,255,.45);
+  flex:none;
+}
+.bhp-col{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-width:0;
+}
+.bhp-chip{
+  align-self:flex-start;
+  margin-top:auto;
+  font-size:9px;
+  letter-spacing:1px;
+  color:rgba(255,255,255,.45);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;
+  padding:3px 9px;
+  white-space:nowrap;
+}
+
+/* ===== SEC2 数据双列行 ===== */
+.bento-row{
+  display:grid;
+  grid-template-columns:1.08fr 1fr;
+  gap:12px;
+  align-items:stretch;
+}
+.bento-stat{
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.bento-stat .bento-num{
+  margin-top:7px;
+}
+.bento-stat .bento-desc{
+  margin-top:3px;
+  font-size:11px;
+}
+.bento-accent{
+  min-height:132px;
+}
+
+/* ===== SEC3 功能速览长条 ===== */
+.bento-strip{
+  padding:20px 18px 22px;
+}
+.bento-strip .bento-title{
+  margin-top:10px;
+  font-size:16px;
+}
+.bento-strip .bento-desc{
+  margin-top:3px;
+}
+.bs-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:16px;
+}
+.bs-item{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+  min-width:0;
+}
+.bs-item>span:last-child{
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.3px;
+  color:#6E6E73;
+  white-space:nowrap;
+}
+.bento-icon{
+  width:40px;
+  height:40px;
+  border-radius:13px;
+  background:#F5F5F3;
+  color:#1D1D1F;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.bento-icon svg{
+  width:20px;
+  height:20px;
+}
+
+/* ===== SEC4 功能模块 ===== */
+.bento-features{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.tone-gray{
+  background:#EFEFEC;
+}
+.bento-feature{
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  min-height:174px;
+}
+.bento-feature .bento-title{
+  margin-top:12px;
+  font-size:15px;
+}
+.bento-feature .bento-desc{
+  margin-top:3px;
+  font-size:11.5px;
+}
+.mock-board{
+  margin-top:auto;
+  padding-top:14px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  height:64px;
+}
+.mock-col{
+  border-radius:9px;
+  background:rgba(0,0,0,.05);
+  padding:7px 6px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  overflow:hidden;
+}
+.mock-col i{
+  display:block;
+  height:6px;
+  border-radius:3px;
+  background:rgba(0,0,0,.10);
+}
+.mock-col i:first-child{
+  width:70%;
+  background:rgba(0,0,0,.16);
+}
+.mock-col i:nth-child(2){width:90%;}
+.mock-col i:nth-child(3){width:60%;}
+.mock-col i:nth-child(4){width:78%;}
+.mock-ring{
+  margin-top:auto;
+  padding-top:12px;
+}
+.mock-ring span{
+  display:block;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:rgba(0,0,0,.05);
+  background:conic-gradient(rgba(0,0,0,.20) 0 68%,rgba(0,0,0,.05) 68% 100%);
+  position:relative;
+}
+.mock-ring span::after{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border-radius:50%;
+  background:#FFFFFF;
+}
+.bento-feature-wide{
+  grid-column:1 / -1;
+  flex-direction:row;
+  align-items:flex-end;
+  gap:16px;
+  min-height:0;
+}
+.fw-text{
+  flex:1;
+  min-width:0;
+}
+.mock-bars{
+  width:150px;
+  height:58px;
+  padding-bottom:2px;
+  display:flex;
+  align-items:flex-end;
+  gap:6px;
+  flex:none;
+}
+.mock-bars i{
+  flex:1;
+  border-radius:5px 5px 3px 3px;
+  background:linear-gradient(180deg,rgba(0,0,0,.17) 0%,rgba(0,0,0,.05) 100%);
+}
+.mock-bars i:nth-child(1){height:40%;}
+.mock-bars i:nth-child(2){height:62%;}
+.mock-bars i:nth-child(3){height:48%;}
+.mock-bars i:nth-child(4){height:82%;}
+.mock-bars i:nth-child(5){height:100%;}
+
+/* ===== SEC5 集成长条 + 同行右置深色 CTA ===== */
+.bento-row-cta{
+  display:grid;
+  grid-template-columns:1.62fr 1fr;
+  gap:12px;
+  align-items:stretch;
+}
+.bento-integrations{
+  padding:18px 16px 20px;
+}
+.bento-integrations .bento-title{
+  margin-top:9px;
+  font-size:15px;
+}
+.bi-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px 8px;
+  margin-top:14px;
+}
+.bi-item{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  min-width:0;
+}
+.bi-item em{
+  font-style:normal;
+  font-size:10px;
+  letter-spacing:.3px;
+  color:#6E6E73;
+  white-space:nowrap;
+}
+.bento-cta{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
+  padding:16px;
+  min-height:150px;
+  color:#FFFFFF;
+  text-decoration:none;
+}
+.bento-cta .bento-title{
+  font-size:16px;
+}
+.bento-cta .bento-desc{
+  margin-top:3px;
+  font-size:11px;
+}
+.cta-copy{
+  min-width:0;
+}
+.cta-arrow{
+  align-self:flex-end;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:rgba(255,255,255,.10);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.cta-arrow svg{
+  width:15px;
+  height:15px;
+}
+
+/* ===== 页脚 ===== */
+.bento-footer{
+  background:#EFEFEC;
+  box-shadow:0 1px 2px rgba(0,0,0,.03);
+  padding:13px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.bento-footer strong{
+  font-size:11px;
+  font-weight:600;
+  color:#3A3A3C;
+  white-space:nowrap;
+}
+.bento-footer nav{
+  display:flex;
+  gap:12px;
+}
+.bento-footer a{
+  font-size:11px;
+  color:#6E6E73;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+/* ===== 细节补充：图标密度 / 示意文字 / 桌面端画框 =====
+   格距 12px 全局统一；圆角 18px 处于 14-20px 区间；
+   阴影仅一层柔影，hover 只加深不换色；深色格全页两处。 */
+.is-accent .bento-num{
+  text-shadow:0 1px 0 rgba(255,255,255,.12);
+}
+.bento-num{
+  font-feature-settings:"tnum";
+}
+.bhp{
+  border:1px solid rgba(255,255,255,.04);
+}
+.bento-hero .bento-kicker::before{
+  opacity:.4;
+}
+.bs-note{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid rgba(0,0,0,.06);
+  font-size:11px;
+  letter-spacing:.3px;
+  color:#6E6E73;
+}
+.bento-footer a:focus-visible{
+  outline:2px solid rgba(29,29,31,.45);
+  outline-offset:2px;
+  border-radius:4px;
+}
+.bento-kicker::before{
+  flex:none;
+}
+.bento-integrations .bento-desc{
+  margin-top:3px;
+}
+.bi-item .bento-icon{
+  width:38px;
+  height:38px;
+  border-radius:12px;
+}
+.bi-item .bento-icon svg{
+  width:19px;
+  height:19px;
+}
+.bento-hero-panel{
+  height:170px;
+  grid-template-rows:1fr .85fr 28px;
+}
+.bhp-foot{
+  grid-column:1 / -1;
+  flex-direction:row;
+  align-items:center;
+  gap:8px;
+  padding:0 12px;
+}
+.bhp-foot .bhp-bar{
+  height:6px;
+  flex:1;
+}
+.bhp-foot i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:rgba(255,255,255,.28);
+  flex:none;
+}
+.mock-ring span::after{
+  content:"25:00";
+  position:absolute;
+  inset:9px;
+  border-radius:50%;
+  background:#FFFFFF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.5px;
+  color:#6E6E73;
+}
+.nav-pill:active{
+  background:rgba(0,0,0,.12);
+}
+.bento-footer a:hover{
+  color:#3A3A3C;
+}
+@media (min-width:391px){
+  .bento-page{
+    box-shadow:0 0 0 1px rgba(0,0,0,.04),0 24px 60px rgba(0,0,0,.08);
+  }
+}
+@media (max-width:359px){
+  .bento-feature{
+    min-height:158px;
+  }
+}
+
+/* ===== 入场动效：逐格淡入上浮，stagger 40ms ===== */
+.bento-grid.anim .bento-cell{
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .6s ease var(--d,0ms),transform .6s cubic-bezier(.22,.61,.36,1) var(--d,0ms),box-shadow .6s ease var(--d,0ms);
+}
+.bento-grid.anim .bento-cell.is-in{
+  opacity:1;
+  transform:translateY(0);
+}
+.bento-grid.anim .bento-cell.is-in:hover{
+  transform:scale(1.02);
+}
+.nav-pill:focus-visible,
+.bento-cta:focus-visible{
+  outline:2px solid #0A84FF;
+  outline-offset:2px;
+}
+
+/* ===== 降级：reduced-motion 直出终态 ===== */
+@media (prefers-reduced-motion:reduce){
+  .bento-cell,
+  .bento-grid.anim .bento-cell{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+  .bento-cell:hover{
+    transform:none;
+  }
+}
+@media (max-width:359px){
+  .bento-hero .bento-title{
+    font-size:21px;
+  }
+  .bento-num{
+    font-size:28px;
+  }
+  .mock-bars{
+    width:132px;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="bento-page" id="top">
+    <main class="bento-grid" id="bentoGrid">
+      <header class="bento-cell bento-nav">
+        <div class="bento-logo">
+          <span class="bento-logo-mark" aria-hidden="true">B</span>
+          <span class="bento-logo-name">格子便当<em>BentoKit</em></span>
+        </div>
+        <button class="nav-pill" type="button">获取 App</button>
+      </header>
+      <!--SEC1 深色主视觉：#1D1D1F 锚点，产品面板由 CSS 渐变模拟，随格子圆角裁切-->
+      <section class="bento-cell bento-hero is-dark" aria-label="产品主视觉">
+        <p class="bento-kicker">效率工具 · 2.0 全新升级</p>
+        <h1 class="bento-title">把一天的工作，<br>装进一张格子桌面</h1>
+        <p class="bento-desc">任务、文档与提醒各归各位，<br>打开页面就知道下一步做什么。</p>
+        <div class="bento-hero-panel" aria-hidden="true">
+          <div class="bhp bhp-tall">
+            <span class="dot-row"><i></i><i></i><i></i><i></i></span>
+            <span class="bhp-bar s1"></span>
+            <span class="bhp-bar s2"></span>
+            <span class="bhp-bar s3"></span>
+            <span class="bhp-bar s2"></span>
+            <span class="bhp-chip">本周已完成 86%</span>
+          </div>
+          <div class="bhp bhp-top">
+            <span class="bhp-ring"></span>
+            <span class="bhp-col">
+              <span class="bhp-bar s2"></span>
+              <span class="bhp-bar s3"></span>
+            </span>
+          </div>
+          <div class="bhp">
+            <span class="bhp-bar s1"></span>
+            <span class="bhp-bar s3"></span>
+            <span class="bhp-bar s2"></span>
+          </div>
+          <div class="bhp bhp-foot">
+            <i></i>
+            <span class="bhp-bar"></span>
+            <span class="bhp-bar"></span>
+            <span class="bhp-bar"></span>
+          </div>
+        </div>
+      </section>
+      <!--SEC2 双列数据行：#0A84FF 唯一强调格 + 浅灰数据格-->
+      <section class="bento-row" aria-label="效率数据">
+        <div class="bento-cell bento-stat bento-accent is-accent">
+          <p class="bento-kicker">效率提升</p>
+          <p class="bento-num">+38%</p>
+          <p class="bento-desc">接入团队当月平均任务耗时对比</p>
+        </div>
+        <div class="bento-cell bento-stat tone-gray">
+          <p class="bento-kicker">使用规模</p>
+          <p class="bento-num">12,400+</p>
+          <p class="bento-desc">团队正把日常工作搬进格子</p>
+        </div>
+      </section>
+      <!--SEC3 功能速览长条：一句说明 + 3 枚线性圆角图标-->
+      <section class="bento-cell bento-strip" aria-label="功能速览">
+        <p class="bento-kicker">功能速览</p>
+        <h2 class="bento-title">三大核心能力，从收集到回顾</h2>
+        <p class="bento-desc">一格一职，少切换，多专注。</p>
+        <div class="bs-row">
+          <div class="bs-item">
+            <span class="bento-icon">
+              <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><path d="M13 2.5 5.5 13.5H11L10 21.5 17.5 10.5H12.5L13 2.5Z"/></svg>
+            </span>
+            <span>快速收集</span>
+          </div>
+          <div class="bs-item">
+            <span class="bento-icon">
+              <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2.2"/><rect x="13.5" y="4" width="6.5" height="7" rx="2.2"/><rect x="4" y="13.5" width="7" height="6.5" rx="2.2"/><path d="M16.75 14.5v4.5M14.5 16.75H19"/></svg>
+            </span>
+            <span>格子整理</span>
+          </div>
+          <div class="bs-item">
+            <span class="bento-icon">
+              <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><path d="M6.2 15.5v-5a5.8 5.8 0 0 1 11.6 0v5l1.7 2.5H4.5l1.7-2.5z"/><path d="M10.2 20.8a2 2 0 0 0 3.6 0"/></svg>
+            </span>
+            <span>智能提醒</span>
+          </div>
+        </div>
+        <p class="bs-note">全部能力均可单独关闭，数据只留在你的设备上。</p>
+      </section>
+      <!--SEC4 功能模块：浅灰/白双格 + 全宽浅灰格，图标+短句+微渐变示意-->
+      <section class="bento-features" aria-label="功能模块">
+        <article class="bento-cell bento-feature tone-gray">
+          <span class="bento-icon">
+            <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="3.2"/><path d="M9.7 4.5v15M14.6 4.5v8.5"/></svg>
+          </span>
+          <h3 class="bento-title">任务看板</h3>
+          <p class="bento-desc">拖拽即排期，进度一眼看清。支持泳道与截止提醒。</p>
+          <div class="mock-board" aria-hidden="true">
+            <div class="mock-col"><i></i><i></i><i></i><i></i></div>
+            <div class="mock-col"><i></i><i></i><i></i></div>
+            <div class="mock-col"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </article>
+        <article class="bento-cell bento-feature">
+          <span class="bento-icon">
+            <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><circle cx="12" cy="13.3" r="7.2"/><path d="M12 13.3l3.4-3.4M9.5 3.2h5M12 6.1V3.2"/></svg>
+          </span>
+          <h3 class="bento-title">专注计时</h3>
+          <p class="bento-desc">25 分钟一格，深度工作不被打断。结束自动记录专注时长。</p>
+          <div class="mock-ring" aria-hidden="true"><span></span></div>
+        </article>
+        <article class="bento-cell bento-feature bento-feature-wide tone-gray">
+          <div class="fw-text">
+            <span class="bento-icon">
+              <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><path d="M4 20.5h16"/><path d="M7.5 16.8v3.7M12 10.2v10.3M16.5 13.5v7"/></svg>
+            </span>
+            <h3 class="bento-title">数据周报</h3>
+            <p class="bento-desc">每周一自动汇总上周产出，瓶颈提前看见。</p>
+          </div>
+          <div class="mock-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+      </section>
+      <!--SEC5 集成长条白底 + 同行右置深色 CTA 小格-->
+      <section class="bento-row-cta" aria-label="集成生态与开始入口">
+        <div class="bento-cell bento-integrations">
+          <p class="bento-kicker">集成生态</p>
+          <h2 class="bento-title">20+ 常用应用，即插即用</h2>
+          <p class="bento-desc">授权即同步，不用来回搬运。</p>
+          <div class="bi-grid">
+            <div class="bi-item">
+              <span class="bento-icon">
+                <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><path d="M7 4a2 2 0 0 1 2-2h5l4 4v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V4z"/><path d="M14 2v4h4"/></svg>
+              </span>
+              <em>文档</em>
+            </div>
+            <div class="bi-item">
+              <span class="bento-icon">
+                <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10.5h16M9 3v4M15 3v4"/></svg>
+              </span>
+              <em>日历</em>
+            </div>
+            <div class="bi-item">
+              <span class="bento-icon">
+                <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><path d="M20 13.2a3 3 0 0 1-3 3H9.6L4 19.8V6.2a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7z"/></svg>
+              </span>
+              <em>群聊</em>
+            </div>
+            <div class="bi-item">
+              <span class="bento-icon">
+                <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><path d="M7.2 18.5a4 4 0 0 1-.46-7.97 6 6 0 0 1 11.72-1.1 4.1 4.1 0 0 1-.66 8.14H7.2z"/></svg>
+              </span>
+              <em>云盘</em>
+            </div>
+            <div class="bi-item">
+              <span class="bento-icon">
+                <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><path d="m9.2 8.6-4 3.4 4 3.4"/><path d="m14.8 8.6 4 3.4-4 3.4"/></svg>
+              </span>
+              <em>代码</em>
+            </div>
+            <div class="bi-item">
+              <span class="bento-icon">
+                <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><path d="M4 7.8A2.3 2.3 0 0 1 6.3 5.5h3l2 2.2h6.4A2.3 2.3 0 0 1 20 10v6.7a2.3 2.3 0 0 1-2.3 2.3H6.3A2.3 2.3 0 0 1 4 16.7V7.8z"/></svg>
+              </span>
+              <em>文件</em>
+            </div>
+          </div>
+        </div>
+        <a class="bento-cell bento-cta is-dark" href="#top">
+          <div class="cta-copy">
+            <h2 class="bento-title">免费开始</h2>
+            <p class="bento-desc">3 分钟搭好第一张桌面</p>
+          </div>
+          <span class="cta-arrow">
+            <svg viewBox="0 0 24 24"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="1.7"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     aria-hidden="true"><path d="M5.5 12h12"/><path d="m12.5 7 5 5-5 5"/></svg>
+          </span>
+        </a>
+      </section>
+      <footer class="bento-cell bento-footer">
+        <strong>© 2026 格子便当 BentoKit</strong>
+        <nav>
+          <a href="#top">功能</a>
+          <a href="#top">更新日志</a>
+          <a href="#top">支持</a>
+        </nav>
+      </footer>
+    </main>
+  </div>
+  <script>
+    (function () {
+      'use strict';
+      var grid = document.getElementById('bentoGrid');
+      if (!grid) { return; }
+      var cells = [].slice.call(grid.querySelectorAll('.bento-cell'));
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !('IntersectionObserver' in window)) {
+        cells.forEach(function (c) { c.classList.add('is-in'); });
+        return;
+      }
+      grid.classList.add('anim');
+      cells.forEach(function (c, i) { c.style.setProperty('--d', (i * 40) + 'ms'); });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+      cells.forEach(function (c) {
+        io.observe(c);
+        c.addEventListener('transitionend', function (e) {
+          if (e.target === c && e.propertyName === 'transform') {
+            c.style.transitionDelay = '0ms';
+            c.style.transitionDuration = '.35s';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
