@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遥境 OS YuanJing · 沉浸光感</title>
+<style>
+:root{--b:#0A59F7;--bd:#317AF7;--snow:#F1F3F5;--dk:#1A1E24;--t90:rgba(10,16,26,.9);--t60:rgba(10,16,26,.6);--t40:rgba(10,16,26,.4);--t20:rgba(10,16,26,.2);--w90:rgba(255,255,255,.9);--w60:rgba(255,255,255,.6);--w40:rgba(255,255,255,.4);--w20:rgba(255,255,255,.2);--e:cubic-bezier(.33,.1,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F1F3F5;color:var(--t90);font:14px/1.7 "PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(10,89,247,.18)}
+:focus-visible{outline:2px solid rgba(10,89,247,.45);outline-offset:2px;border-radius:8px}
+.yj-canvas{max-width:1440px;margin:0 auto;background:#F1F3F5;overflow:clip}
+.yj-wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.yj-nav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:24px;height:56px;padding:0 24px;background:rgba(241,243,245,.55);backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);border-bottom:1px solid rgba(10,16,26,.06)}
+.yj-brand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;letter-spacing:.04em;color:var(--t90)}
+.yj-brand svg{width:24px;height:24px;color:#0A59F7}
+.yj-links{display:flex;gap:8px;margin-left:auto}
+.yj-links a{color:var(--t60);text-decoration:none;font-size:14px;padding:4px 12px;border-radius:8px;transition:background 150ms var(--e),color 150ms var(--e)}
+.yj-links a:hover{background:rgba(10,16,26,.05);color:var(--t90)}
+.yj-hero{position:relative;padding:112px 16px 96px;text-align:center;background:linear-gradient(180deg,#E7F0FB 0%,#F1F3F5 100%)}
+.yj-kicker{display:inline-block;font-size:12px;letter-spacing:.32em;color:var(--t40);margin-bottom:24px}
+.yj-hero h1{margin:0;font-size:72px;line-height:1.25;font-weight:300;letter-spacing:.08em;color:var(--t90)}
+.yj-hero-sub{max-width:560px;margin:16px auto 0;font-size:16px;color:var(--t60)}
+.yj-search{position:relative;width:min(600px,88%);margin:48px auto 0}
+.yj-glow{position:absolute;inset:-14px;border-radius:32px;background:rgba(10,89,247,.16);filter:blur(22px);opacity:0;transition:opacity 350ms var(--e);pointer-events:none}
+.yj-search.on .yj-glow{opacity:1}
+.yj-search-row{position:relative;display:flex;align-items:center;gap:12px;height:64px;padding:0 24px;background:rgba(255,255,255,.72);border:1px solid rgba(10,89,247,.16);border-radius:32px;backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);transition:border-color 250ms var(--e)}
+.yj-search.on .yj-search-row{border-color:rgba(10,89,247,.35)}
+.yj-search-row>svg{width:20px;height:20px;color:var(--t40);flex:none}
+.yj-search-row input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--t90)}
+.yj-search-row input::placeholder{color:var(--t40)}
+.yj-tail{position:absolute;z-index:2;top:50%;left:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:8px;background:rgba(10,89,247,.5);opacity:0;pointer-events:none;transition:transform 350ms var(--e),opacity 350ms var(--e)}
+.yj-sec{padding:80px 0}
+.yj-head{max-width:1200px;margin:0 auto 40px;padding:0 16px}
+.yj-kick{font-size:12px;font-weight:600;letter-spacing:.24em;color:#0A59F7;margin-bottom:8px}
+.yj-head h2{margin:0;font-size:36px;font-weight:300;line-height:1.25;color:var(--t90)}
+.yj-head p{margin:8px 0 0;font-size:16px;color:var(--t60)}
+.yj-desk{max-width:1200px;margin:0 auto;padding:0 16px}
+.yj-stage{position:relative;border-radius:32px;padding:64px 48px;overflow:hidden;background:linear-gradient(180deg,#DCE9FA 0%,#EAF0F8 55%,#F1F3F5 100%);border:1px solid rgba(255,255,255,.7)}
+.yj-wall{position:absolute;inset:0;pointer-events:none}
+.yj-wall i{position:absolute;border-radius:50%;background:rgba(10,89,247,.06)}
+.yj-wall i:nth-child(1){width:320px;height:320px;left:-80px;top:-120px}
+.yj-wall i:nth-child(2){width:240px;height:240px;right:-60px;top:40px;background:rgba(49,122,247,.07)}
+.yj-wall i:nth-child(3){width:400px;height:400px;left:42%;bottom:-280px;background:rgba(240,245,251,.9)}
+.yj-grid2{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:680px;margin:0 auto}
+.yj-scard{position:relative;padding:16px;border-radius:16px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);overflow:hidden;transition:background 150ms var(--e)}
+.yj-scard:hover{background:rgba(255,255,255,.76)}
+.yj-scard .top{display:flex;align-items:center;gap:8px}
+.yj-scard .top svg{width:24px;height:24px;color:#0A59F7}
+.yj-scard .top b{font-size:14px;font-weight:600;color:var(--t90)}
+.yj-scard p{margin:4px 0 0;font-size:12px;color:var(--t60)}
+.yj-scard .num{font-size:28px;font-weight:300;color:var(--t90);line-height:1.25}
+.yj-feats{max-width:1200px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.yj-feat{position:relative;border-radius:16px;padding:24px 16px;background:#FFFFFF;border:1px solid rgba(10,16,26,.06);overflow:hidden}
+.yj-feat::after,.yj-dev::after,.yj-dcard::after,.yj-scard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity 150ms var(--e)}
+.yj-feat::after,.yj-dev::after{background:rgba(10,16,26,.05)}
+.yj-dcard::after{background:rgba(255,255,255,.05)}
+.yj-feat:hover::after,.yj-dev:hover::after,.yj-dcard:hover::after{opacity:1}
+.yj-fic{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(10,89,247,.08);color:#0A59F7;margin-bottom:16px}
+.yj-fic svg{width:24px;height:24px}
+.yj-feat b,.yj-dcard b{display:block;font-size:16px;font-weight:600;margin-bottom:8px}
+.yj-feat b{color:var(--t90)}
+.yj-feat span{font-size:14px;color:var(--t60)}
+.yj-set{max-width:1200px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:280px 1fr;gap:12px;align-items:start}
+.yj-list{background:#FFFFFF;border:1px solid rgba(10,16,26,.06);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.yj-item{position:relative;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:8px;font-size:14px;color:var(--t60);cursor:pointer;overflow:hidden;transition:background 150ms var(--e)}
+.yj-item svg{width:20px;height:20px;flex:none}
+.yj-item:hover{background:rgba(10,16,26,.05)}
+.yj-item.cur{background:rgba(10,89,247,.08);color:#0A59F7;font-weight:600}
+.yj-item.p{background:rgba(10,16,26,.1)}
+.yj-panel{background:#FFFFFF;border:1px solid rgba(10,16,26,.06);border-radius:16px;padding:24px}
+.yj-panel h3{margin:0;font-size:20px;font-weight:600;color:var(--t90)}
+.yj-panel .desc{margin:4px 0 8px;font-size:14px;color:var(--t60)}
+.yj-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(10,16,26,.06)}
+.yj-row:last-child{border-bottom:0}
+.yj-row b{display:block;font-size:14px;font-weight:600;color:var(--t90)}
+.yj-row p{margin:4px 0 0;font-size:12px;color:var(--t60);max-width:520px}
+.yj-sw{position:relative;width:44px;height:24px;border-radius:24px;background:rgba(10,16,26,.2);cursor:pointer;flex:none;transition:background 250ms var(--e)}
+.yj-sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transition:transform 250ms var(--e)}
+.yj-sw.on{background:#0A59F7}
+.yj-sw.on::after{transform:translateX(20px)}
+.yj-sld{position:relative;flex:none;width:220px;height:24px;cursor:pointer}
+.yj-sld i{position:absolute;border-radius:4px}
+.yj-sld .t{left:0;right:0;top:10px;height:4px;background:rgba(10,16,26,.2)}
+.yj-sld .f{left:0;top:10px;height:4px;background:#0A59F7}
+.yj-sld .h{top:4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#FFFFFF;border:1px solid rgba(10,16,26,.12)}
+.yj-dark{background:#1A1E24;padding:80px 0}
+.yj-dark .yj-kick{color:#317AF7}
+.yj-dark .yj-head h2{color:var(--w90)}
+.yj-dark .yj-head p{color:var(--w60)}
+.yj-dgrid{max-width:1200px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.yj-dcard{position:relative;border-radius:16px;padding:24px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.yj-dcard .yj-fic{background:rgba(49,122,247,.16);color:#317AF7}
+.yj-dcard b{color:var(--w90)}
+.yj-dcard span{font-size:14px;color:var(--w60)}
+.yj-drow{max-width:1200px;margin:24px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.yj-tok{position:relative;display:flex;flex-direction:column;gap:8px;border-radius:8px;padding:12px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.yj-tok span{font-size:12px;color:var(--w40)}
+.yj-tok b{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--w90)}
+.yj-dot{width:12px;height:12px;border-radius:4px;flex:none;border:1px solid rgba(255,255,255,.2)}
+.yj-cta{position:relative;padding:104px 16px;text-align:center;background:linear-gradient(180deg,#F1F3F5 0%,#E7F0FB 100%)}
+.yj-cta h2{margin:0;font-size:48px;font-weight:300;letter-spacing:.04em;color:var(--t90)}
+.yj-cta>p{margin:16px auto 40px;max-width:520px;font-size:16px;color:var(--t60)}
+.yj-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.yj-btn{position:relative;display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 40px;border-radius:20px;border:0;background:#0A59F7;color:var(--w90);font:inherit;font-size:16px;font-weight:600;cursor:pointer;overflow:hidden}
+.yj-btn::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.08);opacity:0;transition:opacity 150ms var(--e);pointer-events:none}
+.yj-btn:hover::after{opacity:1}
+.yj-ghost{position:relative;display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 32px;border-radius:20px;border:1px solid rgba(10,89,247,.35);background:none;color:#0A59F7;font:inherit;font-size:16px;font-weight:600;cursor:pointer;overflow:hidden}
+.yj-ghost::after{content:"";position:absolute;inset:0;background:rgba(10,89,247,.05);opacity:0;transition:opacity 150ms var(--e);pointer-events:none}
+.yj-ghost:hover::after{opacity:1}
+.yj-devs{max-width:1200px;margin:64px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.yj-dev{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(10,16,26,.06);overflow:hidden}
+.yj-dev svg{width:24px;height:24px;color:var(--t60)}
+.yj-dev span{font-size:12px;color:var(--t60)}
+.yj-footer{max-width:1200px;margin:0 auto;padding:32px 16px;border-top:1px solid rgba(10,16,26,.06);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--t40)}
+.yj-footer nav{display:flex;gap:8px;flex-wrap:wrap}
+.yj-footer a{color:var(--t40);text-decoration:none;padding:4px 8px;border-radius:8px;transition:background 150ms var(--e),color 150ms var(--e)}
+.yj-footer a:hover{background:rgba(10,16,26,.05);color:var(--t60)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:0ms!important;animation:none!important}}
+@media (max-width:1024px){.yj-feats,.yj-dgrid{grid-template-columns:repeat(2,1fr)}.yj-devs,.yj-drow{grid-template-columns:repeat(4,1fr)}.yj-set{grid-template-columns:1fr}.yj-drow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.yj-hero h1{font-size:44px}.yj-grid2,.yj-feats,.yj-dgrid{grid-template-columns:1fr}.yj-devs{grid-template-columns:repeat(2,1fr)}.yj-stage{padding:40px 16px}.yj-btn,.yj-ghost{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><!--SPRITE--></defs></svg>
+<div class="yj-canvas">
+<nav class="yj-nav" aria-label="主导航">
+<span class="yj-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17" opacity=".4"/><circle cx="12" cy="12" r="3.2"/></svg>遥境 OS</span>
+<span class="yj-links"><a href="#s1">桌面</a><a href="#s2">功能</a><a href="#s3">设置</a><a href="#s4">深色</a><a href="#s5">体验</a></span>
+</nav>
+<header class="yj-hero"><span class="yj-kicker">YUANJING OS · 沉浸光感设计语言</span>
+<h1>遥境 OS</h1>
+<p class="yj-hero-sub">以透光材质与光感层级，把服务带到你手边的每一块屏幕。一次输入，全境响应。</p>
+<div class="yj-search" id="yjSearch">
+<i class="yj-glow" aria-hidden="true"></i>
+<div class="yj-search-row">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+<input id="yjQ" type="text" placeholder="搜索服务、卡片与设备，如「明日天气」" aria-label="智慧搜索">
+</div>
+<i class="yj-tail" id="yjTail" aria-hidden="true"></i>
+</div>
+<div style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:12px;color:rgba(10,16,26,.4)"><span>热门：</span><span style="display:inline-flex;padding:4px 12px;border-radius:8px;background:rgba(255,255,255,.72);border:1px solid rgba(10,16,26,.06);color:rgba(10,16,26,.6)">明日天气</span><span style="display:inline-flex;padding:4px 12px;border-radius:8px;background:rgba(255,255,255,.72);border:1px solid rgba(10,16,26,.06);color:rgba(10,16,26,.6)">日程摘要</span><span style="display:inline-flex;padding:4px 12px;border-radius:8px;background:rgba(255,255,255,.72);border:1px solid rgba(10,16,26,.06);color:rgba(10,16,26,.6)">附近充电桩</span><span style="display:inline-flex;padding:4px 12px;border-radius:8px;background:rgba(255,255,255,.72);border:1px solid rgba(10,16,26,.06);color:rgba(10,16,26,.6)">跨端接续</span></div></header>
+<main>
+<section class="yj-sec" id="s1"><div class="yj-head"><div class="yj-kick">桌面画布</div><h2>服务卡片，浮出于雪域壁纸之上</h2><p>Thin 透光材质承载信息，卡片轻浮于淡蓝雪域，让桌面即服务。</p></div>
+<div class="yj-desk"><div class="yj-stage">
+<div class="yj-wall" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="yj-grid2">
+<article class="yj-scard"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><b>日程</b></div><p>今日 3 场日程 · 下一场设计评审</p><div class="num">14:00</div></article>
+<article class="yj-scard"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 4v1.6M4 10h1.6M5.6 5.6l1.1 1.1M14.4 5.6l-1.1 1.1M5.6 14.4l1.1-1.1"/><path d="M13 19.5h4.5a2.8 2.8 0 100-5.6 4.2 4.2 0 00-8.2-1A2.4 2.4 0 0010.4 19.5z"/></svg><b>天气</b></div><p>雪域 · 晴，湿度 42%，紫外线弱</p><div class="num">12°C</div></article>
+<article class="yj-scard"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V7l9-1.8V16"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="16" r="2"/></svg><b>畅听</b></div><p>正在播放 ·《冰川漫步》环境专辑</p><div class="num">03:26</div></article>
+<article class="yj-scard"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="10" rx="3"/><path d="M9.5 7l.6-3h3.8l.6 3M9.5 17l.6 3h3.8l.6-3"/></svg><b>运动健康</b></div><p>今日步数 6,240 · 目标达成</p><div class="num">78%</div></article>
+</div>
+</div></div></section>
+<section class="yj-sec" id="s2"><div class="yj-head"><div class="yj-kick">核心体验</div><h2>四个支点，撑起全境协同</h2><p>从一次搜索到多端流转，遥境 OS 把复杂留在系统里。</p></div>
+<div class="yj-feats">
+<article class="yj-feat"><div class="yj-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div><b>智慧搜索</b><span>全局语义检索，服务、文件与设备一步直达，答案随输入即时浮现。</span></article>
+<article class="yj-feat"><div class="yj-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M4 9h16M8 13h5"/></svg></div><b>服务卡片</b><span>信息即桌面，卡片可大可小，轻点即得结果，免开应用。</span></article>
+<article class="yj-feat"><div class="yj-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 0112-4.9M19 12a7 7 0 01-12 4.9"/><path d="M17 4.5v3h-3M7 19.5v-3h3"/></svg></div><b>多端协同</b><span>手机、平板与智慧屏共用一套账户，任务跨端接续不断线。</span></article>
+<article class="yj-feat"><div class="yj-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="8" rx="4"/><circle cx="16.5" cy="12" r="1.5"/></svg></div><b>灵动窗</b><span>实时活动以轻量胶囊驻留状态区，进度与通话一瞥即知。</span></article>
+</div></section>
+<section class="yj-sec" id="s3"><div class="yj-head"><div class="yj-kick">设置中心</div><h2>同一套层级，安静而有序</h2><p>Regular~Thick 面板承载表单，按压以透明度回应，不喧哗。</p></div>
+<div class="yj-set">
+<div class="yj-list" role="tablist" aria-label="设置分类">
+<div class="yj-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>智慧助手</div>
+<div class="yj-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M4 9h16M8 13h5"/></svg>桌面与卡片</div>
+<div class="yj-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 0112-4.9M19 12a7 7 0 01-12 4.9"/><path d="M17 4.5v3h-3M7 19.5v-3h3"/></svg>多端协同</div>
+<div class="yj-item cur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="8" rx="4"/><circle cx="16.5" cy="12" r="1.5"/></svg>显示与灵动窗</div>
+<div class="yj-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V7l9-1.8V16"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="16" r="2"/></svg>声音与触感</div>
+</div>
+<div class="yj-panel">
+<h3>显示与灵动窗</h3>
+<p class="desc">调整灵动窗呈现与屏幕光感，所有更改即时生效。</p>
+<div class="yj-row"><div><b>灵动窗</b><p>在屏幕顶部以胶囊呈现进行中的活动。</p></div><span class="yj-sw on" role="switch" tabindex="0" aria-checked="true" aria-label="灵动窗"></span></div>
+<div class="yj-row"><div><b>轻量提醒</b><p>仅以透明度渐隐提示，不打断当前任务。</p></div><span class="yj-sw" role="switch" tabindex="0" aria-checked="false" aria-label="轻量提醒"></span></div>
+<div class="yj-row"><div><b>自动亮度</b><p>依据环境光平滑调节，避免突变。</p></div><span class="yj-sld" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="自动亮度"><i class="t"></i><i class="f" style="width:60%"></i><i class="h" style="left:60%"></i></span></div>
+<div class="yj-row"><div><b>光感柔和度</b><p>控制界面对光效的响应强度。</p></div><span class="yj-sld" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-label="光感柔和度"><i class="t"></i><i class="f" style="width:35%"></i><i class="h" style="left:35%"></i></span></div>
+</div>
+</div></section>
+<section class="yj-dark" id="s4"><div class="yj-head"><div class="yj-kick">深色模式</div><h2>同一结构，令牌重映射而非反色</h2><p>深色不是把亮色翻个面：底色、主蓝与文字透明度各自换档，材质随之降为 6% 白。</p></div>
+<div class="yj-dgrid">
+<article class="yj-dcard"><div class="yj-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="8" rx="4"/><circle cx="16.5" cy="12" r="1.5"/></svg></div><b>灵动窗 · 夜航</b><span>深底上以 16% 蓝托起图标，胶囊仍以透光分层，文字四级白阶维持可读。</span></article>
+<article class="yj-dcard"><div class="yj-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12a7 7 0 0112-4.9M19 12a7 7 0 01-12 4.9"/><path d="M17 4.5v3h-3M7 19.5v-3h3"/></svg></div><b>协同流转 · 夜间</b><span>跨端任务在深色桌面上延续同一条轨迹，主蓝换档至 #317AF7。</span></article>
+<article class="yj-dcard"><div class="yj-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3.5" width="8" height="17" rx="2.5"/><path d="M11 18.5h2"/></svg></div><b>口袋卡片 · 暗色</b><span>卡片底 #1A1E24 叠 6% 白，零投影零描边加重，靠材质分层。</span></article>
+</div>
+<div class="yj-drow">
+<div class="yj-tok"><span>主色 · 亮 → 暗</span><b><i class="yj-dot" style="background:#0A59F7"></i>#0A59F7 → <i class="yj-dot" style="background:#317AF7"></i>#317AF7</b></div>
+<div class="yj-tok"><span>底色 · 亮 → 暗</span><b><i class="yj-dot" style="background:#F1F3F5"></i>#F1F3F5 → <i class="yj-dot" style="background:#1A1E24"></i>#1A1E24</b></div>
+<div class="yj-tok"><span>正文 · 透明度换档</span><b>黑 90% → 白 90%，60/40/20 同步翻转</b></div>
+<div class="yj-tok"><span>材质 · Thin 卡片</span><b>白 66% → 白 6%，模糊半径不变</b></div>
+</div></section>
+<section class="yj-cta" id="s5"><h2>把光感带进你的每一块屏幕</h2>
+<p>预约体验遥境 OS，从一次智慧搜索开始，感受透光材质与全境协同。</p>
+<div class="yj-btns">
+<button class="yj-btn" type="button">预约体验 →</button>
+<button class="yj-ghost" type="button">查看发布说明</button>
+</div>
+<div class="yj-devs" aria-label="多端设备矩阵">
+<div class="yj-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3.5" width="8" height="17" rx="2.5"/><path d="M11 18.5h2"/></svg><span>手机</span></div>
+<div class="yj-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M10 16.5h4"/></svg><span>平板</span></div>
+<div class="yj-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M9 19.5h6M12 16v3.5"/></svg><span>笔记本</span></div>
+<div class="yj-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="11" rx="2"/><path d="M8 3.5l4 3.5 4-3.5"/></svg><span>智慧屏</span></div>
+<div class="yj-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15.5h16M5.5 15.5v-3l2-4h9l2 4v3"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/><path d="M9.1 16.5h5.8"/></svg><span>车机</span></div>
+<div class="yj-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="10" rx="3"/><path d="M9.5 7l.6-3h3.8l.6 3M9.5 17l.6 3h3.8l.6-3"/></svg><span>手表</span></div>
+<div class="yj-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13v-2a6 6 0 0112 0v2"/><rect x="4.5" y="12.5" width="3.5" height="6" rx="1.5"/><rect x="16" y="12.5" width="3.5" height="6" rx="1.5"/></svg><span>耳机</span></div>
+<div class="yj-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3.5-6h11L21 13"/><circle cx="6.8" cy="13.5" r="2.8"/><circle cx="17.2" cy="13.5" r="2.8"/></svg><span>眼镜</span></div>
+</div></section>
+</main>
+<footer class="yj-footer"><span>© 2026 遥境 YuanJing · 沉浸光感设计语言演示</span>
+<nav aria-label="页脚"><a href="#s1">桌面</a><a href="#s2">功能</a><a href="#s3">设置</a><a href="#s4">深色</a><a href="#s5">体验</a></nav></footer>
+</div>
+<script>(function(){
+"use strict";
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var box=document.getElementById("yjSearch"),inp=document.getElementById("yjQ"),tail=document.getElementById("yjTail");
+if(box){
+  box.addEventListener("pointermove",function(e){if(rm||!inp.value)return;var r=box.getBoundingClientRect();tail.style.transform="translate("+(e.clientX-r.left-4)+"px,"+(e.clientY-r.top-22)+"px)";});
+  box.addEventListener("pointerleave",function(){if(!rm)tail.style.transform="translate(0,-24px)";});
+  inp.addEventListener("focus",function(){box.classList.add("on");if(!rm)tail.style.opacity="1",tail.style.transform="translate(60px,-24px)";});
+  inp.addEventListener("blur",function(){if(!inp.value){box.classList.remove("on");tail.style.opacity="0";}tail.style.transform="translate(0,-24px)";});
+  inp.addEventListener("input",function(){box.classList.toggle("on",true);tail.style.opacity=inp.value?"0.9":"1";});
+}
+document.querySelectorAll(".yj-sw").forEach(function(s){
+  function t(){s.classList.toggle("on");s.setAttribute("aria-checked",s.classList.contains("on"));}
+  s.addEventListener("click",t);
+  s.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();t();}});
+});
+document.querySelectorAll(".yj-item").forEach(function(it){
+  it.addEventListener("pointerdown",function(){if(!it.classList.contains("cur"))it.classList.add("p");});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){it.addEventListener(ev,function(){it.classList.remove("p");});});
+  it.addEventListener("click",function(){var c=it.parentNode.querySelector(".cur");if(c)c.classList.remove("cur");it.classList.add("cur");});
+});
+document.querySelectorAll(".yj-sld").forEach(function(sl){
+  function set(e){var r=sl.getBoundingClientRect(),p=Math.min(100,Math.max(0,Math.round((e.clientX-r.left)/r.width*100)));sl.querySelector(".f").style.width=p+"%";sl.querySelector(".h").style.left=p+"%";sl.setAttribute("aria-valuenow",p);}
+  sl.addEventListener("pointerdown",function(e){set(e);sl.setPointerCapture&&sl.setPointerCapture(e.pointerId);var mv=function(ev){set(ev);};sl.addEventListener("pointermove",mv);sl.addEventListener("pointerup",function(){sl.removeEventListener("pointermove",mv);},{once:true});});
+});
+document.querySelectorAll(".yj-btn,.yj-ghost").forEach(function(b){
+  b.addEventListener("pointerdown",function(){b.style.opacity="0.9";});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,function(){b.style.opacity="";});});
+});
+})();</script>
+</body>
+</html>

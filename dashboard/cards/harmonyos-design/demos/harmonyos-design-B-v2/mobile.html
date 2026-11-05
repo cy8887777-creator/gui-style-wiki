@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>遥境 OS · 智慧生活</title>
+<style>
+:root{
+  --blue:#0A59F7;--glow:10,89,247;--bg:#F1F3F5;--card:#FFFFFF;
+  --warn:#E84026;--caution:#ED6F21;--ok:#64BB5C;
+  --ink:26,30,36;--edge:rgba(255,255,255,.6);
+  --mat-thin:rgba(255,255,255,.66);--mat-thick:rgba(255,255,255,.9);
+  --sel:rgba(10,89,247,.2);--tonal:rgba(10,89,247,.1);
+  --ease:cubic-bezier(.2,.6,.2,1);--spring:cubic-bezier(.3,1.18,.34,1);
+  --r1:4px;--r2:8px;--r3:16px;--r4:20px;--r5:32px;
+}
+body[data-theme=dark]{
+  --blue:#317AF7;--glow:49,122,247;--bg:#1A1E24;--card:#23282F;
+  --ink:238,242,247;--edge:rgba(255,255,255,.08);
+  --mat-thin:rgba(41,47,55,.66);--mat-thick:rgba(33,38,45,.92);
+  --sel:rgba(49,122,247,.2);--tonal:rgba(49,122,247,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+svg{display:block}
+html{width:100%}
+body{width:100%;max-width:480px;margin:0 auto;background:var(--bg);color:rgba(var(--ink),.9);
+  font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:hidden;transition:background .25s var(--ease),color .25s var(--ease)}
+/* 状态栏 + 双态演示条 */
+.statusbar{display:flex;justify-content:space-between;align-items:center;height:44px;
+  padding:env(safe-area-inset-top) 20px 0;font-size:12px;font-weight:600;color:rgba(var(--ink),.9)}
+.statusbar .sicons{display:flex;align-items:center;gap:6px}
+.statusbar svg{width:17px;height:17px;stroke:rgba(var(--ink),.9);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.statusbar svg .fl{fill:rgba(var(--ink),.9);stroke:none}
+.modebar{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 16px 4px;
+  font-size:12px;color:rgba(var(--ink),.4)}
+.modechip{padding:3px 14px;border-radius:999px;font-size:12px;color:rgba(var(--ink),.6);
+  transition:background .15s var(--ease),color .15s var(--ease)}
+.modechip.on{background:var(--sel);color:var(--blue);font-weight:600}
+/* 智慧搜索 · 一屏核心动效：发光 + 磁吸拖尾 */
+.searchwrap{padding:8px 16px 20px}
+.searchbar{position:relative;display:flex;align-items:center;gap:10px;height:52px;padding:0 18px;
+  border-radius:26px;background:var(--mat-thin);border:1px solid var(--edge);
+  backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
+  overflow:hidden;cursor:text;transition:transform .15s var(--ease);transform-origin:center}
+.searchbar.press{transform:scale(.972)}
+.searchbar .glow,.searchbar .trail{position:absolute;pointer-events:none;border-radius:inherit}
+.searchbar .glow{inset:0}
+.searchbar.live .glow{animation:glow .35s var(--ease) forwards}
+@keyframes glow{
+  0%{box-shadow:0 0 0 0 rgba(var(--glow),0)}
+  45%{box-shadow:0 0 26px 3px rgba(var(--glow),.32)}
+  100%{box-shadow:0 0 0 1px rgba(var(--glow),.28)}}
+.searchbar .trail{top:-6px;bottom:-6px;left:-45%;width:38%;opacity:0;
+  background:linear-gradient(100deg,rgba(var(--glow),0),rgba(var(--glow),.2) 50%,rgba(var(--glow),0));
+  transform:skewX(-16deg)}
+.searchbar.live .trail{animation:trail .35s var(--ease) forwards}
+@keyframes trail{0%{left:-45%;opacity:1}100%{left:112%;opacity:0}}
+.searchbar>svg{width:20px;height:20px;stroke:rgba(var(--ink),.6);fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;flex:none;position:relative}
+.searchbar .stxt{position:relative;display:flex;flex-direction:column;gap:0;margin-right:auto}
+.searchbar .stxt b{font-size:14px;font-weight:600;color:rgba(var(--ink),.9)}
+.searchbar .stxt small{font-size:12px;color:rgba(var(--ink),.4)}
+/* 区块标题 */
+.sectitle{display:flex;align-items:baseline;justify-content:space-between;padding:8px 16px}
+.sectitle b{font-size:16px;font-weight:600}
+.sectitle small{font-size:12px;color:rgba(var(--ink),.4)}
+/* SEC1 服务卡片：Thin 材质 · 卡距 12 · 零重投影 */
+.cards{display:flex;flex-direction:column;gap:12px;padding:0 16px}
+.card{position:relative;overflow:hidden;border-radius:var(--r3);padding:16px;
+  background:var(--mat-thin);border:1px solid var(--edge);
+  backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:rgba(var(--ink),0);transition:background .15s var(--ease)}
+.card:active::after{background:rgba(var(--ink),.06)}
+.chead{display:flex;align-items:center;gap:10px}
+.cicon{width:28px;height:28px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;
+  background:var(--tonal);color:var(--blue);flex:none}
+.cicon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chead b{font-size:14px;font-weight:600}
+.chead .meta{margin-left:auto;font-size:12px;color:rgba(var(--ink),.4)}
+.cbody{margin-top:10px;font-size:14px;color:rgba(var(--ink),.6)}
+.big{font-size:28px;font-weight:600;color:rgba(var(--ink),.9);line-height:1.25}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;
+  font-size:12px;color:var(--blue);background:var(--tonal)}
+.badge.warn{color:var(--caution);background:rgba(237,111,33,.12)}
+.hours{display:flex;gap:16px;margin-top:10px;font-size:12px;color:rgba(var(--ink),.4)}
+.hours div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hours b{font-size:14px;font-weight:600;color:rgba(var(--ink),.6)}
+.livewin{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;
+  border-radius:var(--r2);background:rgba(var(--ink),.06)}
+.livewin b{font-size:14px;color:rgba(var(--ink),.9)}
+.livewin small{font-size:12px;color:rgba(var(--ink),.4)}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{padding:4px 12px;border-radius:999px;font-size:12px;color:rgba(var(--ink),.6);
+  background:rgba(var(--ink),.06);transition:background .15s var(--ease);position:relative;overflow:hidden}
+.chip:active{background:rgba(var(--ink),.16)}
+.btn-tonal{position:relative;overflow:hidden;margin-top:12px;display:inline-flex;align-items:center;gap:6px;
+  padding:7px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--blue);background:var(--tonal);
+  transition:transform .15s var(--ease)}
+.btn-tonal:active{transform:scale(.96)}
+.btn-tonal::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(var(--ink),0);transition:background .15s}
+.btn-tonal:active::after{background:rgba(var(--ink),.1)}
+.dot{width:6px;height:6px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok)}.dot.blue{background:var(--blue)}.dot.caution{background:var(--caution)}
+/* SEC2 设置列表：8vp 圆角 · 按压 10% 透明叠加 */
+.list{margin:0 16px;border-radius:var(--r2);overflow:hidden;background:var(--card)}
+.li{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;font-size:14px;cursor:pointer}
+.li+.li{border-top:1px solid rgba(var(--ink),.08)}
+.li::before{content:"";position:absolute;inset:0;background:rgba(var(--ink),0);transition:background .15s var(--ease)}
+.li:active::before{background:rgba(var(--ink),.1)}
+.li .lt{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(var(--ink),.4)}
+.li svg.chev{width:16px;height:16px;stroke:rgba(var(--ink),.2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sw{position:relative;width:46px;height:26px;border-radius:13px;background:rgba(var(--ink),.2);
+  transition:background .25s var(--ease);flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;
+  background:#FFFFFF;transition:transform .25s var(--spring)}
+body[data-theme=dark] .sw::after{background:#E8ECEF}
+.sw.on{background:var(--blue)}
+.sw.on::after{transform:translateX(20px)}
+/* SEC3 半模态：Ultra_Thick · 32vp 圆角 · 底部上滑 */
+.mask{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s var(--ease)}
+.mask.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;bottom:0;left:50%;z-index:50;width:100%;max-width:480px;
+  transform:translate(-50%,100%);visibility:hidden;
+  border-radius:var(--r5) var(--r5) 0 0;padding:8px 20px calc(24px + env(safe-area-inset-bottom));
+  background:var(--mat-thick);border:1px solid var(--edge);border-bottom:none;
+  backdrop-filter:blur(56px) saturate(1.8);-webkit-backdrop-filter:blur(56px) saturate(1.8);
+  max-height:76vh;overflow:auto;
+  transition:transform .35s var(--spring),visibility 0s linear .35s}
+.sheet.open{transform:translate(-50%,0);visibility:visible;
+  transition:transform .35s var(--spring)}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:rgba(var(--ink),.2);margin:2px auto 14px}
+.sheet .shead{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.sheet .shead b{font-size:20px;font-weight:600}
+.sheet .shead small{font-size:12px;color:rgba(var(--ink),.4)}
+.sheet .ssub{font-size:14px;color:rgba(var(--ink),.6);margin-bottom:16px}
+.dev{display:flex;align-items:center;gap:12px;padding:13px 0;font-size:14px}
+.dev+.dev{border-top:1px solid rgba(var(--ink),.08)}
+.dev .dv{display:flex;flex-direction:column}
+.dev b{font-weight:600;color:rgba(var(--ink),.9)}
+.dev small{font-size:12px;color:rgba(var(--ink),.4)}
+.dev .st{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(var(--ink),.6)}
+.btn-primary{position:relative;overflow:hidden;width:100%;height:44px;margin-top:16px;border-radius:var(--r4);
+  background:var(--blue);color:#FFFFFF;font-size:16px;font-weight:600;transition:transform .15s var(--ease)}
+.btn-primary:active{transform:scale(.98)}
+.btn-primary::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .15s}
+.btn-primary:active::after{background:rgba(255,255,255,.15)}
+/* tabbar */
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:30;width:100%;max-width:480px;
+  display:flex;gap:4px;padding:6px 8px calc(8px + env(safe-area-inset-bottom));
+  background:var(--mat-thick);border-top:1px solid rgba(var(--ink),.08);
+  backdrop-filter:blur(48px) saturate(1.6);-webkit-backdrop-filter:blur(48px) saturate(1.6)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 0;font-size:12px;
+  color:rgba(var(--ink),.6);transition:color .15s var(--ease)}
+.tab .ticon{width:52px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+  transition:background .15s var(--ease)}
+.tab .ticon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--blue);font-weight:600}
+.tab.on .ticon{background:var(--sel)}
+main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body data-theme="light">
+<!--HDR-->
+<header class="statusbar">
+  <span class="time">12:45</span>
+  <span class="sicons">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="fl" x="3" y="15" width="3" height="5" rx="1"/><rect class="fl" x="8" y="12" width="3" height="8" rx="1"/><rect class="fl" x="13" y="8" width="3" height="12" rx="1"/><rect class="fl" x="18" y="4" width="3" height="16" rx="1"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a11.5 11.5 0 0 1 16 0"/><path d="M7 13.4a7.4 7.4 0 0 1 10 0"/><path d="M10.2 16.8a3.6 3.6 0 0 1 3.6 0"/><circle class="fl" cx="12" cy="19.4" r="1.2"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="17" height="9" rx="2.5"/><path d="M21.5 11v3"/><rect class="fl" x="5" y="10" width="10" height="5" rx="1"/></svg>
+  </span>
+</header>
+<div class="modebar">
+  <span>双态演示</span>
+  <button class="modechip on" data-mode="light">浅色态</button>
+  <button class="modechip" data-mode="dark">深色态</button>
+</div>
+<section class="searchwrap" aria-label="智慧搜索">
+  <div class="searchbar" id="searchbar">
+    <span class="glow"></span><span class="trail"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.6 15.6L20 20"/></svg>
+    <span class="stxt"><b>智慧搜索</b><small>应用 · 服务 · 互联设备</small></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9.5" y="4" width="5" height="10" rx="2.5"/><path d="M6.5 11a5.5 5.5 0 0 0 11 0"/><path d="M12 16.5V20"/></svg>
+  </div>
+</section>
+<!--/HDR-->
+<main>
+<!--SEC1-->
+<div class="sectitle"><b>服务卡片</b><small>4 张 · 已订阅 3</small></div>
+<div class="cards">
+  <article class="card">
+    <div class="chead"><span class="cicon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 3.6v1.6M3.6 9h1.6M5.3 5.3l1.1 1.1M12.7 5.3l-1.1 1.1"/><path d="M10 19h7a3.2 3.2 0 0 0 .5-6.4A4.6 4.6 0 0 0 9 12.2 3.4 3.4 0 0 0 10 19z"/></svg></span><b>遥境天气</b><span class="meta">已订阅</span></div>
+    <div class="cbody"><span class="big">23°</span> 多云转晴 · 云枢湾 26° / 18°</div>
+    <div class="hours">
+      <div><span>14:00</span><b>23°</b></div>
+      <div><span>15:00</span><b>24°</b></div>
+      <div><span>16:00</span><b>22°</b></div>
+      <div><span>17:00</span><b>21°</b></div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="chead"><span class="cicon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M4 10.5h16M8.5 4v3.5M15.5 4v3.5"/></svg></span><b>遥境日程</b><span class="meta">今日 2 项</span></div>
+    <div class="cbody"><span class="badge">14:30</span> 产品评审会 · 3 号会议室</div>
+    <div class="cbody"><span class="badge">16:00</span> 与终端组对齐协同方案</div>
+  </article>
+  <article class="card">
+    <div class="chead"><span class="cicon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="13" rx="3"/><path d="M6 11h12M9.5 20l1.5-3M14.5 20l-1.5-3"/><circle class="fl" cx="9.2" cy="14" r=".9"/><circle class="fl" cx="14.8" cy="14" r=".9"/></svg></span><b>通勤助手</b><span class="badge">灵动窗</span></div>
+    <div class="livewin">
+      <span class="dot blue"></span>
+      <span class="dv"><b>地铁 2 号线 → 云枢站</b><small>18:22 到站 · 还有 2 站</small></span>
+    </div>
+    <button class="btn-tonal" type="button">展开灵动窗</button>
+  </article>
+  <article class="card">
+    <div class="chead"><span class="cicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6"/><path d="M7.5 12.5L5 15a3 3 0 0 0 4.2 4.2l2.5-2.5"/><path d="M16.5 11.5L19 9a3 3 0 0 0-4.2-4.2l-2.5 2.5"/></svg></span><b>多端协同</b><span class="badge">3 台在线</span></div>
+    <div class="chiprow">
+      <button class="chip" type="button">遥境手机</button>
+      <button class="chip" type="button">遥境平板</button>
+      <button class="chip" type="button">遥境手表</button>
+    </div>
+    <button class="btn-tonal" type="button" data-open>管理协同设备</button>
+  </article>
+</div>
+<!--/SEC1-->
+<!--SEC2-->
+<div class="sectitle"><b>设置</b><small>通用</small></div>
+<div class="list">
+  <div class="li" role="switch" aria-checked="true">多端协同
+    <span class="lt"><span class="sw on" data-sw></span></span>
+  </div>
+  <div class="li" role="switch" aria-checked="true">灵动窗
+    <span class="lt"><span class="sw on" data-sw></span></span>
+  </div>
+  <div class="li" role="switch" aria-checked="false">智慧推荐
+    <span class="lt"><span class="sw" data-sw></span></span>
+  </div>
+  <div class="li" data-open>关于遥境 OS
+    <span class="lt"><span>V2.1.0</span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+    </span>
+  </div>
+</div>
+<!--/SEC2-->
+</main>
+<!--SEC3-->
+<div class="mask" id="mask"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="多端协同">
+  <div class="grab"></div>
+  <div class="shead"><b>多端协同</b><small>同一遥境账号</small></div>
+  <div class="ssub">附近发现 3 台设备，可接力正在进行的任务。</div>
+  <div class="dev">
+    <span class="dot ok"></span>
+    <span class="dv"><b>遥境手机</b><small>当前设备 · 遥境 OS 2.1</small></span>
+    <span class="st">在线</span>
+  </div>
+  <div class="dev">
+    <span class="dot blue"></span>
+    <span class="dv"><b>遥境平板</b><small>正在接力「产品评审会」文档</small></span>
+    <span class="st">协同中</span>
+  </div>
+  <div class="dev">
+    <span class="dot caution"></span>
+    <span class="dv"><b>遥境手表</b><small>低电量 18%，建议充电后协同</small></span>
+    <span class="st">待接入</span>
+  </div>
+  <button class="btn-primary" type="button" data-close>完成</button>
+</section>
+<!--/SEC3-->
+<!--TABS-->
+<nav class="tabbar" aria-label="底部页签">
+  <button class="tab on" type="button"><span class="ticon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11L12 4.5 19.5 11"/><path d="M6.5 9.7V18a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V9.7"/></svg></span>首页</button>
+  <button class="tab" type="button"><span class="ticon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="6" height="6" rx="1.6"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.6"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.6"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.6"/></svg></span>服务</button>
+  <button class="tab" type="button"><span class="ticon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6"/><path d="M7.5 12.5L5 15a3 3 0 0 0 4.2 4.2l2.5-2.5"/><path d="M16.5 11.5L19 9a3 3 0 0 0-4.2-4.2l-2.5 2.5"/></svg></span>协同</button>
+  <button class="tab" type="button"><span class="ticon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg></span>我的</button>
+</nav>
+<script>
+(function(){
+  var body=document.body;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 双态演示 */
+  var chips=document.querySelectorAll('.modechip');
+  chips.forEach(function(b){b.addEventListener('click',function(){
+    body.dataset.theme=b.dataset.mode;
+    chips.forEach(function(x){x.classList.toggle('on',x===b);});
+  });});
+  /* 智慧搜索：发光 + 磁吸拖尾（一屏核心动效） */
+  var sb=document.getElementById('searchbar');
+  sb.addEventListener('pointerdown',function(e){
+    if(reduce)return;
+    var r=sb.getBoundingClientRect();
+    sb.style.transformOrigin=((e.clientX-r.left)/r.width*100).toFixed(1)+'% 50%';
+    sb.classList.remove('live');void sb.offsetWidth;
+    sb.classList.add('live','press');
+    setTimeout(function(){sb.classList.remove('press');},150);
+  });
+  sb.addEventListener('animationend',function(){sb.classList.remove('live');});
+  /* 半模态开合 */
+  var sheet=document.getElementById('sheet'),mask=document.getElementById('mask');
+  function open(){sheet.classList.add('open');mask.classList.add('open');}
+  function close(){sheet.classList.remove('open');mask.classList.remove('open');}
+  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();open();});});
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',close);});
+  mask.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  /* 页签切换 */
+  var tabs=document.querySelectorAll('.tab');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.toggle('on',x===t);});
+  });});
+  /* 开关 */
+  document.querySelectorAll('[data-sw]').forEach(function(s){s.addEventListener('click',function(e){
+    e.stopPropagation();s.classList.toggle('on');
+    s.closest('.li').setAttribute('aria-checked',s.classList.contains('on')?'true':'false');
+  });});
+})();
+</script>
+</body>
+</html>
