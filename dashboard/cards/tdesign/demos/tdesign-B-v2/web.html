@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>栈桥运营平台 · 调度单列表</title>
+<style>
+/* ========== 设计令牌：浅色主模式（右上角可切换暗色对照，整组换值） ========== */
+:root{color-scheme:light;
+  --brand:#0052D9;--brand-hover:#366EF4;--brand-active:#003CAB;--brand-disabled:#B5C7FF;
+  --brand-light:#ECF2FE;--brand-ring:rgba(0,82,217,.12);
+  --bg-page:#EEEEEE;--bg-secondary:#F3F3F3;--bg-container:#FFFFFF;
+  --border-1:#E8E8E8;--border-2:#DDDDDD;
+  --text-1:rgba(0,0,0,.9);--text-2:rgba(0,0,0,.6);--text-3:rgba(0,0,0,.4);--text-4:rgba(0,0,0,.26);
+  --success:#2BA471;--warning:#E37318;--error:#D54941;
+  /* 投影三档：一档 表格行 hover / 二档 message 浮层 / 三档 弹窗 */
+  --shadow-1:0 1px 4px rgba(0,0,0,.08);
+  --shadow-2:0 4px 12px rgba(0,0,0,.12);
+  --shadow-3:0 12px 32px rgba(0,0,0,.18);
+  /* 官方三曲线：标准 / 缓出 / 缓入，无回弹 */
+  --ease-standard:cubic-bezier(.38,0,.24,1);
+  --ease-out:cubic-bezier(0,0,.15,1);
+  --ease-in:cubic-bezier(.82,0,1,.9);
+}
+/* ========== 暗色对照：整组换值 ========== */
+html[data-theme="dark"]{color-scheme:dark;
+  --brand:#4582E6;--brand-hover:#6B9DE8;--brand-active:#3B6FC9;--brand-disabled:rgba(69,130,230,.38);
+  --brand-light:rgba(69,130,230,.16);--brand-ring:rgba(69,130,230,.28);
+  --bg-page:#181818;--bg-secondary:#2A2A2A;--bg-container:#242424;
+  --border-1:rgba(255,255,255,.1);--border-2:rgba(255,255,255,.14);
+  --text-1:rgba(255,255,255,.9);--text-2:rgba(255,255,255,.6);--text-3:rgba(255,255,255,.4);--text-4:rgba(255,255,255,.26);
+}
+/* ========== 基础 ========== */
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{font:14px/1.6 "PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;color:var(--text-1);background:var(--bg-page);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+::placeholder{color:var(--text-4)}
+.sprite{display:none}
+svg.ic{width:16px;height:16px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* ========== 骨架布局 ========== */
+.layout{display:flex;min-height:100vh}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.content{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;padding:20px 24px 32px}
+/* ========== 左侧导航：白底，选中主蓝文字+浅蓝底 ========== */
+.side-nav{width:232px;flex:none;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--bg-container);border-right:1px solid var(--border-1);padding:12px 8px 24px;display:flex;flex-direction:column;gap:2px}
+.nav-group{padding:16px 16px 4px;font-size:12px;color:var(--text-3)}
+.nav-item{display:flex;align-items:center;gap:8px;width:100%;height:36px;margin:2px 0;padding:0 12px;border:none;border-radius:3px;background:none;color:var(--text-2);text-align:left;cursor:pointer;transition:color .2s var(--ease-standard),background-color .2s var(--ease-standard)}
+.nav-item:hover{background:var(--bg-secondary);color:var(--text-1)}
+.nav-item:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.nav-item.active{background:var(--brand-light);color:var(--brand);font-weight:600}
+/* ========== 品牌蓝顶栏 ========== */
+.topbar{flex:none;height:56px;display:flex;align-items:center;gap:16px;padding:0 24px;background:var(--brand);color:#FFFFFF}
+.brand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.global-search{display:flex;align-items:center;gap:8px;width:320px;max-width:32vw;height:32px;margin-left:16px;padding:0 12px;border:1px solid rgba(255,255,255,.2);border-radius:3px;background:rgba(255,255,255,.14);color:rgba(255,255,255,.9);transition:background-color .2s var(--ease-standard),border-color .2s var(--ease-standard)}
+.global-search:focus-within{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.6)}
+.global-search input{flex:1;min-width:0;border:none;outline:none;background:none;color:#FFFFFF;font-size:13px}
+.global-search input::placeholder{color:rgba(255,255,255,.55)}
+.search-kbd{flex:none;padding:2px 4px;border:1px solid rgba(255,255,255,.35);border-radius:3px;font-size:12px;color:rgba(255,255,255,.75)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.icon-btn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:3px;background:none;color:#FFFFFF;cursor:pointer;transition:background-color .2s var(--ease-standard)}
+.icon-btn:hover{background:rgba(255,255,255,.16)}
+.bell{position:relative}
+.bell::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--warning);box-shadow:0 0 0 2px var(--brand)}
+.user{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px;border-radius:3px;font-size:13px;cursor:pointer;transition:background-color .2s var(--ease-standard)}
+.user:hover{background:rgba(255,255,255,.16)}
+.avatar{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.22)}
+/* ========== 面包屑白条 ========== */
+.breadcrumb{flex:none;display:flex;align-items:center;gap:8px;padding:12px 24px;background:var(--bg-container);border-bottom:1px solid var(--border-1);font-size:13px;color:var(--text-3)}
+.breadcrumb a{color:var(--text-2);transition:color .2s var(--ease-standard)}
+.breadcrumb a:hover{color:var(--brand)}
+.crumb-sep{color:var(--text-4)}
+.crumb-cur{color:var(--text-1)}
+/* ========== 统计卡：静态容器无投影 ========== */
+.card{background:var(--bg-container);border-radius:6px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat-card{background:var(--bg-container);border-radius:6px;padding:24px}
+.stat-label{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--text-2)}
+.stat-value{margin-top:8px;font-size:24px;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-1)}
+.stat-value .unit{margin-left:4px;font-size:14px;font-weight:400;color:var(--text-3)}
+.stat-foot{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-3)}
+.trend-up{color:var(--success)}
+.trend-down{color:var(--error)}
+/* ========== 状态徽标：功能色只作徽标不铺面 ========== */
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:3px;font-size:12px;line-height:1;white-space:nowrap}
+.badge-brand{color:var(--brand);background:var(--brand-light)}
+.badge-success{color:var(--success);background:rgba(43,164,113,.1)}
+.badge-warning{color:var(--warning);background:rgba(227,115,24,.1)}
+.badge-error{color:var(--error);background:rgba(213,73,65,.1)}
+.badge-neutral{color:var(--text-2);background:var(--bg-secondary)}
+/* ========== 筛选条 ========== */
+.filter-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;padding:20px 24px;background:var(--bg-container);border-radius:6px}
+.form-item{display:flex;flex-direction:column;gap:6px}
+.form-item>label{font-size:13px;color:var(--text-2)}
+.required::before{content:"*";margin-right:2px;color:var(--error)}
+.control{height:32px;padding:0 12px;border:1px solid var(--border-2);border-radius:3px;background:var(--bg-container);color:var(--text-1);transition:border-color .2s var(--ease-standard),box-shadow .2s var(--ease-standard)}
+.control:hover{border-color:var(--text-4)}
+.control:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-ring)}
+.control.input-error{border-color:var(--error)}
+.filter-bar .control{width:200px}
+select.control{appearance:none;-webkit-appearance:none;padding-right:28px;cursor:pointer}
+.filter-bar select.control{width:160px}
+.range .control{width:136px;font-size:13px;color:var(--text-2)}
+.select-wrap{position:relative}
+.select-wrap>.ic{position:absolute;top:50%;right:8px;transform:translateY(-50%);color:var(--text-3);pointer-events:none}
+.range{display:flex;align-items:center;gap:8px}
+.range-sep{color:var(--text-4)}
+.filter-actions{display:flex;gap:8px}
+/* ========== 按钮：一屏至多一颗实底主按钮，其余描边/文字降级 ========== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 16px;border:1px solid transparent;border-radius:3px;font-size:14px;cursor:pointer;background:none;transition:color .2s var(--ease-standard),background-color .2s var(--ease-standard),border-color .2s var(--ease-standard)}
+.btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#FFFFFF}
+.btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.btn-primary:active{background:var(--brand-active);border-color:var(--brand-active)}
+.btn-primary:disabled{background:var(--brand-disabled);border-color:var(--brand-disabled);cursor:not-allowed}
+.btn-ghost{border-color:var(--brand);color:var(--brand)}
+.btn-ghost:hover{border-color:var(--brand-hover);color:var(--brand-hover);background:var(--brand-light)}
+.btn-ghost:active{border-color:var(--brand-active);color:var(--brand-active)}
+.btn-text{border:none;color:var(--brand);padding:0 8px}
+.btn-text:hover{color:var(--brand-hover);background:var(--brand-light)}
+.btn-ghost:disabled,.btn-text:disabled,.link-btn:disabled{color:var(--brand-disabled);background:none;cursor:not-allowed}
+/* ========== 数据表格（第一主角）：行 hover 一档投影+浅灰底 ========== */
+.table-card{overflow:hidden}
+.table-toolbar{display:flex;align-items:center;gap:8px;padding:16px 24px;border-bottom:1px solid var(--border-1)}
+.table-title{font-size:16px;font-weight:600}
+.table-count{font-size:13px;color:var(--text-3)}
+.toolbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.table-wrap{overflow-x:auto}
+.table{width:100%;min-width:960px;border-collapse:separate;border-spacing:0}
+.table th{padding:12px 16px;background:var(--bg-secondary);border-bottom:1px solid var(--border-1);text-align:left;font-weight:600;color:var(--text-2);white-space:nowrap}
+.table td{padding:12px 16px;border-bottom:1px solid var(--border-1);color:var(--text-1);white-space:nowrap;vertical-align:middle}
+.th-num{text-align:right}
+.table tbody tr{position:relative;transition:background-color .2s var(--ease-standard),box-shadow .2s var(--ease-standard)}
+.table tbody tr:hover{background:var(--bg-secondary);box-shadow:var(--shadow-1);z-index:1}
+.td-num{text-align:right;font-family:Consolas,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.mono{font-family:Consolas,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.ship{font-weight:600}
+.row-actions{display:flex;align-items:center;gap:4px}
+.link-btn{padding:2px 6px;border:none;border-radius:3px;background:none;color:var(--brand);font-size:14px;cursor:pointer;transition:color .2s var(--ease-standard),background-color .2s var(--ease-standard)}
+.link-btn:hover{color:var(--brand-hover);background:var(--brand-light)}
+.link-btn.danger{color:var(--error)}
+.link-btn.danger:hover{background:rgba(213,73,65,.1)}
+.empty-cell{padding:32px;text-align:center;color:var(--text-3)}
+/* ========== 分页 ========== */
+.pagination{display:flex;align-items:center;gap:8px;padding:16px 24px;border-top:1px solid var(--border-1);font-size:13px;color:var(--text-2)}
+.page-info{margin-right:auto;color:var(--text-3)}
+.page-size{width:108px;font-size:13px;color:var(--text-2)}
+.page-btn{min-width:28px;height:28px;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-2);border-radius:3px;background:none;color:var(--text-2);font-size:13px;cursor:pointer;transition:color .2s var(--ease-standard),background-color .2s var(--ease-standard),border-color .2s var(--ease-standard)}
+.page-btn:hover:not(.active):not(:disabled){color:var(--brand);border-color:var(--brand)}
+.page-btn.active{background:var(--brand);border-color:var(--brand);color:#FFFFFF;font-weight:600}
+.page-btn:disabled{color:var(--text-4);border-color:var(--border-1);cursor:not-allowed}
+.flip{transform:rotate(180deg)}
+/* ========== 弹窗：9px 圆角 + 三档投影 ========== */
+.modal-mask{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:32px;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .24s var(--ease-out),visibility 0s linear .24s}
+.modal-mask.show{opacity:1;visibility:visible;transition:opacity .24s var(--ease-out)}
+.modal{width:560px;max-width:100%;max-height:calc(100vh - 64px);overflow:auto;background:var(--bg-container);border-radius:9px;box-shadow:var(--shadow-3);transform:translateY(12px);transition:transform .28s var(--ease-out)}
+.modal-mask.show .modal{transform:none}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--border-1)}
+.modal-title{font-size:16px;font-weight:600}
+.modal-close{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:3px;background:none;color:var(--text-3);cursor:pointer;transition:color .2s var(--ease-standard),background-color .2s var(--ease-standard)}
+.modal-close:hover{color:var(--text-1);background:var(--bg-secondary)}
+.modal-body{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;padding:24px}
+.form-item.full{grid-column:1/-1}
+.modal .control{width:100%}
+textarea.control{height:auto;min-height:64px;padding:8px 12px;line-height:1.6;resize:vertical}
+.form-tip{grid-column:1/-1;font-size:12px;color:var(--text-3)}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;padding:16px 24px;border-top:1px solid var(--border-1)}
+/* ========== 轻量 message：功能色图标 + 二档投影浮层 ========== */
+.msg-wrap{position:fixed;top:24px;left:0;right:0;z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.msg{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--bg-container);border-radius:6px;box-shadow:var(--shadow-2);font-size:14px;color:var(--text-1);opacity:0;transform:translateY(-12px);transition:opacity .24s var(--ease-out),transform .24s var(--ease-out)}
+.msg.show{opacity:1;transform:translateY(0)}
+.msg.out{opacity:0;transform:translateY(-12px);transition:opacity .2s var(--ease-in),transform .2s var(--ease-in)}
+.msg>.ic{color:var(--brand)}
+.msg-success>.ic{color:var(--success)}
+.msg-warning>.ic{color:var(--warning)}
+.msg-error>.ic{color:var(--error)}
+.style-note{font-size:12px;color:var(--text-4)}
+/* ========== 响应式与动效降级 ========== */
+@media (max-width:1280px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:960px){.side-nav{display:none}.global-search{max-width:44vw}.user>span:last-child{display:none}.content{padding:16px}}
+@media (prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-logo" viewBox="0 0 16 16"><path d="M2.5 13.5h11"/><path d="M4.5 13.5V8M11.5 13.5V8"/><path d="M2.5 8h11"/><path d="M5.5 8L8 4.5 10.5 8"/></symbol>
+<symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.4"/><path d="M10.4 10.4 13.8 13.8"/></symbol>
+<symbol id="i-bell" viewBox="0 0 16 16"><path d="M8 2.4a4 4 0 0 0-4 3.9v2L2.6 10.8h10.8L12 8.3v-2a4 4 0 0 0-4-3.9z"/><path d="M6.6 13a1.5 1.5 0 0 0 2.8 0"/></symbol>
+<symbol id="i-user" viewBox="0 0 16 16"><circle cx="8" cy="5.4" r="2.6"/><path d="M2.8 13.6c.7-2.4 2.7-3.8 5.2-3.8s4.5 1.4 5.2 3.8"/></symbol>
+<symbol id="i-theme" viewBox="0 0 16 16"><path d="M13 9.5A5.3 5.3 0 0 1 6.5 3a5.4 5.4 0 1 0 6.5 6.5z"/></symbol>
+<symbol id="i-overview" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.6" height="4.6" rx="1"/><rect x="8.9" y="2.5" width="4.6" height="4.6" rx="1"/><rect x="2.5" y="8.9" width="4.6" height="4.6" rx="1"/><rect x="8.9" y="8.9" width="4.6" height="4.6" rx="1"/></symbol>
+<symbol id="i-ship" viewBox="0 0 16 16"><circle cx="8" cy="3.6" r="1.7"/><path d="M8 5.3v8.2"/><path d="M5.6 7.6h4.8"/><path d="M3.4 10.2c.9 2 2.6 3.3 4.6 3.3s3.7-1.3 4.6-3.3"/></symbol>
+<symbol id="i-device" viewBox="0 0 16 16"><rect x="3.2" y="3.2" width="9.6" height="9.6" rx="1.6"/><rect x="6.2" y="6.2" width="3.6" height="3.6" rx=".8"/><path d="M5.6 3.2V1.6M10.4 3.2V1.6M5.6 14.4v-1.6M10.4 14.4v-1.6M3.2 5.6H1.6M3.2 10.4H1.6M14.4 5.6h-1.6M14.4 10.4h-1.6"/></symbol>
+<symbol id="i-order" viewBox="0 0 16 16"><rect x="3" y="2.6" width="10" height="10.8" rx="1.6"/><path d="M5.8 6h4.4M5.8 8.6h4.4M5.8 11.2h2.4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.4v9.2M3.4 8h9.2"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 16 16"><rect x="2.6" y="3.6" width="10.8" height="9.8" rx="1.6"/><path d="M2.6 6.8h10.8M5.4 2.2v2.4M10.6 2.2v2.4"/></symbol>
+<symbol id="i-close" viewBox="0 0 16 16"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></symbol>
+<symbol id="i-success" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.4"/><path d="M5.6 8.2l1.7 1.7 3.1-3.4"/></symbol>
+<symbol id="i-warning" viewBox="0 0 16 16"><path d="M7.2 2.9a1 1 0 0 1 1.6 0l4.9 8.6a1 1 0 0 1-.8 1.5H3.1a1 1 0 0 1-.8-1.5z"/><path d="M8 6.2v3"/><path d="M8 11.4v.01"/></symbol>
+<symbol id="i-error" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.4"/><path d="M6 6l4 4M10 6l-4 4"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 16 16"><path d="M6.2 3.8 10.4 8l-4.2 4.2"/></symbol>
+</svg>
+<div class="layout">
+  <aside class="side-nav" id="navList" aria-label="主导航">
+    <div class="nav-group">总览</div>
+    <button class="nav-item" type="button"><svg class="ic"><use href="#i-overview"/></svg>运营看板</button>
+    <div class="nav-group">调度</div>
+    <button class="nav-item active" type="button"><svg class="ic"><use href="#i-ship"/></svg>调度单列表</button>
+    <button class="nav-item" type="button"><svg class="ic"><use href="#i-logo"/></svg>泊位管理</button>
+    <button class="nav-item" type="button"><svg class="ic"><use href="#i-calendar"/></svg>引航计划</button>
+    <div class="nav-group">设备</div>
+    <button class="nav-item" type="button"><svg class="ic"><use href="#i-device"/></svg>设备台账</button>
+    <button class="nav-item" type="button"><svg class="ic"><use href="#i-order"/></svg>维保记录</button>
+    <div class="nav-group">订单</div>
+    <button class="nav-item" type="button"><svg class="ic"><use href="#i-order"/></svg>舱单管理</button>
+    <button class="nav-item" type="button"><svg class="ic"><use href="#i-calendar"/></svg>计费结算</button>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="brand"><svg class="ic"><use href="#i-logo"/></svg>栈桥运营平台</div>
+      <div class="global-search"><svg class="ic"><use href="#i-search"/></svg><input type="text" placeholder="搜索船名 / 泊位 / 调度单号" aria-label="全局搜索"><span class="search-kbd">Ctrl K</span></div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="btnTheme" type="button" title="切换暗色对照" aria-label="切换暗色对照"><svg class="ic"><use href="#i-theme"/></svg></button>
+        <button class="icon-btn bell" type="button" title="告警通知" aria-label="告警通知"><svg class="ic"><use href="#i-bell"/></svg></button>
+        <div class="user" title="值班调度 · 林岸"><span class="avatar"><svg class="ic"><use href="#i-user"/></svg></span><span>值班调度 · 林岸</span></div>
+      </div>
+    </header>
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="javascript:void(0)">首页</a><span class="crumb-sep">/</span><a href="javascript:void(0)">调度中心</a><span class="crumb-sep">/</span><span class="crumb-cur">调度单列表</span>
+    </nav>
+    <main class="content">
+      <!-- 统计行：浅灰底上的白色统计卡 ×4，静态容器无投影 -->
+      <section class="stat-row">
+        <div class="stat-card">
+          <div class="stat-label"><span>今日调度单</span><span class="badge badge-brand">进行中</span></div>
+          <div class="stat-value">28<span class="unit">单</span></div>
+          <div class="stat-foot"><span class="trend-up">↑ 12.5%</span><span>较昨日同期</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><span>在桥船舶</span><span class="badge badge-neutral">实时</span></div>
+          <div class="stat-value">23<span class="unit">艘</span></div>
+          <div class="stat-foot"><span>靠泊 17 艘 · 待泊 6 艘</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><span>设备在线率</span><span class="badge badge-success">正常</span></div>
+          <div class="stat-value">96.8<span class="unit">%</span></div>
+          <div class="stat-foot"><span>在线 183 / 189 台</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><span>异常告警</span><span class="badge badge-error">需处理</span></div>
+          <div class="stat-value">5<span class="unit">条</span></div>
+          <div class="stat-foot"><span class="trend-down">↑ 2 条</span><span>较昨日 · 泊位雷达离线 3 条</span></div>
+        </div>
+      </section>
+      <!-- 筛选条：查询为全屏唯一实底主按钮，重置为描边按钮 -->
+      <section class="filter-bar">
+        <div class="form-item">
+          <label for="filterKeyword">关键词</label>
+          <input class="control" id="filterKeyword" type="text" placeholder="船名 / 调度单号">
+        </div>
+        <div class="form-item">
+          <label for="filterStatus">调度状态</label>
+          <div class="select-wrap">
+            <select class="control" id="filterStatus">
+              <option value="">全部状态</option>
+              <option value="pending">待执行</option>
+              <option value="running">执行中</option>
+              <option value="done">已完成</option>
+              <option value="delay">已延误</option>
+              <option value="cancel">已取消</option>
+            </select>
+            <svg class="ic"><use href="#i-chevron"/></svg>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="filterBerth">泊位</label>
+          <div class="select-wrap">
+            <select class="control" id="filterBerth">
+              <option value="">全部泊位</option>
+              <option value="1">1号泊位</option>
+              <option value="2">2号泊位</option>
+              <option value="3">3号泊位</option>
+              <option value="4">4号泊位</option>
+              <option value="5">5号泊位</option>
+            </select>
+            <svg class="ic"><use href="#i-chevron"/></svg>
+          </div>
+        </div>
+        <div class="form-item">
+          <label for="dateFrom">计划靠泊日期</label>
+          <div class="range">
+            <input class="control" id="dateFrom" type="date" value="2026-11-05">
+            <span class="range-sep">~</span>
+            <input class="control" id="dateTo" type="date" value="2026-11-06">
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-primary" id="btnQuery" type="button"><svg class="ic"><use href="#i-search"/></svg>查询</button>
+          <button class="btn btn-ghost" id="btnReset" type="button">重置</button>
+        </div>
+      </section>
+      <!-- 数据表格：第一主角，操作列为文字按钮，底部分页 -->
+      <section class="card table-card">
+        <div class="table-toolbar">
+          <span class="table-title">调度单列表</span>
+          <span class="table-count" id="rowCount">共 8 条 · 演示数据</span>
+          <div class="toolbar-right">
+            <button class="btn btn-text" id="btnExport" type="button">导出台账</button>
+            <button class="btn btn-ghost" id="btnAdd" type="button"><svg class="ic"><use href="#i-plus"/></svg>新增调度单</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>调度单号</th><th>船名</th><th>泊位</th><th class="th-num">净吨（t）</th><th class="th-num">载货量（t）</th><th>计划靠泊</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="tableBody">
+              <tr data-no="QD2026-1106-012" data-ship="昌盛168" data-berth="3" data-status="running" data-date="2026-11-06"><td class="mono">QD2026-1106-012</td><td class="ship">昌盛168</td><td>3号泊位</td><td class="td-num">4,850</td><td class="td-num">6,200</td><td class="mono">11-06 08:30</td><td><span class="badge badge-brand">执行中</span></td><td><div class="row-actions"><button class="link-btn" type="button">查看</button><button class="link-btn" type="button">编辑</button><button class="link-btn danger" type="button">取消</button></div></td></tr>
+              <tr data-no="QD2026-1106-011" data-ship="海鹭7" data-berth="1" data-status="pending" data-date="2026-11-06"><td class="mono">QD2026-1106-011</td><td class="ship">海鹭7</td><td>1号泊位</td><td class="td-num">2,310</td><td class="td-num">3,050</td><td class="mono">11-06 09:15</td><td><span class="badge badge-warning">待执行</span></td><td><div class="row-actions"><button class="link-btn" type="button">查看</button><button class="link-btn" type="button">编辑</button><button class="link-btn danger" type="button">取消</button></div></td></tr>
+              <tr data-no="QD2026-1106-009" data-ship="甬江之星" data-berth="5" data-status="done" data-date="2026-11-06"><td class="mono">QD2026-1106-009</td><td class="ship">甬江之星</td><td>5号泊位</td><td class="td-num">9,620</td><td class="td-num">12,400</td><td class="mono">11-06 07:40</td><td><span class="badge badge-success">已完成</span></td><td><div class="row-actions"><button class="link-btn" type="button">查看</button></div></td></tr>
+              <tr data-no="QD2026-1106-008" data-ship="远东888" data-berth="2" data-status="delay" data-date="2026-11-06"><td class="mono">QD2026-1106-008</td><td class="ship">远东888</td><td>2号泊位</td><td class="td-num">6,740</td><td class="td-num">8,150</td><td class="mono">11-06 06:20</td><td><span class="badge badge-error">已延误</span></td><td><div class="row-actions"><button class="link-btn" type="button">查看</button><button class="link-btn" type="button">改泊</button></div></td></tr>
+              <tr data-no="QD2026-1105-021" data-ship="金港湾12" data-berth="4" data-status="done" data-date="2026-11-05"><td class="mono">QD2026-1105-021</td><td class="ship">金港湾12</td><td>4号泊位</td><td class="td-num">5,180</td><td class="td-num">7,020</td><td class="mono">11-05 22:10</td><td><span class="badge badge-success">已完成</span></td><td><div class="row-actions"><button class="link-btn" type="button">查看</button></div></td></tr>
+              <tr data-no="QD2026-1105-019" data-ship="闽航368" data-berth="2" data-status="done" data-date="2026-11-05"><td class="mono">QD2026-1105-019</td><td class="ship">闽航368</td><td>2号泊位</td><td class="td-num">3,940</td><td class="td-num">4,760</td><td class="mono">11-05 18:45</td><td><span class="badge badge-success">已完成</span></td><td><div class="row-actions"><button class="link-btn" type="button">查看</button></div></td></tr>
+              <tr data-no="QD2026-1105-016" data-ship="北仑29" data-berth="5" data-status="cancel" data-date="2026-11-05"><td class="mono">QD2026-1105-016</td><td class="ship">北仑29</td><td>5号泊位</td><td class="td-num">7,530</td><td class="td-num">9,180</td><td class="mono">11-05 15:30</td><td><span class="badge badge-neutral">已取消</span></td><td><div class="row-actions"><button class="link-btn" type="button">查看</button></div></td></tr>
+              <tr data-no="QD2026-1105-014" data-ship="港运666" data-berth="1" data-status="running" data-date="2026-11-05"><td class="mono">QD2026-1105-014</td><td class="ship">港运666</td><td>1号泊位</td><td class="td-num">1,860</td><td class="td-num">2,240</td><td class="mono">11-05 14:05</td><td><span class="badge badge-brand">执行中</span></td><td><div class="row-actions"><button class="link-btn" type="button">查看</button><button class="link-btn" type="button">编辑</button><button class="link-btn danger" type="button">取消</button></div></td></tr>
+              <tr class="empty-row" hidden><td colspan="8" class="empty-cell"><svg class="ic"><use href="#i-search"/></svg> 未找到符合条件的调度单，请调整筛选条件后重试</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pageBox">
+          <span class="page-info">共 47 条 · 演示数据取前 8 条</span>
+          <select class="control page-size" aria-label="每页条数"><option selected>10 条/页</option><option>20 条/页</option><option>50 条/页</option></select>
+          <button class="page-btn" type="button" disabled aria-label="上一页"><svg class="ic flip"><use href="#i-chevron"/></svg></button>
+          <button class="page-btn active" type="button">1</button>
+          <button class="page-btn" type="button">2</button>
+          <button class="page-btn" type="button">3</button>
+          <button class="page-btn" type="button">4</button>
+          <button class="page-btn" type="button">5</button>
+          <button class="page-btn" type="button" aria-label="下一页"><svg class="ic"><use href="#i-chevron"/></svg></button>
+        </div>
+      </section>
+      <!-- 「新增调度单」弹窗：9px 圆角三档投影，2 列表单栅格，确定主按钮+取消描边 -->
+      <div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+          <div class="modal-header">
+            <span class="modal-title" id="modalTitle">新增调度单</span>
+            <button class="modal-close" id="modalClose" type="button" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button>
+          </div>
+          <div class="modal-body">
+            <div class="form-item">
+              <label class="required" for="mShip">船名</label>
+              <input class="control" id="mShip" type="text" placeholder="如：海鹭7">
+            </div>
+            <div class="form-item">
+              <label class="required" for="mBerth">目标泊位</label>
+              <div class="select-wrap">
+                <select class="control" id="mBerth">
+                  <option value="">请选择泊位</option>
+                  <option value="1">1号泊位</option>
+                  <option value="2">2号泊位</option>
+                  <option value="3">3号泊位</option>
+                  <option value="4">4号泊位</option>
+                  <option value="5">5号泊位</option>
+                </select>
+                <svg class="ic"><use href="#i-chevron"/></svg>
+              </div>
+            </div>
+            <div class="form-item">
+              <label class="required" for="mAboard">计划靠泊时间</label>
+              <input class="control" id="mAboard" type="datetime-local">
+            </div>
+            <div class="form-item">
+              <label for="mLeave">预计离泊时间</label>
+              <input class="control" id="mLeave" type="datetime-local">
+            </div>
+            <div class="form-item">
+              <label for="mDwt">净吨（t）</label>
+              <input class="control" id="mDwt" type="number" placeholder="如 4850">
+            </div>
+            <div class="form-item">
+              <label for="mCargo">载货量（t）</label>
+              <input class="control" id="mCargo" type="number" placeholder="如 6200">
+            </div>
+            <div class="form-item full">
+              <label for="mNote">备注</label>
+              <textarea class="control" id="mNote" placeholder="引航 / 拖轮 / 特殊货类等补充说明（选填）"></textarea>
+            </div>
+            <p class="form-tip">提示：提交后生成调度单号（QD 前缀自动编号），本演示不会真实保存数据。</p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-ghost" id="btnCancel" type="button">取消</button>
+            <button class="btn btn-primary" id="btnConfirm" type="button">确定</button>
+          </div>
+        </div>
+      </div>
+      <!-- 轻量 message：浮层二档投影，功能色只作状态图标 -->
+      <div class="msg-wrap" id="msgWrap" aria-live="polite"></div>
+      <p class="style-note">演示说明：「栈桥运营平台」为虚构港口企业中后台案例（船舶调度 / 泊位 / 设备台账）；本页为浅色主模式，右上角按钮可切换暗色对照；间距取 2/4/6/8/12/16/20/24/32 档，圆角 3（控件）/6（卡片）/9（弹窗），投影一档行 hover、二档 message、三档弹窗、静态容器无投影；全部数据为演示数据，不真实保存。</p>
+    </main>
+  </div>
+</div>
+<script>(function(){
+"use strict";
+/* reduced-motion 降级：系统偏好减少动效时跳过帧过渡 */
+var REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s){return document.querySelector(s)}
+/* 轻量 message：功能色图标 + 二档投影浮层，最多叠 3 条自动消退 */
+function showMsg(type,text){
+  var wrap=$("#msgWrap");if(!wrap){return}
+  while(wrap.children.length>=3){wrap.removeChild(wrap.firstChild)}
+  var icon=type==="success"?"i-success":type==="warning"?"i-warning":type==="error"?"i-error":"i-bell";
+  var el=document.createElement("div");el.className="msg msg-"+type;
+  el.innerHTML='<svg class="ic"><use href="#'+icon+'"/></svg><span></span>';
+  el.querySelector("span").textContent=text;
+  wrap.appendChild(el);
+  if(REDUCED){el.classList.add("show")}
+  else{requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add("show")})})}
+  setTimeout(function(){el.classList.add("out");setTimeout(function(){if(el.parentNode){el.parentNode.removeChild(el)}},240)},2600);
+}
+/* 查询：关键词 + 状态 + 泊位 + 日期范围，同步条数与空态 */
+var body=$("#tableBody");
+var rows=[].slice.call(body.querySelectorAll("tr:not(.empty-row)"));
+var emptyRow=body.querySelector(".empty-row");
+var rowCount=$("#rowCount");
+function doFilter(){
+  var kw=$("#filterKeyword").value.trim(),st=$("#filterStatus").value,bh=$("#filterBerth").value;
+  var d1=$("#dateFrom").value,d2=$("#dateTo").value,n=0;
+  rows.forEach(function(tr){
+    var ok=true;
+    if(kw){ok=tr.getAttribute("data-ship").indexOf(kw)>-1||tr.getAttribute("data-no").indexOf(kw)>-1}
+    if(ok&&st){ok=tr.getAttribute("data-status")===st}
+    if(ok&&bh){ok=tr.getAttribute("data-berth")===bh}
+    if(ok&&d1){ok=tr.getAttribute("data-date")>=d1}
+    if(ok&&d2){ok=tr.getAttribute("data-date")<=d2}
+    tr.hidden=!ok;if(ok){n++}
+  });
+  emptyRow.hidden=n>0;
+  rowCount.textContent="共 "+n+" 条 · 演示数据";
+  showMsg(n?"info":"warning",n?"查询完成：符合条件的调度单 "+n+" 条":"未找到符合条件的调度单，请调整筛选条件");
+}
+function resetFilter(){
+  $("#filterKeyword").value="";$("#filterStatus").value="";$("#filterBerth").value="";
+  $("#dateFrom").value="2026-11-05";$("#dateTo").value="2026-11-06";
+  rows.forEach(function(tr){tr.hidden=false});
+  emptyRow.hidden=true;rowCount.textContent="共 8 条 · 演示数据";
+  showMsg("info","筛选条件已重置");
+}
+$("#btnQuery").addEventListener("click",doFilter);
+$("#btnReset").addEventListener("click",resetFilter);
+$("#filterKeyword").addEventListener("keydown",function(e){if(e.key==="Enter"){doFilter()}});
+/* 侧导航选中态（演示仅含调度单列表示例页） */
+$("#navList").addEventListener("click",function(e){
+  var item=e.target.closest(".nav-item");
+  if(!item||item.classList.contains("active")){return}
+  var cur=this.querySelector(".nav-item.active");if(cur){cur.classList.remove("active")}
+  item.classList.add("active");
+  if(item.textContent.indexOf("调度单列表")===-1){showMsg("info","演示仅提供「调度单列表」示例页，已切换菜单：「"+item.textContent.trim()+"」")}
+});
+/* 亮暗双模式整组换值（对照演示） */
+$("#btnTheme").addEventListener("click",function(){
+  var root=document.documentElement,dark=root.getAttribute("data-theme")==="dark";
+  if(dark){root.removeAttribute("data-theme")}else{root.setAttribute("data-theme","dark")}
+  showMsg("info",dark?"已切换至浅色主模式":"已切换至暗色对照模式");
+});
+/* 分页演示：仅切换选中态 */
+$("#pageBox").addEventListener("click",function(e){
+  var btn=e.target.closest(".page-btn");
+  if(!btn||btn.disabled||btn.classList.contains("active")){return}
+  var cur=this.querySelector(".page-btn.active");if(cur){cur.classList.remove("active")}
+  btn.classList.add("active");
+});
+/* 表格操作列：文字按钮演示反馈 */
+body.addEventListener("click",function(e){
+  var btn=e.target.closest(".link-btn");if(!btn){return}
+  var no=btn.closest("tr").getAttribute("data-no"),act=btn.textContent.trim();
+  if(act==="取消"){showMsg("warning","演示操作：调度单 "+no+" 的取消申请已提交");return}
+  showMsg("info","演示操作：「"+act+"」调度单 "+no);
+});
+$("#btnExport").addEventListener("click",function(){showMsg("info","演示操作：台账导出任务已加入队列（CSV）")});
+/* 「新增调度单」弹窗：开合 / 必填校验 / 确定 */
+var mask=$("#modalMask"),mShip=$("#mShip"),mBerth=$("#mBerth");
+function openModal(){
+  mShip.classList.remove("input-error");
+  mask.classList.add("show");
+  if(REDUCED){mShip.focus()}else{setTimeout(function(){mShip.focus()},300)}
+}
+function closeModal(){mask.classList.remove("show")}
+$("#btnAdd").addEventListener("click",openModal);
+$("#modalClose").addEventListener("click",closeModal);
+$("#btnCancel").addEventListener("click",closeModal);
+mask.addEventListener("click",function(e){if(e.target===mask){closeModal()}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&mask.classList.contains("show")){closeModal()}});
+mShip.addEventListener("input",function(){mShip.classList.remove("input-error")});
+$("#btnConfirm").addEventListener("click",function(){
+  if(!mShip.value.trim()){mShip.classList.add("input-error");mShip.focus();showMsg("error","请填写船名后再提交");return}
+  if(!mBerth.value){showMsg("error","请选择目标泊位");return}
+  closeModal();
+  showMsg("success","调度单已创建：QD2026-1106-013（演示数据，不真实保存）");
+});
+})();</script>
+</body>
+</html>

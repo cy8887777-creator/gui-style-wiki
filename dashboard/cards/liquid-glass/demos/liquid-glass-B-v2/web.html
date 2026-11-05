@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澄镜 OS ClairOS · 液态玻璃层演示</title>
+<style>
+/* ═══ ClairOS 液态玻璃层（B-v2 变体）
+   边缘 = 实时透镜形变（SVG feDisplacementMap + turbulence 有机噪声），非静态磨砂贴图；
+   玻璃自身近乎无色，颜色全部来自底层深海青 → 霞粉的折射。 ═══ */
+:root{
+  --sea:#0E7490; --pink:#F472B6; --abyss:#062B33; --cyan:#67E8F9; --ink:#0F172A;
+  --edge:rgba(255,255,255,.55); --glass:rgba(255,255,255,.08);
+  --gel:cubic-bezier(.34,1.56,.64,1); /* 凝胶弹性曲线：单次 ≤300ms，无循环 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;background:var(--abyss);color:#fff;line-height:1.6;letter-spacing:.2px;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+::selection{background:rgba(103,232,249,.35)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:rgba(6,43,51,.4)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:8px;border:2px solid rgba(6,43,51,.6)}
+button:focus-visible,.lg-slider:focus-visible{outline:2px solid rgba(255,255,255,.75);outline-offset:3px;border-radius:14px}
+svg.lg-ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── 底景色供给层：深海青 → 霞粉多彩渐变 + 漂浮光斑色块，为一切玻璃折射供色 ── */
+.lg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(92% 56% at 50% 114%, rgba(244,114,182,.42), rgba(244,114,182,0) 62%),
+    radial-gradient(64% 44% at 4% 0%, rgba(103,232,249,.30), rgba(103,232,249,0) 60%),
+    radial-gradient(72% 52% at 98% 6%, rgba(244,114,182,.30), rgba(244,114,182,0) 56%),
+    linear-gradient(168deg, #0E7490 0%, #0E7490 38%, #062B33 84%, #062B33 100%);
+}
+.lg-aurora{position:absolute;border-radius:50%;filter:blur(64px);will-change:transform}
+.lg-aurora:nth-of-type(1){width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:radial-gradient(circle, rgba(103,232,249,.5), rgba(103,232,249,0) 66%);animation:lgFloat 46s ease-in-out infinite alternate}
+.lg-aurora:nth-of-type(2){width:40vmax;height:40vmax;right:-14vmax;top:4vmax;background:radial-gradient(circle, rgba(244,114,182,.44), rgba(244,114,182,0) 64%);animation:lgFloat 58s ease-in-out infinite alternate-reverse}
+.lg-aurora:nth-of-type(3){width:26vmax;height:26vmax;left:28vmax;bottom:-10vmax;background:radial-gradient(circle, rgba(255,255,255,.16), rgba(255,255,255,0) 62%);animation:lgFloat 38s ease-in-out infinite alternate}
+@keyframes lgFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5vmax,3.5vmax,0) scale(1.12)}}
+
+/* ── 滚动带：专辑封面 / 波形色块自玻璃下方穿过，随滚动位移 → 折射流动 ── */
+.lg-drift{position:absolute;left:0;right:0;top:36vh;height:132px;display:flex;align-items:center;gap:18px;padding-left:8px;will-change:transform}
+.lg-drift>span{flex:none;width:116px;height:116px;border-radius:28px;box-shadow:0 16px 34px rgba(6,43,51,.5), inset 0 1px 0 rgba(255,255,255,.5);background:linear-gradient(135deg,#F472B6,#0E7490)}
+.lg-drift>span:nth-child(8n+2){background:linear-gradient(160deg,#67E8F9,#062B33)}
+.lg-drift>span:nth-child(8n+4){background:linear-gradient(145deg,#0E7490,#F472B6)}
+.lg-drift>span:nth-child(8n+5){background:linear-gradient(150deg,#062B33,#67E8F9)}
+.lg-drift>span:nth-child(8n+7){background:linear-gradient(200deg,#67E8F9,#F472B6)}
+.lg-drift>span:nth-child(8n+8){background:linear-gradient(120deg,#0E7490 8%,#67E8F9 52%,#F472B6 100%)}
+.lg-drift>span:nth-child(8n+3),.lg-drift>span:nth-child(8n+6){width:106px;height:90px;border-radius:18px;box-shadow:0 16px 30px rgba(6,43,51,.45), inset 0 0 0 1px rgba(255,255,255,.35);background:radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.32), rgba(255,255,255,0) 55%), repeating-linear-gradient(90deg, rgba(103,232,249,.85) 0 6px, rgba(103,232,249,.06) 6px 13px), linear-gradient(180deg, rgba(14,116,144,.55), rgba(244,114,182,.4))}
+.lg-drift>span:nth-child(8n+6){background:radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,.32), rgba(255,255,255,0) 55%), repeating-linear-gradient(90deg, rgba(244,114,182,.85) 0 6px, rgba(244,114,182,.06) 6px 13px), linear-gradient(180deg, rgba(6,43,51,.6), rgba(103,232,249,.35))}
+
+/* ── 内容层 ── */
+.lg-content{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:54px 22px 110px;display:flex;flex-direction:column;gap:26px}
+@media (min-width:1400px){.lg-content{max-width:860px}}
+
+/* ── 玻璃透镜基底：rgba(255,255,255,.08) 本体 + 边缘描光 + 红蓝色散细边 ── */
+.lg-lens{position:relative;background:var(--glass);border-radius:32px;
+  -webkit-backdrop-filter:blur(18px) saturate(165%) brightness(1.07);
+  backdrop-filter:blur(18px) saturate(165%) brightness(1.07);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.34),
+    inset 0 1px 1px rgba(255,255,255,.42),
+    -1px 1px 2px -1px rgba(244,114,182,.4),
+    1px -1px 2px -1px rgba(103,232,249,.4),
+    0 24px 48px -22px rgba(6,43,51,.62);
+}
+/* 位移透镜增强：turbulence 有机形变；不支持 url() 的浏览器自动落在上一条高斯模糊 */
+.lg-disp{-webkit-backdrop-filter:blur(3px) saturate(150%) brightness(1.07);
+  backdrop-filter:url(#lgWarpL) blur(3px) saturate(150%) brightness(1.07)}
+.lg-tile.lg-disp{-webkit-backdrop-filter:blur(2px) saturate(170%) brightness(1.12);
+  backdrop-filter:url(#lgWarpM) blur(2px) saturate(170%) brightness(1.12)}
+.lg-slider.lg-disp{-webkit-backdrop-filter:blur(2px) saturate(155%) brightness(1.08);
+  backdrop-filter:url(#lgWarpS) blur(2px) saturate(155%) brightness(1.08)}
+
+/* ── 顶缘极亮白色高光弧：border-top 高光 + mask 渐隐成弧，全页最亮处 ── */
+.lg-hilite{position:absolute;inset:0;border-radius:inherit;pointer-events:none;border-top:2px solid rgba(255,255,255,.92);
+  -webkit-mask:linear-gradient(100deg, rgba(0,0,0,0) 2%, #000 18%, #000 78%, rgba(0,0,0,0) 96%);
+  mask:linear-gradient(100deg, rgba(0,0,0,0) 2%, #000 18%, #000 78%, rgba(0,0,0,0) 96%);
+  filter:drop-shadow(0 2px 10px rgba(255,255,255,.28))}
+.lg-hilite::after{content:"";position:absolute;left:10%;right:10%;top:0;height:44%;
+  background:radial-gradient(92% 100% at 50% 0%, rgba(255,255,255,.26), rgba(255,255,255,0) 72%)}
+
+/* ── 玻璃题头胶囊 ── */
+.lg-capsule{padding:30px 34px 28px;border-radius:44px}
+.lg-capsule>.lg-label{display:inline-block;font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.74);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 13px}
+.lg-capsule h1{margin-top:14px;font-size:30px;font-weight:700;letter-spacing:2px}
+.lg-capsule p{margin-top:10px;font-size:13.5px;color:rgba(255,255,255,.75);max-width:58ch}
+
+/* ── 玻璃控制中心胶囊组 ── */
+.lg-pillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px;border-radius:40px}
+.lg-tile{position:relative;min-height:96px;border-radius:26px;padding:14px 16px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:9px;text-align:left;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  transition:transform .26s var(--gel), filter .26s var(--gel)}
+@media (hover:hover){.lg-tile:hover{filter:brightness(1.09) saturate(1.06)}}
+.lg-tile .lg-ic{width:22px;height:22px}
+.lg-tile .lg-label{font-size:13.5px;font-weight:600;letter-spacing:.6px;white-space:nowrap}
+.lg-tile .lg-label:last-of-type{font-size:11.5px;font-weight:400;letter-spacing:1px;opacity:.62}
+.lg-tile:not(.lg-on) .lg-ic{opacity:.5}
+.lg-tile.lg-on::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(90% 80% at 22% 8%, rgba(255,255,255,.2), rgba(255,255,255,0) 58%),
+             radial-gradient(70% 60% at 85% 100%, rgba(103,232,249,.2), rgba(103,232,249,0) 60%)}
+/* 按压凝胶弹性：scale + 光亮激发，单次 ≤300ms，无循环 */
+.lg-tile.lg-press{transform:scale(.92);filter:brightness(1.22) saturate(1.15)}
+
+/* ── 玻璃媒体播放：有机圆角随内容自适应形变 ── */
+.lg-media{display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:34px 46px 36px 48px / 46px 36px 48px 34px;
+  background-color:rgba(255,255,255,.05);
+  background-image:linear-gradient(rgba(15,23,42,.38), rgba(15,23,42,.38))}
+.lg-media>div{flex:1;min-width:0}
+.lg-media h2{font-size:17px;font-weight:700;letter-spacing:.4px}
+.lg-media .lg-label{display:block;margin-top:3px;font-size:12.5px;color:rgba(255,255,255,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-media .lg-track{display:block;margin-top:12px}
+.lg-media .lg-track i{width:47%}
+.lg-media nav{display:flex;align-items:center;gap:6px;flex:none}
+.lg-media nav button{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  transition:transform .26s var(--gel), filter .26s var(--gel)}
+@media (hover:hover){.lg-media nav button:hover{filter:brightness(1.2)}}
+.lg-media nav button .lg-ic{width:20px;height:20px}
+.lg-media nav button:nth-child(2){width:52px;height:52px;background:rgba(255,255,255,.16);
+  box-shadow:inset 0 0 0 1px var(--edge), inset 0 1px 1px rgba(255,255,255,.5)}
+.lg-media nav button:nth-child(2) svg:last-of-type{display:none}
+.lg-media nav button:nth-child(2).lg-on svg:first-of-type{display:none}
+.lg-media nav button:nth-child(2).lg-on svg:last-of-type{display:block}
+.lg-media nav button.lg-press{transform:scale(.88)}
+.lg-cover{position:relative;flex:none;width:88px;height:88px;border-radius:26px;display:grid;place-items:center;
+  background:radial-gradient(120% 120% at 18% 10%, rgba(255,255,255,.55), rgba(255,255,255,0) 42%),
+             conic-gradient(from 210deg, #F472B6, #0E7490, #67E8F9, #F472B6);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5), 0 12px 26px rgba(6,43,51,.5)}
+.lg-cover .lg-ic{width:26px;height:26px;filter:drop-shadow(0 2px 6px rgba(6,43,51,.55))}
+
+/* ── 轨道 / 进度：半透明底，填充与拇指透过可见 ── */
+.lg-track{position:relative;display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.16);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.lg-track i{position:absolute;left:0;top:0;bottom:0;width:var(--v,62%);border-radius:inherit;
+  background:linear-gradient(90deg, rgba(255,255,255,.5), rgba(255,255,255,.85));
+  box-shadow:0 0 8px rgba(255,255,255,.25)}
+
+/* ── 玻璃透过滑块：拇指 = 透镜聚焦（放大 + 增亮）── */
+.lg-slider{display:flex;align-items:center;gap:14px;padding:15px 20px;border-radius:30px}
+.lg-slider>.lg-ic{width:20px;height:20px;flex:none;opacity:.88}
+.lg-slider .lg-track{flex:1;height:38px;border-radius:20px;background:rgba(255,255,255,.13);cursor:ew-resize;touch-action:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3), inset 0 1px 2px rgba(255,255,255,.22)}
+.lg-slider .lg-track i{background:linear-gradient(90deg, rgba(255,255,255,.24), rgba(255,255,255,.5));transition:width .16s ease-out}
+.lg-thumb{position:absolute;top:50%;left:var(--v,60%);width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.75);pointer-events:none;
+  -webkit-backdrop-filter:blur(5px) brightness(1.32) saturate(1.35);
+  backdrop-filter:url(#lgWarpS) blur(5px) brightness(1.32) saturate(1.35);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95), inset 0 -2px 3px rgba(103,232,249,.28), 0 8px 20px rgba(6,43,51,.45);
+  transition:transform .26s var(--gel)}
+.lg-slider.lg-press .lg-thumb{transform:translate(-50%,-50%) scale(1.14)}
+.lg-slider>.lg-label{flex:none;min-width:42px;text-align:right;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums}
+
+/* ── 说明面板：正文长文永不压玻璃，落深渊实色锚点 ── */
+.lg-content>aside{background:rgba(6,43,51,.74);border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:22px 26px;font-size:12.8px;line-height:1.95;color:rgba(255,255,255,.8)}
+.lg-content>aside b{color:#fff}
+.lg-content>aside p+p{margin-top:10px}
+
+/* ── 小屏适配 ── */
+@media (max-width:660px){
+  .lg-content{padding:38px 16px 90px;gap:18px}
+  .lg-capsule{padding:26px 24px;border-radius:34px}
+  .lg-capsule h1{font-size:25px}
+  .lg-pillgrid{grid-template-columns:repeat(2,1fr);gap:12px;padding:14px;border-radius:32px}
+  .lg-media{flex-wrap:wrap;gap:14px;padding:18px}
+  .lg-drift{top:32vh;height:118px}
+  .lg-drift>span{width:96px;height:96px}
+  .lg-drift>span:nth-child(8n+3),.lg-drift>span:nth-child(8n+6){width:88px;height:76px}
+}
+
+/* ── 低性能 / 减动效降级：普通模糊 + 不透明替代 ── */
+@media (prefers-reduced-motion:reduce){
+  .lg-aurora{animation:none!important}
+  .lg-press{transform:none!important}
+  .lg-disp{-webkit-backdrop-filter:blur(16px) saturate(160%) brightness(1.06)!important;backdrop-filter:blur(16px) saturate(160%) brightness(1.06)!important}
+  .lg-thumb{-webkit-backdrop-filter:blur(8px) brightness(1.3)!important;backdrop-filter:blur(8px) brightness(1.3)!important}
+}
+html.lg-fb .lg-aurora{animation:none}
+html.lg-fb .lg-press{transform:none!important}
+html.lg-fb .lg-disp{-webkit-backdrop-filter:blur(16px) saturate(160%) brightness(1.06)!important;backdrop-filter:blur(16px) saturate(160%) brightness(1.06)!important}
+html.lg-fb .lg-thumb{-webkit-backdrop-filter:blur(8px) brightness(1.3)!important;backdrop-filter:blur(8px) brightness(1.3)!important}
+</style>
+</head>
+<body>
+
+<!-- ══ 底景色供给层：为一切玻璃折射供色 ══ -->
+<div class="lg-scene" aria-hidden="true">
+  <i class="lg-aurora"></i><i class="lg-aurora"></i><i class="lg-aurora"></i>
+  <!-- 滚动带：专辑封面 / 波形色块自玻璃下方穿过（JS 随滚动位移，三组同宽循环） -->
+  <div class="lg-drift" id="lgBand">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- ══ 内容层：三种玻璃形态，长文不压玻璃 ══ -->
+<main class="lg-content">
+<!-- ── 玻璃题头胶囊：feDisplacementMap 边缘透镜形变 + 顶缘极亮高光弧 ── -->
+<header class="lg-capsule lg-lens lg-disp" data-lens="lgWarpL">
+  <span class="lg-hilite" aria-hidden="true"></span>
+  <span class="lg-label">11 月 6 日 星期五 · 02:33</span>
+  <h1>ClairOS 控制中心</h1>
+  <p>边缘是透镜，不是磨砂贴图。底层的深海青与霞粉正被这块玻璃实时聚焦折射——缓缓滚动页面，看专辑封面与波形色带自玻璃下方滑过，它们是这里一切颜色的来源。</p>
+</header>
+<!-- ── 玻璃控制中心胶囊组：≥44px 触点，按压凝胶弹性，开启光亮激发 ── -->
+<section class="lg-pillgrid lg-lens" aria-label="快捷开关" data-lens="lgWarpM">
+  <span class="lg-hilite" aria-hidden="true"></span>
+  <button type="button" class="lg-tile lg-lens lg-disp lg-on" aria-pressed="true">
+    <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.2a11.4 11.4 0 0 1 16 0M7.2 13.7a7 7 0 0 1 9.6 0M10.3 17a3.1 3.1 0 0 1 3.4 0"/><circle cx="12" cy="19.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+    <span class="lg-label">WLAN</span><span class="lg-label">麒麟-5G</span>
+  </button>
+  <button type="button" class="lg-tile lg-lens lg-disp lg-on" aria-pressed="true">
+    <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7.5l11 9M17.5 7.5l-11 9M12 2.8v18.4"/></svg>
+    <span class="lg-label">蓝牙</span><span class="lg-label">波形 Buds</span>
+  </button>
+  <button type="button" class="lg-tile lg-lens lg-disp lg-on" aria-pressed="true">
+    <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14A8.7 8.7 0 0 1 10 3.8 8.7 8.7 0 1 0 20.2 14Z"/></svg>
+    <span class="lg-label">专注</span><span class="lg-label">至 07:00</span>
+  </button>
+  <button type="button" class="lg-tile lg-lens lg-disp" aria-pressed="false">
+    <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c.7 0 1.2 1 1.2 2.3v3.2l7.6 4.4v2.1l-7.6-2.4v4l2.3 1.9v1.6L12 19.4l-2.3.9v-1.6l2.3-1.9v-4l-7.6 2.4v-2.1l7.6-4.4V5.5c0-1.3.5-2.3 1.2-2.3Z"/></svg>
+    <span class="lg-label">飞行模式</span><span class="lg-label">关闭</span>
+  </button>
+  <button type="button" class="lg-tile lg-lens lg-disp" aria-pressed="false">
+    <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 3.4h6.8v2.6L13.8 8v12.6h-3.6V8L8.6 6V3.4Z"/><path d="M12 11.6v2.6"/></svg>
+    <span class="lg-label">手电筒</span><span class="lg-label">关闭</span>
+  </button>
+  <button type="button" class="lg-tile lg-lens lg-disp" aria-pressed="false">
+    <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5.5 13.5h5L10 21.5l8.5-11h-5Z"/></svg>
+    <span class="lg-label">低电量模式</span><span class="lg-label">80%</span>
+  </button>
+</section>
+<!-- ── 玻璃媒体播放：封面渐变模拟 + 有机圆角随内容自适应 ── -->
+<section class="lg-media lg-lens lg-disp" aria-label="正在播放" data-lens="lgWarpL">
+  <span class="lg-hilite" aria-hidden="true"></span>
+  <span class="lg-cover" aria-hidden="true">
+    <svg class="lg-ic" viewBox="0 0 24 24"><path d="M9.3 18.3V6.7l9.1-2.1v11.6"/><circle cx="7" cy="18.4" r="2.3"/><circle cx="16.1" cy="15.3" r="2.3"/></svg>
+  </span>
+  <div>
+    <h2>夜潮海流</h2>
+    <span class="lg-label">波形图鉴 · 环境专注选集 04 · 无损</span>
+    <span class="lg-track" aria-hidden="true"><i></i></span>
+    <span style="display:flex;justify-content:space-between;margin-top:7px">
+      <span class="lg-label" style="margin-top:0">01:57</span>
+      <span class="lg-label" style="margin-top:0">04:12</span>
+    </span>
+  </div>
+  <nav aria-label="播放控制">
+    <button type="button" aria-label="上一曲"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.4 5.9v12.2L9.3 12l8.1-6.1Z"/><path d="M6.6 5.9v12.2"/></svg></button>
+    <button type="button" aria-label="播放或暂停"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L18.9 12 8.5 5.6Z"/></svg><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.8 5.9v12.2M15.2 5.9v12.2"/></svg></button>
+    <button type="button" aria-label="下一曲"><svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 5.9v12.2L14.7 12 6.6 5.9Z"/><path d="M17.4 5.9v12.2"/></svg></button>
+  </nav>
+</section>
+<!-- ── 玻璃透过滑块 ×2：轨道半透明，值与拇指透过可见，拇指 = 透镜聚焦 ── -->
+<section class="lg-slider lg-lens lg-disp" role="slider" tabindex="0" data-lens="lgWarpS" aria-label="音量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" style="--v:64%">
+  <span class="lg-hilite" aria-hidden="true"></span>
+  <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 9.7v4.6h3.2l4.2 3.8V5.9L7.6 9.7H4.4Z"/><path d="M15.3 9.7a3.5 3.5 0 0 1 0 4.6M17.9 7.3a6.9 6.9 0 0 1 0 9.4"/></svg>
+  <span class="lg-track"><i></i><span class="lg-thumb"></span></span>
+  <span class="lg-label">64%</span>
+</section>
+<section class="lg-slider lg-lens lg-disp" role="slider" tabindex="0" data-lens="lgWarpS" aria-label="亮度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82" style="--v:82%">
+  <span class="lg-hilite" aria-hidden="true"></span>
+  <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+  <span class="lg-track"><i></i><span class="lg-thumb"></span></span>
+  <span class="lg-label">82%</span>
+</section>
+<!-- 动效与降级说明（正文长文落在实色锚点，不压玻璃） -->
+<aside>
+  <p><b>动效纪律 ——</b> 出入场只做「透镜凝聚 / 消散」：入场时 feDisplacementMap 的 scale 自约 3 倍静息值缓出回收（离场反向消散），全程不使用 opacity 淡入淡出；scroll 监听把滚动速度交给 rAF，滚得越快折射越强、停下即松弛归位；底层色带随滚动位移，自玻璃下方折射流动；触碰凝胶曲线 cubic-bezier(.34,1.56,.64,1)，单次 ≤300ms、无循环动效。</p>
+  <p><b>降级策略 ——</b> prefers-reduced-motion 或低性能设备将在根节点挂 .lg-fb：撤掉 SVG 位移，改用普通 backdrop 模糊 + 不透明实色替代，光斑漂移与按压弹性同步停止；不支持 backdrop-filter:url() 的浏览器（Firefox / 旧 WebKit）自动保持在高斯模糊基底，高光弧与色散细边不受影响。</p>
+  <p><b>玻璃分层 ——</b> 全页仅三种玻璃形态：题头胶囊、开关胶囊组、播放与滑块；正文长文（本节）永远落在 #062B33 深渊实色锚点面板上；玻璃只承载短标签与 ≥44px 触点；颜色不由玻璃发明，全部来自底层的实时折射。</p>
+  <p><b>透镜参数 ——</b> 大透镜 lgWarpL（题头 / 媒体）turbulence baseFrequency 0.009/0.013、静息位移 26；中透镜 lgWarpM（开关组）0.032/0.04 · 14；小透镜 lgWarpS（滑块与拇指）0.016/0.02 · 12；滚动激励上限 +30，入场凝聚 660ms ease-out；顶缘高光弧恒为全页最亮白，边缘描光 rgba(255,255,255,.55)，红蓝色散细边由 ±1px 偏移阴影提供。</p>
+</aside>
+</main>
+
+<!-- ══ 位移透镜：turbulence 有机噪声 → feDisplacementMap 边缘透镜形变（大 / 中 / 小 三级）══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="lgWarpL" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="8" result="n"/>
+      <feDisplacementMap id="wL" in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" data-base="26"/>
+    </filter>
+    <filter id="lgWarpM" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032 0.04" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap id="wM" in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" data-base="14"/>
+    </filter>
+    <filter id="lgWarpS" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.02" numOctaves="2" seed="12" result="n"/>
+      <feDisplacementMap id="wS" in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" data-base="12"/>
+    </filter>
+  </defs>
+</svg>
+<script>
+(function () {
+  "use strict";
+  var doc = document, root = doc.documentElement;
+  var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var band = doc.getElementById("lgBand");
+  var warps = [].slice.call(doc.querySelectorAll("feDisplacementMap[data-base]"));
+  var W = {};
+  warps.forEach(function (w) { W[w.id] = w; });
+  /* 统一透镜强度写入：extra = 滚动激励增量 */
+  function lens(extra) {
+    warps.forEach(function (w) {
+      w.setAttribute("scale", (+w.getAttribute("data-base") + extra).toFixed(1));
+    });
+  }
+  /* 色带位移：三组同宽循环，滚动越快玻璃下流动越快 */
+  function drift(y) {
+    if (!band) return;
+    var w = band.scrollWidth / 3 || 1;
+    band.style.transform = "translate3d(" + (-((y * 0.55) % w)) + "px,0,0)";
+  }
+  if (rm) { lens(0); drift(window.pageYOffset); }
+  else {
+    /* —— 滚动联动透镜强度：scroll 监听 → rAF，停止即松弛归位 —— */
+    var last = window.pageYOffset, cur = 0, on = false;
+    var frame = function () {
+      var y = window.pageYOffset, v = y - last; last = y;
+      var tgt = Math.min(30, Math.abs(v) * 0.55);
+      cur += (tgt - cur) * 0.16;
+      drift(y);
+      if (cur < 0.08 && tgt === 0) { cur = 0; lens(0); on = false; return; }
+      lens(cur);
+      requestAnimationFrame(frame);
+    };
+    addEventListener("scroll", function () { if (!on) { on = true; requestAnimationFrame(frame); } }, { passive: true });
+    drift(last);
+    /* —— 入场凝聚：透镜强度自约 3 倍 → 静息，IntersectionObserver 分组触发，禁 opacity —— */
+    var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+    var condense = function (id) {
+      var w = W[id]; if (!w || w._busy) return;
+      w._busy = 1;
+      var b = +w.getAttribute("data-base"), t0 = performance.now();
+      var step = function (now) {
+        var t = Math.min(1, (now - t0) / 660);
+        w.setAttribute("scale", (b + (1 - ease(t)) * b * 2.2).toFixed(1));
+        if (t < 1) requestAnimationFrame(step); else w._busy = 0;
+      };
+      requestAnimationFrame(step);
+    };
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) condense(e.target.getAttribute("data-lens")); });
+      }, { threshold: 0.22 });
+      [].forEach.call(doc.querySelectorAll("[data-lens]"), function (g) { io.observe(g); });
+    }
+    condense("lgWarpL");
+  }
+  /* —— 触碰凝胶：按压光亮激发 + 收缩，≤300ms，无循环；滑块作用于拇指透镜聚焦 —— */
+  doc.addEventListener("pointerdown", function (e) {
+    if (rm) return;
+    var t = e.target.closest(".lg-tile, .lg-media nav button, .lg-slider .lg-track");
+    if (!t) return;
+    t.classList.add("lg-press");
+    var s = t.closest(".lg-slider"); if (s) s.classList.add("lg-press");
+  });
+  ["pointerup", "pointercancel"].forEach(function (ev) {
+    doc.addEventListener(ev, function () {
+      [].forEach.call(doc.querySelectorAll(".lg-press"), function (t) { t.classList.remove("lg-press"); });
+    }, true);
+  });
+  /* —— 开关与播放状态 —— */
+  doc.addEventListener("click", function (e) {
+    var t = e.target.closest(".lg-tile");
+    if (t) {
+      var on2 = t.classList.toggle("lg-on");
+      t.setAttribute("aria-pressed", on2 ? "true" : "false");
+      return;
+    }
+    var p = e.target.closest("nav button:nth-child(2)");
+    if (p) p.classList.toggle("lg-on");
+  });
+  /* —— 玻璃透过滑块：指针拖拽 + 键盘，数值透过轨道清晰可读 —— */
+  [].forEach.call(doc.querySelectorAll(".lg-slider"), function (s) {
+    var track = s.querySelector(".lg-track");
+    var lab = s.querySelector(":scope > .lg-label");
+    var set = function (p) {
+      p = Math.max(0, Math.min(100, Math.round(p)));
+      s.style.setProperty("--v", p + "%");
+      s.setAttribute("aria-valuenow", p);
+      if (lab) lab.textContent = p + "%";
+    };
+    var fromEv = function (e) {
+      var r = track.getBoundingClientRect();
+      set((e.clientX - r.left) / r.width * 100);
+    };
+    track.addEventListener("pointerdown", function (e) {
+      e.preventDefault(); fromEv(e);
+      var mv = function (ev) { fromEv(ev); };
+      var up = function () {
+        track.removeEventListener("pointermove", mv);
+        track.removeEventListener("pointerup", up);
+        track.removeEventListener("pointercancel", up);
+      };
+      track.addEventListener("pointermove", mv);
+      track.addEventListener("pointerup", up);
+      track.addEventListener("pointercancel", up);
+    });
+    s.addEventListener("keydown", function (e) {
+      var v = +s.getAttribute("aria-valuenow") || 0, k = e.key;
+      if (k === "ArrowLeft" || k === "ArrowDown") { set(v - 4); e.preventDefault(); }
+      else if (k === "ArrowRight" || k === "ArrowUp") { set(v + 4); e.preventDefault(); }
+    });
+  });
+  /* —— 低性能降级：减动效 → 根节点挂 .lg-fb，CSS 切换普通模糊 + 不透明替代 —— */
+  if (rm) root.classList.add("lg-fb");
+})();
+</script>
+</body>
+</html>
