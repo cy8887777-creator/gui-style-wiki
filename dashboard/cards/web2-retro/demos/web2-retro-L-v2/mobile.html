@@ -45,6 +45,8 @@ img { display:block; max-width:100%; }
   box-shadow:inset 0 2px 3px rgba(20,50,90,.45), 0 1px 1px rgba(43,108,176,.3);
   transition:none;
 }
+/* 时代语法按压：下陷 + 高光反向微移（果冻挤压），瞬时直给 */
+.jbtn:active::before { transform:translateY(-1px); }
 .jbtn.small { padding:6px 18px; font-size:12px; }
 .jbtn.block { display:block; width:100%; text-align:center; padding:11px 0; font-size:15px; }
 .jbtn.gold {
@@ -153,10 +155,8 @@ img { display:block; max-width:100%; }
   margin-bottom:10px;
 }
 .hero h1 em {
-  font-style:normal;
-  background:linear-gradient(#FFD75A, #F0A50C);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  filter:drop-shadow(1px 1px 0 #fff);
+  font-style:normal; color:#F0A50C;
+  text-shadow:1px 1px 0 #fff, 3px 3px 0 rgba(240,165,12,.25);
 }
 .hero .sub { font-size:13px; color:#4A6B96; margin-bottom:16px; }
 .hero-cta { display:flex; gap:10px; }
@@ -170,6 +170,7 @@ img { display:block; max-width:100%; }
   display:inline-block; padding:2px 8px; font-size:11px; color:#2B6CB0;
   border:1px dashed #7FA8CE; border-radius:999px; text-decoration:none; background:#F4F9FE;
 }
+.qq-login:active, .pager a:active { transform:translateY(1px); }
 /* 会员登录面板 */
 .login {
   margin-top:16px; background:#fff;
@@ -217,7 +218,8 @@ img { display:block; max-width:100%; }
 .b1 { width:40px; height:40px; right:6px; top:-4px; }
 .b2 { width:20px; height:20px; right:52px; top:52px; }
 @keyframes floaty { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
-.b1 { animation:floaty 5s linear infinite; }
+/* 环境循环：sine 式 ease-in-out 无缝往返，负延迟错峰（避免从零相位齐起） */
+.b1 { animation:floaty 5s ease-in-out -2s infinite; }
 
 /* 星光贴纸 */
 .spark { position:absolute; color:#F7C348; text-shadow:0 0 4px #FFF3C4, 1px 1px 0 #fff; pointer-events:none; }
@@ -238,9 +240,9 @@ img { display:block; max-width:100%; }
   flex:none; padding:2px 8px; border-radius:999px;
   background:linear-gradient(#FF9A3D, #F07000); border:1px solid #CC6200;
   color:#fff; font:bold 11px/1.6 Verdana, sans-serif; text-shadow:0 1px 0 rgba(0,0,0,.25);
-  animation:blink 1s steps(1) infinite;
+  animation:blink 2.4s steps(1) infinite;
 }
-@keyframes blink { 50% { opacity:.25; } }
+@keyframes blink { 0%,64% { opacity:1; } 65%,100% { opacity:.25; } }
 .ticker { flex:1; min-width:0; overflow:hidden; white-space:nowrap; position:relative; height:22px; }
 .ticker-track { position:absolute; left:0; top:0; display:inline-block; white-space:nowrap; animation:tick 22s linear infinite; }
 .ticker-track span { margin-right:56px; color:#4A6B96; font-size:12px; }
@@ -358,7 +360,42 @@ img { display:block; max-width:100%; }
   color:#5B7BA0; font-size:10px/1.8 Verdana, sans-serif;
 }
 .copy { margin-top:10px; text-align:center; color:#93A9C4; font-size:11px; line-height:1.8; }
+/* ============ 入场编排：分组 stagger（组间 60ms，全组 delay <400ms；组内级联 ≤200ms） ============ */
+.m-on .rv { opacity:0; }
+.m-on .rv.in { opacity:1; animation:rise .3s cubic-bezier(.22,.9,.32,1) both; }
+.m-on .g2.in { animation-delay:.06s; } .m-on .g3.in { animation-delay:.12s; }
+.m-on .g4.in { animation-delay:.18s; } .m-on .g5.in { animation-delay:.24s; }
+@keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+/* 果冻落位：轻回弹（~5% 过冲）；拍立得终态角度与原有 nth-child 歪斜一致 */
+.m-on .hot.in .polaroid { animation:dropL .28s cubic-bezier(.3,1.25,.55,1) both; }
+.m-on .hot.in .polaroid:nth-child(even) { animation-name:dropR; }
+.m-on .hot.in .polaroid:nth-child(2) { animation-delay:.04s; }
+.m-on .hot.in .polaroid:nth-child(3) { animation-delay:.08s; }
+.m-on .hot.in .polaroid:nth-child(4) { animation-delay:.12s; }
+.m-on .hot.in .polaroid:nth-child(5) { animation-delay:.16s; }
+.m-on .hot.in .polaroid:nth-child(6) { animation-delay:.2s; }
+@keyframes dropL { from { opacity:0; transform:translateY(16px) rotate(-3.2deg); } to { opacity:1; transform:translateY(0) rotate(-1.6deg); } }
+@keyframes dropR { from { opacity:0; transform:translateY(16px) rotate(3deg); } to { opacity:1; transform:translateY(0) rotate(1.4deg); } }
+.m-on .features.in .feat { animation:pop .28s cubic-bezier(.3,1.25,.55,1) both; }
+.m-on .features.in .feat:nth-child(2) { animation-delay:.06s; }
+.m-on .features.in .feat:nth-child(3) { animation-delay:.12s; }
+@keyframes pop { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.m-on .guestbook.in .msg { animation:pop .26s cubic-bezier(.3,1.25,.55,1) both; }
+.m-on .guestbook.in .msg:nth-child(2) { animation-delay:.05s; }
+.m-on .guestbook.in .msg:nth-child(3) { animation-delay:.1s; }
+.m-on .hero.in .login { animation:pop .3s cubic-bezier(.3,1.25,.55,1) .08s both; }
+
+/* ============ 可达性：prefers-reduced-motion 全量兜底 ============ */
+@media (prefers-reduced-motion: reduce) {
+  .b1, .tag-new, .ticker-track { animation:none; }
+  .m-on .rv, .m-on .rv.in, .m-on .hot.in .polaroid, .m-on .features.in .feat,
+  .m-on .guestbook.in .msg, .m-on .hero.in .login { opacity:1; animation:none; }
+  .jbtn:active, .jbtn:active::before, .qq-login:active, .pager a:active { transform:none; }
+}
 </style>
+<script>
+(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('m-on');var el=[].slice.call(document.querySelectorAll('.rv'));if(!('IntersectionObserver' in window)){el.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.1});el.forEach(function(e){io.observe(e)})})();
+</script>
 </head>
 <body id="top">
 
@@ -371,7 +408,7 @@ img { display:block; max-width:100%; }
 </div>
 
 <!-- 页头 -->
-<div class="header">
+<div class="header rv g1">
   <div class="wrap">
     <div class="logo">
       <div class="logo-row">
@@ -394,7 +431,7 @@ img { display:block; max-width:100%; }
 </div>
 
 <!-- 主导航 -->
-<div class="nav">
+<div class="nav rv g2">
   <div class="nav-scroll">
     <a class="jbtn small on" href="#top">首页</a><span class="star-sep">✦</span>
     <a class="jbtn small" href="#features">我的相册</a><span class="star-sep">✦</span>
@@ -406,7 +443,7 @@ img { display:block; max-width:100%; }
 
 <div class="wrap">
   <!-- 金星奖 -->
-  <div class="award">
+  <div class="award rv g2">
     <div class="award-inner">
       <div class="medal">★</div>
       <div class="award-txt"><b>2005 年度个人相册服务 · 金星奖</b><small>《网友世界》读者投票 · 第 3 届</small></div>
@@ -415,7 +452,7 @@ img { display:block; max-width:100%; }
   </div>
 
   <!-- Hero -->
-  <div class="hero">
+  <div class="hero rv g3">
     <div class="hero-inner">
       <div class="bubble b1" aria-hidden="true"></div>
       <div class="bubble b2" aria-hidden="true"></div>
@@ -453,7 +490,7 @@ img { display:block; max-width:100%; }
   </div>
 
   <!-- 公告 Feed -->
-  <div class="notice">
+  <div class="notice rv g4">
     <div class="notice-inner">
       <span class="tag-new">NEW!</span>
       <div class="ticker">
@@ -468,7 +505,7 @@ img { display:block; max-width:100%; }
   </div>
 
   <!-- 本周热门照片 -->
-  <div class="hot" id="hot">
+  <div class="hot rv g4" id="hot">
     <div class="sec-head">
       <span class="st">本周热门照片</span>
       <span class="line"></span>
@@ -509,7 +546,7 @@ img { display:block; max-width:100%; }
   </div>
 
   <!-- 功能特性 -->
-  <div class="features" id="features">
+  <div class="features rv g5" id="features">
     <div class="sec-head">
       <span class="st">果冻罐里的三大法宝</span>
       <span class="line"></span>
@@ -543,7 +580,7 @@ img { display:block; max-width:100%; }
   </div>
 
   <!-- 留言板 -->
-  <div class="guestbook" id="guestbook">
+  <div class="guestbook rv g5" id="guestbook">
     <div class="gb-panel">
       <div class="panel-bar">访客留言板 <small style="font-size:11px;color:#EAF2FB;font-weight:normal">（共 30,882 条）</small></div>
       <div class="gb-body">
