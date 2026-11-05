@@ -221,6 +221,40 @@ footer{background:var(--ink);border-top:4px solid var(--panel2);padding:32px 0}
 .dlg .body .anykey{margin-top:20px;font-size:12px;color:var(--mag);animation:blink 1s steps(1) infinite}
 .dlg .row{padding:0 28px 28px;display:flex;justify-content:center}
 
+/* ============ MOTION LAYER · 帧步进编排（Anti-smooth 像素硬件变体） ============
+   人格：老游戏机硬件现实——无补间/无缓动/无缩放/无淡入淡出；一切位移按 8px 网格硬切。
+   帧格 125ms（UI 半帧）；时长色板 F1=125 / F2=250 / F3=375ms；主时钟 500ms（光标 0.5s 一档、canvas 2fps）。
+   入场签名 pxin：三帧「隐 → 现于+8px → 归位」，组内步距 125ms、组跨度<400ms。 */
+@keyframes pxin{
+  0%,33%{opacity:0;transform:translateY(8px)}
+  34%,67%{opacity:1;transform:translateY(8px)}
+  68%,100%{opacity:1;transform:translateY(0)}
+}
+/* 入场 G1 文案列：kicker 0 / h1 125 / zhsub 250 / lede 375（跨度 375<400ms） */
+body.mx .kicker{animation:pxin 375ms both}
+body.mx h1{animation:pxin 375ms 125ms both}
+body.mx .zhsub{animation:pxin 375ms 250ms both}
+body.mx .lede{animation:pxin 375ms 375ms both}
+/* 入场 G2 CTA：btnrow 500 / plat 625；G3 游戏窗 750 压轴「开机」 */
+body.mx .btnrow{animation:pxin 375ms 500ms both}
+body.mx .plat{animation:pxin 375ms 625ms both}
+body.mx .gamewin{animation:pxin 375ms 750ms both}
+/* 滚动进入（JS 挂 .in，一次性）：组内 0/125/250(/375) 帧格错峰 */
+body.mx .rv{opacity:0}
+body.mx .rv.in{animation:pxin 375ms both}
+body.mx .shots .rv:nth-child(2).in,body.mx .road .rv:nth-child(2).in,body.mx .stats .rv:nth-child(2).in{animation-delay:125ms}
+body.mx .shots .rv:nth-child(3).in,body.mx .road .rv:nth-child(3).in,body.mx .stats .rv:nth-child(3).in{animation-delay:250ms}
+body.mx .stats .rv:nth-child(4).in{animation-delay:375ms}
+/* 对话框：同一签名三帧压入（比照 modal 重量级，仍无淡入淡出） */
+body.mx .dmask.on .dlg{animation:pxin 375ms both}
+/* 按压反馈补全：次级控件 2px 硬切下移（无过渡，瞬时<150ms，不用 scale） */
+.nlinks a:active,.tab:active,#sfxBtn:active{transform:translateY(2px)}
+/* prefers-reduced-motion：.01ms 硬降级——循环静止、入场直达终态（JS 侧另有循环门控） */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  body.mx .rv{opacity:1}
+}
+
 /* 8px 基准网格修正：所有间距均为 4 的倍数 */
 </style>
 </head>
@@ -275,7 +309,7 @@ footer{background:var(--ink);border-top:4px solid var(--panel2);padding:32px 0}
 <!-- ============ 01 FEATURES ============ -->
 <section id="features">
   <div class="wrap">
-    <div class="sec-h"><span class="no">01</span><h2>FEATURES</h2><span class="zh">三大特性</span><span class="rule"></span></div>
+    <div class="sec-h rv"><span class="no">01</span><h2>FEATURES</h2><span class="zh">三大特性</span><span class="rule"></span></div>
     <div class="tabs" role="tablist">
       <button class="tab on" data-t="f1" type="button">程序生成矿洞</button>
       <button class="tab" data-t="f2" type="button">手绘像素美术</button>
@@ -319,17 +353,17 @@ footer{background:var(--ink);border-top:4px solid var(--panel2);padding:32px 0}
 <!-- ============ 02 SCENES ============ -->
 <section id="shots" style="background:var(--ink);border-top:4px solid var(--panel2);border-bottom:4px solid var(--panel2)">
   <div class="wrap">
-    <div class="sec-h"><span class="no">02</span><h2>SCENES</h2><span class="zh">场景一览</span><span class="rule"></span></div>
+    <div class="sec-h rv"><span class="no">02</span><h2>SCENES</h2><span class="zh">场景一览</span><span class="rule"></span></div>
     <div class="shots">
-      <div class="pxwin shot">
+      <div class="pxwin shot rv">
         <div class="scr"><canvas id="cvs1" width="224" height="80"></canvas></div>
         <div class="cap"><b>STAGE 1-2</b><span>翠晶洞窟 · 深度 120M</span></div>
       </div>
-      <div class="pxwin shot">
+      <div class="pxwin shot rv">
         <div class="scr"><canvas id="cvs2" width="224" height="80"></canvas></div>
         <div class="cap"><b>STAGE 2-6</b><span>熔岩层 · 深度 860M</span></div>
       </div>
-      <div class="pxwin shot">
+      <div class="pxwin shot rv">
         <div class="scr"><canvas id="cvs3" width="224" height="80"></canvas></div>
         <div class="cap"><b>STAGE 3-1</b><span>星屑海 · 深度 ????</span></div>
       </div>
@@ -340,21 +374,21 @@ footer{background:var(--ink);border-top:4px solid var(--panel2);padding:32px 0}
 <!-- ============ 03 ROADMAP ============ -->
 <section id="road">
   <div class="wrap">
-    <div class="sec-h"><span class="no">03</span><h2>ROADMAP</h2><span class="zh">路线图</span><span class="rule"></span></div>
+    <div class="sec-h rv"><span class="no">03</span><h2>ROADMAP</h2><span class="zh">路线图</span><span class="rule"></span></div>
     <div class="road">
-      <div class="mile done">
+      <div class="mile done rv">
         <div class="pxwin milewin">
           <div class="v"><b>■ 已发布 · 2026.08</b>VER 0.3</div>
           <div><h3>DEMO V0.3<span class="chip">可试玩</span></h3><p>前 6 层矿洞开放试玩，含 14 种矿物与完整挖掘循环。</p></div>
         </div>
       </div>
-      <div class="mile">
+      <div class="mile rv">
         <div class="pxwin milewin">
           <div class="v"><b>■ 抢先体验 · 2026 冬</b>VER 1.0</div>
           <div><h3>V1.0 抢先体验<span class="chip">计划</span></h3><p>42 层全部开放，加入矿工技能树与图鉴系统。</p></div>
         </div>
       </div>
-      <div class="mile">
+      <div class="mile rv">
         <div class="pxwin milewin">
           <div class="v"><b>■ 计划中 · 2027</b>VER 1.2</div>
           <div><h3>V1.2 联机更新<span class="chip">计划</span></h3><p>双人合作下潜与每周挑战种子，免费更新。</p></div>
@@ -363,10 +397,10 @@ footer{background:var(--ink);border-top:4px solid var(--panel2);padding:32px 0}
     </div>
     <div style="height:44px"></div>
     <div class="stats">
-      <div class="stat"><div class="n">42</div><div class="t">层矿洞</div></div>
-      <div class="stat"><div class="n">96</div><div class="t">种矿物</div></div>
-      <div class="stat"><div class="n">22</div><div class="t">首芯片 BGM</div></div>
-      <div class="stat"><div class="n">19<em>86</em></div><div class="t">致敬的年份</div></div>
+      <div class="stat rv"><div class="n">42</div><div class="t">层矿洞</div></div>
+      <div class="stat rv"><div class="n">96</div><div class="t">种矿物</div></div>
+      <div class="stat rv"><div class="n">22</div><div class="t">首芯片 BGM</div></div>
+      <div class="stat rv"><div class="n">19<em>86</em></div><div class="t">致敬的年份</div></div>
     </div>
   </div>
 </section>
@@ -622,7 +656,16 @@ let frame=0;
 function drawAll(){ drawHero(frame); drawS1(frame); drawS2(frame); drawS3(frame); }
 document.querySelectorAll('[data-spr]').forEach(drawSpr);
 drawAll();
-setInterval(()=>{ frame^=1; drawAll(); },500); /* 2 帧/秒 步进，硬切无补间 */
+/* 动效门控：PRM 时仅保留静态首帧，循环与入场编排全部关闭 */
+const PRM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!PRM){
+  document.body.classList.add('mx'); /* 启用帧步进入场编排（CSS 侧 .mx 作用域） */
+  setInterval(()=>{ frame^=1; drawAll(); },500); /* 2 帧/秒 主时钟，硬切无补间 */
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.2});
+    document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  }else{ document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')); }
+}
 </script>
 </body>
 </html>
