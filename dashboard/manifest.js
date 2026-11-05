@@ -97,7 +97,7 @@ window.DSW_DATA = {
     "电商大促页面"
    ],
    "gui_tier": "main",
-   "heat": 95,
+   "heat": 97,
    "source": "ref",
    "fp": [
     "原则 内容为主界面退后",
@@ -173,7 +173,7 @@ window.DSW_DATA = {
     "拟物风格产品"
    ],
    "gui_tier": "main",
-   "heat": 95,
+   "heat": 96,
    "source": "csv",
    "fp": [
     "圆角 0-4px",
@@ -245,7 +245,7 @@ window.DSW_DATA = {
     "数据密集后台"
    ],
    "gui_tier": "main",
-   "heat": 90,
+   "heat": 95,
    "source": "csv",
    "fp": [
     "留白 极大作结构",
@@ -319,7 +319,7 @@ window.DSW_DATA = {
     "电商大促页"
    ],
    "gui_tier": "main",
-   "heat": 90,
+   "heat": 94,
    "source": "csv",
    "fp": [
     "网格 12栏咬合",
@@ -391,7 +391,7 @@ window.DSW_DATA = {
     "儿童产品"
    ],
    "gui_tier": "main",
-   "heat": 85,
+   "heat": 92,
    "source": "ref",
    "fp": [
     "圆角 6-8px",
@@ -466,7 +466,7 @@ window.DSW_DATA = {
     "奢侈品品牌页"
    ],
    "gui_tier": "main",
-   "heat": 85,
+   "heat": 82,
    "source": "known",
    "fp": [
     "红橙高饱和渐变底",
