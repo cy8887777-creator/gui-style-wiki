@@ -74,7 +74,7 @@
   .lay .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .lay svg.lb{width:12px;height:12px;flex:none;fill:none;stroke:var(--txt3);stroke-width:1.2}
   .lay.on svg.lb{stroke:var(--sky)}
-  .lay svg.eye{flex:none;fill:none;stroke:var(--txt3);stroke-width:1.1;opacity:.9}
+  .lay svg.eye{width:12px;height:12px;flex:none;fill:none;stroke:var(--txt3);stroke-width:1.1;opacity:.9}
   .lay .dim{font-family:var(--mono);font-size:10px;color:var(--txt3)}
   .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .res{background:var(--panel2);border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--txt2);font-size:11px;cursor:pointer}
@@ -149,7 +149,7 @@
   /* 评论钉 */
   .pin{position:absolute;z-index:18;width:28px;height:28px;border-radius:50% 50% 50% 4px;background:var(--orange);display:flex;align-items:center;justify-content:center;color:#3A0E00;font-weight:700;font-size:11px;box-shadow:0 4px 12px rgba(0,0,0,.5);cursor:pointer}
   .pin:hover .bubble{opacity:1;transform:translateY(0);pointer-events:auto}
-  .bubble{position:absolute;left:34px;top:-6px;width:190px;background:#fff;color:#1E1E1E;border-radius:10px;padding:10px 12px;opacity:0;transform:translateY(4px);transition:.18s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:12px}
+  .bubble{position:absolute;left:34px;top:-6px;width:190px;background:#fff;color:#1E1E1E;border-radius:10px;padding:10px 12px;opacity:0;transform:translateY(4px);transition:opacity .18s cubic-bezier(.3,.7,.3,1),transform .18s cubic-bezier(.3,.7,.3,1);pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:12px}
   .bubble b{display:block;font-size:11px;margin-bottom:3px}
   .bubble .t{font-family:var(--mono);font-size:9px;color:#8C8C8C;margin-top:5px}
 
@@ -161,6 +161,13 @@
   .zoombar .fit{font-size:11px;min-width:44px}
   .zoombar .dv{width:1px;height:16px;background:var(--line);margin:0 3px}
   .hint{position:absolute;right:16px;bottom:18px;z-index:25;font-family:var(--mono);font-size:10px;color:var(--txt3);letter-spacing:.03em}
+  .hint kbd{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin:0 2px 0 0;background:var(--panel2);border:1px solid rgba(255,255,255,.14);border-bottom-width:2px;border-radius:3px;color:var(--txt2);vertical-align:-4px}
+  .hint kbd svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .zoombar span svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+  .sec h5 em{display:inline-flex;align-items:center}
+  .sec h5 em svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+  .addline{display:flex;align-items:center;justify-content:center;gap:4px}
+  .addline svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 
   /* 右栏属性 */
   .sec{padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -186,6 +193,23 @@
   .exp span:hover{color:#fff;outline:1px solid var(--blue)}
   .addline{color:var(--txt3);font-size:11px;text-align:center;padding:9px;cursor:pointer}
   .addline:hover{color:var(--txt)}
+
+  /* ===== 动效层 · Corporate 精准：100-200ms · 0 overshoot · 入场=面板就位非 cascade ===== */
+  @keyframes dock-top{from{opacity:0;transform:translateY(-8px)}}
+  @keyframes dock-left{from{opacity:0;transform:translateX(-8px)}}
+  @keyframes dock-right{from{opacity:0;transform:translateX(8px)}}
+  @keyframes fade-in{from{opacity:0}}
+  .topbar{animation:dock-top .18s cubic-bezier(.2,0,0,1) both}
+  .side.left{animation:dock-left .18s cubic-bezier(.2,0,0,1) .05s both}
+  .side.right{animation:dock-right .18s cubic-bezier(.2,0,0,1) .05s both}
+  .canvas{animation:fade-in .2s cubic-bezier(.2,0,0,1) .1s both}
+  .iconbtn,.tool,.tab,.lay,.res,.align span,.exp span,.zoombar span,.addline{transition:background-color .1s ease-out,color .1s ease-out,border-color .1s ease-out,transform .1s ease-out}
+  .iconbtn:active,.tool:active,.align span:active,.exp span:active,.zoombar span:active,.addline:active{transform:scale(.97)}
+  .share{transition:background-color .12s ease-out,transform .1s ease-out}
+  .share:active{transform:scale(.97)}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
 </style>
 </head>
 <body>
@@ -242,18 +266,22 @@
       <div class="lay" data-sel=".ring" style="padding-left:34px">
         <svg class="lb" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.4"/><circle cx="6" cy="6" r="1.6"/></svg>
         <span class="nm">年轮环</span>
+        <svg class="eye" viewBox="0 0 12 12"><path d="M1 6s2-3.2 5-3.2S11 6 11 6s-2 3.2-5 3.2S1 6 1 6z"/><circle cx="6" cy="6" r="1.3"/></svg>
       </div>
       <div class="lay" data-sel=".ab1 .date">
         <svg class="lb" viewBox="0 0 12 12"><path d="M2 10L10 2M4 2.5h5.5V8"/></svg>
         <span class="nm">落款与日期</span>
+        <svg class="eye" viewBox="0 0 12 12"><path d="M1 6s2-3.2 5-3.2S11 6 11 6s-2 3.2-5 3.2S1 6 1 6z"/><circle cx="6" cy="6" r="1.3"/></svg>
       </div>
       <div class="lay" data-sel=".ab2">
         <svg class="lb" viewBox="0 0 12 12"><path d="M6 1.5L10.5 9h-9z"/></svg>
         <span class="nm">五彩 Logo 几何件</span><span class="dim">300×150</span>
+        <svg class="eye" viewBox="0 0 12 12"><path d="M1 6s2-3.2 5-3.2S11 6 11 6s-2 3.2-5 3.2S1 6 1 6z"/><circle cx="6" cy="6" r="1.3"/></svg>
       </div>
       <div class="lay" data-sel=".ab3">
         <svg class="lb" viewBox="0 0 12 12"><path d="M1.5 1.5h9v9h-9z"/><path d="M3.5 4.5h5M3.5 6.5h5M3.5 8.5h3"/></svg>
         <span class="nm">标注 · 参数组</span><span class="dim">230×170</span>
+        <svg class="eye" viewBox="0 0 12 12"><path d="M1 6s2-3.2 5-3.2S11 6 11 6s-2 3.2-5 3.2S1 6 1 6z"/><circle cx="6" cy="6" r="1.3"/></svg>
       </div>
     </div>
     <div class="tabbody" id="p-res" style="display:none">
@@ -321,10 +349,10 @@
     </div>
 
     <div class="zoombar">
-      <span id="zOut">−</span><span class="val" id="zVal">100%</span><span id="zIn">＋</span>
+      <span id="zOut" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span><span class="val" id="zVal">80%</span><span id="zIn" title="放大"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
       <span class="dv"></span><span class="fit" id="zFit">适应</span>
     </div>
-    <span class="hint">⌘ 双击进入编辑 · 拖移画布 · ⌘ 滚轮缩放</span>
+    <span class="hint"><kbd><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></kbd>双击进入编辑 · 拖移画布 · <kbd><svg viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg></kbd>滚轮缩放</span>
   </section>
 
   <!-- 右：设计属性 -->
@@ -351,17 +379,17 @@
           <div class="field"><label>W</label><input id="fW" value="232"></div>
           <div class="field"><label>H</label><input id="fH" value="56"></div>
           <div class="field"><label>∠</label><input value="0°"></div>
-          <div class="field"><label> Radius</label><input value="0"></div>
+          <div class="field"><label>半径</label><input value="0"></div>
         </div>
       </div>
       <div class="sec">
-        <h5>填充 <em>＋</em></h5>
+        <h5>填充 <em><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></em></h5>
         <div class="frow"><span class="sw" style="background:#FF7262"></span><b>#FF7262</b><span>100%</span><span class="mix" title="混合"></span></div>
-        <div class="frow"><span class="sw" style="background:#1E1E1E"></span><b>1E1E1E</b><span>100%</span></div>
+        <div class="frow"><span class="sw" style="background:#1E1E1E"></span><b>#1E1E1E</b><span>100%</span></div>
       </div>
       <div class="sec">
-        <h5>描边 <em>＋</em></h5>
-        <div class="frow" style="margin-bottom:0"><span class="sw" style="background:#A259FF"></span><b>A259FF</b><span>内部 · 2px</span></div>
+        <h5>描边 <em><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></em></h5>
+        <div class="frow" style="margin-bottom:0"><span class="sw" style="background:#A259FF"></span><b>#A259FF</b><span>内部 · 2px</span></div>
       </div>
       <div class="sec">
         <h5>效果</h5>
@@ -372,7 +400,7 @@
         <h5>导出</h5>
         <div class="exp"><span>PDF</span><span>PNG ×2</span><span>SVG</span></div>
       </div>
-      <div class="addline">＋ 添加属性</div>
+      <div class="addline"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>添加属性</div>
     </div>
   </aside>
 </main>
@@ -380,7 +408,7 @@
 <script>
 (function(){
   var vp=document.getElementById('viewport'),cv=document.getElementById('canvas');
-  var z=1,px=0,py=0,drag=null;
+  var z=.8,px=-460,py=-187,drag=null;
   function apply(smooth){
     vp.classList.toggle('drag',smooth===false);
     vp.style.transform='translate(-50%,-50%) translate('+px+'px,'+py+'px) scale('+z+')';
@@ -394,7 +422,9 @@
   document.getElementById('zIn').onclick=function(){setZoom(z*1.25)};
   document.getElementById('zOut').onclick=function(){setZoom(z/1.25)};
   document.getElementById('zFit').onclick=function(){
-    var r=vp.getBoundingClientRect();z=Math.min(1.6,(cv.clientWidth-120)/1380);px=0;py=0;apply();
+    var cw=cv.clientWidth-80,ch=cv.clientHeight-80;
+    z=Math.min(1.6,Math.min(cw/1150,ch/429));
+    px=-575*z;py=-234*z;apply();
   };
   cv.addEventListener('wheel',function(e){
     e.preventDefault();
@@ -410,17 +440,17 @@
   });
   window.addEventListener('mouseup',function(){drag=null;cv.classList.remove('panning')});
 
-  /* 图层选择 → 选中框跟随 */
+  /* 图层选择 -> 选中框跟随 */
   var frame=document.getElementById('selframe');
   function moveSel(el,name){
-    var wr=vp.getBoundingClientRect(),r=el.getBoundingClientRect();
-    var L=(r.left-wr.left)/z,T=(r.top-wr.top)/z,W=r.width/z,H=r.height/z;
-    frame.style.left=L+'px';frame.style.top=T+'px';
-    frame.style.width=W+'px';frame.style.height=H+'px';
-    document.getElementById('selsize').textContent=Math.round(W)+' × '+Math.round(H);
-    document.getElementById('selxy').textContent='X '+Math.round(L)+' · Y '+Math.round(T-40);
-    document.getElementById('fX').value=Math.round(L);document.getElementById('fY').value=Math.round(T-40);
-    document.getElementById('fW').value=Math.round(W);document.getElementById('fH').value=Math.round(H);
+    var x=0,y=0,o=el;
+    while(o&&o!==vp){x+=o.offsetLeft;y+=o.offsetTop;o=o.offsetParent}
+    frame.style.left=x+'px';frame.style.top=y+'px';
+    frame.style.width=el.offsetWidth+'px';frame.style.height=el.offsetHeight+'px';
+    document.getElementById('selsize').textContent=Math.round(el.offsetWidth)+' × '+Math.round(el.offsetHeight);
+    document.getElementById('selxy').textContent='X '+Math.round(x)+' · Y '+Math.round(y-40);
+    document.getElementById('fX').value=Math.round(x);document.getElementById('fY').value=Math.round(y-40);
+    document.getElementById('fW').value=Math.round(el.offsetWidth);document.getElementById('fH').value=Math.round(el.offsetHeight);
     if(name)document.getElementById('selName').textContent=name;
   }
   var names={'.ab1':'主视觉画板 · 画框','.ab1 h1':'主标题 · 文本','.c-red':'朱砂圆 · 椭圆','.ring':'年轮环 · 椭圆','.ab1 .date':'落款 · 文本','.ab2':'五彩 Logo 几何件 · 画框','.ab3':'标注 · 参数组 · 画框'};
@@ -449,7 +479,7 @@
     });
   });
   moveSel(document.querySelector('.ab1 h1'),'主标题 · 文本');
-  apply();
+  apply(false);
 })();
 </script>
 </body>

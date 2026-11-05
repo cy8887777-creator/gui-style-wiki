@@ -4,21 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1440">
 <title>山止阅读 · 把屏幕还给一张纸</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F5F1E6; --paper-2:#EDE6D4; --paper-3:#E2DAC5;
   --ink:#2B2620; --ink-2:#57503F; --ink-3:#8A8272;
-  --line:rgba(43,38,32,.35); --accent:#FF9E1B; --flash:#17130E;
-  --serif:'Noto Serif SC','Source Han Serif SC','思源宋体','Songti SC','STSong','SimSun',serif;
+  --line:rgba(43,38,32,.35); --accent:#B4690E; --flash:#17130E;
+  --serif:Georgia,'Times New Roman','Noto Serif SC','Source Han Serif SC','思源宋体','Songti SC','STSong','SimSun','宋体',serif; --mono:ui-monospace,'Cascadia Mono','Consolas','Courier New',monospace;
   --hand:'Long Cang','Zhi Mang Xing','Kaiti SC','STKaiti',cursive;
 }
 *{margin:0;padding:0;box-sizing:border-box;border-radius:0}
 html{scroll-behavior:auto}
-[id]{scroll-margin-top:78px}
-body{background:var(--paper);color:var(--ink);font:400 18px/2 var(--serif);overflow-x:hidden;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+[id]{scroll-margin-top:80px}
+body{background:var(--paper);color:var(--ink);font:400 18px/2 var(--serif);font-variant-numeric:tabular-nums;overflow-x:hidden;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 /* 纸纹颗粒：无渐变、无发光，只有一层灰噪点覆在整块玻璃上 */
 body::after{content:'';position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.14;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='260' height='260' filter='url(%23n)' opacity='0.6'/></svg>")}
@@ -34,15 +31,15 @@ button{font-family:var(--serif)}
 /* 墨水屏全刷：黑闪一下，硬切，无余晖 */
 #flash{position:fixed;inset:0;background:var(--flash);opacity:0;pointer-events:none;z-index:400}
 #flash.on{opacity:1}
-#toast{position:fixed;left:50%;bottom:42px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 28px;font-size:14px;letter-spacing:.22em;display:none;z-index:350;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 28px;font-size:14px;letter-spacing:.22em;display:none;z-index:350;white-space:nowrap}
 #toast.on{display:block}
 /* 荧光橘黄只以「划线」的形态出现 */
 mark{background:transparent;color:inherit;position:relative;z-index:0;font-style:normal}
 mark::before{content:'';position:absolute;z-index:-1;left:-.1em;right:-.1em;bottom:.04em;height:.34em;background:var(--accent);transform:rotate(-.6deg)}
 /* 顶栏 */
 .nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--ink)}
-.nav-in{display:flex;align-items:center;height:66px}
-.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+.nav-in{display:flex;align-items:center;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .seal{width:36px;height:36px;background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1.15;writing-mode:vertical-rl;letter-spacing:.12em}
 .brand-t{font-size:16px;font-weight:700;letter-spacing:.28em;line-height:1.25}
 .brand-t small{display:block;font-size:10.5px;font-weight:400;color:var(--ink-3);letter-spacing:.34em;margin-top:1px}
@@ -51,24 +48,24 @@ mark::before{content:'';position:absolute;z-index:-1;left:-.1em;right:-.1em;bott
 .links a:hover{color:var(--ink)}
 .links a.cur{color:var(--ink);border-bottom-color:var(--accent)}
 .nav-cta{margin-left:34px}
-/* 按钮：直角、反白，像墨水屏的选中态 */
+/* 按钮：直角、反白，像墨水屏的选中态——hover 与按压(:active)同为瞬时反色，局部刷新语义，零过渡 */
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 30px;font:600 15px/1.6 var(--serif);letter-spacing:.32em;text-indent:.32em;text-decoration:none;border:1px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
 .btn-ink{background:var(--ink);color:var(--paper)}
-.btn-ink:hover{background:var(--paper);color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn-ink:hover,.btn-ink:active{background:var(--paper);color:var(--ink)}
+.btn-ghost:hover,.btn-ghost:active{background:var(--ink);color:var(--paper)}
 .btn-paper{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.btn-paper:hover{background:transparent;color:var(--paper)}
+.btn-paper:hover,.btn-paper:active{background:transparent;color:var(--paper)}
 .btn-s{padding:8px 16px;font-size:13px;letter-spacing:.2em;text-indent:.2em}
 /* 首屏 */
-.hero-grid{display:grid;grid-template-columns:1.05fr .92fr;gap:64px;align-items:center;padding:78px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .92fr;gap:64px;align-items:center;padding:80px 0 96px}
 .kicker{font-size:13px;letter-spacing:.32em;color:var(--ink-2)}
 .kicker::before{content:'';display:inline-block;width:34px;height:3px;background:var(--accent);vertical-align:middle;margin-right:14px}
-h1{font-size:62px;line-height:1.32;font-weight:900;letter-spacing:.03em;margin-top:22px}
+h1{font-size:62px;line-height:1.32;font-weight:700;letter-spacing:.03em;margin-top:22px}
 .lede{margin-top:28px;max-width:560px;color:var(--ink-2)}
 .lede b{color:var(--ink)}
 .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
 .meta span{border:1px solid rgba(43,38,32,.4);padding:4px 14px;font-size:13px;letter-spacing:.22em;color:var(--ink-2)}
-.cta{display:flex;gap:16px;margin-top:42px}
+.cta{display:flex;gap:16px;margin-top:40px}
 /* 首屏墨水屏器件：线框图，非照片 */
 .device{border:1px solid rgba(43,38,32,.6);background:var(--paper-2);padding:18px;outline:1px solid rgba(43,38,32,.25);outline-offset:5px;max-width:400px;margin:0 auto}
 .scr{position:relative;border:1.5px solid var(--ink);background:var(--paper);padding:24px 24px 18px;aspect-ratio:4/4.9;display:flex;flex-direction:column;gap:14px;overflow:hidden}
@@ -76,41 +73,43 @@ h1{font-size:62px;line-height:1.32;font-weight:900;letter-spacing:.03em;margin-t
 .bat{position:relative;width:24px;height:11px;border:1px solid var(--ink)}
 .bat i{position:absolute;top:1px;bottom:1px;left:1px;right:5px;background:var(--ink)}
 .scr-title{font-size:19px;font-weight:700;line-height:1.6;letter-spacing:.04em}
-.lns{display:flex;flex-direction:column;gap:13px;margin-top:4px}
+.lns{display:flex;flex-direction:column;gap:12px;margin-top:4px}
 .ln{height:3px;background:rgba(43,38,32,.78)}
 .ln.hl{height:6px;background:var(--accent)}
-.scr-foot{margin-top:auto;text-align:center;font-size:11.5px;letter-spacing:.34em;color:var(--ink-3)}
+.scr-foot{font-family:var(--mono);margin-top:auto;text-align:center;font-size:11.5px;letter-spacing:.34em;color:var(--ink-3)}
 .scr-fold{position:absolute;right:0;bottom:0;width:0;height:0;border-bottom:24px solid var(--paper-2);border-left:24px solid transparent}
 .device-wrap figcaption{text-align:center;font-size:13px;color:var(--ink-3);letter-spacing:.14em;margin-top:18px}
 /* 章节 */
 .sec{padding:88px 0}
 .sec-head{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
-.no{font-size:14px;letter-spacing:.3em;color:var(--ink-2);border:1px solid rgba(43,38,32,.5);padding:5px 9px 5px 13px}
-.sec-head h2{font-size:34px;font-weight:900;letter-spacing:.06em;line-height:1.5}
+.no{font-family:var(--mono);font-size:13px;letter-spacing:.3em;color:var(--ink-2);border:1px solid rgba(43,38,32,.5);padding:4px 10px 4px 14px}
+.sec-head h2{font-size:34px;font-weight:700;letter-spacing:.06em;line-height:1.5}
 .sec-note{margin-left:auto;font-size:13px;letter-spacing:.22em;color:var(--ink-3)}
 .dr{height:6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:18px}
 /* 01 选文 */
-.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
-.card{position:relative;border:1px solid var(--ink);background:var(--paper);padding:30px 26px 24px;overflow:hidden}
+.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.card{position:relative;border:1px solid var(--ink);background:var(--paper);padding:32px 24px 24px;overflow:hidden}
 .card:hover{background:var(--paper-2)}
 .card.folded{background:var(--paper-2)}
 .card-no{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.26em;color:var(--ink-3)}
-.card-no em{font-style:normal;border:1px solid rgba(43,38,32,.35);padding:1px 9px;letter-spacing:.14em}
+.card-no em{font-style:normal;border:1px solid rgba(43,38,32,.35);padding:2px 8px;letter-spacing:.14em}
 .card h3{font-size:22px;font-weight:700;line-height:1.75;letter-spacing:.02em;margin:16px 0 6px}
-.byline{font-size:13px;color:var(--ink-3);letter-spacing:.1em;padding-bottom:14px;border-bottom:1px solid rgba(43,38,32,.25);margin-bottom:16px}
+.byline{font-size:13px;color:var(--ink-3);letter-spacing:.1em;padding-bottom:16px;border-bottom:1px solid rgba(43,38,32,.25);margin-bottom:16px}
 .txt{font-size:18px;line-height:2;color:var(--ink-2);text-align:justify}
 .txt + .txt{margin-top:8px}
 .more{display:inline-block;margin-top:20px;font-size:14px;letter-spacing:.2em;text-decoration:none;border-bottom:3px solid transparent;padding-bottom:2px}
-.more:hover{border-bottom-color:var(--accent)}
+.more:hover,.more:active{border-bottom-color:var(--accent)}
 .fold{position:absolute;top:0;right:0;width:36px;height:36px;background:none;border:0;cursor:pointer}
+/* 按压反馈=墨水屏点按的灰色选中块，瞬时出现，不缩放不位移 */
+.fold:active{background:var(--paper-3)}
 .fold span{position:absolute;top:0;right:0;width:0;height:0;border-top:26px solid var(--paper-3);border-left:26px solid transparent}
 .card.folded .fold span{border-top-color:var(--paper);border-left-color:rgba(43,38,32,.45)}
-.folio-wrap{display:flex;align-items:center;gap:26px;margin-top:44px}
+.folio-wrap{display:flex;align-items:center;gap:24px;margin-top:44px}
 .folio-wrap::before,.folio-wrap::after{content:'';flex:1;height:1px;background:rgba(43,38,32,.35)}
 .folio{font-size:13.5px;letter-spacing:.26em;color:var(--ink-3);white-space:nowrap}
 .folio i{font-style:normal;margin:0 16px;opacity:.55}
 /* 02 功能 */
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
 .feat{display:flex;gap:26px;border:1px solid var(--ink);background:var(--paper);padding:32px 30px}
 .feat:hover{background:var(--paper-2)}
 .fic{flex:0 0 62px;height:62px;border:1px solid rgba(43,38,32,.5);display:flex;align-items:center;justify-content:center;color:var(--ink)}
@@ -127,38 +126,38 @@ h1{font-size:62px;line-height:1.32;font-weight:900;letter-spacing:.03em;margin-t
 .spec-table tr:first-child td{border-top:1px solid rgba(43,38,32,.5)}
 .spec-table tr:hover td{background:var(--paper-2)}
 .spec-table td.k{width:98px;font-size:13px;letter-spacing:.4em;color:var(--ink-3);padding-top:24px;white-space:nowrap}
-.gray{margin-top:38px}
+.gray{margin-top:40px}
 .gstrip{display:flex;height:36px;border:1px solid var(--ink)}
 .gstrip i{flex:1;border-right:1px solid rgba(43,38,32,.25)}
 .gstrip i:last-child{border-right:0}
 .gcap{margin-top:12px;font-size:13px;letter-spacing:.18em;color:var(--ink-3);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 /* 宽幅影像：一律去色，像印在纸上的铜版插图 */
-.wide-sec{padding:6px 0 92px}
+.wide-sec{padding:8px 0 92px}
 .wide-sec img{width:100%;aspect-ratio:21/9;object-fit:cover;filter:grayscale(1) contrast(1.04) brightness(1.02)}
 /* 购买横幅：整块墨黑，白纸反白 */
 .band{background:var(--ink);color:var(--paper);padding:96px 0}
-.band h2{font-size:40px;font-weight:900;letter-spacing:.08em;line-height:1.5}
+.band h2{font-size:40px;font-weight:700;letter-spacing:.08em;line-height:1.5}
 .band .lead{margin-top:22px;max-width:640px;font-size:18px;line-height:2.1;color:rgba(245,241,230,.85)}
 .buy-cta{display:flex;align-items:center;gap:28px;margin-top:42px;flex-wrap:wrap}
 .price{font-size:26px;font-weight:700;letter-spacing:.06em;border:1px solid rgba(245,241,230,.5);padding:10px 22px}
 .band-note{margin-top:28px;font-size:13px;letter-spacing:.2em;color:rgba(245,241,230,.55)}
 /* 页脚 · 版权页 */
 .foot{padding-bottom:44px}
-.foot-grid{display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:48px;padding:58px 0 50px}
+.foot-grid{display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:48px;padding:56px 0 48px}
 .foot h4{font-size:15px;font-weight:700;letter-spacing:.3em;padding-bottom:12px;border-bottom:1px solid rgba(43,38,32,.4);margin-bottom:20px}
 .stats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
-.stats b{display:block;font-size:30px;font-weight:900;line-height:1.35;letter-spacing:.02em}
+.stats b{display:block;font-size:30px;font-weight:700;line-height:1.35;letter-spacing:.02em}
 .stats span{font-size:12.5px;color:var(--ink-3);letter-spacing:.18em}
 .hand{font-family:var(--hand);font-size:36px;line-height:1.6}
 .attr{font-size:13px;color:var(--ink-3);letter-spacing:.12em;margin-top:10px}
 .vers{list-style:none}
-.vers li{padding:9px 0;font-size:15.5px;border-bottom:1px dotted rgba(43,38,32,.35)}
-.foot-bar{border-top:1px solid rgba(43,38,32,.4);padding-top:24px;display:flex;align-items:center;gap:30px;font-size:13px;letter-spacing:.16em;color:var(--ink-2)}
+.vers li{padding:8px 0;font-size:15.5px;border-bottom:1px dotted rgba(43,38,32,.35)}
+.foot-bar{border-top:1px solid rgba(43,38,32,.4);padding-top:24px;display:flex;align-items:center;gap:32px;font-size:13px;letter-spacing:.16em;color:var(--ink-2)}
 .foot-bar nav{margin-left:auto;display:flex;gap:28px}
 .foot-bar nav a{text-decoration:none;padding-bottom:2px;border-bottom:3px solid transparent}
 .foot-bar nav a:hover{border-bottom-color:var(--accent)}
 .dim{color:var(--ink-3)}
-/* 墨水屏局部刷新式的硬出现：steps，无缓动无淡入 */
+/* 入场编排=出现顺序而非补间：同帧内的区域一次刷完（一次刷新代价），无级联 stagger；steps 两段硬出现，无缓动无淡入 */
 .rv{opacity:0}
 .rv.on{opacity:1;transition:opacity .16s steps(2,end)}
 @media (prefers-reduced-motion: reduce){.rv{opacity:1}}
@@ -330,7 +329,7 @@ h1{font-size:62px;line-height:1.32;font-weight:900;letter-spacing:.03em;margin-t
   <section class="wide-sec">
     <div class="container">
       <figure class="photo rv">
-        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&amp;fit=crop&amp;w=1600&amp;q=70&amp;sat=-100" alt="书架与书的去色照片" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&amp;fit=crop&amp;w=1600&amp;q=70&amp;sat=-100" alt="书架与书的去色照片" loading="lazy">
         <figcaption>图 3 · 书房即口袋，口袋即书房</figcaption>
       </figure>
     </div>
@@ -393,6 +392,7 @@ h1{font-size:62px;line-height:1.32;font-weight:900;letter-spacing:.03em;margin-t
 (function(){
   var flash=document.getElementById('flash');
   var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.matchMedia){var mq=window.matchMedia('(prefers-reduced-motion: reduce)');var onRM=function(e){RM=e.matches};if(mq.addEventListener)mq.addEventListener('change',onRM);else if(mq.addListener)mq.addListener(onRM);}
   var fT1,fT2;
   function strobe(gap,gap2){
     if(RM||!flash)return;
