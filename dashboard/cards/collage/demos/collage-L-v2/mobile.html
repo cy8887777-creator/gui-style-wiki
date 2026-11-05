@@ -13,10 +13,10 @@
    撕痕边缘 / 胶带·订书钉 / 手写批注斜插 / 每碎片一种字体 / 依次贴上落定 */
 :root{
   --paper:#F0EDE6; --ink:#241F17; --ink55:rgba(36,31,23,.55); --ink18:rgba(36,31,23,.16);
-  --orange:#E8542A; --teal:#1F9E96; --news:#F7F4EC; --kraft:#EAD9B8; --cream:#FBF8F1;
+  --orange:#E8542A; --teal:#0E7490; --news:#F7F4EC; --kraft:#EAD9B8; --cream:#FBF8F1;
   --sans:'Noto Sans SC',sans-serif; --serif:'Noto Serif SC',serif;
   --mono:'Courier Prime',monospace; --hand:'Zhi Mang Xing',cursive; --hand2:'Ma Shan Zheng',cursive;
-  --sh:5px 7px 0 rgba(36,31,23,.14);
+  --sh:4px 6px 7px rgba(36,31,23,.16);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -24,6 +24,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x
 body::before{content:"";position:fixed;inset:0;z-index:98;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.055'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 ::selection{background:var(--orange);color:var(--cream)}
+:focus-visible{outline:2.5px dashed var(--teal);outline-offset:3px}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 20px}
@@ -38,44 +39,53 @@ img{display:block;max-width:100%}
 .tape{position:absolute;width:86px;height:24px;background:rgba(232,218,182,.82);
   background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 6px,rgba(255,255,255,0) 6px 11px);
   box-shadow:0 2px 4px rgba(36,31,23,.18);clip-path:polygon(0 12%,3% 0,97% 4%,100% 16%,99% 82%,96% 100%,4% 96%,1% 84%);z-index:6}
-.tape.teal{background:rgba(31,158,150,.5)}
+.tape.teal{background:rgba(14,116,144,.5)}
 .tape.orange{background:rgba(232,84,42,.42)}
 .staple{position:absolute;width:24px;height:8px;border:2px solid #8B8577;border-radius:2px;z-index:6;
   background:linear-gradient(90deg,transparent 9px,#8B8577 9px 11px,transparent 11px 13px,#8B8577 13px 15px,transparent 15px)}
 
-/* ── 碎片落定动效 ── */
+/* ── 碎片落定动效 · ease-in 重力下落+急停定住（纸感，无过冲）── */
 .fr{--r:0deg;transform:rotate(var(--r));opacity:0}
-.fr.on{animation:settle .7s cubic-bezier(.18,.74,.3,1.12) both;animation-delay:var(--fd,0s)}
+.fr.on{animation:settle .52s cubic-bezier(.11,0,.5,0) both;animation-delay:var(--fd,0s)}
 @keyframes settle{
-  0%{opacity:0;transform:translate3d(0,-40px,0) rotate(calc(var(--r) - 5deg)) scale(1.05)}
-  62%{opacity:1}
-  100%{opacity:1;transform:translate3d(0,0,0) rotate(var(--r)) scale(1)}
+  0%{opacity:0;transform:translate3d(0,-36px,0) rotate(calc(var(--r) - 5deg))}
+  58%{opacity:1}
+  100%{opacity:1;transform:translate3d(0,0,0) rotate(var(--r))}
 }
 .frag{transition:transform .22s ease}
 
+/* 动效减弱：贴上 stagger 直接呈现落定终态，交互抖动关闭 */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fr{opacity:1}
+  .fr.on{animation:none}
+  .frag{transition:none}
+}
+
 /* ── 顶栏 ── */
-header{position:sticky;top:0;z-index:50;background:rgba(240,237,230,.95);border-bottom:2px dashed var(--ink18);backdrop-filter:blur(3px)}
+header{position:sticky;top:0;z-index:50;background:rgba(240,237,230,.97);border-bottom:2px dashed var(--ink18)}
 .top{padding:12px 0 0}
 .logo-row{display:flex;align-items:center;justify-content:space-between}
 .logo{font-family:var(--serif);font-weight:900;font-size:22px;letter-spacing:.03em;position:relative;padding:3px 10px 5px;transform:rotate(-1.2deg)}
 .logo em{font-style:normal;color:var(--orange)}
-.vol-chip{font-family:var(--mono);font-weight:700;font-size:11.5px;background:var(--ink);color:var(--cream);padding:8px 11px;transform:rotate(2deg);white-space:nowrap}
+.vol-chip{font-family:var(--mono);font-weight:700;font-size:11.5px;background:var(--ink);color:var(--cream);padding:8px 11px;transform:rotate(2deg);white-space:nowrap;transition:transform .18s ease}
+.vol-chip:active{transform:rotate(0)}
 .top nav{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 20px 12px;margin:0 -20px 0;scrollbar-width:none}
 .top nav::-webkit-scrollbar{display:none}
-.top nav a{flex:0 0 auto;display:inline-block;padding:8px 13px;font-size:13px;font-weight:700;background:var(--news);box-shadow:2px 3px 0 var(--ink18);white-space:nowrap}
+.top nav a{flex:0 0 auto;display:inline-block;padding:8px 12px;font-size:13px;font-weight:700;background:var(--news);box-shadow:2px 3px 5px rgba(36,31,23,.16);white-space:nowrap;transition:transform .18s ease}
 .top nav a:nth-child(odd){transform:rotate(-1.5deg)}
 .top nav a:nth-child(even){transform:rotate(1.3deg)}
 .top nav a:active{transform:rotate(0)}
 
 /* ── HERO：拼贴板纵向堆叠 ── */
-.hero{padding:30px 0 26px}
+.hero{padding:28px 0 24px}
 .kicker{display:inline-block;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.2em;background:var(--ink);color:var(--cream);padding:6px 11px;transform:rotate(-1.4deg)}
 .h1{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1.2;margin:16px 0 4px;position:relative;width:max-content;max-width:100%}
 .h1 em{font-style:normal;color:var(--orange)}
-.h1::after{content:"";position:absolute;left:2px;bottom:-5px;width:76%;height:11px;background:rgba(31,158,150,.4);z-index:-1;transform:rotate(-1.2deg);clip-path:polygon(0 40%,2% 0,98% 12%,100% 55%,98% 100%,3% 88%)}
+.h1::after{content:"";position:absolute;left:2px;bottom:-5px;width:76%;height:11px;background:rgba(14,116,144,.35);z-index:-1;transform:rotate(-1.2deg);clip-path:polygon(0 40%,2% 0,98% 12%,100% 55%,98% 100%,3% 88%)}
 .slogan{font-family:var(--hand);font-size:25px;color:var(--orange);margin:12px 0 12px;transform:rotate(-1.6deg)}
 .hero-lead{font-size:15px;line-height:1.85;background:var(--news);padding:14px 17px;box-shadow:var(--sh);clip-path:polygon(0 4%,2% 0,98% 1.5%,100% 5%,99.2% 50%,100% 95%,97% 100%,3% 98.6%,0 96%)}
-.cta-row{display:flex;gap:13px;margin-top:22px;flex-wrap:wrap}
+.cta-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 .btn{display:inline-block;font-weight:900;font-size:15px;padding:13px 20px;border:2.5px solid var(--ink);box-shadow:4px 5px 0 var(--ink18);clip-path:polygon(0 8%,1.5% 0,98% 1%,100% 9%,99% 55%,100% 92%,98% 100%,2% 99%,0 91%)}
 .btn-ink{background:var(--orange);color:var(--cream);transform:rotate(-1.5deg)}
 .btn-ghost{background:var(--cream);font-family:var(--hand);font-weight:400;transform:rotate(1.2deg)}
@@ -100,7 +110,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(240,237,230,.95);border-
 .cc-tl{left:5px;top:5px}.cc-tr{right:5px;top:5px}.cc-bl{left:5px;bottom:5px}.cc-br{right:5px;bottom:5px}
 .cc-tr::before,.cc-br::before{right:0}.cc-tr::after,.cc-br::after{right:0}
 .cc-bl::before,.cc-br::before{bottom:0}.cc-bl::after,.cc-br::after{bottom:0}
-.scissor{position:absolute;right:8px;top:-11px;font-size:19px;transform:rotate(-78deg);z-index:5;color:var(--ink);text-shadow:0 1px 2px rgba(36,31,23,.3)}
+.scissor{position:absolute;right:8px;top:-13px;transform:rotate(-78deg);z-index:5;color:var(--ink)}
 .ticket-frag{width:88%;margin:-14px auto 0;background:var(--cream);padding:14px 16px 13px;border:2px solid var(--ink);transform:rotate(2.2deg);z-index:4}
 .tk-row{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-weight:900;font-size:17px;gap:8px}
 .tk-row .tk-no{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink55)}
@@ -123,7 +133,7 @@ section{padding:52px 0 6px}
 .sec-note{display:block;font-family:var(--hand);font-size:18px;color:var(--ink55);margin-top:8px;transform:rotate(-1.2deg)}
 
 /* ── 目录 ── */
-.toc-grid{display:flex;flex-direction:column;gap:22px;padding-bottom:20px}
+.toc-grid{display:flex;flex-direction:column;gap:24px;padding-bottom:20px}
 .pc{position:relative;box-shadow:var(--sh);padding:20px 18px 18px}
 .pc .pageno{position:absolute;right:13px;top:11px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink55);border:1.5px solid var(--ink18);padding:2px 7px;transform:rotate(3deg)}
 .pc .world{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;background:var(--teal);color:var(--cream);display:inline-block;padding:3px 9px;transform:rotate(-2deg)}
@@ -162,7 +172,7 @@ section{padding:52px 0 6px}
 .tk-tapes i{display:block;height:17px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 5px,rgba(255,255,255,0) 5px 10px);clip-path:polygon(0 18%,2% 0,98% 5%,100% 20%,99% 80%,97% 100%,3% 95%,1% 82%)}
 .tk-tapes i:nth-child(1){background-color:rgba(232,218,182,.85);width:96%}
 .tk-tapes i:nth-child(2){background-color:rgba(232,84,42,.42);width:86%;transform:rotate(-1.2deg)}
-.tk-tapes i:nth-child(3){background-color:rgba(31,158,150,.5);width:91%;transform:rotate(1deg)}
+.tk-tapes i:nth-child(3){background-color:rgba(14,116,144,.5);width:91%;transform:rotate(1deg)}
 .tk-stamp{margin-top:10px;display:flex;justify-content:center}
 
 /* ── 读者拼贴墙 ── */
@@ -178,7 +188,7 @@ section{padding:52px 0 6px}
 .wq q{quotes:"「" "」";font-family:var(--hand2);font-size:14.5px;line-height:1.75;display:block}
 .who{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink55);margin-top:7px;border-top:1.5px dashed var(--ink18);padding-top:7px}
 .who b{color:var(--orange);font-family:var(--sans);font-size:12px}
-.wall-cta{display:flex;flex-direction:column;gap:12px;margin:26px 0 28px;align-items:flex-start}
+.wall-cta{display:flex;flex-direction:column;gap:12px;margin:24px 0 28px;align-items:flex-start}
 .wall-hand{font-family:var(--hand);font-size:20px;color:var(--orange);transform:rotate(-2deg)}
 .mono-link{font-family:var(--mono);font-weight:700;font-size:13px;border-bottom:2.5px solid var(--teal);padding-bottom:3px}
 
@@ -199,7 +209,7 @@ section{padding:52px 0 6px}
 
 /* ── 订阅 ── */
 .sub-note{font-family:var(--hand);font-size:21px;color:var(--orange);transform:rotate(-1.5deg);margin-bottom:20px}
-.sub-grid{display:flex;flex-direction:column;gap:22px;padding-bottom:20px}
+.sub-grid{display:flex;flex-direction:column;gap:24px;padding-bottom:20px}
 .sc{background:var(--kraft);box-shadow:var(--sh);padding:24px 20px;position:relative}
 .sc:nth-child(1){transform:rotate(-1.1deg)}
 .sc:nth-child(2){transform:rotate(1.2deg)}
@@ -209,7 +219,7 @@ section{padding:52px 0 6px}
 .sc-price small{font-size:12.5px;color:var(--ink55);letter-spacing:.04em}
 .sc ul{list-style:none;margin-top:10px}
 .sc li{font-size:13px;line-height:1.9;padding-left:21px;position:relative;opacity:.9}
-.sc li::before{content:"✂";position:absolute;left:0;top:1px;font-size:12px;color:var(--teal)}
+.sc li::before{content:"";position:absolute;left:2px;top:11px;width:12px;border-top:2px dashed var(--teal)}
 .sc .btn{margin-top:16px;background:var(--ink);color:var(--cream)}
 .sc-alt{background:var(--news)}
 .sc-alt .btn{background:var(--cream);color:var(--ink)}
@@ -221,7 +231,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-12px;height:22px
 .ft-tape{display:flex;gap:12px;margin-bottom:16px}
 .ft-tape i{width:64px;height:14px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 4px,rgba(255,255,255,0) 4px 8px);clip-path:polygon(0 20%,3% 0,97% 6%,100% 22%,99% 78%,96% 100%,4% 94%,1% 80%)}
 .ft-tape i:nth-child(1){background-color:rgba(232,84,42,.55)}
-.ft-tape i:nth-child(2){background-color:rgba(31,158,150,.5);transform:rotate(-2deg)}
+.ft-tape i:nth-child(2){background-color:rgba(14,116,144,.5);transform:rotate(-2deg)}
 .ft-tape i:nth-child(3){background-color:rgba(232,218,182,.5);transform:rotate(1.6deg)}
 .ft-legal{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;line-height:1.8}
 </style>
@@ -281,10 +291,10 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-12px;height:22px
       <div class="tape" style="left:6%;top:-10px;transform:rotate(-7deg)"></div>
 
       <!-- 橘红主碎片 · 黑体 · 虚线裁切痕 -->
-      <div class="fr orange-frag frag-card tear-b" style="--r:-2deg;--fd:.32s">
+      <div class="fr orange-frag frag-card tear-b" style="--r:-2deg;--fd:.3s">
         <span class="crop-corner cc-tl"></span><span class="crop-corner cc-tr"></span>
         <span class="crop-corner cc-bl"></span><span class="crop-corner cc-br"></span>
-        <span class="scissor">✂</span>
+          <span class="scissor" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 8.12"/><path d="M14.8 14.8 20 20"/><path d="M8.12 8.12 12 12"/><path d="M8.12 15.88 12 12"/></svg></span>
         <p class="of-k">VOL.07 · ISLAND LINE · 双月刊</p>
         <p class="of-big">海岛线</p>
         <p class="of-sub">从渡轮、市集与礁石上撕下来的 128 页，随刊附赠 4 张旅行贴纸。</p>
@@ -292,26 +302,26 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-12px;height:22px
       </div>
 
       <!-- 船票碎片 · 等宽 -->
-      <div class="fr ticket-frag frag-card tear-c" style="--r:2.2deg;--fd:.5s">
+      <div class="fr ticket-frag frag-card tear-c" style="--r:2.2deg;--fd:.42s">
         <div class="tk-row">秀丽港 → 青屿岛<span class="tk-no">NO.0007</span></div>
         <p class="tk-meta">FERRY 07 · 2026.11.02 · 甲板票 · 开航 09:40<br>对号入座除外 · 撕角作废 · 胶水自备</p>
-        <div class="tk-mid"><span class="fare">¥45.0</span><span class="barcode" aria-hidden="true"></span></div>
+        <div class="tk-mid"><span class="fare">¥45.00</span><span class="barcode" aria-hidden="true"></span></div>
       </div>
       <div class="staple" style="right:12%;top:56%;transform:rotate(10deg)"></div>
 
       <!-- 青色小条 · 等宽 -->
-      <div class="fr teal-bar frag-card tear-d" style="--r:-2.6deg;--fd:.62s">
+      <div class="fr teal-bar frag-card tear-d" style="--r:-2.6deg;--fd:.52s">
         OPEN CALL ── 第 07 期「碎片征稿」进行中：一张车票、半张地图、一句甲板上的话，截稿 11.20。
       </div>
 
       <!-- 拍立得 · 手写体 -->
-      <figure class="fr polaroid frag-card" style="--r:3deg;--fd:.74s">
+      <figure class="fr polaroid frag-card" style="--r:3deg;--fd:.62s">
         <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=640&q=70&auto=format&fit=crop" alt="青屿岛沙滩碎片">
         <figcaption>青屿岛，退潮后</figcaption>
       </figure>
 
       <!-- 手写批注 -->
-      <div class="fr note-a" style="--r:-7deg;--fd:.86s">
+      <div class="fr note-a" style="--r:-7deg;--fd:.74s">
         先撕这张！整本最响
         <svg width="56" height="30" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 6 C 22 30, 44 34, 64 22" fill="none" stroke="#E8542A" stroke-width="2.5" stroke-linecap="round"/><path d="M56 14 L 66 21 L 54 27" fill="none" stroke="#E8542A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
@@ -382,7 +392,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-12px;height:22px
         <span class="tk-num">TOOL 02</span>
         <h3>票根模板<small>TICKET KIT</small></h3>
         <p>填上起讫港与日期，就能得到一张可以做旧的票根。编号自动跳位，绝不与别人的撞票。</p>
-        <div class="tk-ticket"><b>青屿岛渡轮</b><br>NO.0224 · 2026.05.11<br>¥38.0 · 甲板票</div>
+        <div class="tk-ticket"><b>青屿岛渡轮</b><br>NO.0224 · 2026.05.11<br>¥38.00 · 甲板票</div>
       </article>
       <article class="fr tk-card tear-c" style="--r:-1.1deg;--fd:.3s">
         <span class="tk-num">TOOL 03</span>
