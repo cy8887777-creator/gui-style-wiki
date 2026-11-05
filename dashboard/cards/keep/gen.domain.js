@@ -15,8 +15,8 @@ window.DSW.card["keep"]["gen"]={
   "mobile": "cards/keep/demos/keep-B-v2/mobile.html",
   "made_at": "2026-11-05",
   "agent_cost": "运行时未暴露",
-  "bytes_web": 30965,
-  "bytes_mobile": 26193
+  "bytes_web": 31374,
+  "bytes_mobile": 27640
  },
  {
   "n": 2,

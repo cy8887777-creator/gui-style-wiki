@@ -15,8 +15,8 @@ window.DSW.card["vant"]["gen"]={
   "mobile": "cards/vant/demos/vant-B-v2/mobile.html",
   "made_at": "2026-11-05",
   "agent_cost": "运行时未暴露",
-  "bytes_web": 28707,
-  "bytes_mobile": 25524
+  "bytes_web": 29549,
+  "bytes_mobile": 25652
  },
  {
   "n": 2,

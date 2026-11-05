@@ -15,8 +15,8 @@ window.DSW.card["douyin"]["gen"]={
   "mobile": "cards/douyin/demos/douyin-B-v2/mobile.html",
   "made_at": "2026-11-05",
   "agent_cost": "运行时未暴露",
-  "bytes_web": 56537,
-  "bytes_mobile": 57257
+  "bytes_web": 57501,
+  "bytes_mobile": 58293
  },
  {
   "n": 2,
