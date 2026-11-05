@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>涌流 Surge · 沉浸短视频 · Web</title>
+<style>
+:root{--red:#FE2C55;--cyan:#25F4EE}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:#000;color:#fff;font-family:-apple-system,'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei','Noto Sans SC',sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg.ic{display:block;fill:currentColor}
+.stage{height:100vh;max-width:1440px;margin:0 auto;position:relative;overflow:hidden;background:#000;user-select:none}
+
+/* ===== 场景切换 ===== */
+.scene-feed{position:absolute;inset:0}
+.scene-feed.hide{visibility:hidden}
+.scene-msg{position:absolute;inset:0;background:#fff;color:#141414;display:none;overflow-y:auto;z-index:20}
+.scene-msg.show{display:block}
+
+/* ===== 顶带：频道带（信息带压暗渐变） ===== */
+.topbar{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:18px;padding:0 28px;z-index:40;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0))}
+.brand{display:flex;align-items:center;gap:9px;flex:none}
+.brand .wm{font-weight:800;font-size:16px;letter-spacing:.5px;color:#fff}
+.brand .en{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:1.5px;margin-left:-2px}
+.channels{flex:1;display:flex;justify-content:center;align-items:baseline;gap:28px}
+.chan{font-size:15px;color:rgba(255,255,255,.62);transition:color .3s,font-size .3s}
+.chan:hover{color:#fff}
+.chan.on{color:#fff;font-weight:800;font-size:17px}
+.topsearch{width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.9}
+.topsearch .ic{width:21px;height:21px}
+
+/* ===== 沉浸流：一屏一视频 ===== */
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.vpage{height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;padding-bottom:56px}
+.stagewrap{display:flex;align-items:flex-end;gap:22px;height:100%}
+.canvas9{position:relative;height:100%;aspect-ratio:9/16;max-width:56vw;overflow:hidden;background:#000}
+.vfx{position:absolute;inset:0}
+.art{width:100%;height:100%;display:block}
+.canvas9.paused .art *{animation-play-state:paused}
+.pauseglow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none;z-index:14}
+.pauseglow .ic{width:64px;height:64px;color:rgba(255,255,255,.88);filter:drop-shadow(0 2px 18px rgba(0,0,0,.5))}
+.canvas9.paused .pauseglow{opacity:1}
+
+/* 画面环境动效（内容层，克制） */
+@keyframes gp{50%{opacity:.5}}
+@keyframes dr{to{transform:translateX(16px)}}
+@keyframes shimmer{50%{opacity:.35}}
+@keyframes steamup{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
+@keyframes eqp{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.pulse{animation:gp 5.5s ease-in-out infinite}
+.drift{animation:dr 8s ease-in-out infinite alternate}
+.eq{transform-box:fill-box;transform-origin:50% 100%;animation:eqp 1.15s ease-in-out infinite}
+.eq.e2{animation-delay:.18s}.eq.e3{animation-delay:.34s}.eq.e4{animation-delay:.1s}.eq.e5{animation-delay:.26s}
+.stm{animation:steamup 3.4s ease-in-out infinite}
+.stm.s2{animation-delay:1.4s}
+.shim{animation:shimmer 3.2s ease-in-out infinite}
+
+/* ===== 左下信息堆 ===== */
+.info{position:absolute;left:18px;right:96px;bottom:18px;z-index:10;display:flex;flex-direction:column;gap:9px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.uname{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:#fff}
+.follow{font-size:12px;padding:3px 14px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;transition:background .3s,color .3s,box-shadow .3s}
+.follow.done{background:rgba(0,0,0,0);color:rgba(255,255,255,.78);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.desc{font-size:14px;line-height:1.6;color:rgba(255,255,255,.92)}
+.desc .tp{font-weight:600;color:#fff}
+.meta{font-size:12px;color:rgba(255,255,255,.45)}
+.mus{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.85);max-width:100%}
+.mus .ic{width:14px;height:14px;flex:none}
+.mrow{overflow:hidden;white-space:nowrap;flex:1;min-width:0}
+.mtrack{display:inline-block;animation:mq 9s linear infinite}
+.mtrack.still{animation:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ===== 右轨互动列 ===== */
+.rail{display:flex;flex-direction:column;align-items:center;gap:17px;padding-bottom:12px;z-index:12;flex:none}
+.ritem{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ricon{width:33px;height:33px;color:#fff;transition:color .3s,transform .3s}
+.railcount{font-size:12px;color:rgba(255,255,255,.9);letter-spacing:.2px}
+.vpage.liked .act-like .ricon{color:var(--red)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.ricon.pop{animation:pop .3s ease}
+.rav{position:relative;width:46px;height:46px;margin-bottom:6px}
+.ava{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.rav .plus{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;transition:opacity .3s}
+.rav .plus .ic{width:10px;height:10px;stroke:#fff;fill:none}
+.vpage.followed .rav .plus{opacity:0}
+.vinyl{width:42px;height:42px;border-radius:50%;position:relative;animation:spin 8s linear infinite;background:radial-gradient(circle,#151515 0 17%,#242424 17% 20%,#121212 20% 36%,#1e1e1e 36% 39%,#101010 39% 58%,#1b1b1b 58% 61%,#0c0c0c 61% 100%)}
+.vinyl::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:#e9e9e9;box-shadow:inset 0 0 0 4px #111,inset 0 0 0 5px #555}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 双击爆红心 */
+.bheart{position:absolute;z-index:80;pointer-events:none;color:var(--red);width:56px;height:56px;transform:translate(-50%,-50%) scale(var(--s,1));animation:bfloat .85s ease-out forwards}
+@keyframes bfloat{to{transform:translate(calc(-50% + var(--dx,0px)),-150px) scale(calc(var(--s,1)*1.4));opacity:0}}
+
+/* ===== 直播层语法（v4） ===== */
+.livebar{position:absolute;top:66px;left:14px;right:14px;z-index:15;display:flex;align-items:center;gap:8px}
+.llogo{flex:none;width:20px;height:20px}
+.lname{font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5);white-space:nowrap}
+.lfollow{font-size:11px;padding:2px 12px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;flex:none;transition:background .3s,color .3s,box-shadow .3s}
+.lfollow.done{background:rgba(0,0,0,0);color:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.lview{margin-left:auto;display:flex;align-items:center;gap:5px;color:#fff;font-size:12px;text-shadow:0 1px 6px rgba(0,0,0,.5);flex:none}
+.lview .ic{width:15px;height:15px;opacity:.9}
+.lstack{display:flex;flex:none}
+.lstack .ava{width:22px;height:22px;font-size:10px;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.lstack .ava+.ava{margin-left:-7px}
+.livebadge{position:absolute;top:66px;right:14px;z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.lb{display:flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 10px;border-radius:999px}
+.lb .dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:breath 1.5s ease-in-out infinite}
+@keyframes breath{50%{opacity:.25}}
+.rank{background:rgba(0,0,0,.45);color:rgba(255,255,255,.85);font-size:11px;padding:3px 10px;border-radius:999px}
+.dmlist{position:absolute;left:14px;right:150px;bottom:78px;z-index:15;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.dm{display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.38);border-radius:999px;padding:4px 12px;font-size:13px;color:#fff;max-width:100%;animation:dmin .3s ease both}
+.dm .nm{color:rgba(255,255,255,.6);flex:none}
+.dm .fanbadge{flex:none;font-size:10px;font-weight:700;color:#fff;padding:1px 8px;border-radius:999px;background:linear-gradient(90deg,#FFB65C,#FF7AA2)}
+@keyframes dmin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.livectl{position:absolute;left:14px;right:14px;bottom:18px;z-index:15;display:flex;align-items:center;gap:10px}
+.linput{flex:1;height:38px;border-radius:999px;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:rgba(255,255,255,.55);font-size:13px;display:flex;align-items:center;padding:0 18px}
+.lbtn{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.42);display:flex;align-items:center;justify-content:center;flex:none}
+.lbtn .ic{width:20px;height:20px;color:#fff}
+
+/* ===== 上滑暗示 ===== */
+.swipehint{position:absolute;bottom:68px;left:50%;transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;align-items:center;gap:1px;color:rgba(255,255,255,.6);font-size:11px;letter-spacing:2px;pointer-events:none;animation:bob 1.7s ease-in-out infinite;transition:opacity .4s}
+.swipehint .ic{width:22px;height:22px}
+.swipehint.off{opacity:0}
+@keyframes bob{50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ===== 底带：纯黑五 tab ===== */
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:56px;background:#000;display:flex;align-items:center;justify-content:center;gap:36px;z-index:50}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;color:rgba(255,255,255,.55);font-size:10px;transition:color .3s;position:relative}
+.tab .ti{width:24px;height:24px;position:relative}
+.tab .tl{font-weight:400}
+.tab.on{color:#fff}
+.tab.on .tl{font-weight:800}
+.tabbadge{position:absolute;top:-4px;right:2px;min-width:15px;height:15px;border-radius:999px;background:var(--red);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.plusbtn{width:46px;height:29px;border:2px solid #fff;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-top:-6px}
+.plusbtn .ic{width:14px;height:14px;stroke:#fff;fill:none}
+
+/* ===== 评论浮层：无蒙层不打断播放（去模态） ===== */
+.csheet{position:absolute;left:0;right:0;bottom:56px;height:52%;background:rgba(16,16,16,.92);backdrop-filter:blur(10px);border-radius:16px 16px 0 0;transform:translateY(103%);transition:transform .3s ease;z-index:60;display:flex;flex-direction:column}
+.csheet.open{transform:none}
+.chead{padding:16px 18px 10px;display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(255,255,255,.85);position:relative;flex:none}
+.cclose{position:absolute;right:14px;top:12px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7)}
+.cclose .ic{width:18px;height:18px}
+.clist{flex:1;overflow-y:auto;padding:2px 18px 8px;scrollbar-width:none}
+.clist::-webkit-scrollbar{display:none}
+.cmt{display:flex;gap:10px;padding:9px 0}
+.cav{width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff}
+.cmid{flex:1;min-width:0}
+.cnm{font-size:12px;color:rgba(255,255,255,.6)}
+.ctx{font-size:14px;line-height:1.55;color:rgba(255,255,255,.95);margin-top:2px}
+.cmeta{font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;display:flex;gap:12px}
+.clike{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,255,255,.45);font-size:11px;padding-top:4px}
+.clike .ic{width:17px;height:17px;transition:color .3s}
+.clike.on{color:var(--red)}
+.clike.on .ic{color:var(--red)}
+.cinput{display:flex;gap:10px;padding:12px 16px 16px;flex:none}
+.cfield{flex:1;height:36px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;padding:0 16px;border:0;outline:none;font-family:inherit}
+.cfield::placeholder{color:rgba(255,255,255,.4)}
+.csend{padding:0 22px;height:36px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:700;flex:none}
+
+/* ===== 系统提示胶囊 ===== */
+.toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%) translateY(10px);background:rgba(24,24,24,.88);color:#fff;font-size:13px;padding:8px 20px;border-radius:999px;opacity:0;transition:opacity .3s,transform .3s;z-index:90;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* ===== 浅色副场景：消息（白底黑字） ===== */
+.msgwrap{max-width:720px;margin:0 auto;padding:26px 34px 48px}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 2px}
+.mhead h1{font-size:22px;font-weight:800;color:#141414;letter-spacing:1px}
+.msearch{width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:#141414}
+.msearch .ic{width:20px;height:20px}
+.notices{display:flex;justify-content:space-between;margin:24px 2px 14px;padding:0 8px}
+.notice{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:12px;color:rgba(0,0,0,.62);position:relative}
+.nico{width:52px;height:52px;border-radius:50%;background:#141414;color:#fff;display:flex;align-items:center;justify-content:center;position:relative}
+.nico .ic{width:24px;height:24px}
+.ndot{position:absolute;top:-3px;right:-6px;min-width:17px;height:17px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.mrowlist{margin-top:6px}
+.chat{display:flex;align-items:center;gap:13px;padding:15px 2px;border-bottom:1px solid rgba(0,0,0,.06)}
+.ava2{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff}
+.cmid2{flex:1;min-width:0}
+.cname{font-size:15px;font-weight:600;color:#141414}
+.cprev{font-size:13px;color:rgba(0,0,0,.52);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cright{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ctime{font-size:12px;color:rgba(0,0,0,.38)}
+.cbadge{min-width:17px;height:17px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2"/></symbol>
+  <symbol id="i-cmt" viewBox="0 0 24 24"><path d="M7.291 20.824L2 22l1.176-5.291A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10a9.96 9.96 0 0 1-4.709-1.176"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 17l-5.878 3.59l1.598-6.7l-5.23-4.48l6.865-.55L12 2.5l2.645 6.36l6.865.55l-5.23 4.48l1.598 6.7z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M13 14h-2a9 9 0 0 0-7.968 4.81A10 10 0 0 1 3 18C3 12.477 7.477 8 13 8V3l10 8l-10 8z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m18.031 16.617l4.283 4.282l-1.415 1.415l-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9s9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617m-2.006-.742A6.98 6.98 0 0 0 18 11c0-3.867-3.133-7-7-7s-7 3.133-7 7s3.133 7 7 7a6.98 6.98 0 0 0 4.875-1.975z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M21 20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.49a1 1 0 0 1 .386-.79l8-6.223a1 1 0 0 1 1.228 0l8 6.223a1 1 0 0 1 .386.79zm-10-7v6h2v-6z"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24"><path d="M2 22a8 8 0 1 1 16 0zm8-9c-3.315 0-6-2.685-6-6s2.685-6 6-6s6 2.685 6 6s-2.685 6-6 6m7.363 2.233A7.505 7.505 0 0 1 22.983 22H20c0-2.61-1-4.986-2.637-6.767m-2.023-2.276A7.98 7.98 0 0 0 18 7a7.96 7.96 0 0 0-1.015-3.903A5 5 0 0 1 21 8a5 5 0 0 1-5.66 4.957"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M10 3h4a8 8 0 1 1 0 16v3.5c-5-2-12-5-12-11.5a8 8 0 0 1 8-8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 22H4v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5zm-8-9a6 6 0 1 1 0-12a6 6 0 0 1 0 12"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M20 3v14a4 4 0 1 1-2-3.465V6H9v11a4 4 0 1 1-2-3.465V3z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 1 5 5v4a5 5 0 0 1-10 0V6a5 5 0 0 1 5-5M3.055 11H5.07a7.002 7.002 0 0 0 13.858 0h2.016A9.004 9.004 0 0 1 13 18.945V23h-2v-4.055A9.004 9.004 0 0 1 3.055 11"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M20.005 13.003v7a1 1 0 0 1-1 1h-14a1 1 0 0 1-1-1v-7zm-5.5-11a3.5 3.5 0 0 1 3.163 5h3.337a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-18a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3.337a3.5 3.5 0 0 1 5.664-3.95a3.48 3.48 0 0 1 2.499-1.05m-5 2a1.5 1.5 0 0 0-.145 2.993l.145.007h1.5v-1.5A1.5 1.5 0 0 0 9.649 4.01zm5 0l-.145.007a1.5 1.5 0 0 0-1.348 1.348l-.007.145v1.5h1.5l.144-.007a1.5 1.5 0 0 0 0-2.986z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 3c-1.1 0-2 .9-2 2s.9 2 2 2s2-.9 2-2s-.9-2-2-2m0 14c-1.1 0-2 .9-2 2s.9 2 2 2s2-.9 2-2s-.9-2-2-2m0-7c-1.1 0-2 .9-2 2s.9 2 2 2s2-.9 2-2s-.9-2-2-2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m12 13.171l4.95-4.95l1.414 1.415L12 16L5.636 9.636L7.05 8.222z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m12 10.587l4.95-4.95l1.414 1.414l-4.95 4.95l4.95 4.95l-1.415 1.414l-4.95-4.95l-4.949 4.95l-1.414-1.415l4.95-4.95l-4.95-4.95L7.05 5.638z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M19.376 12.416L8.777 19.482A.5.5 0 0 1 8 19.066V4.934a.5.5 0 0 1 .777-.416l10.599 7.066a.5.5 0 0 1 0 .832"/></symbol>
+  <symbol id="i-at" viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10m8-10a8 8 0 1 0-3.968 6.911l-1.008-1.728A6 6 0 1 1 18 12v1a1 1 0 1 1-2 0V9h-1.354a4 4 0 1 0 .066 5.94A3 3 0 0 0 20 13zm-8-2a2 2 0 1 1 0 4a2 2 0 0 1 0-4"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><path d="M13.5 2c0 .444-.193.843-.5 1.118V5h5a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h5V3.118A1.5 1.5 0 1 1 13.5 2M0 10h2v6H0zm24 0h-2v6h2zM9 14.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 0 0 0 3m7.5-1.5a1.5 1.5 0 1 0-3 0a1.5 1.5 0 0 0 3 0"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4.5c-5 0-8.7 3.6-10 7.5 1.3 3.9 5 7.5 10 7.5s8.7-3.6 10-7.5c-1.3-3.9-5-7.5-10-7.5m0 12a4.5 4.5 0 1 1 0-9a4.5 4.5 0 0 1 0 9m0-2.2a2.3 2.3 0 1 0 0-4.6a2.3 2.3 0 0 0 0 4.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><g fill="none" stroke-linecap="round" stroke-width="3.4"><path d="M3 19.5c4-8.6 8-8.6 12 0s8 8.6 12 0" stroke="#25F4EE" transform="translate(-1.6,-1.8)"/><path d="M3 19.5c4-8.6 8-8.6 12 0s8 8.6 12 0" stroke="#FE2C55"/></g></symbol>
+</svg>
+
+<div class="stage" id="stage" data-scene="feed">
+
+  <!-- ================= 场景一：沉浸黑 · 满屏竖视频流 ================= -->
+  <main class="scene-feed" id="sceneFeed">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="llogo ic"><use href="#i-logo"/></svg>
+        <span class="wm">涌流</span><span class="en">SURGE</span>
+      </div>
+      <nav class="channels" id="channels">
+        <button type="button" class="chan">关注</button>
+        <button type="button" class="chan on">推荐</button>
+        <button type="button" class="chan">直播</button>
+        <button type="button" class="chan">精选</button>
+        <button type="button" class="chan">商城</button>
+        <button type="button" class="chan">热点</button>
+      </nav>
+      <button type="button" class="topsearch" aria-label="搜索"><svg class="ic"><use href="#i-search"/></svg></button>
+    </header>
+
+    <div class="feed" id="feed">
+
+      <!-- v1 夜跑剪影 -->
+      <section class="vpage" data-v="v1">
+        <div class="stagewrap">
+          <div class="canvas9">
+            <div class="vfx">
+              <svg class="art" viewBox="0 0 450 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="夜跑城市剪影画面">
+                <defs>
+                  <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#081420"/><stop offset=".45" stop-color="#0d2b3d"/><stop offset=".78" stop-color="#0a1e2c"/><stop offset="1" stop-color="#07131d"/>
+                  </linearGradient>
+                  <radialGradient id="glow1" cx=".5" cy=".62" r=".55">
+                    <stop offset="0" stop-color="rgba(140,200,235,.30)"/><stop offset="1" stop-color="rgba(140,200,235,0)"/>
+                  </radialGradient>
+                  <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="rgba(150,210,240,0)"/><stop offset=".5" stop-color="rgba(150,210,240,.20)"/><stop offset="1" stop-color="rgba(150,210,240,0)"/>
+                  </linearGradient>
+                </defs>
+                <rect width="450" height="800" fill="url(#sky1)"/>
+                <circle cx="342" cy="118" r="14" fill="rgba(240,248,255,.92)"/>
+                <circle cx="342" cy="118" r="26" fill="rgba(220,238,255,.16)" class="pulse"/>
+                <circle cx="86" cy="150" r="1.4" fill="rgba(255,255,255,.75)"/><circle cx="150" cy="92" r="1.1" fill="rgba(255,255,255,.6)"/><circle cx="262" cy="70" r="1.2" fill="rgba(255,255,255,.55)"/><circle cx="58" cy="236" r="1.2" fill="rgba(255,255,255,.5)"/>
+                <ellipse cx="225" cy="500" rx="230" ry="200" fill="url(#glow1)" class="pulse"/>
+                <rect class="drift" x="-60" y="300" width="360" height="46" fill="url(#streak)" transform="rotate(-9 120 322)"/>
+                <g fill="#030d14">
+                  <rect x="0" y="524" width="70" height="120"/><rect x="66" y="556" width="52" height="88"/><rect x="114" y="536" width="66" height="108"/><rect x="176" y="566" width="48" height="78"/><rect x="220" y="530" width="72" height="114"/><rect x="288" y="558" width="56" height="86"/><rect x="340" y="542" width="62" height="102"/><rect x="398" y="570" width="52" height="74"/>
+                </g>
+                <g fill="rgba(255,214,140,.85)">
+                  <rect x="14" y="544" width="5" height="6"/><rect x="34" y="566" width="5" height="6"/><rect x="128" y="556" width="5" height="6"/><rect x="150" y="580" width="5" height="6"/><rect x="236" y="550" width="5" height="6"/><rect x="262" y="574" width="5" height="6"/><rect x="304" y="574" width="5" height="6"/><rect x="356" y="562" width="5" height="6"/><rect x="416" y="588" width="5" height="6"/>
+                </g>
+                <rect y="640" width="450" height="160" fill="#04101a"/>
+                <path d="M0 660 H450" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
+                <path d="M30 724 H420" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-dasharray="26 30"/>
+                <rect x="150" y="596" width="150" height="8" fill="rgba(255,196,120,.22)" class="shim"/>
+                <ellipse cx="268" cy="662" rx="66" ry="10" fill="rgba(0,0,0,.4)"/>
+                <g fill="#02090f" stroke="#02090f" stroke-linecap="round" stroke-linejoin="round" transform="translate(150,436)">
+                  <circle cx="86" cy="26" r="17"/>
+                  <path d="M84 44 L74 118" stroke-width="27" fill="none"/>
+                  <path d="M76 122 L102 152 L96 212" stroke-width="14" fill="none"/>
+                  <path d="M74 122 L44 168 L20 196" stroke-width="14" fill="none"/>
+                  <path d="M80 62 L116 86" stroke-width="12" fill="none"/>
+                  <path d="M80 62 L44 76 L32 104" stroke-width="12" fill="none"/>
+                </g>
+              </svg>
+            </div>
+            <div class="pauseglow"><svg class="ic"><use href="#i-play"/></svg></div>
+            <div class="info">
+              <div class="uname">@山雾雾 <button type="button" class="follow">关注</button></div>
+              <div class="desc">跟着晚风把烦恼都吹散啦，今晚配速六分半，休闲局 <span class="tp">#夜跑打卡</span> <span class="tp">#城市夜色</span></div>
+              <div class="meta">2小时前 · IP属地：浙江 · 8642次播放</div>
+              <div class="mus"><svg class="ic"><use href="#i-music"/></svg><div class="mrow"><span class="mtrack">原声 - 山雾雾《晚风电台 23:00》</span></div></div>
+            </div>
+          </div>
+          <aside class="rail" aria-label="互动列">
+            <div class="ritem rav"><div class="ava" style="background:linear-gradient(135deg,#2C5F6E,#123240)">雾</div><div class="plus"><svg class="ic"><use href="#i-plus"/></svg></div></div>
+            <button type="button" class="ritem act-like" aria-label="点赞"><svg class="ricon ic"><use href="#i-heart"/></svg><span class="railcount">4.6万</span></button>
+            <button type="button" class="ritem act-cmt" aria-label="评论"><svg class="ricon ic"><use href="#i-cmt"/></svg><span class="railcount">2315</span></button>
+            <button type="button" class="ritem act-star" aria-label="收藏"><svg class="ricon ic"><use href="#i-star"/></svg><span class="railcount">8924</span></button>
+            <button type="button" class="ritem act-share" aria-label="分享"><svg class="ricon ic"><use href="#i-share"/></svg><span class="railcount">1873</span></button>
+            <div class="vinyl" aria-hidden="true"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- v2 灯塔日落 -->
+      <section class="vpage" data-v="v2">
+        <div class="stagewrap">
+          <div class="canvas9">
+            <div class="vfx">
+              <svg class="art" viewBox="0 0 450 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="灯塔日落海面画面">
+                <defs>
+                  <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1D0F2E"/><stop offset=".38" stop-color="#5C1F3E"/><stop offset=".6" stop-color="#B3443F"/><stop offset=".74" stop-color="#E78548"/><stop offset=".68" stop-color="#F4B263"/>
+                  </linearGradient>
+                  <radialGradient id="sun2" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#FFE3A0"/><stop offset=".7" stop-color="#FFB868"/><stop offset="1" stop-color="#FF9E58"/>
+                  </radialGradient>
+                  <radialGradient id="sunglow2" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="rgba(255,180,100,.55)"/><stop offset="1" stop-color="rgba(255,180,100,0)"/>
+                  </radialGradient>
+                  <linearGradient id="sea2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#4A1A3C"/><stop offset=".5" stop-color="#2A0F2C"/><stop offset="1" stop-color="#170A20"/>
+                  </linearGradient>
+                  <linearGradient id="sunpath2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="rgba(255,196,120,.5)"/><stop offset="1" stop-color="rgba(255,196,120,0)"/>
+                  </linearGradient>
+                </defs>
+                <rect width="450" height="800" fill="url(#sky2)"/>
+                <ellipse cx="160" cy="240" rx="120" ry="26" fill="rgba(255,190,140,.16)"/>
+                <ellipse cx="320" cy="150" rx="90" ry="18" fill="rgba(255,190,140,.12)"/>
+                <circle cx="160" cy="520" r="130" fill="url(#sunglow2)" class="pulse"/>
+                <circle cx="160" cy="520" r="58" fill="url(#sun2)"/>
+                <g stroke="#2A1030" stroke-width="2.4" fill="none" stroke-linecap="round">
+                  <path d="M120 128 q9 -9 18 0 M138 128 q9 -9 18 0"/>
+                  <path d="M240 96 q7 -7 14 0 M254 96 q7 -7 14 0"/>
+                </g>
+                <rect y="540" width="450" height="260" fill="url(#sea2)"/>
+                <rect x="118" y="540" width="84" height="240" fill="url(#sunpath2)" class="shim"/>
+                <g fill="rgba(255,206,140,.3)">
+                  <rect x="70" y="572" width="90" height="3" rx="1.5" class="shim"/><rect x="210" y="600" width="70" height="3" rx="1.5" class="shim"/><rect x="96" y="632" width="120" height="3" rx="1.5" class="shim"/><rect x="230" y="668" width="60" height="3" rx="1.5" class="shim"/>
+                </g>
+                <ellipse cx="362" cy="544" rx="52" ry="12" fill="#120817"/>
+                <path d="M336 540 L352 440 L372 440 L388 540 Z" fill="#150A18"/>
+                <rect x="350" y="424" width="24" height="17" rx="3" fill="#150A18"/>
+                <path d="M347 424 L362 409 L377 424 Z" fill="#150A18"/>
+                <circle cx="362" cy="432" r="4.5" fill="#FFE9B8"/>
+                <path d="M362 432 L450 402 L450 472 Z" fill="rgba(255,233,184,.20)" class="pulse"/>
+                <path d="M362 432 L290 404 L296 468 Z" fill="rgba(255,233,184,.14)" class="pulse"/>
+              </svg>
+            </div>
+            <div class="pauseglow"><svg class="ic"><use href="#i-play"/></svg></div>
+            <div class="info">
+              <div class="uname">@野岛漫游 <button type="button" class="follow">关注</button></div>
+              <div class="desc">第37座灯塔，海把日落揉碎了喂给我们 <span class="tp">#环岛骑行</span> <span class="tp">#日落收集计划</span></div>
+              <div class="meta">5小时前 · IP属地：福建 · 21万次播放</div>
+              <div class="mus"><svg class="ic"><use href="#i-music"/></svg><div class="mrow"><span class="mtrack">潮汐电台 - 《慢一点也没关系》</span></div></div>
+            </div>
+          </div>
+          <aside class="rail" aria-label="互动列">
+            <div class="ritem rav"><div class="ava" style="background:linear-gradient(135deg,#4A6741,#1F3A2A)">野</div><div class="plus"><svg class="ic"><use href="#i-plus"/></svg></div></div>
+            <button type="button" class="ritem act-like" aria-label="点赞"><svg class="ricon ic"><use href="#i-heart"/></svg><span class="railcount">10万+</span></button>
+            <button type="button" class="ritem act-cmt" aria-label="评论"><svg class="ricon ic"><use href="#i-cmt"/></svg><span class="railcount">8602</span></button>
+            <button type="button" class="ritem act-star" aria-label="收藏"><svg class="ricon ic"><use href="#i-star"/></svg><span class="railcount">3.2万</span></button>
+            <button type="button" class="ritem act-share" aria-label="分享"><svg class="ricon ic"><use href="#i-share"/></svg><span class="railcount">9860</span></button>
+            <div class="vinyl" aria-hidden="true"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- v3 咖啡拉花 -->
+      <section class="vpage" data-v="v3">
+        <div class="stagewrap">
+          <div class="canvas9">
+            <div class="vfx">
+              <svg class="art" viewBox="0 0 450 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="咖啡拉花俯拍画面">
+                <defs>
+                  <linearGradient id="wood3" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#33200F"/><stop offset=".5" stop-color="#2A1A0C"/><stop offset="1" stop-color="#1B0F06"/>
+                  </linearGradient>
+                  <radialGradient id="crema3" cx=".42" cy=".4" r=".7">
+                    <stop offset="0" stop-color="#D19A5C"/><stop offset=".6" stop-color="#B07940"/><stop offset="1" stop-color="#8A5A2E"/>
+                  </radialGradient>
+                  <radialGradient id="vig3" cx=".5" cy=".45" r=".75">
+                    <stop offset=".55" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.45)"/>
+                  </radialGradient>
+                </defs>
+                <rect width="450" height="800" fill="url(#wood3)"/>
+                <g stroke="rgba(255,232,200,.07)" stroke-width="2">
+                  <path d="M-20 120 C120 90 300 150 470 110"/><path d="M-20 260 C140 230 320 290 470 250"/><path d="M-20 640 C120 610 300 670 470 630"/><path d="M-20 740 C140 710 320 770 470 730"/>
+                </g>
+                <ellipse cx="86" cy="662" rx="26" ry="16" fill="#3F2413" transform="rotate(-18 86 662)"/>
+                <path d="M70 668 q16 -12 32 -12" stroke="#1F1006" stroke-width="3" fill="none"/>
+                <ellipse cx="122" cy="704" rx="24" ry="15" fill="#3F2413" transform="rotate(14 122 704)"/>
+                <path d="M106 700 q16 10 32 8" stroke="#1F1006" stroke-width="3" fill="none"/>
+                <ellipse cx="234" cy="470" rx="188" ry="188" fill="rgba(0,0,0,.35)"/>
+                <ellipse cx="228" cy="462" rx="182" ry="182" fill="#E6D6BE"/>
+                <path d="M352 424 q40 8 36 52 q-4 42 -44 38" stroke="#EFE2CE" stroke-width="18" fill="none"/>
+                <circle cx="228" cy="462" r="124" fill="#F4EAD9"/>
+                <circle cx="228" cy="462" r="102" fill="url(#crema3)"/>
+                <path d="M228 512 C204 490 192 472 200 454 C207 440 224 442 228 454 C232 442 249 440 256 454 C264 472 252 490 228 512 Z" fill="#F3E6CC"/>
+                <path d="M228 448 C212 436 202 420 210 406" stroke="#F3E6CC" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>
+                <path d="M228 448 C244 436 254 420 246 406" stroke="#F3E6CC" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>
+                <path d="M228 440 L228 414" stroke="#F3E6CC" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+                <path class="stm" d="M196 316 C186 286 206 266 196 236" stroke="rgba(255,246,232,.28)" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <path class="stm s2" d="M252 306 C242 276 262 256 252 226" stroke="rgba(255,246,232,.22)" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <rect width="450" height="800" fill="url(#vig3)"/>
+              </svg>
+            </div>
+            <div class="pauseglow"><svg class="ic"><use href="#i-play"/></svg></div>
+            <div class="info">
+              <div class="uname">@拿铁不加冰 <button type="button" class="follow">关注</button></div>
+              <div class="desc">手冲三年，最爱的还是楼下这家小破店，拉花是颗心 <span class="tp">#咖啡日常</span> <span class="tp">#街角探店</span></div>
+              <div class="meta">1天前 · IP属地：上海 · 3.1万次播放</div>
+              <div class="mus"><svg class="ic"><use href="#i-music"/></svg><div class="mrow"><span class="mtrack">Lofi小馆 - 《午后转圈圈》</span></div></div>
+            </div>
+          </div>
+          <aside class="rail" aria-label="互动列">
+            <div class="ritem rav"><div class="ava" style="background:linear-gradient(135deg,#8A5A2E,#4A2C17)">拿</div><div class="plus"><svg class="ic"><use href="#i-plus"/></svg></div></div>
+            <button type="button" class="ritem act-like" aria-label="点赞"><svg class="ricon ic"><use href="#i-heart"/></svg><span class="railcount">2.4万</span></button>
+            <button type="button" class="ritem act-cmt" aria-label="评论"><svg class="ricon ic"><use href="#i-cmt"/></svg><span class="railcount">1544</span></button>
+            <button type="button" class="ritem act-star" aria-label="收藏"><svg class="ricon ic"><use href="#i-star"/></svg><span class="railcount">1.2万</span></button>
+            <button type="button" class="ritem act-share" aria-label="分享"><svg class="ricon ic"><use href="#i-share"/></svg><span class="railcount">2276</span></button>
+            <div class="vinyl" aria-hidden="true"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- v4 直播间（直播层语法） -->
+      <section class="vpage" data-v="v4">
+        <div class="stagewrap">
+          <div class="canvas9">
+            <div class="vfx">
+              <svg class="art" viewBox="0 0 450 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="夜跑电台直播画面">
+                <defs>
+                  <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#060F18"/><stop offset=".5" stop-color="#0B2434"/><stop offset="1" stop-color="#061420"/>
+                  </linearGradient>
+                  <radialGradient id="glow4" cx=".5" cy=".55" r=".6">
+                    <stop offset="0" stop-color="rgba(150,205,240,.38)"/><stop offset="1" stop-color="rgba(150,205,240,0)"/>
+                  </radialGradient>
+                </defs>
+                <rect width="450" height="800" fill="url(#sky4)"/>
+                <circle cx="96" cy="110" r="1.4" fill="rgba(255,255,255,.7)"/><circle cx="206" cy="76" r="1.1" fill="rgba(255,255,255,.5)"/><circle cx="330" cy="130" r="1.2" fill="rgba(255,255,255,.6)"/>
+                <ellipse cx="225" cy="470" rx="240" ry="220" fill="url(#glow4)" class="pulse"/>
+                <g fill="#04121c">
+                  <rect x="0" y="520" width="64" height="124"/><rect x="60" y="548" width="46" height="96"/><rect x="102" y="530" width="60" height="114"/><rect x="158" y="560" width="44" height="84"/><rect x="198" y="524" width="66" height="120"/><rect x="260" y="552" width="50" height="92"/><rect x="306" y="536" width="58" height="108"/><rect x="360" y="564" width="90" height="80"/>
+                </g>
+                <g fill="rgba(255,214,140,.8)">
+                  <rect x="16" y="540" width="5" height="6"/><rect x="120" y="550" width="5" height="6"/><rect x="214" y="544" width="5" height="6"/><rect x="322" y="556" width="5" height="6"/><rect x="398" y="584" width="5" height="6"/>
+                </g>
+                <rect y="644" width="450" height="156" fill="#03101a"/>
+                <path d="M30 730 H420" stroke="rgba(255,255,255,.25)" stroke-width="3" stroke-dasharray="26 30"/>
+                <ellipse cx="262" cy="662" rx="64" ry="10" fill="rgba(0,0,0,.4)"/>
+                <g fill="#02090f" stroke="#02090f" stroke-linecap="round" stroke-linejoin="round" transform="translate(150,436)">
+                  <circle cx="86" cy="26" r="17"/>
+                  <path d="M84 44 L74 118" stroke-width="27" fill="none"/>
+                  <path d="M76 122 L102 152 L96 212" stroke-width="14" fill="none"/>
+                  <path d="M74 122 L44 168 L20 196" stroke-width="14" fill="none"/>
+                  <path d="M80 62 L116 86" stroke-width="12" fill="none"/>
+                  <path d="M80 62 L44 76 L32 104" stroke-width="12" fill="none"/>
+                </g>
+                <g fill="rgba(255,255,255,.5)">
+                  <rect class="eq" x="284" y="592" width="7" height="34" rx="3"/>
+                  <rect class="eq e2" x="296" y="586" width="7" height="40" rx="3"/>
+                  <rect class="eq e3" x="308" y="596" width="7" height="30" rx="3"/>
+                  <rect class="eq e4" x="320" y="588" width="7" height="38" rx="3"/>
+                  <rect class="eq e5" x="332" y="594" width="7" height="32" rx="3"/>
+                </g>
+              </svg>
+            </div>
+            <div class="livebar">
+              <svg class="llogo ic"><use href="#i-logo"/></svg>
+              <span class="lname">山雾雾的夜跑电台</span>
+              <button type="button" class="lfollow">关注</button>
+              <div class="lstack">
+                <div class="ava" style="background:linear-gradient(135deg,#4A6741,#1F3A2A)">野</div>
+                <div class="ava" style="background:linear-gradient(135deg,#6E4A67,#331A2E)">汽</div>
+                <div class="ava" style="background:linear-gradient(135deg,#4A5A6E,#1A2633)">澈</div>
+              </div>
+              <div class="lview"><svg class="ic"><use href="#i-eye"/></svg>1.2万</div>
+            </div>
+            <div class="livebadge">
+              <div class="lb"><span class="dot"></span>LIVE</div>
+              <div class="rank">小时榜 · 第3名</div>
+            </div>
+            <div class="dmlist">
+              <div class="dm"><span class="nm">野岛漫游：</span><span>电台背景音加夜跑，绝了</span></div>
+              <div class="dm"><span class="fanbadge">雾都后援会</span><span class="nm">汽水气泡：</span><span>主播今天配速多少呀</span></div>
+              <div class="dm"><span class="nm">阿澈：</span><span>从精选刷到的，蹲一个回放</span></div>
+            </div>
+            <div class="livectl">
+              <div class="linput">说点什么…</div>
+              <button type="button" class="lbtn" aria-label="连麦"><svg class="ic"><use href="#i-mic"/></svg></button>
+              <button type="button" class="lbtn" aria-label="礼物"><svg class="ic"><use href="#i-gift"/></svg></button>
+              <button type="button" class="lbtn" aria-label="更多"><svg class="ic"><use href="#i-more"/></svg></button>
+            </div>
+          </div>
+          <aside class="rail" aria-label="互动列">
+            <div class="ritem rav"><div class="ava" style="background:linear-gradient(135deg,#2C5F6E,#123240)">雾</div><div class="plus"><svg class="ic"><use href="#i-plus"/></svg></div></div>
+            <button type="button" class="ritem act-like" aria-label="点亮"><svg class="ricon ic"><use href="#i-heart"/></svg><span class="railcount">8342</span></button>
+            <button type="button" class="ritem act-more" aria-label="更多"><svg class="ricon ic"><use href="#i-more"/></svg><span class="railcount">更多</span></button>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <div class="swipehint" id="swipehint"><svg class="ic"><use href="#i-chev"/></svg>上滑 · 下一条</div>
+
+    <div class="csheet" id="csheet">
+      <div class="chead"><span id="ctitle">共 2315 条评论</span><button type="button" class="cclose" aria-label="收起"><svg class="ic"><use href="#i-close"/></svg></button></div>
+      <div class="clist" id="clist"></div>
+      <div class="cinput">
+        <input class="cfield" id="cfield" type="text" placeholder="说点什么…" maxlength="60">
+        <button type="button" class="csend" id="csend">发送</button>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <!-- ================= 场景二：浅色 · 消息（白底黑字） ================= -->
+  <main class="scene-msg" id="sceneMsg">
+    <div class="msgwrap">
+      <div class="mhead">
+        <h1>消息</h1>
+        <button type="button" class="msearch" aria-label="搜索"><svg class="ic"><use href="#i-search"/></svg></button>
+      </div>
+      <div class="notices">
+        <button type="button" class="notice"><span class="nico"><svg class="ic"><use href="#i-heart"/></svg><span class="ndot">12</span></span>赞</button>
+        <button type="button" class="notice"><span class="nico"><svg class="ic"><use href="#i-cmt"/></svg><span class="ndot">8</span></span>评论</button>
+        <button type="button" class="notice"><span class="nico"><svg class="ic"><use href="#i-at"/></svg><span class="ndot">3</span></span>@我的</button>
+        <button type="button" class="notice"><span class="nico"><svg class="ic"><use href="#i-robot"/></svg></span>私信助手</button>
+      </div>
+      <div class="mrowlist">
+        <div class="chat">
+          <div class="ava2" style="background:linear-gradient(135deg,#4A6741,#1F3A2A)">野</div>
+          <div class="cmid2"><div class="cname">野岛漫游</div><div class="cprev">明天灯塔见？我带了广角镜头，日落机位我已经踩好点了</div></div>
+          <div class="cright"><span class="ctime">21:14</span><span class="cbadge">2</span></div>
+        </div>
+        <div class="chat">
+          <div class="ava2" style="background:linear-gradient(135deg,#2C5F6E,#123240)">雾</div>
+          <div class="cmid2"><div class="cname">山雾雾</div><div class="cprev">今晚八点开播，来听夜跑电台，带你云逛江边绿道</div></div>
+          <div class="cright"><span class="ctime">20:47</span></div>
+        </div>
+        <div class="chat">
+          <div class="ava2" style="background:linear-gradient(135deg,#8A5A2E,#4A2C17)">拿</div>
+          <div class="cmid2"><div class="cname">拿铁不加冰</div><div class="cprev">菜单更新啦，这周手冲换了新豆子，来试试</div></div>
+          <div class="cright"><span class="ctime">昨天</span></div>
+        </div>
+        <div class="chat">
+          <div class="ava2" style="background:linear-gradient(135deg,#5A6E4A,#2A3A22)">研</div>
+          <div class="cmid2"><div class="cname">咖啡研习社（6人）</div><div class="cprev">阿茉：这周的拉花作业交了吗，群相册已建好</div></div>
+          <div class="cright"><span class="ctime">昨天</span><span class="cbadge">5</span></div>
+        </div>
+        <div class="chat">
+          <div class="ava2" style="background:linear-gradient(135deg,#3A3A3A,#141414)">创</div>
+          <div class="cmid2"><div class="cname">创作者服务中心</div><div class="cprev">你的作品《夜跑打卡》已进入精选池，预计获得更多推荐</div></div>
+          <div class="cright"><span class="ctime">周三</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast2"></div>
+  </main>
+
+  <!-- ================= 底带：纯黑五 tab ================= -->
+  <nav class="tabbar">
+    <button type="button" class="tab on" data-go="home"><span class="ti"><svg class="ti ic"><use href="#i-home"/></svg></span><span class="tl">首页</span></button>
+    <button type="button" class="tab" data-go="friends"><span class="ti"><svg class="ti ic"><use href="#i-group"/></svg></span><span class="tl">朋友</span></button>
+    <button type="button" class="plusbtn" data-go="create" aria-label="拍摄"><svg class="ic"><use href="#i-plus"/></svg></button>
+    <button type="button" class="tab" data-go="msg"><span class="ti"><svg class="ti ic"><use href="#i-msg"/></svg><span class="tabbadge">3</span></span><span class="tl">消息</span></button>
+    <button type="button" class="tab" data-go="me"><span class="ti"><svg class="ti ic"><use href="#i-user"/></svg></span><span class="tl">我</span></button>
+  </nav>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var stage=$('#stage'), feed=$('#feed'), sceneFeed=$('#sceneFeed'), sceneMsg=$('#sceneMsg'), hint=$('#swipehint'), toastEl=$('#toast'), toast2=$('#toast2');
+var LK={v1:46231,v2:102388,v3:23817,v4:8342};
+var ST={v1:8924,v2:32411,v3:12033};
+var SH={v1:1873,v2:9860,v3:2276};
+function fmt(n){
+  if(n>=100000)return'10万+';
+  if(n>=10000){var v=n/10000;v=Math.round(v*10)/10;return (v%1===0?String(Math.round(v)):v.toFixed(1))+'万';}
+  return String(n);
+}
+function toast(msg,el){var t=el||toastEl;t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},1600);}
+
+/* 走马灯：仅超长曲名复制滚动 */
+$$('.mtrack').forEach(function(t){
+  if(t.scrollWidth>t.parentElement.clientWidth+4){t.innerHTML+=t.innerHTML;}
+  else{t.classList.add('still');}
+});
+
+/* 评论数据 */
+var CMT={
+ v1:{n:2315,list:[
+   {nm:'野岛漫游',tx:'隔着屏幕都闻到晚风的味道了，明天一起跑？',l:214,g:'linear-gradient(135deg,#4A6741,#1F3A2A)',c:'野'},
+   {nm:'拿铁不加冰',tx:'配速六分半还说自己休闲跑，凡尔赛了',l:98,g:'linear-gradient(135deg,#8A5A2E,#4A2C17)',c:'拿'},
+   {nm:'汽水气泡',tx:'背影剪影这块氛围感拉满，先收藏了',l:57,g:'linear-gradient(135deg,#6E4A67,#331A2E)',c:'汽'},
+   {nm:'小满',tx:'求同款歌单！已经循环一下午了',l:33,g:'linear-gradient(135deg,#4A5A6E,#1A2633)',c:'小'}]},
+ v2:{n:8602,list:[
+   {nm:'山雾雾',tx:'第38座记得给我留个机位',l:156,g:'linear-gradient(135deg,#2C5F6E,#123240)',c:'山'},
+   {nm:'阿澈',tx:'这个渐变天空是真实存在的吗',l:89,g:'linear-gradient(135deg,#4A5A6E,#1A2633)',c:'阿'},
+   {nm:'一只鹿呀',tx:'骑行党狂喜，路线求分享！',l:64,g:'linear-gradient(135deg,#5A6E4A,#2A3A22)',c:'鹿'}]},
+ v3:{n:1544,list:[
+   {nm:'山雾雾',tx:'拉花是颗心诶，周末就冲',l:122,g:'linear-gradient(135deg,#2C5F6E,#123240)',c:'山'},
+   {nm:'夜跑完就喝',tx:'探店博主的嘴骗人的鬼，但这家我信',l:76,g:'linear-gradient(135deg,#6E4A67,#331A2E)',c:'夜'},
+   {nm:'米粒',tx:'楼下小破店被你拍出了米其林感',l:41,g:'linear-gradient(135deg,#4A6741,#1F3A2A)',c:'米'}]},
+ v4:{n:520,list:[
+   {nm:'汽水气泡',tx:'灯牌已点亮，主播加油',l:47,g:'linear-gradient(135deg,#6E4A67,#331A2E)',c:'汽'},
+   {nm:'野岛漫游',tx:'这电台背景音乐叫什么，求歌名',l:31,g:'linear-gradient(135deg,#4A6741,#1F3A2A)',c:'野'}]}
+};
+
+/* 评论浮层：滑入不暂停播放，无蒙层（去模态） */
+var sheet=$('#csheet'), clist=$('#clist'), ctitle=$('#ctitle'), cfield=$('#cfield');
+function openSheet(v){
+  sheet.dataset.v=v;
+  var d=CMT[v];ctitle.textContent='共 '+fmt(d.n)+' 条评论';
+  clist.innerHTML='';
+  d.list.forEach(function(c){
+    var el=document.createElement('div');el.className='cmt';
+    el.innerHTML='<div class="cav" style="background:'+c.g+'">'+c.c+'</div><div class="cmid"><div class="cnm">'+c.nm+'</div><div class="ctx">'+c.tx+'</div><div class="cmeta"><span>2小时前</span><span>回复</span></div></div><button type="button" class="clike"><svg class="ic"><use href="#i-heart"/></svg><span>'+c.l+'</span></button>';
+    var lk=el.querySelector('.clike');
+    lk.addEventListener('click',function(){var on=lk.classList.toggle('on');lk.querySelector('span').textContent=on?c.l+1:c.l;});
+    clist.appendChild(el);
+  });
+  sheet.classList.add('open');
+}
+$$('.act-cmt').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();openSheet(b.closest('.vpage').dataset.v);});});
+sheet.querySelector('.cclose').addEventListener('click',function(){sheet.classList.remove('open');});
+
+$('#csend').addEventListener('click',function(){
+  var v=sheet.dataset.v||($$('.act-cmt')[0]?'v1':'v1');
+  var txt=cfield.value.trim();
+  if(!txt){toast('说点什么再发送吧');return;}
+  var el=document.createElement('div');el.className='cmt';
+  el.innerHTML='<div class="cav" style="background:linear-gradient(135deg,#333,#111)">我</div><div class="cmid"><div class="cnm">我</div><div class="ctx">'+txt.replace(/</g,'&lt;')+'</div><div class="cmeta"><span>刚刚</span><span>回复</span></div></div><button type="button" class="clike"><svg class="ic"><use href="#i-heart"/></svg><span>0</span></button>';
+  var lk=el.querySelector('.clike');var lc=0;
+  lk.addEventListener('click',function(){lc++;lk.classList.add('on');lk.querySelector('span').textContent=lc;});
+  clist.insertBefore(el,clist.firstChild);
+  cfield.value='';
+});
+
+/* 每屏：点赞 / 收藏 / 分享 / 关注 / 双击爆红心 / 单击暂停 */
+$$('.vpage').forEach(function(sec){
+  var v=sec.dataset.v, canvas=sec.querySelector('.canvas9');
+  var likeBtn=sec.querySelector('.act-like');
+  likeBtn.addEventListener('click',function(e){e.stopPropagation();toggleLike();});
+  function toggleLike(){
+    var on=sec.classList.toggle('liked');
+    LK[v]+=on?1:-1;
+    likeBtn.querySelector('.railcount').textContent=fmt(LK[v]);
+    var ic=likeBtn.querySelector('.ricon');ic.classList.remove('pop');void ic.getBoundingClientRect();ic.classList.add('pop');
+  }
+  var starBtn=sec.querySelector('.act-star');
+  if(starBtn){var sOn=false;starBtn.addEventListener('click',function(){sOn=!sOn;starBtn.querySelector('.railcount').textContent=fmt(ST[v]+(sOn?1:0));starBtn.querySelector('.ricon').style.color=sOn?'#FE2C55':'';var ic=starBtn.querySelector('.ricon');ic.classList.remove('pop');void ic.getBoundingClientRect();ic.classList.add('pop');});}
+  var shareBtn=sec.querySelector('.act-share');
+  if(shareBtn){shareBtn.addEventListener('click',function(){toast('已复制分享链接，快发给朋友吧');});}
+  var moreBtn=sec.querySelector('.act-more');
+  if(moreBtn){moreBtn.addEventListener('click',function(){toast('示例演示：更多面板未开放');});}
+  sec.querySelectorAll('.follow,.lfollow').forEach(function(f){
+    f.addEventListener('click',function(){var d=f.classList.toggle('done');f.textContent=d?'已关注':'关注';sec.classList.toggle('followed',d);});
+  });
+  /* 双击爆红心可连击；单击暂停/继续（不打断的 0.3s 反馈） */
+  var lt=0,ct=null;
+  canvas.addEventListener('pointerdown',function(e){
+    if(e.target.closest('.rail')||e.target.closest('.info')||e.target.closest('.livebar')||e.target.closest('.livectl')||e.target.closest('.dmlist')||e.target.closest('.livebadge'))return;
+    var now=Date.now(), r=canvas.getBoundingClientRect();
+    if(now-lt<300){
+      clearTimeout(ct);lt=0;
+      burst(e.clientX-r.left,e.clientY-r.top);
+      if(!sec.classList.contains('liked'))toggleLike();
+    }else{
+      lt=now;
+      ct=setTimeout(function(){canvas.classList.toggle('paused');},260);
+    }
+  });
+  function burst(x,y){
+    for(var i=0;i<4;i++){
+      (function(i){
+        var h=document.createElement('span');h.className='bheart';
+        h.style.left=(x+(Math.random()*56-28))+'px';
+        h.style.top=(y+(Math.random()*40-20))+'px';
+        h.style.setProperty('--dx',(Math.random()*80-40)+'px');
+        h.style.setProperty('--s',(0.7+Math.random()*0.9).toFixed(2));
+        h.style.animationDelay=(i*0.05)+'s';
+        h.innerHTML='<svg class="ic" style="width:100%;height:100%"><use href="#i-heart"/></svg>';
+        canvas.appendChild(h);
+        setTimeout(function(){h.remove();},950);
+      })(i);
+    }
+  }
+});
+
+/* 直播弹幕轮换 */
+var DMPOOL=[
+  {t:'欢迎新来的朋友，右下角点个点亮'},
+  {t:'今晚江边风好大，替你们感受到了'},
+  {t:'3号灯塔亮灯了，快看左边！'},
+  {t:'配速六分半，闲聊局不卷'},
+  {t:'想听点歌的扣个1',fan:true},
+  {t:'灯牌点亮的都是老朋友了',fan:true}
+];
+var dmi=0;
+setInterval(function(){
+  if(stage.dataset.scene!=='feed')return;
+  var live=sec4();
+  if(!live)return;
+  var list=live.querySelector('.dmlist');if(!list)return;
+  var d=DMPOOL[dmi%DMPOOL.length];dmi++;
+  var el=document.createElement('div');el.className='dm';
+  el.innerHTML=(d.fan?'<span class="fanbadge">雾都后援会</span>':'')+'<span class="nm">路人'+(1+dmi%9)+'：</span><span>'+d.t+'</span>';
+  list.appendChild(el);
+  while(list.children.length>4)list.firstChild.remove();
+},4200);
+function sec4(){return document.querySelector('.vpage[data-v="v4"]');}
+
+/* 上滑暗示：首滑后隐去 */
+feed.addEventListener('scroll',function(){hint.classList.add('off');},{once:true});
+
+/* 频道带 */
+$('#channels').addEventListener('click',function(e){
+  var c=e.target.closest('.chan');if(!c)return;
+  $$('#channels .chan').forEach(function(x){x.classList.remove('on');});
+  c.classList.add('on');
+  if(['关注','推荐'].indexOf(c.textContent.trim())<0)toast('示例演示：仅「关注 / 推荐」流已开放');
+});
+$('.topsearch').addEventListener('click',function(){toast('示例演示：搜索未开放');});
+$('.msearch').addEventListener('click',function(){toast('示例演示：搜索未开放',toast2);});
+
+/* 底带 tab：首页/消息 双模切换，互不污染 */
+$$('.tabbar [data-go]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var k=b.dataset.go;
+    if(k==='home'){setScene('feed');}
+    else if(k==='msg'){setScene('msg');}
+    else{toast('示例演示：该分区未开放');}
+  });
+});
+function setScene(s){
+  stage.dataset.scene=s;
+  sceneFeed.classList.toggle('hide',s!=='feed');
+  sceneMsg.classList.toggle('show',s==='msg');
+  $$('.tabbar .tab').forEach(function(t){t.classList.toggle('on',(t.dataset.go===('feed'===s?'home':'msg')));});
+  if(s!=='feed'){sheet.classList.remove('open');}
+}
+/* 消息页各入口 */
+$$('.notice').forEach(function(n){n.addEventListener('click',function(){toast('示例演示：'+n.textContent.trim()+'聚合页未开放',toast2);});});
+$$('.chat').forEach(function(c){c.addEventListener('click',function(){toast('示例演示：会话详情未开放',toast2);});});
+})();
+</script>
+</body>
+</html>
