@@ -119,7 +119,7 @@ img{display:block}
 .seller-row img{width:28px;height:28px;border-radius:50%;object-fit:cover}
 .seller-row .nm{font-size:13px;font-weight:700;color:var(--ink2)}
 .credit{font-size:11px;color:var(--ink2);background:rgba(51,51,51,.05);border-radius:4px;padding:2px 6px;font-weight:600}
-.credit::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:linear-gradient(135deg,#FFD76E,#FFAA00);margin-right:4px;vertical-align:-1px}
+.credit::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--yellow);margin-right:4px;vertical-align:-1px}
 .wish{margin-left:auto;font-size:12px;color:var(--ink3)}
 .wish b{color:var(--ink)}
 /* ============ 横条捡漏 ============ */
@@ -220,6 +220,56 @@ footer a{margin-right:18px}
 .dbar .mid{flex:1;height:52px;border-radius:999px;border:0;background:rgba(51,51,51,.06);font-size:15px;font-weight:800;color:var(--ink);cursor:pointer}
 .dbar .mid.y{background:var(--yellow);box-shadow:0 3px 0 rgba(51,51,51,.14);flex:1.6;font-size:17px;font-weight:900}
 .dbar .mid:active{transform:translateY(2px)}
+/* ============ 动效层（motion-design 批）============
+   Personality: Playful 市集 —— 叫卖层(盖章/贴纸)轻弹 ease-out-back，交易控件干脆可信 */
+:root{--ez-pop:cubic-bezier(.34,1.56,.64,1);--ez-ui:cubic-bezier(.2,0,0,1)}
+/* 交互过渡：白名单属性，禁 all；入场走 animation，不占 transition 通道 */
+.chan,.sec-head .more,.qcard,.pondc,.pcard,.mcard,.scard,.ftab,.talk,.join,.btn-talk,.cutbtn,.dbar .mini,.msg-dot,.signin,.me-ava{transition:transform .12s var(--ez-ui),box-shadow .2s var(--ez-ui),border-color .18s var(--ez-ui),background-color .18s var(--ez-ui),color .18s var(--ez-ui)}
+.btn-black,.btn-ghosty,.search-btn,.dbar .mid,.btn-white{transition:transform .12s var(--ez-ui),box-shadow .12s var(--ez-ui),background-color .18s var(--ez-ui)}
+.chan:hover,.sec-head .more:hover{transform:translateY(-1px)}
+.qcard:hover{transform:translateY(-2px)}
+.pcard:hover,.mcard:hover,.scard:hover{transform:translateY(-3px)}
+.pcard .ph img,.mcard .mph img{transition:transform .3s var(--ez-ui)}
+.pcard:hover .ph img,.mcard:hover .mph img{transform:scale(1.04)}
+.pcard:active,.mcard:active,.scard:active,.qcard:active,.pondc:active,.ftab:active{transform:scale(.97)}
+.talk:hover{transform:scale(1.06)}
+.talk:active,.cutbtn:active,.dbar .mini:active{transform:scale(.94)}
+.btn-talk:active{transform:scale(.96)}
+.join:active{transform:scale(.94)}
+.btn-white:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+/* 叫卖层角度变量：保留视觉批内建 rotate，动效叠加不覆盖 */
+.stamp{--r:-4deg}.stamp.red{--r:4deg}
+.hero-sticker{--r:-8deg}.hero-sticker.s2{--r:6deg}
+.hero-pics .p1{--r:5deg}.hero-pics .p2{--r:-6deg}
+.hero-pics .tag{--r:-4deg}.hero-pics .tag.t2{--r:5deg}
+@keyframes stamp-pop{0%{transform:rotate(var(--r)) scale(1.7);opacity:0}60%{transform:rotate(calc(var(--r) + 4deg)) scale(.94);opacity:1}100%{transform:rotate(var(--r)) scale(1)}}
+@keyframes rise-in{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes flip-in{0%{transform:rotate(var(--r)) scale(.82);opacity:0}100%{transform:rotate(var(--r)) scale(1);opacity:1}}
+@keyframes fade-in{0%{opacity:0}100%{opacity:1}}
+@keyframes star-pop{0%{transform:scale(.4) rotate(-12deg)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:scale(1)}}
+/* 首屏编排：文案瀑布上行 → 拍立得翻入 → 叫卖贴纸压轴盖章（staging：叫卖感收尾） */
+.hero-kicker{animation:rise-in .28s var(--ez-ui) both}
+.hero-h1{animation:rise-in .3s var(--ez-ui) .05s both}
+.hero-sub{animation:rise-in .3s var(--ez-ui) .1s both}
+.hero-cta{animation:rise-in .3s var(--ez-ui) .15s both}
+.hero-stats{animation:rise-in .3s var(--ez-ui) .2s both}
+.hero-pics .p1{animation:flip-in .34s var(--ez-pop) .12s both}
+.hero-pics .p2{animation:flip-in .34s var(--ez-pop) .2s both}
+.hero-pics .t1{animation:stamp-pop .32s var(--ez-pop) .3s both}
+.hero-pics .t2{animation:stamp-pop .32s var(--ez-pop) .38s both}
+.hero-sticker.s1{animation:stamp-pop .36s var(--ez-pop) .28s both}
+.hero-sticker.s2{animation:stamp-pop .36s var(--ez-pop) .36s both}
+.pcard .stamp,.mcard .stamp,.dph .stamp{animation:stamp-pop .3s var(--ez-pop) both;animation-delay:calc(var(--d,0ms) + 120ms)}
+/* 分组入场：.rv 由 IntersectionObserver 触发，组内 25ms 微 cascade（delay 总预算 ≤200ms） */
+.rv.in>*{animation:rise-in .24s var(--ez-ui) both;animation-delay:var(--d,0ms)}
+/* 详情浮层：mask 淡入 + 弹性放大入场；关闭走 exit 即时（enter>exit 原则） */
+.mask.show{animation:fade-in .2s var(--ez-ui) both}
+.detail.show{animation:detail-pop .32s var(--ez-pop) both}
+@keyframes detail-pop{0%{transform:translate(-50%,-50%) scale(.92);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+/* 收藏状态反馈：星标 pop + 现有红 token 确认（非纯 opacity） */
+.dbar .mini.fav-on{color:var(--red);border-color:rgba(254,69,67,.4)}
+.dbar .mini.fav-on svg.mico{animation:star-pop .3s var(--ez-pop)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -492,7 +542,7 @@ footer a{margin-right:18px}
 
 <script>
 var GOODS=[
- {img:"https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=900&q=80&auto=format&fit=crop",stamp:"毕业出坑",title:"出大学四年战琴，琴颈无磕碰，附赠琴包变调夹",desc:"毕业搬家带不走，只求它找个每周都弹的新主人。弦是新换的，音准没问题，附赠琴包、变调夹、拨片一盒。",price:"¥680",old:"¥1,450",isNew:"¥1,599",avg:"¥725",tags:["面交优先","可视频验琴","送调音器"],seller:"老赵的琴房",meta:"芝麻信用 极好 · 平均 8 分钟回复 · 好评率 99%",ava:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80&auto=format&fit=crop",cms:[["爱弹和弦的猫","380 出不出？诚心要，今晚就约面交","已回：小刀可以，380 不行 😅"],["木头人Henry","请问缺角还是圆角？搬不走能发德邦吗","可以发，运费你出我送你一套琴弦"],["琴房扫地僧","蹲一个后续，祝福找到新主人","谢谢！欢迎进“互刀塘”蹲实惠"]]},
+ {img:"https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=900&q=80&auto=format&fit=crop",stamp:"毕业出坑",title:"出大学四年战琴，琴颈无磕碰，附赠琴包变调夹",desc:"毕业搬家带不走，只求它找个每周都弹的新主人。弦是新换的，音准没问题，附赠琴包、变调夹、拨片一盒。",price:"¥680",old:"¥1,450",isNew:"¥1,599",avg:"¥725",tags:["面交优先","可视频验琴","送调音器"],seller:"老赵的琴房",meta:"芝麻信用 极好 · 平均 8 分钟回复 · 好评率 99%",ava:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=80&auto=format&fit=crop",cms:[["爱弹和弦的猫","380 出不出？诚心要，今晚就约面交","已回：小刀可以，380 不行 <svg class='mico'><use href='#i-fish'></use></svg>"],["木头人Henry","请问缺角还是圆角？搬不走能发德邦吗","可以发，运费你出我送你一套琴弦"],["琴房扫地僧","蹲一个后续，祝福找到新主人","谢谢！欢迎进“互刀塘”蹲实惠"]]},
  {img:"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=900&q=80&auto=format&fit=crop",stamp:"验货宝已验",title:"iPad Air 5 蓝色 64G，吃灰半年，电池效率 98%",desc:"买来看网课，结果网课没看完。无拆无修，验货宝已过检，含保护壳和类纸膜。",price:"¥2,899",old:"¥4,399",isNew:"¥4,399",avg:"¥3,050",tags:["验货宝担保","电池 98%","含壳+膜"],seller:"摸鱼少女阿茶",meta:"芝麻信用 优秀 · 平均 5 分钟回复 · 好评率 100%",ava:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&auto=format&fit=crop",cms:[["上岸的柠檬","2800 走验货宝可以吗","可以！放心拍，我出验货费"],["数码钉子户","序列号发我查下保修","已私发～还有 87 天官方保修"],["摸鱼少女阿茶","楼主补充：今晚顺丰发出","信我，打包全靠泡泡纸"]]},
  {img:"https://images.unsplash.com/photo-1503602642458-232111445657?w=900&q=80&auto=format&fit=crop",stamp:"同城面交",title:"北欧风实木边几，搬家忍痛割爱，九成新",desc:"杭州滨江可自提，顺路可送。实木桌腿，桌面无划痕，来了可以坐下试。",price:"¥180",old:"¥399",isNew:"¥459",avg:"¥205",tags:["滨江自提","九成新","顺路可送"],seller:"滨江包租公·K",meta:"芝麻信用 极好 · 平均 15 分钟回复 · 好评率 98%",ava:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&auto=format&fit=crop",cms:[["周六搬砖","150 自提行不行，就在隔壁小区","行吧，看你这么近，周末来搬"],["南门阿姨","高度多少？能放打印机吗","45cm，打印机无压力"],["滨江包租公·K","已刀 1 位，还剩 2 张","手快有手慢无"]]},
  {img:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=900&q=80&auto=format&fit=crop",stamp:"急出可刀",title:"降噪耳机 99 新，出差买的，回回没用上",desc:"买来只在高铁上戴过一次。降噪一开世界安静，无奈本人晕高铁。",price:"¥329",old:"¥1,999",isNew:"¥1,999",avg:"¥360",tags:["99 新","含全套配件","急出"],seller:"天上飞的何师傅",meta:"芝麻信用 极好 · 平均 6 分钟回复",ava:"https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&q=80&auto=format&fit=crop",cms:[["高铁不晕的人","300 包邮今晚拍？","成交！就冲你这ID"],["晕高铁星人","同款经历，抱抱","抱团出坑"]]},
@@ -531,6 +581,33 @@ document.querySelectorAll('[data-open]').forEach(function(el){
 });
 function closeDetail(){mask.classList.remove('show');detail.classList.remove('show');}
 mask.addEventListener('click',closeDetail);
+</script>
+<script>
+/* 动效层：入场编排 + 状态反馈（motion-design 批） */
+(function(){
+  /* 分组入场：进入视口时给组内子项 25ms 步进延迟（上限 200ms），加 .in 触发 */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    Array.prototype.forEach.call(e.target.children,function(c,i){c.style.setProperty('--d',Math.min(i*25,200)+'ms')});
+    e.target.classList.add('in');io.unobserve(e.target);
+  })},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.quick,.pick3,.strip,.masonry,.pond').forEach(function(g){g.classList.add('rv');io.observe(g)});
+  /* 收藏状态反馈：星标 pop（toggle 时重放动画） */
+  document.querySelectorAll('.dbar .mini').forEach(function(m){
+    if((m.textContent||'').indexOf('收藏')<0)return;
+    m.addEventListener('click',function(){
+      m.classList.toggle('fav-on');
+      var ic=m.querySelector('svg.mico');if(ic){ic.style.animation='none';void ic.offsetWidth;ic.style.animation=''}
+    });
+  });
+  /* 瀑布流筛选 chip：选中态平滑过渡 */
+  document.querySelectorAll('.feed-tabs .ftab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.feed-tabs .ftab.on').forEach(function(o){o.classList.remove('on')});
+      t.classList.add('on');
+    });
+  });
+})();
 </script>
 </body>
 </html>
