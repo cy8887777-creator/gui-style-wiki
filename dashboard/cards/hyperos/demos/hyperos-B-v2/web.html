@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星米 OS AstroMi · 系统设计风格示例</title>
+<style>
+/* 基础与令牌：单字体族系统黑体栈，弹簧/缓出曲线 */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,.61,.36,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;background:#F5F5F7;color:#1C1C1E;line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
+button:focus-visible,.switch:focus-visible{outline:2px solid rgba(0,0,0,.35);outline-offset:2px}
+svg{display:block}
+em,i{font-style:normal}
+/* 画布外品牌导航 —— 品牌橙唯一触点 */
+.topnav{display:flex;align-items:center;justify-content:space-between;padding:30px 44px 24px}
+.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700}
+.brand .mk{color:#FF6900}
+.brand em{color:#2A63F5;font-weight:600}
+.topnav nav{display:flex;gap:26px;font-size:14px;color:#999999}
+.topnav nav a{color:inherit;text-decoration:none;transition:color .25s var(--ease)}
+.topnav nav a:hover{color:#1C1C1E}
+.stage{max-width:1440px;margin:0 auto;padding-bottom:56px}
+.foot{padding:24px 44px 0;text-align:center;font-size:12px;color:#999999}
+/* 画布：1440 环境灰底上的 1200 居中画布 */
+.canvas{position:relative;width:1200px;max-width:100%;height:720px;margin:0 auto 34px;border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+/* ① 流体渐变超级壁纸：蓝紫青流动丝带 */
+.wallpaper{position:absolute;inset:0;overflow:hidden;background:linear-gradient(135deg,#8EC5FF,#3D7BFF 52%,#59C2E8)}
+.rb{position:absolute;filter:blur(64px);opacity:.7;border-radius:46% 54% 52% 48%/55% 45% 55% 45%;will-change:transform}
+.rb1{width:760px;height:460px;background:#7B5CF5;top:-150px;left:-110px;animation:drift1 17s var(--ease) infinite alternate}
+.rb2{width:820px;height:430px;background:#3D7BFF;top:190px;right:-190px;animation:drift2 21s var(--ease) infinite alternate}
+.rb3{width:560px;height:380px;background:#45E0D0;bottom:-150px;left:230px;animation:drift3 24s var(--ease) infinite alternate}
+@keyframes drift1{to{transform:translate(130px,70px) rotate(14deg) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-120px,-60px) rotate(-10deg) scale(1.18)}}
+@keyframes drift3{to{transform:translate(90px,-80px) rotate(9deg) scale(.9)}}
+/* 玻璃小部件：磨砂玻璃 + 发丝光边 + 弱投影，层次不靠深投影 */
+.glass-widget{position:absolute;padding:20px 26px;background:rgba(255,255,255,.32);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);border:1px solid rgba(255,255,255,.5);border-radius:16px;box-shadow:0 10px 30px rgba(23,50,120,.16);color:#fff}
+.num-thin{font-weight:100;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.gw-clock{left:64px;top:158px}
+.gw-clock .num-thin{font-size:104px;line-height:1.05}
+.gw-clock p{font-size:14px;font-weight:400;color:rgba(255,255,255,.88);margin-top:6px}
+.gw-weather{right:64px;top:168px;min-width:216px}
+.gw-weather .wr{display:flex;align-items:center;gap:12px}
+.gw-weather .num-thin{font-size:56px}
+.gw-weather svg{width:34px;height:34px}
+.gw-weather .wm{font-size:13px;color:rgba(255,255,255,.85);margin-top:8px}
+.statusbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 34px;font-size:13px;font-weight:600;color:rgba(255,255,255,.95)}
+.statusbar .sb{display:flex;align-items:center;gap:9px}
+.statusbar svg{width:17px;height:17px}
+.batt{position:relative;width:24px;height:12px;border:1px solid rgba(255,255,255,.9);border-radius:4px;padding:1.5px}
+.batt i{display:block;width:72%;height:100%;background:#fff;border-radius:1.5px}
+.batt::after{content:"";position:absolute;right:-4px;top:3.5px;width:2px;height:5px;background:rgba(255,255,255,.9);border-radius:0 2px 2px 0}
+.corner-note{position:absolute;top:52px;right:34px;padding:6px 14px;font-size:12px;color:rgba(255,255,255,.95);background:rgba(255,255,255,.3);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.45);border-radius:12px}
+/* 底部胶囊 Dock：圆角遮罩彩色实底图标 */
+.dock{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:13px;padding:11px 15px;background:rgba(255,255,255,.3);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);border:1px solid rgba(255,255,255,.45);border-radius:28px;box-shadow:0 12px 32px rgba(23,50,120,.18)}
+.dock-icon{position:relative;overflow:hidden;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#fff;transition:transform .5s var(--spring),border-radius .5s var(--spring)}
+.dock-icon:hover{transform:translateY(-5px)}
+.dock-icon:active{transform:scale(.88);border-radius:24px}
+.dock-icon svg{width:26px;height:26px}
+.ic-green{background:#5AD439}
+.ic-blue{background:#3D7BFF}
+.ic-violet{background:#7B5CF5}
+.ic-cyan{background:#59C2E8}
+.ic-ink{background:#1C1C1E}
+/* ② 设置页：白底 + 发丝线分组列表 + 右缘字母索引 */
+.sheet{height:auto;min-height:680px;background:#fff;padding:52px 60px 46px}
+.page-title{font-size:48px;font-weight:700;line-height:1.25;letter-spacing:-.5px}
+.page-sub{margin-top:8px;font-size:14px;color:#999999}
+.search-pill{position:relative;overflow:hidden;margin-top:26px;display:flex;align-items:center;gap:11px;height:52px;padding:0 20px;border-radius:26px;background:rgba(245,245,247,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,.08);color:#999999;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.search-pill:hover{background:rgba(240,240,243,.92)}
+.search-pill:focus-within{border-color:rgba(0,0,0,.22)}
+.search-pill svg{width:18px;height:18px;flex:none}
+.search-pill input{flex:1;border:none;outline:none;background:none;font:inherit;font-size:15px;color:#1C1C1E}
+.search-pill input::placeholder{color:#999999}
+.group-label{margin:30px 6px 8px;font-size:13px;font-weight:600;color:#999999}
+.hairline-list{list-style:none}
+.hairline-list li{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:14px 12px;cursor:pointer;transition:background .3s var(--ease)}
+.hairline-list li:not(:last-child){border-bottom:1px solid rgba(0,0,0,.08)}
+.hairline-list li:hover{background:#F5F5F7}
+.row-tile{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff}
+.row-tile svg{width:19px;height:19px}
+.hairline-list .col{display:flex;flex-direction:column;min-width:0}
+.hairline-list b{font-size:16px;font-weight:600}
+.row-meta{font-size:13px;color:#999999;margin-top:1px}
+.hairline-list .chev{margin-left:auto;color:rgba(153,153,153,.6)}
+.hairline-list .chev svg{width:17px;height:17px}
+.switch{position:relative;flex:none;margin-left:auto;width:46px;height:28px;border-radius:14px;background:rgba(0,0,0,.14);cursor:pointer;transition:background .3s var(--ease)}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .45s var(--spring)}
+.switch:hover::after{transform:scale(1.06)}
+.switch.on{background:#1C1C1E}
+.switch.on::after{transform:translateX(18px)}
+.alpha-index{position:absolute;right:18px;top:150px;display:flex;flex-direction:column;gap:5px;text-align:center;font-size:11px;line-height:1;color:#999999;user-select:none}
+.alpha-index b{font-weight:500;padding:1px 3px;cursor:pointer;transition:transform .35s var(--spring),color .2s var(--ease)}
+.alpha-index b:hover{color:#1C1C1E}
+.alpha-index b.on{color:#2A63F5;font-weight:700;transform:scale(1.3)}
+.btn-primary{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;margin-top:34px;padding:13px 32px;border-radius:16px;background:#2A63F5;color:#fff;font-size:15px;font-weight:600;letter-spacing:.02em;box-shadow:0 6px 16px rgba(42,99,245,.28);transition:transform .5s var(--spring),border-radius .5s var(--spring)}
+.btn-primary:hover{box-shadow:0 8px 20px rgba(42,99,245,.32)}
+.btn-primary:active{transform:scale(.95);border-radius:22px}
+.sheet-foot{margin-top:28px;font-size:12px;color:#999999}
+/* ③ 天气：整屏天蓝流动渐变 */
+.weather-sky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(165deg,#8EC5FF,#5E9BFF 46%,#3D7BFF);background-size:160% 160%;animation:skyflow 15s var(--ease) infinite alternate}
+@keyframes skyflow{to{background-position:100% 100%}}
+.wcloud{position:absolute;border-radius:50%;background:rgba(255,255,255,.16);filter:blur(46px)}
+.wc1{width:430px;height:190px;top:86px;right:-70px;animation:drift1 19s var(--ease) infinite alternate}
+.wc2{width:380px;height:180px;bottom:210px;left:-90px;animation:drift3 23s var(--ease) infinite alternate}
+.frost-tabs{position:absolute;top:30px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:5px;background:rgba(255,255,255,.2);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.4);border-radius:21px;z-index:3}
+.frost-tab{position:relative;overflow:hidden;padding:8px 22px;border-radius:16px;font-size:14px;font-weight:500;color:rgba(255,255,255,.9);transition:background .45s var(--spring),color .3s var(--ease),transform .45s var(--spring)}
+.frost-tab:hover{background:rgba(255,255,255,.18)}
+.frost-tab:active{transform:scale(.94)}
+.frost-tab.on{background:rgba(255,255,255,.92);color:#1C1C1E}
+.frost-tab.on:hover{background:rgba(255,255,255,.97)}
+.weather-body{position:absolute;left:64px;top:128px;color:#fff;z-index:2}
+.weather-body .city{font-size:22px;font-weight:600;letter-spacing:.04em}
+.temp-hero{margin:-4px 0 0 -8px;font-size:124px;line-height:1.05}
+.weather-body .cond{font-size:15px;color:rgba(255,255,255,.92)}
+.weather-body .extra{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px;color:rgba(255,255,255,.82)}
+.life-row{position:absolute;left:36px;right:36px;bottom:130px;display:flex;gap:10px;z-index:2}
+.life-row .litem{flex:1;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;transition:background .3s var(--ease),transform .4s var(--spring)}
+.life-row .litem:hover{background:rgba(255,255,255,.27);transform:translateY(-3px)}
+.life-row b{display:block;font-size:15px;font-weight:600;margin-top:2px}
+.glass-strip{position:absolute;left:36px;right:36px;bottom:34px;display:flex;gap:4px;padding:16px 14px;background:rgba(255,255,255,.22);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid rgba(255,255,255,.42);border-radius:20px;z-index:2;overflow-x:auto;scrollbar-width:none}
+.glass-strip::-webkit-scrollbar{display:none}
+.hour{flex:1;min-width:52px;display:flex;flex-direction:column;align-items:center;gap:9px;color:#fff;font-size:13px;cursor:pointer;transition:transform .4s var(--spring)}
+.hour:hover{transform:translateY(-4px)}
+.hour:active{transform:scale(.92)}
+.hour svg{width:21px;height:21px}
+.hour b{font-size:14px;font-weight:500}
+.hour .t{font-size:12px;color:rgba(255,255,255,.8)}
+/* ⑤ 夜色态：独立入夜配色，非简单反色 */
+.canvas.night{background:#1C1C1E}
+.wallpaper-night{background:linear-gradient(140deg,#181A38,#2A2153 48%,#122A4E)}
+.wallpaper-night .rb1{background:#5B4BC4;opacity:.5}
+.wallpaper-night .rb2{background:#24437F;opacity:.55}
+.wallpaper-night .rb3{background:#1F5062;opacity:.5}
+.canvas.night .glass-widget{background:rgba(44,44,46,.55);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 30px rgba(0,0,0,.35);backdrop-filter:blur(30px) saturate(1.2);-webkit-backdrop-filter:blur(30px) saturate(1.2)}
+.canvas.night .gw-clock .num-thin,.canvas.night .gw-weather .num-thin{color:rgba(255,255,255,.82)}
+.canvas.night .gw-clock p,.canvas.night .gw-weather .wm{color:rgba(255,255,255,.55)}
+.canvas.night .statusbar{color:rgba(255,255,255,.72)}
+.canvas.night .batt{border-color:rgba(255,255,255,.5)}
+.canvas.night .batt i{background:rgba(255,255,255,.75)}
+.canvas.night .batt::after{background:rgba(255,255,255,.5)}
+.canvas.night .dock{background:rgba(44,44,46,.58);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.canvas.night .dock-icon{filter:saturate(.8) brightness(.92)}
+.canvas.night .corner-note{background:rgba(44,44,46,.55);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+/* 反馈层：点按涟漪带光 */
+.ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 38%,rgba(255,255,255,0) 70%);animation:rip .65s var(--ease) forwards}
+.hairline-list li .ripple{background:radial-gradient(circle,rgba(0,0,0,.1) 0%,rgba(0,0,0,.04) 40%,rgba(0,0,0,0) 70%)}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+/* 动效降级 */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+/* 小屏降级 */
+@media (max-width:900px){.topnav{padding:22px 20px}.gw-clock{left:24px;top:132px}.gw-clock .num-thin{font-size:64px}.gw-weather{right:24px;top:140px}.weather-body{left:28px;top:112px}.temp-hero{font-size:92px}.glass-strip{left:16px;right:16px}.life-row{left:16px;right:16px;bottom:134px}.sheet{padding:40px 24px}.alpha-index{display:none}}
+</style>
+</head>
+<body>
+<!-- 图标库：16 枚手绘 inline SVG symbol，全部内联零外链 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.4l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.4l-5.9 3.2 1.2-6.6L2.4 9.4l6.7-.9z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.5M12 18.9v2.5M2.6 12h2.5M18.9 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></g></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 18.6h9.6a3.9 3.9 0 0 0 .7-7.7 5.9 5.9 0 0 0-11.5-1.2A4.35 4.35 0 0 0 7 18.6z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.4 14.9A8.8 8.8 0 0 1 9.1 3.6a8.8 8.8 0 1 0 11.3 11.3z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.9 3.4h2.7l1.6 3.9-2.1 1.6a11.6 11.6 0 0 0 6 6l1.6-2.1 3.9 1.6v2.7a2.3 2.3 0 0 1-2.5 2.3A16.9 16.9 0 0 1 4.6 5.9 2.3 2.3 0 0 1 6.9 3.4z"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="3.6" y="4.6" width="16.8" height="12.6" rx="3.2"/><path d="M8.7 16.6l-3 3.4a.7.7 0 0 1-1.2-.5v-2.9z"/></g></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.7 2.3 2.7 14.1 0 16.4M12 3.8c-2.7 2.3-2.7 14.1 0 16.4"/></g></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 17.4V6.6l9.2-1.8v10.6"/><circle cx="7.3" cy="17.5" r="2.3"/><circle cx="16.5" cy="15.5" r="2.3"/></g></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h8.6M17.4 7H20M4 12h2.6M11.4 12H20M4 17h10.6M19.4 17H20"/><circle cx="15" cy="7" r="2.1"/><circle cx="9" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/></g></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9.6a13.6 13.6 0 0 1 18 0M6 12.9a9.1 9.1 0 0 1 12 0M9 16.1a4.7 4.7 0 0 1 6 0"/></g><circle cx="12" cy="18.9" r="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-bt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.8 8.2 16.6 15.8 11.6 19.4V4.6l5 3.6-9.8 7.6"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.4" width="18" height="12.6" rx="2.2"/><path d="M12 17v3.4M8.6 20.4h6.8"/></g></symbol>
+<symbol id="i-batt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.6" y="7.8" width="17" height="8.6" rx="2.6"/><path d="M21.6 10.8v2.6"/></g><rect x="4.8" y="10" width="9.6" height="4.2" rx="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.6 15.6 20.6 20.6"/></g></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9.2 5.6 15.6 12l-6.4 6.4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.3" r="3.7"/><path d="M4.8 19.7a7.3 7.3 0 0 1 14.4 0"/></g></symbol>
+</defs></svg>
+
+<header class="topnav">
+  <div class="brand"><svg class="mk" width="21" height="21" aria-hidden="true"><use href="#i-star"/></svg><span>星米 OS</span><em>AstroMi</em></div>
+  <nav><a href="#home">系统桌面</a><a href="#sec-settings">设置</a><a href="#sec-weather">天气</a><a href="#sec-night">夜色态</a></nav>
+</header>
+
+<div class="stage">
+  <!-- ① 系统桌面 · 日间态：流体渐变壁纸 + 玻璃小部件 + 胶囊 Dock -->
+  <section class="canvas day" id="home">
+    <div class="wallpaper" aria-hidden="true"><i class="rb rb1"></i><i class="rb rb2"></i><i class="rb rb3"></i></div>
+    <div class="statusbar"><span>09:41</span><span class="sb"><svg aria-hidden="true"><use href="#i-wifi"/></svg><span>5G</span><span class="batt"><i></i></span></span></div>
+    <!-- 玻璃时钟小部件：超大极细数字 -->
+    <div class="glass-widget gw-clock"><div class="num-thin">09:41</div><p>10月24日 星期五 · 农历九月十四 · 晴</p></div>
+    <!-- 玻璃天气小部件 -->
+    <div class="glass-widget gw-weather"><div class="wr"><svg aria-hidden="true"><use href="#i-sun"/></svg><span class="num-thin">23°</span></div><p class="wm">晴转多云 · 云栖市 17~26°</p></div>
+    <div class="corner-note">日间态 · 流动渐变壁纸 × 玻璃小部件</div>
+    <!-- 底部胶囊 Dock：彩色圆角遮罩实底图标，语义绿仅电话/短信 -->
+    <div class="dock">
+      <button class="dock-icon ic-green" title="电话" aria-label="电话"><svg aria-hidden="true"><use href="#i-phone"/></svg></button>
+      <button class="dock-icon ic-green" title="短信" aria-label="短信"><svg aria-hidden="true"><use href="#i-msg"/></svg></button>
+      <button class="dock-icon ic-blue" title="星米浏览器" aria-label="星米浏览器"><svg aria-hidden="true"><use href="#i-globe"/></svg></button>
+      <button class="dock-icon ic-violet" title="星米音乐" aria-label="星米音乐"><svg aria-hidden="true"><use href="#i-music"/></svg></button>
+      <button class="dock-icon ic-ink" title="设置" aria-label="设置"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+    </div>
+  </section>
+  <!-- ② 设置：白底超大左对齐粗体标题 · 磨砂胶囊搜索 · 发丝线分组列表 · 右缘字母索引高亮 -->
+  <section class="canvas sheet" id="sec-settings">
+    <h1 class="page-title">设置</h1>
+    <p class="page-sub">管理你的星米设备、连接方式与账户同步</p>
+    <label class="search-pill"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="text" placeholder="搜索设置项，如「电池」「蓝牙」"></label>
+    <p class="group-label">无线与连接</p>
+    <ul class="hairline-list">
+      <li><span class="row-tile ic-blue"><svg aria-hidden="true"><use href="#i-wifi"/></svg></span><span class="col"><b>无线网络</b><span class="row-meta">AstroMi-5G · 信号良好</span></span><span class="switch on" role="switch" aria-checked="true" tabindex="0"></span></li>
+      <li><span class="row-tile ic-cyan"><svg aria-hidden="true"><use href="#i-bt"/></svg></span><span class="col"><b>蓝牙</b><span class="row-meta">星米耳机 Buds · 已连接</span></span><span class="switch on" role="switch" aria-checked="true" tabindex="0"></span></li>
+      <li><span class="row-tile ic-violet"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><span class="col"><b>星米互联</b><span class="row-meta">手机 × 平板 × 车机 · 3 台设备在线</span></span><span class="chev"><svg aria-hidden="true"><use href="#i-chev"/></svg></span></li>
+    </ul>
+    <p class="group-label">设备与显示</p>
+    <ul class="hairline-list">
+      <li><span class="row-tile ic-ink"><svg aria-hidden="true"><use href="#i-screen"/></svg></span><span class="col"><b>显示与亮度</b><span class="row-meta">原色显示 · 自动亮度已开启</span></span><span class="chev"><svg aria-hidden="true"><use href="#i-chev"/></svg></span></li>
+      <li><span class="row-tile ic-cyan"><svg aria-hidden="true"><use href="#i-music"/></svg></span><span class="col"><b>铃声与提醒</b><span class="row-meta">渐强铃声 · 触感反馈</span></span><span class="chev"><svg aria-hidden="true"><use href="#i-chev"/></svg></span></li>
+      <li><span class="row-tile ic-blue"><svg aria-hidden="true"><use href="#i-batt"/></svg></span><span class="col"><b>电池与性能</b><span class="row-meta">剩余 72% · 智能省电已关闭</span></span><span class="switch" role="switch" aria-checked="false" tabindex="0"></span></li>
+    </ul>
+    <p class="group-label">账户与同步</p>
+    <ul class="hairline-list">
+      <li><span class="row-tile ic-blue"><svg aria-hidden="true"><use href="#i-user"/></svg></span><span class="col"><b>星米账号</b><span class="row-meta">星米 ID · 云同步已开启</span></span><span class="chev"><svg aria-hidden="true"><use href="#i-chev"/></svg></span></li>
+      <li><span class="row-tile ic-violet"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="col"><b>星米云盘</b><span class="row-meta">128GB 中已用 46GB · 照片自动备份</span></span><span class="chev"><svg aria-hidden="true"><use href="#i-chev"/></svg></span></li>
+    </ul>
+    <p class="group-label">通用</p>
+    <ul class="hairline-list">
+      <li><span class="row-tile ic-cyan"><svg aria-hidden="true"><use href="#i-sun"/></svg></span><span class="col"><b>锁屏与壁纸</b><span class="row-meta">流动渐变 · 每日一换</span></span><span class="chev"><svg aria-hidden="true"><use href="#i-chev"/></svg></span></li>
+      <li><span class="row-tile ic-ink"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><span class="col"><b>通知与状态栏</b><span class="row-meta">横幅 · 角标 · 呼吸灯</span></span><span class="chev"><svg aria-hidden="true"><use href="#i-chev"/></svg></span></li>
+      <li><span class="row-tile ic-blue"><svg aria-hidden="true"><use href="#i-star"/></svg></span><span class="col"><b>关于星米</b><span class="row-meta">AstroMi 2.1.0 · 已是最新版本</span></span><span class="chev"><svg aria-hidden="true"><use href="#i-chev"/></svg></span></li>
+    </ul>
+    <button class="btn-primary">开启星米云同步</button>
+    <p class="sheet-foot">设置项通过星米 ID 加密同步，登录同一账号的设备将自动保持一致</p>
+    <aside class="alpha-index" aria-hidden="true"><b>A</b><b>B</b><b>D</b><b>G</b><b>L</b><b>N</b><b>S</b><b>T</b><b class="on">W</b><b>X</b><b>Y</b><b>Z</b></aside>
+  </section>
+  <!-- ③ 天气：整屏天空蓝流动渐变 · 超大极细温度主视觉 · 磨砂小时胶囊条 · 悬浮磨砂 Tab -->
+  <section class="canvas weather" id="sec-weather">
+    <div class="weather-sky" aria-hidden="true"><i class="wcloud wc1"></i><i class="wcloud wc2"></i></div>
+    <div class="frost-tabs" role="tablist"><button class="frost-tab on" role="tab" aria-selected="true">今天</button><button class="frost-tab" role="tab">24 小时</button><button class="frost-tab" role="tab">一周</button><button class="frost-tab" role="tab">空气质量</button></div>
+    <div class="weather-body">
+      <p class="city">云栖市 · 星湾区</p>
+      <div class="temp-hero num-thin">23°</div>
+      <p class="cond">晴转多云 · 体感 22° · 舒适</p>
+      <div class="extra"><span>最高 26° · 最低 17°</span><span>湿度 46%</span><span>东南风 2 级</span><span>能见度 24km</span><span>气压 1013hPa</span><span>空气质量 优</span></div>
+    </div>
+    <div class="life-row">
+      <div class="litem">穿衣指数<b>短袖 · 薄外套</b></div>
+      <div class="litem">紫外线<b>弱</b></div>
+      <div class="litem">洗车指数<b>适宜</b></div>
+      <div class="litem">跑步指数<b>适宜</b></div>
+    </div>
+    <div class="glass-strip">
+      <div class="hour"><span class="t">现在</span><svg aria-hidden="true"><use href="#i-sun"/></svg><b>23°</b></div>
+      <div class="hour"><span class="t">14时</span><svg aria-hidden="true"><use href="#i-sun"/></svg><b>24°</b></div>
+      <div class="hour"><span class="t">15时</span><svg aria-hidden="true"><use href="#i-sun"/></svg><b>24°</b></div>
+      <div class="hour"><span class="t">16时</span><svg aria-hidden="true"><use href="#i-cloud"/></svg><b>23°</b></div>
+      <div class="hour"><span class="t">17时</span><svg aria-hidden="true"><use href="#i-cloud"/></svg><b>22°</b></div>
+      <div class="hour"><span class="t">18时</span><svg aria-hidden="true"><use href="#i-cloud"/></svg><b>21°</b></div>
+      <div class="hour"><span class="t">19时</span><svg aria-hidden="true"><use href="#i-moon"/></svg><b>20°</b></div>
+      <div class="hour"><span class="t">20时</span><svg aria-hidden="true"><use href="#i-moon"/></svg><b>19°</b></div>
+      <div class="hour"><span class="t">21时</span><svg aria-hidden="true"><use href="#i-moon"/></svg><b>18°</b></div>
+      <div class="hour"><span class="t">22时</span><svg aria-hidden="true"><use href="#i-moon"/></svg><b>18°</b></div>
+      <div class="hour"><span class="t">23时</span><svg aria-hidden="true"><use href="#i-moon"/></svg><b>17°</b></div>
+      <div class="hour"><span class="t">00时</span><svg aria-hidden="true"><use href="#i-moon"/></svg><b>17°</b></div>
+    </div>
+  </section>
+  <!-- ⑤ 夜色态：底 #1C1C1E · 壁纸转夜蓝紫（独立入夜，非反色）· 深磨砂 + 弱发丝光边 · 文字降灰度 -->
+  <section class="canvas night" id="sec-night">
+    <div class="wallpaper wallpaper-night" aria-hidden="true"><i class="rb rb1"></i><i class="rb rb2"></i><i class="rb rb3"></i></div>
+    <div class="statusbar"><span>22:47</span><span class="sb"><svg aria-hidden="true"><use href="#i-wifi"/></svg><span>5G</span><span class="batt"><i></i></span></span></div>
+    <div class="glass-widget gw-clock"><div class="num-thin">22:47</div><p>10月24日 星期五 · 农历九月十四 · 夜间护眼已开启</p></div>
+    <div class="glass-widget gw-weather"><div class="wr"><svg aria-hidden="true"><use href="#i-moon"/></svg><span class="num-thin">18°</span></div><p class="wm">夜间晴朗 · 微风 · 适合安睡</p></div>
+    <div class="corner-note">夜色态 · 独立入夜配色，非简单反色</div>
+    <div class="dock">
+      <button class="dock-icon ic-green" title="电话" aria-label="电话"><svg aria-hidden="true"><use href="#i-phone"/></svg></button>
+      <button class="dock-icon ic-green" title="短信" aria-label="短信"><svg aria-hidden="true"><use href="#i-msg"/></svg></button>
+      <button class="dock-icon ic-blue" title="星米浏览器" aria-label="星米浏览器"><svg aria-hidden="true"><use href="#i-globe"/></svg></button>
+      <button class="dock-icon ic-violet" title="星米音乐" aria-label="星米音乐"><svg aria-hidden="true"><use href="#i-music"/></svg></button>
+      <button class="dock-icon ic-ink" title="设置" aria-label="设置"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+    </div>
+  </section>
+  <p class="foot">星米 OS AstroMi · 系统设计风格示例 · 虚构系统，与任何真实品牌无关</p>
+</div>
+
+<script>
+      // 反馈层：点按涟漪带光 · 磨砂 Tab 切换 · 开关与字母索引（弹簧曲线，reduced-motion 降级）
+      const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.addEventListener('pointerdown', e => {
+        if (rm) return;
+        const t = e.target.closest('.dock-icon,.frost-tab,.hairline-list li,.btn-primary,.search-pill');
+        if (!t) return;
+        const r = t.getBoundingClientRect(), s = Math.max(r.width, r.height) * 1.2, d = document.createElement('span');
+        d.className = 'ripple';
+        d.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + (e.clientX - r.left - s / 2) + 'px;top:' + (e.clientY - r.top - s / 2) + 'px';
+        t.appendChild(d);
+        d.addEventListener('animationend', () => d.remove());
+      });
+      document.querySelectorAll('.frost-tabs').forEach(g => g.addEventListener('click', e => {
+        const b = e.target.closest('.frost-tab'); if (!b) return;
+        g.querySelectorAll('.frost-tab').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+      }));
+      document.querySelectorAll('.switch').forEach(s => s.addEventListener('click', e => {
+        e.stopPropagation(); s.classList.toggle('on'); s.setAttribute('aria-checked', s.classList.contains('on'));
+      }));
+      document.querySelectorAll('.alpha-index b').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('.alpha-index b').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      }));
+</script>
+</body>
+</html>
