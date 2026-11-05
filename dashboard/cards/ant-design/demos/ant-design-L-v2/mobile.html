@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  design-style-wiki 演示实例 ant-design-L-v2 · 条件 B（prompt_v2 九段合并版）· 移动端
+  案例题材：虚构品牌「枢衡云 ShuHeng」—— 企业级 IT 资产运维管理平台（题材避让声明，与 web.html 同一世界观）
+  禁用词：本页不出现 Ant Design / antd / 蚂蚁 / 阿里 / 支付宝 / 语雀 / OceanBase / Element / Arco / TDesign 等真实品牌名称、商标与其官方文案
+  Logo 画法：纯代码 SVG —— 本页导航不放品牌块，品牌标识仅在 web 端侧栏；如需复用：28×28 实底 #1677FF 圆角 6px 方形，
+  内嵌两枚错位白色圆角小方块（透明度 1 / 0.55），纯色平涂无描边无渐变
+  图标供给：lucide 线性几何图标集（经 icon-provisioner / Iconify 取用，ISC License），<symbol> sprite 内联，零外链
+  风格锚点：主色 #1677FF｜文字黑透明阶 0.88/0.65/0.45/0.25｜描边 #D9D9D9｜页面底 #F5F5F5 容器 #FFFFFF
+  ｜圆角 控件 6px / 表面 8px / 标签 4px｜正文 14px 字重仅 400/600｜4px 基线｜动效三档 0.1/0.2/0.3s 官方缓动
+  ｜390px 基准流式重排（禁止写死宽度）：≥720px 告警卡换双列栅格
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>告警中心 - 枢衡云 ITAM 移动端</title>
+<style>
+:root{
+  --primary:#1677FF; --primary-hover:#4096FF; --primary-active:#0958D9;
+  --success:#52C41A; --warning:#FAAD14; --error:#FF4D4F;
+  --info-bg:#E6F4FF; --ok-bg:#F6FFED; --ok-bd:#B7EB8F; --warn-bg:#FFFBE6; --warn-bd:#FFE58F; --err-bg:#FFF2F0; --err-bd:#FFA39E;
+  --page:#F5F5F5; --container:#FFFFFF; --container-alt:#FAFAFA;
+  --t1:rgba(0,0,0,0.88); --t2:rgba(0,0,0,0.65); --t3:rgba(0,0,0,0.45); --t4:rgba(0,0,0,0.25);
+  --border:#D9D9D9; --split:#F0F0F0;
+  --r-ctrl:6px; --r-surface:8px; --r-tag:4px;
+  --shadow-card:0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 6px -1px rgba(0,0,0,0.03), 0 2px 4px 0 rgba(0,0,0,0.03);
+  --shadow-popup:0 6px 16px 0 rgba(0,0,0,0.08), 0 3px 6px -4px rgba(0,0,0,0.12), 0 9px 28px 8px rgba(0,0,0,0.05);
+  --ease-inout:cubic-bezier(0.645,0.045,0.355,1);
+  --fast:0.1s; --mid:0.2s; --slow:0.3s;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:14px;line-height:22px;font-weight:400;color:var(--t1);background:var(--page);
+}
+.ic{width:16px;height:16px;flex:none;display:block}
+a{color:var(--primary);text-decoration:none}
+button{font-family:inherit}
+
+/* ---------- 应用壳：390 基准，宽屏居中收口（流式重排非缩放） ---------- */
+.app{max-width:720px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--page)}
+@media (min-width:721px){
+  .app{border-left:1px solid var(--split);border-right:1px solid var(--split)}
+}
+
+/* ---------- 导航栏 ---------- */
+.nav{height:48px;background:var(--container);border-bottom:1px solid var(--split);
+  display:flex;align-items:center;gap:8px;padding:0 12px;position:sticky;top:0;z-index:20}
+.nav-title{flex:1;text-align:center;font-size:16px;line-height:24px;font-weight:600}
+.nav-side{width:64px;display:flex}
+.nav-side.r{justify-content:flex-end}
+.icon-btn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:none;
+  background:transparent;border-radius:var(--r-ctrl);color:var(--t2);cursor:pointer;position:relative;
+  transition:background var(--fast) var(--ease-inout),color var(--fast) var(--ease-inout)}
+.icon-btn:hover{background:rgba(0,0,0,0.04);color:var(--t1)}
+
+/* ---------- 搜索行 ---------- */
+.search-row{display:flex;gap:8px;padding:12px 16px}
+.top-search{position:relative;flex:1;min-width:0}
+.top-search .ic{position:absolute;left:10px;top:8px;color:var(--t4)}
+.top-search input{width:100%;height:32px;border:1px solid var(--border);border-radius:var(--r-ctrl);
+  background:var(--container);padding:4px 11px 4px 32px;font-size:14px;color:var(--t1);outline:none;
+  transition:border-color var(--fast) var(--ease-inout),box-shadow var(--fast) var(--ease-inout)}
+.top-search input::placeholder{color:var(--t4)}
+.top-search input:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(22,119,255,0.1)}
+.btn{height:32px;padding:0 15px;display:inline-flex;align-items:center;gap:8px;border-radius:var(--r-ctrl);
+  font-size:14px;cursor:pointer;border:1px solid transparent;white-space:nowrap;
+  transition:color var(--fast) var(--ease-inout),background var(--fast) var(--ease-inout),border-color var(--fast) var(--ease-inout)}
+.btn .ic{width:14px;height:14px}
+.btn-default{background:var(--container);color:var(--t1);border-color:var(--border)}
+.btn-default:hover{color:var(--primary-hover);border-color:var(--primary-hover)}
+.btn-default:active{color:var(--primary-active);border-color:var(--primary-active)}
+.btn-sm{height:24px;padding:0 7px;font-size:12px}
+.btn-primary{background:var(--primary);color:#FFFFFF}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-active)}
+.btn-block{flex:1;height:40px;justify-content:center;font-size:16px}
+
+/* ---------- 页签（激活项主色 + 2px 下划线，无底色填充） ---------- */
+.tabs{background:var(--container);border-bottom:1px solid var(--split);display:flex;padding:0 8px;
+  position:sticky;top:48px;z-index:19;overflow-x:auto}
+.tab{flex:1;min-width:72px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  font-size:14px;color:var(--t2);cursor:pointer;position:relative;border:none;background:transparent;
+  transition:color var(--fast) var(--ease-inout);white-space:nowrap}
+.tab .num{font-size:12px;color:var(--t3)}
+.tab.on{color:var(--primary);font-weight:600}
+.tab.on .num{color:var(--primary)}
+.tab::after{content:"";position:absolute;left:50%;bottom:0;width:32px;height:2px;margin-left:-16px;
+  border-radius:9999px 9999px 0 0;background:var(--primary);transform:scaleX(0);
+  transition:transform var(--fast) var(--ease-inout)}
+.tab.on::after{transform:scaleX(1)}
+
+/* ---------- 今日概览（语义色只表状态） ---------- */
+.summary{display:flex;background:var(--container);border-radius:var(--r-surface);box-shadow:var(--shadow-card);
+  margin:12px 16px 0;padding:12px 0}
+.sum-item{flex:1;text-align:center;position:relative}
+.sum-item + .sum-item::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--split)}
+.sum-label{font-size:12px;line-height:20px;color:var(--t3)}
+.sum-value{margin-top:2px;font-size:20px;line-height:28px;font-weight:600}
+.sum-item.w .sum-value{color:var(--warning)}
+.sum-item.b .sum-value{color:var(--primary)}
+.sum-item.g .sum-value{color:var(--success)}
+
+/* ---------- 告警卡列表 ---------- */
+.cards{display:flex;flex-direction:column;gap:12px;padding:12px 16px 0}
+.acard{background:var(--container);border-radius:var(--r-surface);box-shadow:var(--shadow-card);padding:16px;
+  cursor:pointer;transition:box-shadow var(--mid) var(--ease-inout),transform var(--fast) var(--ease-inout)}
+.acard:hover{box-shadow:var(--shadow-popup)}
+.acard:active{transform:scale(0.995)}
+.acard-head{display:flex;align-items:center;gap:8px}
+.acard-head .ic{width:18px;height:18px}
+.lvl-err .ic{color:var(--error)} .lvl-warn .ic{color:var(--warning)} .lvl-info .ic{color:var(--primary)}
+.acard-name{flex:1;min-width:0;font-size:16px;line-height:24px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:12px;line-height:20px;padding:0 7px;border-radius:var(--r-tag);border:1px solid transparent;flex:none}
+.tag-err{background:var(--err-bg);color:var(--error);border-color:var(--err-bd)}
+.tag-warn{background:var(--warn-bg);color:var(--t1);border-color:var(--warn-bd)}
+.tag-info{background:var(--info-bg);color:var(--primary-active);border-color:#91CAFF}
+.acard-meta{margin-top:8px;display:flex;align-items:center;gap:12px;font-size:12px;line-height:20px;color:var(--t3);flex-wrap:wrap}
+.acard-meta .code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,Courier,monospace;font-size:12px}
+.acard-meta .loc{display:inline-flex;align-items:center;gap:4px}
+.acard-meta .loc .ic{width:12px;height:12px}
+.acard-metric{margin-top:8px;font-size:14px;color:var(--t2)}
+.lvl-err .acard-metric{color:var(--error)}
+.acard-foot{margin-top:12px;display:flex;align-items:center;gap:8px}
+.acard-time{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--t3)}
+.acard-time .ic{width:12px;height:12px}
+.acard-state{font-size:12px}
+.acard-state.st-warn{color:var(--warning)} .acard-state.st-blue{color:var(--primary)} .acard-state.st-ok{color:var(--success)}
+.acard-foot-sp{flex:1}
+.more{padding:16px;text-align:center;font-size:12px;line-height:20px;color:var(--t3)}
+
+/* ---------- 底部页签栏 ---------- */
+.tabbar{margin-top:auto;background:var(--container);border-top:1px solid var(--split);display:flex;
+  position:sticky;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.titem{flex:1;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border:none;background:transparent;color:var(--t3);font-size:12px;line-height:16px;cursor:pointer;
+  transition:color var(--fast) var(--ease-inout);position:relative}
+.titem .ic{width:22px;height:22px}
+.titem.on{color:var(--primary)}
+.titem.on .tlabel{font-weight:600}
+.tbadge{position:absolute;top:6px;left:calc(50% + 4px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;
+  background:var(--error);color:#FFFFFF;font-size:12px;line-height:16px;text-align:center;box-shadow:0 0 0 1px var(--container)}
+
+/* ---------- 底部抽屉（0.3s 进出场 + 遮罩淡入） ---------- */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,0.45);opacity:0;pointer-events:none;z-index:50;
+  transition:opacity var(--slow) var(--ease-inout)}
+.mask.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:100%;max-width:720px;transform:translateX(-50%) translateY(100%);
+  background:var(--container);border-radius:var(--r-surface) var(--r-surface) 0 0;box-shadow:var(--shadow-popup);
+  z-index:51;opacity:0;transition:transform var(--slow) var(--ease-inout),opacity var(--slow) var(--ease-inout)}
+.sheet.show{transform:translateX(-50%) translateY(0);opacity:1}
+.sheet-head{display:flex;align-items:center;gap:8px;padding:16px 16px 0}
+.sheet-title{flex:1;font-size:16px;line-height:24px;font-weight:600;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-body{padding:8px 16px 0}
+.drow{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--split);font-size:14px}
+.drow:last-child{border-bottom:none}
+.drow .k{width:76px;flex:none;color:var(--t3)}
+.drow .v{flex:1;min-width:0;color:var(--t1);word-break:break-all}
+.drow .v.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,Courier,monospace;font-size:13px}
+.tline{margin-top:8px;padding:4px 0 8px}
+.tstep{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.tstep:last-child{padding-bottom:4px}
+.tstep::before{content:"";position:absolute;left:5px;top:16px;bottom:0;width:1px;background:var(--split)}
+.tstep:last-child::before{display:none}
+.tdot{width:11px;height:11px;border-radius:9999px;background:var(--border);flex:none;margin-top:5px;position:relative;z-index:1}
+.tdot.err{background:var(--error)} .tdot.cur{background:var(--warning)}
+.tstep-time{font-size:12px;line-height:20px;color:var(--t3);width:96px;flex:none}
+.tstep-txt{flex:1;font-size:14px;line-height:22px;color:var(--t2)}
+.tstep.cur .tstep-txt{color:var(--warning)}
+.sheet-foot{display:flex;gap:12px;padding:16px}
+
+/* ---------- 全局提示 ---------- */
+.toast{position:fixed;top:24px;left:50%;transform:translate(-50%,-8px);z-index:60;display:flex;align-items:center;gap:8px;
+  background:var(--container);box-shadow:var(--shadow-popup);border-radius:var(--r-surface);padding:8px 16px;
+  opacity:0;pointer-events:none;transition:opacity var(--mid) var(--ease-inout),transform var(--mid) var(--ease-inout);
+  max-width:calc(100vw - 48px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .ic{color:var(--success)}
+
+/* ---------- 宽屏重排：告警卡双列栅格 ---------- */
+@media (min-width:720px){
+  .cards{display:grid;grid-template-columns:1fr 1fr}
+}
+
+/* ---------- 动效降级（prefers-reduced-motion：状态变化保留，动效即时完成） ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;
+    transition-duration:0.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chev-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2m4-5h10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4m0 4h.01"/></symbol>
+    <symbol id="i-cx" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9l-6 6m0-6l6 6"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 9l-5.5 5.5L8 12"/></g></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01M6 18h.01"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3v16a2 2 0 0 0 2 2h16m-3-4V9m-5 8V5M8 17v-3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <!-- 导航栏 -->
+  <header class="nav">
+    <span class="nav-side"><button class="icon-btn" type="button" aria-label="返回"><svg class="ic"><use href="#i-chev-left"/></svg></button></span>
+    <span class="nav-title">告警中心</span>
+    <span class="nav-side r"><button class="icon-btn" type="button" aria-label="扫码录入"><svg class="ic"><use href="#i-scan"/></svg></button></span>
+  </header>
+
+  <!-- 搜索 + 筛选 -->
+  <div class="search-row">
+    <div class="top-search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input type="text" placeholder="搜索设备名称 / 资产编号">
+    </div>
+    <button class="btn btn-default" type="button"><svg class="ic"><use href="#i-filter"/></svg>筛选</button>
+  </div>
+
+  <!-- 页签：全部 23 = 严重 4 + 警告 11 + 提示 8 -->
+  <nav class="tabs" id="tabs">
+    <button class="tab on" type="button">全部 <span class="num">23</span></button>
+    <button class="tab" type="button">严重 <span class="num">4</span></button>
+    <button class="tab" type="button">警告 <span class="num">11</span></button>
+    <button class="tab" type="button">提示 <span class="num">8</span></button>
+  </nav>
+
+  <!-- 今日概览：9 + 8 + 6 = 23 -->
+  <div class="summary">
+    <div class="sum-item w"><div class="sum-label">待处理</div><div class="sum-value">9</div></div>
+    <div class="sum-item b"><div class="sum-label">处理中</div><div class="sum-value">8</div></div>
+    <div class="sum-item g"><div class="sum-label">已恢复</div><div class="sum-value">6</div></div>
+  </div>
+
+  <!-- 告警卡列表（点击卡片查看详情抽屉） -->
+  <div class="cards" id="cards">
+
+    <div class="acard lvl-err" tabindex="0"
+      data-name="GPU 推理集群-node-03" data-code="SH-SVR-00453" data-level="严重" data-lcls="tag-err"
+      data-rule="CPU 使用率 > 90% 且持续 5 分钟" data-metric="当前 CPU 96%，已持续 18 分钟"
+      data-time="今天 12:04" data-owner="陈晓峰" data-loc="华东一区 · 上海" data-state="待处理">
+      <div class="acard-head">
+        <svg class="ic"><use href="#i-cx"/></svg>
+        <span class="acard-name">GPU 推理集群-node-03</span>
+        <span class="tag tag-err">严重</span>
+      </div>
+      <div class="acard-meta"><span class="code">SH-SVR-00453</span><span class="loc"><svg class="ic"><use href="#i-pin"/></svg>华东一区 · 上海</span></div>
+      <div class="acard-metric">CPU 使用率 96%，已持续 18 分钟</div>
+      <div class="acard-foot">
+        <span class="acard-time"><svg class="ic"><use href="#i-clock"/></svg>今天 12:04</span>
+        <span class="acard-state st-warn">待处理</span>
+        <span class="acard-foot-sp"></span>
+        <button class="btn btn-default btn-sm" type="button" data-act="ignore">忽略</button>
+        <button class="btn btn-default btn-sm" type="button" data-act="dispatch"><svg class="ic"><use href="#i-wrench"/></svg>派单</button>
+      </div>
+    </div>
+
+    <div class="acard lvl-err" tabindex="0"
+      data-name="核心交换机-SW-01" data-code="SH-NET-01088" data-level="严重" data-lcls="tag-err"
+      data-rule="端口流量环比突增 > 300%" data-metric="端口流量突增 420%，疑似广播风暴"
+      data-time="今天 11:47" data-owner="林芳" data-loc="华东一区 · 上海" data-state="待处理">
+      <div class="acard-head">
+        <svg class="ic"><use href="#i-cx"/></svg>
+        <span class="acard-name">核心交换机-SW-01</span>
+        <span class="tag tag-err">严重</span>
+      </div>
+      <div class="acard-meta"><span class="code">SH-NET-01088</span><span class="loc"><svg class="ic"><use href="#i-pin"/></svg>华东一区 · 上海</span></div>
+      <div class="acard-metric">端口流量突增 420%，疑似广播风暴</div>
+      <div class="acard-foot">
+        <span class="acard-time"><svg class="ic"><use href="#i-clock"/></svg>今天 11:47</span>
+        <span class="acard-state st-warn">待处理</span>
+        <span class="acard-foot-sp"></span>
+        <button class="btn btn-default btn-sm" type="button" data-act="ignore">忽略</button>
+        <button class="btn btn-default btn-sm" type="button" data-act="dispatch"><svg class="ic"><use href="#i-wrench"/></svg>派单</button>
+      </div>
+    </div>
+
+    <div class="acard lvl-warn" tabindex="0"
+      data-name="对象存储池-A" data-code="HZ-STO-00045" data-level="警告" data-lcls="tag-warn"
+      data-rule="磁盘使用率 > 85%" data-metric="磁盘使用率 87%，预计 9 天后写满"
+      data-time="今天 11:12" data-owner="周悦" data-loc="华东二区 · 杭州" data-state="处理中">
+      <div class="acard-head">
+        <svg class="ic"><use href="#i-alert"/></svg>
+        <span class="acard-name">对象存储池-A</span>
+        <span class="tag tag-warn">警告</span>
+      </div>
+      <div class="acard-meta"><span class="code">HZ-STO-00045</span><span class="loc"><svg class="ic"><use href="#i-pin"/></svg>华东二区 · 杭州</span></div>
+      <div class="acard-metric">磁盘使用率 87%，预计 9 天后写满</div>
+      <div class="acard-foot">
+        <span class="acard-time"><svg class="ic"><use href="#i-clock"/></svg>今天 11:12</span>
+        <span class="acard-state st-blue">处理中</span>
+        <span class="acard-foot-sp"></span>
+        <button class="btn btn-default btn-sm" type="button" data-act="ignore">忽略</button>
+        <button class="btn btn-default btn-sm" type="button" data-act="dispatch"><svg class="ic"><use href="#i-wrench"/></svg>派单</button>
+      </div>
+    </div>
+
+    <div class="acard lvl-warn" tabindex="0"
+      data-name="订单数据库主节点" data-code="BJ-SVR-00902" data-level="警告" data-lcls="tag-warn"
+      data-rule="主从复制延迟 > 2 秒" data-metric="主从延迟 3.8 秒，超过阈值 2 秒"
+      data-time="今天 10:36" data-owner="郑凯" data-loc="华北一区 · 北京" data-state="处理中">
+      <div class="acard-head">
+        <svg class="ic"><use href="#i-alert"/></svg>
+        <span class="acard-name">订单数据库主节点</span>
+        <span class="tag tag-warn">警告</span>
+      </div>
+      <div class="acard-meta"><span class="code">BJ-SVR-00902</span><span class="loc"><svg class="ic"><use href="#i-pin"/></svg>华北一区 · 北京</span></div>
+      <div class="acard-metric">主从延迟 3.8 秒，超过阈值 2 秒</div>
+      <div class="acard-foot">
+        <span class="acard-time"><svg class="ic"><use href="#i-clock"/></svg>今天 10:36</span>
+        <span class="acard-state st-blue">处理中</span>
+        <span class="acard-foot-sp"></span>
+        <button class="btn btn-default btn-sm" type="button" data-act="ignore">忽略</button>
+        <button class="btn btn-default btn-sm" type="button" data-act="dispatch"><svg class="ic"><use href="#i-wrench"/></svg>派单</button>
+      </div>
+    </div>
+
+    <div class="acard lvl-info" tabindex="0"
+      data-name="出口防火墙-FW-02" data-code="BJ-NET-00317" data-level="提示" data-lcls="tag-info"
+      data-rule="固件版本低于基线版本" data-metric="固件版本低于推荐版本 v5.2.1"
+      data-time="今天 09:58" data-owner="林芳" data-loc="华北一区 · 北京" data-state="已恢复">
+      <div class="acard-head">
+        <svg class="ic"><use href="#i-info"/></svg>
+        <span class="acard-name">出口防火墙-FW-02</span>
+        <span class="tag tag-info">提示</span>
+      </div>
+      <div class="acard-meta"><span class="code">BJ-NET-00317</span><span class="loc"><svg class="ic"><use href="#i-pin"/></svg>华北一区 · 北京</span></div>
+      <div class="acard-metric">固件版本低于推荐版本 v5.2.1</div>
+      <div class="acard-foot">
+        <span class="acard-time"><svg class="ic"><use href="#i-clock"/></svg>今天 09:58</span>
+        <span class="acard-state st-ok">已恢复</span>
+        <span class="acard-foot-sp"></span>
+        <button class="btn btn-default btn-sm" type="button" data-act="ignore">忽略</button>
+        <button class="btn btn-default btn-sm" type="button" data-act="dispatch"><svg class="ic"><use href="#i-wrench"/></svg>派单</button>
+      </div>
+    </div>
+
+    <div class="acard lvl-info" tabindex="0"
+      data-name="测试笔记本-batch-12" data-code="SZ-TER-02564" data-level="提示" data-lcls="tag-info"
+      data-rule="心跳缺失 > 48 小时自动停用" data-metric="连续 48 小时未心跳，已自动停用"
+      data-time="今天 08:15" data-owner="黄婷" data-loc="华南一区 · 深圳" data-state="待处理">
+      <div class="acard-head">
+        <svg class="ic"><use href="#i-info"/></svg>
+        <span class="acard-name">测试笔记本-batch-12</span>
+        <span class="tag tag-info">提示</span>
+      </div>
+      <div class="acard-meta"><span class="code">SZ-TER-02564</span><span class="loc"><svg class="ic"><use href="#i-pin"/></svg>华南一区 · 深圳</span></div>
+      <div class="acard-metric">连续 48 小时未心跳，已自动停用</div>
+      <div class="acard-foot">
+        <span class="acard-time"><svg class="ic"><use href="#i-clock"/></svg>今天 08:15</span>
+        <span class="acard-state st-warn">待处理</span>
+        <span class="acard-foot-sp"></span>
+        <button class="btn btn-default btn-sm" type="button" data-act="ignore">忽略</button>
+        <button class="btn btn-default btn-sm" type="button" data-act="dispatch"><svg class="ic"><use href="#i-wrench"/></svg>派单</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="more">已显示 6 / 23 条 · 上拉加载更多</div>
+
+  <!-- 底部页签栏 -->
+  <nav class="tabbar">
+    <button class="titem" type="button"><svg class="ic"><use href="#i-house"/></svg><span class="tlabel">工作台</span></button>
+    <button class="titem" type="button"><svg class="ic"><use href="#i-server"/></svg><span class="tlabel">资产</span></button>
+    <button class="titem on" type="button"><svg class="ic"><use href="#i-alert"/></svg><span class="tbadge">23</span><span class="tlabel">告警</span></button>
+    <button class="titem" type="button"><svg class="ic"><use href="#i-chart"/></svg><span class="tlabel">报表</span></button>
+    <button class="titem" type="button"><svg class="ic"><use href="#i-user"/></svg><span class="tlabel">我的</span></button>
+  </nav>
+</div>
+
+<!-- 告警详情抽屉 -->
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="告警详情">
+  <div class="sheet-head">
+    <span class="sheet-title" id="shName">告警详情</span>
+    <span class="tag" id="shLevel">严重</span>
+    <button class="icon-btn" type="button" id="shClose" aria-label="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <div class="drow"><span class="k">资产编号</span><span class="v mono" id="shCode">—</span></div>
+    <div class="drow"><span class="k">触发规则</span><span class="v" id="shRule">—</span></div>
+    <div class="drow"><span class="k">当前指标</span><span class="v" id="shMetric">—</span></div>
+    <div class="drow"><span class="k">所属机房</span><span class="v" id="shLoc">—</span></div>
+    <div class="drow"><span class="k">负责人</span><span class="v" id="shOwner">—</span></div>
+    <div class="drow">
+      <span class="k">处理进度</span>
+      <span class="v">
+        <span class="tline">
+          <span class="tstep"><span class="tdot err"></span><span class="tstep-time" id="shT1">今天 12:04</span><span class="tstep-txt">告警触发，达到严重级别阈值</span></span>
+          <span class="tstep"><span class="tdot"></span><span class="tstep-time" id="shT2">1 分钟后</span><span class="tstep-txt">已推送至负责人处理队列</span></span>
+          <span class="tstep cur"><span class="tdot cur"></span><span class="tstep-time">当前</span><span class="tstep-txt" id="shState">等待处理</span></span>
+        </span>
+      </span>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <button class="btn btn-default btn-block" type="button" id="shIgnore">忽略告警</button>
+    <button class="btn btn-primary btn-block" type="button" id="shDispatch">生成工单</button>
+  </div>
+</div>
+
+<!-- 全局提示 -->
+<div class="toast" id="toast"><svg class="ic"><use href="#i-check-c"/></svg><span id="toastTxt">操作成功</span></div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)},
+      $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* 页签选中态（0.1s 即时状态变化） */
+  $$('#tabs .tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      $$('#tabs .tab').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');
+    });
+  });
+
+  /* 底部页签栏选中态 */
+  $$('.titem').forEach(function(t){
+    t.addEventListener('click',function(){
+      $$('.titem').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');
+    });
+  });
+
+  /* 告警详情抽屉（0.3s 进出场） */
+  var mask=$('#mask'),sheet=$('#sheet');
+  function fill(d){
+    $('#shName').textContent=d.name;
+    var lv=$('#shLevel');lv.textContent=d.level;lv.className='tag '+d.lcls;
+    $('#shCode').textContent=d.code;
+    $('#shRule').textContent=d.rule;
+    $('#shMetric').textContent=d.metric;
+    $('#shLoc').textContent=d.loc;
+    $('#shOwner').textContent=d.owner;
+    $('#shT1').textContent=d.time;
+    $('#shState').textContent='状态：'+d.state;
+    var mins=d.time.indexOf('12:')>-1?'1 分钟后':'2 分钟后';
+    $('#shT2').textContent=mins;
+  }
+  function openSheet(){mask.classList.add('show');sheet.classList.add('show')}
+  function closeSheet(){mask.classList.remove('show');sheet.classList.remove('show')}
+  $$('#cards .acard').forEach(function(card){
+    card.addEventListener('click',function(){fill(card.dataset);openSheet()});
+    card.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();fill(card.dataset);openSheet()}
+    });
+  });
+  $('#shClose').addEventListener('click',closeSheet);
+  mask.addEventListener('click',closeSheet);
+
+  /* 卡内快捷操作（即时反馈，不改变列表统计） */
+  $$('[data-act]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(b.dataset.act==='ignore'){toast('已忽略该告警（演示）')}
+      else{toast('已生成工单 GD-20261105-014，已派发至负责人')}
+    });
+  });
+
+  /* 抽屉底部操作 */
+  $('#shIgnore').addEventListener('click',function(){closeSheet();toast('已忽略该告警（演示）')});
+  $('#shDispatch').addEventListener('click',function(){closeSheet();toast('已生成工单 GD-20261105-014，已派发至负责人')});
+
+  /* 全局提示（0.2s 淡入，即时反馈） */
+  var toastEl=$('#toast'),toastTimer=null;
+  function toast(msg){
+    $('#toastTxt').textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show')},2000);
+  }
+})();
+</script>
+</body>
+</html>
