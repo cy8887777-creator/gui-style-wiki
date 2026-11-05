@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>评论折叠功能 PRD · 白记</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:16px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#37352F;background:#FFFFFF;padding:45px 0 0 240px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block;flex:none}
+a{color:#2383E2;text-decoration:underline;text-underline-offset:3px}
+.topbar{position:fixed;z-index:30;top:0;left:0;right:0;height:45px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;background:#FFFFFF;border-bottom:1px solid #E9E9E7}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:14px;color:#787774;white-space:nowrap;overflow:hidden}
+.crumb-here{color:#37352F;font-weight:500}
+.btn-text{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:3px;font-size:14px;transition:background-color .12s}
+.btn-text:hover{background:rgba(55,53,47,.06)}
+.sidebar{position:fixed;z-index:20;top:45px;left:0;bottom:0;width:240px;display:flex;flex-direction:column;background:#F7F6F3;padding:10px 8px 12px;overflow-y:auto}
+.ws-name{display:flex;align-items:center;gap:8px;padding:6px 8px;font-size:14px;font-weight:600}
+.page-tree{margin-top:10px;display:grid;gap:1px}
+.pt-item{display:flex;align-items:center;gap:7px;padding:3px 6px;border-radius:3px;font-size:14px;text-align:left;transition:background-color .12s}
+.pt-item:hover{background:rgba(55,53,47,.06)}
+.pt-h{font-weight:600}
+.pt-l2{padding-left:26px}
+.pt-l3{padding-left:44px}
+.pt-active{background:rgba(55,53,47,.08);font-weight:500}
+.tmark{width:8px;height:8px;border:1.5px solid #787774;border-radius:50%;flex:none}
+.pt-active .tmark{background:#37352F;border-color:#37352F}
+.tree-foot{margin-top:auto;padding:10px 6px 0}
+.page-col{max-width:720px;margin:0 auto;padding:44px 24px 120px}
+.page-icon{margin:2px 0 14px}
+.block-h1{font-size:40px;line-height:1.25;font-weight:700;margin:0 0 10px}
+.meta-line{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:#787774}
+.meta-line.sm{font-size:12px}
+.block-h2{font-size:28px;line-height:1.3;font-weight:600;margin:38px 0 12px}
+.block-p{margin:8px 0}
+.hover-reveal{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;border-radius:3px;transition:background-color .12s}
+.hover-reveal:hover{background:#F7F6F3}
+.block-quote{margin:12px 0;padding:2px 0 2px 14px;border-left:3px solid #37352F}
+.q-src{display:block;margin-top:4px;font-size:14px;color:#787774}
+.block-callout{display:flex;gap:12px;align-items:flex-start;background:#FBF3DB;border-radius:6px;padding:14px 16px;margin:12px 0}
+.block-callout p{margin:0}
+.block-todo{margin:10px 0}
+.todo{display:flex;align-items:flex-start;gap:10px;margin:0 -10px;padding:3px 10px;border-radius:3px;transition:background-color .12s}
+.todo:hover{background:#F7F6F3}
+.todo-text{flex:1;min-width:0}
+.todo.is-on .todo-text{color:#787774}
+.todo-box{position:relative;width:16px;height:16px;margin-top:6px;border:1.5px solid rgba(55,53,47,.35);border-radius:3px;background:#FFFFFF;flex:none;cursor:pointer;transition:background-color .12s,border-color .12s}
+.todo-box::after{content:"";position:absolute;left:3px;top:3.5px;width:8px;height:4px;border-left:2px solid #FFFFFF;border-bottom:2px solid #FFFFFF;transform:rotate(-45deg) scale(.4);opacity:0;transition:opacity .12s,transform .12s}
+.todo.is-on .todo-box{background:#2383E2;border-color:#2383E2}
+.todo.is-on .todo-box::after{opacity:1;transform:rotate(-45deg)}
+.block-db{margin:12px 0 4px;border-radius:6px}
+.db-title{padding:0 4px;font-size:16px;font-weight:600}
+.db-tabs{display:flex;align-items:center;gap:2px;margin-top:6px;padding:0 4px;border-bottom:1px solid #E9E9E7}
+.db-tab{padding:4px 8px;margin-bottom:-1px;font-size:14px;color:#787774;border-bottom:2px solid transparent}
+.db-tab.is-on{color:#37352F;font-weight:500;border-bottom-color:#37352F}
+.db-act{margin-left:auto;display:flex}
+.db-head,.db-row{display:grid;grid-template-columns:minmax(0,1fr) 100px 110px;gap:16px;align-items:center;padding:8px 10px}
+.db-head{font-size:14px;color:#787774;border-bottom:1px solid #E9E9E7}
+.db-row{border-bottom:1px solid #E9E9E7;transition:background-color .12s}
+.db-row:hover{background:#F7F6F3}
+.db-file{display:flex;align-items:center;gap:10px;min-width:0}
+.db-mark{width:14px;height:14px;border:1.5px solid rgba(55,53,47,.35);border-radius:3px;flex:none}
+.db-t{font-size:16px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-sub{font-size:12px;line-height:1.6;color:#787774}
+.db-status,.db-foot{font-size:14px;color:#787774}
+.db-owner{display:flex;align-items:center;gap:8px;font-size:14px}
+.avatar{width:20px;height:20px;border-radius:50%;background:rgba(55,53,47,.08);font-size:11px;line-height:1;display:flex;align-items:center;justify-content:center;flex:none}
+.divider{height:1px;background:#E9E9E7;margin:30px 0 18px}
+.btn-primary{display:flex;align-items:center;margin-top:16px;padding:6px 14px;border-radius:3px;background:#2383E2;color:#FFFFFF;font-size:14px;font-weight:500;transition:background-color .12s}
+.btn-primary:hover{background:rgba(35,131,226,.88)}
+.float-layer{position:fixed;z-index:40;top:50px;right:12px;width:240px;padding:6px;background:#FFFFFF;border:1px solid #D3D1CB;border-radius:6px;box-shadow:0 1px 2px rgba(15,15,15,.07),0 12px 28px rgba(15,15,15,.14);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .12s,transform .12s}
+.float-layer.open{opacity:1;visibility:visible;transform:none}
+.fl-label{padding:6px 8px 4px;font-size:12px;color:#787774}
+.fl-item{display:flex;width:100%;padding:6px 8px;border-radius:3px;font-size:14px;text-align:left;transition:background-color .12s}
+.fl-item:hover{background:#F7F6F3}
+.focus-ring:focus-visible,.btn-text:focus-visible,.btn-primary:focus-visible,.todo-box:focus-visible,.pt-item:focus-visible,.db-tab:focus-visible,.fl-item:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(35,131,226,.35)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="breadcrumb" aria-label="所在位置"><span>产品文档库</span><span aria-hidden="true">/</span><span class="crumb-here">评论折叠 PRD</span></nav>
+  <button class="btn-text focus-ring" type="button" id="shareBtn" aria-haspopup="true" aria-controls="shareLayer"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M7 8.75v-6M4.5 4.5 7 2l2.5 2.5" fill="none" stroke="#37352F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 8v3.5h9V8" fill="none" stroke="#37352F" stroke-width="1.5" stroke-linecap="round"/></svg>分享</button>
+</header>
+<aside class="sidebar">
+  <div class="ws-name"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="none" stroke="#37352F" stroke-width="1.5"/><path d="M5.5 12.5 12.5 5.5" stroke="#37352F" stroke-width="1.5" stroke-linecap="round"/></svg>白记</div>
+  <nav class="page-tree" aria-label="页面树">
+    <button class="pt-item pt-h" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4.5 3.5 7 6 4.5 8.5" fill="none" stroke="#787774" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>产品文档库</button>
+    <button class="pt-item pt-l2 pt-active" type="button" aria-current="page"><i class="tmark" aria-hidden="true"></i>评论折叠 PRD</button>
+    <button class="pt-item pt-l3" type="button"><i class="tmark" aria-hidden="true"></i>评审记录</button>
+    <button class="pt-item pt-l2" type="button"><i class="tmark" aria-hidden="true"></i>发布检查清单</button>
+    <button class="pt-item pt-h" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.5 4.5 6 7l2.5-2.5" fill="none" stroke="#787774" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>设计规范</button>
+    <button class="pt-item pt-l2" type="button"><i class="tmark" aria-hidden="true"></i>组件一览</button>
+    <button class="pt-item pt-h" type="button"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.5 4.5 6 7l2.5-2.5" fill="none" stroke="#787774" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>会议纪要</button>
+    <button class="pt-item pt-l2" type="button"><i class="tmark" aria-hidden="true"></i>评审会 10-30</button>
+    <button class="pt-item pt-l2" type="button"><i class="tmark" aria-hidden="true"></i>双周同步 10-23</button>
+    <button class="pt-item pt-l2" type="button"><i class="tmark" aria-hidden="true"></i>评审会 11-07</button>
+  </nav>
+  <div class="tree-foot"><button class="btn-text" type="button"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="#37352F" stroke-width="1.5" stroke-linecap="round"/></svg>新建页面</button></div>
+</aside>
+<main class="page-col">
+<section class="page-head">
+  <div class="page-icon" role="img" aria-label="页面图标：三层同心圆"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#37352F" stroke-width="1.5"/><circle cx="32" cy="32" r="12.5" fill="none" stroke="#787774" stroke-width="1.5"/><circle cx="32" cy="32" r="3.5" fill="#37352F"/></svg></div>
+  <h1 class="block-h1">评论折叠功能 PRD</h1>
+  <p class="meta-line"><span>产品文档库 · 编号 PRD-0417</span><span>由 林晚 创建于 2026-10-21</span><span>最近更新 2026-11-04 18:20</span><span>版本 v0.7 · 状态评审中</span><span>当前第 3 轮评审</span><span>入口：文档页 + 内嵌视图</span></p>
+  <p class="meta-line sm"><span>评审人：沈一舟 / 阿禾 / 周可</span><span>目标版本：Web 3.9（11 月窗口）</span><span>关联数据库 4 篇</span><span>密级：内部公开</span><span>关联 OKR：评论区信息密度优化</span></p>
+</section>
+<section id="overview">
+  <h2 class="block-h2 hover-reveal">一、概述</h2>
+  <p class="block-p hover-reveal">评论区是白记文档协作里讨论密度最高的模块。当一篇文档被共享给跨团队协作者后，热评楼层的「抢楼」「盖楼」与表情刷屏会让真正有信息量的回复迅速沉底：2026-10 数据周报显示，用户定位一条关键评论的平均翻楼次数已从 2.1 次升至 5.4 次，周会上有三位协作负责人提到「找不到产品拍板的那条评论」。评论折叠要解决的，就是首屏评论区里噪声压过信息的问题；这也是评论量指数增长后，排序之外第一个被反复提出的诉求。</p>
+  <p class="block-p hover-reveal">方案是分级收纳：系统按楼层价值分把评论分成默认展开与默认折叠两级，折叠楼层收进一条「展开 N 条」的内联折叠条。折叠不是删除——被折叠的楼层仍参与总数、搜索与引用，任何读者都可以一键展开全部；作者与被 @ 的用户会收到「你的评论已被折叠」的轻提示，并可在折叠条内直接发起申诉。判定逻辑复用既有的评论价值分服务，本期不新增服务端存储结构，权重口径见<a href="#db">折叠阈值计算说明</a>。</p>
+  <p class="block-p hover-reveal">范围上，本期覆盖 Web 端文档页评论区与文档内嵌评论视图两处入口，两处共享同一套折叠条组件与埋点，避免两端数据口径分叉；移动端随下一版本跟进，管理后台的折叠审计页由风控团队另行排期，均不在本期。折叠与排序的边界以<a href="#db">评论区排序与价值分规则</a>为准：排序决定楼层先后，折叠决定楼层是否默认展开，两者叠加后才构成用户实际看到的评论区。</p>
+  <p class="block-p hover-reveal">非目标同样明确：本期不改动评论编辑器与 @ 提及，不引入需要人工运营的「精华评论」位，也不做跨文档的评论聚合。任何触及评论内容本身的改动都会放大合规与风控成本，一律留给后续版本单独评审。另外，折叠态下的楼层计数、搜索命中与引用跳转三处入口需要与客户端逐条对齐，任何一处遗漏都会让「被折叠」被误解为「被删除」，这条风险已单列进评审议题。</p>
+  <p class="block-p hover-reveal">两个术语先对齐：价值分是由点赞、回复数、作者身份、评审标注加权得到的楼层分数，取 0-100 分，计算口径不在本文展开；回捞率是被折叠楼层在 24 小时内被展开查看过的比例，是衡量折叠是否误伤的核心观测项，也是灰度期间最优先盯的数据。</p>
+  <p class="block-p hover-reveal">联动关系也要一次说清：折叠状态变更会以轻量事件写入操作日志，供风控审计与「谁动了我的评论区」排查使用；折叠条被手动展开后 30 分钟内再次进入同一文档，将保留该文档的展开记忆，避免读者反复展开同一批楼层；被 @ 跳转与引用跳转不受折叠影响，始终自动展开目标楼层；折叠条在窄栏的内嵌视图下只保留箭头与计数，缩略文本自动隐藏。</p>
+  <p class="block-p hover-reveal">数据侧只新增三个埋点：折叠条曝光、折叠条展开、折叠申诉提交，其余全部复用评论区现有事件；所有指标按文档篇幅分层统计，避免长文档天然高展开率污染大盘数据。</p>
+  <p class="block-p hover-reveal">折叠条本身保持最轻的形态：一行高度，左侧是展开箭头，中间为首个被折叠楼层的作者与缩略文本，右侧是「展开 N 条」的计数；点击箭头或整条区域均可展开，展开后逐层还原为普通楼层，收起时回到折叠条并保留原有滚动位置。展开与收起只做 120ms 级的透明度过渡，不引入位移动画，避免长列表抖动。</p>
+  <p class="block-p hover-reveal">可达性上，折叠条是可聚焦的按钮语义，键盘回车与空格均可展开；展开状态会同步到读屏播报「已展开 N 条评论」，状态变化不依赖颜色或动效传达，色弱与键盘用户获得的信息完全一致；长按折叠条可复制楼层锚点，便于会议中口头引用。</p>
+  <p class="block-p hover-reveal">后续版本已进入候选池的方向包括：移动端同步折叠交互、折叠原因标注（低价值 / 重复 / 偏题）、管理端的批量折叠审计工具，以及跨文档的评论聚合阅读。它们共享本期沉淀的价值分与折叠条组件，排期待 Q1 规划统一评审，本文不预设任何结论；候选池的准入门槛是复用本期组件且不改动服务端存储结构。</p>
+  <p class="block-p hover-reveal">本期以三个可观测指标验收：</p>
+  <p class="block-p hover-reveal">· 关键评论首屏可见率 ≥ 92%（当前基线 61%），按周统计、按文档篇幅分层看，大文档单独设基线；</p>
+  <p class="block-p hover-reveal">· 「展开全部」点击率不超过 18%，持续高于该阈值说明折叠形同虚设，需要回炉阈值；</p>
+  <p class="block-p hover-reveal">· 折叠申诉处理时长中位数 ≤ 4 小时，申诉结论每周复盘一次，误伤案例匿名摘录进周报。</p>
+  <p class="block-p hover-reveal">三项指标的统计口径与数据看板链接将在灰度启动日同步到评审群，任何口径调整都必须回到本文档留痕，避免评审群与文档两套说法。</p>
+  <blockquote class="block-quote">「我在找产品拍板的那条评论时，翻了五层楼才看到，中间全是『+1』和表情包。现在评审一篇文档，我得先花十分钟找上下文。折叠要是能把它们压下去，跨团队评审至少能省一半时间。」<span class="q-src">—— 内测用户访谈 · 设计协作群 阿禾，2026-10-28</span></blockquote>
+</section>
+<aside class="block-callout" role="note">
+  <svg viewBox="0 0 16 16" width="16" height="16" style="margin-top:5px" aria-hidden="true"><path d="M8 2.75 14.25 13.25H1.75z" fill="none" stroke="#37352F" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  <p><strong>风险提示：</strong>折叠策略可能短期拉低评论区总互动时长（预估 -8% 至 -12%）；若灰度首周「展开全部」点击率超过 25%，或折叠申诉量达到上线前一周的两倍，视为阈值过紧，按回滚预案退回 0% 流量并重新校准权重，发布前数据看板须挂好「展开率 / 回捞率 / 申诉量」三张观测卡，并自上线起每周输出一页折叠质量周报，把误伤案例匿名摘录给全组复盘，让阈值校准始终有事实可依。</p>
+</aside>
+<section id="todos">
+  <h2 class="block-h2 hover-reveal">二、任务清单</h2>
+  <p class="block-p hover-reveal">以下 4 项为本期上线前必须关闭的任务，勾选状态随评审进度更新，负责人与截止日期如有调整以本页为准：</p>
+  <div class="block-todo">
+    <div class="todo is-on">
+      <div class="todo-box focus-ring" role="checkbox" aria-checked="true" tabindex="0" aria-label="任务：确定折叠阈值口径，已完成"></div>
+      <p class="todo-text">确定折叠阈值口径：低价值楼层判定从单一点赞数改为加权分，权重暂定价值分 70%、评审标注 20%、作者是否回复 10%，阈值线 40 分。权重表已在 10-30 评审会通过，待沈一舟把终版写入<a href="#db">折叠阈值计算说明</a>后，此项方可正式关闭；如后续引入作者自评权重，需重新走一轮评审，不在本期范围内。<span class="q-src">负责人 林晚 · 截止 11-05 · 已完成并归档</span></p>
+    </div>
+    <div class="todo">
+      <div class="todo-box focus-ring" role="checkbox" aria-checked="false" tabindex="0" aria-label="任务：输出折叠条视觉规范"></div>
+      <p class="todo-text">输出折叠条视觉规范：折叠条高度 36px、缩略文本取楼层前 48 字符、右侧计数使用「展开 N 条」句式，展开后的楼层间距与现有评论区保持一致。周可出稿，11-07 评审会定稿后同步进组件库，并回填一版折叠条展开与收起两态的截图对照。缩略文本避免在句中截断，优先在标点处收尾，保证折叠条读起来是完整的半句话。<span class="q-src">负责人 周可 · 截止 11-07 · 依赖组件库 3.8 分支</span></p>
+    </div>
+    <div class="todo">
+      <div class="todo-box focus-ring" role="checkbox" aria-checked="false" tabindex="0" aria-label="任务：确认锚点跳转策略"></div>
+      <p class="todo-text">与客户端确认锚点跳转策略：从引用块、通知中心或搜索结果跳入被折叠楼层时，自动展开目标楼层并高亮 2 秒，其余楼层保持折叠状态不变。需要客户端评估长楼层下的滚动定位精度，结论回填至本节附注后再冻结交互稿；若定位误差超过一个楼层高度，则退化为跳转后展开整个折叠组。<span class="q-src">负责人 阿禾 · 截止 11-08 · 客户端 江铭会签</span></p>
+    </div>
+    <div class="todo">
+      <div class="todo-box focus-ring" role="checkbox" aria-checked="false" tabindex="0" aria-label="任务：制定灰度放量计划"></div>
+      <p class="todo-text">制定灰度放量计划：先对 5% 文档流量开启折叠并观察 7 天，展开率、回捞率、申诉量三项达标后分两批放量至 50%、100%；任一指标恶化即暂停放量并按预案回滚，放量节奏与风控团队共用一张排期表，避免双口径；灰度期间每日 10 点在评审群同步前一日的三张观测卡数据，连续两天恶化即触发暂停。<span class="q-src">负责人 林晚 · 截止 11-12 · 风控 周可会签 · 灰度面板 GRAY-22</span></p>
+    </div>
+  </div>
+</section>
+<section id="db">
+  <h2 class="block-h2 hover-reveal">三、文档数据库</h2>
+  <p class="block-p hover-reveal">以下 4 篇文档与本页共同构成本期的评审材料：阈值口径由阈值说明承接，排序边界由价值分规则承接，上线风险由回滚预案承接，均可在产品文档库检索到最新版本；数据库视图默认按最近编辑排序，状态列的口径以各文档页头为准。</p>
+  <div class="block-db">
+    <div class="db-title">关联文档</div>
+    <div class="db-tabs">
+      <button class="db-tab is-on" type="button" aria-pressed="true">表格</button>
+      <button class="db-tab" type="button">看板</button>
+      <button class="db-tab" type="button">时间线</button>
+      <span class="db-act"><button class="btn-text" type="button">筛选</button><button class="btn-text" type="button">排序</button></span>
+    </div>
+    <div class="db-head"><span>名称</span><span>状态</span><span>负责人</span></div>
+    <div class="db-row">
+      <div class="db-file"><i class="db-mark" aria-hidden="true"></i><div><div class="db-t">评论折叠 PRD（本页）</div><div class="db-sub">v0.7 · 12 条评论 · 最近编辑 11-04 18:20 · 距下次评审会 3 天</div></div></div>
+      <span class="db-status">评审中</span>
+      <span class="db-owner"><i class="avatar" aria-hidden="true">林</i>林晚</span>
+    </div>
+    <div class="db-row">
+      <div class="db-file"><i class="db-mark" aria-hidden="true"></i><div><div class="db-t">折叠阈值计算说明</div><div class="db-sub">权重表 v1.2 · 5 条评论 · 已随任务一归档 · 含两组离线验证数据</div></div></div>
+      <span class="db-status">已定稿</span>
+      <span class="db-owner"><i class="avatar" aria-hidden="true">沈</i>沈一舟</span>
+    </div>
+    <div class="db-row">
+      <div class="db-file"><i class="db-mark" aria-hidden="true"></i><div><div class="db-t">评论区排序与价值分规则</div><div class="db-sub">价值分口径来源 · 8 条评论 · 与本页边界对齐 · 定稿于 10-24</div></div></div>
+      <span class="db-status">已定稿</span>
+      <span class="db-owner"><i class="avatar" aria-hidden="true">禾</i>阿禾</span>
+    </div>
+    <div class="db-row">
+      <div class="db-file"><i class="db-mark" aria-hidden="true"></i><div><div class="db-t">灰度放量与回滚预案</div><div class="db-sub">含三张观测卡定义 · 待风控会签 · 预计 11-10 提交终版</div></div></div>
+      <span class="db-status">草稿</span>
+      <span class="db-owner"><i class="avatar" aria-hidden="true">林</i>林晚</span>
+    </div>
+    <div class="db-foot">共 4 篇 · 与数据库「产品文档库」实时同步 · 由 林晚 维护 · 当前视图：全部文档（表格） · 上次同步 11-04 18:20</div>
+  </div>
+</section>
+<div class="divider" role="separator"></div>
+<p class="block-p hover-reveal">本文档的更新一律走产品文档库的版本机制，请勿线下转发脱离上下文的截图；对阈值的质疑请在评论区 @林晚，评审会前 24 小时截止收集；文内示例数据均来自内测环境，不含真实用户内容。</p>
+<section class="page-foot">
+  <p class="meta-line sm"><span>全文约 1,286 字</span><span>12 条评论</span><span>文档编号 PRD-0417</span><span>最近更新 2026-11-04 18:20</span><span>由 林晚 最后编辑</span><span>阅读约 12 分钟</span><span>协作 3 人</span></p>
+  <p class="meta-line sm"><span>上一版本 v0.6 · 2026-10-28</span><span>变更记录：新增风险提示与灰度计划</span><span>基于模板 PRD-Standard v3</span><span>评审结论：待 11-07 评审会更新</span><span>下次评审：11-07 14:00 · 3 号会议室</span></p>
+  <button class="btn-primary focus-ring" type="button" id="publishBtn">发布更新</button>
+</section>
+<div class="float-layer" id="shareLayer" role="dialog" aria-label="分享此页面" aria-hidden="true">
+  <div class="fl-label">分享「评论折叠功能 PRD」</div>
+  <button class="fl-item focus-ring" type="button" data-act="copy">复制页面链接</button>
+  <button class="fl-item focus-ring" type="button" data-act="invite">邀请协作者</button>
+  <button class="fl-item focus-ring" type="button" data-act="readonly">生成只读链接</button>
+  <button class="fl-item focus-ring" type="button" data-act="pdf">导出为 PDF</button>
+</div>
+<script>
+(function(){"use strict";
+var d=document;
+d.querySelectorAll(".todo-box").forEach(function(b){
+  function flip(){var r=b.closest(".todo"),on=!r.classList.contains("is-on");r.classList.toggle("is-on",on);b.setAttribute("aria-checked",on?"true":"false");}
+  b.addEventListener("click",flip);
+  b.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();flip();}});
+});
+var btn=d.getElementById("shareBtn"),layer=d.getElementById("shareLayer");
+function shut(){layer.classList.remove("open");layer.setAttribute("aria-hidden","true");}
+btn.addEventListener("click",function(e){e.stopPropagation();var on=layer.classList.toggle("open");layer.setAttribute("aria-hidden",on?"false":"true");});
+layer.addEventListener("click",function(e){e.stopPropagation();
+  var it=e.target.closest(".fl-item");if(!it)return;
+  if(it.dataset.act==="copy"){it.textContent="已复制链接 · 粘贴给协作者即可";setTimeout(function(){it.textContent="复制页面链接";},1400);}
+  shut();
+});
+d.addEventListener("click",function(e){if(!layer.contains(e.target))shut();});
+d.addEventListener("keydown",function(e){if(e.key==="Escape")shut();});
+})();
+</script>
+</main>
+</body>
+</html>

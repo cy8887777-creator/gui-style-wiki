@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  格子便当 BentoKit · Bento Grid 产品功能总览（web / 1440 桌面）
+  骨架：6 列 × 7 行 CSS Grid，格距 12px，等距对齐网格线，无瀑布流
+  色板：#F5F5F3 页底 / #FFFFFF 格白 / #EFEFEC 浅灰格 / #1D1D1F 深格·主字
+        #0A84FF 唯一强调蓝（仅效率数据格）/ #6E6E73 次字 / #3A3A3C 深格渐变端点
+  动效：hover scale 1.02 + 柔影加深 · 入场逐格淡入上浮 stagger 40ms · reduced-motion 降级
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="格子便当 BentoKit 产品功能总览：一张 Bento 拼格信息地图，装下功能模块、效率数据与集成生态。">
+<meta name="keywords" content="格子便当,BentoKit,效率工具,自动化,多维表格,团队协作,集成生态">
+<meta name="theme-color" content="#F5F5F3">
+<meta name="color-scheme" content="light">
+<title>格子便当 BentoKit · 一张格子，装下你的全部工作</title>
+<style>
+/* ============================================================
+   格子便当 BentoKit — Bento Grid 风格示例样式表
+   ------------------------------------------------------------
+   纪律：一格一事 · 低饱和 · 圆角 14-20px · 柔影大模糊低强度
+         深色格全页仅 2 处 · 蓝 #0A84FF 仅唯一强调格
+         图形随格子圆角裁切不越格 · 图标线性圆角一套贯穿
+   ============================================================ */
+
+/* ---------- 设计令牌 ---------- */
+:root {
+  /* 页底 · 浅暖灰 */
+  --bg: #F5F5F3;
+  /* 格子白 */
+  --cell: #FFFFFF;
+  /* 浅灰格（数据组 / 功能灰格） */
+  --tint: #EFEFEC;
+  /* 主字 / 深格底 */
+  --ink: #1D1D1F;
+  /* 次字 */
+  --sub: #6E6E73;
+  /* 深格渐变端点 / 线性图标深色 */
+  --deep: #3A3A3C;
+  /* 唯一强调蓝（仅效率数据格使用） */
+  --accent: #0A84FF;
+  /* 柔影：低强度 · 大模糊 */
+  --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 10px 30px rgba(0, 0, 0, .06);
+  /* 悬停柔影：加深不加重 */
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, .06), 0 18px 44px rgba(0, 0, 0, .10);
+  /* 统一缓动 */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ---------- 基底 ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(0, 0, 0, .10);
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- 页面画布 ---------- */
+.bento-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 32px 40px;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ---------- 骨架网格：6 列 · 格距 12px · 区域命名对齐网格线 ---------- */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 64px 150px 124px 146px 216px 116px 54px;
+  grid-template-areas:
+    "nav  nav  nav  nav  nav    nav"
+    "hero hero hero hero accent accent"
+    "hero hero hero hero strip  strip"
+    "hero hero hero hero stat   stat"
+    "f1   f1   f2   f2   f3     f3"
+    "eco  eco  eco  eco  eco    cta"
+    "foot foot foot foot foot   foot";
+  gap: 12px;
+  max-width: 1376px;
+  margin: 0 auto;
+}
+
+/* ---------- 格子基座：白底 · 圆角 16 · 柔影 ---------- */
+.bento-cell {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--cell);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 24px 28px;
+  transition:
+    transform .3s var(--ease),
+    box-shadow .3s var(--ease),
+    opacity .45s var(--ease);
+}
+
+/* 悬停：scale 1.02 + 柔影加深（全站唯一 hover 动效） */
+.bento-cell:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-lift);
+  z-index: 3;
+}
+
+/* ---------- 通用字件：短句 · 左对齐 ---------- */
+.bento-title {
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: .2px;
+}
+
+.bento-desc {
+  font-size: 14px;
+  color: var(--sub);
+  line-height: 1.7;
+}
+
+.bento-num {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .5px;
+}
+
+/* ---------- 线性圆角图标：一套贯穿 · 零 emoji · 零外链 ---------- */
+.bento-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--tint);
+  color: var(--ink);
+}
+
+.bento-icon svg,
+.tile svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- 导航长条（col1-6 / r1 · 白底） ---------- */
+.bento-nav {
+  grid-area: nav;
+  flex-direction: row;
+  align-items: center;
+  gap: 22px;
+  padding: 0 22px 0 26px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brand svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--sub);
+  margin-left: 2px;
+}
+
+.links {
+  display: flex;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.links a {
+  font-size: 14px;
+  color: var(--sub);
+  padding: 8px 13px;
+  border-radius: 11px;
+  transition: color .2s ease, background .2s ease;
+}
+
+.links a:hover {
+  color: var(--ink);
+  background: rgba(0, 0, 0, .045);
+}
+
+.links a.on {
+  color: var(--ink);
+  background: rgba(0, 0, 0, .05);
+  font-weight: 600;
+}
+
+.cta-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 12px;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+
+.cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .16);
+}
+
+/* ---------- 深色格（全页仅主视觉与 CTA 两处） ---------- */
+.is-dark {
+  background: linear-gradient(155deg, #3A3A3C 0%, #1D1D1F 58%);
+  color: #FFFFFF;
+}
+
+.is-dark::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .35), rgba(255, 255, 255, 0));
+}
+
+/* ---------- 主视觉大格（col1-4 / r2-4 · 深底锚点） ---------- */
+.bento-hero {
+  grid-area: hero;
+  padding: 38px 44px 0;
+}
+
+.bento-hero .tag {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+
+.bento-hero .bento-title {
+  margin-top: 16px;
+  font-size: 36px;
+  max-width: 560px;
+}
+
+.bento-hero .bento-desc {
+  margin-top: 10px;
+  max-width: 470px;
+  color: rgba(255, 255, 255, .66);
+}
+
+/* CSS 渐变模拟产品面板：随格子圆角裁切，不越格 */
+.hero-panel {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 0;
+  top: 54%;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 14px 16px 0;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .03));
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-bottom: 0;
+}
+
+.pt {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 14px 0;
+  border-radius: 12px 12px 0 0;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-bottom: 0;
+}
+
+.pt-cap {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, .55);
+}
+
+/* 面板之一：今日任务 · 渐变柱组 */
+.pt-a .bars {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 58%;
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.pt-a .bars i {
+  flex: 1;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .88), rgba(255, 255, 255, .28));
+}
+
+.pt-a .bars i:nth-child(1) { height: 36%; }
+.pt-a .bars i:nth-child(2) { height: 52%; }
+.pt-a .bars i:nth-child(3) { height: 44%; }
+.pt-a .bars i:nth-child(4) { height: 66%; }
+.pt-a .bars i:nth-child(5) { height: 58%; }
+.pt-a .bars i:nth-child(6) { height: 84%; }
+.pt-a .bars i:nth-child(7) { height: 70%; }
+
+/* 面板之二：本周聚焦 · 双层渐变山丘 */
+.pt-b .wave {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -2px;
+  height: 76%;
+  background:
+    radial-gradient(90% 120% at 18% 100%, rgba(255, 255, 255, .80) 0 26%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(120% 150% at 86% 100%, rgba(255, 255, 255, .34) 0 30%, rgba(255, 255, 255, 0) 66%);
+}
+
+/* 面板之三：自动化流水线 · 渐变进度行 */
+.pt-c .rows {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+}
+
+.pt-c .rows i {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  height: 7px;
+  margin-top: 10px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .14);
+}
+
+.pt-c .rows i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .42));
+}
+
+.pt-c .rows i:nth-child(1)::after { width: 72%; }
+.pt-c .rows i:nth-child(2)::after { width: 46%; }
+.pt-c .rows i:nth-child(3)::after { width: 88%; }
+
+/* 面板之四：最近文档 · 渐变文件行 */
+.pt-d .files {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.file .dot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .25));
+}
+
+.file .fn {
+  flex: 1;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file .fs {
+  font-size: 12px;
+  color: rgba(255, 255, 255, .40);
+}
+
+/* ---------- 唯一强调蓝（仅此一格使用 #0A84FF） ---------- */
+.is-accent {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, .10) 100%),
+    var(--accent);
+  color: #FFFFFF;
+}
+
+/* ---------- 彩色数据格（col5-6 / r2） ---------- */
+.bento-accent {
+  grid-area: accent;
+  justify-content: center;
+  padding: 20px 30px;
+}
+
+.bento-accent .cap {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, .78);
+}
+
+.bento-accent .bento-num {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 20px;
+  line-height: 1.05;
+}
+
+.bento-accent .bento-num b {
+  font-size: 48px;
+}
+
+.bento-accent .note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .72);
+}
+
+/* ---------- 功能速览长条（col5-6 / r3 · 白底） ---------- */
+.bento-strip {
+  grid-area: strip;
+  padding: 18px 24px 16px;
+}
+
+.bento-strip .bento-title {
+  font-size: 16px;
+}
+
+.bento-strip .bento-desc {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.bento-strip .icons {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bento-strip .ic {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bento-strip .bento-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.bento-strip .lab {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+/* ---------- 浅灰格修饰 ---------- */
+.is-tint {
+  background: var(--tint);
+}
+
+/* ---------- 数据小方格组（col5-6 / r4 · 浅灰底） ---------- */
+.bento-stat {
+  grid-area: stat;
+  padding: 20px 22px 18px;
+}
+
+.bento-stat .minis {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.mini {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: 12px 12px 10px;
+  border-radius: 12px;
+  background: var(--cell);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+}
+
+.mini .n {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini span {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.bento-stat .src {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--sub);
+  opacity: .78;
+}
+
+/* ---------- 功能模块三格（r5 · 灰 / 白 / 灰） ---------- */
+.bento-features {
+  display: contents;
+}
+
+.bento-feature {
+  grid-row: 5 / 6;
+  padding: 24px 26px 22px;
+}
+
+.bento-feature:nth-of-type(1) {
+  grid-area: f1;
+  background: var(--tint);
+}
+
+.bento-feature:nth-of-type(2) {
+  grid-area: f2;
+}
+
+.bento-feature:nth-of-type(3) {
+  grid-area: f3;
+  background: var(--tint);
+}
+
+.bento-feature .bento-icon {
+  background: var(--cell);
+}
+
+.bento-feature:nth-of-type(2) .bento-icon {
+  background: var(--tint);
+}
+
+.bento-feature .bento-title {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.bento-feature .bento-desc {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* 微渐变示意：纯 CSS 图形，随格子圆角裁切 */
+.f-art {
+  position: relative;
+  overflow: hidden;
+  margin-top: auto;
+  height: 60px;
+  border-radius: 12px;
+}
+
+.bento-feature:nth-of-type(1) .f-art,
+.bento-feature:nth-of-type(3) .f-art {
+  background: linear-gradient(135deg, #FFFFFF, #EFEFEC);
+}
+
+.bento-feature:nth-of-type(2) .f-art {
+  background: linear-gradient(135deg, #F5F5F3, #EFEFEC);
+}
+
+.f-art i {
+  position: absolute;
+}
+
+/* 示意之一：流水线 · 三条任务轨道 + 一枚旋钮 */
+.f-flow i {
+  border-radius: 7px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .12), rgba(0, 0, 0, .04));
+}
+
+.f-flow i:nth-child(1) { left: 16px; top: 10px; width: 44%; height: 9px; }
+.f-flow i:nth-child(2) { left: 16px; top: 25px; width: 30%; height: 9px; }
+.f-flow i:nth-child(3) { left: 16px; top: 40px; width: 52%; height: 9px; }
+
+.f-flow i:nth-child(4) {
+  right: 16px;
+  top: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #FFFFFF, rgba(0, 0, 0, .12));
+}
+
+/* 示意之二：多维表格 · 迷你视图矩阵 */
+.f-grid i {
+  border-radius: 8px;
+  background: rgba(0, 0, 0, .08);
+}
+
+.f-grid i:nth-child(1) { left: 14px; top: 11px; width: 36%; height: 17px; background: linear-gradient(90deg, rgba(0, 0, 0, .13), rgba(0, 0, 0, .05)); }
+.f-grid i:nth-child(2) { left: 14px; top: 33px; width: 36%; height: 17px; }
+.f-grid i:nth-child(3) { left: calc(14px + 36% + 8px); top: 11px; width: 20%; height: 39px; }
+.f-grid i:nth-child(4) { right: 14px; top: 11px; bottom: 10px; width: 24%; background: linear-gradient(180deg, rgba(0, 0, 0, .11), rgba(0, 0, 0, .03)); }
+
+/* 示意之三：团队空间 · 三枚头像叠影 + 一枚便签 */
+.f-space i {
+  top: 9px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .05);
+  background: radial-gradient(circle at 32% 28%, #FFFFFF, rgba(0, 0, 0, .13));
+}
+
+.f-space i:nth-child(1) { left: 16px; }
+.f-space i:nth-child(2) { left: 50px; }
+.f-space i:nth-child(3) { left: 84px; }
+
+.f-space i:nth-child(4) {
+  right: 16px;
+  top: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, .15), rgba(0, 0, 0, .05));
+}
+
+/* ---------- 集成生态（col1-5 / r6 · 白底长条） ---------- */
+.bento-integrations {
+  grid-area: eco;
+  flex-direction: row;
+  align-items: center;
+  gap: 28px;
+  padding: 0 24px 0 28px;
+}
+
+.bento-integrations .txt {
+  max-width: 300px;
+}
+
+.bento-integrations .bento-title {
+  font-size: 16px;
+}
+
+.bento-integrations .bento-desc {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.tiles {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--tint);
+  color: var(--deep);
+  transition: transform .25s var(--ease), background .25s ease;
+}
+
+.tile svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  background: rgba(0, 0, 0, .07);
+}
+
+.more {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  border: 1.5px dashed rgba(0, 0, 0, .18);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+}
+
+/* ---------- 深底小方 CTA（col6 / r6 · 全页第 2 处深色） ---------- */
+.bento-cta {
+  grid-area: cta;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 24px;
+}
+
+.bento-cta .k {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, .62);
+}
+
+.bento-cta .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.bento-cta .go::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .25s var(--ease);
+}
+
+.bento-cta:hover .go::after {
+  transform: rotate(45deg) translate(2px, -2px);
+}
+
+/* ---------- 页脚长条（col1-6 / r7 · 浅灰极简） ---------- */
+.bento-footer {
+  grid-area: foot;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+  border-radius: 14px;
+  box-shadow: none;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.bento-footer:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- 入场：逐格淡入上浮，stagger 40ms（JS 驱动） ---------- */
+.js .bento-cell:not(.in) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* ---------- 降级与偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .bento-cell:not(.in) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .bento-cell:hover {
+    transform: none;
+    box-shadow: var(--shadow);
+  }
+}
+
+/* ---------- 打印：静态导出 ---------- */
+@media print {
+  .bento-page {
+    padding: 0;
+  }
+  .bento-cell {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+
+/* ---------- 响应式：≤1366 收紧主视觉 ---------- */
+@media (max-width: 1366px) {
+  .bento-hero {
+    padding: 34px 38px 0;
+  }
+  .bento-hero .bento-title {
+    font-size: 32px;
+  }
+  .hero-panel {
+    left: 34px;
+    right: 34px;
+  }
+}
+
+/* ---------- 响应式：≤1120 两列重排 ---------- */
+@media (max-width: 1120px) {
+  .bento-page {
+    padding: 20px 16px 28px;
+  }
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    grid-template-areas:
+      "nav    nav"
+      "hero   hero"
+      "accent accent"
+      "strip  strip"
+      "stat   stat"
+      "f1     f1"
+      "f2     f2"
+      "f3     f3"
+      "eco    eco"
+      "cta    cta"
+      "foot   foot";
+  }
+  .bento-hero {
+    min-height: 400px;
+  }
+  .bento-accent,
+  .bento-strip {
+    min-height: 128px;
+  }
+  .bento-stat {
+    min-height: 156px;
+  }
+  .bento-feature {
+    min-height: 188px;
+  }
+  .bento-integrations {
+    min-height: 112px;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 22px;
+  }
+  .bento-integrations .tiles {
+    margin-left: 0;
+  }
+  .bento-cta {
+    min-height: 96px;
+  }
+  .bento-footer {
+    min-height: 46px;
+    padding: 10px 20px;
+  }
+}
+
+/* ---------- 响应式：≤640 单列 ---------- */
+@media (max-width: 640px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "nav" "hero" "accent" "strip" "stat"
+      "f1" "f2" "f3" "eco" "cta" "foot";
+  }
+  .links {
+    display: none;
+  }
+  .bento-hero {
+    padding: 28px 26px 0;
+  }
+  .bento-hero .bento-title {
+    font-size: 28px;
+  }
+  .hero-panel {
+    left: 20px;
+    right: 20px;
+  }
+  .bento-accent .bento-num b {
+    font-size: 40px;
+  }
+  .tiles {
+    flex-wrap: wrap;
+  }
+}
+</style>
+</head>
+<body>
+<div class="bento-page" id="top">
+  <main class="bento-grid" aria-label="格子便当 BentoKit 功能总览拼格">
+    <!-- ▸ 模块一：导航长条 · col1-6 / r1 · 白底 · logo + 链接 + CTA，一格一事 -->
+    <header class="bento-cell bento-nav">
+      <a class="brand" href="#top" aria-label="格子便当 BentoKit 首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8.4" height="8.4" rx="2.6"/><rect x="13.6" y="3" width="7.4" height="5.2" rx="2.2"/><rect x="3" y="13.4" width="8.4" height="7.6" rx="2.6"/><rect x="13.6" y="10.2" width="7.4" height="10.8" rx="2.2"/></svg>
+        <span>格子便当<em>BentoKit</em></span>
+      </a>
+      <nav class="links" aria-label="主导航">
+        <a class="on" href="#features">功能</a>
+        <a href="#data">效率数据</a>
+        <a href="#eco">集成</a>
+        <a href="#start">模板中心</a>
+      </nav>
+      <a class="cta-btn" href="#start">免费开始</a>
+    </header>
+    <!-- ▸ 模块二：主视觉大格 · col1-4 / r2-4 · 深底锚点（全页第 1 处深色） -->
+    <section class="bento-cell bento-hero is-dark" id="start">
+      <span class="tag">BENTOKIT 3.0 · 全新发布</span>
+      <h1 class="bento-title">一张格子，装下你的全部工作</h1>
+      <p class="bento-desc">任务、数据、文档与自动化各就各位——像便当一样分格装好，清爽、齐全、随手可取。</p>
+      <!-- CSS 渐变模拟产品面板：随格子圆角裁切，不越格 -->
+      <div class="hero-panel" aria-hidden="true">
+        <div class="pt pt-a">
+          <span class="pt-cap">今日任务</span>
+          <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="pt pt-b">
+          <span class="pt-cap">本周聚焦</span>
+          <div class="wave"></div>
+        </div>
+        <div class="pt pt-c">
+          <span class="pt-cap">自动化流水线</span>
+          <div class="rows"><i></i><i></i><i></i></div>
+        </div>
+        <div class="pt pt-d">
+          <span class="pt-cap">最近文档</span>
+          <div class="files">
+            <span class="file"><i class="dot"></i><span class="fn">季度复盘</span><span class="fs">2.4 MB</span></span>
+            <span class="file"><i class="dot"></i><span class="fn">路线图 3.0</span><span class="fs">1.1 MB</span></span>
+            <span class="file"><i class="dot"></i><span class="fn">周会纪要</span><span class="fs">356 KB</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ▸ 模块三：彩色数据格 · col5-6 / r2 · 全站唯一强调蓝 #0A84FF -->
+    <section class="bento-cell bento-accent is-accent" id="data">
+      <span class="cap">团队平均任务周转</span>
+      <div class="bento-num">效率<b>+38%</b></div>
+      <p class="note">2,400 个团队 · 90 天实测中位数</p>
+    </section>
+    <!-- ▸ 模块四：功能速览长条 · col5-6 / r3 · 白底 · 一句说明 + 3 枚线性圆角图标 -->
+    <section class="bento-cell bento-strip">
+      <h2 class="bento-title">三步，拼好你的工作流</h2>
+      <p class="bento-desc">拖入积木、连线即通，日程与提醒自动同步。</p>
+      <div class="icons">
+        <span class="ic">
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 6 13h4.6L10 21l7.5-10h-4.6z"/></svg></span>
+          <span class="lab">触发</span>
+        </span>
+        <span class="ic">
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.9v6.2l5-3.1z"/></svg></span>
+          <span class="lab">执行</span>
+        </span>
+        <span class="ic">
+          <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 11.2a7.4 7.4 0 0 1 12.6-4.1"/><path d="M17.6 3.6v3.6H14"/><path d="M19.2 12.8a7.4 7.4 0 0 1-12.6 4.1"/><path d="M6.4 20.4v-3.6H10"/></svg></span>
+          <span class="lab">同步</span>
+        </span>
+      </div>
+    </section>
+    <!-- ▸ 模块五：数据小方格组 · col5-6 / r4 · 浅灰底 · 数字 + 标签，一格一事 -->
+    <section class="bento-cell bento-stat is-tint">
+      <div class="minis">
+        <div class="mini"><b class="n">12万+</b><span>活跃团队</span></div>
+        <div class="mini"><b class="n">60+</b><span>官方模板</span></div>
+        <div class="mini"><b class="n">99.9%</b><span>服务可用</span></div>
+      </div>
+      <p class="src">数据截至 2026·06 · BentoKit 官方统计</p>
+    </section>
+    <!-- ▸ 模块六：功能模块三格 · r5 · 灰/白/灰 · 图标 + 短句 + 微渐变示意 -->
+    <div class="bento-features" id="features">
+      <section class="bento-cell bento-feature">
+        <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h7.6"/><path d="M4.5 12h10.2"/><path d="M4.5 17h5.2"/><circle cx="16.4" cy="7" r="2.3"/><circle cx="18.8" cy="12" r="2.3"/><circle cx="13.6" cy="17" r="2.3"/></svg></span>
+        <h3 class="bento-title">自动化引擎</h3>
+        <p class="bento-desc">把重复动作串成流水线，日常事务在后台自动跑完。</p>
+        <div class="f-art f-flow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </section>
+      <section class="bento-cell bento-feature">
+        <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="4.6" width="16.8" height="14.8" rx="3"/><path d="M3.6 9.8h16.8"/><path d="M9.8 9.8v9.6"/><path d="M15.2 9.8v9.6"/></svg></span>
+        <h3 class="bento-title">多维表格</h3>
+        <p class="bento-desc">看板、日历、甘特图即插即用，一键切换视图。</p>
+        <div class="f-art f-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </section>
+      <section class="bento-cell bento-feature">
+        <span class="bento-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="8.6" r="3.1"/><path d="M3.8 19.2c.7-3.3 2.9-5 5.4-5s4.7 1.7 5.4 5"/><circle cx="16.9" cy="9.5" r="2.4"/><path d="M16.4 14.3c2.2.2 3.6 1.8 4.1 4.4"/></svg></span>
+        <h3 class="bento-title">团队空间</h3>
+        <p class="bento-desc">评论、@ 提醒与版本历史同处一格，互不打架。</p>
+        <div class="f-art f-space" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </section>
+    </div>
+    <!-- ▸ 模块七：集成生态 · col1-5 / r6 · 白底长条 + col6 深底小方 CTA（全页第 2 处深色） -->
+    <section class="bento-cell bento-integrations" id="eco">
+      <div class="txt">
+        <h2 class="bento-title">集成生态</h2>
+        <p class="bento-desc">已接入 60+ 常用工具，账号一次授权，数据双向流动。</p>
+      </div>
+      <div class="tiles">
+        <span class="tile" title="日历"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M7.5 13.5h.01M12 13.5h.01M16.5 13.5h.01"/><path d="M7.5 16.8h.01M12 16.8h.01"/></svg></span>
+        <span class="tile" title="邮件"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.8 7.8 7.2 5.2 7.2-5.2"/></svg></span>
+        <span class="tile" title="讨论"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7C4 5.3 5.3 4 7 4h10c1.7 0 3 1.3 3 3v6c0 1.7-1.3 3-3 3h-6.6L6 20v-4.2C4.8 15.3 4 14.3 4 13z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></span>
+        <span class="tile" title="文档"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H6A1.5 1.5 0 0 0 4.5 5v14a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V9z"/><path d="M14 3.5V9h5.5"/><path d="M8 13h8"/><path d="M8 16.5h5.5"/></svg></span>
+        <span class="tile" title="代码"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8.2-3.8 3.8L9 15.8"/><path d="m15 8.2 3.8 3.8L15 15.8"/></svg></span>
+        <span class="tile" title="云盘"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 18.5h-11a3.5 3.5 0 0 1-.4-6.98 5.5 5.5 0 0 1 10.8-1.1 4.05 4.05 0 0 1 .6 8.08z"/></svg></span>
+        <span class="more">+54</span>
+      </div>
+    </section>
+    <a class="bento-cell bento-cta is-dark" href="#start">
+      <span class="k">免费试用 14 天</span>
+      <span class="go">开始拼装</span>
+    </a>
+    <!-- ▸ 页脚长条 · col1-6 / r7 · 浅灰底极简版权行 -->
+    <footer class="bento-cell bento-footer">
+      <span>© 2026 格子便当 BentoKit · 把工作装进格子里</span>
+      <span>隐私 · 条款 · 帮助中心</span>
+    </footer>
+  </main>
+</div>
+<script>
+/* 格子便当 BentoKit · 交互脚本
+   1) 入场：逐格淡入上浮，stagger 40ms（IntersectionObserver 驱动）
+   2) 降级：prefers-reduced-motion 或无 IO 时直接显示全部格子
+   注：悬停缩放与柔影加深完全由 CSS 完成，脚本不参与 */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  root.classList.add('js');
+  var cells = [].slice.call(document.querySelectorAll('.bento-cell'));
+  var quiet = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (quiet || !('IntersectionObserver' in window)) {
+    cells.forEach(function (c) { c.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) { return; }
+      var el = entry.target;
+      var step = Math.max(0, cells.indexOf(el)) * 40;
+      io.unobserve(el);
+      window.setTimeout(function () { el.classList.add('in'); }, step);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  cells.forEach(function (c) { io.observe(c); });
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="黑场 DarkField：OLED 纯黑夜间开发者工作台演示。代码控制台、系统监控与夜间信息流一屏收齐，明度阶分层，荧光绿只标状态与细线。">
+<title>黑场 DarkField · 夜间开发者工作台</title>
+<style>
+/* ============================================================
+   黑场 DarkField —— OLED 纯黑夜间工作台（design-style-wiki demo）
+   底色纪律：全页只有 #000000 算"黑"，深灰只做明度阶层级
+   荧光绿纪律：#39FF14 只给状态词、关键细线与唯一的月亮开关
+   光效纪律：所有发光统一 0 0 10px 柔光；呼吸脉动仅限发光元素，
+   低频（6s）缓慢，可被月亮开关暂停，reduced-motion 时停止
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#000000}
+body{
+  background:#000000;
+  color:#E4E4E7;
+  font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.df-app{
+  max-width:940px;
+  margin:0 auto;
+  padding:0 40px 72px;
+}
+::selection{
+  background:#39FF14;
+  color:#000000;
+}
+
+/* 等宽纪律：时钟 / 数据 / 时间码 / 日志一律等宽字体 */
+.df-mono{
+  font-family:ui-monospace,"Cascadia Mono",SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+}
+
+/* ---------- 顶栏：字标 + 等宽时钟 + 半圆月亮开关 ---------- */
+.df-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:84px;
+  gap:16px;
+}
+.df-brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-width:0;
+}
+.df-logo{
+  flex:none;
+  width:20px;
+  height:20px;
+  color:#E4E4E7;
+  display:block;
+}
+.df-name{
+  font-size:19px;
+  font-weight:600;
+  letter-spacing:.05em;
+  line-height:1.3;
+}
+.df-sub{
+  font-size:10px;
+  color:#71717A;
+  letter-spacing:.26em;
+  margin-top:2px;
+}
+.df-topright{
+  display:flex;
+  align-items:flex-end;
+  gap:22px;
+}
+.df-clock{
+  font-size:15px;
+  color:#A1A1AA;
+  letter-spacing:.16em;
+  font-variant-numeric:tabular-nums;
+}
+
+/* 半圆月亮开关：全页唯一发光控件，顶边半圆穹顶造型 */
+.df-moon{
+  flex:none;
+  width:64px;
+  height:30px;
+  border:0;
+  cursor:pointer;
+  background:#121212;
+  border-radius:64px 64px 0 0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding-bottom:5px;
+  -webkit-tap-highlight-color:transparent;
+}
+.df-moon:hover{
+  background:#1E1E1E;
+}
+.df-moon:focus-visible{
+  outline:1px solid #39FF14;
+  outline-offset:3px;
+}
+.df-moon svg{
+  display:block;
+  color:#39FF14;
+  animation:dfBreath 6s ease-in-out infinite;
+}
+.df-moon.is-paused svg{
+  animation:none;
+  color:#A1A1AA;
+  filter:none;
+}
+@keyframes dfBreath{
+  0%,100%{filter:drop-shadow(0 0 10px rgba(57,255,20,.55));opacity:1}
+  50%{filter:drop-shadow(0 0 3px rgba(57,255,20,.16));opacity:.66}
+}
+@media (prefers-reduced-motion:reduce){
+  .df-moon svg{
+    animation:none;
+    filter:none;
+    color:#A1A1AA;
+  }
+}
+
+/* ---------- 主标区：柔白大标 + 全宽 1px 荧光绿细线 + 两行灰白副文 ---------- */
+.df-hero{
+  padding:56px 0 60px;
+}
+.df-t1{
+  color:#E4E4E7;
+  font-weight:600;
+}
+.df-hero .df-t1{
+  font-size:46px;
+  line-height:1.25;
+  letter-spacing:.01em;
+  max-width:640px;
+}
+.df-rule{
+  height:1px;
+  background:#39FF14;
+  box-shadow:0 0 10px rgba(57,255,20,.5);
+  margin:30px 0 28px;
+}
+.df-lead{
+  max-width:620px;
+  color:#A1A1AA;
+  font-size:15px;
+}
+.df-lead + .df-lead{
+  margin-top:10px;
+}
+
+/* ---------- 分区标题：控制台 / 监控 / 信息流共用 ---------- */
+.df-sechead{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+.df-secicon{
+  flex:none;
+  width:16px;
+  height:16px;
+  color:#A1A1AA;
+}
+.df-sechead .df-t1{
+  font-size:15px;
+  letter-spacing:.14em;
+}
+.df-tag{
+  margin-left:auto;
+  font-size:11px;
+  color:#71717A;
+  letter-spacing:.1em;
+  text-align:right;
+}
+.df-note{
+  font-size:12px;
+  color:#71717A;
+  letter-spacing:.05em;
+  margin-bottom:16px;
+}
+
+/* ---------- 控制台：一级面圆角 12px，无描边无投影 ---------- */
+.df-panel{
+  background:#121212;
+  border-radius:12px;
+  padding:26px 28px 22px;
+}
+.df-console{
+  font-size:12.5px;
+  line-height:2.1;
+  color:#A1A1AA;
+  max-height:302px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#1E1E1E #000000;
+}
+.df-console:focus-visible{
+  outline:1px solid #39FF14;
+  outline-offset:4px;
+  border-radius:4px;
+}
+.df-console::-webkit-scrollbar{
+  width:8px;
+}
+.df-console::-webkit-scrollbar-thumb{
+  background:#1E1E1E;
+  border-radius:4px;
+}
+.df-logline{
+  display:flex;
+  gap:14px;
+  white-space:nowrap;
+  padding-right:4px;
+}
+.df-logline .t{
+  flex:none;
+  color:#71717A;
+}
+.df-logline .lv{
+  flex:none;
+  width:46px;
+  color:#71717A;
+}
+.df-logline .m{
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.df-logline .m b{
+  color:#E4E4E7;
+  font-weight:600;
+}
+.df-status-ok,
+.df-status-err{
+  flex:none;
+  color:#39FF14;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-shadow:0 0 10px rgba(57,255,20,.5);
+}
+
+/* ---------- 系统监控：明度阶分列直接落黑底/一级面，无卡片 ---------- */
+.df-metrics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+}
+.df-metrics .df-cell{
+  padding:22px 24px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.df-metrics .df-cell:nth-child(even){
+  background:#121212;
+  border-radius:12px;
+}
+.df-cell .k{
+  font-size:11px;
+  color:#71717A;
+  letter-spacing:.16em;
+}
+.df-cell .v{
+  font-size:24px;
+  line-height:1.3;
+  color:#E4E4E7;
+  font-variant-numeric:tabular-nums;
+}
+.df-cell .v i{
+  font-style:normal;
+  font-size:12px;
+  color:#71717A;
+  margin-left:4px;
+}
+.df-cell .d{
+  font-size:11px;
+  color:#71717A;
+  letter-spacing:.06em;
+}
+.df-sparkcap{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:11px;
+  color:#71717A;
+  letter-spacing:.14em;
+}
+.df-sparkcap.top{
+  margin:32px 0 10px;
+}
+.df-sparkcap.axis{
+  margin-top:8px;
+}
+.df-spark{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.df-spark .grid{
+  stroke:#1E1E1E;
+  stroke-width:1;
+}
+.df-spark .line{
+  fill:none;
+  stroke:#39FF14;
+  stroke-width:1;
+  filter:drop-shadow(0 0 10px rgba(57,255,20,.4));
+}
+.df-spark .dot{
+  fill:#39FF14;
+  filter:drop-shadow(0 0 10px rgba(57,255,20,.5));
+}
+.df-spark text{
+  fill:#71717A;
+  font-size:9px;
+}
+
+/* ---------- 夜间信息流：黑底直排条目，行高放宽，间距慷慨 ---------- */
+.df-feed{
+  padding-top:4px;
+}
+.df-item{
+  padding:30px 22px;
+  border-radius:12px;
+}
+.df-item:hover{
+  background:#1E1E1E;
+}
+.df-item:hover .df-meta{
+  color:#A1A1AA;
+}
+.df-item + .df-item{
+  margin-top:8px;
+}
+.df-item .df-meta{
+  font-size:11px;
+  color:#71717A;
+  letter-spacing:.18em;
+  margin-bottom:12px;
+}
+.df-item .df-t1{
+  font-size:17px;
+  line-height:1.6;
+  letter-spacing:.01em;
+}
+.df-item .df-abs{
+  margin-top:10px;
+  max-width:660px;
+  color:#A1A1AA;
+  font-size:14px;
+  line-height:1.9;
+}
+
+/* ---------- 页脚：极小字版本号 + 构建时间码 ---------- */
+.df-foot{
+  margin-top:68px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 28px;
+  justify-content:space-between;
+  font-size:11px;
+  color:#71717A;
+  letter-spacing:.16em;
+}
+
+/* ---------- 窄屏：两列明度阶，字号回落 ---------- */
+@media (max-width:760px){
+  .df-app{
+    padding:0 20px 56px;
+  }
+  .df-hero{
+    padding:44px 0 48px;
+  }
+  .df-hero .df-t1{
+    font-size:32px;
+  }
+  .df-topbar{
+    min-height:72px;
+  }
+  .df-metrics{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .df-metrics .df-cell{
+    padding:18px 16px 16px;
+  }
+  .df-panel{
+    padding:20px 18px 16px;
+  }
+  .df-console{
+    font-size:11.5px;
+  }
+  .df-logline{
+    gap:10px;
+  }
+  .df-item{
+    padding:24px 14px;
+  }
+}
+
+/* ---------- 设计注记（demo 说明，不影响渲染） ----------
+   1) 全页唯一"黑"是 #000000；#121212/#1E1E1E 只做明度阶层级，
+      因此面板、分列、悬停一律不描边、不投影。
+   2) 荧光绿预算：主标细线 ×1、状态词（OK/ERR）×N、迷你图细线 ×1、
+      月亮开关 ×1、页脚状态 ×1、键盘聚焦环。全部为小面积元素，
+      柔光统一 0 0 10px，不允许蔓延成面。
+   3) 唯一动画是月亮的呼吸脉动：6s 低频缓慢，点击可暂停，
+      prefers-reduced-motion 时完全停止。
+   4) 等宽纪律：时钟、监控数值、时间码与日志流全部走系统等宽字体栈，
+      并配合 tabular-nums，数字跳变时不抖动版式；中文正文保持
+      无衬线体——等宽字体只属于"机器在说话"的部分，人读的部分
+      仍然优先考虑阅读节奏。
+   5) 对比度账本：正文 #E4E4E7 对 #000000 约 16.6:1、对 #121212
+      约 14.8:1；次级灰 #A1A1AA 对两档底色都不低于 7:1，达 AAA。
+      #71717A 只出现在时间码、轴标与页脚这类极小装饰字上，
+      从不承载需要连续阅读的正文。
+   6) 半径纪律：面板、分列、信息流条目统一 12px 封顶，滚动条 4px；
+      月亮穹顶的半圆是造型本身，不计入装饰圆角的预算。
+   7) 无渐变、无纹理、无玻璃拟态、无转场演出：hover 直接切换
+      明度阶，不带过渡动画；夜间工具的第一美德是安静，第二美德
+      是让人忘记它的存在。
+   8) 层级口诀：先问明度，再问间距，最后才轮到颜色。荧光绿不是
+      装饰色，是"机器举手报告"的信号色——它出现的地方，
+      都值得你看一眼。
+   9) 落地清单：换肤时只改七个令牌（五个灰阶 + 一个荧光绿 +
+      一个柔光半径），布局骨架不必动；如果你的面板想上"毛玻璃"，
+      先回这张页面看一眼——大多数时候你要的其实只是明度阶。 */
+</style>
+</head>
+<body>
+<div class="df-app">
+
+  <header class="df-topbar">
+    <div class="df-brand">
+      <svg class="df-logo" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 14a6 6 0 0 1 12 0Z" fill="currentColor"/><line x1="3" y1="17" x2="17" y2="17" stroke="currentColor" stroke-width="1.5"/></svg>
+      <div>
+        <div class="df-name">黑场 DarkField</div>
+        <div class="df-sub df-mono">OLED NIGHT CONSOLE · PURE BLACK</div>
+      </div>
+    </div>
+    <div class="df-topright">
+      <span class="df-clock df-mono" id="clock">12:47</span>
+      <button class="df-moon" id="moonToggle" type="button" aria-pressed="false" aria-label="暂停呼吸光效" title="暂停 / 恢复呼吸光效">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.4 2.3a6.9 6.9 0 1 0 4.9 10.4 5.5 5.5 0 0 1-4.9-10.4Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="df-hero">
+    <h1 class="df-t1">把屏幕交还给真正的黑。</h1>
+    <div class="df-rule" role="presentation"></div>
+    <p class="df-lead">黑场 DarkField 是写给深夜开发者的一块纯黑工作台：代码控制台、系统监控与夜间信息流收在同一屏，底色自始至终都是 #000000，不给深灰冒充黑的机会；正文只用柔白 #E4E4E7，让凌晨三点的长时间阅读也不刺眼。</p>
+    <p class="df-lead">层级只靠明度阶推进——#000000、#121212、#1E1E1E，零描边、零投影；荧光绿只点亮状态词、一条细线与那枚半圆月亮，其余保持安静，把对比度留给正文。这不是一张炫技的页面，而是一份深夜可用性的自查清单。</p>
+  </section>
+
+  <!-- 控制台区：整页唯一的一级面大面板 #121212，圆角 12px，无描边、无投影；日志流全部等宽字体，时间码与级别用弱灰、正文用次级灰，荧光绿只标状态词 OK / ERR 并带 0 0 10px 柔光 -->
+<section class="df-panel" aria-label="运行控制台">
+  <div class="df-sechead">
+    <svg class="df-secicon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5" fill="none" stroke="currentColor"/><path d="M4.5 6.2l2.6 1.9-2.6 1.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><line x1="8.6" y1="10.4" x2="11.2" y2="10.4" stroke="currentColor" stroke-linecap="round"/></svg>
+    <h2 class="df-t1">运行控制台</h2>
+    <span class="df-tag df-mono">CONSOLE · /workspace/nightly · 会话 00:41:26 · 缓冲 40 行 · 自动吸底</span>
+  </div>
+  <div class="df-console df-mono" id="console" tabindex="0" role="log" aria-live="off" aria-label="构建与运行日志，自动滚动吸底，超过 40 行时丢弃最旧行；状态词只有 OK 与 ERR 两种，时间码使用弱灰">
+    <div class="df-logline"><span class="t">01:47:12</span><span class="lv">SYS</span><span class="m">夜间模式就绪，像素位移调度已挂载到主渲染循环并生效</span><span class="df-status-ok">OK</span></div>
+    <div class="df-logline"><span class="t">01:46:58</span><span class="lv">BUILD</span><span class="m">dark-oled-B v2 增量构建完成，产物 <b>214.6 KB</b> / 2 个分块 / 零警告</span><span class="df-status-ok">OK</span></div>
+    <div class="df-logline"><span class="t">01:46:31</span><span class="lv">LINT</span><span class="m">规则扫描 1,284 个文件，0 错误 0 警告，耗时 9.4s</span><span class="df-status-ok">OK</span></div>
+    <div class="df-logline"><span class="t">01:45:47</span><span class="lv">TEST</span><span class="m">对比度回归：正文 #E4E4E7 对 #000000 实测 <b>16.6:1</b>，达 AAA</span><span class="df-status-ok">OK</span></div>
+    <div class="df-logline"><span class="t">01:45:20</span><span class="lv">TEST</span><span class="m">迷你图断言失败：描边期望 1px，实得 2px（高分屏缩放）</span><span class="df-status-err">ERR</span></div>
+    <div class="df-logline"><span class="t">01:45:04</span><span class="lv">FIX</span><span class="m">回滚提交 4f2c1e，复位描边宽度并重跑 3 项断言</span><span class="df-status-ok">OK</span></div>
+    <div class="df-logline"><span class="t">01:44:39</span><span class="lv">CACHE</span><span class="m">字体回退表预热完成，等宽族命中系统栈，零网络请求</span><span class="df-status-ok">OK</span></div>
+    <div class="df-logline"><span class="t">01:44:02</span><span class="lv">NET</span><span class="m">夜间镜像同步超时：上游 187ms 无响应，降级为轮询</span><span class="df-status-err">ERR</span></div>
+    <div class="df-logline"><span class="t">01:43:45</span><span class="lv">NET</span><span class="m">切换备用镜像 cn-night-02，TLS 握手完成 96ms</span><span class="df-status-ok">OK</span></div>
+    <div class="df-logline"><span class="t">01:43:10</span><span class="lv">OLED</span><span class="m">全屏亮度校准写入，纯黑底静默电流 0.3mA，烧屏风险低</span><span class="df-status-ok">OK</span></div>
+  </div>
+</section>
+
+  <!-- 监控区：明度阶分列直接落在黑底与一级面上，无卡片；偶数列坐在一级面 #121212 上，奇数列直接坐在黑底上；等宽数据 8 组 + 1px 荧光绿细线迷你图（SVG），整区柔光只属于这一条细线 -->
+<section aria-label="系统监控">
+  <div class="df-sechead">
+    <svg class="df-secicon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 10.2l3.2-4.2 2.4 2.8 2.6-4.6 2.4 5.4 2.4-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 class="df-t1">系统监控</h2>
+    <span class="df-tag df-mono">METRICS · 60s 采样 · 已连续 14 夜</span>
+  </div>
+  <p class="df-note">以下为当晚演示样例值，每 60 秒刷新一次；偶数列浮在一级面上，奇数列直接坐在黑底上——两档明度，就是这里的全部层级，不加卡片、不加描边。</p>
+
+  <div class="df-metrics">
+    <div class="df-cell"><span class="k df-mono">GPU 占用</span><span class="v df-mono">62.4<i>%</i></span><span class="d df-mono">Δ +4.2 · 01:47 采样 · 连续 3 次上行</span></div>
+    <div class="df-cell"><span class="k df-mono">内存驻留</span><span class="v df-mono">11.2<i>/ 32 GB</i></span><span class="d df-mono">Δ +0.8 GB · 缓存优先策略 · 命中率 92%</span></div>
+    <div class="df-cell"><span class="k df-mono">CPU 负载</span><span class="v df-mono">34<i>%</i></span><span class="d df-mono">Δ -1.6 · 风扇静音档 · 零转速突跳</span></div>
+    <div class="df-cell"><span class="k df-mono">活跃线程</span><span class="v df-mono">128</span><span class="d df-mono">今夜峰值 146 · 出现在 01:44 · 已回落</span></div>
+    <div class="df-cell"><span class="k df-mono">面板温度</span><span class="v df-mono">31.5<i>°C</i></span><span class="d df-mono">Δ -0.4 · 低亮策略生效 · 温漂平稳</span></div>
+    <div class="df-cell"><span class="k df-mono">夜构建耗时</span><span class="v df-mono">42.7<i>s</i></span><span class="d df-mono">较昨夜快 6.3s · 增量 2 分块 · 零重试</span></div>
+    <div class="df-cell"><span class="k df-mono">网络吞吐</span><span class="v df-mono">84<i>MB/s</i></span><span class="d df-mono">备用镜像 · 延迟 96ms · 校验和一致</span></div>
+    <div class="df-cell"><span class="k df-mono">像素位移</span><span class="v df-mono">214<i>次</i></span><span class="d df-mono">90s 周期 · 每次 1px · 累计无感知</span></div>
+  </div>
+
+  <div class="df-sparkcap top df-mono">
+    <span>负载曲线 LOAD · 近 40 分钟 · 1px 荧光绿细线 · 全区唯一的图</span>
+    <span>纵轴 0 – 100 · 60s 采样 · 演示数据</span>
+  </div>
+  <svg class="df-spark" viewBox="0 0 840 96" role="img" aria-label="夜间构建负载迷你图：近 40 分钟负载在 31 到 85 之间波动，当前 84，整体缓慢上行；绿色细线为唯一强调元素">
+    <line class="grid" x1="0" y1="12" x2="840" y2="12"/>
+    <line class="grid" x1="0" y1="32" x2="840" y2="32"/>
+    <line class="grid" x1="0" y1="52" x2="840" y2="52"/>
+    <line class="grid" x1="0" y1="72" x2="840" y2="72"/>
+    <line class="grid" x1="0" y1="92" x2="840" y2="92"/>
+    <text x="4" y="9">100</text>
+    <text x="4" y="29">75</text>
+    <text x="4" y="49">50</text>
+    <text x="4" y="69">25</text>
+    <text x="4" y="89">0</text>
+    <polyline class="line" points="0,66 32,61 64,63 96,55 128,58 160,49 192,52 224,44 256,47 288,39 320,43 352,35 384,38 416,31 448,34 480,27 512,30 544,24 576,27 608,21 640,24 672,18 704,21 736,16 768,19 800,14 836,15"/>
+    <circle class="dot" cx="836" cy="15" r="2"/>
+  </svg>
+  <div class="df-sparkcap axis df-mono">
+    <span>01:10</span><span>01:20</span><span>01:30</span><span>01:40</span><span>01:50</span>
+  </div>
+</section>
+
+  <!-- 信息流区：黑底直排条目 ×6，柔白标题 + 灰阶摘要，行高放宽、间距慷慨，悬停浮出二级面 #1E1E1E -->
+<section class="df-feed" aria-label="夜间信息流">
+  <div class="df-sechead">
+    <svg class="df-secicon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>
+    <h2 class="df-t1">夜间信息流</h2>
+    <span class="df-tag df-mono">FEED · 已缓冲 6 条 · 免打扰至 06:30</span>
+  </div>
+
+  <article class="df-item">
+    <div class="df-meta df-mono">01:46 · OLED 护屏</div>
+    <h3 class="df-t1">像素位移调度已启用：静态界面每 90 秒垂直微移 1px</h3>
+    <p class="df-abs">控制台空闲超过两分钟后自动进入微移模式，本次会话已累计位移 214 次。位移只在垂直方向进行，肉眼与截图工具均不可感知，却能让长时间停留在代码区的界面远离烧屏。它的成本几乎为零——没有动画帧参与，只是一次一像素的位移，前后两张截图对比也看不出差别。</p>
+  </article>
+
+  <article class="df-item">
+    <div class="df-meta df-mono">01:42 · 构建队列</div>
+    <h3 class="df-t1">三号流水线转入夜间低速档，只剩一个任务在跑</h3>
+    <p class="df-abs">队列里只剩 dark-oled-B v2 一个增量任务，风扇、亮度与采样频率同步降档。预计 02:10 前完成，完成后自动写入明度阶回归报告，明早你只需要看结论那一行。若你半夜想插队，把任务标记为 urgent 即可，低速档会自动让出线程。</p>
+  </article>
+
+  <article class="df-item">
+    <div class="df-meta df-mono">01:35 · 渲染策略</div>
+    <h3 class="df-t1">子像素抗锯齿在纯黑底上已关闭，正文改走灰度</h3>
+    <p class="df-abs">OLED 的子像素排列会让彩边在黑底上格外明显，夜间配置统一切换为灰度抗锯齿。正文笔画在 100% 缩放下更干净，代价约 3% 的渲染耗时，夜间低速档完全付得起。相关配置收在夜间配置组里，日出后会自动切回白天的默认方案。</p>
+  </article>
+
+  <article class="df-item">
+    <div class="df-meta df-mono">01:28 · 依赖巡检</div>
+    <h3 class="df-t1">依赖树 1,284 个节点整夜安静，无新增告警</h3>
+    <p class="df-abs">夜间巡检没有发现新的许可证变更，也没有已知漏洞通告命中当前版本范围。上一次需要人工介入的告警停留在 11 天前，处置台账已归档到 /workspace/nightly/audit。下一轮全量巡检排在 02:00，按昨夜的速度，4 分钟内可以走完全部节点。</p>
+  </article>
+
+  <article class="df-item">
+    <div class="df-meta df-mono">01:21 · 显示计划</div>
+    <h3 class="df-t1">02:30 进入余晖渐熄时段，亮度分四级降到最低可读档</h3>
+    <p class="df-abs">届时屏幕亮度缓慢降到底，荧光绿的柔光随之收敛，只剩状态词还亮着。呼吸脉动保持低频缓慢，若你想让整页彻底静止，点一下右上角的半圆月亮即可暂停。渐熄期间日志照常写入，只是屏幕更暗、节拍更慢，适合只读不写的深夜。</p>
+  </article>
+
+  <article class="df-item">
+    <div class="df-meta df-mono">01:12 · 社区回声</div>
+    <h3 class="df-t1">「对比度审计脚本」收到第 37 个社区补丁</h3>
+    <p class="df-abs">来自另一名夜间时区贡献者的补丁，把审计范围扩展到了聚焦态、选区色与悬停浮层。合并前会在黑场样例页上跑一轮全量走查，预计明早给出结论与回归清单。维护者已把它标记为 ready-for-review，走查通过即可合入下一个小版本。</p>
+  </article>
+</section>
+
+  <footer class="df-foot df-mono">
+    <span>黑场 DarkField v0.9.4 · NIGHTLY</span>
+    <span>BUILD 20261106.0147 · 编译通道 B · 零外部请求</span>
+    <span>LINK · 备用镜像 cn-night-02 <b class="df-status-ok">OK</b> · 延迟 96ms</span>
+    <span>FLUX · 荧光绿屏占比 0.7% · 柔光统一 0 0 10px</span>
+    <span>OLED PURE BLACK · DEMO · design-style-wiki 样例</span>
+  </footer>
+
+</div>
+<script>
+/* 黑场 DarkField · 运行脚本（全内联，无外部依赖，无任何外部请求）
+   三件事：顶栏等宽时钟实时走字；半圆月亮开关暂停 / 恢复呼吸光效；
+   日志流按夜间节拍追加并自动吸底。所有动态文本保持等宽字体。
+   约定：本页唯一动画是月亮的呼吸（节奏由 CSS 定义，JS 只负责
+   暂停开关）；唯一的颜色增量是状态词 OK / ERR 的荧光绿；
+   一切时间都取本地时钟，不读网络时间，也不向任何远端汇报——
+   深夜的工具应当沉默。 */
+(function () {
+  'use strict';
+
+  var reduced = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 工具：两位数补零，时钟与时间码共用 ---------- */
+  function two(n) {
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  /* ---------- 顶栏等宽时钟：每秒对时，只显示 时:分 ---------- */
+  var clock = document.getElementById('clock');
+  function tick() {
+    var d = new Date();
+    clock.textContent = two(d.getHours()) + ':' + two(d.getMinutes());
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- 半圆月亮开关：全页唯一发光控件 ----------
+     点击 = 暂停 / 恢复呼吸脉动（低频 6s，节奏由 CSS 定义）。
+     暂停时月牙退为灰阶、柔光熄灭；系统开启"减弱动态效果"
+     时自动进入暂停态，尊重用户的夜间偏好。 */
+  var moon = document.getElementById('moonToggle');
+  function setMoonPaused(paused) {
+    moon.classList.toggle('is-paused', paused);
+    moon.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    moon.setAttribute('aria-label', paused ? '恢复呼吸光效' : '暂停呼吸光效');
+    return paused;
+  }
+  moon.addEventListener('click', function () {
+    var paused = setMoonPaused(!moon.classList.contains('is-paused'));
+    slowFeed(paused); /* 页面静止时，日志也放缓到深夜节拍 */
+  });
+  if (reduced) { setMoonPaused(true); }
+
+  /* ---------- 日志滚动：等宽日志流，追加 + 截断 + 吸底 ----------
+     新行沿用 .df-logline 结构（时间码 / 级别 / 正文 / 状态词），
+     状态词只有 OK / ERR 两种，荧光绿只落在状态词上；
+     缓冲超过 40 行时丢弃最旧的行，与控制台标注保持一致。 */
+  var consoleEl = document.getElementById('console');
+  var pool = [
+    ['SYS',   '心跳正常，纯黑底静默电流 0.3mA'],
+    ['OLED',  '像素位移第 %n 次执行，垂直偏移 1px'],
+    ['BUILD', '监听 214 个源文件，本轮无增量变更'],
+    ['NET',   '备用镜像 cn-night-02 延迟 %m ms'],
+    ['TEST',  '对比度抽查通过，正文对底 16.6:1'],
+    ['NET',   '上游镜像再次超时，本轮已延后重试', 'ERR'],
+    ['CACHE', '等宽字体栈命中系统回退，零网络请求'],
+    ['LINT',  '抽样 40 个文件复扫，维持 0 警告'],
+    ['OLED',  '亮度校准微调 -2nit，面板温度平稳'],
+    ['TEST',  '字体渲染快照对比，灰度抗锯齿生效'],
+    ['SYS',   '免打扰窗口已生效，通知只入缓冲不弹窗'],
+    ['NET',   '上游镜像恢复，本轮校验和一致'],
+    ['BUILD', '产物分块哈希已写入 manifest，校验一致'],
+    ['OLED',  '屏保保护窗口开启，界面进入微移'],
+    ['TEST',  '聚焦环可见性抽查通过，键盘可达'],
+    ['SYS',   '时间码与本地时钟对齐，偏差 0ms']
+  ];
+  var cursor = 0;
+  var displaced = 214; /* 与信息流里的"累计位移"对账 */
+  var feedTimer = null;
+
+  function pushLine() {
+    var item = pool[cursor % pool.length];
+    cursor += 1;
+    var d = new Date();
+    var row = document.createElement('div');
+    row.className = 'df-logline';
+    var t = document.createElement('span');
+    t.className = 't';
+    t.textContent = two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds());
+    var lv = document.createElement('span');
+    lv.className = 'lv';
+    lv.textContent = item[0];
+    var m = document.createElement('span');
+    m.className = 'm';
+    m.textContent = item[1]
+      .replace('%n', String(++displaced))
+      .replace('%m', String(90 + Math.floor(Math.random() * 40)));
+    var s = document.createElement('span');
+    s.className = item[2] === 'ERR' ? 'df-status-err' : 'df-status-ok';
+    s.textContent = item[2] === 'ERR' ? 'ERR' : 'OK';
+    row.appendChild(t);
+    row.appendChild(lv);
+    row.appendChild(m);
+    row.appendChild(s);
+    consoleEl.appendChild(row);
+    while (consoleEl.children.length > 40) {
+      consoleEl.removeChild(consoleEl.firstChild);
+    }
+    consoleEl.scrollTop = consoleEl.scrollHeight;
+  }
+
+  /* ---------- 页签隐藏即停：后台不空转 ----------
+     夜间工具不该在看不见的标签页里空转；切回前台时立即补一行
+     并恢复节拍，避免"回来时日志断档"的错觉。零依赖，纯原生事件。 */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (feedTimer) { clearInterval(feedTimer); feedTimer = null; }
+    } else {
+      pushLine();
+      slowFeed(moon.classList.contains('is-paused') || reduced);
+    }
+  });
+
+  /* ---------- 夜间节拍：默认每 2.8s 一行；月亮暂停或系统
+     开启减弱动态效果时，放缓到 9s，让屏幕整体更安静。 ---------- */
+  function slowFeed(paused) {
+    if (feedTimer) { clearInterval(feedTimer); }
+    feedTimer = setInterval(pushLine, (paused || reduced) ? 9000 : 2800);
+  }
+  slowFeed(reduced);
+})();
+</script>
+</body>
+</html>
