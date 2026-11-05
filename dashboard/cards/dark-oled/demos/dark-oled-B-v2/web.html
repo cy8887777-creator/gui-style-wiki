@@ -70,7 +70,7 @@ body{
 }
 .df-sub{
   font-size:10px;
-  color:#71717A;
+  color:#82828B;
   letter-spacing:.26em;
   margin-top:2px;
 }
@@ -108,6 +108,12 @@ body{
   outline:1px solid #39FF14;
   outline-offset:3px;
 }
+/* 按压反馈：控件层唯一 transition，主曲线 + 具名属性，按入 150ms，
+   松手即时回落（与"反馈即时"一致）；#2A2A2A 为瞬时按压明度阶 */
+.df-moon:active{
+  background:#2A2A2A;
+  transition:background-color 150ms cubic-bezier(.4,0,.2,1);
+}
 .df-moon svg{
   display:block;
   color:#39FF14;
@@ -127,6 +133,12 @@ body{
     animation:none;
     filter:none;
     color:#A1A1AA;
+  }
+  .df-moon:active{
+    transition:none;
+  }
+  .df-logline.is-new{
+    animation:none;
   }
 }
 
@@ -179,13 +191,13 @@ body{
 .df-tag{
   margin-left:auto;
   font-size:11px;
-  color:#71717A;
+  color:#82828B;
   letter-spacing:.1em;
   text-align:right;
 }
 .df-note{
   font-size:12px;
-  color:#71717A;
+  color:#82828B;
   letter-spacing:.05em;
   margin-bottom:16px;
 }
@@ -223,14 +235,22 @@ body{
   white-space:nowrap;
   padding-right:4px;
 }
+/* 新日志行入场：内容淡入快——仅 opacity，160ms，无位移无装饰 */
+.df-logline.is-new{
+  animation:dfLogIn 160ms cubic-bezier(.4,0,.2,1);
+}
+@keyframes dfLogIn{
+  from{opacity:0}
+  to{opacity:1}
+}
 .df-logline .t{
   flex:none;
-  color:#71717A;
+  color:#82828B;
 }
 .df-logline .lv{
   flex:none;
   width:46px;
-  color:#71717A;
+  color:#82828B;
 }
 .df-logline .m{
   flex:1;
@@ -268,7 +288,7 @@ body{
 }
 .df-cell .k{
   font-size:11px;
-  color:#71717A;
+  color:#82828B;
   letter-spacing:.16em;
 }
 .df-cell .v{
@@ -280,12 +300,12 @@ body{
 .df-cell .v i{
   font-style:normal;
   font-size:12px;
-  color:#71717A;
+  color:#82828B;
   margin-left:4px;
 }
 .df-cell .d{
   font-size:11px;
-  color:#71717A;
+  color:#82828B;
   letter-spacing:.06em;
 }
 .df-sparkcap{
@@ -293,7 +313,7 @@ body{
   justify-content:space-between;
   gap:12px;
   font-size:11px;
-  color:#71717A;
+  color:#82828B;
   letter-spacing:.14em;
 }
 .df-sparkcap.top{
@@ -322,7 +342,7 @@ body{
   filter:drop-shadow(0 0 10px rgba(57,255,20,.5));
 }
 .df-spark text{
-  fill:#71717A;
+  fill:#82828B;
   font-size:9px;
 }
 
@@ -345,7 +365,7 @@ body{
 }
 .df-item .df-meta{
   font-size:11px;
-  color:#71717A;
+  color:#82828B;
   letter-spacing:.18em;
   margin-bottom:12px;
 }
@@ -370,7 +390,7 @@ body{
   gap:10px 28px;
   justify-content:space-between;
   font-size:11px;
-  color:#71717A;
+  color:#82828B;
   letter-spacing:.16em;
 }
 
@@ -414,15 +434,16 @@ body{
    2) 荧光绿预算：主标细线 ×1、状态词（OK/ERR）×N、迷你图细线 ×1、
       月亮开关 ×1、页脚状态 ×1、键盘聚焦环。全部为小面积元素，
       柔光统一 0 0 10px，不允许蔓延成面。
-   3) 唯一动画是月亮的呼吸脉动：6s 低频缓慢，点击可暂停，
-      prefers-reduced-motion 时完全停止。
+   3) 动画只限两处：月亮呼吸脉动（6s 低频缓慢，点击可暂停，
+      prefers-reduced-motion 完全停止）；新日志行 160ms opacity
+      快速淡入（内容淡入快，reduced-motion 同样停止）。
    4) 等宽纪律：时钟、监控数值、时间码与日志流全部走系统等宽字体栈，
       并配合 tabular-nums，数字跳变时不抖动版式；中文正文保持
       无衬线体——等宽字体只属于"机器在说话"的部分，人读的部分
       仍然优先考虑阅读节奏。
    5) 对比度账本：正文 #E4E4E7 对 #000000 约 16.6:1、对 #121212
       约 14.8:1；次级灰 #A1A1AA 对两档底色都不低于 7:1，达 AAA。
-      #71717A 只出现在时间码、轴标与页脚这类极小装饰字上，
+      #82828B 只出现在时间码、轴标与页脚这类极小装饰字上，
       从不承载需要连续阅读的正文。
    6) 半径纪律：面板、分列、信息流条目统一 12px 封顶，滚动条 4px；
       月亮穹顶的半圆是造型本身，不计入装饰圆角的预算。
@@ -585,8 +606,9 @@ body{
 /* 黑场 DarkField · 运行脚本（全内联，无外部依赖，无任何外部请求）
    三件事：顶栏等宽时钟实时走字；半圆月亮开关暂停 / 恢复呼吸光效；
    日志流按夜间节拍追加并自动吸底。所有动态文本保持等宽字体。
-   约定：本页唯一动画是月亮的呼吸（节奏由 CSS 定义，JS 只负责
-   暂停开关）；唯一的颜色增量是状态词 OK / ERR 的荧光绿；
+   约定：动画只限月亮呼吸（节奏由 CSS 定义，JS 只负责暂停
+   开关）与新日志行的 160ms 淡入；唯一的颜色增量是状态词
+   OK / ERR 的荧光绿；
    一切时间都取本地时钟，不读网络时间，也不向任何远端汇报——
    深夜的工具应当沉默。 */
 (function () {
@@ -658,7 +680,7 @@ body{
     cursor += 1;
     var d = new Date();
     var row = document.createElement('div');
-    row.className = 'df-logline';
+    row.className = 'df-logline is-new'; /* 入场淡入一次性，160ms */
     var t = document.createElement('span');
     t.className = 't';
     t.textContent = two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds());
