@@ -191,6 +191,14 @@ body{
 .led--alert.on{animation:alert-step 1.6s steps(2) infinite}
 @keyframes alert-step{0%,49%{opacity:1}50%,100%{opacity:.45}}
 
+/* ===== 动效可达性：reduced-motion 全覆盖（帧步进动效全部停用，LED/读数保持静态终态） ===== */
+@media (prefers-reduced-motion: reduce){
+  .crt-noise{animation:none;opacity:.07}
+  .booting{animation:none}
+  .cursor.blink{animation:none;opacity:1}
+  .led--alert.on{animation:none}
+}
+
 /* ===== 按键区 ===== */
 .key-bank{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .key-sq{
@@ -543,6 +551,7 @@ body{
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
+var REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* --- 时间码 --- */
 var tc0=Date.now();
@@ -554,6 +563,7 @@ setInterval(function(){
 
 /* --- 打字机逐字输出（帧步进） --- */
 function typeLine(el,text,done){
+  if(REDUCED){el.textContent=text;if(done)done();return}
   el.textContent="";
   var cur=document.createElement("span");cur.className="cursor";
   el.appendChild(cur);
@@ -578,6 +588,7 @@ function typeQueue(lines){
 
 /* --- 开机闪烁 --- */
 function boot(el){
+  if(REDUCED)return;
   el.classList.add("booting");
   setTimeout(function(){el.classList.remove("booting")},1900);
 }
