@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>听雨楼 · 武侠典籍阁 — 移动版</title>
+<style>
+  :root{
+    --paper:#EDE8DC;
+    --ink:#2B2B2B;
+    --cinnabar:#B3402E;
+    --bamboo:#3E6B4F;
+    --ink-soft:rgba(43,43,43,.14);
+    --ink-mist:rgba(43,43,43,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--paper);color:var(--ink);}
+  body{
+    font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+    line-height:1.75;
+    max-width:520px;margin:0 auto;
+    position:relative;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      repeating-linear-gradient(0deg,rgba(43,43,43,.018) 0 1px,transparent 1px 4px),
+      repeating-linear-gradient(90deg,rgba(43,43,43,.012) 0 1px,transparent 1px 6px);
+  }
+  .shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;}
+  main{flex:1;padding-bottom:78px;}
+
+  /* ===== 精简顶栏 ===== */
+  .topbar{
+    position:sticky;top:0;z-index:10;
+    display:flex;align-items:center;gap:12px;
+    padding:14px 18px;
+    background:rgba(237,232,220,.94);
+    border-bottom:1px solid var(--ink-soft);
+    backdrop-filter:blur(4px);
+  }
+  .seal-mini{
+    width:30px;height:30px;flex:none;border:1.5px solid var(--cinnabar);border-radius:3px;
+    color:var(--cinnabar);display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:700;transform:rotate(-4deg);
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+  }
+  .topbar b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:19px;letter-spacing:3px;}
+  .topbar span{font-size:11px;color:var(--ink-mist);letter-spacing:2px;margin-left:auto;}
+  .searchbox{
+    margin:14px 18px 0;display:flex;align-items:center;gap:10px;
+    border:1px solid var(--ink-soft);border-radius:2px;
+    padding:9px 14px;color:var(--ink-mist);font-size:13px;letter-spacing:2px;
+  }
+  .searchbox svg{flex:none;}
+
+  /* ===== 泼墨剑痕横贯（移动构图：从左上掠向右下） ===== */
+  .hero{position:relative;padding:34px 18px 44px;overflow:hidden;}
+  .stroke-m{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;}
+  .kicker{
+    display:inline-block;font-size:11px;letter-spacing:5px;color:var(--bamboo);
+    border-left:2px solid var(--bamboo);padding-left:8px;margin-bottom:12px;
+  }
+  .hero h1{
+    font-family:"Xingkai SC","STXingkai","Kaiti SC","KaiTi",serif;
+    font-size:38px;letter-spacing:6px;line-height:1.4;font-weight:700;position:relative;z-index:1;
+  }
+  .hero .jian{
+    display:block;font-size:14px;letter-spacing:8px;color:var(--ink-mist);
+    margin-top:10px;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-weight:400;
+  }
+  .hero p{font-size:13.5px;color:var(--ink-mist);margin-top:12px;max-width:300px;position:relative;z-index:1;}
+  .hero-cta{display:flex;gap:12px;margin-top:20px;position:relative;z-index:1;}
+  .btn-ink{
+    background:var(--ink);color:var(--paper);border:none;border-radius:2px;
+    padding:11px 24px;font-size:14px;letter-spacing:4px;font-family:inherit;cursor:pointer;
+    transition:opacity .25s;
+  }
+  .btn-ink:active{opacity:.8;}
+  .btn-ghost{
+    background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:2px;
+    padding:11px 20px;font-size:14px;letter-spacing:4px;font-family:inherit;cursor:pointer;
+    transition:background .25s,color .25s;
+  }
+  .btn-ghost:active{background:var(--ink);color:var(--paper);}
+
+  /* 朱印落款收角 */
+  .seal-corner{position:absolute;right:16px;bottom:10px;text-align:center;z-index:1;}
+  .seal{
+    width:56px;height:56px;background:var(--cinnabar);color:#F3EEE2;border-radius:5px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:19px;line-height:1.15;
+    letter-spacing:1px;text-align:center;transform:rotate(-3deg);
+    box-shadow:0 0 0 1px rgba(179,64,46,.35), 10px 8px 20px rgba(43,43,43,.16); /* 墨晕 */
+  }
+
+  /* 竹叶 */
+  .bamboo-leaf{position:absolute;pointer-events:none;}
+
+  /* ===== 分区 ===== */
+  section{padding:30px 18px 8px;border-top:1px solid var(--ink-soft);}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;}
+  .sec-head h3{
+    font-family:"Xingkai SC","STXingkai","Kaiti SC","KaiTi",serif;
+    font-size:24px;letter-spacing:5px;font-weight:700;
+  }
+  .sec-head .bi{font-size:10px;color:var(--ink-mist);letter-spacing:3px;}
+  .sec-head .rule{flex:1;height:8px;}
+
+  .card{
+    background:rgba(255,253,247,.5);
+    border:1px solid var(--ink-soft);border-radius:2px;
+    padding:18px 16px;
+    box-shadow:8px 6px 18px rgba(43,43,43,.08); /* 墨晕 */
+  }
+  .card h4{
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:16px;letter-spacing:3px;
+    margin-bottom:8px;display:flex;align-items:center;gap:8px;font-weight:600;
+  }
+  .card h4 .dot{width:7px;height:7px;background:var(--ink);border-radius:1px;transform:rotate(45deg);}
+  .article{padding:11px 0;border-bottom:1px dashed var(--ink-soft);}
+  .article:last-child{border-bottom:none;padding-bottom:2px;}
+  .article b{font-size:14.5px;letter-spacing:.5px;display:block;margin-bottom:3px;font-weight:600;}
+  .article span{font-size:11.5px;color:var(--ink-mist);letter-spacing:.5px;}
+  .article .tagz{color:var(--bamboo);margin-left:6px;}
+
+  /* 兵器谱：横向滑卡（移动习惯） */
+  .weapons{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;}
+  .weapons::-webkit-scrollbar{display:none;}
+  .weapon{
+    flex:none;width:138px;border:1px solid var(--ink-soft);border-radius:2px;
+    padding:14px 12px;background:rgba(255,253,247,.45);
+    box-shadow:6px 5px 14px rgba(43,43,43,.07);
+  }
+  .weapon svg{display:block;margin-bottom:8px;}
+  .weapon .wn{font-size:14px;letter-spacing:1px;font-weight:600;}
+  .weapon .wn em{font-style:normal;font-size:10px;color:var(--ink-mist);margin-left:5px;}
+  .weapon .wd{font-size:10.5px;color:var(--ink-mist);letter-spacing:.5px;margin-top:4px;line-height:1.6;}
+
+  /* 藏卷阁：竖排书签横滑 */
+  .shelf{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;}
+  .shelf::-webkit-scrollbar{display:none;}
+  .scroll{
+    flex:none;width:150px;border:1px solid var(--ink-soft);border-radius:2px;
+    padding:16px 14px;background:rgba(255,253,247,.45);position:relative;overflow:hidden;
+    box-shadow:6px 5px 14px rgba(43,43,43,.07);
+  }
+  .scroll .sv{
+    writing-mode:vertical-rl;font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+    font-size:17px;letter-spacing:4px;height:128px;float:right;margin-left:12px;font-weight:600;
+  }
+  .scroll p{font-size:11px;color:var(--ink-mist);line-height:1.7;}
+  .scroll .meta{clear:both;font-size:10px;color:var(--ink-mist);letter-spacing:1px;margin-top:12px;border-top:1px dashed var(--ink-soft);padding-top:8px;}
+  .scroll .meta i{font-style:normal;color:var(--bamboo);}
+
+  /* 侠客榜 */
+  .rank{display:flex;align-items:baseline;gap:12px;padding:9px 0;}
+  .rank .no{font-family:"Xingkai SC","STXingkai","Kaiti SC","KaiTi",serif;font-size:20px;width:26px;font-weight:700;}
+  .rank:first-child .no{color:var(--cinnabar);}
+  .rank .rn{font-size:14px;letter-spacing:1.5px;}
+  .rank .rs{font-size:11px;color:var(--ink-mist);margin-left:auto;letter-spacing:.5px;}
+
+  /* ===== 底部 Tab（移动原生导航） ===== */
+  .tabbar{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+    width:100%;max-width:520px;z-index:10;
+    display:flex;justify-content:space-around;align-items:stretch;
+    background:rgba(237,232,220,.96);
+    border-top:1px solid var(--ink-soft);
+    backdrop-filter:blur(4px);
+    padding:10px 0 14px;
+  }
+  .tab{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-size:10.5px;letter-spacing:2px;color:var(--ink-mist);text-decoration:none;
+  }
+  .tab svg{display:block;}
+  .tab.on{color:var(--ink);}
+  .tab.on .bar{visibility:visible;}
+  .tab .bar{visibility:hidden;width:18px;height:2px;background:var(--cinnabar);border-radius:1px;}
+
+  /* 题跋 */
+  footer{padding:30px 18px 20px;text-align:center;}
+  .colophon{font-size:10.5px;color:var(--ink-mist);letter-spacing:4px;line-height:2;}
+
+  /* 动效：剑痕一挥而就（快）+ 竹叶缓落（慢） */
+  @media (prefers-reduced-motion: no-preference){
+    .stroke-m path.main{stroke-dasharray:800;stroke-dashoffset:800;animation:swoosh .9s cubic-bezier(.5,0,.2,1) .15s forwards;}
+    @keyframes swoosh{to{stroke-dashoffset:0;}}
+    .leaf-slow{animation:fall 8s ease-in-out infinite;}
+    .leaf-slow.l2{animation-delay:2.7s;}
+    .leaf-slow.l3{animation-delay:5.4s;}
+    @keyframes fall{
+      0%{transform:translate(0,0) rotate(0deg);opacity:0;}
+      12%{opacity:.9;}
+      100%{transform:translate(-36px,150px) rotate(150deg);opacity:0;}
+    }
+    .splash{animation:splash 6s ease-out infinite;}
+    @keyframes splash{0%,86%{r:0;opacity:0;}90%{opacity:.5;}100%{r:18;opacity:0;}}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <main>
+
+    <!-- 精简顶栏 -->
+    <div class="topbar">
+      <div class="seal-mini">听</div>
+      <b>听雨楼</b>
+      <span>丙午年 · 春</span>
+    </div>
+
+    <div class="searchbox">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+      检索武林轶事…
+    </div>
+
+    <!-- 主视觉 -->
+    <div class="hero">
+      <svg class="stroke-m" viewBox="0 0 390 260" preserveAspectRatio="none" aria-hidden="true">
+        <path class="main" d="M-20 30 C 120 90, 260 160, 420 250" fill="none" stroke="#2B2B2B" stroke-width="22" stroke-linecap="round" opacity=".5"/>
+        <path class="main" d="M-16 36 C 124 96, 264 166, 416 246" fill="none" stroke="#EDE8DC" stroke-width="2" stroke-dasharray="2 18" opacity=".6"/>
+        <!-- 朱砂内芯：剑痕中段一处 -->
+        <path d="M160 106 C 200 124, 226 138, 254 154" fill="none" stroke="#B3402E" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+        <circle class="splash" cx="254" cy="154" r="0" fill="#2B2B2B"/>
+        <circle cx="110" cy="78" r="4" fill="#2B2B2B" opacity=".45"/>
+        <circle cx="330" cy="196" r="5" fill="#2B2B2B" opacity=".4"/>
+      </svg>
+      <!-- 竹叶 -->
+      <svg class="bamboo-leaf leaf-slow" style="right:36px;top:14px" width="24" height="32" viewBox="0 0 34 46"><path d="M17 44 C 12 30, 14 16, 24 4 C 20 18, 20 32, 17 44 Z" fill="#3E6B4F" opacity=".8"/></svg>
+      <svg class="bamboo-leaf leaf-slow l2" style="right:110px;top:60px" width="20" height="28" viewBox="0 0 34 46"><path d="M17 44 C 12 30, 14 16, 24 4 C 20 18, 20 32, 17 44 Z" fill="#3E6B4F" opacity=".6"/></svg>
+
+      <span class="kicker">卷 首 语</span>
+      <h1>笔落惊风雨<span class="jian">侠 以 文 传</span></h1>
+      <p>今夜首更：《雁门残雪》第七回 · 孤骑出塞，雪没刀环。</p>
+      <div class="hero-cta">
+        <button class="btn-ink">入楼阅卷</button>
+        <button class="btn-ghost">提笔投稿</button>
+      </div>
+      <div class="seal-corner"><div class="seal">江湖<br>夜雨</div></div>
+    </div>
+
+    <!-- 论剑台 -->
+    <section>
+      <div class="sec-head">
+        <h3>论剑台</h3><span class="bi">一 帖 一 招</span>
+        <div class="rule"><svg width="100%" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 4 C 70 2, 130 6, 200 4" fill="none" stroke="#2B2B2B" stroke-opacity=".35" stroke-width="2" stroke-dasharray="1 8"/></svg></div>
+      </div>
+      <div class="card">
+        <h4><span class="dot"></span>今夜笔战</h4>
+        <div class="article"><b>《雁门残雪》第七回 · 孤骑出塞</b><span>苏晚照 <span class="tagz">刀客行 · 12,847 阅读</span></span></div>
+        <div class="article"><b>短打：渡口无名渡，一人一篙一雪夜</b><span>青箬笠 <span class="tagz">短篇 · 6,302 阅读</span></span></div>
+        <div class="article"><b>考据：宋人腰刀形制与「柳叶」之辨</b><span>抱甕翁 <span class="tagz">考据 · 4,118 阅读</span></span></div>
+        <div class="article"><b>《断桥听雪》终回 · 断桥不断</b><span>陆听潮 <span class="tagz">长篇 · 9,760 阅读</span></span></div>
+      </div>
+    </section>
+
+    <!-- 兵器谱 -->
+    <section>
+      <div class="sec-head">
+        <h3>兵器谱</h3><span class="bi">小 考 有 据</span>
+        <div class="rule"><svg width="100%" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 4 C 70 6, 130 2, 200 4" fill="none" stroke="#2B2B2B" stroke-opacity=".35" stroke-width="2" stroke-dasharray="1 8"/></svg></div>
+      </div>
+      <div class="weapons">
+        <div class="weapon">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#2B2B2B" stroke-width="1.6"><path d="M4 28 L22 10 l4-6 2 2-6 4 Z"/><path d="M6 22 l4 4"/></svg>
+          <div class="wn">柳叶刀<em>谱十一</em></div>
+          <div class="wd">刃三尺一寸 · 雁门苏氏旧物</div>
+        </div>
+        <div class="weapon">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#2B2B2B" stroke-width="1.6"><path d="M16 3 L19 24 L16 29 L13 24 Z"/><path d="M10 8 h12"/></svg>
+          <div class="wn">青锋剑<em>谱七</em></div>
+          <div class="wd">鞘雕竹节 · 楼藏复刻图</div>
+        </div>
+        <div class="weapon">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#2B2B2B" stroke-width="1.6"><path d="M8 6 c0 10 3 16 8 22 5-6 8-12 8-22 -3 2-13 2-16 0 Z"/></svg>
+          <div class="wn">乌篷酒壶<em>杂器</em></div>
+          <div class="wd">三十年未启封</div>
+        </div>
+        <div class="weapon">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#2B2B2B" stroke-width="1.6"><path d="M4 20 a12 9 0 0 1 24 0 Z"/><path d="M4 20 h24"/><path d="M16 11 v-5"/></svg>
+          <div class="wn">青竹斗笠<em>杂器</em></div>
+          <div class="wd">无名渡口遗物</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 藏卷阁 -->
+    <section>
+      <div class="sec-head">
+        <h3>藏卷阁</h3><span class="bi">皆 有 题 跋</span>
+        <div class="rule"><svg width="100%" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 4 C 70 2, 130 6, 200 4" fill="none" stroke="#2B2B2B" stroke-opacity=".35" stroke-width="2" stroke-dasharray="1 8"/></svg></div>
+      </div>
+      <div class="shelf">
+        <div class="scroll">
+          <div class="sv">雁门残雪</div>
+          <p>边塞刀客行。苏氏独存幼女携半卷刀谱北渡。</p>
+          <div class="meta">苏晚照 · <i>连载中</i> 7/81 回</div>
+        </div>
+        <div class="scroll">
+          <div class="sv">断桥听雪</div>
+          <p>江南雪夜断桥重逢，一柄青锋两处旧怨。</p>
+          <div class="meta">陆听潮 · <i>全本</i> 42 章</div>
+        </div>
+        <div class="scroll">
+          <div class="sv">渡口考</div>
+          <p>江南无名渡口十七处，形制口诀皆有条目。</p>
+          <div class="meta">抱甕翁 · <i>增订二版</i></div>
+        </div>
+        <div class="scroll">
+          <div class="sv">酒葫芦志</div>
+          <p>以一只空葫芦起兴，写江湖人的醉与醒。</p>
+          <div class="meta">半盏 · <i>全本</i> 30 篇</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 侠客榜 -->
+    <section>
+      <div class="sec-head">
+        <h3>侠客榜</h3><span class="bi">本 月</span>
+        <div class="rule"><svg width="100%" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 4 C 70 6, 130 2, 200 4" fill="none" stroke="#2B2B2B" stroke-opacity=".35" stroke-width="2" stroke-dasharray="1 8"/></svg></div>
+      </div>
+      <div class="card">
+        <div class="rank"><span class="no">壹</span><span class="rn">白猿剑歌</span><span class="rs">2,408 票</span></div>
+        <div class="rank"><span class="no">贰</span><span class="rn">苏晚照</span><span class="rs">1,973 票</span></div>
+        <div class="rank"><span class="no">叁</span><span class="rn">青箬笠</span><span class="rs">1,851 票</span></div>
+        <div class="rank"><span class="no">肆</span><span class="rn">陆听潮</span><span class="rs">1,466 票</span></div>
+        <div class="rank"><span class="no">伍</span><span class="rn">抱甕翁</span><span class="rs">1,102 票</span></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="colophon">听雨楼 · 武侠典籍阁<br>丙午年春重修 · 卷帙三万零六百</div>
+    </footer>
+  </main>
+
+  <!-- 底部 Tab -->
+  <div class="tabbar">
+    <a class="tab on" href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.7"><path d="M4 20 L16 8 l4-5 1 1-5 4 Z"/></svg>
+      论剑<span class="bar"></span>
+    </a>
+    <a class="tab" href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.7"><path d="M12 3 L14.5 18 L12 21 L9.5 18 Z"/><path d="M8 7 h8"/></svg>
+      兵器<span class="bar"></span>
+    </a>
+    <a class="tab" href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.7"><path d="M6 3 h10 l2 2 v15 l-2 1 H6 Z"/><path d="M9 8 h6"/><path d="M9 12 h6"/></svg>
+      藏卷<span class="bar"></span>
+    </a>
+    <a class="tab" href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.7"><circle cx="12" cy="8" r="3.5"/><path d="M5 20 c1-5 13-5 14 0"/></svg>
+      侠客<span class="bar"></span>
+    </a>
+    <a class="tab" href="#">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9 h8"/><path d="M8 13 h8"/><path d="M8 17 h5"/></svg>
+      我的<span class="bar"></span>
+    </a>
+  </div>
+</div>
+</body>
+</html>
