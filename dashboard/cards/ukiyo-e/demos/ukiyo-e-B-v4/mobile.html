@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海道屋 · 东海道旅宿预订（移动端）</title>
+<style>
+:root{
+  --paper:#EFE7D5; --paper-2:#E6DBC2; --pru:#1E3A5F; --pru-deep:#16293F;
+  --verm:#C8102E; --pine:#4A6B5E; --ink:#2B2620; --ink-soft:#5A5244;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{background:var(--paper);}
+body{
+  font-family:"Songti SC","Noto Serif SC","SimSun",serif;
+  color:var(--ink);background:var(--paper);position:relative;
+  padding-bottom:70px; /* 底部 Tab 栏占位 */
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.5;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0.17 0 0 0 0 0.15 0 0 0 0 0.11 0 0 0 0.05 0"/></filter><rect width="140" height="140" filter="url(%23n)"/></svg>');
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+.ic{width:18px;height:18px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* 顶栏 */
+.top{
+  height:60px;display:flex;align-items:center;gap:12px;padding:0 18px;
+  border-bottom:1px solid var(--ink);background:var(--paper);
+  position:sticky;top:0;z-index:10;
+}
+.seal{
+  width:34px;height:34px;background:var(--verm);color:var(--paper);flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;
+  border:1px solid var(--ink);
+}
+.top .name{font-size:17px;font-weight:700;letter-spacing:4px;line-height:1.2;}
+.top .name small{display:block;font-size:9px;letter-spacing:3px;color:var(--ink-soft);font-weight:400;}
+.top .ic-btn{margin-left:auto;width:38px;height:38px;border:1px solid var(--ink);background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;}
+.top .ic-btn:active{background:var(--pru);color:var(--paper);}
+
+/* 头图：小浪 + 竖签 */
+.hero{position:relative;height:300px;overflow:hidden;border-bottom:1px solid var(--ink);background:linear-gradient(to bottom,var(--pru-deep),var(--pru));}
+.hero svg{position:absolute;bottom:0;right:-40px;width:520px;height:auto;}
+.hero .sig{
+  position:absolute;top:22px;left:18px;z-index:2;
+  writing-mode:vertical-rl;background:var(--paper);border:1px solid var(--ink);
+  padding:14px 10px 12px;position:absolute;
+}
+.hero .sig::after{content:"";position:absolute;left:3px;top:3px;width:100%;height:100%;background:var(--pine);z-index:-1;}
+.hero .sig h1{font-size:26px;letter-spacing:10px;font-weight:700;}
+.hero .sig .sub{font-size:10px;letter-spacing:5px;color:var(--ink-soft);margin-top:10px;}
+.hero .sig .sig-seal{
+  writing-mode:horizontal-tb;width:22px;height:22px;margin:12px auto 0;
+  background:var(--verm);color:var(--paper);font-size:10px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);
+}
+.hero .pitch{position:absolute;left:18px;bottom:76px;z-index:2;color:var(--paper);max-width:250px;}
+.hero .pitch h2{font-size:22px;line-height:1.5;letter-spacing:3px;font-weight:700;}
+.hero .pitch p{margin-top:10px;font-size:12px;line-height:1.9;color:#D8CFBA;}
+/* 检索条 */
+.find{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  display:flex;background:var(--paper);border-top:1px solid var(--ink);
+  box-shadow:4px 4px 0 var(--pru);
+}
+.find .field{flex:1;padding:12px 14px;border-right:1px solid var(--ink);}
+.find .field label{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:3px;color:var(--ink-soft);margin-bottom:5px;}
+.find .field select,.find .field input{border:none;background:transparent;font-family:inherit;font-size:13px;color:var(--ink);outline:none;width:100%;}
+.find .go{background:var(--pru);color:var(--paper);border:none;padding:0 16px;font-size:13px;letter-spacing:2px;}
+
+/* 区块 */
+section{padding:32px 18px;}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;border-bottom:1px solid var(--ink);padding-bottom:14px;}
+.sec-head .tag{background:var(--pru);color:var(--paper);padding:6px 10px;font-size:12px;letter-spacing:4px;border:1px solid var(--ink);}
+.sec-head h3{font-size:17px;letter-spacing:2px;}
+.sec-head .more{margin-left:auto;font-size:12px;color:var(--pru);letter-spacing:1px;}
+
+/* 路线卡（横向滑动条） */
+.chips{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;}
+.chips::-webkit-scrollbar{display:none;}
+.route{
+  flex:0 0 260px;border:1px solid var(--ink);background:var(--paper);
+}
+.route .band{height:86px;position:relative;overflow:hidden;border-bottom:1px solid var(--ink);}
+.route .band svg{position:absolute;bottom:0;left:0;width:100%;}
+.route .band .num{position:absolute;top:10px;left:12px;color:var(--paper);font-size:10px;letter-spacing:2px;border:1px solid var(--paper);padding:2px 8px;}
+.route .body{padding:16px;}
+.route .body h4{font-size:15px;letter-spacing:2px;}
+.route .body .meta{margin-top:8px;font-size:11px;color:var(--ink-soft);display:flex;gap:10px;}
+.route .body .desc{margin-top:10px;font-size:12px;line-height:1.8;color:var(--ink-soft);}
+.route .foot{display:flex;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--ink);}
+.route .price{font-size:16px;font-weight:700;color:var(--pru);}
+.route .price small{font-size:10px;color:var(--ink-soft);font-weight:400;margin-right:3px;}
+.route .foot .btn-line{margin-left:auto;background:transparent;border:1px solid var(--ink);color:var(--ink);padding:6px 12px;font-size:12px;letter-spacing:2px;}
+.route .foot .btn-line:active{background:var(--pru);color:var(--paper);}
+
+/* 宿坊列表（单列卡） */
+.stay{border:1px solid var(--ink);background:var(--paper);padding:16px;margin-bottom:14px;}
+.stay:nth-child(even){background:var(--paper-2);}
+.stay .head{display:flex;align-items:center;gap:12px;}
+.stay .mark{width:40px;height:40px;flex:none;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:var(--pru);background:var(--paper);}
+.stay:nth-child(2) .mark{color:var(--pine);}
+.stay:nth-child(3) .mark{color:var(--verm);}
+.stay:nth-child(4) .mark{color:var(--pru);}
+.stay .head h4{font-size:15px;letter-spacing:1px;}
+.stay .head p{font-size:11px;color:var(--ink-soft);margin-top:4px;display:flex;align-items:center;gap:5px;}
+.stay .head p .ic{width:13px;height:13px;}
+.stay .tagline{margin-top:10px;font-size:12px;line-height:1.8;color:var(--ink-soft);}
+.stay .foot{display:flex;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--ink);}
+.stay .stars{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--ink-soft);}
+.stay .stars .ic{width:12px;height:12px;color:var(--pru);}
+.stay .foot .buy{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.stay .foot b{font-size:17px;color:var(--pru);}
+.stay .foot .btn-line{background:transparent;border:1px solid var(--ink);padding:6px 14px;font-size:12px;letter-spacing:2px;color:var(--ink);}
+.stay .foot .btn-line:active{background:var(--pru);color:var(--paper);}
+
+/* 手帖 */
+.note{border:1px solid var(--ink);background:var(--paper);padding:16px;margin-bottom:14px;display:flex;gap:14px;}
+.note .no{writing-mode:vertical-rl;font-size:11px;letter-spacing:3px;color:var(--paper);background:var(--pru);padding:10px 5px;border:1px solid var(--ink);flex:none;}
+.note:nth-child(odd) .no{background:var(--pine);}
+.note h4{font-size:14px;letter-spacing:1px;line-height:1.5;}
+.note p{font-size:12px;color:var(--ink-soft);line-height:1.8;margin-top:8px;}
+.note .src{margin-top:8px;font-size:10px;color:var(--ink-soft);letter-spacing:2px;}
+
+/* 底部 Tab 栏 */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;height:60px;
+  background:var(--paper);border-top:1px solid var(--ink);
+  display:flex;
+}
+.tabbar .tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:10px;letter-spacing:2px;color:var(--ink-soft);background:none;border:none;
+}
+.tabbar .tab .ic{width:20px;height:20px;}
+.tabbar .tab.on{color:var(--pru);font-weight:700;box-shadow:inset 0 3px 0 var(--pru);}
+.tabbar .tab.book{color:var(--paper);background:var(--verm);box-shadow:none;}
+.tabbar .tab.book span{letter-spacing:3px;font-weight:700;}
+
+#toast{
+  position:fixed;left:50%;bottom:84px;transform:translate(-50%,16px);
+  background:var(--ink);color:var(--paper);padding:10px 20px;font-size:13px;
+  letter-spacing:2px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:100;
+  max-width:82%;text-align:center;
+}
+#toast.on{opacity:1;transform:translate(-50%,0);}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm12-4v4M8 3v4m-4 4h16m-9 4h1m0 0v3"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 17.75l-6.172 3.245l1.179-6.873l-5-4.867l6.9-1l3.086-6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3 7l6-3l6 3l6-3v13l-6 3l-6-3l-6 3zm6-3v13m6-10v13"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0m7 2h11v-2a3 3 0 0 0-3-3h-8zm-7 3h18"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 9h18l-2-9m-14 9V9h14v12m-7-14l-9 5V7l9-5l9 5v4l-9-5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19.5 12.572L12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.566"/></symbol>
+</defs></svg>
+
+<!-- 顶栏 -->
+<div class="top">
+  <div class="seal">海</div>
+  <div class="name">海道屋<small>KAIDOUYA · 旅宿案内</small></div>
+  <button class="ic-btn" onclick="toast('检索宿坊（演示）')"><svg class="ic"><use href="#i-search"/></svg></button>
+</div>
+
+<!-- 头图 -->
+<div class="hero">
+  <svg viewBox="0 0 520 240" fill="none" aria-hidden="true">
+    <path d="M200 140 L300 60 L345 90 L385 55 L470 140 Z" fill="#2C4A6E"/>
+    <path d="M345 90 L385 55 L410 72 L392 88 L360 80 Z" fill="#EFE7D5"/>
+    <circle cx="70" cy="80" r="34" fill="#C8102E"/>
+    <path d="M0 160 H520" stroke="#4C6A8F" stroke-width="3"/>
+    <path d="M0 184 H520" stroke="#3A5A80" stroke-width="3"/>
+    <path d="M520 240 V118 C450 100 380 130 352 182 C330 224 360 252 400 248 C426 245 440 224 430 208 C424 198 408 197 402 206 C406 190 422 185 434 194 C450 208 444 240 414 258 L520 240 Z" fill="#1E3A5F"/>
+    <path d="M352 182 C330 224 360 252 400 248 C416 246 428 238 434 226 L520 240 L300 240 C296 218 318 196 352 182 Z" fill="#16293F"/>
+    <path d="M434 194 C428 189 419 190 414 196 C419 201 428 200 434 194 Z" fill="#EFE7D5"/>
+    <path d="M388 210 C379 209 373 215 375 222 C383 224 389 218 388 210 Z" fill="#EFE7D5"/>
+    <g stroke="#EFE7D5" stroke-width="2.5">
+      <path d="M150 60 l10 -7 l10 7"/><path d="M188 48 l9 -6 l9 6"/>
+    </g>
+  </svg>
+  <div class="sig"><h1>東海道</h1><div class="sub">五十三次</div><div class="sig-seal">海道</div></div>
+  <div class="pitch">
+    <h2>三百年前的旅路<br>今晚落脚何处</h2>
+    <p>沿旧东海道订老宿坊与旅笼。</p>
+  </div>
+  <div class="find">
+    <div class="field">
+      <label><svg class="ic"><use href="#i-map"/></svg>宿场</label>
+      <select><option>箱根宿 · 第 10 次</option><option>品川宿 · 第 1 次</option><option>鞠子宿 · 第 20 次</option></select>
+    </div>
+    <div class="field">
+      <label><svg class="ic"><use href="#i-cal"/></svg>投宿</label>
+      <input type="text" value="腊月十八 · 两晚">
+    </div>
+    <button class="go" onclick="toast('正在检索箱根宿一带的宿坊…')"><svg class="ic"><use href="#i-search"/></svg></button>
+  </div>
+</div>
+
+<!-- 旅路精选：横向滑动 -->
+<section>
+  <div class="sec-head"><div class="tag">旅路</div><h3>旅路精选</h3><a class="more" href="#" onclick="toast('十六程全录（演示）');return false;">全部 ›</a></div>
+  <div class="chips">
+    <div class="route">
+      <div class="band" style="background:#2C4A6E;">
+        <span class="num">第十次 · 箱根</span>
+        <svg viewBox="0 0 260 86" fill="none"><path d="M30 86 L110 26 L145 46 L180 18 L240 86 Z" fill="#1E3A5F"/><path d="M0 64 H260" stroke="#4C6A8F" stroke-width="2.5"/><path d="M0 78 H260" stroke="#16293F" stroke-width="2.5"/></svg>
+      </div>
+      <div class="body">
+        <h4>箱根 · 芦之湖渡与关所</h4>
+        <div class="meta"><span>三天两晚</span><span>导览一日</span></div>
+        <p class="desc">翻越箱根旧道，渡芦之湖，看湖上鸟居与富士同框。</p>
+        <div class="foot"><div class="price"><small>每人</small>¥58,000 起</div><button class="btn-line" onclick="toast('箱根程详情（演示）')">看行程</button></div>
+      </div>
+    </div>
+    <div class="route">
+      <div class="band" style="background:#3E5A52;">
+        <span class="num">第二十次 · 鞠子</span>
+        <svg viewBox="0 0 260 86" fill="none"><path d="M20 86 C80 40 190 40 250 86 Z" fill="#4A6B5E"/><path d="M100 86 L130 50 L160 86 Z" fill="#2E453D"/><circle cx="215" cy="34" r="16" fill="#EFE7D5"/><path d="M0 74 H260" stroke="#2E453D" stroke-width="2.5"/></svg>
+      </div>
+      <div class="body">
+        <h4>鞠子 · 逆转富士的薮原</h4>
+        <div class="meta"><span>两天一晚</span><span>温泉券</span></div>
+        <p class="desc">宿木造旅笼，清晨观「逆转富士」倒影，午后汤泉。</p>
+        <div class="foot"><div class="price"><small>每人</small>¥36,000 起</div><button class="btn-line" onclick="toast('鞠子程详情（演示）')">看行程</button></div>
+      </div>
+    </div>
+    <div class="route">
+      <div class="band" style="background:#233D5C;">
+        <span class="num">第三十次 · 白须</span>
+        <svg viewBox="0 0 260 86" fill="none"><path d="M0 56 C50 44 110 62 170 52 C215 46 245 58 260 52 V86 H0 Z" fill="#1E3A5F"/><path d="M0 70 C60 60 130 76 190 66 V86 H0 Z" fill="#16293F"/><circle cx="45" cy="30" r="14" fill="#C8102E"/></svg>
+      </div>
+      <div class="body">
+        <h4>白须 · 浜名湖的月待</h4>
+        <div class="meta"><span>四天三晚</span><span>船票含</span></div>
+        <p class="desc">宿湖畔旅馆「月待」，夜泊看月出湖面，晨食活鱼朝膳。</p>
+        <div class="foot"><div class="price"><small>每人</small>¥72,000 起</div><button class="btn-line" onclick="toast('白须程详情（演示）')">看行程</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 宿坊一览：单列 -->
+<section style="background:var(--paper-2);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);">
+  <div class="sec-head"><div class="tag" style="background:var(--pine);">宿坊</div><h3>本周可订</h3><a class="more" href="#" onclick="toast('五十三宿全录（演示）');return false;">全录 ›</a></div>
+  <div class="stay">
+    <div class="head">
+      <div class="mark">品</div>
+      <div><h4>平八宿坊 · 品川宿</h4><p><svg class="ic"><use href="#i-bed"/></svg>木造二层 · 八叠两间</p></div>
+    </div>
+    <p class="tagline">天保年间旧旅笼改筑，望楼可看海路入港的帆影。晚膳供金目鲷盐烧。</p>
+    <div class="foot">
+      <div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><span>4.6</span></div>
+      <div class="buy"><b>¥12,800</b><button class="btn-line" onclick="toast('平八宿坊 · 已加入预订（演示）')">预订</button></div>
+    </div>
+  </div>
+  <div class="stay">
+    <div class="head">
+      <div class="mark">箱</div>
+      <div><h4>塔之泽山庄 · 箱根宿</h4><p><svg class="ic"><use href="#i-bed"/></svg>川床露天 · 步行六町</p></div>
+    </div>
+    <p class="tagline">山庄悬于早川之上，泉温四十一度；雪夜泡汤，听水声与落雪各半。</p>
+    <div class="foot">
+      <div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><span>4.9</span></div>
+      <div class="buy"><b>¥26,000</b><button class="btn-line" onclick="toast('塔之泽山庄 · 已加入预订（演示）')">预订</button></div>
+    </div>
+  </div>
+  <div class="stay">
+    <div class="head">
+      <div class="mark">鸣</div>
+      <div><h4>鸣海旅笼 · 鸣海宿</h4><p><svg class="ic"><use href="#i-bed"/></svg>茅葺屋根 · 土间围炉</p></div>
+    </div>
+    <p class="tagline">围炉夜话配六斗米乌冬；晨起推门即是鸣海潟的滩线与松原。</p>
+    <div class="foot">
+      <div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><span>4.4</span></div>
+      <div class="buy"><b>¥9,600</b><button class="btn-line" onclick="toast('鸣海旅笼 · 已加入预订（演示）')">预订</button></div>
+    </div>
+  </div>
+  <div class="stay">
+    <div class="head">
+      <div class="mark">龟</div>
+      <div><h4>龟山新阵屋 · 龟山宿</h4><p><svg class="ic"><use href="#i-bed"/></svg>书院造 · 庭园借景</p></div>
+    </div>
+    <p class="tagline">旧代官阵屋遗构，「土瓶蒸」与伊势虾一泊二食闻名宿场。</p>
+    <div class="foot">
+      <div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><span>4.8</span></div>
+      <div class="buy"><b>¥31,500</b><button class="btn-line" onclick="toast('龟山新阵屋 · 已加入预订（演示）')">预订</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 版画手帖 -->
+<section>
+  <div class="sec-head"><div class="tag">手帖</div><h3>版画手帖</h3><a class="more" href="#" onclick="toast('手帖总目（演示）');return false;">总目 ›</a></div>
+  <div class="note"><div class="no">其一</div><div><h4>庄野白雨：早上的骤雨与下午的驿道</h4><p>广重把雨画成斜的墨线阵。实测庄野宿一带骤雨多在午前十时前后过境，过境即晴。</p><div class="src">第二十二次 · 腊月更新</div></div></div>
+  <div class="note"><div class="no">其二</div><div><h4>蒲原夜之雪：雪见席怎么选</h4><p>看檐深与窗低：檐浅了雪光刺眼，窗高了看不见庭中落雪的厚度。蒲原一带三家有雪见席，两家达标。</p><div class="src">第十五次 · 腊月更新</div></div></div>
+</section>
+
+<!-- 底部 Tab -->
+<div class="tabbar">
+  <button class="tab on" onclick="setTab(this)"><svg class="ic"><use href="#i-home"/></svg>发现</button>
+  <button class="tab" onclick="setTab(this)"><svg class="ic"><use href="#i-map"/></svg>旅路</button>
+  <button class="tab book" onclick="toast('已进入预订流程（演示）')"><span>预订</span></button>
+  <button class="tab" onclick="setTab(this)"><svg class="ic"><use href="#i-heart"/></svg>收藏</button>
+  <button class="tab" onclick="setTab(this)"><svg class="ic"><use href="#i-user"/></svg>我的</button>
+</div>
+
+<div id="toast"></div>
+<script>
+var t;
+function toast(m){
+  var el=document.getElementById('toast');
+  el.textContent=m;el.classList.add('on');
+  clearTimeout(t);t=setTimeout(function(){el.classList.remove('on');},2200);
+}
+function setTab(btn){
+  document.querySelectorAll('.tabbar .tab').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>

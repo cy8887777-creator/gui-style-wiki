@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>铁蔷薇飞艇航运局 · 调度台</title>
+<style>
+  :root{
+    --wood:#4A3524; --wood-deep:#3A291B; --wood-dark:#2E2117;
+    --brass:#C9A227; --brass-hi:#E3C25A; --brass-dim:#8F741F;
+    --copper:#B87333; --copper-dim:#8A5526;
+    --steam:#E8DCC8; --steam-dim:#C9BBA0; --steam-faint:rgba(232,220,200,.08);
+    --shadow-warm:rgba(20,12,4,.45);
+    --serif:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:var(--serif); color:var(--steam); background:var(--wood-dark);
+    background-image:
+      radial-gradient(ellipse 1200px 600px at 70% -10%, rgba(201,162,39,.07), transparent 60%),
+      radial-gradient(ellipse 900px 500px at 10% 110%, rgba(184,115,51,.06), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 2px, transparent 2px 5px),
+      linear-gradient(160deg, #503A27 0%, #3E2D1E 45%, #2E2117 100%);
+    min-height:100vh;
+  }
+  ::selection{background:var(--brass);color:var(--wood-dark);}
+  a{color:var(--brass-hi);text-decoration:none;}
+  /* ============ 布局骨架 ============ */
+  .shell{display:grid;grid-template-columns:236px 1fr;min-height:100vh;}
+  /* ============ 左侧导航（黄铜铆接铜牌栏） ============ */
+  .side{
+    background:linear-gradient(180deg,#54402B 0%, #46331F 55%, #382818 100%);
+    border-right:1px solid var(--brass-dim);
+    box-shadow:inset -6px 0 14px rgba(0,0,0,.28), 3px 0 10px var(--shadow-warm);
+    position:relative; padding:22px 0 18px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .side::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 3px, transparent 3px 7px);
+  }
+  .brand{display:flex;align-items:center;gap:12px;padding:2px 18px 18px;border-bottom:1px solid rgba(201,162,39,.35);margin-bottom:10px;}
+  .brand-gear{width:44px;height:44px;flex:none;animation:spinSlow 26s linear infinite;}
+  .brand-name{font-size:15px;letter-spacing:.28em;color:var(--brass-hi);text-transform:uppercase;font-weight:700;
+    text-shadow:0 1px 0 #20160c, 0 0 6px rgba(227,194,90,.25);}
+  .brand-sub{font-size:11px;color:var(--steam-dim);letter-spacing:.12em;margin-top:3px;}
+  .nav-sec{padding:8px 16px 2px;font-size:11px;letter-spacing:.3em;color:var(--copper);text-transform:uppercase;}
+  .nav-item{
+    display:flex;align-items:center;gap:10px;margin:2px 10px;padding:9px 12px;
+    border:1px solid transparent;border-radius:6px;color:var(--steam-dim);font-size:13.5px;letter-spacing:.04em;
+    transition:background .25s, border-color .25s, color .25s;
+  }
+  .nav-item svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5;}
+  .nav-item:hover{color:var(--steam);background:var(--steam-faint);border-color:rgba(201,162,39,.3);}
+  .nav-item.on{
+    color:var(--brass-hi);border-color:var(--brass);
+    background:linear-gradient(90deg, rgba(201,162,39,.16), rgba(201,162,39,.05));
+    box-shadow:inset 0 0 0 1px rgba(227,194,90,.25), 0 2px 5px rgba(0,0,0,.25);
+    position:relative;
+  }
+  .nav-item.on::before,.nav-item.on::after{
+    content:"";position:absolute;left:5px;width:5px;height:5px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--brass-hi), var(--brass-dim) 70%);
+    box-shadow:0 1px 1px rgba(0,0,0,.5);
+  }
+  .nav-item.on::before{top:-3px;} .nav-item.on::after{bottom:-3px;}
+  .side-foot{margin-top:auto;padding:14px 18px 4px;border-top:1px solid rgba(201,162,39,.3);font-size:11px;color:var(--steam-dim);line-height:1.8;letter-spacing:.06em;}
+  .side-foot b{color:var(--brass-hi);letter-spacing:.15em;}
+  /* ============ 主区 ============ */
+  main{padding:22px 28px 34px;display:flex;flex-direction:column;gap:20px;max-width:1204px;}
+  .topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+    border-bottom:2px solid var(--brass-dim);padding-bottom:14px;position:relative;}
+  .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:rgba(201,162,39,.35);}
+  h1{font-size:26px;letter-spacing:.2em;color:var(--brass-hi);font-weight:700;
+    text-shadow:0 2px 0 rgba(24,15,7,.9), 0 0 10px rgba(201,162,39,.18);}
+  .crumb{font-size:12px;color:var(--steam-dim);letter-spacing:.18em;margin-top:5px;text-transform:uppercase;}
+  .top-actions{display:flex;gap:10px;align-items:center;}
+  .clock{
+    border:1px solid var(--brass);border-radius:24px;padding:7px 16px;font-size:12.5px;letter-spacing:.14em;color:var(--brass-hi);
+    background:radial-gradient(ellipse at 50% 120%, rgba(201,162,39,.16), rgba(0,0,0,.25));
+    box-shadow:inset 0 1px 0 rgba(232,220,200,.15), 0 2px 6px rgba(0,0,0,.35);
+  }
+  /* ============ 黄铜按钮 / 阀门控件 ============ */
+  .btn{
+    font-family:var(--serif);cursor:pointer;font-size:12.5px;letter-spacing:.16em;padding:9px 18px;border-radius:18px;
+    border:1px solid var(--brass-dim);color:var(--steam);
+    background:linear-gradient(180deg,#5A452E,#46331F);
+    box-shadow:inset 0 1px 0 rgba(232,220,200,.18), 0 2px 5px rgba(0,0,0,.35);
+    transition:filter .3s, box-shadow .3s, color .3s;
+  }
+  .btn:hover{filter:brightness(1.15);color:var(--brass-hi);box-shadow:inset 0 1px 0 rgba(232,220,200,.2), 0 3px 8px rgba(0,0,0,.45), 0 0 8px rgba(201,162,39,.2);}
+  .btn.primary{
+    color:#2B1D0E;border-color:var(--brass-hi);
+    background:linear-gradient(180deg,var(--brass-hi) 0%, var(--brass) 55%, #A1871F 100%);
+    box-shadow:inset 0 1px 0 rgba(255,240,200,.6), 0 2px 6px rgba(0,0,0,.4), 0 0 10px rgba(201,162,39,.25);
+    font-weight:700;
+  }
+  /* ============ 仪表排（四枚圆形压力表） ============ */
+  .gauge-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .gauge-card{
+    border-radius:14px;padding:16px 18px 14px;position:relative;
+    background:
+      radial-gradient(ellipse at 30% 0%, rgba(232,220,200,.07), transparent 55%),
+      linear-gradient(180deg,#54402B,#413020 70%,#382818);
+    border:1px solid var(--brass-dim);
+    box-shadow:inset 0 1px 0 rgba(232,220,200,.12), 0 4px 12px rgba(0,0,0,.35);
+  }
+  .gauge-card::before{
+    content:"";position:absolute;inset:4px;border:1px solid rgba(201,162,39,.4);border-radius:10px;pointer-events:none;
+  }
+  .rivet{position:absolute;width:7px;height:7px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #E8DCC8, var(--copper) 45%, #5E3A18 85%);
+    box-shadow:0 1px 2px rgba(0,0,0,.6);}
+  .rivet.tl{top:8px;left:8px;} .rivet.tr{top:8px;right:8px;} .rivet.bl{bottom:8px;left:8px;} .rivet.br{bottom:8px;right:8px;}
+  .gauge-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+  .gauge-title{font-size:12.5px;letter-spacing:.22em;color:var(--brass-hi);text-transform:uppercase;}
+  .gauge-tag{font-size:10.5px;color:var(--steam-dim);letter-spacing:.08em;}
+  .gauge-body{display:flex;align-items:center;gap:14px;}
+  .gauge-num{font-size:27px;color:var(--steam);letter-spacing:.04em;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(0,0,0,.5);}
+  .gauge-num small{font-size:12px;color:var(--steam-dim);letter-spacing:.1em;}
+  .gauge-delta{font-size:11.5px;letter-spacing:.06em;margin-top:3px;}
+  .up{color:var(--brass-hi);} .down{color:var(--copper);}
+  /* 表盘 SVG */
+  .dial{width:78px;height:78px;flex:none;}
+  .needle{transform-origin:47px 47px;transition:transform 1.4s cubic-bezier(.34,1.2,.5,1);}
+  /* ============ 面板通用（铜牌容器） ============ */
+  .panel{
+    border-radius:14px;position:relative;
+    background:linear-gradient(180deg,#503C28 0%, #453320 60%, #3B2B1B 100%);
+    border:1px solid var(--brass-dim);
+    box-shadow:inset 0 1px 0 rgba(232,220,200,.1), 0 5px 14px rgba(0,0,0,.38);
+  }
+  .panel-head{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:13px 20px;border-bottom:1px solid rgba(201,162,39,.4);
+    background:linear-gradient(180deg, rgba(201,162,39,.1), transparent);
+  }
+  .panel-head h2{font-size:14px;letter-spacing:.24em;color:var(--brass-hi);text-transform:uppercase;font-weight:700;}
+  .panel-head .hint{font-size:11.5px;color:var(--steam-dim);letter-spacing:.1em;}
+  .panel-body{padding:16px 20px 20px;}
+  /* ============ 双栏：飞行队名册（表格铜牌） + 锅炉气压（玻璃管） ============ */
+  .cols{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;}
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead th{
+    text-align:left;font-size:11px;letter-spacing:.24em;color:var(--copper);text-transform:uppercase;font-weight:700;
+    padding:8px 10px;border-bottom:1px solid var(--brass-dim);
+  }
+  tbody td{padding:10px;border-bottom:1px solid rgba(201,162,39,.16);color:var(--steam);letter-spacing:.02em;vertical-align:middle;}
+  tbody tr{transition:background .25s;}
+  tbody tr:hover{background:var(--steam-faint);}
+  .ship-id{display:flex;align-items:center;gap:10px;}
+  .ship-badge{
+    width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--brass);
+    background:radial-gradient(circle at 35% 30%, rgba(227,194,90,.35), rgba(0,0,0,.3));
+    box-shadow:inset 0 0 4px rgba(0,0,0,.5);
+  }
+  .ship-badge svg{width:18px;height:18px;stroke:var(--brass-hi);fill:none;stroke-width:1.4;}
+  .ship-name{color:var(--brass-hi);letter-spacing:.1em;font-size:13.5px;}
+  .ship-route{font-size:11px;color:var(--steam-dim);margin-top:2px;letter-spacing:.06em;}
+  .st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.1em;padding:3px 10px;border-radius:11px;border:1px solid;}
+  .st i{width:6px;height:6px;border-radius:50%;display:inline-block;}
+  .st.cruise{color:var(--brass-hi);border-color:var(--brass-dim);background:rgba(201,162,39,.1);}
+  .st.cruise i{background:var(--brass-hi);box-shadow:0 0 5px var(--brass-hi);animation:pulse 2.6s ease-in-out infinite;}
+  .st.dock{color:var(--steam-dim);border-color:rgba(201,162,39,.3);}
+  .st.dock i{background:var(--steam-dim);}
+  .st.repair{color:var(--copper);border-color:var(--copper-dim);background:rgba(184,115,51,.1);}
+  .st.repair i{background:var(--copper);}
+  td.num{font-variant-numeric:tabular-nums;color:var(--steam);}
+  .bar{width:110px;height:9px;border-radius:5px;background:#33241574;border:1px solid rgba(201,162,39,.35);position:relative;overflow:hidden;}
+  .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;
+    background:linear-gradient(90deg,var(--copper),var(--brass-hi));box-shadow:inset 0 1px 0 rgba(232,220,200,.35);}
+  /* 玻璃管气压计 */
+  .tubes{display:flex;gap:18px;align-items:flex-end;height:238px;padding-top:6px;}
+  .tube-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .tube{
+    width:100%;height:196px;border-radius:10px/14px;position:relative;overflow:hidden;
+    border:1px solid rgba(201,162,39,.55);
+    background:linear-gradient(90deg, rgba(232,220,200,.06), rgba(232,220,200,.13) 18%, rgba(0,0,0,.24) 82%, rgba(232,220,200,.07));
+    box-shadow:inset 0 0 10px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
+  }
+  .tube::before{ /* 玻璃高光 */
+    content:"";position:absolute;top:4px;bottom:4px;left:9%;width:7%;border-radius:6px;
+    background:linear-gradient(180deg, rgba(255,248,230,.28), rgba(255,248,230,.05));
+  }
+  .mercury{position:absolute;left:0;right:0;bottom:0;transition:height 1.2s ease;
+    background:linear-gradient(180deg, var(--brass-hi), var(--copper) 40%, #7A4413);
+    box-shadow:0 -2px 8px rgba(227,194,90,.35);}
+  .mercury::after{content:"";position:absolute;top:-3px;left:0;right:0;height:6px;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 40%, #F2E2B0, var(--copper) 80%);}
+  .tube-scale{position:absolute;inset:0;}
+  .tube-scale i{position:absolute;left:0;right:0;height:1px;background:rgba(232,220,200,.18);}
+  .tube-scale i::after{content:attr(data-v);position:absolute;right:3px;top:-13px;font-size:9px;color:var(--steam-dim);letter-spacing:.06em;font-style:normal;}
+  .tube-label{font-size:11px;letter-spacing:.16em;color:var(--steam-dim);text-transform:uppercase;}
+  .tube-val{font-size:14px;color:var(--brass-hi);font-variant-numeric:tabular-nums;letter-spacing:.06em;}
+  /* ============ 蒸汽阀操作行 ============ */
+  .valve-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(201,162,39,.35);}
+  .valve{
+    width:52px;height:52px;border-radius:50%;flex:none;cursor:pointer;border:1px solid var(--brass);
+    background:radial-gradient(circle at 34% 28%, #5C4830, #3A291B 72%);
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.4);
+    position:relative;transition:transform .5s cubic-bezier(.3,1,.4,1), box-shadow .5s;
+  }
+  .valve::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed rgba(201,162,39,.6);}
+  .valve::after{content:"";position:absolute;top:5px;left:50%;width:3px;height:14px;margin-left:-1.5px;border-radius:2px;
+    background:linear-gradient(180deg,var(--brass-hi),var(--brass-dim));transform-origin:1.5px 21px;transition:transform .6s cubic-bezier(.3,1,.4,1);}
+  .valve.open{transform:rotate(120deg);box-shadow:inset 0 2px 4px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.4), 0 0 12px rgba(227,194,90,.3);}
+  .valve.open::after{transform:rotate(150deg);}
+  .valve-meta{display:flex;flex-direction:column;gap:2px;margin-right:14px;}
+  .valve-meta b{font-size:12px;letter-spacing:.18em;color:var(--brass-hi);text-transform:uppercase;}
+  .valve-meta span{font-size:11px;color:var(--steam-dim);letter-spacing:.06em;}
+  .steam-puff{position:relative;}
+  .steam-puff::after{
+    content:"";position:absolute;top:-14px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;
+    background:radial-gradient(circle, rgba(232,220,200,.5), transparent 70%);
+    opacity:0;pointer-events:none;
+  }
+  .steam-puff.puff::after{animation:puff 1.1s ease-out 1;}
+  /* ============ 齿轮咬合分区可视化 ============ */
+  .gears-panel .panel-body{display:flex;align-items:center;gap:26px;}
+  .gear-cluster{flex:none;position:relative;width:190px;height:170px;}
+  .g1{position:absolute;left:0;top:6px;width:112px;height:112px;animation:spinSlow 22s linear infinite;}
+  .g2{position:absolute;right:0;top:66px;width:86px;height:86px;animation:spinRev 15s linear infinite;}
+  .g3{position:absolute;left:74px;top:110px;width:56px;height:56px;animation:spinSlow 11s linear infinite;}
+  .gear-notes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;}
+  .gnote{padding:10px 14px;border:1px solid rgba(201,162,39,.35);border-radius:10px;background:var(--steam-faint);}
+  .gnote b{display:block;font-size:11.5px;letter-spacing:.2em;color:var(--brass-hi);text-transform:uppercase;margin-bottom:4px;}
+  .gnote span{font-size:12px;color:var(--steam-dim);line-height:1.65;}
+  /* ============ 电报式日志 ============ */
+  .log{font-size:12.5px;line-height:2;letter-spacing:.05em;color:var(--steam-dim);max-height:196px;overflow:auto;}
+  .log::-webkit-scrollbar{width:8px;} .log::-webkit-scrollbar-thumb{background:var(--brass-dim);border-radius:4px;}
+  .log p{padding:2px 0;border-bottom:1px dotted rgba(201,162,39,.22);}
+  .log time{color:var(--copper);margin-right:10px;font-variant-numeric:tabular-nums;}
+  .log b{color:var(--brass-hi);letter-spacing:.08em;}
+  /* ============ 页脚铭牌 ============ */
+  footer{margin-top:8px;padding:16px 4px 0;border-top:1px solid rgba(201,162,39,.3);
+    display:flex;justify-content:space-between;font-size:11px;color:var(--steam-dim);letter-spacing:.16em;text-transform:uppercase;}
+  footer b{color:var(--brass-hi);}
+  /* ============ 动效（机械逻辑：慢转/摆针/蒸汽） ============ */
+  @keyframes spinSlow{to{transform:rotate(360deg);}}
+  @keyframes spinRev{from{transform:rotate(360deg);}to{transform:rotate(0deg);}}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+  @keyframes puff{
+    0%{opacity:.9;transform:translate(0,0) scale(.5);}
+    100%{opacity:0;transform:translate(6px,-30px) scale(2.4);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .brand-gear,.g1,.g2,.g3,.st.cruise i{animation:none !important;}
+    .needle,.mercury,.valve{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- ===== 左侧黄铜导航 ===== -->
+  <aside class="side">
+    <div class="brand">
+      <svg class="brand-gear" viewBox="0 0 44 44" aria-hidden="true">
+        <g fill="none" stroke="#C9A227" stroke-width="2">
+          <circle cx="22" cy="22" r="13"/><circle cx="22" cy="22" r="5.5"/>
+          <g stroke-linecap="round">
+            <path d="M22 3v6M22 35v6M3 22h6M35 22h6M8.4 8.4l4.2 4.2M31.4 31.4l4.2 4.2M35.6 8.4l-4.2 4.2M12.6 31.4l-4.2 4.2"/>
+          </g>
+        </g>
+      </svg>
+      <div>
+        <div class="brand-name">铁蔷薇</div>
+        <div class="brand-sub">飞艇航运局 · 1889</div>
+      </div>
+    </div>
+    <div class="nav-sec">调度</div>
+    <a class="nav-item on" href="#">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-3M12 6.5v1.5M17.5 12H16M12 16v1.5M8 12H6.5"/></svg>
+      航线总览
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9M10 18v-4h4v4"/></svg>
+      飞行队名册
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="5"/><circle cx="16.5" cy="15" r="3.5"/><path d="M9 15v3M4 20h10"/></svg>
+      锅炉与气压
+    </a>
+    <div class="nav-sec">运营</div>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 3 10 2.5-6 1.5 3h5"/></svg>
+      运价电报表
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12.5h5"/></svg>
+      货运仓单
+    </a>
+    <a class="nav-item" href="#">
+      <svg viewBox="0 0 24 24"><path d="M12 4v4M12 16v4M4 12h4M16 12h4M7 7l2.5 2.5M17 7l-2.5 2.5M7 17l2.5-2.5M17 17l-2.5-2.5"/><circle cx="12" cy="12" r="3"/></svg>
+      机械维护台
+    </a>
+    <div class="side-foot">
+      值班工程师 <b>奥黛丽·芬奇</b><br>
+      执照编号 BR-4471 · 甲级锅炉
+    </div>
+  </aside>
+
+  <!-- ===== 主区 ===== -->
+  <main>
+    <div class="topbar">
+      <div>
+        <h1>航线调度总览</h1>
+        <div class="crumb">Iron Rose Airship Lines · Dispatch Console</div>
+      </div>
+      <div class="top-actions">
+        <span class="clock" id="clock">维多利亚历 1889 · 10:24</span>
+        <button class="btn">导出电报</button>
+        <button class="btn primary">发布航班令</button>
+      </div>
+    </div>
+
+    <!-- 四枚压力仪表 -->
+    <section class="gauge-row" aria-label="核心指标">
+      <div class="gauge-card">
+        <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+        <div class="gauge-top"><span class="gauge-title">在航飞艇</span><span class="gauge-tag">现役 14 艘</span></div>
+        <div class="gauge-body">
+          <svg class="dial" viewBox="0 0 94 94" aria-hidden="true">
+            <circle cx="47" cy="47" r="42" fill="#2E2117" stroke="#8F741F"/>
+            <circle cx="47" cy="47" r="42" fill="none" stroke="#E3C25A" stroke-width="2" stroke-dasharray="198 266" transform="rotate(120 47 47)"/>
+            <circle cx="47" cy="47" r="34" fill="none" stroke="rgba(232,220,200,.25)" stroke-width="1"/>
+            <g class="needle" style="transform:rotate(38deg)">
+              <path d="M47 47 L47 15" stroke="#C9A227" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M47 13 l3 6 h-6 z" fill="#C9A227"/>
+            </g>
+            <circle cx="47" cy="47" r="5" fill="#C9A227" stroke="#8F741F"/>
+          </svg>
+          <div><div class="gauge-num">9<small> / 14</small></div><div class="gauge-delta up">较昨日 +2 航次</div></div>
+        </div>
+      </div>
+      <div class="gauge-card">
+        <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+        <div class="gauge-top"><span class="gauge-title">平均航速</span><span class="gauge-tag">节 · knots</span></div>
+        <div class="gauge-body">
+          <svg class="dial" viewBox="0 0 94 94" aria-hidden="true">
+            <circle cx="47" cy="47" r="42" fill="#2E2117" stroke="#8F741F"/>
+            <circle cx="47" cy="47" r="42" fill="none" stroke="#E3C25A" stroke-width="2" stroke-dasharray="132 266" transform="rotate(120 47 47)"/>
+            <circle cx="47" cy="47" r="34" fill="none" stroke="rgba(232,220,200,.25)" stroke-width="1"/>
+            <g class="needle" style="transform:rotate(14deg)">
+              <path d="M47 47 L47 15" stroke="#C9A227" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M47 13 l3 6 h-6 z" fill="#C9A227"/>
+            </g>
+            <circle cx="47" cy="47" r="5" fill="#C9A227" stroke="#8F741F"/>
+          </svg>
+          <div><div class="gauge-num">31.6<small> 节</small></div><div class="gauge-delta up">顺风带 +1.2</div></div>
+        </div>
+      </div>
+      <div class="gauge-card">
+        <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+        <div class="gauge-top"><span class="gauge-title">锅炉压力</span><span class="gauge-tag">磅 / 平方英寸</span></div>
+        <div class="gauge-body">
+          <svg class="dial" viewBox="0 0 94 94" aria-hidden="true">
+            <circle cx="47" cy="47" r="42" fill="#2E2117" stroke="#8F741F"/>
+            <circle cx="47" cy="47" r="42" fill="none" stroke="#B87333" stroke-width="2" stroke-dasharray="164 266" transform="rotate(120 47 47)"/>
+            <circle cx="47" cy="47" r="34" fill="none" stroke="rgba(232,220,200,.25)" stroke-width="1"/>
+            <g class="needle" style="transform:rotate(58deg)">
+              <path d="M47 47 L47 15" stroke="#C9A227" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M47 13 l3 6 h-6 z" fill="#C9A227"/>
+            </g>
+            <circle cx="47" cy="47" r="5" fill="#C9A227" stroke="#8F741F"/>
+          </svg>
+          <div><div class="gauge-num">142<small> psi</small></div><div class="gauge-delta down">安全阈 185 psi</div></div>
+        </div>
+      </div>
+      <div class="gauge-card">
+        <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+        <div class="gauge-top"><span class="gauge-title">本月营收</span><span class="gauge-tag">金镑 · £</span></div>
+        <div class="gauge-body">
+          <svg class="dial" viewBox="0 0 94 94" aria-hidden="true">
+            <circle cx="47" cy="47" r="42" fill="#2E2117" stroke="#8F741F"/>
+            <circle cx="47" cy="47" r="42" fill="none" stroke="#E3C25A" stroke-width="2" stroke-dasharray="212 266" transform="rotate(120 47 47)"/>
+            <circle cx="47" cy="47" r="34" fill="none" stroke="rgba(232,220,200,.25)" stroke-width="1"/>
+            <g class="needle" style="transform:rotate(80deg)">
+              <path d="M47 47 L47 15" stroke="#C9A227" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M47 13 l3 6 h-6 z" fill="#C9A227"/>
+            </g>
+            <circle cx="47" cy="47" r="5" fill="#C9A227" stroke="#8F741F"/>
+          </svg>
+          <div><div class="gauge-num">8,420<small> £</small></div><div class="gauge-delta up">季度目标 76%</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 名册 + 锅炉玻璃管 -->
+    <section class="cols">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>飞行队名册 · 当前航段</h2>
+          <span class="hint">共 6 艘登记在册 · 每 15 分钟由信鸽塔回传</span>
+        </div>
+        <div class="panel-body" style="padding-top:8px;">
+          <table>
+            <thead><tr><th>艇号 / 航线</th><th>状态</th><th>气压 psi</th><th>载货率</th><th>预计到港</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="ship-id"><span class="ship-badge"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="10" rx="8" ry="5"/><path d="M8 15l-1 4M16 15l1 4M12 15v4"/></svg></span><div><div class="ship-name">维帕拉号 · IR-01</div><div class="ship-route">伦敦 ↗ 巴黎 · 贵宾邮政</div></div></div></td>
+                <td><span class="st cruise"><i></i>巡航中</span></td>
+                <td class="num">148</td>
+                <td><div class="bar"><i style="width:82%"></i></div></td>
+                <td class="num">13:40</td>
+              </tr>
+              <tr>
+                <td><div class="ship-id"><span class="ship-badge"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="10" rx="8" ry="5"/><path d="M8 15l-1 4M16 15l1 4M12 15v4"/></svg></span><div><div class="ship-name">科洛斯号 · IR-04</div><div class="ship-route">曼彻斯特 ↗ 鹿特丹 · 精纺机件</div></div></div></td>
+                <td><span class="st cruise"><i></i>巡航中</span></td>
+                <td class="num">136</td>
+                <td><div class="bar"><i style="width:64%"></i></div></td>
+                <td class="num">15:05</td>
+              </tr>
+              <tr>
+                <td><div class="ship-id"><span class="ship-badge"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="10" rx="8" ry="5"/><path d="M8 15l-1 4M16 15l1 4M12 15v4"/></svg></span><div><div class="ship-name">夜莺号 · IR-07</div><div class="ship-route">都柏林 ↗ 伦敦 · 航段结束返航</div></div></div></td>
+                <td><span class="st dock"><i></i>停泊装货</span></td>
+                <td class="num">42</td>
+                <td><div class="bar"><i style="width:31%"></i></div></td>
+                <td class="num">明日 08:15</td>
+              </tr>
+              <tr>
+                <td><div class="ship-id"><span class="ship-badge"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="10" rx="8" ry="5"/><path d="M8 15l-1 4M16 15l1 4M12 15v4"/></svg></span><div><div class="ship-name">铁鸢号 · IR-09</div><div class="ship-route">伯明翰 ↗ 里尔 · 钢锭专运</div></div></div></td>
+                <td><span class="st cruise"><i></i>巡航中</span></td>
+                <td class="num">155</td>
+                <td><div class="bar"><i style="width:93%"></i></div></td>
+                <td class="num">16:50</td>
+              </tr>
+              <tr>
+                <td><div class="ship-id"><span class="ship-badge"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="10" rx="8" ry="5"/><path d="M8 15l-1 4M16 15l1 4M12 15v4"/></svg></span><div><div class="ship-name">铜笛号 · IR-11</div><div class="ship-route">布里斯托 ↗ 勒阿弗尔 · 棉纱</div></div></div></td>
+                <td><span class="st dock"><i></i>停泊装货</span></td>
+                <td class="num">38</td>
+                <td><div class="bar"><i style="width:45%"></i></div></td>
+                <td class="num">明日 06:30</td>
+              </tr>
+              <tr>
+                <td><div class="ship-id"><span class="ship-badge"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="10" rx="8" ry="5"/><path d="M8 15l-1 4M16 15l1 4M12 15v4"/></svg></span><div><div class="ship-name">荆棘号 · IR-13</div><div class="ship-route">格拉斯哥机坞 · 二号螺旋桨检修</div></div></div></td>
+                <td><span class="st repair"><i></i>机坞检修</span></td>
+                <td class="num">0</td>
+                <td><div class="bar"><i style="width:12%"></i></div></td>
+                <td class="num">预计 3 日后</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>中央锅炉 · 玻璃管监示</h2>
+          <span class="hint">阈值 185 psi</span>
+        </div>
+        <div class="panel-body">
+          <div class="tubes">
+            <div class="tube-wrap">
+              <div class="tube">
+                <div class="tube-scale">
+                  <i data-v="185" style="top:6%"></i><i data-v="120" style="top:38%"></i><i data-v="60" style="top:70%"></i>
+                </div>
+                <div class="mercury" data-fill="74%" style="height:74%"></div>
+              </div>
+              <div class="tube-val">142 psi</div>
+              <div class="tube-label">一号炉</div>
+            </div>
+            <div class="tube-wrap">
+              <div class="tube">
+                <div class="tube-scale">
+                  <i data-v="185" style="top:6%"></i><i data-v="120" style="top:38%"></i><i data-v="60" style="top:70%"></i>
+                </div>
+                <div class="mercury" data-fill="68%" style="height:68%"></div>
+              </div>
+              <div class="tube-val">131 psi</div>
+              <div class="tube-label">二号炉</div>
+            </div>
+            <div class="tube-wrap">
+              <div class="tube">
+                <div class="tube-scale">
+                  <i data-v="185" style="top:6%"></i><i data-v="120" style="top:38%"></i><i data-v="60" style="top:70%"></i>
+                </div>
+                <div class="mercury" data-fill="41%" style="height:41%"></div>
+              </div>
+              <div class="tube-val">79 psi</div>
+              <div class="tube-label">备炉</div>
+            </div>
+          </div>
+          <div class="valve-row">
+            <button class="valve open steam-puff" data-valve aria-label="一号炉蒸汽阀"></button>
+            <div class="valve-meta"><b>一号炉汽阀</b><span>开启 · 供压至维帕拉号</span></div>
+            <button class="valve" data-valve aria-label="二号炉蒸汽阀"></button>
+            <div class="valve-meta"><b>二号炉汽阀</b><span>闭合 · 待命</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 齿轮咬合分区 + 电报日志 -->
+    <section class="cols">
+      <div class="panel gears-panel">
+        <div class="panel-head">
+          <h2>机务咬合 · 传动链健康度</h2>
+          <span class="hint">信鸽塔第 4417 次回传</span>
+        </div>
+        <div class="panel-body">
+          <div class="gear-cluster" aria-hidden="true">
+            <svg class="g1" viewBox="0 0 112 112">
+              <g fill="none" stroke="#C9A227" stroke-width="2.4">
+                <circle cx="56" cy="56" r="34"/><circle cx="56" cy="56" r="12"/>
+                <g stroke-linecap="round">
+                  <path d="M56 10v10M56 92v10M10 56h10M92 56h10M24 24l7 7M88 88l-7-7M88 24l-7 7M24 88l7-7M42 13l3 9M70 13l-3 9M42 99l3-9M70 99l-3-9M13 42l9 3M13 70l9-3M99 42l-9 3M99 70l-9-3"/>
+                </g>
+              </g>
+            </svg>
+            <svg class="g2" viewBox="0 0 86 86">
+              <g fill="none" stroke="#B87333" stroke-width="2.2">
+                <circle cx="43" cy="43" r="26"/><circle cx="43" cy="43" r="9"/>
+                <g stroke-linecap="round">
+                  <path d="M43 8v8M43 70v8M8 43h8M70 43h8M19 19l6 6M67 67l-6-6M67 19l-6 6M19 67l6-6"/>
+                </g>
+              </g>
+            </svg>
+            <svg class="g3" viewBox="0 0 56 56">
+              <g fill="none" stroke="#E3C25A" stroke-width="2">
+                <circle cx="28" cy="28" r="16"/><circle cx="28" cy="28" r="5.5"/>
+                <g stroke-linecap="round"><path d="M28 6v6M28 44v6M6 28h6M44 28h6M12 12l4 4M44 44l-4-4M44 12l-4 4M12 44l4-4"/></g>
+              </g>
+            </svg>
+          </div>
+          <div class="gear-notes">
+            <div class="gnote"><b>主传动轴</b><span>三艇共轴套件运转正常，游隙 0.4mm，符合甲等标准。</span></div>
+            <div class="gnote"><b>升力螺旋桨</b><span>夜莺号右桨叶存在 2 度偏角，下次停泊时校正。</span></div>
+            <div class="gnote"><b>差速齿轮箱</b><span>铁鸢号三号齿轮齿面轻度磨损，已列入换件清单。</span></div>
+            <div class="gnote"><b>泄压联锁</b><span>全线蒸汽阀联锁自检通过，铜笛号电磁锁片已更换。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>调度电报 · 流水</h2>
+          <span class="hint">摩尔斯回传 · 逐条入册</span>
+        </div>
+        <div class="panel-body" style="padding-top:8px;">
+          <div class="log">
+            <p><time>10:20</time><b>维帕拉号</b> 越过英吉利海峡中线，气压 148 psi，一切平安。</p>
+            <p><time>10:05</time><b>信鸽塔·多佛</b> 西南风 3 级转 4 级，提示各艇收紧缆索。</p>
+            <p><time>09:52</time><b>铁鸢号</b> 三号齿轮温升报警解除，降速 2 节观察。</p>
+            <p><time>09:36</time><b>机坞·格拉斯哥</b> 荆棘号二号螺旋桨到件，明日开始换装。</p>
+            <p><time>09:18</time><b>科洛斯号</b> 鹿特丹方面请求提前 20 分钟接驳，已批准。</p>
+            <p><time>09:02</time><b>中央锅炉房</b> 备炉点火成功，压力爬升至 79 psi。</p>
+            <p><time>08:47</time><b>夜莺号</b> 完成都柏林卸货，转入停泊装货状态。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>铁蔷薇飞艇航运局 · <b>伦敦滑铁卢机坞 7 号</b></span>
+      <span>黄铜齿轮会 cert. no. <b>1889-IR-114</b></span>
+    </footer>
+  </main>
+</div>
+<script>
+  // 时钟：模拟值，与假数据口径一致
+  (function(){
+    var el=document.getElementById('clock');
+    var t=10*60+24;
+    setInterval(function(){
+      t=(t+1)%1440;
+      var h=Math.floor(t/60), m=t%60;
+      el.textContent='维多利亚历 1889 · '+('0'+h).slice(-2)+':'+('0'+m).slice(-2);
+    },60000);
+  })();
+  // 蒸汽阀：点击切换开合 + 喷汽一次
+  document.querySelectorAll('[data-valve]').forEach(function(v){
+    v.addEventListener('click',function(){
+      v.classList.toggle('open');
+      v.classList.remove('puff');
+      void v.offsetWidth;
+      v.classList.add('puff');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>PIXY DECK · 掌机端 — 像素游戏启动台</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --c0:#0D0D1A; --c1:#1A1A2E; --c2:#2D2B55; --c3:#4A4E8C; --c4:#9BA3D4; --c5:#FFFFFF;
+  --g1:#39FF14; --g2:#1F9E10; --g3:#0E5B08;
+  --m1:#FF00FF; --m2:#A0149E;
+  --y1:#FFE74C; --y2:#B3861B;
+  --r1:#FF6B6B; --r2:#B33030;
+  --b1:#9AD1FF;
+  --bd:2px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{background:var(--c0);}
+body{
+  background:var(--c1);color:var(--c4);
+  font-family:"Zpix","Fusion Pixel 12px Pro","Fusion Pixel","SimSun","NSimSun",monospace;
+  font-size:14px;line-height:20px;
+  -webkit-font-smoothing:none;
+  image-rendering:pixelated;
+  padding-bottom:64px;
+}
+canvas{image-rendering:pixelated;display:block;}
+canvas.art{image-rendering:pixelated;}
+.ico{shape-rendering:crispEdges;}
+.dither-dark{
+  background-image:repeating-conic-gradient(var(--c0) 0% 25%, var(--c1) 0% 50%);
+  background-size:4px 4px;
+}
+.panel{background:var(--c1);border:var(--bd) solid var(--c3);box-shadow:4px 4px 0 0 var(--c0);}
+.panel-hd{background:var(--c2);border-bottom:var(--bd) solid var(--c3);padding:8px 12px;display:flex;align-items:center;gap:10px;}
+.panel-hd .t{color:var(--c5);letter-spacing:2px;}
+.panel-hd .more{margin-left:auto;color:var(--c3);}
+.panel-bd{padding:12px;}
+.pbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--c2);color:var(--c5);border:var(--bd) solid var(--c4);
+  box-shadow:0 3px 0 0 var(--c0);padding:10px 14px;
+  font:inherit;letter-spacing:2px;cursor:pointer;user-select:none;width:100%;
+}
+.pbtn:hover{background:var(--c3);border-color:var(--c5);}
+.pbtn:active{background:var(--c4);color:var(--c0);transform:translateY(2px);box-shadow:0 1px 0 0 var(--c0);}
+.pbtn.primary{background:var(--g3);border-color:var(--g1);color:var(--g1);}
+.pbtn.primary:active{background:var(--g1);color:var(--c0);}
+
+/* 状态栏 */
+.statusbar{
+  background:var(--c0);border-bottom:var(--bd) solid var(--c2);
+  display:flex;align-items:center;gap:10px;padding:8px 14px;
+}
+.statusbar canvas{display:inline-block;vertical-align:middle;}
+.statusbar .r{margin-left:auto;display:flex;align-items:center;gap:8px;}
+
+/* 头部问候 */
+.head{padding:16px 14px 12px;display:flex;align-items:center;gap:12px;}
+.head .badge{width:36px;height:36px;background:var(--c2);border:var(--bd) solid var(--c4);display:grid;place-items:center;flex:none;}
+.head .hi{color:var(--c5);}
+.head .sub{color:var(--c3);font-size:14px;margin-top:2px;}
+
+/* 精选横幅 */
+.feat{margin:0 14px 16px;background:var(--c0);border:var(--bd) solid var(--c3);box-shadow:4px 4px 0 0 var(--c0);}
+.feat .artbox{display:grid;place-items:center;padding:12px;background:var(--c0);}
+.feat .fi{padding:12px;display:flex;flex-direction:column;gap:8px;}
+.feat .kicker{color:var(--m1);letter-spacing:2px;}
+.feat .desc{font-size:14px;color:var(--c4);}
+.feat .meta{display:flex;gap:6px;flex-wrap:wrap;}
+.tag{border:var(--bd) solid var(--c3);color:var(--c4);padding:1px 6px;font-size:14px;background:var(--c1);}
+.tag.g{border-color:var(--g2);color:var(--g1);}
+
+/* 快速继续 */
+.cont{margin:0 14px 16px;display:flex;align-items:center;gap:12px;padding:12px;}
+.cont .cv{width:48px;height:48px;flex:none;background:var(--c0);border:var(--bd) solid var(--c3);}
+.cont .nm{color:var(--c5);}
+.cont .tm{color:var(--c3);font-size:14px;margin-top:2px;}
+.cont .go{margin-left:auto;flex:none;width:36px;height:36px;background:var(--g3);border:var(--bd) solid var(--g1);display:grid;place-items:center;cursor:pointer;}
+.cont .go:active{background:var(--g1);}
+
+/* 游戏架：横向滚动排（移动端习惯） */
+.shelf-head{padding:0 14px 8px;display:flex;align-items:baseline;gap:10px;}
+.shelf-head h2{color:var(--c5);font-weight:normal;letter-spacing:2px;display:flex;align-items:center;gap:8px;}
+.shelf-head .n{color:var(--c3);font-size:14px;margin-left:auto;}
+.shelf{display:flex;gap:12px;overflow-x:auto;padding:0 14px 4px;scrollbar-width:none;}
+.shelf::-webkit-scrollbar{display:none;}
+.gcard{flex:none;width:120px;background:var(--c1);border:var(--bd) solid var(--c3);cursor:pointer;}
+.gcard:active{transform:translate(2px,2px);}
+.gcard .cv{background:var(--c0);border-bottom:var(--bd) solid var(--c2);display:grid;place-items:center;padding:8px;position:relative;}
+.gcard .nt{position:absolute;top:4px;left:4px;background:var(--r2);color:var(--c5);border:var(--bd) solid var(--r1);font-size:14px;padding:0 4px;}
+.gcard .nm{padding:8px;color:var(--c5);font-size:14px;line-height:16px;display:block;}
+.gcard .hr{padding:0 8px 8px;color:var(--c3);font-size:14px;display:block;}
+
+/* 存档列表 */
+.saves{margin:16px 14px 0;}
+.save{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:var(--bd) solid var(--c0);}
+.save:last-child{border-bottom:none;padding-bottom:0;}
+.save .ic{width:28px;height:28px;background:var(--c2);border:var(--bd) solid var(--c3);display:grid;place-items:center;flex:none;}
+.save .nm{color:var(--c5);font-size:14px;}
+.save .tm{color:var(--c3);font-size:14px;margin-top:2px;}
+.save .lv{margin-left:auto;color:var(--y1);flex:none;}
+
+/* 像素进度条 */
+.pxbar{height:12px;border:var(--bd) solid var(--c3);background:var(--c0);display:flex;gap:2px;padding:2px;}
+.pxbar i{flex:1;background:var(--c2);}
+.pxbar i.f{background:var(--g1);}
+.bar-row{display:flex;flex-direction:column;gap:4px;}
+.bar-lb{display:flex;justify-content:space-between;font-size:14px;}
+.bar-lb b{color:var(--y1);font-weight:normal;}
+
+/* 底部 Tab 栏 */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;height:64px;
+  background:var(--c0);border-top:var(--bd) solid var(--c2);
+  display:flex;z-index:10;
+}
+.tabbar .tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:var(--c3);cursor:pointer;
+}
+.tabbar .tab.on{color:var(--g1);background:var(--c1);box-shadow:inset 0 4px 0 0 var(--g1);}
+.tabbar .tab:active{color:var(--c5);}
+.caret-blink{animation:blink 1s steps(1) infinite;}
+@keyframes blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- 状态栏 -->
+<div class="statusbar">
+  <canvas id="clock" width="84" height="15" style="width:84px;height:15px;"></canvas>
+  <span class="r">
+    <svg class="ico" width="16" height="12" viewBox="0 0 16 12"><rect x="1" y="8" width="3" height="3" fill="#39FF14"/><rect x="6" y="5" width="3" height="6" fill="#39FF14"/><rect x="11" y="1" width="3" height="10" fill="#39FF14"/></svg>
+    <svg class="ico" width="22" height="14" viewBox="0 0 22 14"><rect x="0" y="2" width="18" height="10" fill="none" stroke="#4A4E8C" stroke-width="2"/><rect x="19" y="5" width="3" height="4" fill="#4A4E8C"/><rect x="3" y="5" width="10" height="4" fill="#39FF14"/></svg>
+    <span style="color:#39FF14">82%</span>
+  </span>
+</div>
+
+<!-- 问候头部 -->
+<div class="head">
+  <span class="badge"><svg class="ico" width="24" height="24" viewBox="0 0 16 16"><rect x="4" y="1" width="8" height="2" fill="#FF00FF"/><rect x="2" y="3" width="12" height="4" fill="#FF00FF"/><rect x="1" y="7" width="14" height="6" fill="#4A4E8C"/><rect x="1" y="7" width="14" height="2" fill="#2D2B55"/><rect x="4" y="9" width="3" height="2" fill="#39FF14"/><rect x="9" y="9" width="3" height="2" fill="#FF6B6B"/><rect x="2" y="13" width="12" height="2" fill="#9BA3D4"/></svg></span>
+  <div>
+    <canvas id="logo" width="126" height="15" style="width:126px;height:15px;"></canvas>
+    <div class="hi" style="margin-top:4px">晚上好，冒险者</div>
+    <div class="sub">累计游玩 175.2 小时 · 24 款游戏</div>
+  </div>
+</div>
+
+<!-- 精选 -->
+<div class="feat">
+  <div class="artbox"><canvas class="art" id="scene" width="220" height="140" style="width:220px;height:140px;"></canvas></div>
+  <div class="fi">
+    <span class="kicker">本周精选 · 新作上架</span>
+    <div style="color:#FFE74C">深夜咖啡栈</div>
+    <p class="desc">星空下经营 24 小时像素咖啡馆，常客会记得你上次的拿铁。</p>
+    <div class="meta"><span class="tag">模拟经营</span><span class="tag">1.2 GB</span><span class="tag g">已预载</span></div>
+  </div>
+</div>
+
+<!-- 快速继续 -->
+<div class="panel cont">
+  <canvas class="art cv" data-cover="farm" width="48" height="48" style="width:48px;height:48px;"></canvas>
+  <div>
+    <div class="nm">像素农场物语 · 春 28 日</div>
+    <div class="tm">上次游玩 · 今天 21:47 · 第 2 年 · LV 12</div>
+  </div>
+  <span class="go"><svg class="ico" width="14" height="14" viewBox="0 0 16 16"><rect x="3" y="2" width="3" height="12" fill="#39FF14"/><rect x="10" y="2" width="3" height="12" fill="#39FF14"/></svg></span>
+</div>
+
+<!-- 游戏架 -->
+<div class="shelf-head">
+  <h2><svg class="ico" width="14" height="14" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" fill="#39FF14"/><rect x="9" y="1" width="6" height="6" fill="#9BA3D4"/><rect x="1" y="9" width="6" height="6" fill="#9BA3D4"/><rect x="9" y="9" width="6" height="6" fill="#9BA3D4"/></svg>我的游戏库</h2>
+  <span class="n">24 款 · 6 款更新</span>
+</div>
+<div class="shelf">
+  <div class="gcard">
+    <div class="cv"><canvas class="art" data-cover="farm" width="64" height="64" style="width:64px;height:64px;"></canvas></div>
+    <span class="nm">像素农场物语</span><span class="hr">42.6 小时</span>
+  </div>
+  <div class="gcard">
+    <div class="cv"><canvas class="art" data-cover="dungeon" width="64" height="64" style="width:64px;height:64px;"></canvas></div>
+    <span class="nm">地城回响</span><span class="hr">67.3 小时</span>
+  </div>
+  <div class="gcard">
+    <div class="cv"><canvas class="art" data-cover="racer" width="64" height="64" style="width:64px;height:64px;"></canvas><span class="nt">更新</span></div>
+    <span class="nm">涡轮方块拉力</span><span class="hr">18.9 小时</span>
+  </div>
+  <div class="gcard">
+    <div class="cv"><canvas class="art" data-cover="space" width="64" height="64" style="width:64px;height:64px;"></canvas></div>
+    <span class="nm">星屑远征队</span><span class="hr">5.2 小时</span>
+  </div>
+  <div class="gcard">
+    <div class="cv"><canvas class="art" data-cover="ocean" width="64" height="64" style="width:64px;height:64px;"></canvas></div>
+    <span class="nm">潮汐小岛</span><span class="hr">31.4 小时</span>
+  </div>
+</div>
+
+<!-- 存档 -->
+<div class="panel saves dither-dark">
+  <div class="panel-hd"><span class="t">最近存档</span><span class="more">全部 10 条</span></div>
+  <div class="panel-bd">
+    <div class="save">
+      <span class="ic"><svg class="ico" width="14" height="14" viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#9BA3D4"/><rect x="3" y="1" width="10" height="2" fill="#4A4E8C"/><rect x="5" y="5" width="6" height="1" fill="#1A1A2E"/><rect x="5" y="8" width="6" height="1" fill="#1A1A2E"/><rect x="5" y="11" width="4" height="1" fill="#1A1A2E"/></svg></span>
+      <span><span class="nm">像素农场物语 · 春 28 日</span><br><span class="tm">今天 21:47</span></span>
+      <span class="lv">LV 12</span>
+    </div>
+    <div class="save">
+      <span class="ic"><svg class="ico" width="14" height="14" viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#9BA3D4"/><rect x="3" y="1" width="10" height="2" fill="#4A4E8C"/><rect x="5" y="5" width="6" height="1" fill="#1A1A2E"/><rect x="5" y="8" width="6" height="1" fill="#1A1A2E"/><rect x="5" y="11" width="4" height="1" fill="#1A1A2E"/></svg></span>
+      <span><span class="nm">地城回响 · B3F 走廊</span><br><span class="tm">昨天 23:12</span></span>
+      <span class="lv">LV 9</span>
+    </div>
+    <div class="save">
+      <span class="ic"><svg class="ico" width="14" height="14" viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#9BA3D4"/><rect x="3" y="1" width="10" height="2" fill="#4A4E8C"/><rect x="5" y="5" width="6" height="1" fill="#1A1A2E"/><rect x="5" y="8" width="6" height="1" fill="#1A1A2E"/><rect x="5" y="11" width="4" height="1" fill="#1A1A2E"/></svg></span>
+      <span><span class="nm">潮汐小岛 · 东码头</span><br><span class="tm">3 天前 20:05</span></span>
+      <span class="lv">LV 7</span>
+    </div>
+    <div class="bar-row" style="margin-top:12px;">
+      <div class="bar-lb"><span style="color:#9BA3D4">像素农夫杯 · 本周挑战</span><b>7/10</b></div>
+      <div class="pxbar"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+      <span style="color:#4A4E8C;font-size:14px;">剩余 3 天 · 奖励：金色锄头皮肤</span>
+    </div>
+  </div>
+</div>
+
+<!-- 底部 Tab -->
+<nav class="tabbar">
+  <div class="tab on"><svg class="ico" width="20" height="20" viewBox="0 0 16 16"><rect x="1" y="7" width="7" height="8" fill="#39FF14"/><rect x="8" y="3" width="7" height="12" fill="#39FF14"/><rect x="1" y="1" width="4" height="4" fill="#39FF14"/></svg><span>主页</span></div>
+  <div class="tab"><svg class="ico" width="20" height="20" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" fill="#4A4E8C"/><rect x="9" y="1" width="6" height="6" fill="#4A4E8C"/><rect x="1" y="9" width="6" height="6" fill="#4A4E8C"/><rect x="9" y="9" width="6" height="6" fill="#4A4E8C"/></svg><span>游戏库</span></div>
+  <div class="tab"><svg class="ico" width="20" height="20" viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" fill="#4A4E8C"/><rect x="5" y="1" width="6" height="3" fill="#4A4E8C"/><rect x="5" y="7" width="6" height="2" fill="#FFE74C"/></svg><span>商店</span></div>
+  <div class="tab"><svg class="ico" width="20" height="20" viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="#4A4E8C"/><rect x="3" y="1" width="10" height="2" fill="#9BA3D4"/><rect x="5" y="5" width="6" height="1" fill="#1A1A2E"/><rect x="5" y="8" width="6" height="1" fill="#1A1A2E"/></svg><span>存档</span></div>
+  <div class="tab"><svg class="ico" width="20" height="20" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" fill="none" stroke="#4A4E8C" stroke-width="2"/><rect x="5" y="6" width="2" height="2" fill="#9BA3D4"/><rect x="9" y="6" width="2" height="2" fill="#FF00FF"/></svg><span>设置</span></div>
+</nav>
+
+<script>
+var P={"0":"#0D0D1A","1":"#1A1A2E","2":"#2D2B55","3":"#4A4E8C","4":"#9BA3D4","5":"#FFFFFF",
+"G":"#39FF14","g":"#1F9E10","d":"#0E5B08",
+"M":"#FF00FF","m":"#A0149E",
+"Y":"#FFE74C","y":"#B3861B",
+"R":"#FF6B6B","r":"#B33030",
+"B":"#9AD1FF"};
+var FONT={
+"A":[".#.","#.#","###","#.#","#.#"],"B":["##.","#.#","##.","#.#","##."],
+"C":[".##","#..","#..","#..",".##"],"D":["##.","#.#","#.#","#.#","##."],
+"E":["###","#..","##.","#..","###"],"F":["###","#..","##.","#..","#.."],
+"G":[".##","#..","#.#","#.#",".##"],"H":["#.#","#.#","###","#.#","#.#"],
+"I":["###",".#.",".#.",".#.","###"],"J":["..#","..#","..#","#.#",".#."],
+"K":["#.#","#.#","##.","#.#","#.#"],"L":["#..","#..","#..","#..","###"],
+"M":["#.#","###","#.#","#.#","#.#"],"N":["##.","#.#","#.#","#.#","#.#"],
+"O":[".#.","#.#","#.#","#.#",".#."],"P":["##.","#.#","##.","#..","#.."],
+"Q":[".#.","#.#","#.#",".#.","..#"],"R":["##.","#.#","##.","#.#","#.#"],
+"S":[".##","#..",".#.","..#","##."],"T":["###",".#.",".#.",".#.",".#."],
+"U":["#.#","#.#","#.#","#.#","###"],"V":["#.#","#.#","#.#","#.#",".#."],
+"W":["#.#","#.#","###","###","#.#"],"X":["#.#","#.#",".#.","#.#","#.#"],
+"Y":["#.#","#.#",".#.",".#.",".#."],"Z":["###","..#",".#.","#..","###"],
+"0":[".#.","#.#","#.#","#.#",".#."],"1":[".#.","##.",".#.",".#.","###"],
+"2":["##.","..#",".#.","#..","###"],"3":["##.","..#",".#.","..#","##."],
+"4":["#.#","#.#","###","..#","..#"],"5":["###","#..","##.","..#","##."],
+"6":[".##","#..","##.","#.#",".#."],"7":["###","..#",".#.",".#.",".#."],
+"8":[".#.","#.#",".#.","#.#",".#."],"9":[".#.","#.#",".##","..#","##."],
+":":["...",".#.","...",".#.","..."],"/":["..#","..#",".#.","#..","#.."],
+".":["...","...","...","...",".#."],"-":["...","...","###","...","..."],
+" ":["...","...","...","...","..."]};
+function pxText(cv,text,scale,color,shadow){
+  var ctx=cv.getContext("2d");
+  ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  var x=0;
+  [...text.toUpperCase()].forEach(function(ch){
+    var gl=FONT[ch]||FONT[" "];
+    for(var r=0;r<5;r++)for(var c=0;c<3;c++){
+      if(gl[r][c]!=="#")continue;
+      if(shadow){ctx.fillStyle=shadow;ctx.fillRect((x+c)*scale+scale,(r+1)*scale,scale,scale);}
+      ctx.fillStyle=color;ctx.fillRect((x+c)*scale,r*scale,scale,scale);
+    }
+    x+=4;
+  });
+}
+pxText(document.getElementById("logo"),"PIXY DECK",3,"#FFFFFF","#FF00FF");
+function drawClock(){
+  var t=new Date(),h=String(t.getHours()).padStart(2,"0"),m=String(t.getMinutes()).padStart(2,"0");
+  pxText(document.getElementById("clock"),h+":"+m,3,"#9BA3D4");
+}
+drawClock();setInterval(drawClock,10000);
+
+function drawArt(cv,rows,cell){
+  var ctx=cv.getContext("2d");
+  ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  rows.forEach(function(row,y){
+    [...row].forEach(function(ch,x){
+      var col=P[ch];if(!col)return;
+      ctx.fillStyle=col;ctx.fillRect(x*cell,y*cell,cell,cell);
+    });
+  });
+}
+var COVERS={
+farm:[
+"................",
+"..........YY....",
+".........YYYY...",
+"..........YY....",
+"BBBBBBBBBBBBBBBB",
+"BBBBBBBBBBBBBBBB",
+"B....RRRRR..BBBB",
+"B...RRRRRRR..BBB",
+"B...R.....R..BBB",
+"B...R..5..R..BBB",
+"BBB.R.....R..BBB",
+"gggggggggggggggg",
+"GgGgGgGgGgGgGgGg",
+"dddddddddddddddd",
+"GgGgGgGgGgGgGgGg",
+"dddddddddddddddd"],
+dungeon:[
+"2222222222222222",
+"2222222222222222",
+"22.M......M...22",
+"22MMM....MMM..22",
+"22.M..2222.M...2",
+"222..222222..222",
+"222..222222..222",
+"22..2224422...22",
+"22..2444442..222",
+"222.24RRR42....2",
+"222.24RRR42..222",
+"222.22222...2222",
+"222..222....2222",
+"22....22.....222",
+"22...22......222",
+"2222222222222222"],
+racer:[
+"2222222222222222",
+"2222222222222222",
+"2222222222222222",
+"3333333333333333",
+"3555555555555553",
+"355555Y555555553",
+"3555555555555553",
+"3333333333333333",
+"3555555555555553",
+"3555555555555553",
+"3333333333333333",
+"2222222222222222",
+"22R..........RR2",
+"22RR...gg...RRR2",
+"22RRR..gg..RRRR2",
+"2222222222222222"],
+space:[
+"0000000000000000",
+"0..0....0....0.0",
+"0...0.....0....0",
+"0.0....0......00",
+"0000000000000000",
+"0....B........00",
+"0...BBBB...0...0",
+"0..BBGBB.......0",
+"0.BBBGBBB..0...0",
+"0..BBMBB.......0",
+"0...BBBB....0..0",
+"0....BB........0",
+"0.0....0...0.0.0",
+"0...0.....0....0",
+"0......0.......0",
+"0000000000000000"],
+bakery:[
+"2222222222222222",
+"2222222222222222",
+"22Y2222222Y22222",
+"2YYYYY..YYYYY222",
+"22YY2..RR..2Y222",
+"2222.RRRRRR.2222",
+"2222.RRRRRR.2222",
+"2222..RRRR..2222",
+"2222..5555..2222",
+"2222.255552..222",
+"2222..........22",
+"2233333333333322",
+"2235533355333522",
+"2235533355333522",
+"2233333333333322",
+"2222222222222222"],
+ocean:[
+"BBBBBBBBBBBBBBBB",
+"BBBBBBBBBBBBBBBB",
+"BB...B...BB....B",
+"B......B.....B.B",
+"5555555555555555",
+"5G5G5G555G5G5G55",
+"5G5G5G555G5G5G55",
+"5555555555555555",
+"BB5555BB5555B5BB",
+"BBBB55BBBB55BBBB",
+"BBBBBBBBBBBBBBBB",
+"BB.BBB...BB..BBB",
+"B....BB..B.BB..B",
+"..B....B....B...",
+"B.....B...B....B",
+"..BB.....B....B."]
+};
+document.querySelectorAll("canvas[data-cover]").forEach(function(cv){
+  drawArt(cv,COVERS[cv.getAttribute("data-cover")],cv.width/16);
+});
+var SCENE=[
+"0000000000000000000000",
+"0..0.....0.......0.0.0",
+"0....0.......0........",
+"0.0......0........0..0",
+"0000000000000000000000",
+"0...........0.........",
+"0....0..............0.",
+"0000000000000000000000",
+"2222222222MMMM22222222",
+"22yyyyyyy22222yyyyyy22",
+"22y22222y22RRR2y2222y2",
+"22y2YY22y22RRR2y2222y2",
+"2222222222222222222222",
+"0000000000000000000000"];
+drawArt(document.getElementById("scene"),SCENE,10);
+
+/* 进度条跳格推进 */
+document.querySelectorAll(".pxbar").forEach(function(bar){
+  var cells=[...bar.querySelectorAll("i.f")];
+  var n=0;
+  setInterval(function(){
+    n=(n+1)%(cells.length+1);
+    cells.forEach(function(c,i){c.style.visibility=i<n?"visible":"hidden";});
+  },900);
+});
+/* Tab 硬切切换 */
+document.querySelectorAll(".tabbar .tab").forEach(function(t){
+  t.addEventListener("click",function(){
+    document.querySelectorAll(".tabbar .tab").forEach(function(o){o.classList.remove("on");});
+    t.classList.add("on");
+  });
+});
+</script>
+</body>
+</html>
