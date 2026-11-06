@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>屿澜 OS · 桌面</title>
+<style>
+:root{
+  --bg:#F3F5F6; --ink:#26292E; --ink2:#6E757D; --ink3:#9AA2AA;
+  --card:rgba(255,255,255,.58); --card-line:rgba(255,255,255,.66);
+  --c-sky:#5FA8C9; --c-sky2:#8CC3DC;
+  --c-bloom:#DD9BB4; --c-bloom2:#F0C6D4;
+  --c-sand:#D9A05B; --c-sand2:#ECC69A;
+  --c-indigo:#7B86C6;
+  --r-lg:24px; --r-md:16px; --dur:.3s;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);min-height:100%;
+  font-family:"PingFang SC","HarmonyOS Sans SC","MiSans","Source Han Sans SC","Microsoft YaHei",sans-serif;
+  font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+
+/* 状态栏 */
+.status{display:flex;align-items:center;gap:6px;padding:12px 20px 4px;font-size:12px;color:var(--ink2)}
+.status .bat{margin-left:auto;display:flex;align-items:center;gap:5px}
+.status .bat i{width:18px;height:9px;border-radius:3px;background:#D5DADE;position:relative}
+.status .bat i::after{content:"";position:absolute;inset:1.5px;right:6px;border-radius:2px;background:#8FA6B0}
+
+/* 时间线：变色时钟 */
+.tl{padding:10px 18px 4px;text-align:center}
+.tl .date{font-size:12px;color:var(--ink3);letter-spacing:1px}
+.clock{font-size:60px;font-weight:200;letter-spacing:2px;line-height:1.25;transition:color var(--dur)}
+.tl .ph{font-size:12px;color:var(--ink3)}
+
+/* 原子岛通知 */
+.isl{margin:12px 16px 0;padding:12px 16px;border-radius:var(--r-lg);
+  background:rgba(255,255,255,.6);border:1px solid var(--card-line);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 6px 20px rgba(120,132,140,.10), inset 0 1px 0 rgba(255,255,255,.85)}
+.isl .nt{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500}
+.isl .nt svg{width:16px;height:16px;color:var(--ink2)}
+.isl .nt em{font-style:normal;margin-left:auto;font-size:10.5px;color:#9AA2AA;
+  padding:2px 8px;border-radius:999px;background:rgba(95,168,201,.14);color:#4A7086}
+.isl p{font-size:12px;color:var(--ink2);margin-top:2px}
+.isl .acts{display:none;gap:8px;margin-top:10px}
+.isl.open .acts{display:flex}
+.isl .acts button{flex:1;padding:8px 0;border-radius:12px;font-size:12px;color:#4A7086;
+  background:rgba(95,168,201,.16);border:1px solid rgba(95,168,201,.25);transition:background var(--dur)}
+.isl .acts button+button{color:#A2688B;background:rgba(221,155,180,.14);border-color:rgba(221,155,180,.3)}
+.isl .acts button:active{background:rgba(95,168,201,.32)}
+
+/* 华容网格画布 */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:86px;gap:12px;
+  grid-auto-flow:dense;padding:16px 16px 8px}
+.tile{border-radius:var(--r-lg);position:relative;overflow:hidden;padding:14px;
+  display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--card-line);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 5px 18px rgba(120,132,140,.10), inset 0 1px 0 rgba(255,255,255,.85);
+  transition:transform var(--dur)}
+.tile:active{transform:scale(.97)}
+.tname{font-size:11.5px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.tname svg{width:15px;height:15px;flex:none}
+.big{font-weight:300;font-size:32px;line-height:1.2;letter-spacing:.5px}
+.big small{font-size:12.5px;color:var(--ink2);font-weight:400}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+
+.t-weather{background:linear-gradient(160deg,rgba(95,168,201,.34),rgba(140,195,220,.20) 55%,rgba(255,255,255,.5));
+  border-color:rgba(158,203,224,.5)}
+.t-weather .big{color:#2C5D74;margin-top:4px}
+.t-weather .wtag{margin-top:auto;font-size:11.5px;color:#3B6D82}
+.rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rain i{position:absolute;top:-12%;width:2px;height:14px;border-radius:2px;
+  background:linear-gradient(rgba(255,255,255,0),rgba(240,250,255,.85));
+  animation:fall 1.6s linear infinite}
+@keyframes fall{to{transform:translateY(420px)}}
+
+.t-bloom{background:linear-gradient(165deg,rgba(221,155,180,.26),rgba(255,255,255,.55));
+  border-color:rgba(232,192,208,.55)}
+.t-bloom .big{margin-top:4px}
+.flowers{margin-top:auto;display:flex;align-items:flex-end;gap:5px;height:26px}
+.flowers i{flex:1;border-radius:5px 5px 2px 2px;background:rgba(221,155,180,.5)}
+.flowers i.f{background:linear-gradient(to top,#D1809F,#F0C6D4)}
+
+.t-music{background:linear-gradient(165deg,rgba(123,134,198,.24),rgba(255,255,255,.55));
+  border-color:rgba(180,187,224,.55)}
+.t-music .mt{margin-top:auto}
+.t-music .mt b{display:block;font-weight:500;font-size:13.5px}
+.t-music .mt span{font-size:11.5px;color:var(--ink2)}
+
+.t-hour{align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(165deg,rgba(217,160,91,.22),rgba(255,255,255,.55));
+  border-color:rgba(232,203,163,.55)}
+.t-hour .flow{margin:6px auto 4px;height:5px;border-radius:6px;width:64%;overflow:hidden;background:rgba(217,160,91,.2)}
+.t-hour .flow i{display:block;height:100%;width:62%;border-radius:6px;
+  background:linear-gradient(90deg,#D9A05B,#ECC69A)}
+.t-hour span{font-size:11px;color:#8A6A3E}
+
+.t-sched ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.t-sched li{display:flex;gap:8px;align-items:center}
+.t-sched li em{font-style:normal;color:var(--ink2);font-size:11px;flex:none;width:38px}
+.t-sched li i{width:5px;height:5px;border-radius:50%;flex:none}
+.t-sched li:last-child{color:var(--ink3)}
+
+.t-gall{padding:12px}
+.gg{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;margin-top:10px;flex:1}
+.gg i{border-radius:10px;box-shadow:inset 0 1px 1px rgba(255,255,255,.6)}
+.g1{background:linear-gradient(150deg,#9EC9DD,#D7E9F1)}.g2{background:linear-gradient(150deg,#E8BFCF,#F6E4EB)}
+.g3{background:linear-gradient(150deg,#E3C393,#F2E4CB)}.g4{background:linear-gradient(150deg,#A9B2DD,#DDE1F2)}
+
+.t-card{background:linear-gradient(165deg,rgba(95,168,201,.16),rgba(255,255,255,.55))}
+.t-card .big{font-size:22px;margin-top:4px;font-weight:400}
+.t-card .csub{margin-top:auto;font-size:11px;color:var(--ink2)}
+
+.t-note{justify-content:center}
+.t-note .hint{font-size:12.5px;color:var(--ink2)}
+.t-note .hint b{color:var(--ink);font-weight:500}
+
+/* 经典桌面态：变形器穿越 */
+body.classic .tile{grid-column:span 1 !important;grid-row:span 1 !important}
+body.classic .big,body.classic .t-card .big{font-size:18px;margin-top:6px}
+body.classic .rain,body.classic .flowers,body.classic .gg,body.classic .t-sched ul,body.classic .flow{display:none}
+body.classic .t-weather .wtag,body.classic .t-music .mt span,body.classic .t-hour span{display:none}
+body.classic .tname{justify-content:center}
+body.classic .tname svg{width:20px;height:20px}
+.classic-note{display:none;margin:14px 16px 0;padding:9px 14px;border-radius:14px;font-size:12px;color:#8A6A3E;
+  background:rgba(217,160,91,.14);border:1px solid rgba(217,160,91,.25)}
+body.classic .classic-note{display:block}
+
+/* 变形器悬浮钮 */
+.morph{position:fixed;right:16px;bottom:88px;z-index:30;width:46px;height:46px;border-radius:50%;
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 6px 18px rgba(120,132,140,.18), inset 0 1px 0 #fff;
+  display:flex;align-items:center;justify-content:center;color:var(--ink2);transition:transform var(--dur)}
+.morph:active{transform:scale(.92)}
+.morph svg{width:20px;height:20px}
+
+/* 交互池 + Dock */
+.pool{position:sticky;bottom:0;padding:10px 16px 8px;
+  background:linear-gradient(rgba(243,245,246,0),rgba(243,245,246,.9) 30%)}
+.pool .row{display:flex;gap:10px;justify-content:center}
+.pool .row button{width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(120,132,140,.12);color:var(--ink2);transition:transform var(--dur)}
+.pool .row button svg{width:22px;height:22px}
+.pool .row button:active{transform:scale(.92)}
+.gb{display:block;width:110px;height:5px;border-radius:6px;background:#D5DADE;margin:12px auto 2px}
+.pool .cap{text-align:center;font-size:10.5px;color:var(--ink3);padding-top:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<div class="status">
+  <span id="stc">15:42</span>
+  <span class="bat">屿澜卡 · 5G<i></i>82%</span>
+</div>
+
+<section class="tl">
+  <div class="date">4 月 18 日 星期四 · 屿城</div>
+  <div class="clock" id="clock">15:42</div>
+  <div class="ph" id="ph">午后 · 雨云供给青蓝色</div>
+</section>
+
+<div class="isl" id="isl">
+  <div class="nt"><svg><use href="#i-phone-calling"/></svg>渡口·林岸<em>原子岛</em></div>
+  <p>通话将结束 —— 拖住原子岛，直达下一步</p>
+  <div class="acts">
+    <button data-a="已为你接通渡口·林岸的回电">直拨电话</button>
+    <button data-a="「码头灯塔路书」已存入原子便签">保存文字</button>
+    <button data-a="灯塔路书已在地图小窗打开">看路书</button>
+  </div>
+</div>
+
+<p class="classic-note">已切换经典桌面 —— 再点变形器，回到画布态</p>
+
+<main class="grid" id="grid">
+  <div class="tile w2 h2 t-weather">
+    <div class="rain" id="rain"></div>
+    <div class="tname"><svg><use href="#i-sun-2"/></svg>屿城 · 原景视窗</div>
+    <div class="big">22°</div>
+    <div class="wtag">小雨 · 与外界同步</div>
+  </div>
+
+  <div class="tile w2 h2 t-bloom">
+    <div class="tname"><svg><use href="#i-leaf"/></svg>步数开花</div>
+    <div class="big">7,432</div>
+    <div class="flowers"><i style="height:40%"></i><i class="f" style="height:100%"></i><i style="height:64%"></i><i class="f" style="height:84%"></i></div>
+  </div>
+
+  <div class="tile w2 t-music">
+    <div class="tname"><svg><use href="#i-music-notes"/></svg>正在播放</div>
+    <div class="mt"><b>潮间带</b><span>岛屿电台 · 03:41</span></div>
+  </div>
+
+  <div class="tile t-hour">
+    <div class="tname" style="justify-content:center"><svg><use href="#i-hourglass"/></svg></div>
+    <div class="flow"><i></i></div>
+    <span>专注 18 分</span>
+  </div>
+
+  <div class="tile w2 t-sched">
+    <div class="tname"><svg><use href="#i-calendar"/></svg>今日日程</div>
+    <ul>
+      <li><em>10:00</em><i style="background:#5FA8C9"></i>画布评审周会</li>
+      <li><em>15:30</em><i style="background:#DD9BB4"></i>对稿·岸线工作室</li>
+      <li><em>20:00</em><i style="background:#D3D9DD"></i>慢跑 5 公里</li>
+    </ul>
+  </div>
+
+  <div class="tile t-card w2">
+    <div class="tname"><svg><use href="#i-card"/></svg>超级卡包</div>
+    <div class="big">屿澜交通卡</div>
+    <div class="csub">余额 46.50 元 · 轻触即刷</div>
+  </div>
+
+  <div class="tile t-gall w2 h2">
+    <div class="tname"><svg><use href="#i-gallery"/></svg>回忆 · 春日屿城</div>
+    <div class="gg"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i></div>
+  </div>
+
+  <div class="tile t-note">
+    <div class="hint"><b>周四前</b>把画布第二版发给渡口团队</div>
+  </div>
+
+  <div class="tile t-note">
+    <div class="hint">走路去码头，<b>雨停后</b>顺路买花</div>
+  </div>
+</main>
+
+<button class="morph" id="morph" aria-label="变形器">
+  <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2.4" fill="currentColor" opacity=".85"/><rect x="13" y="3" width="8" height="8" rx="4" fill="currentColor" opacity=".45"/><rect x="3" y="13" width="8" height="8" rx="4" fill="currentColor" opacity=".45"/><rect x="13" y="13" width="8" height="8" rx="2.4" fill="currentColor" opacity=".85"/></svg>
+</button>
+
+<footer class="pool">
+  <div class="row">
+    <button aria-label="电话"><svg><use href="#i-phone-calling"/></svg></button>
+    <button aria-label="信息"><svg><use href="#i-chat-round"/></svg></button>
+    <button aria-label="相机"><svg><use href="#i-camera"/></svg></button>
+    <button aria-label="相册"><svg><use href="#i-gallery"/></svg></button>
+    <button aria-label="设置"><svg><use href="#i-settings-minimalistic"/></svg></button>
+  </div>
+  <span class="gb"></span>
+  <div class="cap">交互池 · 手势 / 控制中心 / 导航由你组合</div>
+</footer>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-clock-circle" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" opacity=".5"/><path fill-rule="evenodd" d="M12 7.25C12.4142 7.25 12.75 7.58579 12.75 8V11.6893L15.0303 13.9697C15.3232 14.2626 15.3232 14.7374 15.0303 15.0303C14.7374 15.3232 14.2626 15.3232 13.9697 15.0303L11.4697 12.5303C11.329 12.3897 11.25 12.1989 11.25 12V8C11.25 7.58579 11.5858 7.25 12 7.25Z" clip-rule="evenodd"/></g></symbol><symbol id="i-sun-2" viewBox="0 0 24 24"><g fill="currentColor"><path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z"/><path fill-rule="evenodd" d="M12 1.25C12.4142 1.25 12.75 1.58579 12.75 2V4C12.75 4.41421 12.4142 4.75 12 4.75C11.5858 4.75 11.25 4.41421 11.25 4V2C11.25 1.58579 11.5858 1.25 12 1.25ZM1.25 12C1.25 11.5858 1.58579 11.25 2 11.25H4C4.41421 11.25 4.75 11.5858 4.75 12C4.75 12.4142 4.41421 12.75 4 12.75H2C1.58579 12.75 1.25 12.4142 1.25 12ZM19.25 12C19.25 11.5858 19.5858 11.25 20 11.25H22C22.4142 11.25 22.75 11.5858 22.75 12C22.75 12.4142 22.4142 12.75 22 12.75H20C19.5858 12.75 19.25 12.4142 19.25 12ZM12 19.25C12.4142 19.25 12.75 19.5858 12.75 20V22C12.75 22.4142 12.4142 22.75 12 22.75C11.5858 22.75 11.25 22.4142 11.25 22V20C11.25 19.5858 11.5858 19.25 12 19.25Z" clip-rule="evenodd"/><g opacity=".5"><path d="M3.66919 3.7156C3.94869 3.4099 4.42309 3.38867 4.72879 3.66817L6.95081 5.69975C7.25651 5.97925 7.27774 6.45365 6.99824 6.75935C6.71874 7.06505 6.24434 7.08629 5.93865 6.80679L3.71663 4.7752C3.41093 4.4957 3.38969 4.0213 3.66919 3.7156Z"/><path d="M20.3319 3.7156C20.6114 4.0213 20.5902 4.4957 20.2845 4.7752L18.0624 6.80679C17.7567 7.08629 17.2823 7.06505 17.0028 6.75935C16.7233 6.45365 16.7446 5.97925 17.0503 5.69975L19.2723 3.66817C19.578 3.38867 20.0524 3.4099 20.3319 3.7156Z"/><path d="M17.0261 17.0247C17.319 16.7318 17.7938 16.7319 18.0867 17.0248L20.3087 19.2471C20.6016 19.54 20.6016 20.0148 20.3087 20.3077C20.0158 20.6006 19.5409 20.6006 19.248 20.3076L17.026 18.0854C16.7331 17.7924 16.7332 17.3176 17.0261 17.0247Z"/><path d="M6.97521 17.0249C7.2681 17.3177 7.2681 17.7926 6.97521 18.0855L4.75299 20.3077C4.46009 20.6006 3.98522 20.6006 3.69233 20.3077C3.39943 20.0148 3.39943 19.54 3.69233 19.2471L5.91455 17.0248C6.20744 16.732 6.68232 16.732 6.97521 17.0249Z"/></g></g></symbol><symbol id="i-phone-calling" viewBox="0 0 24 24"><g fill="currentColor"><path d="M15.5562 14.5477L15.1007 15.0272C15.1007 15.0272 14.0181 16.167 11.0631 13.0559C8.10812 9.94484 9.1907 8.80507 9.1907 8.80507L9.47752 8.50311C10.1841 7.75924 10.2507 6.56497 9.63424 5.6931L8.37326 3.90961C7.61028 2.8305 6.13596 2.68795 5.26145 3.60864L3.69185 5.26114C3.25823 5.71766 2.96765 6.30945 3.00289 6.96594C3.09304 8.64546 3.81071 12.259 7.81536 16.4752C12.0621 20.9462 16.0468 21.1239 17.6763 20.9631C18.1917 20.9122 18.6399 20.6343 19.0011 20.254L20.4217 18.7584C21.3806 17.7489 21.1102 16.0182 19.8833 15.312L17.9728 14.2123C17.1672 13.7486 16.1858 13.8848 15.5562 14.5477Z" opacity=".5"/><path d="M13.2595 1.87983C13.3257 1.47094 13.7122 1.19357 14.1211 1.25976C14.1464 1.26461 14.2279 1.27983 14.2705 1.28933C14.3559 1.30834 14.4749 1.33759 14.6233 1.38082C14.9201 1.46726 15.3347 1.60967 15.8323 1.8378C16.8286 2.29456 18.1544 3.09356 19.5302 4.46936C20.906 5.84516 21.705 7.17097 22.1617 8.16725C22.3899 8.66487 22.5323 9.07947 22.6187 9.37625C22.6619 9.52466 22.6912 9.64369 22.7102 9.72901C22.7197 9.77168 22.7267 9.80594 22.7315 9.83125L22.7373 9.86245C22.8034 10.2713 22.5286 10.6739 22.1197 10.7401C21.712 10.8061 21.3279 10.53 21.2601 10.1231C21.258 10.1121 21.2522 10.0828 21.2461 10.0551C21.2337 9.9997 21.2124 9.91188 21.1786 9.79572C21.1109 9.56339 20.9934 9.21806 20.7982 8.79238C20.4084 7.94207 19.7074 6.76789 18.4695 5.53002C17.2317 4.29216 16.0575 3.59117 15.2072 3.20134C14.7815 3.00618 14.4362 2.88865 14.2038 2.82097C14.0877 2.78714 13.9417 2.75363 13.8863 2.7413C13.4793 2.67347 13.1935 2.28755 13.2595 1.87983Z"/><path fill-rule="evenodd" d="M13.4857 5.3293C13.5995 4.93102 14.0146 4.7004 14.4129 4.81419L14.2069 5.53534C14.4129 4.81419 14.4129 4.81419 14.4129 4.81419L14.4144 4.81461L14.4159 4.81505L14.4192 4.81602L14.427 4.81834L14.4468 4.8245C14.4618 4.82932 14.4807 4.8356 14.5031 4.84357C14.548 4.85951 14.6074 4.88217 14.6802 4.91337C14.8259 4.97581 15.0249 5.07223 15.2695 5.21694C15.7589 5.50662 16.4271 5.9878 17.2121 6.77277C17.9971 7.55775 18.4782 8.22593 18.7679 8.7154C18.9126 8.95991 19.009 9.15897 19.0715 9.30466C19.1027 9.37746 19.1254 9.43682 19.1413 9.48173C19.1493 9.50418 19.1555 9.52301 19.1604 9.53809L19.1665 9.55788L19.1688 9.56563L19.1698 9.56896L19.1702 9.5705C19.1702 9.5705 19.1707 9.57194 18.4495 9.77798L19.1707 9.57194C19.2845 9.97021 19.0538 10.3853 18.6556 10.4991C18.2607 10.6119 17.8492 10.3862 17.7313 9.99413L17.7276 9.98335C17.7223 9.96832 17.7113 9.93874 17.6928 9.89554C17.6558 9.8092 17.5887 9.66797 17.4771 9.47938C17.2541 9.10264 16.8514 8.53339 16.1514 7.83343C15.4515 7.13348 14.8822 6.73078 14.5055 6.50781C14.3169 6.39619 14.1757 6.32909 14.0893 6.29209C14.0461 6.27358 14.0165 6.26254 14.0015 6.25721L13.9907 6.25352C13.5987 6.13564 13.3729 5.72419 13.4857 5.3293Z" clip-rule="evenodd"/></g></symbol><symbol id="i-map-point" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 2C7.58172 2 4 6.00258 4 10.5C4 14.9622 6.55332 19.8124 10.5371 21.6744C11.4657 22.1085 12.5343 22.1085 13.4629 21.6744C17.4467 19.8124 20 14.9622 20 10.5C20 6.00258 16.4183 2 12 2Z" opacity=".5"/><path d="M12 12.5C13.3807 12.5 14.5 11.3807 14.5 10C14.5 8.61929 13.3807 7.5 12 7.5C10.6193 7.5 9.5 8.61929 9.5 10C9.5 11.3807 10.6193 12.5 12 12.5Z"/></g></symbol><symbol id="i-chat-round" viewBox="0 0 24 24"><g fill="currentColor"><path d="M7.45648 3.08984C4.21754 4.74468 2 8.1136 2 12.0004C2 13.6001 2.37562 15.1121 3.04346 16.4529C3.22094 16.8092 3.28001 17.2165 3.17712 17.6011L2.58151 19.8271C2.32295 20.7934 3.20701 21.6775 4.17335 21.4189L6.39939 20.8233C6.78393 20.7204 7.19121 20.7795 7.54753 20.957C8.88836 21.6248 10.4003 22.0005 12 22.0005C16.8853 22.0005 20.9524 18.4973 21.8263 13.866C20.1758 15.7851 17.7298 17.0004 15 17.0004C10.0294 17.0004 6 12.971 6 8.00045C6 6.18869 6.53534 4.50197 7.45648 3.08984Z"/><path d="M21.8263 13.8655C21.9403 13.2611 22 12.6375 22 12C22 6.47715 17.5228 2 12 2C10.4467 2 8.97611 2.35415 7.66459 2.98611C7.59476 3.01975 7.52539 3.05419 7.45648 3.08939C6.53534 4.50152 6 6.18824 6 8C6 12.9706 10.0294 17 15 17C17.7298 17 20.1758 15.7847 21.8263 13.8655Z" opacity=".5"/></g></symbol><symbol id="i-music-notes" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12.75 12.508L21.25 9.108V14.7609C20.7449 14.4375 20.1443 14.25 19.5 14.25C17.7051 14.25 16.25 15.7051 16.25 17.5C16.25 19.2949 17.7051 20.75 19.5 20.75C21.2949 20.75 22.75 19.2949 22.75 17.5C22.75 17.5 22.75 17.5 22.75 17.5L22.75 7.94625C22.75 6.80342 22.75 5.84496 22.6696 5.08131C22.6582 4.97339 22.6448 4.86609 22.63 4.76597C22.5525 4.24426 22.4156 3.75757 22.1514 3.35115C22.0193 3.14794 21.8553 2.96481 21.6511 2.80739C21.6128 2.77788 21.573 2.74927 21.5319 2.7216L21.5236 2.71608C20.8164 2.2454 20.0213 2.27906 19.2023 2.48777C18.4102 2.68961 17.4282 3.10065 16.224 3.60469L14.13 4.48115C13.5655 4.71737 13.0873 4.91751 12.712 5.1248C12.3126 5.34535 11.9686 5.60548 11.7106 5.99311C11.4527 6.38075 11.3455 6.7985 11.2963 7.25204C11.25 7.67831 11.25 8.19671 11.25 8.80858V16.7609C10.7448 16.4375 10.1443 16.25 9.5 16.25C7.70507 16.25 6.25 17.7051 6.25 19.5C6.25 21.2949 7.70507 22.75 9.5 22.75C11.2949 22.75 12.75 21.2949 12.75 19.5C12.75 19.5 12.75 19.5 12.75 19.5L12.75 12.508Z"/><path d="M7.75 2C7.75 1.58579 7.41421 1.25 7 1.25C6.58579 1.25 6.25 1.58579 6.25 2V7.76091C5.74485 7.4375 5.14432 7.25 4.5 7.25C2.70507 7.25 1.25 8.70507 1.25 10.5C1.25 12.2949 2.70507 13.75 4.5 13.75C6.29493 13.75 7.75 12.2949 7.75 10.5V5.0045C8.44852 5.50913 9.27955 5.75 10 5.75C10.4142 5.75 10.75 5.41421 10.75 5C10.75 4.58579 10.4142 4.25 10 4.25C9.54565 4.25 8.9663 4.07389 8.51159 3.69837C8.0784 3.34061 7.75 2.79785 7.75 2Z" opacity=".5"/></g></symbol><symbol id="i-camera" viewBox="0 0 24 24"><g fill="currentColor"><path d="M9.77778 21H14.2222C17.3433 21 18.9038 21 20.0248 20.2646C20.51 19.9462 20.9267 19.5371 21.251 19.0607C22 17.9601 22 16.4279 22 13.3636C22 10.2994 22 8.76721 21.251 7.6666C20.9267 7.19014 20.51 6.78104 20.0248 6.46268C19.3044 5.99013 18.4027 5.82123 17.022 5.76086C16.3631 5.76086 15.7959 5.27068 15.6667 4.63636C15.4728 3.68489 14.6219 3 13.6337 3H10.3663C9.37805 3 8.52715 3.68489 8.33333 4.63636C8.20412 5.27068 7.63685 5.76086 6.978 5.76086C5.59733 5.82123 4.69555 5.99013 3.97524 6.46268C3.48995 6.78104 3.07328 7.19014 2.74902 7.6666C2 8.76721 2 10.2994 2 13.3636C2 16.4279 2 17.9601 2.74902 19.0607C3.07328 19.5371 3.48995 19.9462 3.97524 20.2646C5.09624 21 6.65675 21 9.77778 21Z" opacity=".5"/><path d="M17.5562 9.27246C17.096 9.27246 16.7229 9.63877 16.7229 10.0906C16.7229 10.5425 17.096 10.9088 17.5562 10.9088H18.6673C19.1276 10.9088 19.5007 10.5425 19.5007 10.0906C19.5007 9.63877 19.1276 9.27246 18.6673 9.27246H17.5562Z"/><path fill-rule="evenodd" d="M12.0007 9.27246C9.69946 9.27246 7.83398 11.104 7.83398 13.3634C7.83398 15.6227 9.69946 17.4543 12.0007 17.4543C14.3018 17.4543 16.1673 15.6227 16.1673 13.3634C16.1673 11.104 14.3018 9.27246 12.0007 9.27246ZM12.0007 10.9088C10.6199 10.9088 9.50065 12.0078 9.50065 13.3634C9.50065 14.719 10.6199 15.8179 12.0007 15.8179C13.3814 15.8179 14.5007 14.719 14.5007 13.3634C14.5007 12.0078 13.3814 10.9088 12.0007 10.9088Z" clip-rule="evenodd"/></g></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><g fill="currentColor"><path d="M7 16C7.55228 16 8 16.4477 8 17C8 17.5523 7.55228 18 7 18C6.44772 18 6 17.5523 6 17C6 16.4477 6.44772 16 7 16Z"/><path d="M12 16C12.5523 16 13 16.4477 13 17C13 17.5523 12.5523 18 12 18C11.4477 18 11 17.5523 11 17C11 16.4477 11.4477 16 12 16Z"/><path d="M17 16C17.5523 16 18 16.4477 18 17C18 17.5523 17.5523 18 17 18C16.4477 18 16 17.5523 16 17C16 16.4477 16.4477 16 17 16Z"/><path d="M7 12C7.55228 12 8 12.4477 8 13C8 13.5523 7.55228 14 7 14C6.44772 14 6 13.5523 6 13C6 12.4477 6.44772 12 7 12Z"/><path d="M12 12C12.5523 12 13 12.4477 13 13C13 13.5523 12.5523 14 12 14C11.4477 14 11 13.5523 11 13C11 12.4477 11.4477 12 12 12Z"/><path d="M17 12C17.5523 12 18 12.4477 18 13C18 13.5523 17.5523 14 17 14C16.4477 14 16 13.5523 16 13C16 12.4477 16.4477 12 17 12Z"/><path d="M16.9805 2C17.3961 2.00025 17.7334 2.32483 17.7334 2.72461V4.24902C19.1781 4.36032 20.1264 4.63361 20.8232 5.30371C21.5201 5.97389 21.8042 6.88597 21.9199 8.27539L22 9H2V8.27539C2.11574 6.88599 2.39984 5.97389 3.09668 5.30371C3.79363 4.63345 4.74245 4.3603 6.1875 4.24902V2.72461C6.1875 2.32468 6.52457 2 6.94043 2C7.35622 2.00008 7.69336 2.32473 7.69336 2.72461V4.18457C8.36123 4.17212 9.10985 4.17285 9.95215 4.17285H13.9678C14.8099 4.17285 15.5588 4.17212 16.2266 4.18457V2.72461C16.2266 2.32468 16.5646 2 16.9805 2Z"/><path d="M21.9995 14.0001V12.0001C21.9995 11.161 21.9963 9.66527 21.9834 9H2.00917C1.99626 9.66527 1.99953 11.161 1.99953 12.0001V14.0001C1.99953 17.7713 1.99953 19.6569 3.1711 20.8285C4.34267 22.0001 6.22829 22.0001 9.99953 22.0001H13.9995C17.7708 22.0001 19.6564 22.0001 20.828 20.8285C21.9995 19.6569 21.9995 17.7713 21.9995 14.0001Z" opacity=".5"/></g></symbol><symbol id="i-widget-4" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2 6.21053C2 4.22567 2 3.23323 2.65901 2.61662C3.31802 2 4.37868 2 6.5 2C8.62132 2 9.68198 2 10.341 2.61662C11 3.23323 11 4.22567 11 6.21053V17.7895C11 19.7743 11 20.7668 10.341 21.3834C9.68198 22 8.62132 22 6.5 22C4.37868 22 3.31802 22 2.65901 21.3834C2 20.7668 2 19.7743 2 17.7895V6.21053Z" opacity=".5"/><path d="M17.5 11C19.6213 11 20.6818 11.0002 21.3408 11.6445C21.9998 12.2889 22 13.3262 22 15.4004V17.5996C22 19.6738 21.9998 20.7111 21.3408 21.3555C20.6818 21.9998 19.6213 22 17.5 22C15.3787 22 14.3182 21.9998 13.6592 21.3555C13.0002 20.7111 13 19.6738 13 17.5996V15.4004C13 13.3262 13.0002 12.2889 13.6592 11.6445C14.3182 11.0002 15.3787 11 17.5 11Z"/><path d="M18.625 2C19.6734 2 20.1978 2.00012 20.6113 2.17773C21.1625 2.41459 21.6008 2.8688 21.8291 3.44043C22.0003 3.86921 22 4.41293 22 5.5C22 6.58707 22.0003 7.13079 21.8291 7.55957C21.6008 8.1312 21.1625 8.58541 20.6113 8.82227C20.1978 8.99988 19.6734 9 18.625 9H16.375C15.3266 9 14.8022 8.99988 14.3887 8.82227C13.8375 8.58541 13.3992 8.1312 13.1709 7.55957C12.9997 7.13079 13 6.58707 13 5.5C13 4.41293 12.9997 3.86921 13.1709 3.44043C13.3992 2.8688 13.8375 2.41459 14.3887 2.17773C14.8022 2.00012 15.3266 2 16.375 2H18.625Z"/></g></symbol><symbol id="i-card" viewBox="0 0 24 24"><g fill="currentColor"><path d="M9.99976 20H13.9998C17.771 20 19.6566 20 20.8282 18.8284C21.9998 17.6569 21.9998 15.7712 21.9998 12C21.9998 11.5581 21.9981 10.392 21.9962 10H2C1.99811 10.392 1.99976 11.5581 1.99976 12C1.99976 15.7712 1.99976 17.6569 3.17133 18.8284C4.34291 20 6.22852 20 9.99976 20Z" opacity=".5"/><path d="M10 15.25C10.4142 15.25 10.75 15.5858 10.75 16C10.75 16.4142 10.4142 16.75 10 16.75H6C5.58579 16.75 5.25 16.4142 5.25 16C5.25 15.5858 5.58579 15.25 6 15.25H10Z"/><path d="M14 15.25C14.4142 15.25 14.75 15.5858 14.75 16C14.75 16.4142 14.4142 16.75 14 16.75H12.5C12.0858 16.75 11.75 16.4142 11.75 16C11.75 15.5858 12.0858 15.25 12.5 15.25H14Z"/><path d="M14.0049 4C17.7858 4 19.677 4.00043 20.8516 5.11621C21.6969 5.91957 21.9337 7.07538 22 9V10H2V9C2.06629 7.07538 2.30305 5.91957 3.14844 5.11621C4.32303 4.00043 6.21416 4 9.99512 4H14.0049Z"/></g></symbol><symbol id="i-walking-round" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M10.9292 9.26719C11.129 9.25636 11.3217 9.25 11.5 9.25C12.0541 9.25 12.6539 9.31157 13.1938 9.38912C14.7153 9.60766 15.8674 10.7305 16.3278 12.1117C16.4321 12.4245 16.7484 12.6149 17.0736 12.5607L18.8767 12.2602C19.2853 12.1921 19.6717 12.4681 19.7398 12.8767C19.8079 13.2853 19.5319 13.6717 19.1233 13.7398L17.3202 14.0403C16.2669 14.2159 15.2424 13.599 14.9048 12.586C14.5975 11.6642 13.8619 11.0005 12.9805 10.8739C12.7129 10.8354 12.4404 10.8029 12.1757 10.7809L11.9045 13.4923C11.8205 14.332 11.8107 14.5537 11.8674 14.7518C11.9241 14.9498 12.0497 15.1328 12.5652 15.8009L16.9942 21.5419C17.2472 21.8698 17.1865 22.3408 16.8585 22.5938C16.5306 22.8468 16.0596 22.7861 15.8066 22.4581L11.3775 16.7172C11.3536 16.6862 11.33 16.6556 11.3066 16.6254C10.896 16.0941 10.5711 15.6738 10.4253 15.1645C10.2796 14.6551 10.3329 14.1265 10.4003 13.4585C10.4042 13.4205 10.4081 13.382 10.412 13.3431L10.666 10.8023C8.99272 11.076 7.75 12.6491 7.75 14.5C7.75 14.9142 7.41421 15.25 7 15.25C6.58579 15.25 6.25 14.9142 6.25 14.5C6.25 11.8593 8.1638 9.41706 10.9292 9.26719Z" clip-rule="evenodd"/><g opacity=".5"><path d="M9.26489 17.3535C9.34612 16.9473 9.74153 16.6834 10.1477 16.7646C10.5537 16.846 10.8168 17.2414 10.7356 17.6475C10.378 19.4352 9.4014 21.0398 7.97778 22.1787L7.46899 22.5859C7.14555 22.8447 6.67306 22.7922 6.4143 22.4688C6.15564 22.1453 6.20808 21.6728 6.53149 21.4141L7.04126 21.0068C8.18904 20.0885 8.9765 18.7949 9.26489 17.3535Z"/><path d="M12.5002 2C13.881 2 15.0002 3.11929 15.0002 4.5C15.0002 5.88071 13.881 7 12.5002 7C11.1195 7 10.0002 5.88071 10.0002 4.5C10.0002 3.11929 11.1195 2 12.5002 2Z"/></g></g></symbol><symbol id="i-settings-minimalistic" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"/><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"/></g></symbol><symbol id="i-gallery" viewBox="0 0 24 24"><g fill="currentColor"><path d="M16 6C17.1046 6 18 6.89543 18 8C18 9.10457 17.1046 10 16 10C14.8954 10 14 9.10457 14 8C14 6.89543 14.8954 6 16 6Z"/><path fill-rule="evenodd" d="M12.0576 1.25C14.3657 1.24999 16.1746 1.24974 17.5859 1.43945C19.0307 1.63369 20.1706 2.03976 21.0654 2.93457C21.9602 3.82938 22.3663 4.96933 22.5605 6.41406C22.7503 7.82544 22.75 9.63432 22.75 11.9424V12.0312C22.75 13.9398 22.7501 15.5023 22.6465 16.7744C22.5423 18.0529 22.3284 19.1215 21.8506 20.0088C21.6399 20.4001 21.3807 20.7502 21.0654 21.0654C20.1706 21.9602 19.0307 22.3663 17.5859 22.5605C16.1746 22.7503 14.3657 22.75 12.0576 22.75H11.9424C9.63432 22.75 7.82545 22.7503 6.41406 22.5605C4.96933 22.3663 3.82938 21.9602 2.93457 21.0654C2.14133 20.2722 1.73153 19.2853 1.51367 18.0605C1.29969 16.8575 1.26009 15.3606 1.25195 13.502C1.24989 13.0291 1.25 12.5286 1.25 12.001V11.9424C1.24999 9.63432 1.24974 7.82544 1.43945 6.41406C1.63369 4.96933 2.03976 3.82938 2.93457 2.93457C3.82938 2.03976 4.96933 1.63369 6.41406 1.43945C7.82544 1.24974 9.63432 1.24999 11.9424 1.25H12.0576ZM12 2.75C9.62178 2.75 7.91326 2.75198 6.61328 2.92676C5.33508 3.09865 4.56472 3.42551 3.99512 3.99512C3.42551 4.56472 3.09865 5.33508 2.92676 6.61328C2.75198 7.91326 2.75 9.62177 2.75 12C2.75 12.5287 2.7499 13.0259 2.75195 13.4951C2.76016 15.3691 2.80221 16.7407 2.99024 17.7979C3.17442 18.8333 3.48807 19.4978 3.99512 20.0049C4.56472 20.5745 5.33508 20.9014 6.61328 21.0732C7.91326 21.248 9.62178 21.25 12 21.25C14.3782 21.25 16.0867 21.248 17.3867 21.0732C18.6649 20.9014 19.4353 20.5745 20.0049 20.0049C20.2148 19.795 20.3873 19.5633 20.5303 19.2979C20.8619 18.6819 21.0532 17.8574 21.1514 16.6523C21.2495 15.4479 21.25 13.9457 21.25 12C21.25 9.62177 21.248 7.91326 21.0732 6.61328C20.9014 5.33508 20.5745 4.56472 20.0049 3.99512C19.4353 3.42551 18.6649 3.09865 17.3867 2.92676C16.0867 2.75198 14.3782 2.75 12 2.75Z" clip-rule="evenodd"/><path d="M20.6069 19.1463L17.7765 16.599C16.737 15.6634 15.1889 15.5702 14.0446 16.3744L13.7464 16.5839C12.9513 17.1428 11.8695 17.0491 11.1822 16.3618L6.89252 12.0721C6.03631 11.2159 4.66289 11.1702 3.75162 11.9675L2.75049 12.8435C2.75077 13.0665 2.75128 13.2835 2.7522 13.4949C2.7604 15.369 2.80229 16.7406 2.99032 17.7978C3.17451 18.8333 3.48788 19.4981 3.99494 20.0052C4.5646 20.5749 5.33532 20.9018 6.61372 21.0736C7.9137 21.2484 9.62192 21.25 12.0001 21.25C14.3784 21.25 16.0866 21.2484 17.3866 21.0736C18.665 20.9018 19.4357 20.5749 20.0054 20.0052C20.2153 19.7953 20.3873 19.5631 20.5303 19.2976C20.5568 19.2485 20.5823 19.1981 20.6069 19.1463Z" opacity=".5"/></g></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12 2C7.86697 2 5.80046 2 5.19825 3.29918C5.14649 3.41086 5.10282 3.52686 5.06765 3.6461C4.65857 5.0333 6.11981 6.64111 9.0423 9.85674L11 12H13L14.9577 9.85674C17.8802 6.64111 19.3414 5.0333 18.9323 3.6461C18.8972 3.52686 18.8535 3.41086 18.8017 3.29918C18.1995 2 16.133 2 12 2Z" clip-rule="evenodd"/><path d="M5.19825 20.7008C5.80046 22 7.86697 22 12 22C16.133 22 18.1995 22 18.8017 20.7008C18.8535 20.5891 18.8972 20.4731 18.9323 20.3539C19.3414 18.9667 17.8802 17.3589 14.9577 14.1433L13 12H11L9.0423 14.1433C6.11981 17.3589 4.65857 18.9667 5.06765 20.3539C5.10282 20.4731 5.14649 20.5891 5.19825 20.7008Z" opacity=".5"/></g></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 2C12.4992 2 12.9986 2.10821 13.4629 2.3252C14.5712 2.84325 15.5689 3.62056 16.4316 4.56836C17.3062 5.52916 18.0422 6.66557 18.6143 7.88574C19.1839 9.10061 19.5906 10.399 19.8105 11.6895C19.935 12.4197 20 13.1474 20 13.8564C20 18.3539 16.4183 22 12 22V2Z" opacity=".5"/><path d="M16.4316 4.56836C17.3062 5.52916 18.0422 6.66557 18.6143 7.88574C19.1839 9.10061 19.5906 10.399 19.8105 11.6895C19.935 12.4197 20 13.1474 20 13.8564C20 18.3539 16.4183 22 12 22V9L16.4316 4.56836Z" opacity=".5"/><path d="M18.6143 7.88574C19.1839 9.10061 19.5906 10.399 19.8105 11.6895C19.935 12.4197 20 13.1474 20 13.8564C20 18.3539 16.4183 22 12 22V14.5L18.6143 7.88574Z" opacity=".5"/><path d="M19.8105 11.6895C19.935 12.4197 20 13.1474 20 13.8564C20 18.3539 16.4183 22 12 22V19.5L19.8105 11.6895Z" opacity=".5"/><path d="M12 22C7.58172 22 4 18.3539 4 13.8564C4.0001 9.39433 6.55344 4.18719 10.5371 2.3252C11.0014 2.10821 11.5008 2 12 2V22Z"/></g></symbol></svg>
+
+<script>
+(function(){
+  var phases=[
+    {c:'#5B6FA6',cap:'凌晨 · 夜色供给靛蓝'},
+    {c:'#5B8FA6',cap:'清晨 · 海雾供给浅青'},
+    {c:'#6E8F9C',cap:'上午 · 天光供给青蓝'},
+    {c:'#8A87A0',cap:'午后 · 雨云供给灰紫'},
+    {c:'#B08A9A',cap:'黄昏 · 晚霞供给绯粉'},
+    {c:'#6E77B0',cap:'入夜 · 潮声供给夜靛'}
+  ];
+  function tick(){
+    var d=new Date(),h=d.getHours(),m=d.getMinutes();
+    var t=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+    var p=phases[Math.floor(h/4)%6];
+    ['stc','clock'].forEach(function(id){document.getElementById(id).textContent=t});
+    var c=document.getElementById('clock');
+    c.style.color=p.c;
+    c.style.textShadow='0 1px 0 rgba(255,255,255,.9), 0 0 1px hsla(200,30%,60%,.35)';
+    document.getElementById('ph').textContent=p.cap;
+  }
+  tick();setInterval(tick,30000);
+})();
+(function(){
+  var r=document.getElementById('rain');
+  if(!r)return;
+  for(var i=0;i<12;i++){
+    var d=document.createElement('i');
+    d.style.left=(3+Math.random()*94)+'%';
+    d.style.animationDuration=(1.1+Math.random()*1.2)+'s';
+    d.style.animationDelay=(Math.random()*1.6)+'s';
+    d.style.opacity=.4+Math.random()*.5;
+    r.appendChild(d);
+  }
+})();
+(function(){
+  var n=document.getElementById('isl');
+  n.addEventListener('click',function(e){
+    if(e.target.dataset.a){n.querySelector('p').textContent=e.target.dataset.a;n.classList.remove('open');return}
+    n.classList.toggle('open');
+  });
+})();
+(function(){
+  var b=document.body,m=document.getElementById('morph');
+  m.addEventListener('click',function(){b.classList.toggle('classic')});
+})();
+</script>
+</body>
+</html>
