@@ -7,7 +7,7 @@
 <style>
 :root{
   --deep:#0A3D62; --ice:#9CD6FF; --ink:#173A5E; --ink-soft:#5B7893;
-  --line:#D9E6F2; --panel:#F4F8FC; --dur:.3s;
+  --line:#D9E6F2; --panel:#F4F8FC; --dur:.14s; --dh:.09s; --ez:cubic-bezier(.4,0,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{min-height:100%}
@@ -50,7 +50,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     0 14px 36px rgba(2,16,34,.52),
     inset 0 1px 0 rgba(255,255,255,.6),
     inset 0 0 14px rgba(255,255,255,.24);
-  transition:box-shadow var(--dur) ease;
+  transition:box-shadow var(--dh) var(--ez);
 }
 .win::before{content:"";position:absolute;top:1px;left:10px;right:10px;height:2px;z-index:3;
   background:linear-gradient(90deg,rgba(255,255,255,0) 0%,#FFFFFF 16%,#FFFFFF 84%,rgba(255,255,255,0) 100%);
@@ -64,8 +64,19 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .sweep{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:4}
 .sweep::before{content:"";position:absolute;top:-42%;bottom:-42%;width:36%;left:-48%;transform:skewX(-16deg);
   background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.14) 40%,rgba(255,255,255,.4) 52%,rgba(255,255,255,.14) 64%,rgba(255,255,255,0) 100%)}
-.win.sweeping .sweep::before{animation:glassSweep .9s cubic-bezier(.25,.6,.3,1) 1 both}
+.win.sweeping .sweep::before{animation:glassSweep .9s var(--ez) 1 both}
 @keyframes glassSweep{from{left:-48%}to{left:120%}}
+/* 首屏进场：一次淡入上移，同向小 stagger（总 300ms < 400ms） */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#winMain{animation:fadeUp .45s var(--ez) both}
+#gCal{animation:fadeUp .45s var(--ez) .1s both}
+#gWeather{animation:fadeUp .45s var(--ez) .2s both}
+#gSys{animation:fadeUp .45s var(--ez) .3s both}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #winMain,#gCal,#gWeather,#gSys{animation:none;opacity:1;transform:none}
+  .win.sweeping .sweep::before{animation:none}
+}
 
 /* ---------- 标题栏 ---------- */
 .titlebar{position:relative;z-index:2;display:flex;align-items:center;gap:7px;height:28px;padding:0 2px;margin-bottom:6px}
@@ -76,7 +87,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .caption{display:flex;border:1px solid rgba(255,255,255,.55);border-radius:4px;overflow:hidden;box-shadow:0 1px 3px rgba(3,20,40,.3)}
 .cap{width:27px;height:19px;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(210,235,255,.14));
-  border-right:1px solid rgba(255,255,255,.35);transition:background var(--dur) ease}
+  border-right:1px solid rgba(255,255,255,.35);transition:background var(--dh) var(--ez)}
 .cap:last-child{border-right:none}
 .cap.close:hover{background:linear-gradient(180deg,rgba(255,150,130,.95),rgba(214,60,40,.9))}
 .cap svg{width:9px;height:9px}
@@ -91,7 +102,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   background:linear-gradient(180deg,#FDFEFF,#ECF4FB);border-bottom:1px solid var(--line)}
 .navbtn{width:26px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:3px;
   background:linear-gradient(180deg,#FEFFFF,#E8F1F9);border:1px solid #AFC8DD;
-  box-shadow:inset 0 1px 0 #FFFFFF,0 1px 1px rgba(9,42,74,.1);transition:all var(--dur) ease}
+  box-shadow:inset 0 1px 0 #FFFFFF,0 1px 1px rgba(9,42,74,.1);transition:border-color var(--dur) var(--ez),box-shadow var(--dur) var(--ez)}
 .navbtn:hover{border-color:#6FA8D8;box-shadow:inset 0 1px 0 #FFFFFF,0 0 8px rgba(110,185,250,.45)}
 .navbtn:active{box-shadow:inset 0 2px 3px rgba(16,50,84,.2)}
 .navbtn svg{width:15px;height:15px}
@@ -101,7 +112,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .crumb svg{width:14px;height:14px}
 .searchbox{display:flex;align-items:center;gap:6px;flex:1 1 100%;height:26px;padding:0 8px;
   background:#FFFFFF;border:1px solid #ABBFD3;border-radius:3px;
-  box-shadow:inset 0 2px 3px rgba(20,50,80,.13);transition:all var(--dur) ease}
+  box-shadow:inset 0 2px 3px rgba(20,50,80,.13);transition:border-color var(--dh) var(--ez),box-shadow var(--dh) var(--ez)}
 .searchbox:focus-within{border-color:#5FA8E8;box-shadow:inset 0 2px 3px rgba(20,50,80,.09),0 0 9px rgba(95,168,232,.6)}
 .searchbox svg{width:14px;height:14px;opacity:.75}
 .searchbox input{flex:1;border:none;outline:none;font:inherit;font-size:12px;color:var(--ink);background:transparent;min-width:0}
@@ -110,7 +121,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 /* 分段标签 */
 .seg{display:flex;gap:4px;padding:3px;margin:9px 9px 0;background:#EAF1F8;border:1px solid #D5E3F0;border-radius:5px}
 .seg button{flex:1;height:26px;border-radius:3px;border:1px solid transparent;font-size:12px;color:#41607E;
-  display:flex;align-items:center;justify-content:center;gap:5px;transition:all var(--dur) ease}
+  display:flex;align-items:center;justify-content:center;gap:5px;transition:background var(--dh) var(--ez),border-color var(--dh) var(--ez),box-shadow var(--dh) var(--ez),color var(--dh) var(--ez)}
 .seg button svg{width:14px;height:14px}
 .seg button:hover{background:rgba(255,255,255,.7);border-color:#C6DCEE}
 .seg button.active{background:linear-gradient(180deg,#7EC0F4,#2E86CE 46%,#1B62A6);border-color:#124B82;color:#FFFFFF;
@@ -123,7 +134,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .grid-head span{font-size:11px;color:#7A93AA}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:#FFFFFF;border:1px solid #E1EAF3;border-radius:4px;padding:6px 6px 7px;cursor:pointer;
-  transition:border-color var(--dur) ease,box-shadow var(--dur) ease}
+  transition:border-color var(--dh) var(--ez),box-shadow var(--dh) var(--ez)}
 .card:hover{border-color:var(--ice);box-shadow:0 0 10px rgba(120,190,255,.45)}
 .card:active{transform:translateY(1px)}
 .thumb{position:relative;border-radius:3px;overflow:hidden;border:1px solid #DCE6F0;background:#EDF3F9}
@@ -148,7 +159,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .np-artist{font-size:11px;color:#7A93AA;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cbtn{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:4px;
   background:linear-gradient(180deg,#FEFFFF,#E4EEF8);border:1px solid #AFC8DD;
-  box-shadow:inset 0 1px 0 #FFFFFF,0 1px 2px rgba(9,42,74,.14);transition:all var(--dur) ease}
+  box-shadow:inset 0 1px 0 #FFFFFF,0 1px 2px rgba(9,42,74,.14);transition:background var(--dur) var(--ez),border-color var(--dur) var(--ez),box-shadow var(--dur) var(--ez)}
 .cbtn:hover{border-color:#6FA8D8;box-shadow:inset 0 1px 0 #FFFFFF,0 0 9px rgba(110,185,250,.5)}
 .cbtn:active{box-shadow:inset 0 2px 4px rgba(16,50,84,.25)}
 .cbtn svg{width:16px;height:16px}
@@ -224,7 +235,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   background:radial-gradient(circle at 31% 26%,#FFFFFF 0%,#DFF3FF 16%,#8CC8F2 44%,#2E86CE 70%,#0D4B8C 100%);
   border:1px solid rgba(255,255,255,.85);
   box-shadow:0 0 14px rgba(120,200,255,.8),inset 0 -6px 9px rgba(6,50,100,.5),inset 0 2px 3px rgba(255,255,255,.9);
-  transition:box-shadow var(--dur) ease,transform var(--dur) ease}
+  transition:box-shadow var(--dh) var(--ez),transform var(--dh) var(--ez)}
 .orb::before{content:"";position:absolute;left:5px;top:3px;width:15px;height:7px;border-radius:50%;
   background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.1));transform:rotate(-18deg)}
 .orb::after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:5px;border-radius:50%;
@@ -234,7 +245,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .tb-task{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:38px;border-radius:4px;
   border:1px solid rgba(255,255,255,.35);color:#F2F9FF;text-shadow:0 1px 2px rgba(4,26,48,.8);
   background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(190,225,255,.08));
-  transition:all var(--dur) ease;min-width:0;padding:0 2px}
+  transition:background var(--dh) var(--ez),border-color var(--dh) var(--ez),box-shadow var(--dh) var(--ez);min-width:0;padding:0 2px}
 .tb-task svg{width:15px;height:15px}
 .tb-task i{font-style:normal;font-size:9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb-task.active{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(170,215,255,.2));
@@ -252,7 +263,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   -webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);
   border:1px solid rgba(214,238,255,.85);
   box-shadow:0 0 0 1px rgba(156,214,255,.5),0 0 28px rgba(96,178,255,.4),0 20px 50px rgba(2,16,34,.55),inset 0 1px 0 rgba(255,255,255,.6);
-  opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s var(--ez),transform .3s var(--ez)}
 .startmenu.open{opacity:1;transform:translateY(0);pointer-events:auto}
 .startmenu::before{content:"";position:absolute;top:1px;left:12px;right:12px;height:2px;
   background:linear-gradient(90deg,rgba(255,255,255,0),#FFFFFF 18%,#FFFFFF 82%,rgba(255,255,255,0));
@@ -268,14 +279,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .sm-user p{font-size:10px;color:#EAF5FF;opacity:.8;margin-top:2px}
 .sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .sm-app{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:4px;border:1px solid rgba(255,255,255,.22);
-  color:#EAF5FF;font-size:12px;text-shadow:0 1px 2px rgba(4,26,48,.75);transition:all var(--dur) ease;cursor:pointer;min-width:0}
+  color:#EAF5FF;font-size:12px;text-shadow:0 1px 2px rgba(4,26,48,.75);transition:background var(--dh) var(--ez);cursor:pointer;min-width:0}
 .sm-app svg{width:17px;height:17px}
 .sm-app span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sm-app:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5);box-shadow:0 0 9px rgba(150,215,255,.5)}
 .sm-foot{display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.28)}
 .sm-foot .searchbox{flex:1;height:26px;margin-left:0;background:rgba(255,255,255,.92)}
 .pw{width:28px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:3px;flex:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(220,235,250,.7));border:1px solid #AFC8DD;transition:all var(--dur) ease}
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(220,235,250,.7));border:1px solid #AFC8DD;transition:background var(--dh) var(--ez),border-color var(--dh) var(--ez),box-shadow var(--dh) var(--ez)}
 .pw svg{width:14px;height:14px}
 .pw:hover{background:linear-gradient(180deg,#FFE3DD,#F6B7A9);border-color:#D26B55;box-shadow:0 0 9px rgba(240,110,80,.6)}
 </style>
@@ -546,6 +557,7 @@ var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s
 /* 玻璃反光扫过（打开窗口时一次） */
 function sweep(w){
   if(!w)return;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   w.classList.remove("sweeping");
   void w.offsetWidth;
   w.classList.add("sweeping");

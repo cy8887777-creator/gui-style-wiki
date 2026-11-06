@@ -181,6 +181,22 @@ a:hover{text-decoration:underline}
 .to-bottom .ic{width:15px;height:15px}
 .toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,12px);background:var(--panel-2);border:1px solid var(--line-2);color:var(--ink);font-size:13px;border-radius:12px;padding:10px 16px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:60}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* ---- 动效精修：唯一主曲线 + 具名过渡 + hover/press 时长 ---- */
+.pop,.anim .b,.anim .h,.rowin{animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.typing i{animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.btn-new{transition:border-color .09s,background .09s,transform .12s}
+.hist-item{transition:background .09s,color .09s}
+.code-copy,.acts button,.chip,.btn-ref,.stop-btn{transition:border-color .09s,background .09s,color .09s,transform .12s}
+.btn-send{transition:opacity .09s,filter .09s,transform .12s}
+.btn-new:active,.acts button:active,.code-copy:active,.chip:active,.btn-ref:active,.stop-btn:active{transform:scale(.97)}
+.btn-send:active{transform:scale(.94)}
+@keyframes enterUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.topbar{animation:enterUp .4s cubic-bezier(.4,0,.2,1) both}
+.sidebar{animation:enterUp .4s cubic-bezier(.4,0,.2,1) .06s both}
+.main{animation:enterUp .4s cubic-bezier(.4,0,.2,1) .12s both}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+}
 @media (max-width:960px){.sidebar{display:none}.brand-sub{display:none}}
 </style>
 </head>
@@ -307,7 +323,8 @@ a:hover{text-decoration:underline}
 var $=function(s){return document.querySelector(s)};
 var stream=$('#stream'),col=$('#col'),ta=$('#ta'),btnSend=$('#btnSend'),wrap=$('#composerWrap'),toBottom=$('#toBottom'),toastEl=$('#toast');
 var streaming=false,ctrl=null;
-function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sleep(ms){return new Promise(function(r){setTimeout(r,REDUCED?0:ms)})}
 function el(html){var t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild}
 function ico(n){return '<svg class="ic"><use href="#'+n+'"/></svg>'}
 function nearBottom(){return stream.scrollHeight-stream.scrollTop-stream.clientHeight<150}
@@ -403,7 +420,7 @@ function buildTable(seg,anim){
  seg.rows.forEach(function(r,i){
   var tds=r.map(function(c,j){var cls=[];if(j>0)cls.push('num');if(j===2)cls.push('up');return '<td'+(cls.length?' class="'+cls.join(' ')+'"':'')+'>'+c+'</td>'}).join('');
   var tr=document.createElement('tr');tr.innerHTML=tds;
-  if(anim){tr.className='rowin';tr.style.animationDelay=(i*70)+'ms'}
+  if(anim){tr.className='rowin';tr.style.animationDelay=(Math.min(i,5)*70)+'ms'}
   tb.appendChild(tr);
  });
  if(seg.foot){
@@ -417,7 +434,7 @@ function buildCode(seg,anim){
  var pre=c.querySelector('pre');
  seg.lines.forEach(function(ln,i){
   var d=document.createElement('span');d.style.display='block';
-  if(anim){d.className='rowin';d.style.animationDelay=(i*90)+'ms'}
+  if(anim){d.className='rowin';d.style.animationDelay=(Math.min(i,4)*90)+'ms'}
   d.innerHTML=ln;pre.appendChild(d);
  });
  c.querySelector('.code-copy').addEventListener('click',function(e){copyText(seg.plain,e.currentTarget)});
@@ -584,7 +601,7 @@ $('#histSearch').addEventListener('input',function(){
 stream.addEventListener('scroll',function(){
  toBottom.classList.toggle('show',stream.scrollHeight-stream.scrollTop-stream.clientHeight>480);
 });
-toBottom.addEventListener('click',function(){stream.scrollTo({top:stream.scrollHeight,behavior:'smooth'})});
+toBottom.addEventListener('click',function(){stream.scrollTo({top:stream.scrollHeight,behavior:REDUCED?'auto':'smooth'})});
 
 /* ---------- 初始化：历史回复直接呈现，第二条流式演示 ---------- */
 var ai1Body=$('#ai1 .ai-body'),ai2Body=$('#ai2 .ai-body');

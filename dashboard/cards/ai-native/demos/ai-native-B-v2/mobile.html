@@ -175,6 +175,21 @@ body.drawer-open .overlay{opacity:1;pointer-events:auto}
 .hist-item{display:block;width:100%;text-align:left;font-size:13px;color:var(--ink-2);padding:8px 10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hist-item.active{background:var(--ai-soft);color:var(--ink)}
 .dr-foot{font-size:11px;color:var(--ink-3);border-top:1px solid var(--line);padding:11px 8px 2px;line-height:1.6}
+/* ---- 动效精修：唯一主曲线 + 具名过渡 + hover/press 时长 ---- */
+.pop,.anim .b,.anim .h,.rowin{animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.typing i{animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.drawer{transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.tb-btn{transition:background .09s,color .09s,transform .12s}
+.code-copy,.acts button,.chip{transition:border-color .09s,background .09s,color .09s,transform .12s}
+.btn-send{transition:opacity .09s,transform .12s}
+.tb-btn:active,.code-copy:active,.acts button:active,.chip:active{transform:scale(.97)}
+.btn-send:active{transform:scale(.94)}
+@keyframes enterUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.topbar{animation:enterUp .4s cubic-bezier(.4,0,.2,1) both}
+.composer{animation:enterUp .4s cubic-bezier(.4,0,.2,1) .08s both}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+}
 </style>
 </head>
 <body>
@@ -300,7 +315,8 @@ body.drawer-open .overlay{opacity:1;pointer-events:auto}
 var $=function(s){return document.querySelector(s)};
 var stream=$('#stream'),ta=$('#ta'),btnSend=$('#btnSend'),wrap=$('#composerWrap'),toBottom=$('#toBottom'),toastEl=$('#toast');
 var streaming=false,ctrl=null;
-function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sleep(ms){return new Promise(function(r){setTimeout(r,REDUCED?0:ms)})}
 function el(html){var t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild}
 function ico(n){return '<svg class="ic"><use href="#'+n+'"/></svg>'}
 function nearBottom(){return stream.scrollHeight-stream.scrollTop-stream.clientHeight<150}
@@ -401,7 +417,7 @@ function buildTable(seg,anim){
  seg.rows.forEach(function(r,i){
   var tds=r.map(function(c,j){var cls=[];if(j>0)cls.push('num');if(j===2)cls.push('up');return '<td'+(cls.length?' class="'+cls.join(' ')+'"':'')+'>'+c+'</td>'}).join('');
   var tr=document.createElement('tr');tr.innerHTML=tds;
-  if(anim){tr.className='rowin';tr.style.animationDelay=(i*70)+'ms'}
+  if(anim){tr.className='rowin';tr.style.animationDelay=(Math.min(i,5)*70)+'ms'}
   tb.appendChild(tr);
  });
  if(seg.foot){
@@ -415,7 +431,7 @@ function buildCode(seg,anim){
  var pre=c.querySelector('pre');
  seg.lines.forEach(function(ln,i){
   var d=document.createElement('span');d.style.display='block';
-  if(anim){d.className='rowin';d.style.animationDelay=(i*90)+'ms'}
+  if(anim){d.className='rowin';d.style.animationDelay=(Math.min(i,4)*90)+'ms'}
   d.innerHTML=ln;pre.appendChild(d);
  });
  c.querySelector('.code-copy').addEventListener('click',function(e){copyText(seg.plain,e.currentTarget)});
@@ -583,7 +599,7 @@ $('#histSearch').addEventListener('input',function(){
 stream.addEventListener('scroll',function(){
  toBottom.classList.toggle('show',stream.scrollHeight-stream.scrollTop-stream.clientHeight>480);
 });
-toBottom.addEventListener('click',function(){stream.scrollTo({top:stream.scrollHeight,behavior:'smooth'})});
+toBottom.addEventListener('click',function(){stream.scrollTo({top:stream.scrollHeight,behavior:REDUCED?'auto':'smooth'})});
 
 /* ---------- 初始化：历史回复直接呈现，第二条流式演示 ---------- */
 var ai1Body=$('#ai1 .ai-body'),ai2Body=$('#ai2 .ai-body');
