@@ -46,7 +46,7 @@
   .brand b{font-size:22px;font-weight:300;letter-spacing:.42em;}
   .brand span{font-size:12px;color:var(--ink-60);letter-spacing:.24em;}
   nav{display:flex;gap:40px;margin-left:24px;}
-  nav a{font-size:15px;letter-spacing:.3em;color:var(--ink-60);padding:6px 0;position:relative;transition:color .3s;}
+  nav a{font-size:15px;letter-spacing:.3em;color:var(--ink-60);padding:6px 0;position:relative;transition:color .09s cubic-bezier(.4,0,.2,1);}
   nav a:hover{color:var(--ink);}
   nav a.on{color:var(--ink);}
   nav a.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-1px;width:24px;height:1px;background:var(--ink);}
@@ -100,7 +100,7 @@
   .tea-list{border-top:1px solid var(--ink-faint);}
   .tea-row{
     display:grid;grid-template-columns:56px minmax(0,1fr) 200px 120px 150px;align-items:center;
-    padding:26px 8px;border-bottom:1px solid var(--ink-faint);transition:background .3s;
+    padding:26px 8px;border-bottom:1px solid var(--ink-faint);transition:background .09s cubic-bezier(.4,0,.2,1);
   }
   .tea-row:hover{background:rgba(62,58,51,.035);}
   .tea-no{font-size:13px;color:var(--ink-soft);letter-spacing:.2em;}
@@ -126,7 +126,7 @@
   }
   .frow select{appearance:none;-webkit-appearance:none;}
   .seg{display:flex;gap:0;border:1px solid var(--ink-faint);border-radius:2px;overflow:hidden;}
-  .seg button{flex:1;padding:9px 0;background:transparent;border:none;border-right:1px solid var(--ink-faint);font-size:13px;letter-spacing:.24em;color:var(--ink-60);transition:background .3s,color .3s;font-weight:300;}
+  .seg button{flex:1;padding:9px 0;background:transparent;border:none;border-right:1px solid var(--ink-faint);font-size:13px;letter-spacing:.24em;color:var(--ink-60);transition:background .09s cubic-bezier(.4,0,.2,1),color .09s cubic-bezier(.4,0,.2,1);font-weight:300;}
   .seg button:last-child{border-right:none;}
   .seg button.on{background:var(--ink);color:var(--paper);}
 
@@ -135,7 +135,7 @@
     margin-top:40px;width:132px;height:132px;border:1px solid rgba(179,64,46,.45);border-radius:2px;
     background:transparent;color:var(--cinnabar);position:relative;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-    transition:transform .3s ease,background .3s ease;
+    transition:transform .15s cubic-bezier(.4,0,.2,1),background .09s cubic-bezier(.4,0,.2,1);
   }
   .seal-btn .zi{writing-mode:vertical-rl;font-size:24px;letter-spacing:.3em;font-weight:300;}
   .seal-btn .en{font-size:10px;letter-spacing:.3em;color:rgba(179,64,46,.7);}
@@ -161,12 +161,12 @@
   .toast{
     position:fixed;left:50%;bottom:44px;transform:translate(-50%,24px);
     background:var(--ink);color:var(--paper);padding:14px 34px;border-radius:2px;
-    font-size:13px;letter-spacing:.3em;opacity:0;pointer-events:none;transition:opacity .4s ease,transform .4s ease;
+    font-size:13px;letter-spacing:.3em;opacity:0;pointer-events:none;transition:opacity .4s cubic-bezier(.4,0,.2,1),transform .4s cubic-bezier(.4,0,.2,1);
   }
   .toast.show{opacity:1;transform:translate(-50%,0);}
 
   /* 滚动浮现：水墨轻晕 */
-  .fade{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease;}
+  .fade{opacity:0;transform:translateY(14px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1);}
   .fade.in{opacity:1;transform:none;}
 
   @media (prefers-reduced-motion:reduce){
@@ -331,9 +331,15 @@
     toast.classList.add('show');
     clearTimeout(t); t=setTimeout(function(){toast.classList.remove('show');},2400);
   });
-  // 滚动浮现：水墨轻晕
+  // 滚动浮现：水墨轻晕（同向小 stagger，总 < 400ms）
   var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+    var hits=es.filter(function(e){return e.isIntersecting;});
+    hits.forEach(function(e,i){
+      e.target.style.transitionDelay=Math.min(i*80,320)+'ms';
+      e.target.classList.add('in');
+      e.target.addEventListener('transitionend',function(){e.target.style.transitionDelay='';},{once:true});
+      io.unobserve(e.target);
+    });
   },{threshold:.12});
   document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});
 </script>
