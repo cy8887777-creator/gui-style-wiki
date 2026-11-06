@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曜金大剧院 · 订票</title>
+<style>
+  :root{
+    --ink:#141414;
+    --gold:#D4AF37;
+    --gold-old:#C9A227;
+    --crimson:#8E2424;
+    --ivory:#F2ECDD;
+    --ivory-dim:#B9B2A0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{background:var(--ink);}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:"Songti SC","STSong","SimSun",serif;
+    font-size:14px;
+    line-height:1.7;
+    padding-bottom:76px;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+  .latin{font-family:"Times New Roman","Georgia",serif;}
+  .tag{font-size:10px;letter-spacing:4px;color:var(--gold-old);text-transform:uppercase;}
+
+  /* ===== 顶栏 ===== */
+  .topbar{
+    position:sticky;top:0;z-index:10;
+    background:rgba(20,20,20,0.96);
+    border-bottom:1px solid rgba(212,175,55,0.55);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px;
+  }
+  .topbar::after{
+    content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;
+    background:rgba(212,175,55,0.2);
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-name{font-size:15px;letter-spacing:4px;}
+  .icon-btn{
+    width:38px;height:38px;
+    border:1px solid rgba(212,175,55,0.5);
+    display:flex;align-items:center;justify-content:center;
+    background:transparent;
+  }
+
+  /* ===== 首屏 ===== */
+  .hero{
+    text-align:center;
+    padding:34px 20px 30px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-rays{display:block;margin:0 auto;}
+  .hero h1{font-size:24px;letter-spacing:7px;text-indent:7px;margin:14px 0 6px;}
+  .hero .en{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;}
+  .hero-divider{
+    display:flex;align-items:center;gap:10px;justify-content:center;
+    margin:18px auto 14px;width:250px;
+  }
+  .hero-divider .line{
+    flex:1;height:1px;
+    background:linear-gradient(90deg,rgba(212,175,55,0),var(--gold));
+    transform:scaleX(0);transform-origin:left;
+    animation:grow 1s ease .2s forwards;
+  }
+  .hero-divider .line:last-child{transform-origin:right;}
+  .hero-divider .dot{width:6px;height:6px;background:var(--crimson);transform:rotate(45deg);}
+  @keyframes grow{to{transform:scaleX(1);}}
+  .hero p{font-size:12px;color:var(--ivory-dim);letter-spacing:1px;}
+  .btn-solid{
+    display:inline-block;margin-top:22px;
+    background:var(--gold);color:var(--ink);
+    border:none;padding:13px 44px;
+    font-size:13px;letter-spacing:6px;text-indent:6px;
+    position:relative;overflow:hidden;
+  }
+  .btn-solid::after{
+    content:"";position:absolute;top:0;left:-70%;
+    width:40%;height:100%;
+    background:linear-gradient(105deg,rgba(255,255,255,0),rgba(255,251,235,0.55),rgba(255,255,255,0));
+    transform:skewX(-20deg);
+    animation:sweep 4.5s ease-in-out 1.5s infinite;
+  }
+  @keyframes sweep{0%{left:-70%;}45%,100%{left:130%;}}
+  .hero .note{margin-top:12px;font-size:10px;letter-spacing:2px;color:var(--ivory-dim);}
+  .hero .note b{color:var(--gold-old);font-weight:normal;}
+
+  /* ===== 区块通用 ===== */
+  section{padding:34px 18px 0;}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;}
+  .sec-head h2{font-size:18px;letter-spacing:5px;color:var(--ivory);}
+  .sec-head .more{font-size:11px;letter-spacing:3px;color:var(--gold-old);}
+  .sec-line{
+    height:1px;margin:12px 0 16px;
+    background:linear-gradient(90deg,var(--gold),rgba(212,175,55,0.15));
+    position:relative;
+  }
+  .sec-line::before{
+    content:"";position:absolute;left:0;top:-2px;
+    width:5px;height:5px;background:var(--gold);transform:rotate(45deg);
+  }
+
+  /* ===== 今日上演 ===== */
+  .show{
+    border:1px solid rgba(212,175,55,0.5);
+    outline:1px solid rgba(212,175,55,0.16);
+    outline-offset:3px;
+    background:#181816;
+    margin-bottom:20px;
+    position:relative;
+  }
+  .show .row{display:flex;}
+  .show .poster{
+    width:104px;min-height:132px;flex:none;
+    background:linear-gradient(160deg,#1D1B15,#141414 70%);
+    border-right:1px solid rgba(212,175,55,0.5);
+    overflow:hidden;position:relative;
+  }
+  .show .poster img{
+    width:100%;height:100%;object-fit:cover;
+    filter:saturate(0.55) contrast(1.05);opacity:0.85;display:block;
+  }
+  .show .poster::after{
+    content:"";position:absolute;top:0;left:-80%;
+    width:45%;height:100%;
+    background:linear-gradient(105deg,rgba(255,255,255,0),rgba(212,175,55,0.28),rgba(255,255,255,0));
+    transform:skewX(-20deg);
+    animation:sweep 5.5s ease-in-out infinite;
+  }
+  .show .info{padding:14px 14px 12px;flex:1;}
+  .show .date{font-size:10px;letter-spacing:3px;color:var(--gold-old);}
+  .show h3{font-size:16px;letter-spacing:3px;margin:5px 0 2px;}
+  .show .hall{font-size:11px;letter-spacing:1px;color:var(--ivory-dim);}
+  .show .foot{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:10px;
+  }
+  .show .price{font-size:11px;color:var(--ivory-dim);letter-spacing:1px;}
+  .show .price b{color:var(--gold);font-weight:normal;font-size:15px;}
+  .show .badge{
+    position:absolute;top:0;right:0;
+    background:var(--crimson);color:var(--ivory);
+    font-size:9px;letter-spacing:2px;padding:2px 9px;
+  }
+
+  /* ===== 订票步骤 ===== */
+  .steps{border:1px solid rgba(212,175,55,0.5);padding:22px 20px 18px;background:#171715;position:relative;}
+  .steps .step-top{
+    height:6px;margin:-22px -20px 20px;
+    background:
+      linear-gradient(90deg,rgba(212,175,55,0.5) 0 8px,transparent 8px 16px) 0 0/16px 2px repeat-x,
+      linear-gradient(90deg,rgba(212,175,55,0.3) 0 8px,transparent 8px 16px) 0 3px/16px 2px repeat-x;
+  }
+  .step{display:flex;gap:14px;position:relative;padding-bottom:18px;}
+  .step:last-child{padding-bottom:0;}
+  .step::before{
+    content:"";position:absolute;left:14px;top:32px;bottom:0;
+    width:1px;background:rgba(212,175,55,0.45);
+  }
+  .step:last-child::before{display:none;}
+  .step .num{
+    width:29px;height:29px;flex:none;
+    border:1px solid var(--gold);
+    color:var(--gold);font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--ink);position:relative;z-index:1;
+  }
+  .step h4{font-size:14px;letter-spacing:3px;color:var(--ivory);}
+  .step p{font-size:11px;color:var(--ivory-dim);letter-spacing:1px;margin-top:2px;}
+
+  /* ===== 我的票夹 ===== */
+  .ticket{
+    border:1px solid var(--gold);
+    outline:1px solid rgba(212,175,55,0.3);
+    outline-offset:4px;
+    background:#1B1A14;
+    padding:18px 18px 16px;
+    position:relative;
+  }
+  .ticket .tk-head{display:flex;justify-content:space-between;align-items:center;}
+  .ticket .tk-head .t{font-size:16px;letter-spacing:3px;}
+  .ticket .tk-head .s{font-size:9px;letter-spacing:2px;color:var(--crimson);border:1px solid var(--crimson);padding:1px 8px;}
+  .ticket .tk-meta{
+    display:flex;gap:0;margin-top:14px;
+    border-top:1px solid rgba(212,175,55,0.35);
+    padding-top:12px;text-align:center;
+  }
+  .ticket .tk-meta div{flex:1;}
+  .ticket .tk-meta .k{font-size:9px;letter-spacing:2px;color:var(--ivory-dim);}
+  .ticket .tk-meta .v{font-size:13px;letter-spacing:1px;color:var(--gold);margin-top:2px;}
+  .ticket .tk-code{
+    margin-top:14px;text-align:center;
+    border-top:1px dashed rgba(212,175,55,0.5);
+    padding-top:12px;
+  }
+  .ticket .code{font-size:14px;letter-spacing:6px;color:var(--ivory);}
+
+  /* ===== 底部导航 ===== */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(20,20,20,0.97);
+    border-top:1px solid rgba(212,175,55,0.55);
+    display:flex;
+  }
+  .tab{
+    flex:1;padding:9px 0 10px;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    color:var(--ivory-dim);font-size:10px;letter-spacing:2px;
+    transition:color .4s ease;
+  }
+  .tab.on{color:var(--gold);}
+  .tab svg{display:block;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#D4AF37" stroke-width="1.6">
+      <circle cx="20" cy="26" r="2.4" fill="#D4AF37" stroke="none"/>
+      <path d="M20 24 L20 5"/><path d="M20 24 L9 8"/><path d="M20 24 L31 8"/>
+      <path d="M20 24 L5 14"/><path d="M20 24 L35 14"/>
+      <path d="M8 30 H32" stroke="#C9A227"/><path d="M11 34 H29" stroke="#C9A227"/>
+    </svg>
+    <span class="brand-name">曜金大剧院</span>
+  </div>
+  <button class="icon-btn" aria-label="菜单">
+    <svg width="18" height="14" viewBox="0 0 18 14" stroke="#D4AF37" stroke-width="1.3">
+      <path d="M0 1 H18"/><path d="M3 7 H15"/><path d="M6 13 H12" stroke="#C9A227"/>
+    </svg>
+  </button>
+</div>
+
+<div class="hero">
+  <svg class="hero-rays" width="230" height="72" viewBox="0 0 560 150" fill="none">
+    <g stroke="#D4AF37" stroke-width="2.4">
+      <path d="M280 140 L280 8"/>
+      <path d="M280 140 L212 16"/><path d="M280 140 L348 16"/>
+      <path d="M280 140 L150 30"/><path d="M280 140 L410 30"/>
+      <path d="M280 140 L92 50"/><path d="M280 140 L468 50"/>
+    </g>
+    <g stroke="#C9A227" stroke-width="2">
+      <path d="M280 140 L40 76"/><path d="M280 140 L520 76"/>
+      <path d="M280 140 L10 106"/><path d="M280 140 L550 106"/>
+    </g>
+    <circle cx="280" cy="140" r="6" fill="#D4AF37"/>
+    <rect x="270" y="2" width="20" height="5" fill="#8E2424"/>
+  </svg>
+  <div class="tag">Season of Gilded Nights</div>
+  <h1>鎏金之夜</h1>
+  <div class="en latin">Grand Aurum Theatre · Winter 2026</div>
+  <div class="hero-divider">
+    <span class="line"></span><span class="dot"></span><span class="line"></span>
+  </div>
+  <p>曜石黑与香槟金之间，本季三支驻院剧团轮番登台。</p>
+  <button class="btn-solid">立即订票</button>
+  <div class="note">本月剩余席位 <b>1,204</b> · 48 小时前可退换</div>
+</div>
+
+<section>
+  <div class="sec-head">
+    <h2>今日上演</h2>
+    <a class="more" href="#">全部日历 ›</a>
+  </div>
+  <div class="sec-line"></div>
+
+  <div class="show">
+    <span class="badge">余票紧张</span>
+    <div class="row">
+      <div class="poster">
+        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=300&h=400&fit=crop&q=70" alt="黑曜爵士夜">
+      </div>
+      <div class="info">
+        <div class="date">今晚 21:00 · 周六</div>
+        <h3>黑曜爵士夜</h3>
+        <div class="hall">副厅 · 黑曜石酒吧 · 站立与高脚席</div>
+        <div class="foot">
+          <span class="price">¥ <b>180</b> 起</span>
+          <span class="price latin">Jazz Quartet</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="show">
+    <div class="row">
+      <div class="poster">
+        <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=300&h=400&fit=crop&q=70" alt="鎏金之歌">
+      </div>
+      <div class="info">
+        <div class="date">明日 19:30 · 周日</div>
+        <h3>鎏金之歌</h3>
+        <div class="hall">主厅 · 鎏金大厅 · 三幕歌剧</div>
+        <div class="foot">
+          <span class="price">¥ <b>280</b> 起</span>
+          <span class="price latin">Opera</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="show">
+    <div class="row">
+      <div class="poster">
+        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=300&h=400&fit=crop&q=70" alt="垂直上升">
+      </div>
+      <div class="info">
+        <div class="date">12.21 周一 15:00</div>
+        <h3>垂直上升</h3>
+        <div class="hall">主厅 · 鎏金大厅 · 新古典舞剧</div>
+        <div class="foot">
+          <span class="price">¥ <b>220</b> 起</span>
+          <span class="price latin">Ballet</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>三步入场</h2>
+    <a class="more" href="#">订票规则 ›</a>
+  </div>
+  <div class="sec-line"></div>
+  <div class="steps">
+    <div class="step-top"></div>
+    <div class="step">
+      <span class="num">壹</span>
+      <div>
+        <h4>选场次选票档</h4>
+        <p>池座 / 楼座 / 包厢，中轴对称席位图直观可选</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="num">贰</span>
+      <div>
+        <h4>金线确认支付</h4>
+        <p>支持会员储值与礼券抵扣，开演前 2 小时锁座</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="num">叁</span>
+      <div>
+        <h4>扫码验票入场</h4>
+        <p>票夹出示鎏金票码，D 口专用速通闸机直达</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <h2>我的票夹</h2>
+    <a class="more" href="#">历史订单 ›</a>
+  </div>
+  <div class="sec-line"></div>
+  <div class="ticket">
+    <div class="tk-head">
+      <span class="t">鎏金之歌</span>
+      <span class="s">待入场</span>
+    </div>
+    <div class="tk-meta">
+      <div><div class="k">日期</div><div class="v">12.19 周日</div></div>
+      <div><div class="k">时间</div><div class="v">19:30</div></div>
+      <div><div class="k">票档</div><div class="v">池座 5 排 12 座</div></div>
+    </div>
+    <div class="tk-code">
+      <div class="code latin">AU-1929-1204</div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabbar">
+  <a class="tab on" href="#">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#D4AF37" stroke-width="1.3">
+      <path d="M10 15 V4"/><path d="M10 6 L5 3"/><path d="M10 6 L15 3"/>
+      <path d="M4 17 H16" stroke="#C9A227"/>
+    </svg>
+    首页
+  </a>
+  <a class="tab" href="#">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#B9B2A0" stroke-width="1.3">
+      <rect x="2" y="4" width="16" height="13"/>
+      <path d="M2 8 H18"/><path d="M6 4 V8"/><path d="M10 4 V8"/><path d="M14 4 V8"/>
+    </svg>
+    日历
+  </a>
+  <a class="tab" href="#">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#B9B2A0" stroke-width="1.3">
+      <rect x="2" y="5" width="16" height="11"/>
+      <path d="M10 5 V16" stroke-dasharray="2 2"/>
+      <path d="M5 9 H8"/><path d="M12 12 H15" stroke="#C9A227"/>
+    </svg>
+    票夹
+  </a>
+  <a class="tab" href="#">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#B9B2A0" stroke-width="1.3">
+      <circle cx="10" cy="7" r="3.4"/>
+      <path d="M3 17 C4 12.5 16 12.5 17 17"/>
+    </svg>
+    我的
+  </a>
+</nav>
+
+</body>
+</html>
