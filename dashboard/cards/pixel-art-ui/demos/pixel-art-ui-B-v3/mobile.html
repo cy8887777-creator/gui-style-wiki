@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>遗迹回响 — 像素风 RPG 界面 · Mobile</title>
+<style>
+/* ===== 固定 16 色板（与 web 同一套，两端同口径） ===== */
+:root{
+  --c01:#12121F; --c02:#1A1A2E; --c03:#24243E; --c04:#34345A;
+  --c05:#4A4A72; --c06:#6E6E9C; --c07:#9D9DC0; --c08:#F2F2F2;
+  --c09:#39FF14; --c10:#1E9E0E; --c11:#FF00FF; --c12:#00E0D0;
+  --c13:#FFD30F; --c14:#C87E1E; --c15:#FF4A4A; --c16:#8A1A2E;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0;}
+html{background:var(--c01);}
+body{
+  font-family:"Fusion Pixel","Zpix","Press Start 2P","Courier New",monospace;
+  color:var(--c08);background:var(--c02);
+  font-size:14px;line-height:1.6;letter-spacing:1px;
+  -webkit-font-smoothing:none;font-smooth:never;
+  image-rendering:pixelated;
+}
+/* 掌机竖屏机身：宽 402px（整数倍），无手机壳、无圆角 */
+.wrap{width:402px;margin:0 auto;background:var(--c02);min-height:100vh;position:relative;
+  border-left:4px solid var(--c03);border-right:4px solid var(--c03);}
+.px-panel{background:var(--c03);border:2px solid var(--c05);box-shadow:4px 4px 0 var(--c01);}
+.px-title{
+  display:inline-block;background:var(--c16);color:var(--c08);
+  border:2px solid var(--c08);padding:2px 8px;font-size:12px;
+  box-shadow:2px 2px 0 var(--c01);
+}
+.ic{width:20px;height:20px;fill:var(--c09);display:inline-block;vertical-align:-4px;}
+/* ===== 顶栏 ===== */
+.top{background:var(--c01);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:4px solid var(--c05);}
+.top h1{font-size:20px;line-height:1.25;color:var(--c09);letter-spacing:4px;text-shadow:2px 2px 0 var(--c16);}
+.top .sys{font-size:10px;color:var(--c06);}
+.blink{animation:blink 1s steps(1) infinite;}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+/* ===== 状态区 ===== */
+.char{display:flex;gap:12px;padding:12px;}
+.sprite{width:64px;height:64px;flex:0 0 64px;background:var(--c01);border:2px solid var(--c05);position:relative;}
+.pxface{position:absolute;left:8px;top:8px;width:16px;height:16px;background:var(--c13);
+  box-shadow:
+    8px 0 0 var(--c13), 16px 0 0 var(--c13),
+    0 8px 0 var(--c13), 24px 8px 0 var(--c13),
+    8px 8px 0 var(--c14), 16px 8px 0 var(--c14),
+    8px 16px 0 var(--c14), 16px 16px 0 var(--c14),
+    8px 20px 0 var(--c01), 16px 20px 0 var(--c01),
+    24px 16px 0 var(--c14), 0 16px 0 var(--c14),
+    8px 24px 0 var(--c16), 16px 24px 0 var(--c16),
+    12px 24px 0 var(--c08), 20px 24px 0 var(--c16);}
+.stats{flex:1;font-size:12px;}
+.stat-row{margin-bottom:6px;}
+.lbl{color:var(--c07);font-size:10px;letter-spacing:1px;}
+.num{float:right;font-size:10px;}
+.bar{height:10px;background:var(--c01);border:2px solid var(--c05);margin-top:2px;position:relative;}
+.bar i{position:absolute;left:0;top:0;bottom:0;display:block;}
+.bar.hp i{background:var(--c15);}
+.bar.mp i{background:var(--c12);}
+.bar.xp i{background:var(--c13);}
+.wallet{display:flex;gap:16px;padding:8px 12px;font-size:12px;background:var(--c01);border:2px solid var(--c05);margin:0 12px 12px;}
+.wallet b{color:var(--c13);font-weight:normal;}
+/* ===== 选项卡（硬切换，无淡入淡出） ===== */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:12px;}
+.tab{
+  font:inherit;font-size:12px;letter-spacing:1px;color:var(--c07);
+  background:var(--c04);border:2px solid var(--c05);padding:10px 0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.tab .ic{width:16px;height:16px;fill:var(--c06);}
+.tab[aria-pressed="true"]{background:var(--c09);color:var(--c01);border-color:var(--c08);}
+.tab[aria-pressed="true"] .ic{fill:var(--c01);}
+.tab:focus-visible{outline:2px solid var(--c12);outline-offset:-4px;outline-style:dashed;}
+.view{display:none;padding:0 12px 16px;}
+.view.on{display:block;}
+/* ===== 背包 ===== */
+.inv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.slot{
+  height:80px;background:var(--c02);border:2px solid var(--c05);position:relative;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.slot .ic{width:28px;height:28px;fill:var(--c07);}
+.slot:hover{border-color:var(--c13);}
+.slot.empty::after{content:"";position:absolute;left:10px;top:10px;right:10px;bottom:10px;background:var(--c03);}
+.cnt{position:absolute;right:2px;bottom:2px;font-size:10px;color:var(--c13);background:var(--c01);padding:0 2px;line-height:1.5;}
+.slot.sel{border-color:var(--c09);background:var(--c03);}
+.slot.sel .ic{fill:var(--c09);}
+.inv-detail{margin-top:12px;padding:10px 12px;background:var(--c01);border:2px solid var(--c05);font-size:10px;color:var(--c07);}
+.inv-detail b{color:var(--c08);font-weight:normal;}
+.inv-detail .ic{width:20px;height:20px;fill:var(--c13);}
+/* ===== 地图 ===== */
+.map{width:358px;height:358px;background:var(--c01);border:2px solid var(--c05);position:relative;}
+.pin{position:absolute;width:14px;height:14px;}
+.pin .ic{width:14px;height:14px;}
+.pin.you .ic{fill:var(--c09);}
+.pin.town .ic{fill:var(--c13);}
+.pin.boss .ic{fill:var(--c11);}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:10px;color:var(--c07);}
+/* ===== 战斗 ===== */
+.vs{padding:10px 12px;background:var(--c01);border:2px solid var(--c05);font-size:12px;}
+.vs .nm{color:var(--c15);}
+.vs .me{color:var(--c09);}
+.log{margin-top:8px;background:var(--c01);border:2px solid var(--c05);padding:8px 10px;font-size:10px;color:var(--c07);}
+.log em{color:var(--c09);font-style:normal;}
+.log i{color:var(--c15);font-style:normal;}
+.log .crt::after{content:"▌";color:var(--c09);animation:blink 1s steps(1) infinite;}
+.cmd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.px-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--c04);color:var(--c08);border:2px solid var(--c07);
+  padding:12px 8px;font:inherit;font-size:14px;letter-spacing:2px;cursor:pointer;
+  box-shadow:0 4px 0 var(--c01);
+}
+.px-btn .ic{fill:var(--c09);}
+.px-btn:hover{background:var(--c05);border-color:var(--c09);}
+.px-btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--c01);}
+.px-btn:focus-visible{outline:2px solid var(--c12);outline-offset:-4px;outline-style:dashed;}
+.px-btn.primary{background:var(--c10);border-color:var(--c09);}
+/* ===== 底部系统栏 ===== */
+.foot{background:var(--c01);border-top:4px solid var(--c05);padding:10px 16px;
+  display:flex;justify-content:space-between;font-size:10px;color:var(--c06);
+  position:sticky;bottom:0;}
+.dither{height:6px;margin-top:12px;}
+.dither i{display:inline-block;width:3px;height:3px;background:var(--c04);margin-right:3px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>遗迹回响</h1>
+      <span class="sys">8-BIT · 第 7 层 · <span class="blink">▌</span></span>
+    </div>
+    <span class="sys">存档槽 2/3</span>
+  </header>
+
+  <!-- 角色状态：常驻（同 web 数据口径） -->
+  <section style="margin:12px 12px 0;">
+    <div class="px-panel">
+      <div class="char">
+        <div class="sprite"><div class="pxface"></div></div>
+        <div class="stats">
+          <div class="stat-row"><span class="lbl">游侠·阿砾</span><span class="num">LV 7 · 人类</span></div>
+          <div class="stat-row"><span class="lbl">HP</span><span class="num">87/120</span>
+            <div class="bar hp"><i style="width:72%"></i></div></div>
+          <div class="stat-row"><span class="lbl">MP</span><span class="num">34/60</span>
+            <div class="bar mp"><i style="width:56%"></i></div></div>
+          <div class="stat-row"><span class="lbl">EXP</span><span class="num">640/900</span>
+            <div class="bar xp"><i style="width:72%"></i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="wallet">
+      <span>攻 <b>24</b></span><span>防 <b>18</b></span><span>金币 <b>1,286</b></span><span>道具 <b>12/24</b></span>
+    </div>
+  </section>
+
+  <!-- 选项卡：状态之外的四栏主入口 -->
+  <nav class="tabs" role="tablist">
+    <button class="tab" aria-pressed="true" data-view="v-inv"><svg class="ic"><use href="#ic-book"/></svg>背包</button>
+    <button class="tab" aria-pressed="false" data-view="v-map"><svg class="ic"><use href="#ic-map"/></svg>地图</button>
+    <button class="tab" aria-pressed="false" data-view="v-battle"><svg class="ic"><use href="#ic-sword"/></svg>战斗</button>
+    <button class="tab" aria-pressed="false" data-view="v-quest"><svg class="ic"><use href="#ic-flag"/></svg>任务</button>
+  </nav>
+
+  <!-- 背包 -->
+  <section class="view on" id="v-inv">
+    <div class="inv-grid">
+      <button class="slot sel"><svg class="ic"><use href="#ic-potion"/></svg><span class="cnt">×3</span></button>
+      <button class="slot"><svg class="ic"><use href="#ic-shield"/></svg><span class="cnt">×1</span></button>
+      <button class="slot"><svg class="ic"><use href="#ic-sword"/></svg><span class="cnt">×1</span></button>
+      <button class="slot"><svg class="ic"><use href="#ic-heart"/></svg><span class="cnt">×2</span></button>
+      <button class="slot"><svg class="ic"><use href="#ic-book"/></svg><span class="cnt">×1</span></button>
+      <button class="slot"><svg class="ic"><use href="#ic-users"/></svg><span class="cnt">×1</span></button>
+      <button class="slot empty" aria-label="空格子"></button>
+      <button class="slot empty" aria-label="空格子"></button>
+    </div>
+    <div class="inv-detail">
+      <svg class="ic"><use href="#ic-potion"/></svg>
+      <b>治疗药水 ×3</b><br>恢复 40 点生命。裂纹瓶身仍封着地窖的月光，喝下时指尖会发麻一瞬。
+    </div>
+    <div class="dither" id="dither" aria-hidden="true"></div>
+  </section>
+
+  <!-- 地图 -->
+  <section class="view" id="v-map">
+    <div class="map" id="pxmap"></div>
+    <div class="legend">
+      <span><svg class="ic" style="fill:var(--c09)"><use href="#ic-map-pin"/></svg>你所在</span>
+      <span><svg class="ic" style="fill:var(--c13)"><use href="#ic-map-pin"/></svg>补给点</span>
+      <span><svg class="ic" style="fill:var(--c11)"><use href="#ic-flag"/></svg>封印之门</span>
+      <span style="color:var(--c15)">■ 巡逻区 ×3</span>
+    </div>
+  </section>
+
+  <!-- 战斗 -->
+  <section class="view" id="v-battle">
+    <div class="vs"><span class="nm">守墓傀儡</span> LV8 · HP 112/140<br>
+      <span class="me">游侠·阿砾</span> HP 87/120</div>
+    <div class="bar" style="margin-top:8px"><i style="width:80%;background:var(--c16)"></i></div>
+    <div class="log">
+      <p>回合 3 · 16 面骰：<em>命中！</em></p>
+      <p>短刃造成 <i>26</i> 点伤害，傀儡左臂脱落。</p>
+      <p class="crt">傀儡蓄力中，石缝渗出紫色雾气——</p>
+    </div>
+    <div class="cmd-grid">
+      <button class="px-btn primary"><svg class="ic"><use href="#ic-sword"/></svg>攻击</button>
+      <button class="px-btn"><svg class="ic"><use href="#ic-potion"/></svg>药水</button>
+      <button class="px-btn"><svg class="ic"><use href="#ic-shield"/></svg>防御</button>
+      <button class="px-btn"><svg class="ic"><use href="#ic-arrow-bar-left"/></svg>撤退</button>
+    </div>
+  </section>
+
+  <!-- 任务 -->
+  <section class="view" id="v-quest">
+    <div class="inv-detail" style="margin-top:0">
+      <svg class="ic"><use href="#ic-flag"/></svg> <b>主线 · 沉默的封印</b><br>
+      进入第 7 层主闸室，唤醒封印之门的守誓人。<br>
+      <span style="color:var(--c13)">奖励：金币 500 · 傀儡核心 ×1</span>
+    </div>
+    <div class="inv-detail" style="margin-top:12px">
+      <svg class="ic"><use href="#ic-heart"/></svg> <b>支线 · 断炉的火种</b><br>
+      为补给点的铁匠找回三块冷却的炉心（0/3）。
+    </div>
+    <div class="inv-detail" style="margin-top:12px">
+      <svg class="ic"><use href="#ic-book"/></svg> <b>手记 · 第 7 层见闻</b><br>
+      傀儡不会走回头路，沿北墙的裂隙可以绕开巡逻。
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>© 遗迹回响 · 16-COLOR</span>
+    <span>无渐变 · 无圆角 · <span class="blink">▌</span></span>
+  </footer>
+</div>
+
+<!-- 图标精灵图：占位注入区（pixelarticons） -->
+<svg id="sprite" xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="ic-arrow-bar-down" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20h16v2H4zm7-18h2v16h-2zm2 12h2v2h-2zm2-2h2v2h-2zm2-2h2v2h-2zm-8 4h2v2H9zm-2-2h2v2H7zm-2-2h2v2H5z"/></symbol>
+<symbol id="ic-arrow-bar-left" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4v16H2V4zm18 7v2H6v-2zm-12 2v2H8v-2zm2 2v2h-2v-2zm2 2v2h-2v-2zm-4-8v2H8V9zm2-2v2h-2V7zm2-2v2h-2V5z"/></symbol>
+<symbol id="ic-arrow-bar-right" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4v16h2V4zM2 11v2h16v-2zm12 2v2h2v-2zm-2 2v2h2v-2zm-2 2v2h2v-2zm4-8v2h2V9zm-2-2v2h2V7zm-2-2v2h2V5z"/></symbol>
+<symbol id="ic-arrow-bar-up" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16V2H4zm7 18h2V6h-2zm2-12h2V8h-2zm2 2h2v-2h-2zm2 2h2v-2h-2zm-8-4h2V8H9zm-2 2h2v-2H7zm-2 2h2v-2H5z"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><path fill="currentColor" d="M8 2h12v20H4V2zm4 8h-2v2H8V4H6v16h12V4h-4v8h-2z"/></symbol>
+<symbol id="ic-flag" viewBox="0 0 24 24"><g fill="currentColor"><path d="M4 2h2v20H4z"/><path d="M4 4h16v2H4zm12 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zM4 12h16v2H4z"/></g></symbol>
+<symbol id="ic-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M13 22h-2v-2h2zm-2-2H9v-2h2zm4 0h-2v-2h2zm-6-2H7v-2h2zm8 0h-2v-2h2zM7 16H5v-2h2zm12 0h-2v-2h2zM5 14H3v-2h2zm16 0h-2v-2h2zM3 12H1V6h2zm20 0h-2V6h2zM13 8h-2V6h2zM5 6H3V4h2zm6 0H9V4h2zm4 0h-2V4h2zm6 0h-2V4h2zM9 4H5V2h4zm10 0h-4V2h4z"/></symbol>
+<symbol id="ic-map-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10v2H7zM5 4h2v2H5zm14 0h-2v2h2zM7 17h2v2H7zm2 2h2v2H9zm6-2h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-6-7h2v3H5zm12 0h2v3h-2zM3 6h2v8H3zm18 0h-2v8h2zM10 6h4v2h-4zM8 8h2v4H8zm2 4h4v2h-4zm4-4h2v4h-2z"/></symbol>
+<symbol id="ic-map" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20h2v2H2V6h2zm12 0h2v2h-4v-2h-2v-2h2V8h-2V6h4zm-8 0H6v-2h2zm12 0h-2v-2h2zM10 4h2v2h-2v10h2v2H8V4H6V2h4zm12 14h-2V4h-2V2h4zM6 6H4V4h2zm12 0h-2V4h2z"/></symbol>
+<symbol id="ic-potion" viewBox="0 0 24 24"><path fill="currentColor" d="M8 6h8v2H8zm0-4h8v2H8zm0 6h2v2H8zm6 0h2v2h-2zM6 20h12v2H6zm-2-8h2v8H4zm14 0h2v8h-2zM6 10h2v2H6zm10 0h2v2h-2zM6 4h2v2H6zm10 0h2v2h-2z"/></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><path fill="currentColor" d="M4 2h16v2H4zM2 4h2v10H2zm18 0h2v10h-2zM4 14h2v2H4zm2 2h2v2H6zm4 4h4v2h-4zm10-6h-2v2h2zm-2 2h-2v2h2zm-2 2h-2v2h2zm-6 0H8v2h2z"/></symbol>
+<symbol id="ic-sword" viewBox="0 0 24 24"><path fill="currentColor" d="M11 2h2v2h-2zM9 4h2v12H9zm4 0h2v12h-2zM7 16h10v2H7zm4 2h2v4h-2z"/></symbol>
+<symbol id="ic-user" viewBox="0 0 24 24"><path fill="currentColor" d="M9 2h6v2H9zm0 8h6v2H9zm6-6h2v6h-2zM7 4h2v6H7zM4 18h2v4H4zm14 0h2v4h-2zM8 14h8v2H8zm-2 2h2v2H6zm10 0h2v2h-2z"/></symbol>
+<symbol id="ic-users" viewBox="0 0 24 24"><path fill="currentColor" d="M5 2h6v2H5zm10 0h4v2h-4zM5 10h6v2H5zm10 0h4v2h-4zm4-6h2v6h-2zm-8 0h2v6h-2zM3 4h2v6H3zM0 18h2v4H0zm14 0h2v4h-2zm8 0h2v4h-2zM4 14h8v2H4zm12 0h4v2h-4zM2 16h2v2H2zm10 0h2v2h-2zm8 0h2v2h-2z"/></symbol></svg>
+
+<script>
+/* 进度条跳格推进：量化到 4px 格（帧步进，不做插值） */
+document.querySelectorAll('.bar i').forEach(function(b){
+  var w=b.style.width?parseFloat(b.style.width):0;
+  if(w){b.style.width=Math.round(w/4)*4+'%';}
+});
+/* 选项卡硬切换 */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    t.setAttribute('aria-pressed','true');
+    document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on');});
+    document.getElementById(t.dataset.view).classList.add('on');
+  });
+});
+/* 像素地图：box-shadow 像素画（同 web 的第 7 层，竖排布局） */
+(function(){
+  var m=document.getElementById('pxmap'), cell=14, sh=[];
+  function px(x,y,c){sh.push((x*cell)+'px '+(y*cell)+'px 0 0 '+c);}
+  var W=24,H=24;
+  for(var x=0;x<W;x++){px(x,0,'#4A4A72');px(x,H-1,'#4A4A72');}
+  for(var y=0;y<H;y++){px(0,y,'#4A4A72');px(W-1,y,'#4A4A72');}
+  for(y=6;y<=17;y++){px(9,y,'#4A4A72');px(16,y,'#4A4A72');}
+  for(x=10;x<=15;x++){px(x,12,'#34345A');}
+  px(9,8,'#1A1A2E');px(9,16,'#1A1A2E');px(16,12,'#1A1A2E');
+  var base=document.createElement('div');
+  base.style.cssText='position:absolute;left:14px;top:14px;width:14px;height:14px;box-shadow:'+sh.join(',');
+  m.appendChild(base);
+  function pin(cls,x,y){var d=document.createElement('div');d.className='pin '+cls;
+    d.style.left=(x*cell-7)+'px';d.style.top=(y*cell-7)+'px';
+    d.innerHTML='<svg class="ic"><use href="#ic-map-pin"/></svg>';m.appendChild(d);}
+  pin('you',5,12);pin('town',12,12);pin('boss',19,12);pin('',12,3);
+})();
+/* 抖动网纹条 */
+(function(){
+  var d=document.getElementById('dither'),h='';
+  for(var i=0;i<120;i++){h+= i%2?'<i style="visibility:hidden"></i>':'<i></i>';}
+  d.innerHTML=h;
+})();
+</script>
+</body>
+</html>

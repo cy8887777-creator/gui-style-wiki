@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>蓝浪馆 · 浮世绘版画美术馆</title>
+<style>
+:root{
+  --paper:#EFE7D5;
+  --paper-deep:#E6DBC2;
+  --indigo:#1E3A5F;
+  --indigo-deep:#162C4A;
+  --vermilion:#C8102E;
+  --bengara:#8A4A32;
+  --matsu:#4A6B5A;
+  --ink:#2B2620;
+  --ink-soft:#5A5348;
+  --line:rgba(43,38,32,.85);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper)}
+body{
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;
+  color:var(--ink);background:var(--paper);
+  font-size:15px;line-height:1.7;
+  max-width:430px;margin:0 auto;min-height:100vh;position:relative;
+  border-left:1px solid rgba(43,38,32,.25);border-right:1px solid rgba(43,38,32,.25);
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block}
+.ic{display:inline-flex;vertical-align:-3px}
+.ic svg{width:16px;height:16px;fill:currentColor}
+.ic-lg svg{width:20px;height:20px}
+.paper-grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5}
+.tategaki{writing-mode:vertical-rl;letter-spacing:.3em}
+/* 顶栏 */
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 16px}
+.back{color:var(--indigo);padding:8px;margin:-8px;transition:opacity .3s}
+.back:active{opacity:.5}
+.brand{display:flex;align-items:center;gap:8px}
+.seal-logo{width:30px;height:30px;background:var(--vermilion);color:#F6EFE0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.brand-name{font-size:16px;font-weight:700;letter-spacing:.25em}
+.act{color:var(--ink-soft);padding:8px;margin:-8px;transition:color .3s}
+.act:active{color:var(--vermilion)}
+/* 页签 */
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:56px;z-index:19}
+.tabs button{flex:1;font-size:13px;letter-spacing:.2em;padding:12px 0;color:var(--ink-soft);position:relative;transition:color .3s}
+.tabs button.on{color:var(--indigo);font-weight:700}
+.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--vermilion)}
+.tabs button:active{color:var(--indigo)}
+/* 首屏版画 */
+.hero{position:relative;height:400px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-sky{position:absolute;left:0;right:0;top:0;height:190px;background:var(--paper)}
+.hero-sky2{position:absolute;left:0;right:0;top:190px;height:70px;background:var(--paper-deep)}
+.hero-sun{position:absolute;right:24px;top:40px;width:92px;height:92px;background:var(--vermilion)}
+.hero-sun.i2{right:26px;top:42px;background:rgba(200,16,46,.35)}
+.hero-title{position:absolute;left:16px;top:32px;z-index:3;writing-mode:vertical-rl;font-size:28px;letter-spacing:.3em;color:var(--indigo);border:2px solid var(--indigo);padding:16px 12px;background:rgba(239,231,213,.92);height:270px;font-weight:700}
+.hero-seal{position:absolute;left:120px;top:36px;z-index:3;width:48px;height:48px;background:var(--vermilion);color:#F6EFE0;font-size:12px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;letter-spacing:.15em;font-weight:700}
+.hero-sub{position:absolute;left:186px;top:40px;z-index:3;writing-mode:vertical-rl;font-size:13px;color:var(--ink-soft);letter-spacing:.35em;height:220px}
+.hero-note{position:absolute;right:16px;top:158px;z-index:3;font-size:11px;color:var(--ink-soft);letter-spacing:.15em;border-right:3px solid var(--vermilion);padding-right:8px;text-align:right}
+.hero-wave{position:absolute;left:0;right:0;bottom:-2px;height:190px}
+.hero-gulls{position:absolute;right:130px;top:96px}
+/* 区块通用 */
+.sect{position:relative;z-index:1;padding:32px 16px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.sec-bar{width:6px;height:26px;background:var(--vermilion);flex:none}
+.sec-bar.blue{background:var(--indigo)}
+.sec-head h2{font-size:20px;letter-spacing:.25em;color:var(--indigo)}
+.sec-head .en{font-size:11px;color:var(--ink-soft);letter-spacing:.2em;margin-left:auto}
+/* 当前展览卡 */
+.ex-card{border:1px solid var(--line);position:relative;background:var(--paper-deep)}
+.ex-img{height:200px;overflow:hidden;border-bottom:1px solid var(--line);position:relative}
+.ex-img img{width:100%;height:100%;object-fit:cover}
+.ex-tag{position:absolute;left:0;top:16px;background:var(--vermilion);color:#F6EFE0;writing-mode:vertical-rl;font-size:12px;letter-spacing:.3em;padding:12px 6px}
+.ex-body{padding:16px}
+.ex-body h3{font-size:19px;letter-spacing:.1em;color:var(--indigo);line-height:1.45}
+.ex-body .sub{font-size:12px;color:var(--ink-soft);letter-spacing:.15em;margin:8px 0 12px}
+.ex-meta{border-top:1px solid rgba(43,38,32,.25);font-size:13px}
+.ex-meta li{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(43,38,32,.25)}
+.ex-meta .ic{color:var(--indigo);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;letter-spacing:.25em;padding:13px 24px;transition:all .3s;width:100%}
+.btn-primary{background:var(--vermilion);color:#F6EFE0}
+.btn-primary:active{background:#A80D26;transform:translateY(1px)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:active{border-color:var(--indigo);color:var(--indigo);transform:translateY(1px)}
+.ex-body .btn-primary{margin-top:14px}
+/* 馆藏横滑 */
+.rail{display:flex;gap:12px;overflow-x:auto;padding:4px 16px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.coll-card{flex:none;width:220px;scroll-snap-align:start;border:1px solid var(--line);background:var(--paper);transition:transform .3s}
+.coll-card:active{transform:translateY(2px)}
+.coll-img{height:170px;overflow:hidden;border-bottom:1px solid var(--line);position:relative}
+.coll-img img{width:100%;height:100%;object-fit:cover}
+.coll-img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--indigo)}
+.coll-body{padding:12px 12px 14px}
+.coll-era{font-size:11px;color:var(--ink-soft);letter-spacing:.2em}
+.coll-title{font-size:16px;letter-spacing:.1em;margin:4px 0 2px}
+.coll-artist{font-size:12px;color:var(--ink-soft);display:flex;align-items:center;justify-content:space-between}
+.mini-seal{width:16px;height:16px;background:var(--vermilion);color:#F6EFE0;font-size:10px;display:flex;align-items:center;justify-content:center}
+/* 套色错位条 */
+.misreg{height:6px;margin-bottom:20px;background:var(--indigo);position:relative}
+.misreg::after{content:"";position:absolute;left:1px;top:1px;right:-1px;bottom:-1px;background:rgba(200,16,46,.35)}
+/* 画师 */
+.artist{border:1px solid var(--line);padding:16px;display:flex;gap:14px;background:var(--paper-deep);transition:background .3s}
+.artist:active{background:var(--paper)}
+.artist + .artist{margin-top:12px}
+.artist-brush{color:var(--indigo);flex:none;margin-top:2px}
+.artist h3{font-size:16px;letter-spacing:.2em;color:var(--indigo);display:flex;align-items:center;justify-content:space-between}
+.artist .life{font-size:11px;color:var(--ink-soft);letter-spacing:.15em;margin:2px 0 8px}
+.artist p{font-size:13px;color:var(--ink-soft);line-height:1.8}
+.artist .works{margin-top:8px;font-size:11px;letter-spacing:.15em;color:var(--bengara)}
+/* 观展信息 */
+.visit{background:var(--indigo);color:#EFE7D5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.visit .sec-head h2{color:#EFE7D5}
+.visit .sec-bar{background:var(--vermilion)}
+.visit .en{color:rgba(239,231,213,.6)}
+.visit-cell{border:1px solid rgba(239,231,213,.35);padding:14px 16px}
+.visit-cell + .visit-cell{margin-top:12px}
+.visit-cell h4{font-size:15px;letter-spacing:.25em;display:flex;align-items:center;gap:8px}
+.visit-cell h4 .ic{color:#F0C9B4}
+.visit-cell dl{margin-top:8px;font-size:13px}
+.visit-cell dt{color:rgba(239,231,213,.6);letter-spacing:.2em;font-size:11px;margin-top:8px}
+.visit-cell dd{letter-spacing:.1em}
+.strong{color:#F0C9B4}
+/* 纪念品 */
+.shop-card{border:1px solid var(--line);display:flex;transition:transform .3s}
+.shop-card:active{transform:translateY(2px)}
+.shop-card + .shop-card{margin-top:12px}
+.shop-img{width:120px;flex:none;overflow:hidden;border-right:1px solid var(--line)}
+.shop-img img{width:100%;height:100%;object-fit:cover}
+.shop-body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.shop-name{font-size:15px;letter-spacing:.1em}
+.shop-desc{font-size:11px;color:var(--ink-soft)}
+.shop-buy{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(43,38,32,.25)}
+.shop-price{font-size:17px;color:var(--vermilion)}
+.shop-btn{border:1px solid var(--line);font-size:11px;letter-spacing:.15em;padding:7px 10px;display:inline-flex;align-items:center;gap:4px;transition:all .3s}
+.shop-btn:active{background:var(--indigo);border-color:var(--indigo);color:#EFE7D5}
+/* 页脚 */
+footer{position:relative;z-index:1;background:var(--paper-deep);border-top:1px solid var(--line);padding:24px 16px 84px;text-align:center;font-size:11px;color:var(--ink-soft);letter-spacing:.2em}
+footer .brand-name{font-size:14px;color:var(--ink);display:block;margin-bottom:6px}
+/* 底部页签 */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;z-index:30;background:var(--paper);border-top:1px solid var(--line);display:flex}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;letter-spacing:.15em;padding:9px 0 8px;color:var(--ink-soft);transition:color .3s}
+.tabbar button .ic svg{width:20px;height:20px}
+.tabbar button.on{color:var(--vermilion);font-weight:700}
+.tabbar button:active{color:var(--indigo)}
+</style>
+</head>
+<body>
+<svg class="paper-grain" width="100%" height="100%" aria-hidden="true">
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0.17 0 0 0 0 0.15 0 0 0 0 0.12 0 0 0 0.05 0"/></filter>
+  <rect width="100%" height="100%" filter="url(#grain)"/>
+</svg>
+
+<header>
+  <div class="bar">
+    <button class="back" aria-label="返回"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/></svg></button>
+    <div class="brand"><span class="seal-logo">藍</span><span class="brand-name">蓝浪馆</span></div>
+    <button class="act" aria-label="分享"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 1a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5m-8.5 4a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3m11 5.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 0 0 0-3"/></svg></button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="on">展览</button>
+  <button>馆藏</button>
+  <button>画师</button>
+  <button>到馆</button>
+  <button>购袋</button>
+</div>
+
+<section class="hero">
+  <div class="hero-sky"></div><div class="hero-sky2"></div>
+  <div class="hero-sun"></div><div class="hero-sun i2"></div>
+  <svg class="hero-gulls" width="90" height="40" viewBox="0 0 90 40" aria-hidden="true">
+    <g fill="none" stroke="#1E3A5F" stroke-width="3" stroke-linecap="square">
+      <path d="M8 22 q11 -11 22 0 q11 -11 22 0"/>
+      <path d="M58 10 q8 -8 16 0 q8 -8 16 0"/>
+    </g>
+  </svg>
+  <div class="hero-title">神奈川冲浪里</div>
+  <div class="hero-seal">蓝浪馆藏</div>
+  <div class="hero-sub">葛饰北斋 · 蓝摺木版</div>
+  <div class="hero-note">3.01 — 5.24<br>9:30 — 17:00</div>
+  <svg class="hero-wave" viewBox="0 0 430 190" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 110 C 60 80 110 130 170 105 C 230 82 280 128 340 104 C 390 84 410 122 430 100 L430 190 L0 190 Z" fill="#4A6B8A" opacity="0.55"/>
+    <path d="M0 150 C 60 118 110 162 150 132 C 168 120 190 128 210 108 L 236 78 L 224 96 L 236 66 L 214 88 C 260 100 300 140 360 130 C 395 124 415 148 430 138 L430 190 L0 190 Z" fill="#1E3A5F"/>
+    <g fill="#EFE7D5">
+      <path d="M236 78 L 218 60 L 230 78 Z"/>
+      <path d="M262 92 L 252 74 L 268 88 Z"/>
+    </g>
+    <g fill="none" stroke="#162C4A" stroke-width="4">
+      <path d="M20 164 C 90 132 170 176 250 150 C 320 128 380 164 425 148"/>
+    </g>
+    <g fill="none" stroke="#4A6B8A" stroke-width="3" opacity="0.8">
+      <path d="M30 144 C 100 114 180 154 260 130 C 325 112 380 142 425 128"/>
+    </g>
+  </svg>
+</section>
+
+<section class="sect">
+  <div class="sec-head"><span class="sec-bar"></span><h2>当前展览</h2><span class="en">NOW ON VIEW</span></div>
+  <div class="ex-card">
+    <div class="ex-img">
+      <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&w=900&q=70" alt="神奈川冲浪里 展厅实景">
+      <span class="ex-tag">特別展</span>
+    </div>
+    <div class="ex-body">
+      <h3>浮世蓝浪 ——<br>神奈川冲浪里与蓝摺版画</h3>
+      <p class="sub">江户后期蓝摺技法集大成 · 传世刷五十余种全数到馆</p>
+      <ul class="ex-meta">
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/></svg>2026年3月1日 — 5月24日（周一闭馆）</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M20.46 9.63A8.5 8.5 0 0 0 7.3 3.36a8.56 8.56 0 0 0-3.76 6.27A8.46 8.46 0 0 0 6 16.46l5.3 5.31a1 1 0 0 0 1.42 0L18 16.46a8.46 8.46 0 0 0 2.46-6.83m-3.86 5.42l-4.6 4.6l-4.6-4.6a6.49 6.49 0 0 1-1.87-5.22A6.57 6.57 0 0 1 8.42 5a6.47 6.47 0 0 1 7.16 0a6.57 6.57 0 0 1 2.89 4.81a6.49 6.49 0 0 1-1.87 5.24M12 6a4.5 4.5 0 1 0 4.5 4.5A4.51 4.51 0 0 0 12 6m0 7a2.5 2.5 0 1 1 2.5-2.5A2.5 2.5 0 0 1 12 13"/></svg>三号展厅 · 二层回廊</li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="currentColor"><path d="M4 5.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5M5 7a1 1 0 0 0 0 2h6a1 1 0 1 0 0-2z"/><path d="M0 4.5A1.5 1.5 0 0 1 1.5 3h13A1.5 1.5 0 0 1 16 4.5V6a.5.5 0 0 1-.5.5a1.5 1.5 0 0 0 0 3a.5.5 0 0 1 .5.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5V10a.5.5 0 0 1 .5-.5a1.5 1.5 0 1 0 0-3A.5.5 0 0 1 0 6zM1.5 4a.5.5 0 0 0-.5.5v1.05a2.5 2.5 0 0 1 0 4.9v1.05a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-1.05a2.5 2.5 0 0 1 0-4.9V4.5a.5.5 0 0 0-.5-.5z"/></g></svg>全票 60 元 · 学生半价</li>
+      </ul>
+      <button class="btn btn-primary">预约观展<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="sect" style="padding-top:0;padding-left:0;padding-right:0">
+  <div class="sec-head" style="padding:0 16px"><span class="sec-bar blue"></span><h2>馆藏精选</h2><span class="en">COLLECTION</span></div>
+  <div class="misreg" style="margin:0 16px 16px"></div>
+  <div class="rail">
+    <div class="coll-card">
+      <div class="coll-img"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=70" alt="东海道五十三次"></div>
+      <div class="coll-body">
+        <div class="coll-era">江户 · 天保期</div>
+        <div class="coll-title">东海道五十三次</div>
+        <div class="coll-artist">歌川广重 <span class="mini-seal">广</span></div>
+      </div>
+    </div>
+    <div class="coll-card">
+      <div class="coll-img"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=600&q=70" alt="役者绘 团扇判"></div>
+      <div class="coll-body">
+        <div class="coll-era">江户 · 宽政期</div>
+        <div class="coll-title">役者绘 · 团扇判</div>
+        <div class="coll-artist">东洲斋写乐 <span class="mini-seal">写</span></div>
+      </div>
+    </div>
+    <div class="coll-card">
+      <div class="coll-img"><img src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=600&q=70" alt="名所江户百景"></div>
+      <div class="coll-body">
+        <div class="coll-era">江户 · 文政期</div>
+        <div class="coll-title">名所江户百景</div>
+        <div class="coll-artist">歌川广重 <span class="mini-seal">广</span></div>
+      </div>
+    </div>
+    <div class="coll-card">
+      <div class="coll-img"><img src="https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=600&q=70" alt="红摺绘 隅田川"></div>
+      <div class="coll-body">
+        <div class="coll-era">江户 · 享保期</div>
+        <div class="coll-title">红摺绘 · 隅田川</div>
+        <div class="coll-artist">奥村政信 <span class="mini-seal">政</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" style="padding-top:0">
+  <div class="sec-head"><span class="sec-bar"></span><h2>画师介绍</h2><span class="en">ARTISTS</span></div>
+  <div class="artist">
+    <span class="artist-brush ic ic-lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="currentColor" d="M28.83 23.17L23 17.33V13a1 1 0 0 0-.29-.71l-10-10a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l10 10A1 1 0 0 0 13 23h4.34l5.83 5.84a4 4 0 0 0 5.66-5.66ZM6 10.41l2.29 2.3l1.42-1.42L7.41 9L9 7.41l4.29 4.3l1.42-1.42L10.41 6L12 4.41L18.59 11L11 18.59L4.41 12Zm21.41 17a2 2 0 0 1-2.82 0l-6.13-6.12a1.8 1.8 0 0 0-.71-.29h-4.34l-1-1L20 12.41l1 1v4.34a1 1 0 0 0 .29.7l6.12 6.14a2 2 0 0 1 0 2.82"/></svg></span>
+    <div>
+      <h3>葛饰北斋 <span class="mini-seal" style="margin-left:auto">北</span></h3>
+      <div class="life">1760 — 1849 · 江户</div>
+      <p>一生迁居九十三次，改名三十回。《富岳三十六景》以普鲁士蓝入版，把一座山画成一部海上气象志。</p>
+      <div class="works">在馆作品：二十四幅</div>
+    </div>
+  </div>
+  <div class="artist">
+    <span class="artist-brush ic ic-lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="currentColor" d="M28.83 23.17L23 17.33V13a1 1 0 0 0-.29-.71l-10-10a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l10 10A1 1 0 0 0 13 23h4.34l5.83 5.84a4 4 0 0 0 5.66-5.66ZM6 10.41l2.29 2.3l1.42-1.42L7.41 9L9 7.41l4.29 4.3l1.42-1.42L10.41 6L12 4.41L18.59 11L11 18.59L4.41 12Zm21.41 17a2 2 0 0 1-2.82 0l-6.13-6.12a1.8 1.8 0 0 0-.71-.29h-4.34l-1-1L20 12.41l1 1v4.34a1 1 0 0 0 .29.7l6.12 6.14a2 2 0 0 1 0 2.82"/></svg></span>
+    <div>
+      <h3>歌川广重 <span class="mini-seal" style="margin-left:auto">广</span></h3>
+      <div class="life">1797 — 1858 · 江户</div>
+      <p>擅雨雪晨昏。《东海道五十三次》让风景绘第一次压过役者绘，广重的天色至今仍是蓝摺正统。</p>
+      <div class="works">在馆作品：三十一幅</div>
+    </div>
+  </div>
+  <div class="artist">
+    <span class="artist-brush ic ic-lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="currentColor" d="M28.83 23.17L23 17.33V13a1 1 0 0 0-.29-.71l-10-10a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l10 10A1 1 0 0 0 13 23h4.34l5.83 5.84a4 4 0 0 0 5.66-5.66ZM6 10.41l2.29 2.3l1.42-1.42L7.41 9L9 7.41l4.29 4.3l1.42-1.42L10.41 6L12 4.41L18.59 11L11 18.59L4.41 12Zm21.41 17a2 2 0 0 1-2.82 0l-6.13-6.12a1.8 1.8 0 0 0-.71-.29h-4.34l-1-1L20 12.41l1 1v4.34a1 1 0 0 0 .29.7l6.12 6.14a2 2 0 0 1 0 2.82"/></svg></span>
+    <div>
+      <h3>喜多川歌麿 <span class="mini-seal" style="margin-left:auto">歌</span></h3>
+      <div class="life">1753 — 1806 · 江户</div>
+      <p>美人绘大首判开创者，以面部墨线与朱唇两版，刻尽宽政年间的市井神情。</p>
+      <div class="works">在馆作品：十七幅</div>
+    </div>
+  </div>
+</section>
+
+<section class="sect visit">
+  <div class="sec-head"><span class="sec-bar"></span><h2>观展信息</h2><span class="en">VISIT</span></div>
+  <div class="visit-cell">
+    <h4><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="currentColor"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/></g></svg>开馆时间</h4>
+    <dl>
+      <dt>周二至周日</dt><dd class="strong">9:30 — 17:00（16:30 停止入场）</dd>
+      <dt>休馆</dt><dd>每周一（逢节假日顺延）</dd>
+    </dl>
+  </div>
+  <div class="visit-cell">
+    <h4><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M20.46 9.63A8.5 8.5 0 0 0 7.3 3.36a8.56 8.56 0 0 0-3.76 6.27A8.46 8.46 0 0 0 6 16.46l5.3 5.31a1 1 0 0 0 1.42 0L18 16.46a8.46 8.46 0 0 0 2.46-6.83m-3.86 5.42l-4.6 4.6l-4.6-4.6a6.49 6.49 0 0 1-1.87-5.22A6.57 6.57 0 0 1 8.42 5a6.47 6.47 0 0 1 7.16 0a6.57 6.57 0 0 1 2.89 4.81a6.49 6.49 0 0 1-1.87 5.24M12 6a4.5 4.5 0 1 0 4.5 4.5A4.51 4.51 0 0 0 12 6m0 7a2.5 2.5 0 1 1 2.5-2.5A2.5 2.5 0 0 1 12 13"/></svg>到馆交通</h4>
+    <dl>
+      <dt>地址</dt><dd class="strong">青川市浪町三丁目 12 番</dd>
+      <dt>地铁</dt><dd>蓝线「浪町」站 2 号口 步行 6 分钟</dd>
+    </dl>
+  </div>
+  <div class="visit-cell">
+    <h4><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="currentColor"><path d="M4 5.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5M5 7a1 1 0 0 0 0 2h6a1 1 0 1 0 0-2z"/><path d="M0 4.5A1.5 1.5 0 0 1 1.5 3h13A1.5 1.5 0 0 1 16 4.5V6a.5.5 0 0 1-.5.5a1.5 1.5 0 0 0 0 3a.5.5 0 0 1 .5.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5V10a.5.5 0 0 1 .5-.5a1.5 1.5 0 1 0 0-3A.5.5 0 0 1 0 6zM1.5 4a.5.5 0 0 0-.5.5v1.05a2.5 2.5 0 0 1 0 4.9v1.05a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-1.05a2.5 2.5 0 0 1 0-4.9V4.5a.5.5 0 0 0-.5-.5z"/></g></svg>票价</h4>
+    <dl>
+      <dt>常设展</dt><dd class="strong">全票 40 元 · 学生 20 元</dd>
+      <dt>特别展</dt><dd class="strong">全票 60 元 · 学生 30 元</dd>
+      <dt>免票</dt><dd>中学生以下 · 持残障证者及一名陪护</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="sect">
+  <div class="sec-head"><span class="sec-bar blue"></span><h2>纪念品店</h2><span class="en">SHOP</span></div>
+  <div class="shop-card">
+    <div class="shop-img"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=400&q=70" alt="蓝摺复刻版画"></div>
+    <div class="shop-body">
+      <div class="shop-name">蓝摺复刻 · 冲浪里中判</div>
+      <div class="shop-desc">和纸越前刷 · 附框 320×450mm</div>
+      <div class="shop-buy"><span class="shop-price">￥268</span><button class="shop-btn">购袋<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M3 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5V7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A3 3 0 0 1 3 2.506zm1.068.5H7v-.5a1.5 1.5 0 1 0-3 0c0 .085.002.274.045.43zM9 3h2.932l.023-.07c.043-.156.045-.345.045-.43a1.5 1.5 0 0 0-3 0zM1 4v2h6V4zm8 0v2h6V4zm5 3H9v8h4.5a.5.5 0 0 0 .5-.5zm-7 8V7H2v7.5a.5.5 0 0 0 .5.5z"/></svg></button></div>
+    </div>
+  </div>
+  <div class="shop-card">
+    <div class="shop-img"><img src="https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=400&q=70" alt="浪纹木版年历"></div>
+    <div class="shop-body">
+      <div class="shop-name">浪纹木版年历 2027</div>
+      <div class="shop-desc">十二幅名所选 · 挂轴式</div>
+      <div class="shop-buy"><span class="shop-price">￥96</span><button class="shop-btn">购袋<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M3 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5V7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A3 3 0 0 1 3 2.506zm1.068.5H7v-.5a1.5 1.5 0 1 0-3 0c0 .085.002.274.045.43zM9 3h2.932l.023-.07c.043-.156.045-.345.045-.43a1.5 1.5 0 0 0-3 0zM1 4v2h6V4zm8 0v2h6V4zm5 3H9v8h4.5a.5.5 0 0 0 .5-.5zm-7 8V7H2v7.5a.5.5 0 0 0 .5.5z"/></svg></button></div>
+    </div>
+  </div>
+  <div class="shop-card">
+    <div class="shop-img"><img src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=400&q=70" alt="蓝浪笺信纸组"></div>
+    <div class="shop-body">
+      <div class="shop-name">蓝浪笺 · 套色信纸组</div>
+      <div class="shop-desc">八枚入 · 朱印封蜡一枚</div>
+      <div class="shop-buy"><span class="shop-price">￥48</span><button class="shop-btn">购袋<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M3 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5V7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A3 3 0 0 1 3 2.506zm1.068.5H7v-.5a1.5 1.5 0 1 0-3 0c0 .085.002.274.045.43zM9 3h2.932l.023-.07c.043-.156.045-.345.045-.43a1.5 1.5 0 0 0-3 0zM1 4v2h6V4zm8 0v2h6V4zm5 3H9v8h4.5a.5.5 0 0 0 .5-.5zm-7 8V7H2v7.5a.5.5 0 0 0 .5.5z"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="brand-name">蓝浪馆 · 浮世绘版画美术馆</span>
+  青川市浪町三丁目 12 番<br>一块木板一层色，三百年不过时的蓝<br>© 2026 蓝浪馆
+</footer>
+
+<nav class="tabbar">
+  <button class="on"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="currentColor"><path d="M4 5.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5M5 7a1 1 0 0 0 0 2h6a1 1 0 1 0 0-2z"/><path d="M0 4.5A1.5 1.5 0 0 1 1.5 3h13A1.5 1.5 0 0 1 16 4.5V6a.5.5 0 0 1-.5.5a1.5 1.5 0 0 0 0 3a.5.5 0 0 1 .5.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5V10a.5.5 0 0 1 .5-.5a1.5 1.5 0 1 0 0-3A.5.5 0 0 1 0 6zM1.5 4a.5.5 0 0 0-.5.5v1.05a2.5 2.5 0 0 1 0 4.9v1.05a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-1.05a2.5 2.5 0 0 1 0-4.9V4.5a.5.5 0 0 0-.5-.5z"/></g></svg>展览</button>
+  <button><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="currentColor" d="M28.83 23.17L23 17.33V13a1 1 0 0 0-.29-.71l-10-10a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l10 10A1 1 0 0 0 13 23h4.34l5.83 5.84a4 4 0 0 0 5.66-5.66ZM6 10.41l2.29 2.3l1.42-1.42L7.41 9L9 7.41l4.29 4.3l1.42-1.42L10.41 6L12 4.41L18.59 11L11 18.59L4.41 12Zm21.41 17a2 2 0 0 1-2.82 0l-6.13-6.12a1.8 1.8 0 0 0-.71-.29h-4.34l-1-1L20 12.41l1 1v4.34a1 1 0 0 0 .29.7l6.12 6.14a2 2 0 0 1 0 2.82"/></svg>馆藏</button>
+  <button><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"/></svg>画师</button>
+  <button><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M20.46 9.63A8.5 8.5 0 0 0 7.3 3.36a8.56 8.56 0 0 0-3.76 6.27A8.46 8.46 0 0 0 6 16.46l5.3 5.31a1 1 0 0 0 1.42 0L18 16.46a8.46 8.46 0 0 0 2.46-6.83m-3.86 5.42l-4.6 4.6l-4.6-4.6a6.49 6.49 0 0 1-1.87-5.22A6.57 6.57 0 0 1 8.42 5a6.47 6.47 0 0 1 7.16 0a6.57 6.57 0 0 1 2.89 4.81a6.49 6.49 0 0 1-1.87 5.24M12 6a4.5 4.5 0 1 0 4.5 4.5A4.51 4.51 0 0 0 12 6m0 7a2.5 2.5 0 1 1 2.5-2.5A2.5 2.5 0 0 1 12 13"/></svg>到馆</button>
+  <button><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M3 2.5a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5V7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A3 3 0 0 1 3 2.506zm1.068.5H7v-.5a1.5 1.5 0 1 0-3 0c0 .085.002.274.045.43zM9 3h2.932l.023-.07c.043-.156.045-.345.045-.43a1.5 1.5 0 0 0-3 0zM1 4v2h6V4zm8 0v2h6V4zm5 3H9v8h4.5a.5.5 0 0 0 .5-.5zm-7 8V7H2v7.5a.5.5 0 0 0 .5.5z"/></svg>购袋</button>
+</nav>
+</body>
+</html>
