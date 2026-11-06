@@ -15,8 +15,8 @@ window.DSW.card["ecomm-promo"]["gen"]={
   "mobile": "cards/ecomm-promo/demos/ecomm-promo-B-v2/mobile.html",
   "made_at": "2026-11-05",
   "agent_cost": "运行时未暴露",
-  "bytes_web": 31153,
-  "bytes_mobile": 25281
+  "bytes_web": 36217,
+  "bytes_mobile": 30130
  },
  {
   "n": 2,

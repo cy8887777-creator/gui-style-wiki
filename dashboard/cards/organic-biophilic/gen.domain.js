@@ -15,8 +15,8 @@ window.DSW.card["organic-biophilic"]["gen"]={
   "mobile": "cards/organic-biophilic/demos/organic-biophilic-B-v2/mobile.html",
   "made_at": "2026-11-06",
   "agent_cost": "运行时未暴露",
-  "bytes_web": 36045,
-  "bytes_mobile": 25918
+  "bytes_web": 37638,
+  "bytes_mobile": 26865
  },
  {
   "n": 2,

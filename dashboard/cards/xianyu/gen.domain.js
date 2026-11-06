@@ -15,8 +15,8 @@ window.DSW.card["xianyu"]["gen"]={
   "mobile": "cards/xianyu/demos/xianyu-B-v2/mobile.html",
   "made_at": "2026-11-05",
   "agent_cost": "运行时未暴露",
-  "bytes_web": 28309,
-  "bytes_mobile": 25123
+  "bytes_web": 32490,
+  "bytes_mobile": 26646
  },
  {
   "n": 2,

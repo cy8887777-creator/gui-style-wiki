@@ -15,8 +15,8 @@ window.DSW.card["bilibili"]["gen"]={
   "mobile": "cards/bilibili/demos/bilibili-B-v2/mobile.html",
   "made_at": "2026-11-05",
   "agent_cost": "运行时未暴露",
-  "bytes_web": 23664,
-  "bytes_mobile": 27175
+  "bytes_web": 26055,
+  "bytes_mobile": 28363
  },
  {
   "n": 2,

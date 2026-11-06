@@ -15,8 +15,8 @@ window.DSW.card["swiss-style"]["gen"]={
   "mobile": "cards/swiss-style/demos/swiss-style-B-v2/mobile.html",
   "made_at": "2026-11-06",
   "agent_cost": "运行时未暴露",
-  "bytes_web": 28531,
-  "bytes_mobile": 25232
+  "bytes_web": 30013,
+  "bytes_mobile": 28226
  },
  {
   "n": 2,

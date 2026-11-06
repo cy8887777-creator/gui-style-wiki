@@ -15,8 +15,8 @@ window.DSW.card["xiaohongshu"]["gen"]={
   "mobile": "cards/xiaohongshu/demos/xiaohongshu-B-v2/mobile.html",
   "made_at": "2026-11-05",
   "agent_cost": "运行时未暴露",
-  "bytes_web": 27342,
-  "bytes_mobile": 25443
+  "bytes_web": 29875,
+  "bytes_mobile": 27866
  },
  {
   "n": 2,

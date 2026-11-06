@@ -15,8 +15,8 @@ window.DSW.card["netease-music"]["gen"]={
   "mobile": "cards/netease-music/demos/netease-music-B-v2/mobile.html",
   "made_at": "2026-11-06",
   "agent_cost": "运行时未暴露",
-  "bytes_web": 41357,
-  "bytes_mobile": 30830
+  "bytes_web": 45210,
+  "bytes_mobile": 32444
  },
  {
   "n": 2,
