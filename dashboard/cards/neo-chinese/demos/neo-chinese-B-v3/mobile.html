@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>疏影茶事 · 今日茶事</title>
+<style>
+  /* ============ 新中式 neo-chinese · B 条件 · mobile ============
+     2+1 色：#F2EDE3 / #3E3A33 / #B3402E（全页唯一彩色）
+     圆角 0-2px · 无阴影 · 细墨描边 · 留白 · 不对称 · 竖排题字 */
+  :root{
+    --paper:#F2EDE3;
+    --ink:#3E3A33;
+    --ink-60:rgba(62,58,51,.60);
+    --ink-soft:rgba(62,58,51,.38);
+    --ink-faint:rgba(62,58,51,.14);
+    --cinnabar:#B3402E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--paper);color:var(--ink);}
+  body{
+    font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif;
+    font-weight:300;line-height:1.8;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(rgba(62,58,51,.028) 1px, transparent 1px),
+      radial-gradient(rgba(62,58,51,.02) 1px, transparent 1px);
+    background-size:24px 24px,15px 15px;
+    background-position:0 0,8px 11px;
+    padding-bottom:86px; /* 底部 Tab 让位 */
+  }
+  .hei{font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* 精简顶栏 */
+  .topbar{
+    position:sticky;top:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px 14px;background:rgba(242,237,227,.94);backdrop-filter:blur(4px);
+    border-bottom:1px solid var(--ink-faint);
+  }
+  .topbar .b{font-size:17px;letter-spacing:.34em;font-weight:300;}
+  .topbar .date{font-size:11px;color:var(--ink-60);letter-spacing:.16em;}
+
+  /* 首屏：题字式竖排大标题 + 墨枝斜出（枝上一颗朱砂果） */
+  .hero{position:relative;padding:36px 24px 8px;min-height:330px;}
+  .hero .vtitle{
+    writing-mode:vertical-rl;font-size:34px;font-weight:300;letter-spacing:.3em;line-height:1.5;
+    height:238px;float:right;margin-left:8px;
+  }
+  .hero .vsub{
+    writing-mode:vertical-rl;font-size:12px;color:var(--ink-60);letter-spacing:.3em;
+    height:210px;float:right;margin-left:14px;padding-top:52px;
+  }
+  .hero::after{content:"";display:block;clear:both;}
+  .branch{position:absolute;left:6px;top:56px;width:170px;height:190px;pointer-events:none;}
+  .branch path{fill:none;stroke:var(--ink);stroke-linecap:round;}
+  .branch .main{stroke-width:2.6;stroke-dasharray:360;stroke-dashoffset:360;animation:brush 1.5s .2s cubic-bezier(.4,0,.2,1) forwards;}
+  .branch .twig{stroke-width:1.2;stroke-dasharray:120;stroke-dashoffset:120;animation:brush 1s cubic-bezier(.4,0,.2,1) forwards;}
+  @keyframes brush{to{stroke-dashoffset:0;}}
+  .fruit{fill:var(--cinnabar);opacity:0;animation:shiqi .8s ease-out forwards;transform-box:fill-box;transform-origin:center;}
+  @keyframes shiqi{from{opacity:0;transform:scale(.4);}to{opacity:1;transform:scale(1);}}
+
+  .stats{display:flex;gap:44px;padding:26px 24px 0;}
+  .stats .k{font-size:11px;color:var(--ink-60);letter-spacing:.28em;}
+  .stats .n{font-size:24px;font-weight:300;letter-spacing:.06em;margin-top:6px;}
+  .stats .n i{font-style:normal;font-size:11px;color:var(--ink-60);margin-left:4px;letter-spacing:.2em;}
+
+  /* 远山水平线 */
+  .horizon{height:1px;margin:30px 24px 8px;background:linear-gradient(90deg,var(--ink-soft),var(--ink-faint) 60%,transparent);}
+
+  section{padding:34px 24px 10px;}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;}
+  .sec-head h2{font-size:18px;font-weight:300;letter-spacing:.38em;}
+  .sec-head .ln{flex:1;height:1px;background:var(--ink-faint);transform:translateY(-5px);}
+
+  /* 今日茶单：单列低密度 */
+  .tea-list{border-top:1px solid var(--ink-faint);}
+  .tea-row{display:flex;align-items:baseline;gap:16px;padding:20px 4px;border-bottom:1px solid var(--ink-faint);transition:background .3s;}
+  .tea-row:active{background:rgba(62,58,51,.04);}
+  .tea-no{font-size:12px;color:var(--ink-soft);letter-spacing:.2em;flex:none;}
+  .tea-name{font-size:16px;letter-spacing:.22em;}
+  .tea-name small{display:block;font-size:11px;color:var(--ink-60);letter-spacing:.14em;margin-top:4px;font-weight:400;}
+  .tea-meta{margin-left:auto;text-align:right;flex:none;}
+  .tea-origin{display:block;font-size:11px;color:var(--ink-60);letter-spacing:.16em;}
+  .tea-state{font-size:11px;letter-spacing:.2em;color:var(--ink-soft);}
+  .tea-state.ok{color:var(--ink);}
+
+  /* 预约卡：细墨描边容器，右上竖排落款 */
+  .panel{position:relative;border:1px solid var(--ink-faint);border-radius:2px;padding:28px 24px;background:rgba(255,253,248,.35);}
+  .panel h3{font-size:15px;font-weight:300;letter-spacing:.36em;margin-bottom:24px;}
+  .panel .vluo{writing-mode:vertical-rl;position:absolute;right:14px;top:20px;font-size:10px;color:var(--ink-soft);letter-spacing:.36em;}
+  .frow{display:grid;grid-template-columns:72px 1fr;align-items:center;row-gap:20px;}
+  .frow label{font-size:12px;color:var(--ink-60);letter-spacing:.26em;}
+  .frow .field{display:flex;align-items:center;border-bottom:1px solid var(--ink-faint);padding-bottom:8px;}
+  .frow select{border:none;background:transparent;outline:none;color:var(--ink);font-size:14px;letter-spacing:.12em;width:100%;font-family:inherit;font-weight:300;appearance:none;-webkit-appearance:none;}
+  .seg{display:flex;border:1px solid var(--ink-faint);border-radius:2px;overflow:hidden;}
+  .seg button{flex:1;padding:8px 0;background:transparent;border:none;border-right:1px solid var(--ink-faint);font-size:12px;letter-spacing:.2em;color:var(--ink-60);transition:all .3s;font-weight:300;}
+  .seg button:last-child{border-right:none;}
+  .seg button.on{background:var(--ink);color:var(--paper);}
+
+  /* 朱砂主操作：唯一彩色 + 盖章动效 */
+  .seal-btn{
+    margin-top:28px;width:100%;height:64px;border:1px solid rgba(179,64,46,.45);border-radius:2px;
+    background:transparent;color:var(--cinnabar);
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    font-size:17px;letter-spacing:.5em;text-indent:.5em;font-weight:300;
+    transition:transform .3s ease,background .3s ease;
+  }
+  .seal-btn small{font-size:10px;letter-spacing:.3em;color:rgba(179,64,46,.7);text-indent:0;}
+  .seal-btn:active{transform:scale(.97);background:rgba(179,64,46,.06);}
+  .seal-btn.stamped{animation:stamp .45s cubic-bezier(.3,.7,.4,1);}
+  @keyframes stamp{
+    0%{transform:scale(1);}35%{transform:scale(.94);background:rgba(179,64,46,.1);}
+    70%{transform:scale(1.02);}100%{transform:scale(1);}
+  }
+  .bk-note{font-size:11px;color:var(--ink-60);letter-spacing:.16em;margin-top:16px;line-height:2;}
+
+  /* 页脚落款 */
+  .foot{padding:44px 24px 30px;display:flex;align-items:center;gap:18px;}
+  .foot .vtxt{writing-mode:vertical-rl;font-size:11px;letter-spacing:.44em;color:var(--ink-60);}
+  .foot p{font-size:11px;color:var(--ink-soft);letter-spacing:.16em;line-height:2.2;}
+  .foot .stamp-mini{margin-left:auto;width:38px;height:38px;border:1px solid rgba(179,64,46,.4);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--cinnabar);font-size:15px;flex:none;}
+
+  /* 底部 Tab：移动原生导航 */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    display:flex;background:rgba(242,237,227,.96);backdrop-filter:blur(6px);
+    border-top:1px solid var(--ink-faint);
+  }
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 0 14px;font-size:11px;letter-spacing:.2em;color:var(--ink-soft);transition:color .3s;}
+  .tabbar a.on{color:var(--ink);}
+  .tabbar a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);
+    background:var(--ink);color:var(--paper);padding:12px 26px;border-radius:2px;
+    font-size:12px;letter-spacing:.26em;opacity:0;pointer-events:none;transition:all .4s ease;white-space:nowrap;z-index:30;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  .fade{opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease;}
+  .fade.in{opacity:1;transform:none;}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .branch .main,.branch .twig{stroke-dashoffset:0;}
+    .fruit{opacity:1;}
+    .fade{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="b">疏影茶事</span>
+  <span class="date hei">乙巳年 · 十月十七 · 晴</span>
+</div>
+
+<!-- 竖排题字 + 墨枝 -->
+<div class="hero">
+  <span class="vtitle">今日茶事</span>
+  <span class="vsub hei">谷雨前采 文火慢焙<br>申时一席留客</span>
+  <svg class="branch" viewBox="0 0 170 190" aria-hidden="true">
+    <path class="main" d="M 164 12 C 128 52, 88 94, 46 138 C 32 153, 20 166, 8 180"/>
+    <path class="twig" d="M 96 90 C 84 80, 72 75, 58 74"/>
+    <path class="twig" style="animation-delay:.9s" d="M 60 126 C 54 112, 52 100, 53 88"/>
+    <circle class="fruit" cx="53" cy="82" r="7"/>
+    <circle class="fruit" style="animation-delay:1.5s" cx="74" cy="72" r="4.5"/>
+  </svg>
+</div>
+
+<div class="stats hei">
+  <div><div class="k">在库茶品</div><div class="n">18<i>款</i></div></div>
+  <div><div class="k">今日茶席</div><div class="n">5<i>席</i></div></div>
+  <div><div class="k">空室</div><div class="n">2<i>间</i></div></div>
+</div>
+
+<div class="horizon"></div>
+
+<!-- 今日茶单 -->
+<section class="fade">
+  <div class="sec-head"><h2>今日茶单</h2><span class="ln"></span></div>
+  <div class="tea-list hei">
+    <div class="tea-row">
+      <span class="tea-no">壹</span>
+      <div class="tea-name">明前狮峰<small>豆香清冽 · 回甘悠长</small></div>
+      <div class="tea-meta"><span class="tea-origin">杭州 · 85℃</span><span class="tea-state ok">可点</span></div>
+    </div>
+    <div class="tea-row">
+      <span class="tea-no">贰</span>
+      <div class="tea-name">白毫银针<small>毫香蜜韵 · 汤色杏黄</small></div>
+      <div class="tea-meta"><span class="tea-origin">福鼎 · 90℃</span><span class="tea-state ok">可点</span></div>
+    </div>
+    <div class="tea-row">
+      <span class="tea-no">叁</span>
+      <div class="tea-name">老丛水仙<small>兰底粽香 · 岩骨分明</small></div>
+      <div class="tea-meta"><span class="tea-origin">武夷 · 98℃</span><span class="tea-state">申时后</span></div>
+    </div>
+    <div class="tea-row">
+      <span class="tea-no">肆</span>
+      <div class="tea-name">陈皮普陀<small>陈香裹果甜 · 温润厚实</small></div>
+      <div class="tea-meta"><span class="tea-origin">勐海 · 煮饮</span><span class="tea-state ok">可点</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 茶席预约 -->
+<section class="fade">
+  <div class="sec-head"><h2>茶席预约</h2><span class="ln"></span></div>
+  <div class="panel">
+    <span class="vluo hei">疏影订台</span>
+    <h3>订一席茶</h3>
+    <div class="frow hei">
+      <label>茶 品</label>
+      <div class="field"><select id="teaPick">
+        <option>明前狮峰</option><option>白毫银针</option><option>老丛水仙</option><option>陈皮普陀</option>
+      </select></div>
+      <label>席 位</label>
+      <div class="seg" id="seatSeg"><button class="on">临窗</button><button>檐下</button><button>内室</button></div>
+      <label>时 辰</label>
+      <div class="seg" id="timeSeg"><button>巳时</button><button class="on">申时</button><button>酉时</button></div>
+    </div>
+    <button class="seal-btn" id="stampBtn">预约<small class="hei">STAMP</small></button>
+    <p class="bk-note">预约后茶童备器候客；改动请于开席前一个时辰告知。</p>
+  </div>
+</section>
+
+<!-- 落款 -->
+<div class="foot">
+  <span class="vtxt">茶烟轻扬处</span>
+  <p class="hei">疏影茶事 · 城南巷柒号<br>辰时开门 · 酉时收席</p>
+  <div class="stamp-mini">影</div>
+</div>
+
+<!-- 底部 Tab -->
+<nav class="tabbar hei">
+  <a href="#" class="on">
+    <svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10.5V19h11v-8.5"/></svg>
+    今日
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24"><path d="M6 4h12M8 4c0 5 4 5 4 9s-4 4-4 7M16 4c0 5-4 5-4 9s4 4 4 7"/></svg>
+    茶单
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 9.5h16M8 3.5v3M16 3.5v3"/></svg>
+    预约
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5c1.2-3.4 3.7-5 6.5-5s5.3 1.6 6.5 5"/></svg>
+    我的
+  </a>
+</nav>
+
+<div class="toast hei" id="toast">朱印已落 · 申时临窗一席</div>
+
+<script>
+  document.querySelectorAll('.seg').forEach(function(seg){
+    seg.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      seg.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    });
+  });
+  var btn=document.getElementById('stampBtn'),toast=document.getElementById('toast'),t;
+  btn.addEventListener('click',function(){
+    btn.classList.remove('stamped'); void btn.offsetWidth;
+    btn.classList.add('stamped');
+    var seat=document.querySelector('#seatSeg .on').textContent;
+    var time=document.querySelector('#timeSeg .on').textContent;
+    toast.textContent='朱印已落 · '+time+seat+'一席';
+    toast.classList.add('show');
+    clearTimeout(t); t=setTimeout(function(){toast.classList.remove('show');},2400);
+  });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+  },{threshold:.1});
+  document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>

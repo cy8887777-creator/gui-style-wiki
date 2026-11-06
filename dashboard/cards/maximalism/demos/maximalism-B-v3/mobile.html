@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>锦缕社 JINLÜ STUDIO — 纹样设计工作室（移动版）</title>
+<style>
+  :root{
+    --cream:#FFF3E4; --brick:#E4572E; --brick-deep:#B23A1C; --mustard:#F2B705;
+    --violet:#7C3AED; --teal:#1F6E5C; --ink:#2A1B12;
+    --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+    --kai:"Kaiti SC",KaiTi,STKaiti,serif;
+    --sans:"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--cream);color:var(--ink);font-family:var(--serif);-webkit-tap-highlight-color:transparent;}
+  /* ============ 顶栏 ============ */
+  header.site{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:5px double var(--brick);}
+  .bar{display:flex;align-items:center;gap:12px;padding:12px 16px;}
+  .icon-btn{width:42px;height:42px;border:2px solid var(--ink);border-radius:10px;background:var(--cream);display:flex;align-items:center;justify-content:center;color:var(--ink);}
+  .icon-btn svg{width:19px;height:19px;}
+  .logo{flex:1;text-align:center;}
+  .logo .zh{font-family:var(--kai);font-size:21px;font-weight:700;letter-spacing:5px;background:var(--brick);color:var(--cream);padding:5px 16px;border-radius:6px;box-shadow:4px 4px 0 var(--mustard);display:inline-block;}
+  .logo .en{display:block;font-family:var(--sans);font-size:9px;letter-spacing:3px;color:#8A7360;margin-top:5px;text-transform:uppercase;}
+  /* 抽屉 */
+  .drawer-mask{position:fixed;inset:0;background:rgba(42,27,18,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;}
+  .drawer{position:fixed;top:0;left:-86%;width:80%;max-width:320px;bottom:0;background:var(--cream);z-index:70;transition:left .3s ease;border-right:5px double var(--brick);overflow-y:auto;}
+  body.drawer-open .drawer-mask{opacity:1;pointer-events:auto;}
+  body.drawer-open .drawer{left:0;}
+  .drawer-head{padding:20px 18px;border-bottom:3px dashed var(--teal);}
+  .drawer-head .zh{font-family:var(--kai);font-size:24px;letter-spacing:6px;color:var(--brick-deep);}
+  .drawer-head .en{font-family:var(--sans);font-size:10px;letter-spacing:3px;color:#8A7360;margin-top:6px;}
+  .drawer nav a{display:block;font-family:var(--sans);font-size:16px;font-weight:700;color:var(--ink);text-decoration:none;padding:16px 20px;border-bottom:1px solid rgba(228,87,46,.18);}
+  .drawer nav a:active{background:var(--mustard);}
+  .drawer-foot{padding:18px;font-family:var(--sans);font-size:11px;color:#8A7360;line-height:1.7;}
+  /* ============ 边带 ============ */
+  .band{height:16px;width:100%;display:block;}
+  /* ============ 英雄区 ============ */
+  .hero{position:relative;padding:34px 18px 44px;overflow:hidden;}
+  .layer-pattern{position:absolute;inset:0;pointer-events:none;}
+  .layer-top{position:relative;z-index:2;}
+  .kicker{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:3px;color:var(--cream);background:var(--teal);padding:6px 14px;border-radius:999px;}
+  h1{margin-top:18px;font-size:42px;line-height:1.3;font-weight:800;}
+  h1 .hl1{background:var(--brick);color:var(--cream);padding:1px 12px;border-radius:7px;box-shadow:5px 5px 0 rgba(42,27,18,.18);}
+  h1 .hl2{background:var(--mustard);padding:1px 12px;border-radius:7px;box-shadow:5px 5px 0 rgba(42,27,18,.18);}
+  .hero-sub{margin-top:18px;font-size:15px;line-height:1.85;background:rgba(255,243,228,.96);border-left:7px solid var(--violet);padding:14px 16px;border-radius:0 10px 10px 0;}
+  .hero-cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:14px;text-decoration:none;border-radius:11px;padding:12px 20px;border:3px solid var(--ink);}
+  .btn svg{width:15px;height:15px;}
+  .btn-primary{background:var(--brick);color:var(--cream);box-shadow:5px 5px 0 var(--ink);}
+  .btn-ghost{background:var(--cream);color:var(--ink);box-shadow:5px 5px 0 var(--violet);}
+  .hero-stats{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap;}
+  .stat-chip{font-family:var(--sans);font-size:12px;font-weight:700;background:var(--cream);border:2px dashed var(--teal);border-radius:999px;padding:6px 13px;}
+  /* 横滑照片带（中景） */
+  .film{margin-top:26px;display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;}
+  .film::-webkit-scrollbar{display:none;}
+  .polaroid{flex:none;width:220px;background:#FFFBF4;border:3px solid var(--ink);border-radius:10px;padding:9px;box-shadow:7px 8px 0 rgba(42,27,18,.2);scroll-snap-align:center;}
+  .polaroid:nth-child(odd){transform:rotate(-2deg);}
+  .polaroid:nth-child(even){transform:rotate(2deg);}
+  .polaroid img{width:100%;height:150px;object-fit:cover;border-radius:5px;display:block;}
+  .polaroid figcaption{font-family:var(--kai);font-size:13px;text-align:center;padding-top:8px;letter-spacing:1px;}
+  .stamp{position:absolute;right:14px;top:10px;width:86px;height:86px;border-radius:50%;background:var(--violet);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transform:rotate(-10deg);border:3px solid var(--cream);outline:2px solid var(--violet);font-family:var(--kai);z-index:3;}
+  .stamp .b{font-size:20px;font-weight:700;}
+  .stamp .s{font-size:9px;letter-spacing:2px;}
+  /* ============ 分隔带 ============ */
+  .divider{height:40px;overflow:hidden;}
+  /* ============ 区块通用 ============ */
+  .sec-head{padding:34px 18px 20px;display:flex;align-items:flex-end;gap:14px;}
+  .sec-num{font-size:44px;font-weight:800;color:var(--brick);line-height:1;}
+  .sec-head h2{font-size:24px;font-weight:800;}
+  .sec-head h2 em{font-style:normal;background:var(--mustard);padding:0 8px;border-radius:5px;}
+  .sec-head .sub{font-family:var(--sans);font-size:11px;color:#6B5546;margin-top:6px;letter-spacing:1px;}
+  .sec-more{margin-left:auto;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--teal);text-decoration:none;border-bottom:2px solid var(--teal);padding-bottom:2px;white-space:nowrap;}
+  /* 纹样档案：横向大卡 */
+  .archive{display:flex;gap:14px;overflow-x:auto;padding:0 18px 12px;scroll-snap-type:x mandatory;}
+  .archive::-webkit-scrollbar{display:none;}
+  .pattern-card{flex:none;width:230px;scroll-snap-align:center;background:#FFFBF4;border:3px solid var(--ink);border-radius:13px;overflow:hidden;box-shadow:6px 6px 0 rgba(124,58,237,.28);}
+  .swatch{height:120px;}
+  .swatch svg{width:100%;height:100%;display:block;}
+  .pc-body{padding:14px;}
+  .pc-name{font-size:16px;font-weight:800;}
+  .pc-en{font-family:var(--sans);font-size:9px;letter-spacing:2px;color:#8A7360;text-transform:uppercase;margin-top:3px;}
+  .pc-desc{font-size:12.5px;line-height:1.7;color:#5A4638;margin-top:8px;}
+  .pc-meta{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+  .tag{font-family:var(--sans);font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:999px;}
+  .t-brick{background:rgba(228,87,46,.16);color:var(--brick-deep);}
+  .t-mustard{background:rgba(242,183,5,.22);color:#8A6A00;}
+  .t-violet{background:rgba(124,58,237,.14);color:var(--violet);}
+  .t-teal{background:rgba(31,110,92,.14);color:var(--teal);}
+  /* 织物志：单列 */
+  .journal-wrap{background:var(--teal);padding-bottom:40px;}
+  .journal-wrap .sec-head h2,.journal-wrap .sec-num{color:var(--cream);}
+  .journal-wrap .sec-head h2 em{color:var(--ink);background:var(--mustard);}
+  .journal-wrap .sec-head .sub{color:rgba(255,243,228,.75);}
+  .journal-wrap .sec-more{color:var(--mustard);border-color:var(--mustard);}
+  .journal{display:flex;flex-direction:column;gap:16px;padding:0 18px;}
+  .post{background:var(--cream);border:3px solid var(--ink);border-radius:13px;overflow:hidden;}
+  .post img{width:100%;height:170px;object-fit:cover;display:block;border-bottom:3px solid var(--ink);}
+  .post-body{padding:16px;display:flex;flex-direction:column;gap:10px;}
+  .post-kicker{display:flex;align-items:center;gap:9px;font-family:var(--sans);}
+  .post-kicker .cat{font-size:11px;font-weight:700;background:var(--brick);color:var(--cream);padding:3px 11px;border-radius:999px;}
+  .post-kicker time{font-size:11px;color:#8A7360;}
+  .post h3{font-size:17px;line-height:1.55;font-weight:800;}
+  .post p{font-size:13px;line-height:1.8;color:#5A4638;}
+  .post-foot{display:flex;align-items:center;justify-content:space-between;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--teal);}
+  .post-foot .read{display:inline-flex;align-items:center;gap:5px;}
+  .post-foot svg{width:13px;height:13px;}
+  /* 选品铺：单列 */
+  .shop{display:flex;flex-direction:column;gap:16px;padding:0 18px 12px;}
+  .goods{display:grid;grid-template-columns:132px 1fr;background:#FFFBF4;border:3px solid var(--ink);border-radius:13px;overflow:hidden;}
+  .goods .ph{position:relative;}
+  .goods img{width:100%;height:100%;min-height:132px;object-fit:cover;display:block;}
+  .goods .badge{position:absolute;top:8px;left:8px;background:var(--violet);color:var(--cream);font-family:var(--sans);font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;}
+  .fav{position:absolute;bottom:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,243,228,.94);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;color:var(--brick);}
+  .fav svg{width:15px;height:15px;}
+  .g-body{padding:12px 13px;display:flex;flex-direction:column;}
+  .g-name{font-size:15px;font-weight:800;}
+  .g-craft{font-family:var(--sans);font-size:11px;color:#8A7360;margin-top:4px;}
+  .g-row{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;}
+  .g-price{font-size:17px;font-weight:800;color:var(--brick-deep);}
+  .g-price small{font-size:11px;color:#8A7360;font-weight:400;}
+  .add{width:36px;height:36px;border-radius:10px;border:2px solid var(--ink);background:var(--mustard);display:flex;align-items:center;justify-content:center;}
+  .add svg{width:16px;height:16px;color:var(--ink);}
+  /* 订阅 */
+  .news{padding:34px 18px 40px;}
+  .news h2{font-size:24px;font-weight:800;}
+  .news h2 em{font-style:normal;background:var(--brick);color:var(--cream);padding:0 8px;border-radius:5px;}
+  .news p{font-family:var(--sans);font-size:13px;color:#6B5546;margin-top:10px;line-height:1.8;}
+  .sub-box{margin-top:16px;background:#FFFBF4;border:3px solid var(--ink);border-radius:14px;padding:16px;box-shadow:7px 7px 0 rgba(31,110,92,.3);display:flex;flex-direction:column;gap:10px;}
+  .sub-top{display:flex;align-items:center;gap:10px;}
+  .sub-top .mail{width:44px;height:44px;border-radius:11px;background:var(--teal);color:var(--cream);display:flex;align-items:center;justify-content:center;flex:none;}
+  .sub-top .mail svg{width:20px;height:20px;}
+  .sub-top span{font-family:var(--sans);font-size:13px;font-weight:700;}
+  .sub-box input{border:2px solid var(--ink);border-radius:10px;padding:12px 14px;font-family:var(--sans);font-size:14px;background:var(--cream);color:var(--ink);width:100%;}
+  .sub-box button{border:2px solid var(--ink);border-radius:10px;background:var(--brick);color:var(--cream);font-family:var(--sans);font-weight:700;font-size:14px;padding:12px;cursor:pointer;}
+  /* 页脚 */
+  footer.site{background:var(--ink);color:var(--cream);padding:30px 18px 36px;}
+  .foot-brand .zh{font-family:var(--kai);font-size:20px;letter-spacing:5px;}
+  .foot-brand .en{font-family:var(--sans);font-size:9px;letter-spacing:2px;color:rgba(255,243,228,.6);margin-top:6px;}
+  .foot-nav{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-family:var(--sans);font-size:13px;}
+  .foot-nav a{color:rgba(255,243,228,.85);text-decoration:none;}
+  .foot-nav a:active{color:var(--mustard);}
+  .foot-copy{margin-top:18px;font-family:var(--sans);font-size:11px;color:rgba(255,243,228,.5);line-height:1.7;}
+  /* 动效 */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <button class="icon-btn" id="menuBtn" aria-label="打开菜单"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 4h18v2H3zm0 7h18v2H3zm0 7h18v2H3z"/></svg></button>
+    <div class="logo">
+      <span class="zh">锦缕社</span>
+      <span class="en">Jinlü Studio · Pattern Workshop</span>
+    </div>
+    <button class="icon-btn" aria-label="购物袋"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.505 2h11a1 1 0 0 1 .8.4l2.7 3.6v15a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1V6l2.7-3.6a1 1 0 0 1 .8-.4m12 4l-1.5-2h-10l-1.5 2zm-9.5 4h-2v2a5 5 0 0 0 10 0v-2h-2v2a3 3 0 0 1-6 0z"/></svg></button>
+  </div>
+</header>
+<div class="drawer-mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="zh">锦缕社</div>
+    <div class="en">JINLÜ STUDIO — EST. 2016</div>
+  </div>
+  <nav>
+    <a href="#archive" data-close>纹样档案（在档 216 幅）</a>
+    <a href="#journal" data-close>织物志 · 田野与工坊</a>
+    <a href="#shop" data-close>选品铺 · 本季 12 款</a>
+    <a href="#news" data-close>社讯订阅</a>
+    <a href="#news" data-close>关于本社</a>
+  </nav>
+  <div class="drawer-foot">独立纹样设计工作室<br>合作工坊 17 家 · 都市地址为虚构示例</div>
+</aside>
+
+<svg class="band" aria-hidden="true"><defs><pattern id="bandTop" width="36" height="16" patternUnits="userSpaceOnUse"><rect width="36" height="16" fill="#E4572E"/><path d="M9 0 L18 8 L9 16 L0 8 Z" fill="#FFF3E4"/><path d="M27 0 L36 8 L27 16 L18 8 Z" fill="#F2B705"/><circle cx="9" cy="8" r="2.2" fill="#B23A1C"/></pattern></defs><rect width="100%" height="16" fill="url(#bandTop)"/></svg>
+
+<section class="hero">
+  <svg class="layer-pattern" id="heroPat" aria-hidden="true"><defs><pattern id="tileBig" width="64" height="64" patternUnits="userSpaceOnUse"><rect width="64" height="64" fill="rgba(242,183,5,.16)"/><path d="M0 32 L32 0 L64 32 L32 64 Z" fill="none" stroke="rgba(228,87,46,.3)" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="rgba(228,87,46,.34)"/><path d="M27 7 q5 -6 10 0" fill="none" stroke="rgba(31,110,92,.34)" stroke-width="1.6"/></pattern></defs><rect width="100%" height="100%" fill="url(#tileBig)"/></svg>
+  <div class="stamp"><span class="b">锦缕</span><span class="s">EST. 2016</span></div>
+  <div class="layer-top">
+    <span class="kicker reveal">独立纹样设计工作室</span>
+    <h1 class="reveal">纹样是<br><span class="hl1">可居住的</span><br><span class="hl2">丰盛</span></h1>
+    <p class="hero-sub reveal">锦缕社以民族纹样、几何密铺与植物藤蔓为母题，为家居织物、器物包装与空间陈设设计循环图案——形形有来处，层层有边界。</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-primary" href="#archive">翻阅纹样档案 <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 13H4v-2h8V4l8 8l-8 8z"/></svg></a>
+      <a class="btn btn-ghost" href="#journal">读织物志</a>
+    </div>
+    <div class="hero-stats reveal">
+      <span class="stat-chip">在档纹样 216 幅</span>
+      <span class="stat-chip">工坊 17 家</span>
+      <span class="stat-chip">本季新品 12 款</span>
+    </div>
+    <div class="film reveal">
+      <figure class="polaroid"><img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=600&q=80" alt="彩色几何瓷砖纹样"><figcaption>彩砖密铺 · №07</figcaption></figure>
+      <figure class="polaroid"><img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=600&q=80" alt="织物纹样细节"><figcaption>织机上的藤蔓样片</figcaption></figure>
+      <figure class="polaroid"><img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&q=80" alt="纹样抱枕陈设"><figcaption>背扇纹抱枕 · 陈设稿</figcaption></figure>
+      <figure class="polaroid"><img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600&q=80" alt="彩色织物铺陈"><figcaption>挑花色卡 · 十月</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg width="100%" height="40" preserveAspectRatio="none"><defs><pattern id="div1" width="48" height="40" patternUnits="userSpaceOnUse"><rect width="48" height="40" fill="#7C3AED"/><path d="M12 6 q12 15 24 0" fill="none" stroke="#FFF3E4" stroke-width="2.4"/><circle cx="12" cy="32" r="3" fill="#E4572E"/><circle cx="36" cy="32" r="3" fill="#E4572E"/><path d="M0 20 h48" stroke="#F2B705" stroke-width="2.4" stroke-dasharray="8 6"/></pattern></defs><rect width="100%" height="40" fill="url(#div1)"/></svg></div>
+
+<section id="archive">
+  <div class="sec-head">
+    <span class="sec-num reveal">壹</span>
+    <div>
+      <h2 class="reveal">本季<em>纹样档案</em></h2>
+      <div class="sub reveal">每幅标注循环尺寸与出处，均可授权织造</div>
+    </div>
+    <a class="sec-more reveal" href="#archive">全部 216 幅</a>
+  </div>
+  <div class="archive">
+    <article class="pattern-card reveal">
+      <div class="swatch"><svg><defs><pattern id="sw1" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#E4572E"/><path d="M15 2 L28 15 L15 28 L2 15 Z" fill="#FFF3E4"/><path d="M15 8 L22 15 L15 22 L8 15 Z" fill="#F2B705"/><circle cx="15" cy="15" r="2" fill="#B23A1C"/></pattern></defs><rect width="100%" height="100%" fill="url(#sw1)"/></svg></div>
+      <div class="pc-body">
+        <div class="pc-name">八角回纹 · 砖红</div>
+        <div class="pc-en">Octagon Lattice</div>
+        <p class="pc-desc">八角星四方连续，取自皖南花窗木刻；双色织造。</p>
+        <div class="pc-meta"><span class="tag t-brick">几何密铺</span><span class="tag t-mustard">循环 36cm</span></div>
+      </div>
+    </article>
+    <article class="pattern-card reveal">
+      <div class="swatch"><svg><defs><pattern id="sw2" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#FFF3E4"/><path d="M0 17 q8.5 -13 17 0 q8.5 13 17 0" fill="none" stroke="#1F6E5C" stroke-width="2.6"/><circle cx="25" cy="10" r="2.6" fill="#7C3AED"/><circle cx="25" cy="24" r="2.6" fill="#F2B705"/><circle cx="8" cy="10" r="2.6" fill="#F2B705"/><circle cx="8" cy="24" r="2.6" fill="#7C3AED"/></pattern></defs><rect width="100%" height="100%" fill="url(#sw2)"/></svg></div>
+      <div class="pc-body">
+        <div class="pc-name">缠枝藤蔓 · 苔青</div>
+        <div class="pc-en">Vine Scroll</div>
+        <p class="pc-desc">波状主藤串起紫花与黄果，手绘起稿，循环 40cm。</p>
+        <div class="pc-meta"><span class="tag t-teal">植物藤蔓</span><span class="tag t-violet">手绘起稿</span></div>
+      </div>
+    </article>
+    <article class="pattern-card reveal">
+      <div class="swatch"><svg><defs><pattern id="sw3" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#F2B705"/><path d="M0 6 h26 M0 20 h26" stroke="#B23A1C" stroke-width="1.8"/><path d="M6 0 v6 M20 6 v6 M6 12 v6 M20 20 v6" stroke="#7C3AED" stroke-width="2.6"/><circle cx="13" cy="13" r="3.2" fill="#E4572E"/></pattern></defs><rect width="100%" height="100%" fill="url(#sw3)"/></svg></div>
+      <div class="pc-body">
+        <div class="pc-name">经纬断线 · 芥末</div>
+        <div class="pc-en">Warp &amp; Weft Break</div>
+        <p class="pc-desc">织机断经小单元平纹，紫线跳色点缀，粗纺适用。</p>
+        <div class="pc-meta"><span class="tag t-mustard">民族纹样</span><span class="tag t-brick">粗纺适用</span></div>
+      </div>
+    </article>
+    <article class="pattern-card reveal">
+      <div class="swatch"><svg><defs><pattern id="sw4" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#FFF3E4"/><path d="M18 5 L25 18 L18 31 L11 18 Z" fill="#7C3AED"/><path d="M18 10 L21.5 18 L18 26 L14.5 18 Z" fill="#FFF3E4"/><rect x="0" y="0" width="9" height="9" fill="#E4572E"/><rect x="27" y="27" width="9" height="9" fill="#E4572E"/><rect x="27" y="0" width="9" height="9" fill="#1F6E5C"/><rect x="0" y="27" width="9" height="9" fill="#1F6E5C"/></pattern></defs><rect width="100%" height="100%" fill="url(#sw4)"/></svg></div>
+      <div class="pc-body">
+        <div class="pc-name">菱格嵌玉 · 罗兰</div>
+        <div class="pc-en">Diamond Inlay</div>
+        <p class="pc-desc">紫菱格嵌四角色块，取自西南织锦背扇，床品适用。</p>
+        <div class="pc-meta"><span class="tag t-violet">织锦考据</span><span class="tag t-teal">循环 44cm</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg width="100%" height="40" preserveAspectRatio="none"><defs><pattern id="div2" width="44" height="40" patternUnits="userSpaceOnUse"><rect width="44" height="40" fill="#1F6E5C"/><path d="M22 6 L28 18 L22 30 L16 18 Z" fill="#FFF3E4"/><path d="M22 12 L25 18 L22 24 L19 18 Z" fill="#F2B705"/><path d="M0 36 q11 -8 22 0 q11 8 22 0" fill="none" stroke="#E4572E" stroke-width="2.2"/></pattern></defs><rect width="100%" height="40" fill="url(#div2)"/></svg></div>
+
+<section id="journal" class="journal-wrap">
+  <div class="sec-head">
+    <span class="sec-num reveal">贰</span>
+    <div>
+      <h2 class="reveal">织物志 · <em>田野与工坊</em></h2>
+      <div class="sub reveal">每逢朔望更新，共 48 篇</div>
+    </div>
+    <a class="sec-more reveal" href="#journal">全部 48 篇</a>
+  </div>
+  <div class="journal">
+    <article class="post reveal">
+      <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80" alt="工坊木织机与织物">
+      <div class="post-body">
+        <div class="post-kicker"><span class="cat">田野笔记</span><time>十一月朔 · 第 48 期</time></div>
+        <h3>一台木织机上的四代配色：从靛青到砖红</h3>
+        <p>皖南织娘坚持砖红必须"三染两晒"，机器染的红色"压不住米白"。本期记录六种经线配色与三染工序，附 11 幅花窗拓片。</p>
+        <div class="post-foot"><span>文 / 织造组 · 阿满</span><span class="read">12 分钟 <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 13H4v-2h8V4l8 8l-8 8z"/></svg></span></div>
+      </div>
+    </article>
+    <article class="post reveal">
+      <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=800&q=80" alt="织物纹样细节">
+      <div class="post-body">
+        <div class="post-kicker"><span class="cat">纹样考据</span><time>十月望 · 第 47 期</time></div>
+        <h3>缠枝藤蔓为何总是八朵一循环？</h3>
+        <p>比对七处祠堂雕花与三份挑花样片：八朵对应一段织机绒版。</p>
+        <div class="post-foot"><span>文 / 考据组 · 小满</span><span class="read">8 分钟 <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 13H4v-2h8V4l8 8l-8 8z"/></svg></span></div>
+      </div>
+    </article>
+    <article class="post reveal">
+      <img src="https://images.unsplash.com/photo-1615800098779-1be32e60cca3?w=800&q=80" alt="图案手绘草图">
+      <div class="post-body">
+        <div class="post-kicker"><span class="cat">工坊访问</span><time>十月朔 · 第 46 期</time></div>
+        <h3>把罗兰紫织进背扇的人</h3>
+        <p>传承人杨阿婆管紫色叫"乌梅沁"，只肯在背扇中心用一次——"四周热闹，心口要稳"。这正是锦缕社配色分档的来处。</p>
+        <div class="post-foot"><span>文 / 甄选组 · 阿禾</span><span class="read">10 分钟 <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 13H4v-2h8V4l8 8l-8 8z"/></svg></span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg width="100%" height="40" preserveAspectRatio="none"><defs><pattern id="div3" width="42" height="40" patternUnits="userSpaceOnUse"><rect width="42" height="40" fill="#E4572E"/><path d="M11 4 a9 9 0 0 1 0 18 a9 9 0 0 0 0 18" fill="none" stroke="#FFF3E4" stroke-width="2.4"/><path d="M31 4 a9 9 0 0 0 0 18 a9 9 0 0 1 0 18" fill="none" stroke="#F2B705" stroke-width="2.4"/><rect x="17" y="16" width="6" height="6" fill="#7C3AED" transform="rotate(45 20 19)"/></pattern></defs><rect width="100%" height="40" fill="url(#div3)"/></svg></div>
+
+<section id="shop">
+  <div class="sec-head">
+    <span class="sec-num reveal">叁</span>
+    <div>
+      <h2 class="reveal">选品<em>铺</em></h2>
+      <div class="sub reveal">合作工坊手工织造，随附纹样出处卡</div>
+    </div>
+    <a class="sec-more reveal" href="#shop">本季 12 款</a>
+  </div>
+  <div class="shop">
+    <article class="goods reveal">
+      <div class="ph">
+        <img src="https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?w=600&q=80" alt="八角回纹靠垫">
+        <span class="badge">新品</span>
+        <button class="fav" aria-label="收藏"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2"/></svg></button>
+      </div>
+      <div class="g-body">
+        <div class="g-name">八角回纹靠垫 · 砖红</div>
+        <div class="g-craft">棉麻平纹 45×45cm · 皖南工坊</div>
+        <div class="g-row"><span class="g-price">¥168 <small>/ 只</small></span><button class="add" aria-label="加入购物袋"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.505 2h11a1 1 0 0 1 .8.4l2.7 3.6v15a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1V6l2.7-3.6a1 1 0 0 1 .8-.4m12 4l-1.5-2h-10l-1.5 2zm-9.5 4h-2v2a5 5 0 0 0 10 0v-2h-2v2a3 3 0 0 1-6 0z"/></svg></button></div>
+      </div>
+    </article>
+    <article class="goods reveal">
+      <div class="ph">
+        <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600&q=80" alt="断线纹盖毯">
+        <span class="badge">余 8 件</span>
+        <button class="fav" aria-label="收藏"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2"/></svg></button>
+      </div>
+      <div class="g-body">
+        <div class="g-name">经纬断线盖毯 · 芥末</div>
+        <div class="g-craft">粗纺羊毛 130×180cm · 陇东工坊</div>
+        <div class="g-row"><span class="g-price">¥598 <small>/ 条</small></span><button class="add" aria-label="加入购物袋"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.505 2h11a1 1 0 0 1 .8.4l2.7 3.6v15a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1V6l2.7-3.6a1 1 0 0 1 .8-.4m12 4l-1.5-2h-10l-1.5 2zm-9.5 4h-2v2a5 5 0 0 0 10 0v-2h-2v2a3 3 0 0 1-6 0z"/></svg></button></div>
+      </div>
+    </article>
+    <article class="goods reveal">
+      <div class="ph">
+        <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&q=80" alt="菱格嵌玉床品">
+        <span class="badge">成套</span>
+        <button class="fav" aria-label="收藏"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2"/></svg></button>
+      </div>
+      <div class="g-body">
+        <div class="g-name">菱格嵌玉四件套 · 罗兰</div>
+        <div class="g-craft">高支棉印花 1.5m/1.8m · 云贵工坊</div>
+        <div class="g-row"><span class="g-price">¥466 <small>/ 套</small></span><button class="add" aria-label="加入购物袋"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.505 2h11a1 1 0 0 1 .8.4l2.7 3.6v15a1 1 0 0 1-1 1h-16a1 1 0 0 1-1-1V6l2.7-3.6a1 1 0 0 1 .8-.4m12 4l-1.5-2h-10l-1.5 2zm-9.5 4h-2v2a5 5 0 0 0 10 0v-2h-2v2a3 3 0 0 1-6 0z"/></svg></button></div>
+      </div>
+    </article>
+  </div>
+
+  <div id="news" class="news">
+    <h2 class="reveal">朔望两封，<em>社讯</em>寄到家</h2>
+    <p class="reveal">每逢农历朔、望各寄一封：新纹样上线、织物志更新、工坊补货。已有 3,247 位读者订阅。</p>
+    <div class="sub-box reveal">
+      <div class="sub-top">
+        <span class="mail"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m9.06 8.683L5.648 6.238L4.353 7.762l7.72 6.555l7.581-6.56l-1.308-1.513z"/></svg></span>
+        <span>订阅锦缕社讯</span>
+      </div>
+      <input type="text" placeholder="填写邮箱，例如 jincu@example.com" aria-label="邮箱地址">
+      <button type="button">订阅社讯</button>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="foot-brand">
+    <div class="zh">锦 缕 社</div>
+    <div class="en">JINLÜ STUDIO — PATTERN WORKSHOP SINCE 2016</div>
+  </div>
+  <nav class="foot-nav">
+    <a href="#archive" data-close>纹样档案</a>
+    <a href="#journal">织物志</a>
+    <a href="#shop">选品铺</a>
+    <a href="#news">社讯</a>
+  </nav>
+  <div class="foot-copy">本页为设计风格演示 · 品牌与数据均为虚构<br>织机常转，纹样常新。</div>
+</footer>
+
+<svg class="band" aria-hidden="true"><defs><pattern id="bandBot" width="36" height="16" patternUnits="userSpaceOnUse"><rect width="36" height="16" fill="#7C3AED"/><path d="M9 0 L18 8 L9 16 L0 8 Z" fill="#F2B705"/><path d="M27 0 L36 8 L27 16 L18 8 Z" fill="#FFF3E4"/><circle cx="9" cy="8" r="2.2" fill="#FFF3E4"/></pattern></defs><rect width="100%" height="16" fill="url(#bandBot)"/></svg>
+
+<script>
+(function(){
+  // 抽屉导航
+  var body=document.body;
+  document.getElementById('menuBtn').addEventListener('click',function(){body.classList.add('drawer-open');});
+  document.getElementById('mask').addEventListener('click',function(){body.classList.remove('drawer-open');});
+  document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',function(){body.classList.remove('drawer-open');});});
+  // 纹样层缓慢视差
+  var pat=document.getElementById('heroPat');
+  var target=0,cur=0,raf=null;
+  function tick(){
+    cur+=(target-cur)*.06;
+    pat.style.transform='translate3d(0,'+cur.toFixed(2)+'px,0)';
+    if(Math.abs(target-cur)>.1){raf=requestAnimationFrame(tick);}else{raf=null;}
+  }
+  window.addEventListener('scroll',function(){
+    if(pat.getBoundingClientRect().bottom>0){target=window.scrollY*.12;if(!raf)raf=requestAnimationFrame(tick);}
+  },{passive:true});
+  // 图案元素逐个入场
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var el=e.target,idx=+el.dataset.rv||0;
+        setTimeout(function(){el.classList.add('in');},idx*80);
+        io.unobserve(el);
+      }
+    });
+  },{threshold:.12});
+  var seq=0;
+  document.querySelectorAll('.reveal').forEach(function(el){
+    var sec=el.closest('section');
+    if(sec&&!sec.dataset.g){sec.dataset.g='1';seq=0;}
+    el.dataset.rv=seq++;io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
