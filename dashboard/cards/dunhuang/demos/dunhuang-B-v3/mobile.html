@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沙泉集 · 壁画数字馆（移动版）</title>
+<style>
+  :root{
+    --sand:#E8D5B0;
+    --sand-deep:#DBC298;
+    --qing:#2E7D8A;
+    --qing-fade:#5A9AA3;
+    --hong:#C8553D;
+    --hong-fade:#D08A76;
+    --zhe:#7A5C3A;
+    --zhe-deep:#5C452B;
+    --ink:#4A3A26;
+    --paper:#F2E7CE;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    background:var(--sand);
+    color:var(--ink);
+    font-family:"Songti SC","SimSun","Noto Serif SC",serif;
+    line-height:1.7;
+    overflow-x:hidden;
+    padding-bottom:76px; /* 给底部 Tab 留位 */
+    position:relative;
+  }
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix type='matrix' values='0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0.14 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+  }
+  .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 20px;position:relative;}
+
+  /* ===== 顶栏（精简移动顶栏） ===== */
+  header{position:relative;z-index:5;}
+  .ribbon-nav{position:absolute;top:0;left:0;width:100%;height:70px;pointer-events:none;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 0 16px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-board{
+    display:inline-block;background:var(--zhe);color:var(--paper);
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+    font-size:17px;letter-spacing:4px;padding:6px 12px 6px 16px;
+    border:1px solid var(--zhe-deep);
+    box-shadow:2px 3px 0 rgba(122,92,58,.35);
+  }
+  .brand small{font-size:10px;letter-spacing:2px;color:var(--zhe);display:block;}
+  .menu-btn{
+    background:none;border:1px solid rgba(122,92,58,.5);cursor:pointer;
+    width:40px;height:40px;border-radius:14px 14px 14px 4px;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ===== 抽屉导航 ===== */
+  .drawer{
+    position:fixed;top:0;right:-260px;width:240px;height:100%;z-index:100;
+    background:var(--paper);border-left:1px solid rgba(122,92,58,.5);
+    box-shadow:-8px 0 24px rgba(122,92,58,.3);
+    transition:right .35s ease;padding:60px 28px;
+  }
+  .drawer.open{right:0;}
+  .drawer a{
+    display:block;font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+    font-size:17px;letter-spacing:3px;color:var(--zhe-deep);
+    text-decoration:none;padding:14px 0;border-bottom:1px dashed rgba(122,92,58,.35);
+  }
+  .drawer-mask{
+    position:fixed;inset:0;background:rgba(74,58,38,.4);z-index:99;
+    opacity:0;pointer-events:none;transition:opacity .35s ease;
+  }
+  .drawer-mask.show{opacity:1;pointer-events:auto;}
+  .drawer-close{
+    position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;padding:6px;
+  }
+
+  /* ===== 头图 ===== */
+  .hero{position:relative;padding:20px 0 44px;}
+  .hero-frame{
+    position:relative;border-radius:22px 70px 22px 70px;
+    background:var(--paper);
+    border:1px solid rgba(122,92,58,.45);
+    box-shadow:0 8px 22px rgba(122,92,58,.28), inset 0 0 0 6px rgba(232,213,176,.6);
+    padding:34px 24px 38px;overflow:hidden;
+  }
+  .caisson{
+    position:absolute;top:-110px;right:-110px;width:300px;height:300px;
+    border-radius:50%;opacity:.5;pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;}
+  .tag-board{
+    display:inline-block;background:var(--hong);color:#F5EFE0;
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+    font-size:12px;letter-spacing:3px;padding:3px 12px;margin-bottom:14px;
+    border-radius:4px 12px 4px 12px;
+  }
+  h1{
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+    font-size:32px;font-weight:400;letter-spacing:3px;line-height:1.35;color:var(--zhe-deep);
+  }
+  .hero-sub{margin-top:12px;font-size:14px;color:var(--zhe);}
+  .hero-meta{display:flex;gap:22px;margin-top:20px;font-size:12px;color:var(--zhe);}
+  .hero-meta b{display:block;font-size:22px;color:var(--qing);font-weight:400;font-family:Georgia,serif;}
+  .hero-actions{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--qing);color:#F5EFE0;border:none;cursor:pointer;
+    font-family:inherit;font-size:14px;letter-spacing:2px;
+    padding:10px 22px;border-radius:20px 20px 20px 4px;
+    box-shadow:0 4px 10px rgba(122,92,58,.35);
+    transition:background .3s ease,filter .3s ease;
+  }
+  .btn-primary:hover{background:#276a76;}
+  .btn-ghost{
+    background:none;border:1px solid var(--zhe);color:var(--zhe-deep);cursor:pointer;
+    font-family:inherit;font-size:14px;letter-spacing:2px;padding:10px 22px;
+    border-radius:20px 4px 20px 20px;transition:background .3s ease;
+  }
+  .btn-ghost:hover{background:rgba(122,92,58,.12);}
+  .ribbon-hero{position:absolute;left:-60px;bottom:-50px;width:420px;height:260px;pointer-events:none;opacity:.85;}
+
+  /* ===== 区块标题 ===== */
+  section{padding:44px 0 6px;position:relative;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;}
+  .sec-head h2{
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+    font-size:22px;font-weight:400;letter-spacing:2px;color:var(--zhe-deep);
+    padding:3px 14px;border:1px solid rgba(122,92,58,.5);
+    border-radius:4px 14px 4px 14px;background:rgba(242,231,206,.7);
+  }
+  .sec-head span{font-size:11.5px;color:var(--zhe);letter-spacing:1px;}
+  .sec-head .line{flex:1;height:1px;background:linear-gradient(to right,rgba(122,92,58,.5),transparent);}
+
+  /* ===== 馆藏精选：单列卡 ===== */
+  .mural-card{
+    background:var(--paper);border:1px solid rgba(122,92,58,.4);
+    border-radius:16px 16px 16px 5px;overflow:hidden;
+    box-shadow:0 8px 20px rgba(122,92,58,.22);
+    margin-bottom:22px;
+    transition:box-shadow .3s ease;
+  }
+  .mural-card figure{position:relative;height:180px;overflow:hidden;margin:0;}
+  .mural-card img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    filter:sepia(.45) saturate(.75) contrast(.92) brightness(.96);
+  }
+  .mural-card figure::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(160deg,rgba(232,213,176,.35),rgba(122,92,58,.25));
+    mix-blend-mode:multiply;
+  }
+  .cave-tag{
+    position:absolute;top:12px;left:12px;z-index:2;
+    background:rgba(122,92,58,.88);color:var(--paper);
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+    font-size:12px;letter-spacing:2px;padding:2px 10px;border-radius:3px 10px 3px 10px;
+  }
+  .mural-body{padding:16px 18px 20px;}
+  .mural-body h3{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:17px;font-weight:400;letter-spacing:2px;color:var(--zhe-deep);}
+  .mural-body p{font-size:13px;color:var(--zhe);margin-top:6px;}
+  .mural-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;}
+  .dynasty{color:var(--hong);letter-spacing:1px;}
+  .rate{display:flex;align-items:center;gap:5px;color:var(--qing);}
+  .dot-band{display:flex;gap:7px;margin-top:12px;}
+  .dot{width:9px;height:9px;border-radius:50%;}
+  .d1{background:var(--qing);} .d2{background:var(--hong);} .d3{background:var(--zhe);} .d4{background:var(--qing-fade);} .d5{background:var(--hong-fade);}
+
+  /* ===== 藻井图鉴 ===== */
+  .jing-panel{
+    background:var(--paper);border:1px solid rgba(122,92,58,.4);
+    border-radius:20px;padding:28px 20px;position:relative;
+    box-shadow:0 8px 22px rgba(122,92,58,.24), inset 0 0 0 5px rgba(232,213,176,.55);
+  }
+  .corner-flower{position:absolute;width:54px;height:54px;opacity:.75;pointer-events:none;}
+  .cf-tl{top:6px;left:6px;} .cf-br{bottom:6px;right:6px;transform:rotate(180deg);}
+  .jing-figure{text-align:center;margin-bottom:18px;}
+  .jing-figure .caisson-inner{width:210px;height:210px;margin:0 auto;display:block;}
+  .jing-figure figcaption{font-size:12px;color:var(--zhe);margin-top:10px;letter-spacing:1.5px;}
+  .jing-list{display:flex;flex-direction:column;gap:16px;}
+  .jing-item{display:flex;gap:13px;align-items:flex-start;}
+  .jing-item .icon{
+    flex:none;width:42px;height:42px;border-radius:13px 13px 13px 4px;
+    background:rgba(46,125,138,.14);border:1px solid rgba(46,125,138,.35);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .jing-item h4{font-size:14.5px;letter-spacing:1.5px;color:var(--zhe-deep);font-weight:400;font-family:"Kaiti SC","STKaiti","KaiTi",serif;}
+  .jing-item p{font-size:12.5px;color:var(--zhe);margin-top:3px;}
+
+  /* ===== 预约 ===== */
+  .book-panel{
+    background:var(--paper);border:1px solid rgba(122,92,58,.4);
+    border-radius:20px 70px 20px 20px;overflow:hidden;
+    box-shadow:0 8px 22px rgba(122,92,58,.24);
+  }
+  .book-top{background:var(--zhe);color:var(--paper);padding:26px 22px;position:relative;overflow:hidden;}
+  .book-top h3{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:20px;font-weight:400;letter-spacing:2.5px;}
+  .book-top p{font-size:12.5px;margin-top:10px;color:rgba(242,231,206,.85);}
+  .book-top .ribbon{position:absolute;bottom:-24px;right:-40px;width:200px;height:130px;opacity:.5;}
+  .book-form{padding:24px 20px 28px;display:flex;flex-direction:column;gap:15px;}
+  .field{display:flex;flex-direction:column;gap:5px;}
+  .field label{font-size:12px;letter-spacing:1.5px;color:var(--zhe);}
+  .field input,.field select{
+    background:rgba(232,213,176,.4);border:1px solid rgba(122,92,58,.45);
+    border-radius:12px 12px 12px 4px;padding:10px 13px;font-family:inherit;
+    font-size:14px;color:var(--ink);outline:none;width:100%;
+    transition:border-color .3s ease,box-shadow .3s ease;
+  }
+  .field input:focus,.field select:focus{border-color:var(--qing);box-shadow:0 0 0 3px rgba(46,125,138,.15);}
+  .form-note{font-size:11px;color:var(--zhe);}
+  .btn-primary.full{width:100%;padding:12px;border-radius:18px 18px 18px 5px;font-size:15px;}
+
+  /* ===== 底部 Tab（移动原生 IA） ===== */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:90;
+    background:var(--paper);border-top:1px solid rgba(122,92,58,.5);
+    box-shadow:0 -4px 14px rgba(122,92,58,.2);
+    display:flex;justify-content:space-around;align-items:stretch;
+    padding:8px 0 10px;
+  }
+  .tab{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+    text-decoration:none;font-size:10.5px;letter-spacing:1px;color:var(--zhe);
+    transition:color .3s ease;
+  }
+  .tab.active{color:var(--qing);}
+  .tab svg{display:block;}
+
+  footer{margin-top:56px;background:var(--sand-deep);border-top:1px solid rgba(122,92,58,.45);}
+  .foot-inner{padding:30px 20px 26px;}
+  .foot-inner h5{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:16px;letter-spacing:3px;color:var(--zhe-deep);font-weight:400;}
+  .foot-inner p{font-size:12px;color:var(--zhe);margin-top:8px;line-height:2;}
+  .foot-links{display:flex;gap:44px;margin-top:16px;}
+  .foot-links a{font-size:12px;color:var(--zhe);text-decoration:none;}
+  .sand-strip{height:12px;background:repeating-linear-gradient(90deg,var(--zhe) 0 28px,var(--hong) 28px 56px,var(--qing) 56px 84px,var(--sand-deep) 84px 112px);opacity:.75;}
+  .fading{background:linear-gradient(90deg,rgba(200,85,61,.55),rgba(46,125,138,.5),rgba(122,92,58,.55));height:3px;border-radius:3px;}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<svg class="ribbon-nav" viewBox="0 0 390 70" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-10,50 C120,16 260,58 400,20" fill="none" stroke="#5A9AA3" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+  <path d="M-10,60 C140,30 280,66 400,36" fill="none" stroke="#D08A76" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <path d="M-10,68 C160,44 300,74 400,50" fill="none" stroke="#7A5C3A" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+</svg>
+
+<header class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-board">沙泉集</span>
+      <small>壁画数字馆 · 矿彩千载</small>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A5C3A" stroke-width="2" stroke-linecap="round"><path d="M4 7 C10 6.2 16 7.8 20 7"/><path d="M4 12 C10 11.2 16 12.8 20 12"/><path d="M4 17 C10 16.2 16 17.8 20 17"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- 抽屉导航 -->
+<div class="drawer-mask" id="mask"></div>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" id="closeBtn" aria-label="关闭菜单">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7A5C3A" stroke-width="2" stroke-linecap="round"><path d="M6 6 C11 10.5 14 14 18 18"/><path d="M18 6 C14 10.5 11 14 6 18"/></svg>
+  </button>
+  <a href="#gallery" data-close>馆藏精选</a>
+  <a href="#caisson-lab" data-close>藻井图鉴</a>
+  <a href="#book" data-close>观展预约</a>
+  <a href="#" data-close>矿彩志</a>
+</div>
+
+<section class="hero wrap">
+  <div class="hero-frame">
+    <svg class="caisson" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke-width="2">
+        <circle cx="100" cy="100" r="92" stroke="#7A5C3A"/>
+        <circle cx="100" cy="100" r="74" stroke="#2E7D8A"/>
+        <circle cx="100" cy="100" r="56" stroke="#C8553D"/>
+        <circle cx="100" cy="100" r="38" stroke="#7A5C3A"/>
+        <circle cx="100" cy="100" r="20" stroke="#2E7D8A"/>
+        <g stroke="#5A9AA3" opacity=".8">
+          <path d="M100,8 L100,192 M8,100 L192,100 M35,35 L165,165 M165,35 L35,165"/>
+        </g>
+        <g fill="#C8553D" stroke="none">
+          <circle cx="100" cy="30" r="3.5"/><circle cx="100" cy="170" r="3.5"/>
+          <circle cx="30" cy="100" r="3.5"/><circle cx="170" cy="100" r="3.5"/>
+        </g>
+      </g>
+    </svg>
+    <div class="hero-inner">
+      <span class="tag-board">丙午年 · 秋季特展</span>
+      <h1>矿彩未褪<br>风沙里的一千年</h1>
+      <p class="hero-sub">数字采集复原 4–14 世纪石窟壁画的矿物颜料层，本季开放三座数字洞窟。</p>
+      <div class="hero-meta">
+        <div><b>47</b>复原洞窟</div>
+        <div><b>3,182</b>摹本</div>
+        <div><b>12</b>颜料档案</div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-primary">步入数字洞窟</button>
+        <button class="btn-ghost">浏览馆藏</button>
+      </div>
+    </div>
+    <svg class="ribbon-hero" viewBox="0 0 420 260" aria-hidden="true">
+      <path d="M10,250 C130,232 190,140 310,90 C360,68 395,40 412,10" fill="none" stroke="#2E7D8A" stroke-width="18" stroke-linecap="round" opacity=".7"/>
+      <path d="M2,234 C122,216 182,124 300,74 C354,52 392,26 414,-4" fill="none" stroke="#C8553D" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+      <path d="M26,258 C146,244 206,158 322,110 C368,90 400,60 416,30" fill="none" stroke="#7A5C3A" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+      <g fill="#C8553D" opacity=".7">
+        <circle cx="90" cy="212" r="4.5"/><circle cx="190" cy="148" r="3.5"/><circle cx="320" cy="84" r="5"/>
+      </g>
+      <g fill="#2E7D8A" opacity=".7">
+        <circle cx="140" cy="188" r="3.5"/><circle cx="255" cy="112" r="4"/><circle cx="380" cy="46" r="3"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="gallery" class="wrap">
+  <div class="sec-head">
+    <h2>馆藏精选</h2><span>依朝代编目</span><div class="line"></div>
+  </div>
+  <article class="mural-card">
+    <figure>
+      <span class="cave-tag">第 172 窟</span>
+      <img src="https://picsum.photos/seed/shaquanji-172/640/420" alt="盛唐观无量寿经变摹本">
+    </figure>
+    <div class="mural-body">
+      <h3>观无量寿经变 · 水月</h3>
+      <p>石青打底的净土变相，衣纹以土红晕染，飘带逆弧而上，是馆内矿彩保存最完整的一幅。</p>
+      <div class="mural-foot">
+        <span class="dynasty">盛唐 · 8 世纪</span>
+        <span class="rate">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2E7D8A" stroke-width="2" stroke-linecap="round"><path d="M12 3 L14.5 9 L21 9.5 L16 14 L17.5 20.5 L12 17 L6.5 20.5 L8 14 L3 9.5 L9.5 9 Z"/></svg>
+          9.6
+        </span>
+      </div>
+      <div class="dot-band"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot d4"></i><i class="dot d5"></i></div>
+    </div>
+  </article>
+  <article class="mural-card">
+    <figure>
+      <span class="cave-tag">第 257 窟</span>
+      <img src="https://picsum.photos/seed/shaquanji-257/640/420" alt="北魏九色鹿本生摹本">
+    </figure>
+    <div class="mural-body">
+      <h3>九色鹿本生 · 江畔</h3>
+      <p>北魏长卷式叙事，赭石勾线、石绿铺地，鹿身白彩经分层后可见三层厚涂笔触。</p>
+      <div class="mural-foot">
+        <span class="dynasty">北魏 · 5 世纪</span>
+        <span class="rate">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2E7D8A" stroke-width="2" stroke-linecap="round"><path d="M12 3 L14.5 9 L21 9.5 L16 14 L17.5 20.5 L12 17 L6.5 20.5 L8 14 L3 9.5 L9.5 9 Z"/></svg>
+          9.2
+        </span>
+      </div>
+      <div class="dot-band"><i class="dot d3"></i><i class="dot d1"></i><i class="dot d2"></i><i class="dot d5"></i><i class="dot d4"></i></div>
+    </div>
+  </article>
+  <article class="mural-card">
+    <figure>
+      <span class="cave-tag">第 98 窟</span>
+      <img src="https://picsum.photos/seed/shaquanji-098/640/420" alt="五代于阗供养人摹本">
+    </figure>
+    <div class="mural-body">
+      <h3>于阗供养人 · 列像</h3>
+      <p>五代供养人行列，衣冠纹样以褪色土黄承底，题记框沿袭题榜方框旧制，共录 41 人名。</p>
+      <div class="mural-foot">
+        <span class="dynasty">五代 · 10 世纪</span>
+        <span class="rate">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2E7D8A" stroke-width="2" stroke-linecap="round"><path d="M12 3 L14.5 9 L21 9.5 L16 14 L17.5 20.5 L12 17 L6.5 20.5 L8 14 L3 9.5 L9.5 9 Z"/></svg>
+          8.8
+        </span>
+      </div>
+      <div class="dot-band"><i class="dot d4"></i><i class="dot d3"></i><i class="dot d1"></i><i class="dot d2"></i><i class="dot d5"></i></div>
+    </div>
+  </article>
+</section>
+
+<section id="caisson-lab" class="wrap">
+  <div class="sec-head">
+    <h2>藻井图鉴</h2><span>穹顶纹样谱系</span><div class="line"></div>
+  </div>
+  <div class="jing-panel">
+    <svg class="corner-flower cf-tl" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M4,76 C4,36 36,4 76,4" fill="none" stroke="#2E7D8A" stroke-width="3" opacity=".8"/>
+      <path d="M4,60 C10,30 30,10 60,4" fill="none" stroke="#C8553D" stroke-width="2" opacity=".7"/>
+      <circle cx="14" cy="66" r="4" fill="#7A5C3A"/>
+      <path d="M30,50 Q38,42 46,50 Q38,58 30,50" fill="none" stroke="#C8553D" stroke-width="2"/>
+    </svg>
+    <svg class="corner-flower cf-br" viewBox="0 0 80 80" aria-hidden="true">
+      <path d="M4,76 C4,36 36,4 76,4" fill="none" stroke="#2E7D8A" stroke-width="3" opacity=".8"/>
+      <path d="M4,60 C10,30 30,10 60,4" fill="none" stroke="#C8553D" stroke-width="2" opacity=".7"/>
+      <circle cx="14" cy="66" r="4" fill="#7A5C3A"/>
+      <path d="M30,50 Q38,42 46,50 Q38,58 30,50" fill="none" stroke="#C8553D" stroke-width="2"/>
+    </svg>
+    <figure class="jing-figure">
+      <svg class="caisson-inner" viewBox="0 0 300 300" aria-hidden="true">
+        <rect x="10" y="10" width="280" height="280" rx="26" fill="none" stroke="#7A5C3A" stroke-width="2"/>
+        <g fill="none" stroke-width="2">
+          <circle cx="150" cy="150" r="118" stroke="#7A5C3A"/>
+          <circle cx="150" cy="150" r="96" stroke="#2E7D8A"/>
+          <circle cx="150" cy="150" r="72" stroke="#C8553D"/>
+          <circle cx="150" cy="150" r="48" stroke="#5A9AA3"/>
+          <circle cx="150" cy="150" r="26" stroke="#D08A76"/>
+        </g>
+        <g stroke="#2E7D8A" stroke-width="1.5" opacity=".8" fill="none">
+          <path d="M150,32 L150,268 M32,150 L268,150 M61,61 L239,239 M239,61 L61,239"/>
+        </g>
+        <g fill="#C8553D">
+          <circle cx="150" cy="54" r="4"/><circle cx="150" cy="246" r="4"/>
+          <circle cx="54" cy="150" r="4"/><circle cx="246" cy="150" r="4"/>
+        </g>
+        <g fill="#7A5C3A">
+          <circle cx="88" cy="88" r="3"/><circle cx="212" cy="88" r="3"/>
+          <circle cx="88" cy="212" r="3"/><circle cx="212" cy="212" r="3"/>
+        </g>
+        <circle cx="150" cy="150" r="10" fill="#2E7D8A"/>
+      </svg>
+      <figcaption>莲瓣放射藻井 · 据第 420 窟测绘重绘</figcaption>
+    </figure>
+    <div class="jing-list">
+      <div class="jing-item">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D8A" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4 L12 20 M4 12 L20 12 M6.3 6.3 L17.7 17.7 M17.7 6.3 L6.3 17.7"/></svg>
+        </span>
+        <div>
+          <h4>方井套叠</h4>
+          <p>层级方井逐层内收，石青连珠与土红三角交错，录 23 例。</p>
+        </div>
+      </div>
+      <div class="jing-item">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8553D" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 C15 7 15 10 12 12 C9 10 9 7 12 3"/><path d="M12 12 C15 14 18 14 20.5 12 C18 16 15 17 12 16 C9 17 6 16 3.5 12 C6 14 9 14 12 12"/><path d="M12 16 L12 21"/></svg>
+        </span>
+        <div>
+          <h4>莲花团穹</h4>
+          <p>中心莲蓬放射八瓣，瓣间填褪色石绿，早期穹顶典型母题，录 17 例。</p>
+        </div>
+      </div>
+      <div class="jing-item">
+        <span class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A5C3A" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 L14 9 L20 9 L15.5 12.8 L17.5 19 L12 15.2 L6.5 19 L8.5 12.8 L4 9 L10 9 Z"/></svg>
+        </span>
+        <div>
+          <h4>五星平棋</h4>
+          <p>平棋格内缀五色星纹，赭石压角，隋代过渡期断代标志，录 9 例。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="wrap">
+  <div class="sec-head">
+    <h2>观展预约</h2><span>每场限 60 人</span><div class="line"></div>
+  </div>
+  <div class="book-panel">
+    <div class="book-top">
+      <h3>入窟须知</h3>
+      <p>丙午季开放「北魏长卷」「盛唐经变」「隋代平棋」三条线路，每场配一名矿彩讲解员，全程约 70 分钟。</p>
+      <svg class="ribbon" viewBox="0 0 200 130" aria-hidden="true">
+        <path d="M6,124 C70,108 116,64 194,10" fill="none" stroke="#E8D5B0" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+        <path d="M2,110 C66,94 112,50 190,4" fill="none" stroke="#D08A76" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+      </svg>
+    </div>
+    <form class="book-form" onsubmit="return false;">
+      <div class="field">
+        <label>观展人姓名</label>
+        <input type="text" placeholder="请填写真实姓名">
+      </div>
+      <div class="field">
+        <label>联系电话</label>
+        <input type="tel" placeholder="用于接收入馆码">
+      </div>
+      <div class="field">
+        <label>参观日期</label>
+        <select>
+          <option>11 月 9 日（周六）</option>
+          <option>11 月 10 日（周日）</option>
+          <option>11 月 14 日（周四）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>朝代线路</label>
+        <select>
+          <option>北魏长卷 · 第 257 窟</option>
+          <option>盛唐经变 · 第 172 窟</option>
+          <option>隋代平棋 · 第 420 窟</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>场次</label>
+        <select>
+          <option>上午 10:00 场（余 23 席）</option>
+          <option>下午 14:00 场（余 41 席）</option>
+          <option>下午 16:00 场（余 8 席）</option>
+        </select>
+      </div>
+      <button class="btn-primary full">提交预约</button>
+      <span class="form-note">本馆为虚构演示品牌，页面数据仅作风格示例。</span>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="fading"></div>
+  <div class="foot-inner">
+    <h5>沙泉集 · 壁画数字馆</h5>
+    <p>矿彩千载，风沙未歇。丙午季特展至腊月廿八止。</p>
+    <div class="foot-links">
+      <a href="#">馆藏编目</a><a href="#">矿彩志</a><a href="#">临摹授权</a>
+    </div>
+  </div>
+  <div class="sand-strip"></div>
+</footer>
+
+<!-- 底部 Tab -->
+<nav class="tabbar">
+  <a class="tab active" href="#">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E7D8A" stroke-width="1.8" stroke-linecap="round"><path d="M4 11 C4 10 8 4 12 4 C16 4 20 10 20 11 L20 20 L14 20 L14 15 L10 15 L10 20 L4 20 Z"/></svg>
+    首页
+  </a>
+  <a class="tab" href="#gallery">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A5C3A" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="4"/><circle cx="9.5" cy="10" r="1.8"/><path d="M4 17 C8 13.5 12 15 15 12.5 C17 14.5 19 16 20 17"/></svg>
+    馆藏
+  </a>
+  <a class="tab" href="#caisson-lab">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A5C3A" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6"/></svg>
+    藻井
+  </a>
+  <a class="tab" href="#book">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A5C3A" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3.5 L8 7 M16 3.5 L16 7 M4 10.5 C9 9.8 15 11.2 20 10.5"/></svg>
+    预约
+  </a>
+  <a class="tab" href="#">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A5C3A" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20 C6 15.5 9 14 12 14 C15 14 18 15.5 19 20"/></svg>
+    我的
+  </a>
+</nav>
+
+<script>
+  // 抽屉开合
+  var drawer=document.getElementById('drawer'),mask=document.getElementById('mask');
+  document.getElementById('menuBtn').addEventListener('click',function(){
+    drawer.classList.add('open');mask.classList.add('show');
+  });
+  function close(){drawer.classList.remove('open');mask.classList.remove('show');}
+  document.getElementById('closeBtn').addEventListener('click',close);
+  mask.addEventListener('click',close);
+  document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',close);});
+  // 反馈用色彩晕染，无闪烁
+  document.querySelectorAll('.btn-primary,.btn-ghost').forEach(function(b){
+    b.addEventListener('mousedown',function(){ b.style.filter='brightness(.92)'; });
+    b.addEventListener('mouseup',function(){ b.style.filter=''; });
+    b.addEventListener('mouseleave',function(){ b.style.filter=''; });
+  });
+  // 飘带缓动
+  var rh=document.querySelector('.ribbon-hero');
+  window.addEventListener('scroll',function(){
+    rh.style.transform='translateX('+Math.min(window.scrollY*0.03,40)+'px)';
+  },{passive:true});
+</script>
+</body>
+</html>

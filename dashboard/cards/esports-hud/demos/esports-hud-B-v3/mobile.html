@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>熔核 KRON vs 苍雷 VOLT — 移动观赛 HUD</title>
+<style>
+:root{
+  --bg:#0F1118;
+  --red:#FF4655;
+  --green:#18E299;
+  --white:#FFFFFF;
+  --dim:#5A6172;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);color:#C8CEDD;font-family:"Arial Black","Arial",sans-serif}
+.num{font-variant-numeric:tabular-nums;font-family:"Consolas","Arial Black",monospace}
+.skew{transform:skewX(-12deg)}
+.unskew{transform:skewX(12deg)}
+.panel{background:rgba(22,26,38,0.92);border:1px solid rgba(24,226,153,0.55);box-shadow:0 0 12px rgba(24,226,153,0.24)}
+.panel.red{border-color:rgba(255,70,85,0.55);box-shadow:0 0 12px rgba(255,70,85,0.24)}
+.tag{font-size:10px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;font-weight:900}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 12px calc(76px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+/* 顶栏 */
+#top{padding:14px 12px 0;display:flex;align-items:center;justify-content:space-between}
+#top .live{display:flex;align-items:center;gap:8px}
+#top .dot{width:8px;height:8px;background:var(--red);animation:blink 1s steps(2,end) infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0.2}}
+#top .lv{font-size:12px;font-weight:900;letter-spacing:2px;color:var(--red)}
+#top .tt{font-size:12px;font-weight:900;letter-spacing:1px;color:#8A93AC}
+/* 计分卡 */
+#score{display:flex;gap:10px;align-items:stretch}
+.side{flex:1;padding:12px;display:flex;flex-direction:column;gap:6px}
+.side .tn{font-size:14px;font-weight:900;letter-spacing:1px}
+.side .sc{font-size:44px;line-height:1;font-weight:900}
+.side .bar{height:7px;background:#20263A;display:flex}
+.side .bar i{display:block;height:100%}
+.tK{color:var(--green)}.tV{color:var(--red)}
+#mid{padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
+#mid .cl{font-size:22px;color:var(--white);font-weight:900}
+#mid .ob{display:flex;gap:5px;align-items:center}
+.ohex{width:12px;height:13px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#20263A}
+.ohex.g{background:var(--green)}.ohex.r{background:var(--red)}.ohex.w{background:var(--white)}
+/* 分区标题 */
+.sect{font-size:12px;font-weight:900;letter-spacing:3px;color:var(--white);padding:6px 12px;margin-top:2px}
+.sect.g{background:rgba(24,226,153,0.14);border-left:3px solid var(--green)}
+.sect.r{background:rgba(255,70,85,0.14);border-right:3px solid var(--red)}
+.sect.w{background:rgba(255,255,255,0.08);border-left:3px solid var(--white)}
+/* 击杀流 */
+.kitem{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:12px;font-weight:900;letter-spacing:1px}
+.kitem .a,.kitem .b{flex:1}
+.kitem .b{text-align:right}
+.kitem .x{color:var(--white);flex:none;font-size:11px;letter-spacing:0}
+.kitem .t{color:var(--dim);font-size:10px;flex:none;width:36px}
+.khead{font-size:12px;font-weight:900;letter-spacing:2px;padding:8px 12px}
+/* 玩家行 */
+.prow{display:flex;align-items:center;gap:8px;padding:8px 12px}
+.prow .av{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#0F1118}
+.prow.g .av{background:var(--green)}.prow.r .av{background:var(--red)}
+.prow .nm{font-size:11px;font-weight:900;width:78px;color:#E7EAF3}
+.prow .hp{flex:1;height:8px;background:#20263A;position:relative}
+.prow .hp b{position:absolute;left:0;top:0;bottom:0}
+.prow.g .hp b{background:var(--green)}.prow.r .hp b{background:var(--red)}
+.prow .hv{font-size:10px;width:38px;text-align:right;color:#8A93AC}
+.prow.dead{opacity:0.35}
+.prow.dead .st{color:var(--red);font-size:9px;font-weight:900}
+/* 技能六边形 */
+.skrow{display:flex;gap:6px;padding:10px 12px;justify-content:space-between}
+.hex{width:48px;height:52px;position:relative;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#20263A;display:flex;align-items:center;justify-content:center}
+.hex .cd{position:absolute;left:0;right:0;top:0;background:rgba(15,17,24,0.78)}
+.hex .k{position:relative;font-size:12px;font-weight:900;color:#E7EAF3}
+.hex .cdv{position:absolute;bottom:2px;font-size:9px;color:#8A93AC;font-weight:900}
+.hex.ready{background:rgba(24,226,153,0.22)}
+.hex.ready.rside{background:rgba(255,70,85,0.22)}
+/* 小地图 */
+#mm{padding:10px}
+#mm svg{width:100%;height:auto;display:block}
+/* 经济 */
+.eco{padding:12px}
+.eco .row{display:flex;justify-content:space-between;margin:6px 0}
+.eco .val{font-size:18px;font-weight:900}
+.ech{height:52px;display:flex;align-items:flex-end;gap:3px;margin-top:6px}
+.ech i{flex:1}
+/* 中央爆发 */
+#burstWrap{position:fixed;left:0;right:0;top:34%;text-align:center;pointer-events:none;z-index:50}
+#burst{opacity:0}
+#burst.on{animation:bp 1.6s steps(1,end) forwards}
+#burst .who{font-size:14px;font-weight:900;letter-spacing:4px;margin-bottom:4px}
+#burst .word{font-size:52px;font-weight:900;color:var(--white);letter-spacing:6px;line-height:1;text-shadow:0 0 24px rgba(255,255,255,0.85)}
+#burst .combo{font-size:15px;font-weight:900;letter-spacing:3px;margin-top:8px}
+@keyframes bp{0%{opacity:0;transform:scale(1.5)}5%{opacity:1;transform:scale(1)}10%{transform:translateX(-5px)}14%{transform:translateX(5px)}18%{transform:translateX(-3px)}22%{transform:translateX(0)}72%{opacity:1}88%{opacity:0}100%{opacity:0}}
+#flash{position:fixed;inset:0;background:var(--white);opacity:0;pointer-events:none;z-index:60}
+#flash.on{animation:fo 0.26s steps(2,end)}
+@keyframes fo{0%{opacity:0.85}100%{opacity:0}}
+#app.shake{animation:shk 0.22s steps(3,end)}
+@keyframes shk{0%{transform:translate(0,0)}33%{transform:translate(2px,-2px)}66%{transform:translate(-2px,1px)}100%{transform:translate(0,0)}}
+/* 底部 Tab */
+#tabs{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;display:flex;background:rgba(22,26,38,0.97);border-top:1px solid #20263A}
+#tabs .tb{flex:1;padding:10px 0 calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;font-weight:900;letter-spacing:2px;color:var(--dim)}
+#tabs .tb svg{width:20px;height:20px}
+#tabs .tb.on{color:var(--white)}
+#tabs .tb.on svg polygon,#tabs .tb.on svg path{stroke:var(--green)}
+#tabs .tb.on{background:rgba(24,226,153,0.10)}
+</style>
+</head>
+<body>
+<div id="flash"></div>
+<div id="burstWrap"><div id="burst">
+  <div class="who tK" id="bWho">KRON·刻刃 → VOLT·孤灯</div>
+  <div class="word" id="bWord">双杀！</div>
+  <div class="combo tK" id="bCombo">DOUBLE KILL · 连杀 ×2</div>
+</div></div>
+
+<div id="app">
+  <div id="top">
+    <div class="live"><span class="dot"></span><span class="lv">直播中</span></div>
+    <div class="tt">职业联赛 · 季后赛 第 3 局</div>
+  </div>
+
+  <div id="score">
+    <div class="side skew panel"><div class="unskew" style="display:flex;flex-direction:column;gap:6px">
+      <div class="tn tK">熔核 KRON</div>
+      <div class="sc num tK" id="scK">11</div>
+      <div class="bar"><i style="width:64%;background:#18E299"></i></div>
+      <div class="tag">经济领先 3.7 千金</div>
+    </div></div>
+    <div class="side skew panel red"><div class="unskew" style="display:flex;flex-direction:column;gap:6px">
+      <div class="tn tV" style="text-align:right">苍雷 VOLT</div>
+      <div class="sc num tV" style="text-align:right" id="scV">9</div>
+      <div class="bar"><i style="width:36%;margin-left:auto;background:#FF4655"></i></div>
+      <div class="tag" style="text-align:right">落后</div>
+    </div></div>
+  </div>
+
+  <div id="mid" class="skew panel"><div class="unskew" style="display:flex;justify-content:space-between;align-items:center;width:100%">
+    <span class="tag">比赛时间</span>
+    <span class="cl num" id="clock">24:37</span>
+    <span class="ob">
+      <span class="ohex g"></span><span class="ohex g"></span><span class="ohex w"></span><span class="ohex r"></span>
+      <span class="tag num" style="color:#E7EAF3">3/5</span>
+    </span>
+  </div></div>
+
+  <div class="sect w skew">击杀流</div>
+  <div id="feed" style="display:flex;flex-direction:column;gap:8px"></div>
+
+  <div class="sect g skew">我方阵容 · KRON</div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div class="prow g skew panel"><div class="unskew" style="display:flex;align-items:center;gap:8px;width:100%">
+      <div class="av">刻</div><div class="nm">刻刃</div><div class="hp"><b style="width:82%"></b></div><div class="hv num">8200</div>
+    </div></div>
+    <div class="prow g skew panel"><div class="unskew" style="display:flex;align-items:center;gap:8px;width:100%">
+      <div class="av">穹</div><div class="nm">穹卫</div><div class="hp"><b style="width:64%"></b></div><div class="hv num">6410</div>
+    </div></div>
+    <div class="prow g skew panel dead"><div class="unskew" style="display:flex;align-items:center;gap:8px;width:100%">
+      <div class="av">驿</div><div class="nm">驿火</div><div class="hp"><b style="width:0%"></b></div><div class="st">阵亡 14s</div>
+    </div></div>
+  </div>
+
+  <div class="sect r skew">敌方阵容 · VOLT</div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div class="prow r skew panel red"><div class="unskew" style="display:flex;align-items:center;gap:8px;width:100%">
+      <div class="av">雷</div><div class="nm">雷裁</div><div class="hp"><b style="width:77%"></b></div><div class="hv num">7740</div>
+    </div></div>
+    <div class="prow r skew panel red"><div class="unskew" style="display:flex;align-items:center;gap:8px;width:100%">
+      <div class="av">蚀</div><div class="nm">蚀月</div><div class="hp"><b style="width:52%"></b></div><div class="hv num">5220</div>
+    </div></div>
+  </div>
+
+  <div class="sect g skew">刻刃 技能冷却</div>
+  <div class="skrow skew panel"><div class="unskew" style="display:flex;gap:6px;flex:1;justify-content:space-between">
+    <div class="hex ready"><span class="k">Q</span></div>
+    <div class="hex"><div class="cd" style="height:40%"></div><span class="k">W</span><span class="cdv num">3.2</span></div>
+    <div class="hex"><div class="cd" style="height:70%"></div><span class="k">E</span><span class="cdv num">8.7</span></div>
+    <div class="hex ready"><span class="k">R</span></div>
+  </div></div>
+
+  <div class="sect w skew">战场态势</div>
+  <div id="mm" class="skew panel"><div class="unskew" style="width:100%">
+    <svg viewBox="0 0 320 150">
+      <line x1="160" y1="10" x2="160" y2="140" stroke="#20263A" stroke-width="2"/>
+      <line x1="20" y1="75" x2="300" y2="75" stroke="#20263A" stroke-width="2"/>
+      <polygon points="160,44 176,53 176,70 160,79 144,70 144,53" fill="none" stroke="#5A6172" stroke-width="2"/>
+      <polygon points="70,30 84,38 84,54 70,62 56,54 56,38" fill="rgba(24,226,153,0.25)" stroke="#18E299" stroke-width="2"/>
+      <polygon points="250,92 264,100 264,116 250,124 236,116 236,100" fill="rgba(255,70,85,0.25)" stroke="#FF4655" stroke-width="2"/>
+      <circle cx="128" cy="58" r="5" fill="#18E299"/>
+      <circle cx="104" cy="80" r="5" fill="#18E299"/>
+      <circle cx="150" cy="106" r="5" fill="#18E299"/>
+      <circle cx="196" cy="62" r="5" fill="#FF4655"/>
+      <circle cx="216" cy="90" r="5" fill="#FF4655"/>
+      <circle cx="186" cy="112" r="5" fill="#FF4655"/>
+      <circle cx="160" cy="75" r="4" fill="#FFFFFF"/>
+    </svg>
+  </div></div>
+
+  <div class="sect w skew">经济走势 · 千金</div>
+  <div class="eco skew panel"><div class="unskew">
+    <div class="row"><span class="tag tK">KRON</span><span class="val num tK">42.6</span></div>
+    <div class="ech" id="chart"></div>
+    <div class="row"><span class="tag tV">VOLT</span><span class="val num tV">38.9</span></div>
+  </div></div>
+</div>
+
+<div id="tabs">
+  <div class="tb on"><svg viewBox="0 0 20 20"><polygon points="10,1 19,6 19,14 10,19 1,14 1,6" fill="none" stroke="#5A6172" stroke-width="2"/></svg>战况</div>
+  <div class="tb"><svg viewBox="0 0 20 20"><polygon points="10,1 19,6 19,14 10,19 1,14 1,6" fill="none" stroke="#5A6172" stroke-width="2"/></svg>数据</div>
+  <div class="tb"><svg viewBox="0 0 20 20"><polygon points="10,1 19,6 19,14 10,19 1,14 1,6" fill="none" stroke="#5A6172" stroke-width="2"/></svg>时间轴</div>
+  <div class="tb"><svg viewBox="0 0 20 20"><polygon points="10,1 19,6 19,14 10,19 1,14 1,6" fill="none" stroke="#5A6172" stroke-width="2"/></svg>阵容</div>
+</div>
+
+<script>
+(function(){
+  var kills=[
+    {side:'g',who:'KRON·巡星',v:'VOLT·蚀月',word:'击杀！',combo:'',t:'24:31'},
+    {side:'g',who:'KRON·刻刃',v:'VOLT·孤灯',word:'双杀！',combo:'DOUBLE KILL · 连杀 ×2',t:'24:37'}
+  ];
+  var feedEl=document.getElementById('feed');
+  function feedItem(k){
+    var d=document.createElement('div');
+    d.className='kitem skew '+(k.side==='g'?'panel':'panel red');
+    var u=document.createElement('div');u.className='unskew';u.style.cssText='display:flex;align-items:center;gap:10px;flex:1';
+    var a=document.createElement('span');a.className='a';a.textContent=k.who;a.style.color=k.side==='g'?'#18E299':'#FF4655';
+    var x=document.createElement('span');x.className='x';x.textContent='淘汰';
+    var b=document.createElement('span');b.className='b';b.textContent=k.v;b.style.color=k.side==='g'?'#FF4655':'#18E299';
+    var t=document.createElement('span');t.className='t num';t.textContent=k.t;
+    u.appendChild(a);u.appendChild(x);u.appendChild(b);u.appendChild(t);d.appendChild(u);
+    return d;
+  }
+  kills.forEach(function(k){feedEl.appendChild(feedItem(k));});
+  function burst(k){
+    var b=document.getElementById('burst');
+    document.getElementById('bWho').textContent=k.who+' → '+k.v;
+    document.getElementById('bWho').className='who '+(k.side==='g'?'tK':'tV');
+    document.getElementById('bWord').textContent=k.word;
+    var c=document.getElementById('bCombo');
+    c.textContent=k.combo;c.className='combo '+(k.side==='g'?'tK':'tV');c.style.display=k.combo?'block':'none';
+    b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
+    var f=document.getElementById('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+    var st=document.getElementById('app');st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake');
+  }
+  var seq=[kills[0],kills[1],kills[0],kills[1]],i=0;
+  function loop(){
+    var k=seq[i%seq.length];i++;
+    burst(k);
+    feedEl.insertBefore(feedItem(k),feedEl.firstChild);
+    while(feedEl.children.length>3)feedEl.removeChild(feedEl.lastChild);
+  }
+  setTimeout(loop,900);
+  setInterval(loop,5200);
+  var chart=document.getElementById('chart');
+  [8,10,12,15,17,19,22,24,27,30,33,36,38,42.6].forEach(function(v,idx,arr){
+    var b=document.createElement('i');
+    b.style.height=Math.round(v/42.6*100)+'%';
+    b.style.background=idx===arr.length-1?'#18E299':'#20263A';
+    if(idx===arr.length-1)b.style.boxShadow='0 0 8px rgba(24,226,153,0.7)';
+    chart.appendChild(b);
+  });
+  setInterval(function(){
+    var t=document.getElementById('clock');
+    var p=t.textContent.split(':');var s=(+p[0])*60+(+p[1])+1;
+    t.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    if(Math.floor(s/60)%2===0&&s%60===0){
+      var el=document.getElementById('scK');var nv=+el.textContent+1;
+      el.style.transform='translateY(-6px)';el.style.opacity='0.2';
+      setTimeout(function(){el.textContent=nv;el.style.opacity='1';el.style.transform='translateY(0)';},110);
+    }
+  },1000);
+  setInterval(function(){
+    document.querySelectorAll('.hex .cd').forEach(function(cd){
+      var h=parseFloat(cd.style.height);
+      if(h>0){cd.style.height=Math.max(0,h-10)+'%';}
+    });
+  },400);
+})();
+</script>
+</body>
+</html>

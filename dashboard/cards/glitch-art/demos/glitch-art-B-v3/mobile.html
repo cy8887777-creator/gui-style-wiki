@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>误码唱片 — 独立电子音乐厂牌</title>
+<style>
+:root{
+  --ink:#141414;
+  --bg:#F4F2EE;
+  --cyan:#00E5FF;
+  --magenta:#FF0055;
+  --line:#D8D4CC;
+  --sub:#6E6A62;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:16px;}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;
+}
+a{color:inherit;text-decoration:none;}
+.wrap{padding:0 20px;}
+
+/* ---------- 移动端精简顶栏（宿主正常） ---------- */
+.m-top{
+  position:sticky;top:0;z-index:20;background:rgba(244,242,238,0.96);
+  border-bottom:1px solid var(--line);
+}
+.m-top .bar{display:flex;align-items:center;justify-content:space-between;height:56px;}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:1px;}
+.brand .mark{width:22px;height:22px;flex:none;}
+.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:3px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.icon-btn:active{background:#ECE9E3;}
+
+/* ---------- Hero 焦点区：故障集中于此 ---------- */
+.m-hero{padding:48px 0 44px;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
+.m-hero .kicker{font-size:12px;letter-spacing:3px;color:var(--sub);margin-bottom:14px;}
+.glitch-title{position:relative;display:inline-block;font-size:40px;line-height:1.2;font-weight:800;letter-spacing:1px;}
+.glitch-title .base{position:relative;z-index:3;}
+.glitch-title .ghost-c,.glitch-title .ghost-m{position:absolute;left:0;top:0;z-index:1;pointer-events:none;}
+.glitch-title .ghost-c{color:var(--cyan);transform:translate(-3px,2px);}
+.glitch-title .ghost-m{color:var(--magenta);transform:translate(3px,-2px);}
+.slice{position:absolute;left:-20px;right:-20px;height:0;z-index:4;pointer-events:none;opacity:0;background:var(--cyan);mix-blend-mode:screen;}
+.slice.s2{background:var(--magenta);}
+.m-hero .sub{margin-top:18px;color:var(--sub);font-size:14px;}
+.m-hero .actions{margin-top:24px;display:flex;flex-direction:column;gap:10px;}
+.btn-primary{background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:13px 24px;font-size:14px;border-radius:3px;cursor:pointer;text-align:center;}
+.btn-primary:active{background:#2B2B2B;}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink);padding:13px 24px;font-size:14px;border-radius:3px;cursor:pointer;text-align:center;}
+.m-hero .meta{margin-top:26px;display:flex;gap:24px;font-size:12px;color:var(--sub);}
+.m-hero .meta b{display:block;color:var(--ink);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;}
+.scanlines{position:absolute;inset:0;pointer-events:none;opacity:0.35;
+  background:repeating-linear-gradient(0deg,rgba(20,20,20,0.05) 0px,rgba(20,20,20,0.05) 1px,transparent 1px,transparent 5px);}
+
+/* ---------- 区块通用 ---------- */
+.m-sec{padding:44px 0 8px;}
+.m-sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;}
+.m-sec-head h2{font-size:22px;font-weight:800;letter-spacing:1px;}
+.m-sec-head .more{font-size:12px;color:var(--sub);}
+
+/* 发行：横向滑动卡片（移动习惯） */
+.release-scroll{display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
+.release{flex:0 0 62%;scroll-snap-align:start;cursor:pointer;}
+.cover{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:1/1;}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(0.15) contrast(1.05);}
+.cover .band{position:absolute;left:0;right:0;pointer-events:none;opacity:0;}
+.cover .band.bc{background:rgba(0,229,255,0.55);mix-blend-mode:screen;}
+.cover .band.bm{background:rgba(255,0,85,0.55);mix-blend-mode:screen;}
+.release-info{padding-top:10px;}
+.release-info .title{font-weight:700;font-size:15px;}
+.release-info .artist{font-size:12px;color:var(--sub);}
+.release-info .row2{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--sub);}
+.release-info .cat{border:1px solid var(--line);padding:1px 6px;border-radius:2px;font-variant-numeric:tabular-nums;}
+
+/* 艺人：紧凑列表 */
+.roster{border-top:1px solid var(--line);}
+.roster-row{display:flex;align-items:center;gap:14px;padding:16px 2px;border-bottom:1px solid var(--line);cursor:pointer;}
+.roster-row .no{font-variant-numeric:tabular-nums;color:var(--sub);font-size:12px;flex:none;}
+.roster-row .info{flex:1;min-width:0;}
+.roster-row .name{font-weight:700;font-size:16px;}
+.roster-row .genre{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.roster-row .stat{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;flex:none;}
+
+/* 巡演：卡片列表（移动习惯，非宽表格） */
+.tour-card{border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin-bottom:12px;}
+.tour-card .date{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;}
+.tour-card .city{font-weight:700;font-size:16px;margin-top:2px;}
+.tour-card .event{font-size:13px;color:var(--sub);margin-top:2px;}
+.tour-card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
+.tour-card .status{font-size:12px;color:var(--sub);}
+.btn-buy{font-size:13px;border:1px solid var(--ink);color:var(--ink);padding:8px 24px;border-radius:3px;background:transparent;cursor:pointer;}
+.btn-buy:active{background:var(--ink);color:var(--bg);}
+.btn-sold{font-size:13px;border:1px solid var(--line);color:var(--sub);padding:8px 20px;border-radius:3px;background:transparent;cursor:not-allowed;}
+
+/* 订阅：底部横幅 */
+.m-sub{margin:40px 20px 28px;border:1px solid var(--ink);border-radius:4px;padding:24px 20px;}
+.m-sub h2{font-size:19px;font-weight:800;}
+.m-sub p{font-size:13px;color:var(--sub);margin-top:6px;}
+.subscribe-form{display:flex;margin-top:18px;}
+.subscribe-form input{
+  flex:1;min-width:0;border:1px solid var(--ink);background:transparent;
+  padding:12px 12px;font-size:14px;border-radius:3px 0 0 3px;outline:none;font-family:inherit;color:var(--ink);
+}
+.subscribe-form button{
+  border:1px solid var(--ink);border-left:none;background:var(--ink);color:var(--bg);
+  padding:12px 20px;font-size:14px;border-radius:0 3px 3px 0;cursor:pointer;flex:none;
+}
+.m-sub .note{font-size:11px;color:var(--sub);margin-top:10px;}
+
+/* 底部 Tab（移动端导航习惯） */
+.m-tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:rgba(244,242,238,0.97);border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:8px 0 max(10px, env(safe-area-inset-bottom));
+}
+.m-tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--sub);flex:1;}
+.m-tab.active{color:var(--ink);}
+.m-tab svg{width:22px;height:22px;display:block;}
+body{padding-bottom:76px;}
+
+/* ---------- 间歇脉冲：2-4 秒一次，短促即逝 ---------- */
+.m-hero.glitching .ghost-c{transform:translate(-5px,3px);}
+.m-hero.glitching .ghost-m{transform:translate(5px,-4px);}
+.m-hero.glitching .slice.s1{top:38%;height:7px;opacity:0.85;transform:translateX(-10px);}
+.m-hero.glitching .slice.s2{top:64%;height:5px;opacity:0.8;transform:translateX(12px);}
+.m-hero.glitching .glitch-title .base{transform:translateX(1px);}
+.cover.glitching .band.bc{opacity:1;top:30%;height:8%;transform:translateX(-7px);}
+.cover.glitching .band.bm{opacity:1;top:64%;height:5%;transform:translateX(9px);}
+.ghost-c,.ghost-m,.slice,.band{transition:transform 0.18s linear,opacity 0.18s linear,top 0.18s linear,height 0.18s linear;}
+@media (prefers-reduced-motion: reduce){
+  .ghost-c,.ghost-m,.slice,.band{transition:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="m-top">
+  <div class="wrap bar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="2" stroke="#141414" stroke-width="2"/>
+        <path d="M5 9h9M5 13h12M5 17h7" stroke="#141414" stroke-width="2"/>
+        <rect x="17" y="8" width="5" height="4" fill="#00E5FF"/>
+        <rect x="14" y="16" width="5" height="4" fill="#FF0055"/>
+      </svg>
+      误码唱片
+    </div>
+    <button class="icon-btn" aria-label="搜索">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5" stroke="#141414" stroke-width="2"/>
+        <path d="M15.5 15.5 21 21" stroke="#141414" stroke-width="2"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<div class="m-hero scanlines" id="hero">
+  <div class="wrap">
+    <div class="kicker">独立电子音乐厂牌 · 每季一份《误码年报》</div>
+    <h1 class="glitch-title">
+      <span class="ghost-c" aria-hidden="true">让损坏成为<br>一种听感</span>
+      <span class="ghost-m" aria-hidden="true">让损坏成为<br>一种听感</span>
+      <span class="base">让损坏成为<br>一种听感</span>
+    </h1>
+    <span class="slice s1" aria-hidden="true"></span>
+    <span class="slice s2" aria-hidden="true"></span>
+    <p class="sub">我们把传输中损坏的那一段声音剪下来，发行它。噪声、破碎节拍、环境残响——在崩塌与旋律之间。</p>
+    <div class="actions">
+      <button class="btn-primary">收听合辑 Vol.7</button>
+      <button class="btn-ghost">浏览全部 47 张发行</button>
+    </div>
+    <div class="meta">
+      <span><b>47</b>累计发行</span>
+      <span><b>12</b>签约艺人</span>
+      <span><b>3.2亿</b>年度播放</span>
+    </div>
+  </div>
+</div>
+
+<section class="m-sec">
+  <div class="wrap">
+    <div class="m-sec-head">
+      <h2>最新发行</h2>
+      <span class="more">横向滑动查看</span>
+    </div>
+    <div class="release-scroll">
+      <div class="release" data-cover>
+        <div class="cover">
+          <img src="https://picsum.photos/seed/errata-a1/560/560" alt="专辑《信道噪声》封面">
+          <span class="band bc" aria-hidden="true"></span>
+          <span class="band bm" aria-hidden="true"></span>
+        </div>
+        <div class="release-info">
+          <div class="title">信道噪声</div>
+          <div class="artist">Vektrel</div>
+          <div class="row2"><span>2026.09.12</span><span class="cat">ERR-047</span></div>
+        </div>
+      </div>
+      <div class="release" data-cover>
+        <div class="cover">
+          <img src="https://picsum.photos/seed/errata-b2/560/560" alt="专辑《像素墓园》封面">
+          <span class="band bc" aria-hidden="true"></span>
+          <span class="band bm" aria-hidden="true"></span>
+        </div>
+        <div class="release-info">
+          <div class="title">像素墓园</div>
+          <div class="artist">小橋 蓮</div>
+          <div class="row2"><span>2026.06.20</span><span class="cat">ERR-044</span></div>
+        </div>
+      </div>
+      <div class="release" data-cover>
+        <div class="cover">
+          <img src="https://picsum.photos/seed/errata-c3/560/560" alt="专辑《撕裂频率》封面">
+          <span class="band bc" aria-hidden="true"></span>
+          <span class="band bm" aria-hidden="true"></span>
+        </div>
+        <div class="release-info">
+          <div class="title">撕裂频率</div>
+          <div class="artist">M0TH</div>
+          <div class="row2"><span>2026.03.08</span><span class="cat">ERR-041</span></div>
+        </div>
+      </div>
+      <div class="release" data-cover>
+        <div class="cover">
+          <img src="https://picsum.photos/seed/errata-d4/560/560" alt="专辑《复位》封面">
+          <span class="band bc" aria-hidden="true"></span>
+          <span class="band bm" aria-hidden="true"></span>
+        </div>
+        <div class="release-info">
+          <div class="title">复位</div>
+          <div class="artist">Ana Verga</div>
+          <div class="row2"><span>2025.11.30</span><span class="cat">ERR-039</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec">
+  <div class="wrap">
+    <div class="m-sec-head">
+      <h2>艺人名录</h2>
+      <span class="more">全部 12 组 →</span>
+    </div>
+    <div class="roster">
+      <div class="roster-row">
+        <span class="no">01</span>
+        <span class="info"><span class="name">Vektrel</span><br><span class="genre">IDM / 破碎节拍 · 柏林</span></span>
+        <span class="stat">月播 210 万</span>
+      </div>
+      <div class="roster-row">
+        <span class="no">02</span>
+        <span class="info"><span class="name">小橋 蓮</span><br><span class="genre">环境 / 微声采样 · 京都</span></span>
+        <span class="stat">月播 164 万</span>
+      </div>
+      <div class="roster-row">
+        <span class="no">03</span>
+        <span class="info"><span class="name">M0TH</span><br><span class="genre">工业 techno / 噪声 · 上海</span></span>
+        <span class="stat">月播 302 万</span>
+      </div>
+      <div class="roster-row">
+        <span class="no">04</span>
+        <span class="info"><span class="name">Ana Verga</span><br><span class="genre">Deconstructed club · 墨西哥城</span></span>
+        <span class="stat">月播 118 万</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="m-sec">
+  <div class="wrap">
+    <div class="m-sec-head">
+      <h2>巡演日程</h2>
+      <span class="more">2026 亚洲季 · 9 场</span>
+    </div>
+    <div class="tour-card">
+      <div class="date">11.21 · 售票中</div>
+      <div class="city">上海 · 万代南梦宫</div>
+      <div class="event">「撕裂频率」巡演终场</div>
+      <div class="foot"><span class="status">票价 ¥180 起</span><button class="btn-buy">购买</button></div>
+    </div>
+    <div class="tour-card">
+      <div class="date">11.28 · 余票少量</div>
+      <div class="city">北京 · 疆进酒</div>
+      <div class="event">误码唱片 7 周年专场</div>
+      <div class="foot"><span class="status">票价 ¥150 起</span><button class="btn-buy">购买</button></div>
+    </div>
+    <div class="tour-card">
+      <div class="date">12.06 · 已售罄</div>
+      <div class="city">东京 · WWW X</div>
+      <div class="event">小橋 蓮 独奏夜</div>
+      <div class="foot"><span class="status">可候补</span><button class="btn-sold" disabled>售罄</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="m-sub">
+  <h2>订阅发行通告</h2>
+  <p>每月一封，只讲新发行与巡演，不发广告。</p>
+  <form class="subscribe-form" onsubmit="return false;">
+    <input type="text" placeholder="你的邮箱地址" aria-label="邮箱地址">
+    <button type="submit">订阅</button>
+  </form>
+  <p class="note">已有 8,462 位听众订阅 · 随时可退订</p>
+</div>
+
+<nav class="m-tabbar">
+  <a class="m-tab active" href="#">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1v-8Z" stroke="#141414" stroke-width="2"/></svg>
+    首页
+  </a>
+  <a class="m-tab" href="#">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="#6E6A62" stroke-width="2"/><path d="M8 9h8M8 13h6" stroke="#6E6A62" stroke-width="2"/></svg>
+    发行
+  </a>
+  <a class="m-tab" href="#">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="#6E6A62" stroke-width="2"/><path d="M12 8v4l3 2" stroke="#6E6A62" stroke-width="2"/></svg>
+    巡演
+  </a>
+  <a class="m-tab" href="#">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#6E6A62" stroke-width="2"/><path d="M4 20c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5" stroke="#6E6A62" stroke-width="2"/></svg>
+    我的
+  </a>
+</nav>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  var hero = document.getElementById('hero');
+  var covers = Array.prototype.slice.call(document.querySelectorAll('[data-cover] .cover'));
+  function pulse(el, cls, hold){
+    el.classList.add(cls);
+    setTimeout(function(){ el.classList.remove(cls); }, hold);
+  }
+  function loop(){
+    var delay = 2200 + Math.random()*1800; /* 2-4 秒间歇脉冲 */
+    setTimeout(function(){
+      pulse(hero, 'glitching', 150 + Math.random()*110);
+      if(Math.random() < 0.5 && covers.length){
+        var c = covers[Math.floor(Math.random()*covers.length)];
+        pulse(c, 'glitching', 130 + Math.random()*90);
+      }
+      loop();
+    }, delay);
+  }
+  loop();
+})();
+</script>
+</body>
+</html>
