@@ -4,19 +4,19 @@ window.DSW.card["flat-illustration-ui"]["gen"]={
  "gen_instances": [
   {
    "n": 1,
-   "label": "生成实例1 · 扁平插画界面（B 条件，mobile）",
+   "label": "生成实例1 · 扁平插画界面（B 条件）",
    "condition": "B",
    "condition_label": "风格提示词 prompt_v2",
-   "model": "GLM-5.3-Flash（Lead 按模板场景验收清单亲写；子代理通道三连超上下文后转人工）",
-   "prompt": "按卡 prompt_v2 九段 + 用户钦定 5 张基准图（扁平 UI 骨架 + 正常比例圆头小人场景插画）生成习惯打卡 App「芽芽打卡」390px 移动端界面：状态栏/导航/搜索/分类插画式圆图标（水滴/书页/月亮/爱心白色迷你形）/插画 banner 卡（紫粉渐变+blob+小人+虚线+星）/内容卡片流（打卡进度）/底部 TabBar+中央打卡按钮。",
-   "prompt_source": "卡内 prompt（九段合并版 v2）+ 用户基准图 5 张",
-   "input_text": "场景验收清单：插画纪律（正常比例无五官/blob 底/虚线/道具漂浮/无描边）+ UI 托底（白底扁平/胶囊圆角/浅灰描边卡）+ 假数据自洽（连续 23 天/87% 完成率）+ 禁 emoji/怪诞长肢/3D/拟物。",
+   "model": "GLM-5.3-Flash",
+   "prompt": "按卡 prompt_v2 九段生成习惯打卡应用「芽芽打卡」双端界面：页面白/极浅底深字直排（页面素、插画彩），插画 banner/hero 大场景（icons8 Ouch! 真源图床外链），四分类色圆图标直排，浅色承载带列表与打卡进度，中央 FAB TabBar；双技能精修（unslop light polish + motion Premium 档）后交付。",
+   "prompt_source": "卡内 prompt（九段合并版 v2）",
+   "input_text": "场景验收清单：页面白/极浅底深字直排（彩色只在插画内部）/插画主角化占比/功能入口「图标+标题+一句话」直排禁卡片矩阵/假数据自洽（72%=(75+100+40)/3 均值口径）/禁 emoji/图标 inline SVG 几何圆风格。",
    "web": "cards/flat-illustration-ui/demos/flat-illustration-ui-B-v2/web.html",
    "mobile": "cards/flat-illustration-ui/demos/flat-illustration-ui-B-v2/mobile.html",
-   "made_at": "2026-11-05",
-   "agent_cost": "Lead 制作；插画从 Storyset 真源抓取（learning/rafiki 37K + learning/pana 58K）换色到卡色板后内联——手绘 SVG 经用户裁定不及格改用真源素材",
-   "bytes_web": 63548,
-   "bytes_mobile": 44497
+   "made_at": "2026-11-06",
+   "agent_cost": "运行时未暴露",
+   "bytes_web": 18197,
+   "bytes_mobile": 21364
   }
  ]
 };

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>芽芽打卡 · 今日</title>
+<meta name="description" content="芽芽打卡 App 首页（扁平插画界面风格演示 · 条件 B / prompt v2）。品牌与数据均为虚构。">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#FBFAFC;
+  --band:#F7F1F5;
+  --band-2:#F6F4F8;
+  --line:#F0EBF2;
+  --ink:#3A3A3A;
+  --ink-2:#8A828E;
+  --ink-3:#AFA8B4;
+  --primary:#764A81;
+  --berry:#B98CB4;
+  --terra:#D9A8A0;
+  --pink:#CB9FA4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{
+  font-family:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  background:var(--bg-soft);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer}
+.app{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;padding-bottom:118px}
+
+/* ---------- 状态栏 ---------- */
+.status{height:46px;display:flex;align-items:center;justify-content:space-between;padding:8px 22px 0;color:var(--ink)}
+.status b{font-size:15px;font-weight:700;letter-spacing:.3px}
+.status-ics{display:flex;align-items:center;gap:6px;color:var(--ink)}
+
+/* ---------- 顶部导航 ---------- */
+.head{display:flex;align-items:center;gap:12px;padding:12px 20px 0}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;flex:none}
+.head-txt{flex:1;min-width:0}
+.head-txt h1{font-size:20.5px;font-weight:800;letter-spacing:.3px}
+.head-txt p{font-size:12px;color:var(--ink-2);margin-top:3px}
+.bell{position:relative;width:42px;height:42px;border-radius:50%;background:var(--band-2);border:none;display:grid;place-items:center;color:var(--primary);flex:none;transition:transform .2s cubic-bezier(.4,0,.2,1)}
+.bell:active{transform:scale(.92)}
+.bell i{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--terra);border:1.5px solid #fff}
+
+/* ---------- 搜索框（浅底胶囊） ---------- */
+.search{display:flex;align-items:center;gap:10px;margin:16px 20px 0;height:46px;border-radius:999px;background:var(--band-2);padding:0 18px;transition:box-shadow .2s cubic-bezier(.4,0,.2,1)}
+.search:focus-within{box-shadow:0 0 0 2px rgba(118,74,129,.12)}
+.search svg{color:var(--ink-3);flex:none}
+.search input{flex:1;border:none;background:transparent;font-size:13.5px;color:var(--ink);outline:none;font-family:inherit}
+.search input::placeholder{color:var(--ink-3)}
+
+/* ---------- 四分类圆图标 ---------- */
+.cats{display:flex;justify-content:space-between;padding:20px 26px 4px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:8px;border:none;background:none}
+.cat-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .2s cubic-bezier(.4,0,.2,1)}
+.cat:active .cat-ic{transform:scale(.92)}
+.cat span{font-size:12px;color:var(--ink-2)}
+
+/* ---------- 插画 banner（浅底带 + 大插画） ---------- */
+.banner{display:flex;gap:12px;margin:16px 20px 0;background:var(--band);border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.banner-doodle{position:absolute;left:-8px;bottom:-6px;width:110px;color:var(--pink);opacity:.55;pointer-events:none}
+.banner-txt{flex:0 0 46%;display:flex;flex-direction:column;align-items:flex-start;position:relative;z-index:1}
+.tag{background:#FFFFFF;color:var(--primary);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.4px}
+.banner-txt h2{font-size:17px;font-weight:800;line-height:1.4;margin:10px 0 6px}
+.banner-txt p{font-size:12px;color:var(--ink-2);line-height:1.65}
+.btn-mini{margin-top:12px;height:34px;padding:0 16px;border-radius:999px;border:none;background:var(--primary);color:#fff;font-size:12.5px;font-weight:700;transition:background .2s cubic-bezier(.4,0,.2,1),transform .15s cubic-bezier(.4,0,.2,1)}
+.btn-mini:hover{background:#66406F}
+.btn-mini:active{transform:scale(.95)}
+.banner-art{flex:1;position:relative;min-height:164px}
+.banner-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+
+/* 圆点分页器 */
+.dots{display:flex;justify-content:center;gap:6px;margin:14px 0 2px}
+.dots i{width:6px;height:6px;border-radius:999px;background:rgba(118,74,129,.16);transition:width .2s cubic-bezier(.4,0,.2,1),background .2s cubic-bezier(.4,0,.2,1)}
+.dots i.on{width:18px;background:var(--primary)}
+
+/* ---------- 今日习惯 ---------- */
+.today{margin:24px 20px 0}
+.today-head{display:flex;align-items:baseline;justify-content:space-between}
+.today-head h2{font-size:16.5px;font-weight:800}
+.today-head button{border:none;background:none;font-size:12.5px;color:var(--ink-2);transition:color .2s cubic-bezier(.4,0,.2,1)}
+.today-head button:hover{color:var(--primary)}
+.today-sum{margin-top:4px;font-size:12px;color:var(--ink-2)}
+.today-sum b{color:var(--primary);font-weight:800}
+.list{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.habit{display:grid;grid-template-columns:42px 1fr 30px;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;box-shadow:0 4px 14px rgba(118,74,129,.06)}
+.thumb{width:42px;height:42px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}
+.habit-main{min-width:0}
+.habit-main h3{font-size:14.5px;font-weight:700}
+.habit-main .meta{font-size:12px;color:var(--ink-2);margin-top:2px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.bar{flex:1;height:6px;border-radius:999px;background:var(--band-2);overflow:hidden}
+.bar .fill{display:block;height:100%;border-radius:999px;background:var(--c);transition:width .25s cubic-bezier(.4,0,.2,1)}
+.pct{font-size:11px;font-weight:800;color:var(--c);width:34px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.check{width:28px;height:28px;border-radius:50%;border:2px solid rgba(118,74,129,.22);background:#fff;color:#fff;display:grid;place-items:center;transition:background .2s cubic-bezier(.4,0,.2,1),border-color .2s cubic-bezier(.4,0,.2,1),transform .15s cubic-bezier(.4,0,.2,1)}
+.check:active{transform:scale(.88)}
+.check svg{opacity:0;transform:scale(.5);transition:opacity .18s cubic-bezier(.4,0,.2,1),transform .2s cubic-bezier(.4,0,.2,1)}
+.check.done{background:var(--c);border-color:var(--c)}
+.check.done svg{opacity:1;transform:scale(1)}
+
+/* ---------- 署名 ---------- */
+.credit{margin:20px 20px 0;text-align:center;font-size:11px;color:var(--ink-3);line-height:1.8}
+
+/* ---------- 底部 tabbar（含中央 FAB） ---------- */
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:9px 0 max(12px,env(safe-area-inset-bottom));z-index:60}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;color:var(--ink-3);font-size:10.5px;transition:color .2s cubic-bezier(.4,0,.2,1)}
+.tab.on{color:var(--primary)}
+.tab-mid{position:relative}
+.tab-mid > span{font-size:10.5px;color:var(--ink-3)}
+.fab{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:var(--primary);color:#fff;border:none;display:grid;place-items:center;box-shadow:0 12px 26px rgba(118,74,129,.30);transition:transform .2s cubic-bezier(.4,0,.2,1),background .2s cubic-bezier(.4,0,.2,1)}
+.fab:hover{background:#66406F}
+.fab:active{transform:translateX(-50%) scale(.92)}
+
+/* ---------- 动效：控件层短过渡；插画 banner 一次性进场（无循环） ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(12px);animation:rise-in .4s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes rise-in{to{opacity:1;transform:translateY(0)}}
+}
+
+/* ---------- 窄屏微调（流式，无写死宽度） ---------- */
+@media (max-width:360px){
+  .cats{padding:18px 16px 4px}
+  .banner-txt{flex-basis:50%}
+  .banner-txt p{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 状态栏 -->
+  <div class="status" aria-hidden="true">
+    <b>9:41</b>
+    <div class="status-ics">
+      <svg width="18" height="13" viewBox="0 0 20 14" fill="currentColor" aria-hidden="true">
+        <rect x="1" y="8" width="3" height="5" rx="1"/>
+        <rect x="6" y="6" width="3" height="7" rx="1"/>
+        <rect x="11" y="4" width="3" height="9" rx="1"/>
+        <rect x="16" y="2" width="3" height="11" rx="1"/>
+      </svg>
+      <svg width="17" height="13" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <path d="M1 5.2C5.2 1.4 12.8 1.4 17 5.2"/>
+        <path d="M4 8.4c3-2.6 7-2.6 10 0"/>
+        <circle cx="9" cy="11.6" r="1.6" fill="currentColor" stroke="none"/>
+      </svg>
+      <svg width="24" height="13" viewBox="0 0 26 14" aria-hidden="true">
+        <rect x="1" y="2" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="3.5" y="4.5" width="12" height="5" rx="1.5" fill="currentColor"/>
+        <path d="M23.5 5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 顶部导航 -->
+  <header class="head">
+    <span class="avatar" aria-hidden="true">满</span>
+    <div class="head-txt">
+      <h1>早上好，小满</h1>
+      <p>11月6日 周五 · 已连续坚持 46 天</p>
+    </div>
+    <button class="bell" type="button" aria-label="通知">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6.3 15.5v-5a5.7 5.7 0 0 1 11.4 0v5l1.5 2.3H4.8l1.5-2.3Z"/>
+        <path d="M10.2 20.3a2 2 0 0 0 3.6 0"/>
+      </svg>
+      <i aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <!-- 搜索框 -->
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.5"/>
+      <path d="m15.8 15.8 4 4"/>
+    </svg>
+    <input type="text" placeholder="搜索习惯：冥想、戒糖、晨间散步" aria-label="搜索习惯模板">
+  </div>
+
+  <!-- 四分类圆图标 -->
+  <nav class="cats" aria-label="习惯分类">
+    <button class="cat" type="button">
+      <span class="cat-ic" style="background:#CB9FA4">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20.3C7.2 16.6 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.8 0 3.4 1 4.3 2.6.9-1.6 2.5-2.6 4.3-2.6 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4.2 7.3-9 11Z"/>
+        </svg>
+      </span>
+      <span>健康</span>
+    </button>
+    <button class="cat" type="button">
+      <span class="cat-ic" style="background:#764A81">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5.5C5.5 4.8 7.5 4.5 9.5 5v13c-2-.5-4-.2-5.5.5V5.5Z"/>
+          <path d="M20 5.5C18.5 4.8 16.5 4.5 14.5 5v13c2-.5 4-.2 5.5.5V5.5Z"/>
+          <path d="M12 5v13.5"/>
+        </svg>
+      </span>
+      <span>学习</span>
+    </button>
+    <button class="cat" type="button">
+      <span class="cat-ic" style="background:#B98CB4">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.5 11 12 4.8 19.5 11"/>
+          <path d="M6.5 10v8.5h11V10"/>
+          <path d="M10.2 18.5v-4h3.6v4"/>
+        </svg>
+      </span>
+      <span>生活</span>
+    </button>
+    <button class="cat" type="button">
+      <span class="cat-ic" style="background:#D9A8A0">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.2"/>
+          <path d="M8.8 14c.9 1.2 2 1.8 3.2 1.8s2.3-.6 3.2-1.8"/>
+          <path d="M9.3 9.8h.01M14.7 9.8h.01" stroke-width="2.4"/>
+        </svg>
+      </span>
+      <span>心情</span>
+    </button>
+  </nav>
+
+  <!-- 插画 banner -->
+  <section class="banner rise" aria-label="限时挑战">
+    <svg class="banner-doodle" viewBox="0 0 110 80" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 72C40 62 54 34 92 30c14-1.5 20-10 16-22" stroke-dasharray="0.1 9"/>
+    </svg>
+    <div class="banner-txt">
+      <span class="tag">限时挑战</span>
+      <h2>早睡苗期挑战<br>第 3 天</h2>
+      <p>22:30 前放下手机，和 1.2 万芽友一起把小苗熬开花。</p>
+      <button class="btn-mini" type="button">参加挑战</button>
+    </div>
+    <div class="banner-art">
+      <img src="https://ouch-prod-var-cdn.icons8.com/yr/illustrations/previews/p0hySBOPhSe55w5I.jpg" alt="时间管理插画：日历与时钟旁做计划的人" loading="eager" decoding="async">
+    </div>
+  </section>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+  <!-- 今日习惯 -->
+  <section class="today">
+    <div class="today-head">
+      <h2>今日习惯</h2>
+      <button type="button">编辑</button>
+    </div>
+    <p class="today-sum">今日进度 <b id="sumPct">72%</b> · 已完成 <b id="sumCnt">1/3</b> 项</p>
+    <div class="list">
+
+      <article class="habit" style="--c:#B98CB4">
+        <span class="thumb">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4.5c3.2 4 5.5 7 5.5 9.8a5.5 5.5 0 1 1-11 0c0-2.8 2.3-5.8 5.5-9.8Z"/>
+          </svg>
+        </span>
+        <div class="habit-main">
+          <h3>喝水 8 杯</h3>
+          <p class="meta">6/8 杯 · 还差 2 杯</p>
+          <div class="bar-row">
+            <span class="bar"><span class="fill" style="width:75%"></span></span>
+            <span class="pct">75%</span>
+          </div>
+        </div>
+        <button class="check" type="button" aria-label="完成喝水打卡">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.5 12.5l4 4 9-9"/>
+          </svg>
+        </button>
+      </article>
+
+      <article class="habit" style="--c:#764A81">
+        <span class="thumb">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5.5C5.5 4.8 7.5 4.5 9.5 5v13c-2-.5-4-.2-5.5.5V5.5Z"/>
+            <path d="M20 5.5C18.5 4.8 16.5 4.5 14.5 5v13c2-.5 4-.2 5.5.5V5.5Z"/>
+            <path d="M12 5v13.5"/>
+          </svg>
+        </span>
+        <div class="habit-main">
+          <h3>晨间阅读 20 分钟</h3>
+          <p class="meta">20/20 分钟 · 07:20 完成</p>
+          <div class="bar-row">
+            <span class="bar"><span class="fill" style="width:100%"></span></span>
+            <span class="pct">100%</span>
+          </div>
+        </div>
+        <button class="check done" type="button" aria-label="取消晨间阅读打卡">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.5 12.5l4 4 9-9"/>
+          </svg>
+        </button>
+      </article>
+
+      <article class="habit" style="--c:#D9A8A0">
+        <span class="thumb">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 14.5A7.8 7.8 0 0 1 9.5 5 7.8 7.8 0 1 0 19 14.5Z"/>
+          </svg>
+        </span>
+        <div class="habit-main">
+          <h3>睡前拉伸 10 分钟</h3>
+          <p class="meta">4/10 分钟 · 提醒 22:30</p>
+          <div class="bar-row">
+            <span class="bar"><span class="fill" style="width:40%"></span></span>
+            <span class="pct">40%</span>
+          </div>
+        </div>
+        <button class="check" type="button" aria-label="完成睡前拉伸打卡">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.5 12.5l4 4 9-9"/>
+          </svg>
+        </button>
+      </article>
+
+    </div>
+    <p class="credit">插画素材来自 icons8 Ouch! · 芽芽打卡 v3.2.0（演示数据）</p>
+  </section>
+
+  <!-- 底部 tabbar -->
+  <nav class="tabbar" aria-label="底部导航">
+    <button class="tab on" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 11.2 12 5l7.5 6.2"/>
+        <path d="M6.5 10v8.5h11V10"/>
+        <path d="M10.2 18.5v-4h3.6v4"/>
+      </svg>
+      <span>首页</span>
+    </button>
+    <button class="tab" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4.2" y="4.2" width="6.6" height="6.6" rx="2"/>
+        <rect x="13.2" y="4.2" width="6.6" height="6.6" rx="2"/>
+        <rect x="4.2" y="13.2" width="6.6" height="6.6" rx="2"/>
+        <rect x="13.2" y="13.2" width="6.6" height="6.6" rx="2"/>
+      </svg>
+      <span>习惯库</span>
+    </button>
+    <div class="tab tab-mid">
+      <button class="fab" type="button" aria-label="去打卡">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </button>
+      <span>打卡</span>
+    </div>
+    <button class="tab" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 19.5h15"/>
+        <path d="M8 19.5v-6"/>
+        <path d="M12 19.5V8"/>
+        <path d="M16 19.5v-8.5"/>
+      </svg>
+      <span>数据</span>
+    </button>
+    <button class="tab" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8.2" r="3.4"/>
+        <path d="M5 19.5c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4"/>
+      </svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+</div>
+
+<script>
+(function(){
+  /* 今日习惯数据：进度自洽（总进度 = 各项完成度均值） */
+  var H=[
+    {el:null,cur:6, goal:8, unit:'杯',   lo:6, done:'今天喝满啦',            todo:'还差 2 杯', dyn:true},
+    {el:null,cur:20,goal:20,unit:'分钟', lo:0, done:'07:20 完成 · 用时 24 分钟', todo:'提醒 07:00'},
+    {el:null,cur:4, goal:10,unit:'分钟', lo:4, done:'拉伸完成，睡个好觉',      todo:'提醒 22:30'}
+  ];
+  var rows=document.querySelectorAll('.habit');
+  rows.forEach(function(el,i){
+    H[i].el=el;
+    el.querySelector('.check').addEventListener('click',function(){toggle(H[i]);});
+  });
+  function pctOf(h){return Math.round(h.cur/h.goal*100);}
+  function metaOf(h){
+    var done=h.cur>=h.goal;
+    var note=done?h.done:(h.dyn?('还差 '+(h.goal-h.cur)+' '+h.unit):h.todo);
+    return h.cur+'/'+h.goal+' '+h.unit+' · '+note;
+  }
+  function render(h){
+    var done=h.cur>=h.goal;
+    h.el.querySelector('.meta').textContent=metaOf(h);
+    h.el.querySelector('.fill').style.width=pctOf(h)+'%';
+    h.el.querySelector('.pct').textContent=pctOf(h)+'%';
+    h.el.querySelector('.check').classList.toggle('done',done);
+    h.el.querySelector('.check').setAttribute('aria-label',(done?'取消打卡：':'完成打卡：')+h.el.querySelector('h3').textContent);
+  }
+  function summary(){
+    var p=Math.round(H.reduce(function(s,h){return s+pctOf(h);},0)/H.length);
+    var d=H.filter(function(h){return h.cur>=h.goal;}).length;
+    document.getElementById('sumPct').textContent=p+'%';
+    document.getElementById('sumCnt').textContent=d+'/'+H.length;
+  }
+  function toggle(h){h.cur=(h.cur>=h.goal)?h.lo:h.goal;render(h);summary();}
+  H.forEach(render);summary();
+
+  /* 底部 tab：纯视觉切换 */
+  document.querySelectorAll('.tab:not(.tab-mid)').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+      t.classList.add('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>
