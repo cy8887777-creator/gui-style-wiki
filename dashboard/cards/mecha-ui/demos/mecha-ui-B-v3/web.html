@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>钢澜行动 // 机库管理台 — OPERATION STEELTIDE</title>
+<style>
+  /* ============ 基础与令牌（仅 #RRGGBB / rgba） ============ */
+  :root{
+    --steel:#23282E;        /* 主板材 钢灰蓝 */
+    --steel-2:#2C323A;      /* 主板浅一档 */
+    --steel-3:#1C2026;      /* 主板深一档 */
+    --sub:#9AA3AD;          /* 副板 浅钢灰 */
+    --sub-2:#B9C1CA;        /* 副板亮一档 */
+    --warn:#FFD23F;         /* 警示黄：仅斜纹与状态标识 */
+    --alert:#E8402A;        /* 警报红：仅警报灯与紧急状态 */
+    --ink:#E8EAED;          /* 板上丝印文字 */
+    --ink-dim:#8A939D;      /* 弱化丝印 */
+    --mono:'JetBrains Mono','Consolas','Courier New',monospace;
+    --ui:'Microsoft YaHei','PingFang SC',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;border-radius:0!important;}
+  html{background:#14171B;}
+  body{
+    font-family:var(--ui);color:var(--ink);background:#14171B;
+    background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.012) 0 2px,transparent 2px 4px);
+    min-height:100vh;font-size:13px;line-height:1.6;
+  }
+  ::selection{background:var(--warn);color:#14171B;}
+  .mono{font-family:var(--mono);}
+  /* 丝印标签：等宽全大写 + 宽字距 + 细边框 */
+  .tag{
+    font-family:var(--mono);text-transform:uppercase;letter-spacing:0.22em;
+    font-size:10px;color:var(--sub-2);border:1px solid rgba(154,163,173,0.45);
+    padding:3px 8px;display:inline-block;background:rgba(154,163,173,0.06);
+  }
+  .tag--warn{color:#14171B;background:var(--warn);border-color:var(--warn);font-weight:700;}
+  .tag--alert{color:var(--ink);background:rgba(232,64,42,0.16);border-color:var(--alert);font-weight:700;}
+  /* 硬投影 */
+  .plate{background:var(--steel);box-shadow:6px 6px 0 rgba(0,0,0,0.45);border:1px solid #3A414B;}
+  .plate--sub{background:var(--sub);color:#1C2026;border-color:#C4CBD3;}
+  /* 铆钉点位 */
+  .rivet{position:absolute;width:7px;height:7px;background:#14171B;border:1px solid #4A525C;box-shadow:inset 1px 1px 0 rgba(255,255,255,0.18);}
+  .rivet::after{content:'';position:absolute;inset:2px;background:#3A414B;}
+  .rivets span{position:absolute;width:7px;height:7px;background:#14171B;border:1px solid #4A525C;box-shadow:inset 1px 1px 0 rgba(255,255,255,0.18);}
+  /* 黄黑警示斜纹带 */
+  .hazard{
+    height:10px;
+    background:repeating-linear-gradient(-45deg,var(--warn) 0 12px,#1A1D21 12px 24px);
+    border-top:1px solid #14171B;border-bottom:1px solid #14171B;
+  }
+  .hazard--thin{height:6px;background:repeating-linear-gradient(-45deg,rgba(255,210,63,0.9) 0 8px,#1A1D21 8px 16px);}
+
+  /* ============ 页面骨架：装甲板拼接 ============ */
+  .frame{max-width:1440px;margin:0 auto;padding:18px 20px 40px;display:flex;flex-direction:column;gap:12px;}
+
+  /* 顶板：舱内横梁 */
+  header.plate{position:relative;display:flex;align-items:stretch;min-height:64px;}
+  header .brand{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--steel-3);}
+  header .brand .mark{width:36px;height:36px;background:var(--warn);clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%);display:flex;align-items:center;justify-content:center;}
+  header .brand .mark svg{width:22px;height:22px;}
+  header .brand h1{font-size:17px;letter-spacing:0.12em;font-weight:800;color:var(--ink);}
+  header .brand h1 em{font-style:normal;color:var(--warn);font-family:var(--mono);font-size:11px;display:block;letter-spacing:0.3em;margin-top:2px;}
+  header .nav{display:flex;align-items:stretch;margin-left:8px;}
+  header .nav a{
+    display:flex;align-items:center;gap:8px;padding:0 20px;color:var(--sub-2);text-decoration:none;
+    font-family:var(--mono);text-transform:uppercase;font-size:11px;letter-spacing:0.18em;
+    border-left:1px solid #3A414B;position:relative;transition:background 0.15s steps(2);
+  }
+  header .nav a svg{width:14px;height:14px;stroke:var(--sub-2);}
+  header .nav a:hover{background:rgba(154,163,173,0.08);}
+  header .nav a.on{background:rgba(255,210,63,0.08);color:var(--warn);}
+  header .nav a.on::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--warn);}
+  header .sysclock{margin-left:auto;display:flex;align-items:center;gap:16px;padding:12px 20px;border-left:1px solid #3A414B;background:var(--steel-3);}
+  .clockbox{text-align:right;}
+  .clockbox b{font-family:var(--mono);font-size:16px;color:var(--ink);letter-spacing:0.08em;display:block;}
+  .clockbox small{font-family:var(--mono);font-size:9px;color:var(--ink-dim);letter-spacing:0.25em;}
+
+  /* 值守警报灯：同心圆 */
+  .lamp{position:relative;width:34px;height:34px;flex:none;}
+  .lamp i{position:absolute;inset:0;border-radius:50%!important;border:2px solid #4A525C;background:#1A1D21;display:block;}
+  .lamp i::before{content:'';position:absolute;inset:6px;border-radius:50%!important;border:2px solid #4A525C;}
+  .lamp i::after{content:'';position:absolute;inset:12px;border-radius:50%!important;background:#3A414B;}
+  .lamp.ok i::after{background:#4DA35A;box-shadow:0 0 6px rgba(77,163,90,0.6);}
+  .lamp.alarm i{border-color:var(--alert);}
+  .lamp.alarm i::before{border-color:var(--alert);}
+  .lamp.alarm i::after{background:var(--alert);box-shadow:0 0 10px rgba(232,64,42,0.8);}
+  .lamp.alarm .sweep{position:absolute;inset:-3px;border-radius:50%!important;
+    background:conic-gradient(rgba(232,64,42,0.55) 0 40deg,transparent 40deg 360deg);
+    animation:sweep 1.2s steps(8) infinite;pointer-events:none;}
+  @keyframes sweep{to{transform:rotate(360deg);}}
+
+  /* 中枢分区 */
+  .deck{display:grid;grid-template-columns:300px 1fr 320px;gap:12px;align-items:start;}
+
+  /* 左板：机体编队列表 */
+  .unitlist .head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--steel-2);border-bottom:2px solid #14171B;}
+  .unitlist .head h2{font-size:13px;letter-spacing:0.2em;color:var(--ink);font-weight:800;}
+  .unitlist .head h2 small{display:block;font-family:var(--mono);font-size:9px;color:var(--ink-dim);letter-spacing:0.3em;font-weight:400;}
+  .unit{display:flex;gap:12px;padding:13px 16px;border-bottom:1px solid #313842;cursor:pointer;position:relative;transition:background 0.15s steps(2);}
+  .unit:hover{background:rgba(154,163,173,0.07);}
+  .unit.on{background:rgba(255,210,63,0.07);}
+  .unit.on::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--warn);}
+  .unit .thumb{width:46px;height:46px;flex:none;background:var(--steel-3);border:1px solid #4A525C;display:flex;align-items:center;justify-content:center;}
+  .unit .thumb svg{width:30px;height:30px;}
+  .unit .uid{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--warn);}
+  .unit .uname{font-size:13px;font-weight:700;color:var(--ink);margin:1px 0 3px;}
+  .unit .meta{font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--ink-dim);text-transform:uppercase;}
+  .unit .st{margin-left:auto;align-self:center;text-align:right;}
+  .unit .dot{width:10px;height:10px;border-radius:50%!important;display:inline-block;border:1px solid #14171B;}
+  .dot--ok{background:#4DA35A;}
+  .dot--warn{background:var(--warn);}
+  .dot--alarm{background:var(--alert);box-shadow:0 0 6px rgba(232,64,42,0.7);}
+  .unit .st small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:0.2em;color:var(--ink-dim);margin-top:4px;}
+
+  /* 中板：选中机体 detail */
+  .detail .head{position:relative;background:var(--steel-2);padding:16px 20px;border-bottom:2px solid #14171B;display:flex;align-items:flex-end;gap:18px;}
+  .detail .head .hazard-seg{position:absolute;right:20px;top:0;bottom:0;width:96px;opacity:0.9;}
+  .detail .head h2{font-size:24px;font-weight:900;letter-spacing:0.1em;color:var(--ink);line-height:1.2;}
+  .detail .head h2 span{color:var(--warn);font-family:var(--mono);}
+  .detail .head .sub{font-family:var(--mono);font-size:10px;letter-spacing:0.28em;color:var(--ink-dim);text-transform:uppercase;margin-top:4px;}
+  .detail .body{padding:18px 20px;display:flex;flex-direction:column;gap:16px;}
+
+  /* 仪表窗：浅灰板嵌深窗 */
+  .gaugewin{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .gauge{background:var(--sub);padding:12px;color:#1C2026;box-shadow:inset 0 0 0 1px #C4CBD3;position:relative;}
+  .gauge .ghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+  .gauge .ghead b{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;}
+  .gauge .ghead b::before{content:'▸ ';}
+  .gauge .ghead small{font-family:var(--mono);font-size:9px;color:#3E464F;}
+  .gauge .val{font-family:var(--mono);font-size:22px;font-weight:800;letter-spacing:0.04em;}
+  .gauge .val small{font-size:11px;font-weight:400;color:#3E464F;}
+
+  /* 带刻度状态条：分格充能 */
+  .ticks{display:flex;gap:3px;margin-top:8px;height:14px;padding:2px;background:#1C2026;border:1px solid #14171B;}
+  .ticks i{flex:1;background:#3A414B;}
+  .ticks i.f{background:var(--warn);}
+  .ticks.i-red i.f{background:var(--alert);}
+  .ticks.i-steel i.f{background:var(--sub-2);}
+
+  .baygrid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:12px;}
+  .panelbox{background:var(--steel-3);border:1px solid #3A414B;padding:14px 16px;position:relative;}
+  .panelbox>h3{font-family:var(--mono);font-size:10px;letter-spacing:0.25em;color:var(--sub-2);text-transform:uppercase;margin-bottom:12px;border-bottom:1px dashed #4A525C;padding-bottom:8px;}
+  .panelbox>h3 b{color:var(--warn);}
+
+  /* 武装挂载表 */
+  .armtable{width:100%;border-collapse:collapse;font-size:12px;}
+  .armtable th{font-family:var(--mono);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-dim);text-align:left;border-bottom:1px solid #4A525C;padding:6px 8px;}
+  .armtable td{padding:8px;border-bottom:1px solid #2C323A;color:var(--ink);}
+  .armtable td.mono{font-family:var(--mono);font-size:11px;color:var(--sub-2);letter-spacing:0.06em;}
+  .armtable tr:hover td{background:rgba(154,163,173,0.06);}
+  .mount-toggle{font-family:var(--mono);font-size:9px;letter-spacing:0.15em;padding:3px 8px;border:1px solid #4A525C;background:#23282E;color:var(--sub-2);cursor:pointer;text-transform:uppercase;}
+  .mount-toggle.on{background:var(--warn);color:#14171B;border-color:var(--warn);font-weight:700;}
+  .mount-toggle.on::before{content:'● ';}
+
+  /* 警报灯值守条 */
+  .alertrow{display:flex;align-items:center;gap:12px;padding:9px 10px;border:1px solid #2C323A;margin-bottom:8px;background:var(--steel-2);}
+  .alertrow .txt b{font-size:12px;color:var(--ink);display:block;}
+  .alertrow .txt small{font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--ink-dim);text-transform:uppercase;}
+  .alertrow.crit{border-color:var(--alert);background:rgba(232,64,42,0.08);}
+  .alertrow.crit .txt b{color:var(--alert);}
+
+  /* 圆形仪表 */
+  .dialwrap{display:flex;justify-content:space-around;padding:4px 0;}
+  .dial{position:relative;width:92px;height:92px;}
+  .dial svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .dial .dv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .dial .dv b{font-family:var(--mono);font-size:16px;color:var(--ink);}
+  .dial .dv small{font-family:var(--mono);font-size:8px;letter-spacing:0.2em;color:var(--ink-dim);text-transform:uppercase;}
+
+  /* 控件：方形贴片按钮 + 铭牌边框 + 状态灯 */
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;}
+  .mechbtn{
+    font-family:var(--mono);text-transform:uppercase;letter-spacing:0.18em;font-size:11px;
+    padding:11px 18px;background:var(--steel-2);color:var(--ink);cursor:pointer;position:relative;
+    border:1px solid #4A525C;outline:1px solid #14171B;transition:background 0.2s steps(2);
+    display:inline-flex;align-items:center;gap:9px;
+  }
+  .mechbtn .lampdot{width:8px;height:8px;border-radius:50%!important;background:#3A414B;border:1px solid #14171B;}
+  .mechbtn:hover{background:var(--steel-3);}
+  .mechbtn.primary{background:var(--warn);color:#14171B;border-color:#C7A22E;font-weight:800;}
+  .mechbtn.primary .lampdot{background:#14171B;}
+  .mechbtn.danger{background:rgba(232,64,42,0.12);color:var(--alert);border-color:var(--alert);}
+  .mechbtn.danger .lampdot{background:var(--alert);box-shadow:0 0 5px rgba(232,64,42,0.8);}
+  .mechbtn:active{transform:translate(2px,2px);box-shadow:none;}
+
+  /* 右板：出击管制 + 舱况 */
+  .sortie .head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--steel-2);border-bottom:2px solid #14171B;}
+  .sortie .head h2{font-size:13px;letter-spacing:0.2em;font-weight:800;}
+  .sortie .body{padding:16px;}
+  .sortie .cd{background:var(--steel-3);border:1px solid #3A414B;padding:12px 14px;margin-bottom:12px;}
+  .sortie .cd b{font-family:var(--mono);font-size:24px;color:var(--warn);letter-spacing:0.06em;}
+  .sortie .cd small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:0.25em;color:var(--ink-dim);text-transform:uppercase;margin-top:2px;}
+  .crewlist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2C323A;list-style:none;font-size:12px;}
+  .crewlist .avatar{width:26px;height:26px;background:var(--sub);color:#1C2026;font-family:var(--mono);font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;}
+  .crewlist b{font-weight:700;}
+  .crewlist small{font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--ink-dim);display:block;text-transform:uppercase;}
+  .crewlist .right{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--sub-2);}
+
+  /* 接缝编号丝印 */
+  .seam{display:flex;align-items:center;gap:10px;color:var(--ink-dim);font-family:var(--mono);font-size:9px;letter-spacing:0.3em;text-transform:uppercase;}
+  .seam::before,.seam::after{content:'';flex:1;height:1px;background:#313842;}
+
+  /* 板材滑入咬合：步进动画 */
+  .seat{animation:seat 0.36s steps(4) both;}
+  @keyframes seat{from{transform:translateY(-10px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+  .d1{animation-delay:0.05s;}.d2{animation-delay:0.12s;}.d3{animation-delay:0.2s;}
+  .ticks i.f{animation:charge 0.5s steps(6) both;}
+  @keyframes charge{from{opacity:0;}to{opacity:1;}}
+
+  footer .hazard{margin-bottom:10px;}
+  footer .foot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:0.25em;color:var(--ink-dim);text-transform:uppercase;padding:6px 2px;}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <!-- 顶板 -->
+  <header class="plate seat rivets" style="position:relative;">
+    <span style="position:absolute;left:6px;top:6px;" class="rivet"></span><span style="position:absolute;right:6px;top:6px;" class="rivet"></span>
+    <div class="brand">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#14171B" stroke-width="2.4"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></div>
+      <h1>钢澜行动 · 机库管制<em>OPERATION STEELTIDE // HANGAR OPS</em></h1>
+    </div>
+    <nav class="nav">
+      <a href="#" class="on"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg>机库 ST-01</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>机体队列</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/></svg>维护工单</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 18h16M6 18V9m6 9V5m6 13v-7"/></svg>战况统计</a>
+    </nav>
+    <div class="sysclock">
+      <div class="lamp alarm"><i></i><span class="sweep"></span></div>
+      <div>
+        <span class="tag tag--alert">ALERT // C 区气压偏低</span>
+        <div class="clockbox" style="margin-top:6px;">
+          <b id="clock" class="mono">07:42:15</b>
+          <small>SYNC // UTC+8</small>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="hazard"></div>
+
+  <!-- 中枢三板 -->
+  <div class="deck">
+
+    <!-- 左板：机体编队 -->
+    <section class="plate unitlist seat d1 rivets" style="position:relative;">
+      <span style="position:absolute;left:6px;top:6px;" class="rivet"></span><span style="position:absolute;right:6px;bottom:6px;" class="rivet"></span>
+      <div class="head">
+        <h2>机体编队<small>UNIT ROSTER // 05 ACTIVE</small></h2>
+        <span class="tag">编队 B-7</span>
+      </div>
+      <div class="hazard--thin"></div>
+      <div class="unit on">
+        <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="1.6"><path d="M12 2l3 4v4l3 3v7h-3v-3H9v3H6v-7l3-3V6z"/><circle cx="12" cy="10" r="1.6"/></svg></div>
+        <div>
+          <div class="uid mono">RX-78 // UNIT 03</div>
+          <div class="uname">玄澜 · 三号机</div>
+          <div class="meta">STANDBY // BAY-03</div>
+        </div>
+        <div class="st"><span class="dot dot--ok"></span><small>就绪</small></div>
+      </div>
+      <div class="unit">
+        <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#9AA3AD" stroke-width="1.6"><path d="M6 3h12v6l-2 3v9h-3v-4h-2v4H8v-9L6 9z"/><circle cx="12" cy="8" r="1.4"/></svg></div>
+        <div>
+          <div class="uid mono">MS-06 // UNIT 11</div>
+          <div class="uname">铁鹫 · 十一号机</div>
+          <div class="meta">MAINT // BAY-07</div>
+        </div>
+        <div class="st"><span class="dot dot--warn"></span><small>维护</small></div>
+      </div>
+      <div class="unit">
+        <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#9AA3AD" stroke-width="1.6"><path d="M4 21V10l4-7h8l4 7v11h-4v-4H8v4z"/><path d="M9 10h6"/></svg></div>
+        <div>
+          <div class="uid mono">MS-09 // UNIT 04</div>
+          <div class="uname">岩礁 · 四号机</div>
+          <div class="meta">PATROL // SECTOR C</div>
+        </div>
+        <div class="st"><span class="dot dot--ok"></span><small>执勤</small></div>
+      </div>
+      <div class="unit">
+        <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#9AA3AD" stroke-width="1.6"><path d="M5 3h14l-2 8 3 4v6h-4v-3H8v3H4v-6l3-4z"/><circle cx="12" cy="9" r="1.4"/></svg></div>
+        <div>
+          <div class="uid mono">RX-91 // UNIT 01</div>
+          <div class="uname">曦锋 · 一号机</div>
+          <div class="meta">STANDBY // BAY-01</div>
+        </div>
+        <div class="st"><span class="dot dot--alarm"></span><small>警报</small></div>
+      </div>
+      <div class="unit">
+        <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#9AA3AD" stroke-width="1.6"><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/><rect x="8" y="8" width="8" height="8"/></svg></div>
+        <div>
+          <div class="uid mono">RB-79 // UNIT 22</div>
+          <div class="uname">铁球 · 二十二号机</div>
+          <div class="meta">RESERVE // BAY-12</div>
+        </div>
+        <div class="st"><span class="dot dot--ok"></span><small>待命</small></div>
+      </div>
+    </section>
+
+    <!-- 中板：选中机体 -->
+    <section class="plate detail seat d2 rivets" style="position:relative;">
+      <span style="position:absolute;left:6px;top:6px;" class="rivet"></span><span style="position:absolute;right:6px;top:6px;" class="rivet"></span>
+      <span style="position:absolute;left:6px;bottom:6px;" class="rivet"></span><span style="position:absolute;right:6px;bottom:6px;" class="rivet"></span>
+      <div class="head">
+        <div>
+          <h2>玄澜 · 三号机 <span>// RX-78 UNIT 03</span></h2>
+          <div class="sub">GENERAL PURPOSE MOBILE SUIT // 入役 2049-03-14 · 累计出击 47 次</div>
+        </div>
+        <div class="hazard-seg hazard" style="position:absolute;right:20px;top:0;bottom:0;width:96px;"></div>
+        <div class="lamp ok" style="margin-left:auto;margin-right:116px;"><i></i></div>
+      </div>
+      <div class="body">
+
+        <!-- 仪表窗 -->
+        <div class="gaugewin">
+          <div class="gauge">
+            <div class="ghead"><b>装甲完整度</b><small>ARMOR %</small></div>
+            <div class="val">92<small> / 100</small></div>
+            <div class="ticks i-steel"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+          </div>
+          <div class="gauge">
+            <div class="ghead"><b>动力炉出力</b><small>REACTOR kW</small></div>
+            <div class="val">1,380<small> kW</small></div>
+            <div class="ticks"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="gauge">
+            <div class="ghead"><b>推进剂余量</b><small>PROPELLANT %</small></div>
+            <div class="val">67<small> %</small></div>
+            <div class="ticks"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="gauge">
+            <div class="ghead"><b>驾驶舱气压</b><small>CABIN kPa</small></div>
+            <div class="val">101.2<small> kPa</small></div>
+            <div class="ticks i-red"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+
+        <div class="seam">SEAM // RX78-03-BAY03 · 板缝编号丝印</div>
+
+        <div class="baygrid">
+          <!-- 武装挂载 -->
+          <div class="panelbox">
+            <h3>武装挂载管制 <b>// ARMAMENT RACK</b></h3>
+            <table class="armtable">
+              <thead><tr><th>挂点</th><th>装备</th><th class="mono">编号</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">R-01</td><td>光束步枪</td><td class="mono">BR-87 // A3</td><td><span class="tag tag--warn">在架</span></td><td><button class="mount-toggle on">锁定</button></td></tr>
+                <tr><td class="mono">R-02</td><td>盾牌（含 2 连装导弹）</td><td class="mono">SH-90 // B1</td><td><span class="tag">在架</span></td><td><button class="mount-toggle on">锁定</button></td></tr>
+                <tr><td class="mono">R-03</td><td>光束军刀 ×2</td><td class="mono">BS-12 // C7</td><td><span class="tag">外借 · 检修间</span></td><td><button class="mount-toggle">锁定</button></td></tr>
+                <tr><td class="mono">R-04</td><td>头部火神炮弹链</td><td class="mono">VC-05 // D2</td><td><span class="tag tag--warn">弹链更换</span></td><td><button class="mount-toggle">锁定</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 警报灯值守 -->
+          <div class="panelbox">
+            <h3>舱内值守警报 <b>// BAY WATCH</b></h3>
+            <div class="alertrow crit">
+              <div class="lamp alarm" style="width:28px;height:28px;"><i></i><span class="sweep"></span></div>
+              <div class="txt"><b>驾驶舱气压调节阀响应延迟</b><small>ALERT // 07:39:22 · 待人工确认</small></div>
+            </div>
+            <div class="alertrow">
+              <div class="lamp ok" style="width:28px;height:28px;"><i></i></div>
+              <div class="txt"><b>C 区气压 98.4 kPa · 已加压中</b><small>SYS // 07:35:02 · 自动处理</small></div>
+            </div>
+            <div class="alertrow">
+              <div class="lamp ok" style="width:28px;height:28px;"><i></i></div>
+              <div class="txt"><b>BAY-03 电击防护接地正常</b><small>SYS // 07:30:47 · 例行</small></div>
+            </div>
+            <div class="hazard--thin" style="margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <div class="baygrid">
+          <!-- 同心圆仪表组 -->
+          <div class="panelbox">
+            <h3>关键系统仪表 <b>// CORE DIALS</b></h3>
+            <div class="dialwrap">
+              <div class="dial">
+                <svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" stroke="#3A414B" stroke-width="7" fill="none"/><circle cx="46" cy="46" r="38" stroke="#FFD23F" stroke-width="7" fill="none" stroke-dasharray="219.9" stroke-dashoffset="17.6"/></svg>
+                <div class="dv"><b>92%</b><small>装甲</small></div>
+              </div>
+              <div class="dial">
+                <svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" stroke="#3A414B" stroke-width="7" fill="none"/><circle cx="46" cy="46" r="38" stroke="#9AA3AD" stroke-width="7" fill="none" stroke-dasharray="219.9" stroke-dashoffset="106"/></svg>
+                <div class="dv"><b>52%</b><small>弹药</small></div>
+              </div>
+              <div class="dial">
+                <svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" stroke="#3A414B" stroke-width="7" fill="none"/><circle cx="46" cy="46" r="38" stroke="#FFD23F" stroke-width="7" fill="none" stroke-dasharray="219.9" stroke-dashoffset="72.6"/></svg>
+                <div class="dv"><b>67%</b><small>推进剂</small></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 控件贴片 -->
+          <div class="panelbox">
+            <h3>管制操作 <b>// BAY CONTROL</b></h3>
+            <div class="btnrow" style="margin-bottom:12px;">
+              <button class="mechbtn primary"><span class="lampdot"></span>出击许可 // SORTIE</button>
+              <button class="mechbtn"><span class="lampdot"></span>锁定挂载</button>
+            </div>
+            <div class="btnrow">
+              <button class="mechbtn danger"><span class="lampdot"></span>紧急制动</button>
+              <button class="mechbtn"><span class="lampdot"></span>舱压自检</button>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="tag">闸门 B3 // CLOSED</span>
+              <span class="tag tag--warn">弹射轨 // CHARGED</span>
+              <span class="tag">牵引车 // DOCKED</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 右板：出击管制 -->
+    <section class="plate sortie seat d3 rivets" style="position:relative;">
+      <span style="position:absolute;left:6px;top:6px;" class="rivet"></span><span style="position:absolute;right:6px;bottom:6px;" class="rivet"></span>
+      <div class="head">
+        <h2>出击管制<small style="display:block;font-family:var(--mono);font-size:9px;color:var(--ink-dim);letter-spacing:0.3em;font-weight:400;">SORTIE CONTROL</small></h2>
+        <span class="tag tag--warn">一级待命</span>
+      </div>
+      <div class="body">
+        <div class="cd">
+          <b id="countdown">T-00:04:32</b>
+          <small>NEXT SORTIE // 玄澜三号机</small>
+        </div>
+        <div class="hazard--thin" style="margin-bottom:12px;"></div>
+        <ul class="crewlist">
+          <li><span class="avatar">凌</span><div><b>凌霜野</b><small>P-01 // 少校 · 适性 S</small></div><span class="right">确认</span></li>
+          <li><span class="avatar">贺</span><div><b>贺远声</b><small>P-02 // 上尉 · 适性 A</small></div><span class="right">待确认</span></li>
+          <li><span class="avatar">白</span><div><b>白鹭洲</b><small>OP-03 // 管制员</small></div><span class="right">在岗</span></li>
+        </ul>
+        <div style="margin-top:14px;">
+          <h3 style="font-family:var(--mono);font-size:10px;letter-spacing:0.25em;color:var(--sub-2);margin-bottom:10px;border-bottom:1px dashed #4A525C;padding-bottom:8px;">弹射轨充能 <b style="color:var(--warn);">// CATAPULT</b></h3>
+          <div class="ticks" style="height:18px;"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div>
+          <small class="mono" style="font-size:9px;letter-spacing:0.2em;color:var(--ink-dim);display:block;margin-top:6px;">80% // 预计 00:00:58 充满</small>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="hazard"></div>
+    <div class="foot">
+      <span>STEELTIDE HANGAR OPS // REV 2.4.1</span>
+      <span>涂装规范 B-7 // 机库管制军规</span>
+      <span>BAY STATUS // 05 UNITS · 1 ALERT</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // 时钟（假数据自洽：与警报时间线一致）
+  var h=7,m=42,s=15;
+  function pad(n){return (n<10?'0':'')+n;}
+  setInterval(function(){
+    s++;if(s===60){s=0;m++;}if(m===60){m=0;h++;}
+    document.getElementById('clock').textContent=pad(h)+':'+pad(m)+':'+pad(s);
+  },1000);
+  // 出击倒计时
+  var cd=272; // 04:32
+  setInterval(function(){
+    if(cd>0)cd--;
+    document.getElementById('countdown').textContent='T-00:'+pad(Math.floor(cd/60))+':'+pad(cd%60);
+  },1000);
+  // 挂载锁定切换（点亮即激活）
+  document.querySelectorAll('.mount-toggle').forEach(function(b){
+    b.addEventListener('click',function(){b.classList.toggle('on');});
+  });
+  // 紧急制动：警报灯确认（示例状态反馈）
+  document.querySelectorAll('.mechbtn.danger').forEach(function(b){
+    b.addEventListener('click',function(){
+      var lamps=document.querySelectorAll('.lamp.alarm .sweep');
+      lamps.forEach(function(el){el.style.animationPlayState='running';});
+    });
+  });
+</script>
+</body>
+</html>

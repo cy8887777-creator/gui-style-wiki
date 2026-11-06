@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>钢澜行动 // 机库移动终端 — STEELTIDE MOBILE</title>
+<style>
+  :root{
+    --steel:#23282E;--steel-2:#2C323A;--steel-3:#1C2026;
+    --sub:#9AA3AD;--sub-2:#B9C1CA;
+    --warn:#FFD23F;--alert:#E8402A;
+    --ink:#E8EAED;--ink-dim:#8A939D;
+    --mono:'JetBrains Mono','Consolas','Courier New',monospace;
+    --ui:'Microsoft YaHei','PingFang SC',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;border-radius:0!important;}
+  html{background:#14171B;}
+  body{font-family:var(--ui);color:var(--ink);background:#14171B;font-size:13px;line-height:1.6;
+    max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:64px;}
+  .mono{font-family:var(--mono);}
+  .tag{font-family:var(--mono);text-transform:uppercase;letter-spacing:0.2em;font-size:9px;
+    color:var(--sub-2);border:1px solid rgba(154,163,173,0.45);padding:2px 7px;display:inline-block;background:rgba(154,163,173,0.06);}
+  .tag--warn{color:#14171B;background:var(--warn);border-color:var(--warn);font-weight:700;}
+  .tag--alert{color:var(--ink);background:rgba(232,64,42,0.16);border-color:var(--alert);font-weight:700;}
+  .plate{background:var(--steel);box-shadow:5px 5px 0 rgba(0,0,0,0.45);border:1px solid #3A414B;}
+  .hazard{height:8px;background:repeating-linear-gradient(-45deg,var(--warn) 0 10px,#1A1D21 10px 20px);}
+  .hazard--thin{height:5px;background:repeating-linear-gradient(-45deg,rgba(255,210,63,0.9) 0 7px,#1A1D21 7px 14px);}
+
+  /* 顶栏：精简顶板 + 汉堡抽屉 */
+  .topbar{position:sticky;top:0;z-index:20;background:var(--steel-3);border-bottom:1px solid #3A414B;
+    display:flex;align-items:center;gap:12px;padding:12px 14px;}
+  .burger{width:38px;height:38px;flex:none;background:var(--steel-2);border:1px solid #4A525C;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 9px;}
+  .burger i{display:block;height:2px;background:var(--sub-2);}
+  .brandmark{width:30px;height:30px;background:var(--warn);clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%);
+    display:flex;align-items:center;justify-content:center;flex:none;}
+  .brandmark svg{width:18px;height:18px;}
+  .tb-title b{display:block;font-size:14px;letter-spacing:0.1em;}
+  .tb-title small{font-family:var(--mono);font-size:8px;letter-spacing:0.28em;color:var(--ink-dim);}
+  .tb-right{margin-left:auto;text-align:right;}
+  .tb-right b{font-family:var(--mono);font-size:13px;display:block;}
+  .tb-right small{font-family:var(--mono);font-size:8px;letter-spacing:0.22em;color:var(--ink-dim);}
+
+  /* 抽屉导航 */
+  .drawer{position:fixed;inset:0;z-index:30;display:none;}
+  .drawer.open{display:block;}
+  .drawer .mask{position:absolute;inset:0;background:rgba(10,12,14,0.72);}
+  .drawer .sheet{position:absolute;left:0;top:0;bottom:0;width:76%;max-width:300px;background:var(--steel);
+    border-right:1px solid #3A414B;box-shadow:6px 0 0 rgba(0,0,0,0.45);
+    animation:slide 0.25s steps(4) both;}
+  @keyframes slide{from{transform:translateX(-24px);opacity:0;}to{transform:none;opacity:1;}}
+  .drawer .sheet header{padding:16px;background:var(--steel-3);}
+  .drawer .sheet header b{font-size:15px;letter-spacing:0.12em;display:block;}
+  .drawer .sheet header small{font-family:var(--mono);font-size:8px;letter-spacing:0.3em;color:var(--ink-dim);}
+  .drawer nav a{display:flex;align-items:center;gap:12px;padding:14px 16px;color:var(--sub-2);text-decoration:none;
+    font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;border-bottom:1px solid #313842;}
+  .drawer nav a svg{width:15px;height:15px;stroke:var(--sub-2);}
+  .drawer nav a.on{color:var(--warn);background:rgba(255,210,63,0.07);}
+  .drawer nav a.on svg{stroke:var(--warn);}
+
+  .wrap{padding:12px 12px 20px;display:flex;flex-direction:column;gap:12px;}
+  .sechead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+  .sechead h2{font-size:13px;letter-spacing:0.18em;font-weight:800;}
+  .sechead h2 small{display:block;font-family:var(--mono);font-size:8px;color:var(--ink-dim);letter-spacing:0.28em;font-weight:400;}
+
+  /* 警报值守条 */
+  .watchband{display:flex;align-items:center;gap:12px;padding:11px 12px;}
+  .lamp{position:relative;width:30px;height:30px;flex:none;}
+  .lamp i{position:absolute;inset:0;border-radius:50%!important;border:2px solid #4A525C;background:#1A1D21;display:block;}
+  .lamp i::before{content:'';position:absolute;inset:5px;border-radius:50%!important;border:2px solid #4A525C;}
+  .lamp i::after{content:'';position:absolute;inset:10px;border-radius:50%!important;background:#3A414B;}
+  .lamp.ok i::after{background:#4DA35A;box-shadow:0 0 6px rgba(77,163,90,0.6);}
+  .lamp.alarm i{border-color:var(--alert);}
+  .lamp.alarm i::before{border-color:var(--alert);}
+  .lamp.alarm i::after{background:var(--alert);box-shadow:0 0 10px rgba(232,64,42,0.8);}
+  .lamp.alarm .sweep{position:absolute;inset:-3px;border-radius:50%!important;
+    background:conic-gradient(rgba(232,64,42,0.55) 0 40deg,transparent 40deg 360deg);
+    animation:sweep 1.2s steps(8) infinite;pointer-events:none;}
+  @keyframes sweep{to{transform:rotate(360deg);}}
+  .watchband .txt b{display:block;font-size:12px;color:var(--alert);}
+  .watchband .txt small{font-family:var(--mono);font-size:8px;letter-spacing:0.18em;color:var(--ink-dim);text-transform:uppercase;}
+
+  /* 仪表窗横滑 */
+  .gaugerow{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .gauge{background:var(--sub);padding:11px 12px;color:#1C2026;box-shadow:inset 0 0 0 1px #C4CBD3;}
+  .gauge .ghead{display:flex;justify-content:space-between;margin-bottom:6px;}
+  .gauge .ghead b{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;}
+  .gauge .ghead small{font-family:var(--mono);font-size:8px;color:#3E464F;}
+  .gauge .val{font-family:var(--mono);font-size:19px;font-weight:800;}
+  .gauge .val small{font-size:10px;font-weight:400;color:#3E464F;}
+  .ticks{display:flex;gap:2px;margin-top:6px;height:12px;padding:2px;background:#1C2026;border:1px solid #14171B;}
+  .ticks i{flex:1;background:#3A414B;}
+  .ticks i.f{background:var(--warn);animation:charge 0.5s steps(6) both;}
+  .ticks.i-steel i.f{background:var(--sub-2);}
+  @keyframes charge{from{opacity:0;}to{opacity:1;}}
+
+  /* 机体卡：单列流 */
+  .unitcard{display:flex;gap:12px;padding:13px 14px;position:relative;}
+  .unitcard.on{background:rgba(255,210,63,0.06);}
+  .unitcard.on::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--warn);}
+  .unitcard .thumb{width:44px;height:44px;flex:none;background:var(--steel-3);border:1px solid #4A525C;display:flex;align-items:center;justify-content:center;}
+  .unitcard .thumb svg{width:28px;height:28px;}
+  .unitcard .uid{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--warn);}
+  .unitcard .uname{font-size:13px;font-weight:700;margin:1px 0 2px;}
+  .unitcard .meta{font-family:var(--mono);font-size:8px;letter-spacing:0.15em;color:var(--ink-dim);text-transform:uppercase;}
+  .unitcard .right{margin-left:auto;align-self:center;text-align:right;}
+  .dot{width:9px;height:9px;border-radius:50%!important;display:inline-block;border:1px solid #14171B;}
+  .dot--ok{background:#4DA35A;}.dot--warn{background:var(--warn);}
+  .dot--alarm{background:var(--alert);box-shadow:0 0 6px rgba(232,64,42,0.7);}
+  .unitcard .right small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:0.2em;color:var(--ink-dim);margin-top:4px;}
+
+  /* 出击管制贴片 */
+  .sortiebox{padding:14px;}
+  .sortiebox .cd b{font-family:var(--mono);font-size:22px;color:var(--warn);}
+  .sortiebox .cd small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:0.25em;color:var(--ink-dim);text-transform:uppercase;}
+  .mechbtn{width:100%;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.18em;font-size:11px;
+    padding:12px;background:var(--steel-2);color:var(--ink);cursor:pointer;position:relative;
+    border:1px solid #4A525C;outline:1px solid #14171B;transition:background 0.2s steps(2);
+    display:flex;align-items:center;justify-content:center;gap:9px;}
+  .mechbtn+.mechbtn{margin-top:9px;}
+  .mechbtn .lampdot{width:8px;height:8px;border-radius:50%!important;background:#3A414B;border:1px solid #14171B;}
+  .mechbtn.primary{background:var(--warn);color:#14171B;border-color:#C7A22E;font-weight:800;}
+  .mechbtn.primary .lampdot{background:#14171B;}
+  .mechbtn.danger{background:rgba(232,64,42,0.12);color:var(--alert);border-color:var(--alert);}
+  .mechbtn.danger .lampdot{background:var(--alert);box-shadow:0 0 5px rgba(232,64,42,0.8);}
+  .mechbtn:active{transform:translate(2px,2px);}
+  .crewrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #2C323A;font-size:12px;}
+  .crewrow:last-child{border-bottom:none;}
+  .avatar{width:26px;height:26px;flex:none;background:var(--sub);color:#1C2026;font-family:var(--mono);font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;}
+  .crewrow small{font-family:var(--mono);font-size:8px;letter-spacing:0.15em;color:var(--ink-dim);display:block;text-transform:uppercase;}
+  .crewrow .right{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--sub-2);}
+
+  .seam{display:flex;align-items:center;gap:8px;color:var(--ink-dim);font-family:var(--mono);font-size:8px;letter-spacing:0.28em;text-transform:uppercase;}
+  .seam::before,.seam::after{content:'';flex:1;height:1px;background:#313842;}
+
+  /* 底部 Tab：移动习惯 */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;z-index:20;
+    background:var(--steel-3);border-top:2px solid #14171B;display:flex;}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;
+    text-decoration:none;color:var(--ink-dim);font-family:var(--mono);font-size:8px;letter-spacing:0.2em;text-transform:uppercase;position:relative;}
+  .tabbar a svg{width:18px;height:18px;stroke:var(--ink-dim);}
+  .tabbar a.on{color:var(--warn);}
+  .tabbar a.on svg{stroke:var(--warn);}
+  .tabbar a.on::before{content:'';position:absolute;left:18%;right:18%;top:-2px;height:3px;background:var(--warn);}
+
+  .seat{animation:seat 0.36s steps(4) both;}
+  @keyframes seat{from{transform:translateY(-8px);opacity:0;}to{transform:none;opacity:1;}}
+  .d1{animation-delay:0.05s;}.d2{animation-delay:0.12s;}.d3{animation-delay:0.2s;}
+</style>
+</head>
+<body>
+
+  <!-- 抽屉导航 -->
+  <div class="drawer" id="drawer">
+    <div class="mask" onclick="document.getElementById('drawer').classList.remove('open')"></div>
+    <div class="sheet">
+      <header><b>钢澜行动 · 机库管制</b><small>OPERATION STEELTIDE // REV 2.4.1</small></header>
+      <div class="hazard--thin"></div>
+      <nav>
+        <a href="#" class="on"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg>机库 ST-01</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>机体队列</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/></svg>维护工单</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 18h16M6 18V9m6 9V5m6 13v-7"/></svg>战况统计</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>值勤人员</a>
+      </nav>
+      <footer style="padding:14px 16px;font-family:var(--mono);font-size:8px;letter-spacing:0.22em;color:var(--ink-dim);">涂装规范 B-7 // 军规内网终端</footer>
+    </div>
+  </div>
+
+  <!-- 精简顶栏 -->
+  <div class="topbar">
+    <button class="burger" aria-label="菜单" onclick="document.getElementById('drawer').classList.add('open')"><i></i><i></i><i></i></button>
+    <div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="#14171B" stroke-width="2.4"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></div>
+    <div class="tb-title"><b>机库 ST-01</b><small>HANGAR OPS // 编队 B-7</small></div>
+    <div class="tb-right"><b id="clock" class="mono">07:42:15</b><small>UTC+8 · 一级待命</small></div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 警报值守 -->
+    <section class="plate watchband seat d1">
+      <div class="lamp alarm"><i></i><span class="sweep"></span></div>
+      <div class="txt">
+        <b>驾驶舱气压调节阀响应延迟 · 待人工确认</b>
+        <small>ALERT // RX-91 UNIT 01 · 07:39:22</small>
+      </div>
+      <span class="tag tag--alert" style="align-self:center;">警报</span>
+    </section>
+    <div class="hazard"></div>
+
+    <!-- 三号机快览仪表 -->
+    <section class="seat d2">
+      <div class="sechead">
+        <h2>玄澜 · 三号机快览<small>RX-78 // UNIT 03 · BAY-03</small></h2>
+        <span class="tag tag--warn">就绪</span>
+      </div>
+      <div class="gaugerow">
+        <div class="gauge">
+          <div class="ghead"><b>装甲</b><small>%</small></div>
+          <div class="val">92<small>/100</small></div>
+          <div class="ticks i-steel"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+        </div>
+        <div class="gauge">
+          <div class="ghead"><b>动力炉</b><small>kW</small></div>
+          <div class="val">1,380</div>
+          <div class="ticks"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="gauge">
+          <div class="ghead"><b>推进剂</b><small>%</small></div>
+          <div class="val">67</div>
+          <div class="ticks"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="gauge">
+          <div class="ghead"><b>舱压</b><small>kPa</small></div>
+          <div class="val">101.2</div>
+          <div class="ticks" style="--x:0;"><i class="f" style="background:#E8402A;"></i><i class="f" style="background:#E8402A;"></i><i class="f" style="background:#E8402A;"></i><i class="f" style="background:#E8402A;"></i><i class="f" style="background:#E8402A;"></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="seam">SEAM // UNIT ROSTER · 板缝编号</div>
+
+    <!-- 机体队列：单列卡 -->
+    <section class="seat d3">
+      <div class="sechead">
+        <h2>机体队列<small>UNIT ROSTER // 05 ACTIVE</small></h2>
+        <span class="tag">编队 B-7</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="plate unitcard on">
+          <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="1.6"><path d="M12 2l3 4v4l3 3v7h-3v-3H9v3H6v-7l3-3V6z"/><circle cx="12" cy="10" r="1.6"/></svg></div>
+          <div>
+            <div class="uid">RX-78 // UNIT 03</div>
+            <div class="uname">玄澜 · 三号机</div>
+            <div class="meta">STANDBY // BAY-03</div>
+          </div>
+          <div class="right"><span class="dot dot--ok"></span><small>就绪</small></div>
+        </div>
+        <div class="plate unitcard">
+          <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#9AA3AD" stroke-width="1.6"><path d="M6 3h12v6l-2 3v9h-3v-4h-2v4H8v-9L6 9z"/><circle cx="12" cy="8" r="1.4"/></svg></div>
+          <div>
+            <div class="uid">MS-06 // UNIT 11</div>
+            <div class="uname">铁鹫 · 十一号机</div>
+            <div class="meta">MAINT // BAY-07</div>
+          </div>
+          <div class="right"><span class="dot dot--warn"></span><small>维护</small></div>
+        </div>
+        <div class="plate unitcard">
+          <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#9AA3AD" stroke-width="1.6"><path d="M4 21V10l4-7h8l4 7v11h-4v-4H8v4z"/><path d="M9 10h6"/></svg></div>
+          <div>
+            <div class="uid">MS-09 // UNIT 04</div>
+            <div class="uname">岩礁 · 四号机</div>
+            <div class="meta">PATROL // SECTOR C</div>
+          </div>
+          <div class="right"><span class="dot dot--ok"></span><small>执勤</small></div>
+        </div>
+        <div class="plate unitcard">
+          <div class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="#E8402A" stroke-width="1.6"><path d="M5 3h14l-2 8 3 4v6h-4v-3H8v3H4v-6l3-4z"/><circle cx="12" cy="9" r="1.4"/></svg></div>
+          <div>
+            <div class="uid">RX-91 // UNIT 01</div>
+            <div class="uname">曦锋 · 一号机</div>
+            <div class="meta">STANDBY // BAY-01</div>
+          </div>
+          <div class="right"><span class="dot dot--alarm"></span><small>警报</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 出击管制 -->
+    <section class="plate sortiebox seat">
+      <div class="sechead" style="margin-bottom:12px;">
+        <h2>出击管制<small>SORTIE // 玄澜三号机</small></h2>
+        <span class="tag tag--warn">一级待命</span>
+      </div>
+      <div class="cd" style="background:var(--steel-3);border:1px solid #3A414B;padding:11px 13px;margin-bottom:12px;">
+        <b id="countdown">T-00:04:32</b>
+        <small>弹射轨充能 80% // 预计 00:00:58 充满</small>
+      </div>
+      <button class="mechbtn primary"><span class="lampdot"></span>出击许可 // SORTIE</button>
+      <button class="mechbtn"><span class="lampdot"></span>舱压自检</button>
+      <button class="mechbtn danger"><span class="lampdot"></span>紧急制动</button>
+      <div style="margin-top:13px;">
+        <div class="crewrow"><span class="avatar">凌</span><div><b>凌霜野</b><small>P-01 // 少校 · 适性 S</small></div><span class="right">确认</span></div>
+        <div class="crewrow"><span class="avatar">贺</span><div><b>贺远声</b><small>P-02 // 上尉 · 适性 A</small></div><span class="right">待确认</span></div>
+        <div class="crewrow"><span class="avatar">白</span><div><b>白鹭洲</b><small>OP-03 // 管制员</small></div><span class="right">在岗</span></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 底部 Tab -->
+  <nav class="tabbar">
+    <a href="#" class="on"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg>机库</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>队列</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/></svg>工单</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 18h16M6 18V9m6 9V5m6 13v-7"/></svg>战况</a>
+  </nav>
+
+<script>
+  var h=7,m=42,s=15;
+  function pad(n){return (n<10?'0':'')+n;}
+  setInterval(function(){
+    s++;if(s===60){s=0;m++;}if(m===60){m=0;h++;}
+    document.getElementById('clock').textContent=pad(h)+':'+pad(m)+':'+pad(s);
+  },1000);
+  var cd=272;
+  setInterval(function(){
+    if(cd>0)cd--;
+    document.getElementById('countdown').textContent='T-00:'+pad(Math.floor(cd/60))+':'+pad(cd%60);
+  },1000);
+</script>
+</body>
+</html>
