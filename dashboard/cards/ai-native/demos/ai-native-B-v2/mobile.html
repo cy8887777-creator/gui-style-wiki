@@ -1,379 +1,599 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16161E">
-<meta name="description" content="问π WenPi：AI 原生深底单列对话演示，旅行规划与代码调试双场景，流式生成可中断">
-<title>问π WenPi · AI 原生对话演示</title>
+<title>析语 · 对话式数据分析</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#16161E;--ug:#3F3F5A;--in:#7C7CF0;--bk:#232330;--fg:#E8E8F2;--sub:#9A9AB0;--line:rgba(232,232,242,.08);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-html,body{height:100%}
-body{background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden}
-::selection{background:rgba(124,124,240,.38)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
-svg{display:block;flex:0 0 auto}
-.top-nav{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px 10px;border-bottom:1px solid var(--line)}
-.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--in);color:#FFFFFF;font-weight:700;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -7px 10px rgba(22,22,30,.28)}
-.brand-txt{flex:1;min-width:0}
-.brand-txt b{display:block;font-size:15px;line-height:1.35}
-.brand-txt span{display:block;font-size:11px;color:var(--sub);line-height:1.4}
-.new-chat{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:16px;padding:6px 11px}
-.new-chat:active{background:rgba(232,232,242,.06);color:var(--fg)}
-.thread-canvas{flex:1 1 auto;overflow-y:auto;padding:18px 14px 10px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth;overscroll-behavior:contain}
-.thread-canvas::-webkit-scrollbar{width:0}
-.chip-time{align-self:center;font-size:11px;color:var(--sub);background:rgba(232,232,242,.05);border-radius:16px;padding:3px 11px}
-.msg-user,.msg-ai{display:flex;flex-direction:column;opacity:0;transform:translateY(10px);animation:rise .45s cubic-bezier(.4,0,.2,1) forwards}
-.msg-user{align-items:flex-end}
-.msg-ai{align-items:stretch}
-@keyframes rise{to{opacity:1;transform:none}}
-.bubble-user{max-width:75%;background:var(--ug);border-radius:16px;padding:10px 13px;font-size:15px;box-shadow:inset 0 1px 0 rgba(232,232,242,.07)}
-.ai-row{display:flex;align-items:center;gap:7px;margin:0 0 6px 2px}
-.ai-face{width:22px;height:22px;border-radius:7px;background:var(--in);color:#FFFFFF;font-size:13px;font-weight:700;font-style:normal;line-height:1;display:flex;align-items:center;justify-content:center}
-.ai-row b{font-size:12px;font-weight:600}
-.ai-row span{font-size:11px;color:var(--sub);margin-left:2px}
-.reply-ai{background:var(--bk);border:1px solid rgba(124,124,240,.24);border-radius:16px;padding:13px 14px}
-.md-body p{margin:0 0 9px}
-.md-body p:last-child{margin-bottom:0}
-.md-body strong{color:#FFFFFF;font-weight:600}
-.md-body ul{list-style:none;margin:2px 0 11px}
-.md-body li{position:relative;padding-left:15px;margin-bottom:6px}
-.md-body li:last-child{margin-bottom:0}
-.md-body li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--in)}
-.md-body code{font-family:var(--mono);font-size:12.5px;background:rgba(124,124,240,.13);border-radius:5px;padding:1px 5px}
-.table-wrap{overflow-x:auto;margin:2px 0 8px;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
-.table-wrap::-webkit-scrollbar{height:4px}
-.table-wrap::-webkit-scrollbar-thumb{background:rgba(232,232,242,.14);border-radius:16px}
-.table-wrap table{border-collapse:collapse;min-width:560px;width:100%;font-size:12.5px;line-height:1.55}
-.table-wrap th{background:rgba(124,124,240,.12);text-align:left;font-weight:600;padding:7px 11px;white-space:nowrap;border-bottom:1px solid var(--line)}
-.table-wrap td{padding:7px 11px;vertical-align:top;border-bottom:1px solid var(--line);color:rgba(232,232,242,.82)}
-.table-wrap td strong{color:#FFFFFF;font-weight:600}
-.table-wrap tr:last-child td{border-bottom:0}
-.tbl-hint{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sub);margin:0 0 12px}
-.confidence-bar{margin:2px 0 12px}
-.cf-l{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--sub);margin-bottom:5px}
-.cf-l b{color:var(--fg);font-weight:600;font-size:12px}
-.cf-track{height:5px;border-radius:16px;background:rgba(232,232,242,.08);overflow:hidden}
-.cf-fill{display:block;height:100%;border-radius:16px;background:var(--in)}
-.ctx-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(232,232,242,.03)}
-.ctx-h{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin-bottom:6px}
-.ctx-list{display:flex;flex-direction:column}
-.ctx-list a{display:flex;align-items:flex-start;gap:8px;padding:7px 0;text-decoration:none;color:var(--fg);font-size:12.5px;line-height:1.55;border-bottom:1px dashed var(--line)}
-.ctx-list a:last-child{border-bottom:0}
-.ctx-list a:active{color:var(--in)}
-.ctx-list em{font-style:normal;display:block;font-size:11px;color:var(--sub)}
-.src-badge{flex:0 0 auto;font-size:10px;color:var(--sub);border:1px solid var(--line);border-radius:16px;padding:1px 7px;margin-top:2px;white-space:nowrap}
-.src-toast{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:11px;line-height:1.6;color:var(--in)}
-.code-block{background:var(--bk);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:2px 0 11px}
-.cb-head{display:flex;align-items:center;justify-content:space-between;padding:6px 11px;border-bottom:1px solid var(--line);font-size:11px;color:var(--sub)}
-.code-block pre{margin:0;padding:10px 12px;overflow-x:auto;font:12px/1.65 var(--mono);color:var(--fg)}
-.code-block pre::-webkit-scrollbar{height:4px}
-.code-block .cm{color:var(--sub)}
-.code-block .del{color:var(--sub);text-decoration:line-through}
-.code-block .add{color:var(--fg)}
-.code-block .kw{color:var(--in)}
-.reply-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
-.act-btn{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--sub);border:1px solid var(--line);border-radius:16px;padding:5px 11px}
-.act-btn:active{color:var(--fg);background:rgba(232,232,242,.05)}
-.act-btn.ok{color:var(--in);border-color:rgba(124,124,240,.45)}
-.foot-note{margin-left:auto;font-size:10.5px;color:var(--sub)}
-.alt-note{display:none;margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--sub);border-left:2px solid var(--in);padding-left:9px}
-.alt-note.on{display:block;animation:noteIn .24s cubic-bezier(.4,0,.2,1)}
-.src-toast{animation:noteIn .24s cubic-bezier(.4,0,.2,1)}
-@keyframes noteIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.typing-dots{display:inline-flex;align-items:center;gap:5px;height:18px;margin:2px 0 6px}
-.typing-dots i{width:6px;height:6px;border-radius:50%;background:var(--in);animation:pulse 1.1s ease-in-out infinite}
-.typing-dots i:nth-child(2){animation-delay:.16s}
-.typing-dots i:nth-child(3){animation-delay:.32s}
-@keyframes pulse{0%,100%{opacity:.25;transform:scale(.82)}50%{opacity:1;transform:scale(1)}}
-.stream-body{white-space:pre-wrap}
-.caret{display:inline-block;width:2px;height:1em;background:var(--in);vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(2,start) infinite}
+:root{
+  --bg:#16161E; --bg-2:#191922; --panel:#1B1B25; --panel-2:#20202C;
+  --line:#232330; --line-2:#2A2A38;
+  --ink:#EAEAF2; --ink-2:#9C9CB0; --ink-3:#6E6E84;
+  --bubble:#3F3F5A; --ai:#7C7CF0; --ai-hi:#A6A6FF; --ai-soft:rgba(124,124,240,.13);
+  --mono:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{height:100%;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
+.ic{width:16px;height:16px;fill:currentColor;flex:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--ai-hi);text-decoration:none}
+::selection{background:rgba(124,124,240,.32)}
+::-webkit-scrollbar{width:0;height:0}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto}
+
+/* ---- 顶部极简导航 ---- */
+.topbar{height:50px;flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 8px;border-bottom:1px solid var(--line);background:var(--bg)}
+.tb-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;color:var(--ink-2);transition:background .3s,color .3s}
+.tb-btn:active{background:var(--panel-2);color:var(--ink)}
+.tb-c{display:flex;align-items:center;gap:8px;justify-self:center}
+.logo{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#8888F4,#6F6FE2);display:grid;place-items:center;color:#FFFFFF;flex:none}
+.logo .ic{width:14px;height:14px}
+.tb-c b{font-size:15px;font-weight:700}
+.avatar{width:28px;height:28px;border-radius:50%;display:block;justify-self:center}
+
+/* ---- 对话流主画布 ---- */
+.main{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.stream{flex:1;overflow-y:auto;padding:18px 16px 8px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop{animation:pop .3s ease}
+
+/* 用户气泡（右，中性灰） */
+.msg-user{margin:4px 0 22px;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.bubble-user{max-width:82%;background:var(--bubble);color:#F0F0F8;border-radius:16px;padding:9px 14px;line-height:1.7}
+.ctx-cards{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.ctx-card{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line-2);border-radius:12px;padding:7px 10px;max-width:86vw}
+.ctx-ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--ai-soft);color:var(--ai);flex:none}
+.ctx-ico .ic{width:15px;height:15px}
+.ctx-card img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none;background:#262633}
+.ctx-card b{display:block;font-family:var(--mono);font-weight:600;font-size:11.5px;line-height:1.5;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.ctx-card span{display:block;color:var(--ink-3);font-size:11px;line-height:1.4}
+
+/* AI 回复块（左宽栏） */
+.msg-ai{margin:0 0 24px}
+.ai-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ai-ava{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ai-soft);color:var(--ai);flex:none}
+.ai-ava .ic{width:14px;height:14px}
+.ai-name{font-size:12.5px;color:var(--ink-2);font-weight:600}
+.ai-tag{font-size:10.5px;color:var(--ai);background:var(--ai-soft);border-radius:999px;padding:2px 8px}
+.ai-panel{background:var(--panel);border:1px solid rgba(124,124,240,.16);border-radius:16px;padding:13px 14px;box-shadow:0 0 28px rgba(124,124,240,.05)}
+.ai-body{display:flex;flex-direction:column;gap:12px}
+.ai-body p{line-height:1.7}
+.ai-body strong.hl{color:var(--ai-hi);font-weight:600}
+.ai-body em.soft{color:var(--ink-2);font-style:italic;font-size:13px}
+
+/* 推理摘要条 */
+.think{display:flex;align-items:flex-start;gap:8px;background:rgba(124,124,240,.07);border:1px solid rgba(124,124,240,.16);border-radius:12px;padding:8px 11px;font-size:12px;color:var(--ink-2);line-height:1.6}
+.think .ic{width:13px;height:13px;color:var(--ai);margin-top:3px}
+.think b{color:var(--ink);font-family:var(--mono);font-weight:600;font-size:11px}
+
+/* 图表（数据可视化，内联 SVG） */
+.chart{background:#14141C;border:1px solid var(--line);border-radius:12px;padding:10px 10px 6px}
+.chart figcaption{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-2);margin-bottom:6px}
+.chart figcaption .ic{width:12px;height:12px;color:var(--ai)}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--mono)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.anim .b{transform-origin:center bottom;animation:grow .3s ease both}
+.anim .h{transform-origin:left center;animation:growX .3s ease both}
+
+/* 数据表格：横向滚动流式重排 */
+.tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl-wrap table{width:100%;min-width:430px;border-collapse:collapse;font-size:12.5px}
+.tbl-wrap th{background:var(--bg-2);color:var(--ink-3);font-weight:500;text-align:left;padding:8px 12px;font-size:11.5px;white-space:nowrap}
+.tbl-wrap td{padding:8px 12px;border-top:1px solid var(--line);white-space:nowrap}
+.tbl-wrap th.num,.tbl-wrap td.num{text-align:right;font-family:var(--mono);font-size:12px}
+.tbl-wrap td.up{color:var(--ai-hi)}
+.tbl-wrap tfoot td{border-top:1px solid var(--line-2);background:var(--bg-2);font-weight:600}
+@keyframes rowIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.rowin{animation:rowIn .3s ease both}
+
+/* 代码块 */
+.code{background:#101018;border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
+.code-head{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 11px;border-bottom:1px solid var(--line)}
+.code-head .lang{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--ink-3)}
+.code-head .lang .ic{width:12px;height:12px;color:var(--ai)}
+.code-copy{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3);padding:4px 9px;border-radius:7px;transition:background .3s,color .3s}
+.code-copy:active{background:var(--panel-2);color:var(--ink)}
+.code-copy .ic{width:12px;height:12px}
+.code pre{padding:11px 12px;font:12px/1.65 var(--mono);color:#C4C4D8;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* 来源标注 */
+.src-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-3);line-height:1.6;border-top:1px dashed var(--line);padding-top:10px}
+.src-line .ic{width:12px;height:12px;color:var(--ai)}
+.src-line a{font-family:var(--mono);font-size:11px}
+
+/* 内联轻交互操作条 */
+.acts{display:flex;align-items:center;gap:2px;padding-top:2px;flex-wrap:wrap}
+.acts button{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-3);padding:6px 9px;border-radius:9px;transition:background .3s,color .3s}
+.acts button:active{background:var(--panel-2);color:var(--ink)}
+.acts button.on{color:var(--ai)}
+.acts .ic{width:13px;height:13px}
+.acts .icbtn{padding:6px 7px}
+.acts-sep{width:1px;height:13px;background:var(--line-2);margin:0 4px}
+
+/* 打字指示与流式光标 */
+.typing{display:inline-flex;gap:5px;padding:5px 2px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--ai);opacity:.3;animation:tp 1.1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.16s}
+.typing i:nth-child(3){animation-delay:.32s}
+@keyframes tp{0%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.caret{display:inline-block;width:2px;height:1em;background:var(--ai);vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-.stop-note{font-size:12px;color:var(--sub);border-left:2px solid var(--in);padding-left:9px;margin-top:6px}
-.stream-note{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:11px;color:var(--sub)}
-.dock-area{flex:0 0 auto;display:flex;flex-direction:column;transition:transform .2s cubic-bezier(.4,0,.2,1)}
-.stop-btn{display:flex;align-items:center;gap:6px;margin:0 auto 10px;font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:16px;padding:6px 14px;background:var(--bk)}
-.stop-btn:active{color:var(--fg)}
-.stop-btn[hidden]{display:none}
-.input-dock{padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
-.input-box{display:flex;align-items:flex-end;gap:8px;background:var(--bk);border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 13px}
-.input-box:focus-within{border-color:rgba(124,124,240,.4)}
-.input-box textarea{flex:1;min-width:0;background:none;border:0;outline:0;resize:none;color:var(--fg);font-family:inherit;font-size:14px;line-height:1.6;max-height:96px;padding:4px 0}
-.input-box textarea::placeholder{color:var(--sub)}
-.send-btn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--in);color:#FFFFFF;display:flex;align-items:center;justify-content:center;transition:transform .15s cubic-bezier(.4,0,.2,1)}
-.send-btn:active{transform:scale(.9)}
-.dock-note{margin:6px 2px 0;font-size:10.5px;color:var(--sub);text-align:center}
-.new-chat:focus-visible,.stop-btn:focus-visible,.act-btn:focus-visible,.send-btn:focus-visible{outline:2px solid rgba(124,124,240,.55);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.msg-user,.msg-ai,.alt-note.on,.src-toast{animation:none;opacity:1;transform:none}.typing-dots i,.caret{animation:none}.thread-canvas{scroll-behavior:auto}.dock-area,.send-btn{transition:none}}
+
+/* 停止生成 / 已停止 */
+.stop-row{display:flex;justify-content:center;padding:2px 0}
+.stop-btn{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 14px}
+.stop-btn .ic{width:11px;height:11px;color:var(--ai)}
+.stopped{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-3);background:var(--panel-2);border-radius:10px;padding:7px 11px}
+.stopped .ic{width:12px;height:12px;flex:none}
+
+/* 常驻底部输入框（唯一主动作） */
+.composer-wrap{flex:none;border-top:1px solid var(--line);padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg)}
+.chips{display:flex;gap:8px;margin-bottom:8px;overflow-x:auto;scrollbar-width:none;transition:opacity .3s}
+.chips::-webkit-scrollbar{display:none}
+.chip{font-size:12px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;background:var(--panel);white-space:nowrap;flex:none;transition:color .3s,border-color .3s}
+.chip:active{color:var(--ai-hi);border-color:rgba(124,124,240,.4)}
+.composer{background:var(--panel);border:1px solid var(--line-2);border-radius:16px;display:flex;align-items:flex-end;gap:4px;padding:6px 6px 6px 4px;transition:border-color .3s,box-shadow .3s}
+.composer:focus-within{border-color:rgba(124,124,240,.5);box-shadow:0 0 0 3px rgba(124,124,240,.12)}
+.btn-ref{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;color:var(--ink-3);border-radius:10px}
+.btn-ref .ic{width:15px;height:15px}
+.composer textarea{flex:1;min-width:0;background:none;border:0;outline:0;resize:none;color:var(--ink);font:inherit;font-size:15px;line-height:1.6;max-height:96px;padding:5px 2px}
+.composer textarea::placeholder{color:var(--ink-3)}
+.btn-send{width:34px;height:34px;border-radius:11px;background:var(--ai);color:#FFFFFF;display:grid;place-items:center;flex:none;transition:opacity .3s}
+.btn-send:disabled{opacity:.35}
+.btn-send .ic{width:15px;height:15px}
+.composer-wrap.busy .chips{opacity:.4;pointer-events:none}
+.disclaim{margin:7px auto 0;text-align:center;font-size:10.5px;color:var(--ink-3)}
+
+/* 回到底部 / toast */
+.to-bottom{position:absolute;right:14px;bottom:104px;width:32px;height:32px;border-radius:50%;background:var(--panel);border:1px solid var(--line-2);color:var(--ink-2);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:20}
+.to-bottom.show{opacity:1;pointer-events:auto}
+.to-bottom .ic{width:14px;height:14px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);background:var(--panel-2);border:1px solid var(--line-2);color:var(--ink);font-size:12.5px;border-radius:12px;padding:9px 15px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:80;max-width:82vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---- 抽屉式会话历史（390px 重排：侧栏转抽屉） ---- */
+.overlay{position:fixed;inset:0;background:rgba(6,6,10,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(80vw,320px);background:var(--bg-2);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .3s ease;z-index:50;display:flex;flex-direction:column;padding:14px 12px;gap:12px}
+body.drawer-open .drawer{transform:none}
+body.drawer-open .overlay{opacity:1;pointer-events:auto}
+.dr-head{display:flex;align-items:center;gap:9px;padding:2px 6px}
+.dr-head .logo{width:24px;height:24px}
+.dr-head b{font-size:15px}
+.dr-head span{font-size:11px;color:var(--ink-3)}
+.btn-new{display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:12px;padding:9px 12px;font-size:13.5px}
+.btn-new .ic{color:var(--ai);width:15px;height:15px}
+.search{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line-2);border-radius:12px;padding:8px 10px;color:var(--ink-3)}
+.search .ic{width:14px;height:14px}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font-size:13px}
+.search input::placeholder{color:var(--ink-3)}
+.hist{flex:1;overflow-y:auto;margin:0 -6px;padding:0 6px}
+.hist-group{font-size:11px;color:var(--ink-3);letter-spacing:.04em;margin:13px 8px 5px}
+.hist-item{display:block;width:100%;text-align:left;font-size:13px;color:var(--ink-2);padding:8px 10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-item.active{background:var(--ai-soft);color:var(--ink)}
+.dr-foot{font-size:11px;color:var(--ink-3);border-top:1px solid var(--line);padding:11px 8px 2px;line-height:1.6}
 </style>
 </head>
 <body>
-<header class="top-nav">
-  <div class="brand-mark" aria-hidden="true">π</div>
-  <div class="brand-txt"><b>问π</b><span>WenPi · 旅行与代码搭子 · 演示对话</span></div>
-  <button class="new-chat" type="button"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 3.4v9.2M3.4 8h9.2"/></svg>新对话</button>
-</header>
-<main class="thread-canvas" id="thread">
-<div class="chip-time">今天 09:12 · 新对话</div>
-<div class="msg-user">
-  <div class="bubble-user">我和对象下周五到周日想去杭州，两个人预算 3000 以内，不想排长队，帮我们排一份三天行程，晚上想看一次夜景。</div>
-</div>
-<div class="msg-ai">
-  <div class="ai-row"><i class="ai-face">π</i><b>问π</b><span>09:12 · 已核对 3 处官方信息</span></div>
-  <div class="reply-ai">
-    <div class="md-body">
-      <p>可以，预算够用。先给三条关键判断：<strong>住西湖东圈</strong>步行就能看夜景；<strong>灵隐寺要提前一天预约</strong>；周六上午 10 点后西湖各码头开始排队，建议 <strong>8:30 前出门</strong>。行程表格在下面，可直接左右滑动。</p>
-      <ul>
-        <li>交通：去程 G7525 城站下车，返程 G7358，二等座人均约 73 元；</li>
-        <li>住宿：龙翔桥地铁站旁连锁酒店两晚，约 560 元/晚，步行 6 分钟到湖边；</li>
-        <li>门票大头：灵隐寺飞来峰 45×2、西湖游船 55×2，其余安排免费街区与绿道；</li>
-        <li>穿衣：11 月底杭州 8-16℃，早晚偏凉，带一件防风外套和舒服的鞋。</li>
-      </ul>
+
+<!-- 图标 sprite：mingcute（MingCute Icon，Apache-2.0）+ ph:database（Phosphor，MIT），fill=currentColor -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" d="m9.53 15.846l.177-.139l5-5c.359-.409.405-1.009 0-1.414c-.404-.405-1.004-.358-1.414 0l-5 5l-.14.176l-5.15-2.981c-.521-.34-.772-.956-.532-1.554c.137-.342.401-.562.733-.703l15.611-5.647c.468-.144.954-.063 1.309.292s.435.841.291 1.309l-5.646 15.61c-.141.333-.361.597-.704.734c-.597.24-1.213-.011-1.553-.532Z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path fill="currentColor" d="M18.324 4.026C19.308 4.186 19.961 5.031 20 6v12c-.046 1.146-.854 1.954-2 2H6c-.535-.022-1.03-.202-1.414-.586S4.022 18.535 4 18V6c.046-1.146.854-1.954 2-2h12Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path fill="currentColor" d="M17 20.057c-.063 1.1-.843 1.88-1.943 1.943H3.943c-.445-.026-.846-.153-1.198-.435c-.47-.377-.711-.915-.745-1.508V8.943c.026-.445.153-.846.435-1.198c.377-.47.915-.711 1.508-.745h11.114c1.1.063 1.88.843 1.943 1.943ZM4.006 9.006v10.988h10.988V9.006ZM18 17v-2l1.994-.006V4.006H9.006L9 6H7V3.943c.034-.593.275-1.131.745-1.508c.352-.282.753-.409 1.198-.435h11.114c.445.026.846.153 1.198.435c.47.377.711.915.745 1.508v11.114c-.026.445-.153.846-.435 1.198c-.377.47-.915.711-1.508.745Z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path fill="currentColor" d="M9.414 17h3.565c1.876-.04 3.577-.811 4.746-2.303c.841-1.073 1.246-2.364 1.275-3.718V10l.034-.259c.226-.842 1.396-.996 1.832-.241c.101.175.121.302.134.5v1a8.8 8.8 0 0 1-.247 1.978c-.75 3.022-3.357 5.42-6.432 5.912A9 9 0 0 1 13 19H9.414l.793.793c.131.149.207.254.259.448c.226.843-.711 1.561-1.466 1.125l-.207-.159l-2.5-2.5C6.114 18.503 6 18.278 6 18s.114-.503.293-.707l2.5-2.5l.207-.159c.755-.436 1.692.282 1.466 1.125c-.052.194-.128.299-.259.448Zm5.172-12l-.793-.793c-.131-.149-.207-.254-.259-.448c-.226-.843.711-1.561 1.466-1.125l.207.159l2.5 2.5c.179.204.293.429.293.707s-.114.503-.293.707l-2.5 2.5l-.207.159c-.755.436-1.692-.282-1.466-1.125c.052-.194.128-.299.259-.448L14.586 7h-3.565c-1.876.04-3.577.811-4.746 2.303c-.841 1.073-1.246 2.364-1.275 3.718V14l-.034.259c-.226.842-1.396.996-1.832.241c-.101-.175-.121-.302-.134-.5v-1a8.8 8.8 0 0 1 .247-1.978C3.997 8 6.604 5.602 9.679 5.11A9 9 0 0 1 11 5Z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="currentColor" d="M7.423 19.918c-.661.101-1.319.142-1.955-.108c-2.014-.792-2.469-3.415-2.469-5.31c0-1.321.178-2.742.876-3.894c.469-.774 1.193-1.391 2.1-1.562c.288-.054.6-.034.89-.064c.286-.03.351-.055.612-.121c.328-.797.483-1.657.537-2.516l.012-.688c-.011-.243-.051-.462-.035-.708a2.67 2.67 0 0 1 .639-1.548c.853-.999 2.276-1.163 3.383-.477c.457.283.819.691 1.107 1.14c.753 1.176.828 2.582.872 3.938h4.688c.478.019.925.115 1.353.339c1.149.602 1.731 1.849 1.572 3.114l-.787 4.721c-.552 2.884-2.647 5.134-5.564 5.699a7 7 0 0 1-1.313.127h-2.062c-1.786-.045-3.29-.724-4.456-2.082M13.42 10c-.619-.05-1.153-.416-1.355-1.021c-.138-.412-.068-.949-.087-1.382c-.025-.543-.063-1.096-.194-1.625c-.124-.503-.693-1.697-1.4-1.442c-.455.163-.375.669-.359 1.039l-.015.9a11.3 11.3 0 0 1-.292 1.962c-.342 1.406-1.143 2.644-1.505 4.047c-.257.996-.229 1.988-.142 3.007c.054.62.097 1.273.249 1.88c.33 1.324 1.473 2.288 2.79 2.555c.305.061.505.072.819.08h1.964c.376-.009.613-.022.98-.093c2.102-.407 3.584-2.04 3.98-4.109l.766-4.594c.042-.337-.026-.657-.271-.905c-.205-.208-.464-.287-.749-.299Zm-6.836.997c-.197.018-.354.029-.525.136c-1.428.893-1.429 5.842 0 6.734c.119.075.228.095.36.121c-.22-.747-.274-1.559-.34-2.332c-.153-1.771-.083-2.98.505-4.659"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="currentColor" d="M13.992 16c-.044 1.356-.119 2.762-.872 3.938c-.288.449-.65.857-1.107 1.14c-1.107.686-2.53.522-3.383-.477a2.67 2.67 0 0 1-.639-1.548c-.016-.245.024-.465.035-.708l-.012-.688c-.054-.859-.209-1.719-.537-2.516c-.261-.066-.326-.091-.612-.121c-.29-.03-.602-.01-.89-.064c-.907-.171-1.631-.788-2.1-1.562c-.698-1.152-.876-2.573-.876-3.894c0-1.895.455-4.518 2.469-5.31c.636-.25 1.294-.209 1.955-.108C8.589 2.724 10.093 2.045 11.879 2h2.062c.504.012.816.031 1.313.127c2.917.565 5.012 2.815 5.564 5.699l.787 4.721c.159 1.265-.423 2.512-1.572 3.114c-.428.224-.875.32-1.353.339Zm4.814-2.017c.58-.095.882-.637.813-1.187l-.766-4.594c-.396-2.069-1.878-3.702-3.98-4.109a5 5 0 0 0-.98-.093h-1.964c-1.044.026-2.05.379-2.783 1.145c-.728.762-.876 1.584-.995 2.597c-.148 1.261-.259 2.537.062 3.78c.283 1.095.828 2.075 1.223 3.126c.173.458.295.931.387 1.412c.094.485.156.978.187 1.471l.015.9c-.016.374-.098.776.285 1.002c.545.322 1.1-.483 1.29-.872c.317-.651.346-1.449.378-2.158c.027-.611-.084-1.27.303-1.797c.279-.381.679-.569 1.139-.606h5.179ZM6.419 6.012c-.132.026-.241.046-.36.121c-1.428.892-1.428 5.841 0 6.734c.171.107.328.118.525.136c-.262-.748-.473-1.509-.55-2.301c-.102-1.057.008-2.143.131-3.193c.058-.5.111-1.012.254-1.497"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path fill="currentColor" d="M13 13v6c-.036.543-.428 1-1 1s-.964-.457-1-1v-6H5c-.543-.036-1-.428-1-1s.457-.964 1-1h6V5c.036-.543.428-1 1-1s.964.457 1 1v6h6c.543.036 1 .428 1 1s-.457.964-1 1Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="m13 11.586l2.207 2.207c.424.485.38 1.238-.213 1.577c-.406.232-.864.132-1.201-.163l-2.5-2.5a1 1 0 0 1-.217-.324A1 1 0 0 1 11 12V7c.026-.46.305-.865.771-.974c.645-.15 1.193.344 1.229.974Zm7.868.904c-.612 3.445-3.219 6.192-5.964 8.164l-1.33.885c-.49.302-.976.627-1.574.627c-.214 0-.427-.037-.629-.109c-.333-.119-.646-.334-.945-.518q-.95-.585-1.838-1.261c-3.344-2.548-6.17-6.225-5.481-10.67a9 9 0 0 1 1.87-4.237C8.747.673 16 .94 19.416 5.9a9 9 0 0 1 1.346 3.036a8.85 8.85 0 0 1 .106 3.554M12 20.147c2.761-1.594 5.823-4.142 6.735-7.313C20.007 8.415 16.556 4 12 4s-8.007 4.415-6.735 8.834c.912 3.171 3.974 5.719 6.735 7.313"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="currentColor" d="M2.741 18.966C1.643 18.672 1.796 17.079 3 17h18c.543.036 1 .428 1 1s-.457.964-1 1H3Zm0-6C1.643 12.672 1.796 11.079 3 11h18c.543.036 1 .428 1 1s-.457.964-1 1H3Zm0-6C1.643 6.672 1.796 5.079 3 5h18c.543.036 1 .428 1 1s-.457.964-1 1H3Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M14.236 6.265c.713.157.891.948 1.165 1.513l.392.746a11.7 11.7 0 0 0 3.337 3.7l.7.465c.594.372 1.346.697 1.142 1.562a1 1 0 0 1-.201.398c-.245.301-.619.461-.941.662a11.7 11.7 0 0 0-4.037 4.165a8 8 0 0 0-.501.991c-.252.588-.538 1.293-1.292 1.293c-.887 0-1.091-.897-1.401-1.538l-.392-.746q-.418-.728-.934-1.391a11.7 11.7 0 0 0-3.103-2.774c-.322-.202-.691-.368-.937-.67A1 1 0 0 1 7 13.998c0-.71.657-.987 1.17-1.309l.7-.465a11.7 11.7 0 0 0 3.337-3.699c.231-.405.342-.623.501-.992c.287-.668.632-1.466 1.528-1.268m-7.893-.687c.422.142.556.484.743.848a3.7 3.7 0 0 0 1.051 1.31l.615.439c.203.185.361.426.397.703c.094.73-.536 1.013-1.011 1.386a3.66 3.66 0 0 0-1.052 1.31c-.278.545-.493.979-1.208.906c-.581-.06-.73-.45-.964-.906a3.7 3.7 0 0 0-.452-.717a4 4 0 0 0-.947-.835c-.166-.109-.369-.208-.496-.367a1.08 1.08 0 0 1-.212-.792c.084-.642.613-.78 1.056-1.127a3.7 3.7 0 0 0 1.051-1.31c.235-.457.388-.835.97-.898c.154-.016.312 0 .459.05M11 3c1.343.155 1.343 1.845 0 2c-.155 1.343-1.845 1.343-2 0c-1.343-.155-1.343-1.845 0-2c.155-1.343 1.845-1.343 2 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="currentColor" d="m15.605 14.191l5.102 5.102c.359.409.404 1.01 0 1.414s-1.005.359-1.414 0l-5.102-5.102c-.696.482-1.408.878-2.226 1.116a7.03 7.03 0 0 1-8.213-3.56a7.03 7.03 0 0 1-.721-3.834a7.02 7.02 0 0 1 1.8-4.049a7.03 7.03 0 0 1 3.84-2.153a7.05 7.05 0 0 1 4.49.627a7.03 7.03 0 0 1 3.56 8.213c-.238.818-.634 1.53-1.116 2.226M9.517 5.024a5 5 0 0 0-2.888 1.285c-3.532 3.228-.904 9.121 3.854 8.667a5 5 0 0 0 2.888-1.285c3.532-3.228.904-9.121-3.854-8.667"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><path fill="currentColor" d="M21 19.057c-.063 1.1-.843 1.88-1.943 1.943H4.943c-.445-.026-.846-.153-1.198-.435c-.47-.377-.711-.915-.745-1.508V4.943c.026-.445.153-.846.435-1.198c.377-.47.915-.711 1.508-.745h14.114c.593.034 1.131.275 1.508.745c.282.352.409.753.435 1.198ZM5 10l.006 8.994L8 19v-9Zm5 0v9l8.994-.006L19 10ZM5.006 5.006L5 8h3V5ZM10 5v3h9l-.006-2.994Z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path fill="currentColor" d="M5.006 8.006v10.988h10.988l.006-.051V13c.042-.639.603-1.142 1.259-.966c.453.122.711.515.741.966v6c-.029.799-.474 1.524-1.224 1.84c-.247.104-.509.15-.776.16H5c-.569-.021-1.103-.239-1.487-.667C3.18 19.961 3.018 19.494 3 19V8c.01-.267.056-.529.16-.776C3.476 6.474 4.201 6.029 5 6h6c.451.03.844.288.966.741c.176.656-.327 1.217-.966 1.259H5.057ZM17.586 5H15c-1.204-.079-1.357-1.672-.259-1.966L15 3h5c.271.018.511.096.707.293c.197.196.275.436.293.707v5l-.034.259c-.294 1.098-1.887.945-1.966-.259V6.414l-8.293 8.293c-.409.359-1.01.404-1.414 0s-.359-1.005 0-1.414Z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path fill="currentColor" d="M5.006 19.994h13.988l.006-.051V16l.034-.259a1.01 1.01 0 0 1 1.466-.607c.322.186.476.506.5.866v4c-.027.721-.385 1.384-1.024 1.742A2.1 2.1 0 0 1 19 22H5a2.3 2.3 0 0 1-.566-.085C3.575 21.662 3.032 20.878 3 20v-4c.03-.451.288-.844.741-.966c.656-.176 1.217.327 1.259.966v3.943ZM11 13.243V3c.036-.543.428-1 1-1s.964.457 1 1v10.243l2.535-2.536l.208-.159a1.01 1.01 0 0 1 1.466.607c.096.36-.021.695-.259.966l-4.243 4.243c-.204.179-.429.293-.707.293s-.503-.114-.707-.293L7.05 12.121c-.238-.271-.355-.606-.259-.966a1.01 1.01 0 0 1 1.466-.607l.207.159Z"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path fill="currentColor" d="M11 17.242V4c.036-.543.428-1 1-1s.964.457 1 1v13.243l3.95-3.95c.481-.423 1.233-.381 1.573.207c.235.407.139.867-.159 1.207l-5.657 5.657c-.271.238-.606.355-.966.259c-.194-.053-.299-.128-.448-.259l-5.657-5.657c-.298-.34-.394-.8-.159-1.207c.34-.588 1.092-.63 1.573-.207Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="currentColor" d="M9.171 16.072L19.778 5.465c.409-.359 1.01-.404 1.414 0c.404.405.359 1.005 0 1.415L9.878 18.193c-.204.179-.429.293-.707.293s-.503-.114-.707-.293l-5.657-5.657c-.297-.339-.393-.8-.159-1.207c.34-.588 1.092-.629 1.574-.207Z"/></symbol>
+  <symbol id="i-db" viewBox="0 0 256 256"><path fill="currentColor" d="M128 24c-53.83 0-96 24.6-96 56v96c0 31.4 42.17 56 96 56s96-24.6 96-56V80c0-31.4-42.17-56-96-56m80 104c0 9.62-7.88 19.43-21.61 26.92C170.93 163.35 150.19 168 128 168s-42.93-4.65-58.39-13.08C55.88 147.43 48 137.62 48 128v-16.64c17.06 15 46.23 24.64 80 24.64s62.94-9.68 80-24.64ZM69.61 53.08C85.07 44.65 105.81 40 128 40s42.93 4.65 58.39 13.08C200.12 60.57 208 70.38 208 80s-7.88 19.43-21.61 26.92C170.93 115.35 150.19 120 128 120s-42.93-4.65-58.39-13.08C55.88 99.43 48 89.62 48 80s7.88-19.43 21.61-26.92m116.78 149.84C170.93 211.35 150.19 216 128 216s-42.93-4.65-58.39-13.08C55.88 195.43 48 185.62 48 176v-16.64c17.06 15 46.23 24.64 80 24.64s62.94-9.68 80-24.64V176c0 9.62-7.88 19.43-21.61 26.92"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="currentColor" d="M8 12v-2c.042-1.135.865-1.958 2-2h4V5c.042-1.135.865-1.958 2-2h4c.799.029 1.524.474 1.84 1.224c.104.247.15.509.16.776v14c-.021.569-.239 1.103-.667 1.487c-.372.333-.839.495-1.333.513H4a2.2 2.2 0 0 1-.776-.16C2.474 20.524 2.029 19.799 2 19v-5c.042-1.135.865-1.958 2-2Zm8.006-6.994L16 19l3.994-.006V5.006Zm-6 5L10 19h4v-9Zm-6 4v4.988L8 19v-5Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path fill="currentColor" d="M20 20.057c-.063 1.1-.843 1.88-1.943 1.943H5.943c-.593-.034-1.131-.275-1.508-.745c-.282-.352-.409-.753-.435-1.198V3.943c.034-.593.275-1.131.745-1.508c.352-.282.753-.409 1.198-.435h7.692c.514.025.949.205 1.33.551l4.484 4.484c.346.381.526.816.551 1.33ZM12 4l-5.994.006v15.988h11.988L18 10h-4.58c-.808-.065-1.355-.612-1.42-1.42Zm2 4h3.586L14 4.414Z"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <button class="tb-btn" id="btnMenu" type="button" aria-label="打开会话历史"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <div class="tb-c">
+      <span class="logo"><svg class="ic"><use href="#i-spark"/></svg></span>
+      <b>析语</b>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>日期</th><th>上午</th><th>下午</th><th>夜间</th></tr></thead>
-        <tbody>
-          <tr><td><strong>周五</strong></td><td>G7525 抵杭，酒店寄存行李</td><td>龙井村喝茶，村道慢慢散步</td><td>湖滨步行街 + 音乐喷泉 20:00 场</td></tr>
-          <tr><td><strong>周六</strong></td><td>8:20 灵隐寺 · 飞来峰，人最少时段</td><td>茅家埠、浴鹄湾小众湖线，绕开断桥</td><td>钱江新城灯光秀，江边吹风</td></tr>
-          <tr><td><strong>周日</strong></td><td>白塔公园旧铁轨 + 早点早午餐</td><td>河坊街补手信，14:30 回酒店取行李</td><td>G7358 返程，约 19:40 到站</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="tbl-hint"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4"/></svg>左右滑动查看完整行程 · 预算明细：车票 292 + 住宿 1120 + 门票约 200 + 吃喝 1048，合计 2660，留 200 机动</div>
-    <div class="confidence-bar">
-      <div class="cf-l"><span>与 3 处官方信息交叉核验</span><b>行程置信度 86%</b></div>
-      <div class="cf-track"><i class="cf-fill" style="width:86%"></i></div>
-    </div>
-    <div class="ctx-card">
-      <div class="ctx-h"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6.6 9.4 9.4 6.6M7.1 4.9l1.2-1.2a2.4 2.4 0 0 1 3.4 3.4L10.5 8.3M8.9 11.1l-1.2 1.2a2.4 2.4 0 0 1-3.4-3.4l1.2-1.2"/></svg>本次回答引用了 3 处可追溯来源</div>
-      <div class="ctx-list">
-        <a href="#src-hz" data-src="hangzhou-tour"><span class="src-badge">官网</span><span>杭州市文化广电旅游局《周末景区错峰出行指引》<em>10-24 发布 · 已核对音乐喷泉场次与周六人流提示</em></span></a>
-        <a href="#src-ly" data-src="lingyin-notice"><span class="src-badge">公告</span><span>灵隐寺管理处《预约限流通知》<em>10-28 更新 · 周六上午名额偏紧，建议锁定 8:00 入寺档</em></span></a>
-        <a href="#src-rail" data-src="rail-12306"><span class="src-badge">票务</span><span>铁路 12306 G7525 / G7358 车次时刻表<em>今天 09:12 查询 · 两班均有余票，票价以购票页为准</em></span></a>
+    <svg class="avatar" viewBox="0 0 32 32" aria-label="用户头像"><circle cx="16" cy="16" r="16" fill="#3F3F5A"/><path d="M16 7a9 9 0 0 1 9 9h-5a4 4 0 0 0-4-4Z" fill="#9C9CB0"/><circle cx="16" cy="16" r="4.5" fill="#EAEAF2" opacity=".85"/></svg>
+  </header>
+
+  <main class="main">
+    <div class="stream" id="stream">
+
+      <!-- 用户气泡（右）+ 上下文引用卡 -->
+      <div class="msg-user">
+        <div class="ctx-cards">
+          <div class="ctx-card"><span class="ctx-ico"><svg class="ic"><use href="#i-table"/></svg></span><div><b>dws_sales_order_df</b><span>数据表 · 486,209 行</span></div></div>
+        </div>
+        <div class="bubble-user">近半年 GMV 走势怎么样？帮我按渠道拆一下。</div>
       </div>
+
+      <!-- AI 回复块（左）：已完成的历史回复 -->
+      <div class="msg-ai" id="ai1">
+        <div class="ai-head">
+          <span class="ai-ava"><svg class="ic"><use href="#i-spark"/></svg></span>
+          <span class="ai-name">析语</span><span class="ai-tag">分析引擎</span>
+        </div>
+        <div class="ai-panel"><div class="ai-body"></div></div>
+      </div>
+
+      <!-- 用户气泡（右）+ 文件 / 网页引用卡 -->
+      <div class="msg-user">
+        <div class="ctx-cards">
+          <div class="ctx-card"><span class="ctx-ico"><svg class="ic"><use href="#i-file"/></svg></span><div><b>orders_2024H1.csv</b><span>本地文件 · 92.4 MB</span></div></div>
+          <div class="ctx-card"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=120&h=120&fit=crop&q=60&auto=format" alt="行业报告封面缩略图" onerror="this.style.display='none'"><div><b>2024 零售行业趋势报告</b><span>retailtrends.example · 网页</span></div></div>
+        </div>
+        <div class="bubble-user">结合这份行业报告看看：华东和华南的退货率谁更高？差在哪？</div>
+      </div>
+
+      <!-- AI 回复块（左）：流式演示区 -->
+      <div class="msg-ai" id="ai2">
+        <div class="ai-head">
+          <span class="ai-ava"><svg class="ic"><use href="#i-spark"/></svg></span>
+          <span class="ai-name">析语</span><span class="ai-tag">分析引擎</span>
+        </div>
+        <div class="ai-panel"><div class="ai-body"></div></div>
+      </div>
+
     </div>
+
+    <button class="to-bottom" id="toBottom" type="button" aria-label="回到底部"><svg class="ic"><use href="#i-arrow-down"/></svg></button>
+
+    <div class="composer-wrap" id="composerWrap">
+      <div class="chips" id="chips">
+        <button class="chip" type="button">下钻到单场直播的转化</button>
+        <button class="chip" type="button">按周重算 GMV</button>
+        <button class="chip" type="button">导出 6 月渠道明细</button>
+      </div>
+      <div class="composer">
+        <button class="btn-ref" type="button" aria-label="引用数据表或文件"><svg class="ic"><use href="#i-table"/></svg></button>
+        <textarea id="ta" rows="1" placeholder="向析语提问…"></textarea>
+        <button class="btn-send" id="btnSend" type="button" aria-label="发送"><svg class="ic"><use href="#i-send"/></svg></button>
+      </div>
+      <p class="disclaim">内容由 AI 生成，结论请结合来源标注核对</p>
+    </div>
+  </main>
+</div>
+
+<!-- 抽屉：会话历史 -->
+<div class="overlay" id="overlay"></div>
+<nav class="drawer" id="drawer" aria-label="会话历史">
+  <div class="dr-head">
+    <span class="logo"><svg class="ic"><use href="#i-spark"/></svg></span>
+    <b>析语</b><span>对话式数据分析</span>
   </div>
-</div>
-<div class="msg-user">
-  <div class="bubble-user">周六下午那两条小众线要门票吗？会不会不好找路？</div>
-</div>
-<div class="msg-ai">
-  <div class="ai-row"><i class="ai-face">π</i><b>问π</b><span>09:15 · 追问补答</span></div>
-  <div class="reply-ai">
-    <div class="md-body">
-      <p>两条都<strong>免票</strong>。茅家埠、浴鹄湾就在西里湖沿岸，从灵隐寺打车 12 分钟直达；沿路有指示牌，认准「上香古道」石板路走就不会迷路，实在拿不准就跟着遛弯的本地人走。</p>
-      <p>若是周六下雨，把下午换成<strong>中国丝绸博物馆</strong>（免费、全程室内），时间轴不用动。</p>
-    </div>
+  <button class="btn-new" type="button"><svg class="ic"><use href="#i-add"/></svg>新对话</button>
+  <label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="histSearch" type="text" placeholder="搜索会话"></label>
+  <div class="hist" id="hist">
+    <div class="hist-group">今天</div>
+    <button class="hist-item active" type="button">近半年 GMV 走势与渠道拆解</button>
+    <button class="hist-item" type="button">会员复购分层分析</button>
+    <div class="hist-group">近 7 天</div>
+    <button class="hist-item" type="button">直播渠道 ROI 复盘</button>
+    <button class="hist-item" type="button">双 11 备货量预测</button>
+    <button class="hist-item" type="button">华东退货根因初探</button>
+    <button class="hist-item" type="button">Q2 渠道预算执行复盘</button>
   </div>
-</div>
-<div class="chip-time">09:47 · 旅行告一段落，切到代码</div>
-<div class="msg-user">
-  <div class="bubble-user">换个事：这段爬虫每次跑完 CSV 都缺最后一行，还偶发 BrokenPipeError，帮我看看（Python 3.11），关键应该就在写文件那几行。</div>
-</div>
-<div class="msg-ai">
-  <div class="ai-row"><i class="ai-face">π</i><b>问π</b><span>09:47 · 已按 Python 3.11 静态校验</span></div>
-  <div class="reply-ai">
-    <div class="md-body">
-      <p>锅不在爬虫，在<strong>写文件的收尾</strong>：最后一次 <code>f.write()</code> 还停在缓冲区，循环一结束进程就退出，没来得及刷盘；下游管道被提前关闭时，就成了 BrokenPipeError。对照修复如下：</p>
-    </div>
-    <div class="code-block">
-      <div class="cb-head"><span>crawler.py · 修复对照</span></div>
-      <pre id="codeText"><span class="cm"># 修复前：手动 open，退出时缓冲没刷</span>
-<span class="del">f = open("out.csv", "w")</span>
-<span class="del">for row in rows:</span>
-<span class="del">    f.write(",".join(row))</span>
-<span class="cm"># 修复后：上下文管理 + 逐块 flush</span>
-<span class="add"><span class="kw">with</span> open("out.csv", "w", newline="", encoding="utf-8") <span class="kw">as</span> f:</span>
-<span class="add">    writer = csv.writer(f)</span>
-<span class="add">    writer.writerows(rows)</span>
-<span class="add">    f.flush()</span>
-<span class="cm"># 管道下游可能提前关闭：包一层降级重试</span>
-<span class="add"><span class="kw">try</span>:</span>
-<span class="add">    f.flush()</span>
-<span class="add"><span class="kw">except</span> BrokenPipeError:</span>
-<span class="add">    time.sleep(0.5)</span>
-<span class="add">    f.flush()</span></pre>
-    </div>
-    <div class="md-body">
-      <ul>
-        <li>改用 <code>with open(...)</code> 托管文件生命周期，异常路径也会刷缓冲、关句柄；</li>
-        <li><code>writerows</code> 一次写入，末尾显式 <code>flush()</code>，退出前数据完整落盘；</li>
-        <li>下游是管道时捕获 <code>BrokenPipeError</code> 做一次降级重试，不让脚本半途而废。</li>
-      </ul>
-      <p>复制后整段替换原循环即可，抓取与解析逻辑都不用动；建议先拿 10 行小样本跑一遍，确认末行真的写进去了。</p>
-    </div>
-    <div class="confidence-bar">
-      <div class="cf-l"><span>本地语法检查 0 告警 · 对照官方文档核对</span><b>修复置信度 92%</b></div>
-      <div class="cf-track"><i class="cf-fill" style="width:92%"></i></div>
-    </div>
-    <div class="reply-foot">
-      <button class="act-btn" id="copyBtn" type="button"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5.4" y="5.4" width="7.2" height="7.2" rx="1.6"/><path d="M10.6 3.4H4.2a1.8 1.8 0 0 0-1.8 1.8v6.4"/></svg><span>复制修复代码</span></button>
-      <button class="act-btn" id="reBtn" type="button"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.7M2.8 2.9v2.9h2.9"/></svg>重新回答</button>
-      <span class="foot-note">依据 Python 3.11 官方文档</span>
-    </div>
-    <div class="alt-note" id="altNote">另一种思路：数据量大时把 rows 换成生成器，<code>writer.writerows()</code> 边抓边写，每 500 行 flush 一次，内存更平稳，断点续写也更好做。</div>
-  </div>
-</div>
-<div class="chip-time">09:58 · 流式生成演示</div>
-<div class="msg-user">
-  <div class="bubble-user">最后把这趟杭州行程捋成一条能直接转发给朋友的轻松版消息，带上预算，我拿去拉人拼周末。</div>
-</div>
-<div class="msg-ai" id="streamMsg">
-  <div class="ai-row"><i class="ai-face">π</i><b>问π</b><span id="streamState">正在思考…</span></div>
-  <div class="reply-ai">
-    <div class="typing-dots" id="dots" role="status" aria-label="正在生成回复"><i></i><i></i><i></i></div>
-    <div class="md-body stream-body" id="streamBody">转发版帮你想好了：</div>
-    <div class="stream-note" id="streamNote" hidden>生成完毕 · 09:58 · 内容仅基于本次对话上下文，可继续追问修改</div>
-  </div>
-</div>
-</main>
-<div class="dock-area" id="dockArea">
-  <button class="stop-btn" id="stopBtn" type="button" hidden><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor"><rect x="4.2" y="4.2" width="7.6" height="7.6" rx="1.6"/></svg>停止生成</button>
-  <div class="input-dock">
-    <div class="input-box">
-      <textarea id="promptBox" rows="1" placeholder="问问 π：行程、预算、代码调试都行"></textarea>
-      <button class="send-btn" id="sendBtn" type="button" aria-label="发送"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3.4M3.9 7.3 8 3.2l4.1 4.1"/></svg></button>
-    </div>
-    <p class="dock-note">内容由 AI 生成，出行与票价信息请以官方实时为准 · 本页为虚构演示数据</p>
-  </div>
-</div>
+  <div class="dr-foot"><svg class="ic" style="width:12px;height:12px;color:var(--ai);vertical-align:-2px;margin-right:4px"><use href="#i-db"/></svg>华南零售数据仓 · 支付成功订单 · 已同步至 06-30 23:40</div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
 <script>
-(function () {
-  "use strict";
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var thread = document.getElementById("thread");
-  var dockArea = document.getElementById("dockArea");
-  var stopBtn = document.getElementById("stopBtn");
-  var dots = document.getElementById("dots");
-  var streamBody = document.getElementById("streamBody");
-  var streamNote = document.getElementById("streamNote");
-  var streamState = document.getElementById("streamState");
-  var FULL = "这周末去杭州！替你们算好了：周五晚上湖滨音乐喷泉，周六上午灵隐寺错峰、下午茅家埠小众湖线，周日白塔公园慢收尾。两个人全程约 2860 元，人均 1430，车票住宿门票都含在内。断桥我们直接绕开，不用人挤人。想拼周末的，周五 9:06 高铁一起走，回我就锁座位。";
-  var typing = false, timer = null, pos = 0;
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var stream=$('#stream'),ta=$('#ta'),btnSend=$('#btnSend'),wrap=$('#composerWrap'),toBottom=$('#toBottom'),toastEl=$('#toast');
+var streaming=false,ctrl=null;
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function el(html){var t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild}
+function ico(n){return '<svg class="ic"><use href="#'+n+'"/></svg>'}
+function nearBottom(){return stream.scrollHeight-stream.scrollTop-stream.clientHeight<150}
+function stick(){stream.scrollTop=stream.scrollHeight}
+var toastTimer=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('show')},1800)}
 
-  // 气泡轻滑入：整列按顺序错峰进场
-  var msgs = thread.querySelectorAll(".msg-user, .msg-ai");
-  for (var i = 0; i < msgs.length; i++) { msgs[i].style.animationDelay = (i * 45) + "ms"; }
+/* ---------- 抽屉 ---------- */
+function closeDrawer(){document.body.classList.remove('drawer-open')}
+$('#btnMenu').addEventListener('click',function(){document.body.classList.add('drawer-open')});
+$('#overlay').addEventListener('click',closeDrawer);
 
-  function nearBottom() { return thread.scrollHeight - thread.scrollTop - thread.clientHeight < 140; }
-  function stick() { if (nearBottom()) { thread.scrollTop = thread.scrollHeight; } }
+/* ---------- 数据段定义 ---------- */
+var BAR_SVG='<svg viewBox="0 0 660 252" role="img" aria-label="近六个月 GMV 柱状图">'
++'<defs><linearGradient id="gbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B8BF5"/><stop offset="1" stop-color="rgba(124,124,240,0.35)"/></linearGradient></defs>'
++'<g stroke="#232330" stroke-dasharray="3 4"><line x1="0" y1="162.5" x2="652" y2="162.5"/><line x1="0" y1="115" x2="652" y2="115"/><line x1="0" y1="67.5" x2="652" y2="67.5"/><line x1="0" y1="20" x2="652" y2="20"/></g>'
++'<g font-size="11" fill="#5A5A70"><text x="4" y="166">350</text><text x="4" y="119">700</text><text x="4" y="71">1,050</text><text x="4" y="24">1,400</text></g>'
++'<line x1="0" y1="210" x2="652" y2="210" stroke="#2A2A38"/>'
++'<g fill="url(#gbar)">'
++'<rect class="b" x="32" y="96" width="46" height="114" rx="6"/>'
++'<rect class="b" x="142" y="87" width="46" height="123" rx="6" style="animation-delay:.04s"/>'
++'<rect class="b" x="252" y="78" width="46" height="132" rx="6" style="animation-delay:.08s"/>'
++'<rect class="b" x="362" y="67" width="46" height="143" rx="6" style="animation-delay:.12s"/>'
++'<rect class="b" x="472" y="52" width="46" height="158" rx="6" style="animation-delay:.16s"/>'
++'<rect class="b" x="582" y="36" width="46" height="174" rx="6" style="animation-delay:.2s"/></g>'
++'<g font-size="12" fill="#C9C9DD" text-anchor="middle"><text x="55" y="87">842</text><text x="165" y="78">908</text><text x="275" y="69">976</text><text x="385" y="58">1,052</text><text x="495" y="43">1,164</text><text x="605" y="27">1,286</text></g>'
++'<g font-size="12" fill="#8A8AA0" text-anchor="middle"><text x="55" y="232">1月</text><text x="165" y="232">2月</text><text x="275" y="232">3月</text><text x="385" y="232">4月</text><text x="495" y="232">5月</text><text x="605" y="232">6月</text></g>'
++'</svg>';
 
-  function endStream(byStop) {
-    typing = false;
-    if (timer) { clearInterval(timer); timer = null; }
-    stopBtn.hidden = true;
-    dots.style.display = "none";
-    streamState.textContent = byStop ? "已停止" : "09:58 · 已生成";
-    var caret = streamBody.querySelector(".caret");
-    if (caret) { caret.parentNode.removeChild(caret); }
-    if (byStop) {
-      var tip = document.createElement("p");
-      tip.className = "stop-note";
-      tip.textContent = "按你的操作停在这里 · 说「继续写」，我就接着往下生成。";
-      streamBody.appendChild(tip);
-    } else {
-      streamNote.hidden = false;
-    }
-    stick();
-  }
+var BAR2_SVG='<svg viewBox="0 0 660 192" role="img" aria-label="分大区退货率条形图">'
++'<g font-size="13" fill="#C9C9DD" text-anchor="end"><text x="78" y="28">华东</text><text x="78" y="82">全国均值</text><text x="78" y="136">华南</text></g>'
++'<g font-size="10.5" fill="#6E6E84" text-anchor="end"><text x="78" y="44">9,539 / 132,480 单</text><text x="78" y="98">29,173 / 486,209 单</text><text x="78" y="152">5,009 / 98,214 单</text></g>'
++'<rect class="h" x="92" y="16" width="486" height="32" rx="7" fill="#7C7CF0"/>'
++'<rect class="h" x="92" y="70" width="405" height="32" rx="7" fill="#45455E" style="animation-delay:.08s"/>'
++'<rect class="h" x="92" y="124" width="344" height="32" rx="7" fill="rgba(124,124,240,0.55)" style="animation-delay:.16s"/>'
++'<g font-size="12.5" fill="#C9C9DD"><text x="588" y="36">7.2%</text><text x="507" y="90">6.0%</text><text x="446" y="144">5.1%</text></g>'
++'<line x1="92" y1="168" x2="652" y2="168" stroke="#2A2A38"/>'
++'<g font-size="10.5" fill="#5A5A70" text-anchor="middle"><text x="92" y="186">0</text><text x="227" y="186">2%</text><text x="362" y="186">4%</text><text x="497" y="186">6%</text><text x="632" y="186">8%</text></g>'
++'</svg>';
 
-  function startStream() {
-    if (reduce) { // 降级：不做逐字动画，直接出全文
-      streamBody.appendChild(document.createTextNode(FULL));
-      dots.style.display = "none";
-      streamState.textContent = "09:58 · 已生成";
-      streamNote.hidden = false;
-      return;
-    }
-    typing = true;
-    stopBtn.hidden = false;
-    dots.style.display = "none";
-    streamState.textContent = "正在输入…";
-    var caret = document.createElement("i");
-    caret.className = "caret";
-    streamBody.appendChild(caret);
-    timer = setInterval(function () {
-      var step = 1 + Math.floor(Math.random() * 3); // 每拍 1~3 字，贴近真人节奏
-      var next = Math.min(FULL.length, pos + step);
-      streamBody.insertBefore(document.createTextNode(FULL.slice(pos, next)), caret);
-      pos = next;
-      if (pos >= FULL.length) { endStream(false); return; }
-      stick();
-    }, 42);
-  }
+var A1=[
+ {t:'think',html:'已检索 <b>dws_sales_order_df</b> · 按月聚合 · 口径：支付成功订单'},
+ {t:'p',tokens:[["2024 上半年整体 GMV 呈",0],["稳定爬升",1],["态势：6 个月累计 ",0],["6,228 万元",1],["，月复合增长 8.8%；6 月单月 ",0],["1,286 万元",1],["，环比 +10.5%，为上半年单月最高。",0]]},
+ {t:'chart',cap:'月度 GMV（万元）· 2024-01 → 06',svg:BAR_SVG},
+ {t:'p',tokens:[["增长主要由",0],["小程序商城与直播带货",1],["贡献：直播渠道连续 3 个月环比增速高于 15%，小程序商城占 6 月大盘的 37.8%。分渠道明细如下。",0]]},
+ {t:'table',head:['渠道','GMV（万元）','环比','占比'],rows:[['小程序商城','486','+12.4%','37.8%'],['门店 POS','322','+6.1%','25.0%'],['直播带货','278','+18.9%','21.6%'],['第三方平台','200','+2.3%','15.6%']],foot:['合计','1,286','+10.5%','100.0%']},
+ {t:'code',lang:'生成的查询 SQL',
+  plain:"SELECT month, ROUND(SUM(gmv)/10000, 0) AS gmv_wan\nFROM   dws_sales_order_df\nWHERE  pay_status = 'PAID'\n  AND  dt BETWEEN '2024-01-01' AND '2024-06-30'\nGROUP  BY month\nORDER  BY month;",
+  lines:[
+   '<span class="c">-- 2024 上半年 · 月度 GMV（万元）</span>',
+   '<span><span class="k">SELECT</span> month,</span>',
+   '<span>       <span class="k">ROUND</span>(<span class="k">SUM</span>(gmv) / 10000, 0) <span class="k">AS</span> gmv_wan</span>',
+   '<span><span class="k">FROM</span>   dws_sales_order_df</span>',
+   '<span><span class="k">WHERE</span>  pay_status = <span class="s">\'PAID\'</span></span>',
+   '<span>  <span class="k">AND</span>  dt <span class="k">BETWEEN</span> <span class="s">\'2024-01-01\'</span> <span class="k">AND</span> <span class="s">\'2024-06-30\'</span></span>',
+   '<span><span class="k">GROUP BY</span> month  <span class="k">ORDER BY</span> month;</span>']},
+ {t:'src',html:'来源：<a href="javascript:void 0">dws_sales_order_df</a> · 486,209 行 · 覆盖 2024-01-01 → 06-30 · 更新于 06-30 23:40'},
+ {t:'acts'}
+];
 
-  // 滚到末条回复才开始流式，避免内容在视野外播完
-  var streamMsg = document.getElementById("streamMsg");
-  if ("IntersectionObserver" in window) {
-    var seen = false;
-    var io = new IntersectionObserver(function (entries) {
-      for (var k = 0; k < entries.length; k++) {
-        if (entries[k].isIntersecting && !seen) { seen = true; io.disconnect(); setTimeout(startStream, 480); }
-      }
-    }, { threshold: 0.35 });
-    io.observe(streamMsg);
-  } else { setTimeout(startStream, 480); }
+var A2=[
+ {t:'think',html:'检索 <b>orders_2024H1.csv</b> · 交叉核对 <b>dws_refund_detail</b> · 按大区聚合'},
+ {t:'p',tokens:[["结论：",0],["华东的退货率更高",1],["。上半年华东退货率 ",0],["7.2%",1],["（9,539 / 132,480 单），华南 ",0],["5.1%",1],["（5,009 / 98,214 单），相差 ",0],["2.1 个百分点",1],["，也高于全国均值 6.0%。",0]]},
+ {t:'chart',cap:'分大区退货率 · 2024 上半年',svg:BAR2_SVG},
+ {t:'p',tokens:[["差异主要来自",0],["类目结构",1],["：华东订单中服饰类占比 38%，而服饰本身退货率高达 9.8%；华南服饰占比仅 22%。若把两地品类结构对齐，退货率差距预计收窄到 0.6 个百分点左右。",0],["（该结论为相关性推断，建议结合退货原因明细进一步验证。）",2]]},
+ {t:'src',html:'来源：<a href="javascript:void 0">orders_2024H1.csv</a> · 486,209 行 · 更新于 06-30 23:40 <span style="opacity:.5">｜</span> <a href="javascript:void 0">dws_refund_detail</a> · 29,173 行'},
+ {t:'acts'}
+];
 
-  // 「停止生成」：触达即中断，不等 click 抬起
-  stopBtn.addEventListener("pointerdown", function (e) { e.preventDefault(); if (typing) { endStream(true); } }, { passive: false });
-  stopBtn.addEventListener("click", function () { if (typing) { endStream(true); } });
+var AFREE=[
+ {t:'think',html:'对齐支付口径 · 检索近 30 天明细'},
+ {t:'p',tokens:[["收到。我会先在 ",0],["dws_sales_order_df",1],[" 上按你关注的大区拉取近 30 天明细，对齐支付口径后给出图表与结论，并附上查询 SQL 与数据来源，预计 1 分钟内完成。你也可以点击「停止生成」随时中断。",0]]},
+ {t:'acts'}
+];
 
-  // 复制修复代码：轻交互，按钮短暂变为已复制
-  var copyBtn = document.getElementById("copyBtn");
-  copyBtn.addEventListener("click", function () {
-    var text = document.getElementById("codeText").innerText;
-    var label = copyBtn.querySelector("span");
-    var old = label.textContent;
-    function done() {
-      label.textContent = "已复制";
-      copyBtn.classList.add("ok");
-      setTimeout(function () { label.textContent = old; copyBtn.classList.remove("ok"); }, 1500);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, done); } else { done(); }
+/* ---------- 段构建 ---------- */
+function buildThink(seg){return el('<div class="think">'+ico('i-db')+'<span>'+seg.html+'</span></div>')}
+function buildP(seg){
+ var p=document.createElement('p');
+ seg.tokens.forEach(function(tk){
+  var t=tk[0],b=tk[1];
+  if(!b){p.appendChild(document.createTextNode(t));return}
+  var s=document.createElement(b===1?'strong':'em');
+  s.className=b===1?'hl':'soft';s.textContent=t;p.appendChild(s);
+ });
+ return p;
+}
+function buildChart(seg,anim){
+ var f=el('<figure class="chart"><figcaption>'+ico('i-chart')+seg.cap+'</figcaption></figure>');
+ var svg=el(seg.svg);if(anim)svg.classList.add('anim');
+ f.appendChild(svg);return f;
+}
+function buildTable(seg,anim){
+ var w=el('<div class="tbl-wrap"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div>');
+ var th=seg.head.map(function(h,i){return '<th'+(i>0?' class="num"':'')+'>'+h+'</th>'}).join('');
+ w.querySelector('thead').innerHTML='<tr>'+th+'</tr>';
+ var tb=w.querySelector('tbody');
+ seg.rows.forEach(function(r,i){
+  var tds=r.map(function(c,j){var cls=[];if(j>0)cls.push('num');if(j===2)cls.push('up');return '<td'+(cls.length?' class="'+cls.join(' ')+'"':'')+'>'+c+'</td>'}).join('');
+  var tr=document.createElement('tr');tr.innerHTML=tds;
+  if(anim){tr.className='rowin';tr.style.animationDelay=(i*70)+'ms'}
+  tb.appendChild(tr);
+ });
+ if(seg.foot){
+  var ftds=seg.foot.map(function(c,j){return '<td'+(j>0?' class="num"':'')+'>'+c+'</td>'}).join('');
+  w.querySelector('tfoot').innerHTML='<tr>'+ftds+'</tr>';
+ }
+ return w;
+}
+function buildCode(seg,anim){
+ var c=el('<div class="code"><div class="code-head"><span class="lang">'+ico('i-file')+seg.lang+'</span><button class="code-copy" type="button">'+ico('i-copy')+'<span>复制</span></button></div><pre></pre></div>');
+ var pre=c.querySelector('pre');
+ seg.lines.forEach(function(ln,i){
+  var d=document.createElement('span');d.style.display='block';
+  if(anim){d.className='rowin';d.style.animationDelay=(i*90)+'ms'}
+  d.innerHTML=ln;pre.appendChild(d);
+ });
+ c.querySelector('.code-copy').addEventListener('click',function(e){copyText(seg.plain,e.currentTarget)});
+ return c;
+}
+function buildSrc(seg){return el('<div class="src-line">'+ico('i-db')+'<span>'+seg.html+'</span></div>')}
+function buildActs(){
+ return el('<div class="acts">'
+  +'<button type="button" data-act="copy">'+ico('i-copy')+'<span>复制</span></button>'
+  +'<button type="button" data-act="redo">'+ico('i-refresh')+'<span>重答</span></button>'
+  +'<button type="button" data-act="export">'+ico('i-dl')+'<span>导出</span></button>'
+  +'<i class="acts-sep"></i>'
+  +'<button type="button" class="icbtn" data-act="up" aria-label="有帮助">'+ico('i-up')+'</button>'
+  +'<button type="button" class="icbtn" data-act="down" aria-label="待改进">'+ico('i-down')+'</button>'
+  +'</div>');
+}
+
+/* ---------- 交互接线 ---------- */
+function copyText(t,btn){
+ try{navigator.clipboard.writeText(t)}catch(e){}
+ if(btn){
+  var old=btn.innerHTML;
+  btn.innerHTML=ico('i-check')+'<span>已复制</span>';
+  setTimeout(function(){btn.innerHTML=old},1200);
+ }
+}
+function wireActs(acts,msgEl){
+ acts.querySelectorAll('[data-act]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var a=b.dataset.act;
+   if(a==='copy'){
+    var body=msgEl.querySelector('.ai-body');
+    var cp=body.cloneNode(true);
+    cp.querySelectorAll('.acts,.stopped,.stop-row,.caret,.typing').forEach(function(n){n.remove()});
+    copyText(cp.innerText,b);
+   }else if(a==='redo'){redo(msgEl)}
+   else if(a==='export'){toast('已导出「渠道 GMV 明细.xlsx」（演示数据）')}
+   else if(a==='up'||a==='down'){
+    var sib=acts.querySelector('[data-act="'+(a==='up'?'down':'up')+'"]');
+    if(sib)sib.classList.remove('on');
+    b.classList.toggle('on');
+    if(b.classList.contains('on'))toast(a==='up'?'已记录反馈：回答有帮助':'已记录反馈：将改进该回答');
+   }
   });
-
-  // 重新回答：展开另一种思路
-  document.getElementById("reBtn").addEventListener("click", function () {
-    document.getElementById("altNote").classList.toggle("on");
-  });
-
-  // 来源可点：演示环境内提示，不真的跳转
-  var links = document.querySelectorAll(".ctx-list a");
-  for (var j = 0; j < links.length; j++) {
-    links[j].addEventListener("click", function (e) {
-      e.preventDefault();
-      var card = this.closest(".ctx-card");
-      var toast = card.querySelector(".src-toast");
-      if (!toast) {
-        toast = document.createElement("p");
-        toast.className = "src-toast";
-        card.appendChild(toast);
-      }
-      var title = this.querySelector("span:last-child").firstChild.textContent;
-      toast.textContent = "演示环境已阻止跳转 · 正式版将打开《" + title.slice(0, 16) + "》原文";
-    });
+ });
+}
+function renderDone(body,segs){
+ body._segs=segs;
+ segs.forEach(function(seg){
+  if(seg.t==='think')body.appendChild(buildThink(seg));
+  else if(seg.t==='p')body.appendChild(buildP(seg));
+  else if(seg.t==='chart')body.appendChild(buildChart(seg,false));
+  else if(seg.t==='table')body.appendChild(buildTable(seg,false));
+  else if(seg.t==='code')body.appendChild(buildCode(seg,false));
+  else if(seg.t==='src')body.appendChild(buildSrc(seg));
+  else if(seg.t==='acts'){var a=buildActs();body.appendChild(a);wireActs(a,body.closest('.msg-ai'))}
+ });
+}
+function pause(ch){if(/[。！？；]/.test(ch))return 110;if(/[，、：]/.test(ch))return 70;return 16}
+async function renderSeg(body,seg,sig){
+ if(seg.t==='think'){var d=buildThink(seg);d.classList.add('pop');body.appendChild(d);if(nearBottom())stick();await sleep(640);return}
+ if(seg.t==='p'){
+  var p=el('<p class="pop"></p>');var caret=el('<i class="caret"></i>');p.appendChild(caret);body.appendChild(p);
+  for(var i=0;i<seg.tokens.length;i++){
+   var tk=seg.tokens[i],t=tk[0],b=tk[1];
+   var s=null;
+   if(b){s=document.createElement(b===1?'strong':'em');s.className=b===1?'hl':'soft';p.insertBefore(s,caret)}
+   else{s=document.createTextNode('');p.insertBefore(s,caret)}
+   for(var j=0;j<t.length;j++){
+    if(sig.aborted){caret.remove();return}
+    if(b)s.textContent+=t[j];else s.data+=t[j];
+    if(nearBottom())stick();
+    await sleep(pause(t[j]));
+   }
+   if(/[。！？；.]/.test(t.slice(-1)))await sleep(120);
   }
-
-  // 输入坞吸底：软键盘顶起时用 visualViewport 把它抬到键盘上沿
-  var vv = window.visualViewport;
-  if (vv) {
-    var lift = function () {
-      var offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-      dockArea.style.transform = offset > 0 ? "translateY(-" + Math.round(offset) + "px)" : "";
-    };
-    vv.addEventListener("resize", lift);
-    vv.addEventListener("scroll", lift);
-    lift();
+  caret.remove();return;
+ }
+ if(seg.t==='chart'){var f=buildChart(seg,true);f.classList.add('pop');body.appendChild(f);if(nearBottom())stick();await sleep(430);return}
+ if(seg.t==='table'){var w=buildTable(seg,true);w.classList.add('pop');body.appendChild(w);if(nearBottom())stick();await sleep(seg.rows.length*70+430);return}
+ if(seg.t==='code'){var c=buildCode(seg,true);c.classList.add('pop');body.appendChild(c);if(nearBottom())stick();await sleep(seg.lines.length*90+330);return}
+ if(seg.t==='src'){var sl=buildSrc(seg);sl.classList.add('pop');body.appendChild(sl);if(nearBottom())stick();await sleep(300);return}
+ if(seg.t==='acts'){var a=buildActs();a.classList.add('pop');body.appendChild(a);wireActs(a,body.closest('.msg-ai'));await sleep(60);return}
+}
+function setBusy(b){streaming=b;btnSend.disabled=b;wrap.classList.toggle('busy',b)}
+async function streamAnswer(body,segs){
+ if(streaming)return;
+ body._segs=segs;
+ ctrl=new AbortController();var sig=ctrl.signal;
+ setBusy(true);
+ var panel=body.parentElement;
+ var stopRow=el('<div class="stop-row"><button type="button" class="stop-btn">'+ico('i-stop')+'停止生成</button></div>');
+ panel.appendChild(stopRow);
+ stopRow.querySelector('button').addEventListener('click',function(){ctrl.abort()});
+ try{
+  for(var i=0;i<segs.length;i++){
+   if(sig.aborted)break;
+   await renderSeg(body,segs[i],sig);
   }
+ }finally{
+  stopRow.remove();
+  if(sig.aborted)body.appendChild(el('<div class="stopped pop">'+ico('i-stop')+'已停止生成 · 可点击「重答」重新生成</div>'));
+  setBusy(false);
+ }
+}
+function redo(msgEl){
+ var body=msgEl.querySelector('.ai-body');
+ var segs=body._segs;
+ if(!segs||streaming)return;
+ body.innerHTML='';
+ streamAnswer(body,segs);
+}
 
-  // 唯一主动作：发送（演示环境：清空输入并聚焦）
-  document.getElementById("sendBtn").addEventListener("click", function () {
-    var box = document.getElementById("promptBox");
-    if (box.value.trim()) { box.value = ""; }
-    box.focus();
-  });
+/* ---------- 发送 ---------- */
+function appendUser(text){
+ var m=el('<div class="msg-user pop"><div class="bubble-user"></div></div>');
+ m.querySelector('.bubble-user').textContent=text;
+ stream.appendChild(m);stick();
+}
+async function aiReply(){
+ var m=el('<div class="msg-ai pop"><div class="ai-head"><span class="ai-ava">'+ico('i-spark')+'</span><span class="ai-name">析语</span><span class="ai-tag">分析引擎</span></div><div class="ai-panel"><div class="ai-body"></div></div></div>');
+ stream.appendChild(m);stick();
+ var body=m.querySelector('.ai-body');
+ var d=el('<div class="typing"><i></i><i></i><i></i></div>');
+ body.appendChild(d);stick();
+ await sleep(900);
+ if(streaming)return;
+ d.remove();
+ await streamAnswer(body,AFREE);
+}
+function send(){
+ if(streaming)return;
+ var v=ta.value.trim();
+ if(!v)return;
+ ta.value='';ta.style.height='auto';
+ appendUser(v);
+ aiReply();
+}
+btnSend.addEventListener('click',send);
+ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+ta.addEventListener('input',function(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,96)+'px'});
+$('#chips').addEventListener('click',function(e){
+ var chip=e.target.closest('.chip');
+ if(!chip)return;
+ ta.value=chip.textContent;send();
+});
+document.querySelectorAll('.btn-new,.hist-item').forEach(function(b){
+ b.addEventListener('click',function(){
+  closeDrawer();
+  if(b.classList.contains('hist-item')){
+   document.querySelectorAll('.hist-item').forEach(function(x){x.classList.remove('active')});
+   b.classList.add('active');
+   toast('演示环境：历史会话仅作展示');
+  }else{toast('演示环境：新对话仅作展示')}
+ });
+});
+$('#histSearch').addEventListener('input',function(){
+ var q=this.value.trim();
+ document.querySelectorAll('.hist-item').forEach(function(it){
+  it.style.display=(!q||it.textContent.indexOf(q)>-1)?'':'none';
+ });
+});
+
+/* ---------- 回到底部 ---------- */
+stream.addEventListener('scroll',function(){
+ toBottom.classList.toggle('show',stream.scrollHeight-stream.scrollTop-stream.clientHeight>480);
+});
+toBottom.addEventListener('click',function(){stream.scrollTo({top:stream.scrollHeight,behavior:'smooth'})});
+
+/* ---------- 初始化：历史回复直接呈现，第二条流式演示 ---------- */
+var ai1Body=$('#ai1 .ai-body'),ai2Body=$('#ai2 .ai-body');
+renderDone(ai1Body,A1);
+setTimeout(function(){
+ if(streaming)return;
+ var d=el('<div class="typing pop"><i></i><i></i><i></i></div>');
+ ai2Body.appendChild(d);stick();
+ setTimeout(function(){d.remove();streamAnswer(ai2Body,A2)},950);
+},1300);
 })();
 </script>
 </body>

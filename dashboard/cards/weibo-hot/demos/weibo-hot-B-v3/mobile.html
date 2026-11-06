@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沸点广场 — 热搜榜单广场（移动端）</title>
+<style>
+:root{
+  --brand-red:#E6162D;--eye-red:#CD0102;--signal-orange:#F39800;--gold:#FFD43F;
+  --page-bg:#F2F2F4;--card-bg:#FFFFFF;--ink:#1A1A1A;--ink-2:#6B6B6B;--ink-3:#9A9A9A;
+  --line:#E8E8EA;--radius:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"PingFang SC","HarmonyOS Sans","MiSans","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.4;background:var(--page-bg);}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;border:none;background:none;cursor:pointer;}
+.ic{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-align:-0.125em;}
+
+/* 状态栏 */
+.statusbar{height:24px;background:var(--card-bg);display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:12px;font-weight:600;color:var(--ink);}
+/* 顶栏 + 五 Tab 段导航 */
+.header{position:sticky;top:0;z-index:50;background:var(--card-bg);border-bottom:1px solid var(--line);}
+.header-row{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;}
+.logo{display:flex;align-items:center;gap:6px;flex:none;}
+.logo-mark{width:24px;height:24px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;}
+.logo-mark::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand-red);box-shadow:inset 0 0 0 2.5px #fff;}
+.logo-name{font-size:16px;font-weight:700;}
+.logo-name em{font-style:normal;color:var(--brand-red);}
+.search-pill{flex:1;height:28px;border-radius:14px;background:#F5F5F7;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:12px;color:var(--ink-3);transition:background .3s;}
+.search-pill:active{background:#EBEBEE;}
+.seg-tabs{display:flex;justify-content:space-around;height:38px;align-items:center;font-size:15px;color:var(--ink-2);}
+.seg-tabs span{position:relative;padding:6px 4px;transition:color .3s;}
+.seg-tabs span.on{color:var(--ink);font-weight:700;}
+.seg-tabs span.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:20px;height:2px;background:var(--brand-red);border-radius:1px;}
+
+/* 内容单列 */
+.wrap{padding:8px;}
+.card{background:var(--card-bg);border-radius:var(--radius);border:1px solid var(--line);}
+
+/* 热搜榜两段式 */
+.hot-head{display:flex;align-items:center;gap:6px;padding:12px 12px 8px;}
+.hot-head .ic{color:var(--brand-red);font-size:20px;}
+.hot-head h3{font-size:16px;font-weight:700;flex:1;}
+.hot-head .update{font-size:11px;color:var(--ink-3);}
+.hot-refresh{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--ink-3);transition:color .3s;}
+.hot-refresh:active{color:var(--brand-red);}
+.hot-refresh .ic{font-size:13px;transition:transform .3s;}
+.hot-refresh:active .ic{transform:rotate(180deg);}
+.hot-list{padding:0 8px 8px;}
+.hot-item{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 8px;border-radius:4px;transition:background .3s;}
+.hot-item:active{background:#FBFBFC;}
+.hot-item.pinned{background:#FBF3F4;margin-top:4px;}
+.hot-rank{width:20px;text-align:center;font-size:14px;color:var(--ink-3);font-weight:600;flex:none;font-style:italic;}
+.hot-item.top3 .hot-rank{color:var(--brand-red);font-size:18px;font-weight:700;}
+.hot-item.top3 .hot-rank.r2{color:#F26A3F;}
+.hot-item.top3 .hot-rank.r3{color:var(--signal-orange);}
+.hot-item.pinned .hot-rank{color:var(--brand-red);font-size:14px;}
+.hot-mid{flex:1;min-width:0;display:flex;align-items:center;gap:6px;}
+.hot-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;}
+.heat{font-size:12px;color:var(--ink-3);flex:none;}
+.tag{display:inline-flex;align-items:center;height:16px;padding:0 4px;border-radius:4px;color:#fff;font-size:11px;font-weight:600;line-height:1;flex:none;}
+.tag-bao{background:var(--brand-red);}
+.tag-fei{background:#F26A3F;}
+.tag-re{background:var(--signal-orange);}
+.tag-xin{background:var(--gold);color:#7A5B00;animation:fadein .3s ease;}
+.tag-jian{background:#fff;color:var(--ink-3);border:1px solid var(--line);font-weight:400;}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.trend{flex:none;font-size:12px;color:var(--ink-3);}
+.trend.up{color:var(--brand-red);}
+.rise{font-size:12px;color:var(--signal-orange);flex:none;}
+.hot-foot{display:flex;justify-content:space-between;padding:10px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);}
+
+/* 信息流卡 */
+.post{padding:0 12px;}
+.post + .post{border-top:1px solid var(--line);}
+.post-head{display:flex;align-items:center;gap:10px;padding:12px 0 0;}
+.post-head .avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;}
+.post-user{flex:1;min-width:0;}
+.post-user .name{font-weight:600;font-size:15px;}
+.post-user .meta{font-size:12px;color:var(--ink-3);margin-top:1px;}
+.post-user .meta a{color:#E37D0D;}
+.follow-inline{height:24px;padding:0 10px;border:1px solid var(--signal-orange);border-radius:4px;color:var(--signal-orange);font-size:12px;flex:none;transition:all .3s;background:#fff;}
+.follow-inline:active{background:var(--signal-orange);color:#fff;}
+.post-more{color:var(--ink-3);flex:none;font-size:18px;}
+.post-body{padding:8px 0 0;font-size:15px;line-height:1.5;}
+.post-body .topic{color:#E37D0D;font-weight:500;}
+.post-body .at{color:#E37D0D;}
+.grid9{display:grid;gap:3px;margin:8px 0 0;}
+.grid9.g3{grid-template-columns:repeat(3,1fr);}
+.grid9.g2{grid-template-columns:repeat(3,1fr);}
+.grid9.g1{grid-template-columns:1fr;}
+.grid9 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;display:block;}
+.grid9.g1 img{aspect-ratio:4/3;}
+.post-acts{display:flex;padding:10px 0 12px;margin-top:6px;}
+.post-acts button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--ink-2);font-size:13px;transition:color .3s,transform .3s;}
+.post-acts button:active{transform:scale(.94);}
+.post-acts button.liked{color:var(--brand-red);}
+.post-acts button.liked .ic{animation:pop .3s ease;}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+.post-acts button.reposted{color:var(--signal-orange);}
+
+/* 底部 Tab */
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--card-bg);border-top:1px solid var(--line);display:flex;height:52px;padding-bottom:env(safe-area-inset-bottom);z-index:50;}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--ink-3);transition:color .3s;}
+.tabbar a .ic{font-size:22px;}
+.tabbar a.on{color:var(--brand-red);}
+.tabbar a.on .ic{color:var(--brand-red);}
+
+/* 浮动发博 + */
+.fab{position:fixed;right:16px;bottom:68px;width:48px;height:48px;border-radius:50%;background:var(--signal-orange);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(243,152,0,.4);z-index:60;transition:transform .3s;}
+.fab:active{transform:scale(.92);}
+.fab .ic{font-size:24px;}
+body{padding-bottom:68px;}
+</style>
+</head>
+<body>
+
+<div class="statusbar"><span>9:41</span><span>●●●</span></div>
+
+<header class="header">
+  <div class="header-row">
+    <a class="logo" href="#"><span class="logo-mark"></span><span class="logo-name">沸<em>点</em>广场</span></a>
+    <div class="search-pill"><svg class="ic"><use href="#ic-search-line"></use></svg>搜热点、话题、超话</div>
+    <img style="width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none;" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" alt="我的头像">
+  </div>
+  <div class="seg-tabs">
+    <span>首页</span><span>视频</span><span class="on">发现</span><span>消息</span><span>我</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 热搜榜两段式 -->
+  <section class="card">
+    <div class="hot-head">
+      <svg class="ic"><use href="#ic-fire-fill"></use></svg>
+      <h3>热搜榜</h3>
+      <span class="update">每 10 分钟更新</span>
+      <button class="hot-refresh"><svg class="ic"><use href="#ic-refresh-line"></use></svg>换一换</button>
+    </div>
+    <div class="hot-list">
+      <div class="hot-item pinned">
+        <span class="hot-rank">置</span>
+        <div class="hot-mid"><span class="hot-title">平台热点公约修订版今日生效</span><span class="tag tag-bao">置顶</span></div>
+        <span class="heat">—</span>
+      </div>
+      <div class="hot-item top3">
+        <span class="hot-rank">1</span>
+        <div class="hot-mid"><span class="hot-title">三号线早高峰临时限流</span><span class="tag tag-bao">爆</span></div>
+        <span class="heat">486.2万</span>
+        <span class="trend up"><svg class="ic"><use href="#ic-arrow-up-s-line"></use></svg></span>
+      </div>
+      <div class="hot-item top3">
+        <span class="hot-rank r2">2</span>
+        <div class="hot-mid"><span class="hot-title">全国降温预警地图发布</span><span class="tag tag-fei">沸</span></div>
+        <span class="heat">392.7万</span>
+        <span class="trend up"><svg class="ic"><use href="#ic-arrow-up-s-line"></use></svg></span>
+      </div>
+      <div class="hot-item top3">
+        <span class="hot-rank r3">3</span>
+        <div class="hot-mid"><span class="hot-title">高校图书馆抢座大战</span><span class="tag tag-re">热</span></div>
+        <span class="heat">318.4万</span>
+        <span class="trend"><svg class="ic"><use href="#ic-arrow-down-s-line"></use></svg>2</span>
+      </div>
+      <div class="hot-item">
+        <span class="hot-rank">4</span>
+        <div class="hot-mid"><span class="hot-title">露营灯续航实测翻车</span><span class="tag tag-re">热</span></div>
+        <span class="heat">264.9万</span>
+        <span class="rise">新上榜</span>
+      </div>
+      <div class="hot-item">
+        <span class="hot-rank">5</span>
+        <div class="hot-mid"><span class="hot-title">十二小时高汤面复刻挑战</span><span class="tag tag-xin">新</span></div>
+        <span class="heat">187.3万</span>
+        <span class="trend up"><svg class="ic"><use href="#ic-arrow-up-s-line"></use></svg>5</span>
+      </div>
+      <div class="hot-item">
+        <span class="hot-rank">6</span>
+        <div class="hot-mid"><span class="hot-title">考前自习空间一席难求</span><span class="tag tag-re">热</span></div>
+        <span class="heat">156.8万</span>
+        <span class="trend"><svg class="ic"><use href="#ic-arrow-down-s-line"></use></svg>1</span>
+      </div>
+      <div class="hot-item">
+        <span class="hot-rank">7</span>
+        <div class="hot-mid"><span class="hot-title">城市马拉松报名通道开启</span><span class="tag tag-xin">新</span></div>
+        <span class="heat">132.5万</span>
+        <span class="rise">新上榜</span>
+      </div>
+      <div class="hot-item">
+        <span class="hot-rank">8</span>
+        <div class="hot-mid"><span class="hot-title">老字号早点铺搬迁公告</span></div>
+        <span class="heat">98.6万</span>
+        <span class="trend up"><svg class="ic"><use href="#ic-arrow-up-s-line"></use></svg>3</span>
+      </div>
+      <div class="hot-item">
+        <span class="hot-rank">9</span>
+        <div class="hot-mid"><span class="hot-title">周末市集摊主招募中</span><span class="tag tag-jian">荐</span></div>
+        <span class="heat">76.2万</span>
+        <span class="trend"><svg class="ic"><use href="#ic-arrow-down-s-line"></use></svg>4</span>
+      </div>
+    </div>
+    <div class="hot-foot"><span>查看完整榜单 50 条</span><span>热度值每小时归零重计</span></div>
+  </section>
+
+  <!-- 实时趋势小条 -->
+  <section class="card" style="margin-top:8px;padding:10px 12px;display:flex;align-items:center;gap:8px;">
+    <svg class="ic" style="color:var(--signal-orange);font-size:18px;flex:none;"><use href="#ic-fire-line"></use></svg>
+    <span style="font-size:12px;color:var(--ink-2);">实时趋势：<b style="color:var(--brand-red);">早高峰</b> 讨论量 5 分钟内上涨 12%，与 <b style="color:#E37D0D;">#三号线限流实况#</b> 并轨爬升</span>
+  </section>
+
+  <!-- 信息流单列卡片 -->
+  <section class="card" style="margin-top:8px;">
+    <article class="post">
+      <div class="post-head">
+        <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="头像">
+        <div class="post-user">
+          <div class="name">城南早班车</div>
+          <div class="meta">3分钟前 · 来自 <a href="#">城市观察站 Pro</a></div>
+        </div>
+        <button class="follow-inline">+关注</button>
+        <button class="post-more" aria-label="更多"><svg class="ic"><use href="#ic-more-line"></use></svg></button>
+      </div>
+      <div class="post-body">今早地铁三号线临时限流，站外排到天桥了。<span class="topic">#早高峰实况实录#</span> 大家今天上班花了多久？评论区报个时间。</div>
+      <div class="grid9 g3">
+        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=400&h=400&fit=crop" alt="配图">
+        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400&h=400&fit=crop" alt="配图">
+        <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=400&h=400&fit=crop" alt="配图">
+      </div>
+      <div class="post-acts">
+        <button class="act-re"><svg class="ic"><use href="#ic-repeat-2-line"></use></svg>2.1万</button>
+        <button class="act-cm"><svg class="ic"><use href="#ic-chat-1-line"></use></svg>8736</button>
+        <button class="act-lk"><svg class="ic"><use href="#ic-thumb-up-line"></use></svg>4.5万</button>
+      </div>
+    </article>
+    <article class="post">
+      <div class="post-head">
+        <img class="avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop" alt="头像">
+        <div class="post-user">
+          <div class="name">厨房半日闲</div>
+          <div class="meta">26分钟前 · 来自 <a href="#">美食记录</a></div>
+        </div>
+        <button class="follow-inline">+关注</button>
+        <button class="post-more" aria-label="更多"><svg class="ic"><use href="#ic-more-line"></use></svg></button>
+      </div>
+      <div class="post-body">按评论区要求复刻了那碗 12 小时高汤面，汤色出来的一刻值得。<span class="topic">#家常复刻挑战赛#</span> 配方已置顶在讨论区。</div>
+      <div class="grid9 g2">
+        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=400&fit=crop" alt="配图">
+        <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&h=400&fit=crop" alt="配图">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=400&fit=crop" alt="配图">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=400&fit=crop" alt="配图">
+      </div>
+      <div class="post-acts">
+        <button class="act-re"><svg class="ic"><use href="#ic-repeat-2-line"></use></svg>9804</button>
+        <button class="act-cm"><svg class="ic"><use href="#ic-chat-1-line"></use></svg>5217</button>
+        <button class="act-lk"><svg class="ic"><use href="#ic-thumb-up-line"></use></svg>3.2万</button>
+      </div>
+    </article>
+  </section>
+</div>
+
+<!-- 底部五 Tab -->
+<nav class="tabbar">
+  <a href="#"><svg class="ic"><use href="#ic-home-2-line"></use></svg>首页</a>
+  <a href="#"><svg class="ic"><use href="#ic-fire-line"></use></svg>热搜</a>
+  <a href="#" class="on"><svg class="ic"><use href="#ic-add-circle-fill"></use></svg>发布</a>
+  <a href="#"><svg class="ic"><use href="#ic-chat-1-line"></use></svg>消息</a>
+  <a href="#"><svg class="ic"><use href="#ic-user-3-line"></use></svg>我</a>
+</nav>
+
+<button class="fab" aria-label="发布"><svg class="ic"><use href="#ic-add-circle-fill"></use></svg></button>
+
+<!--ICONS-->
+<!--/ICONS-->
+
+<script>
+document.querySelectorAll('.act-lk').forEach(function(b){
+  b.addEventListener('click',function(){
+    var ic=b.querySelector('use'), n=b.textContent.trim();
+    var liked=b.classList.toggle('liked');
+    ic.setAttribute('href', liked?'#ic-thumb-up-fill':'#ic-thumb-up-line');
+    function num(s){return s.replace(/[^\d.]/g,'');}
+    function fmt(v){return v>=10000?(v/10000).toFixed(1)+'万':String(Math.round(v));}
+    var base=parseFloat(num(n))*(n.indexOf('万')>-1?10000:1);
+    base=liked?base+1:base-1;
+    b.childNodes[b.childNodes.length-1].textContent=fmt(base);
+  });
+});
+document.querySelectorAll('.act-re,.act-cm').forEach(function(b){
+  b.addEventListener('click',function(){
+    b.classList.toggle(b.classList.contains('act-re')?'reposted':'liked');
+  });
+});
+document.querySelector('.hot-refresh').addEventListener('click',function(){
+  var list=document.querySelector('.hot-list');
+  var items=[].slice.call(list.children).filter(function(x){return !x.classList.contains('pinned');});
+  items.sort(function(){return Math.random()-.5;});
+  items.forEach(function(x){list.appendChild(x);});
+});
+document.querySelectorAll('.follow-inline').forEach(function(b){
+  b.addEventListener('click',function(){
+    b.classList.toggle('done');
+    b.textContent=b.classList.contains('done')?'已关注':'+关注';
+  });
+});
+</script>
+</body>
+</html>

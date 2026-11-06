@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾音坊 · 桌面播客录音工作室</title>
+<style>
+  :root{
+    --wood:#4A3226; --wood-dk:#3A271D; --wood-lt:#5E4231;
+    --leather:#5D4037; --leather-dk:#4A332C; --leather-lt:#715248;
+    --felt:#2E7D32; --felt-dk:#245F27;
+    --stitch:#E8E0D0; --stitch-dk:#B9AE97;
+    --metal:#B8B2A4; --metal-lt:#DDD8CC; --metal-dk:#8D8676;
+    --paper:#F4EDDD; --paper-dk:#D9CFB6;
+    --ink:#3B2E24; --ink-soft:#6B5A4A;
+    --red:#B03024; --red-dk:#7C1F16;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--stitch);
+    background-color:var(--wood);
+    background-image:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 2px, transparent 2px 210px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(88deg, rgba(0,0,0,.05) 0 3px, transparent 3px 9px),
+      repeating-linear-gradient(93deg, rgba(255,255,255,.03) 0 2px, transparent 2px 12px),
+      linear-gradient(180deg,#5A4030 0%,#4A3226 45%,#3E2A1F 100%);
+    min-height:100vh;
+    padding:28px 40px 56px;
+  }
+  .serif{font-family:Georgia,"Times New Roman","Songti SC",serif;}
+  /* 刻印文字：1px 亮/暗错位 */
+  .engrave{
+    color:var(--stitch);
+    text-shadow:0 1px 0 rgba(0,0,0,.55), 0 -1px 0 rgba(255,255,255,.14);
+    letter-spacing:.12em;
+  }
+  .engrave-dark{
+    color:#4A332C;
+    text-shadow:0 1px 0 rgba(255,255,255,.35);
+  }
+  .ico{width:1em;height:1em;fill:currentColor;display:block;}
+
+  /* ============ 顶栏：皮革横梁 ============ */
+  .beamer{
+    max-width:1360px;margin:0 auto 26px;
+    background:
+      radial-gradient(120% 180% at 50% -30%, rgba(255,255,255,.10), transparent 55%),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.06) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 3px, transparent 3px 6px),
+      linear-gradient(180deg,var(--leather-lt) 0%,var(--leather) 38%,var(--leather-dk) 100%);
+    border-radius:14px;
+    border:1px solid rgba(0,0,0,.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.22),
+      inset 0 -3px 6px rgba(0,0,0,.45),
+      0 6px 14px rgba(0,0,0,.5),
+      0 2px 4px rgba(0,0,0,.4);
+    position:relative;
+    padding:16px 26px;
+    display:flex;align-items:center;gap:22px;
+  }
+  .beamer::before{ /* 沿边缝线 */
+    content:"";position:absolute;inset:7px;border-radius:9px;
+    border:1.6px dashed rgba(232,224,208,.5);
+    pointer-events:none;
+  }
+  .rivet{
+    width:13px;height:13px;border-radius:50%;flex:none;
+    background:
+      radial-gradient(circle at 34% 30%, #EDE8DB 0 18%, var(--metal-lt) 38%, var(--metal) 62%, var(--metal-dk) 100%);
+    box-shadow:inset 0 -2px 3px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.6), inset 0 1px 1px rgba(255,255,255,.7);
+  }
+  .brand{display:flex;align-items:center;gap:16px;}
+  .brand-badge{
+    width:52px;height:52px;border-radius:12px;flex:none;
+    background:
+      radial-gradient(circle at 50% 40%, #3B8F3E 0 30%, var(--felt) 58%, var(--felt-dk) 100%);
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.28),
+      inset 0 -3px 5px rgba(0,0,0,.45),
+      0 3px 6px rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(0,0,0,.4);
+    position:relative;
+  }
+  .brand-badge::after{
+    content:"";position:absolute;inset:4px;border-radius:8px;
+    border:1.4px dashed rgba(232,224,208,.45);
+  }
+  .brand-badge .ico{font-size:26px;color:var(--stitch);filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));}
+  .brand h1{font-size:22px;font-weight:600;}
+  .brand p{font-size:12px;margin-top:4px;letter-spacing:.22em;color:rgba(232,224,208,.75);}
+  .beamer-spacer{flex:1;}
+  .clock-chip{
+    background:linear-gradient(180deg,#2B201A,#1E1510);
+    border-radius:8px;border:1px solid rgba(0,0,0,.6);
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,255,255,.08), 0 1px 0 rgba(255,255,255,.12);
+    padding:9px 16px;
+    font-family:Georgia,serif;font-size:17px;color:#D8CFA8;
+    text-shadow:0 0 6px rgba(216,207,168,.4);
+    letter-spacing:.08em;
+  }
+  .clock-chip small{font-size:11px;color:rgba(216,207,168,.55);display:block;font-family:"Helvetica Neue",sans-serif;letter-spacing:.2em;margin-bottom:2px;}
+
+  /* ============ 主体栅格 ============ */
+  .stage{
+    max-width:1360px;margin:0 auto;
+    display:grid;
+    grid-template-columns:minmax(560px,1.35fr) minmax(380px,1fr);
+    gap:30px;
+    align-items:start;
+  }
+
+  /* ============ 录音机主体：金属面板机箱 ============ */
+  .machine{
+    background:
+      repeating-linear-gradient(91deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px, rgba(0,0,0,.04) 5px 7px, transparent 7px 12px),
+      linear-gradient(180deg,#CFCabb 0%,var(--metal) 30%,#A8A294 72%,#8F8877 100%);
+    background-color:var(--metal);
+    border-radius:18px;
+    border:1px solid #6E6858;
+    box-shadow:
+      inset 0 2px 1px rgba(255,255,255,.75),
+      inset 0 -4px 10px rgba(0,0,0,.35),
+      0 14px 30px rgba(0,0,0,.55),
+      0 4px 8px rgba(0,0,0,.4);
+    padding:22px 26px 26px;
+    position:relative;
+  }
+  .machine::before{ /* 包边内圈 */
+    content:"";position:absolute;inset:6px;border-radius:13px;
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);
+    pointer-events:none;
+  }
+  .screw{position:absolute;width:16px;height:16px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#EFEAE0 0 20%,#BFB9AB 45%,#847D6C 100%);
+    box-shadow:inset 0 -1px 2px rgba(0,0,0,.5), 0 1px 1px rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.4);
+  }
+  .screw::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:2px;background:#5C554A;
+    transform:translate(-50%,-50%) rotate(38deg);border-radius:1px;}
+  .screw.tl{top:9px;left:9px;} .screw.tr{top:9px;right:9px;transform:rotate(70deg);}
+  .screw.bl{bottom:9px;left:9px;transform:rotate(-25deg);} .screw.br{bottom:9px;right:9px;transform:rotate(105deg);}
+
+  .machine-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;padding:0 4px;}
+  .machine-head h2{font-size:15px;font-weight:600;letter-spacing:.18em;}
+  .machine-head .sub{font-size:11px;color:#6E6858;letter-spacing:.1em;text-shadow:0 1px 0 rgba(255,255,255,.4);}
+
+  /* 磁带舱：内凹窗口 */
+  .tape-bay{
+    background:linear-gradient(180deg,#1D1712,#141009 60%,#1B1510);
+    border-radius:12px;border:1px solid #55503F;
+    box-shadow:
+      inset 0 4px 12px rgba(0,0,0,.85),
+      inset 0 -1px 0 rgba(255,255,255,.1),
+      0 1px 0 rgba(255,255,255,.35);
+    padding:22px 26px 18px;
+    display:flex;align-items:center;gap:30px;
+    position:relative;
+  }
+  .reel{
+    width:118px;height:118px;border-radius:50%;flex:none;position:relative;
+    background:
+      radial-gradient(circle at 50% 50%, #201A14 0 13%, transparent 13%),
+      conic-gradient(from 0deg, rgba(255,255,255,.07) 0 12deg, rgba(0,0,0,.12) 12deg 24deg),
+      radial-gradient(circle at 50% 42%, #4B3A2C 0 18%, #3A2C21 40%, #2A1F16 72%, #201811 100%);
+    border:3px solid rgba(0,0,0,.55);
+    box-shadow:
+      inset 0 0 0 2px rgba(255,255,255,.06),
+      0 0 0 4px #26201A,
+      0 0 0 5px rgba(255,255,255,.08),
+      0 4px 10px rgba(0,0,0,.8);
+  }
+  .reel::before{ /* 磁带卷 */
+    content:"";position:absolute;inset:14px;border-radius:50%;
+    background:
+      repeating-radial-gradient(circle at 50% 50%, rgba(0,0,0,.28) 0 2px, transparent 2px 5px),
+      radial-gradient(circle at 50% 46%, #6B5642 0 30%, #503E2C 62%, #382A1D 100%);
+    box-shadow:inset 0 2px 6px rgba(255,255,255,.1), inset 0 -3px 8px rgba(0,0,0,.5);
+  }
+  .reel .spoke{position:absolute;left:50%;top:50%;width:7px;height:78px;border-radius:4px;
+    background:linear-gradient(90deg,#3B332A,#171310);
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 3px rgba(0,0,0,.7);}
+  .reel .spoke.s2{transform:translate(-50%,-50%) rotate(60deg);}
+  .reel .spoke.s3{transform:translate(-50%,-50%) rotate(120deg);}
+  .reel .hub{
+    position:absolute;left:50%;top:50%;width:34px;height:34px;border-radius:50%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 36% 30%,#D8D2C4 0 25%,var(--metal) 60%,var(--metal-dk) 100%);
+    box-shadow:0 1px 3px rgba(0,0,0,.8), inset 0 -2px 3px rgba(0,0,0,.4);
+    z-index:2;
+  }
+  .reel .hub::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;
+    background:#141009;transform:translate(-50%,-50%);box-shadow:inset 0 1px 2px rgba(0,0,0,.9);}
+  .reel.spin{animation:spin 2.4s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .tape-label{
+    flex:1;text-align:center;
+  }
+  .tape-label .title{font-size:19px;color:#E9E0CB;text-shadow:0 0 8px rgba(233,224,203,.25);}
+  .tape-label .meta{font-size:12px;color:#9C8F73;margin-top:9px;letter-spacing:.14em;}
+  .tape-window{
+    margin:13px auto 0;width:76%;height:16px;border-radius:4px;
+    background:linear-gradient(180deg,#0C0906,#1A140E);
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.08);
+    position:relative;overflow:hidden;
+  }
+  .tape-window::after{
+    content:"";position:absolute;top:6px;left:-30%;width:30%;height:4px;border-radius:2px;
+    background:rgba(180,150,90,.35);
+    animation:tapeRun 1.6s linear infinite;
+  }
+  .tape-window.running::after{animation-play-state:running;}
+  @keyframes tapeRun{to{left:110%;}}
+
+  /* VU 电平表 */
+  .vu-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 4px 6px;}
+  .vu{
+    background:linear-gradient(180deg,#F6EFDC,var(--paper) 55%,#E2D7BC);
+    border-radius:10px;
+    border:1px solid #6E6858;
+    box-shadow:
+      inset 0 2px 1px rgba(255,255,255,.8),
+      inset 0 -3px 6px rgba(0,0,0,.18),
+      0 2px 5px rgba(0,0,0,.35);
+    padding:12px 14px 10px;position:relative;overflow:hidden;
+  }
+  .vu .face-title{font-size:11px;color:#7A6A50;letter-spacing:.24em;text-align:center;}
+  .vu svg.dial{width:100%;height:74px;display:block;margin-top:2px;}
+  .vu .needle{
+    transform-origin:100px 92px;
+    transition:transform .18s ease-out;
+  }
+  .vu .led-strip{display:flex;gap:5px;justify-content:center;margin-top:7px;}
+  .led{width:16px;height:6px;border-radius:3px;background:#3D3A30;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.7);}
+  .led.on{background:#C9A227;box-shadow:0 0 5px rgba(201,162,39,.7), inset 0 1px 1px rgba(255,255,255,.5);}
+  .led.hot{background:var(--red);box-shadow:0 0 6px rgba(176,48,36,.8), inset 0 1px 1px rgba(255,255,255,.5);}
+
+  /* 走带按键排 */
+  .transport{
+    margin-top:20px;display:flex;align-items:center;gap:16px;justify-content:center;
+    background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.02));
+    border-radius:12px;border:1px solid rgba(255,255,255,.28);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.18);
+    padding:16px 22px;
+  }
+  .key{
+    -webkit-appearance:none;appearance:none;border:none;cursor:pointer;
+    font-family:inherit;
+    min-width:64px;height:56px;border-radius:28px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    color:#453F33;
+    background:linear-gradient(180deg,#E4DFD2 0%,var(--metal-lt) 18%,var(--metal) 55%,#9C9585 100%);
+    border:1px solid #6E6858;
+    box-shadow:
+      inset 0 2px 1px rgba(255,255,255,.85),
+      inset 0 -4px 6px rgba(0,0,0,.28),
+      0 5px 0 #7C7666,
+      0 8px 12px rgba(0,0,0,.45);
+    text-shadow:0 1px 0 rgba(255,255,255,.55);
+    transition:box-shadow .12s ease, transform .12s ease;
+    position:relative;
+  }
+  .key .ico{font-size:19px;}
+  .key small{font-size:10px;letter-spacing:.18em;font-weight:600;}
+  .key:active,.key.pressed{
+    transform:translateY(4px);
+    box-shadow:
+      inset 0 3px 6px rgba(0,0,0,.35),
+      inset 0 -1px 0 rgba(255,255,255,.5),
+      0 1px 0 #7C7666,
+      0 2px 5px rgba(0,0,0,.4);
+  }
+  .key.primary{
+    min-width:78px;
+    background:linear-gradient(180deg,#D96A55 0%,var(--red) 40%,var(--red-dk) 100%);
+    color:#F6E8D8;
+    border-color:#5F1810;
+    text-shadow:0 1px 1px rgba(0,0,0,.5);
+    box-shadow:
+      inset 0 2px 1px rgba(255,255,255,.35),
+      inset 0 -4px 6px rgba(0,0,0,.35),
+      0 5px 0 var(--red-dk),
+      0 8px 14px rgba(0,0,0,.5);
+  }
+  .key.primary:active,.key.primary.pressed{
+    box-shadow:inset 0 3px 6px rgba(0,0,0,.4), 0 1px 0 var(--red-dk), 0 2px 5px rgba(0,0,0,.4);
+  }
+  .key .lamp{
+    position:absolute;top:-7px;right:14px;width:9px;height:9px;border-radius:50%;
+    background:#57503F;box-shadow:inset 0 1px 2px rgba(0,0,0,.6);
+    border:1px solid rgba(0,0,0,.4);
+  }
+  .key .lamp.lit{background:#F0A63A;box-shadow:0 0 7px rgba(240,166,58,.9), inset 0 1px 1px rgba(255,255,255,.6);}
+  .time-chip{
+    margin-left:8px;
+    background:linear-gradient(180deg,#171210,#221A13);
+    border-radius:10px;border:1px solid rgba(0,0,0,.6);
+    box-shadow:inset 0 3px 8px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.35);
+    padding:12px 18px;font-family:Georgia,serif;font-size:24px;color:#E4B96A;
+    text-shadow:0 0 8px rgba(228,185,106,.45);letter-spacing:.06em;
+  }
+  .time-chip small{display:block;font-family:"Helvetica Neue",sans-serif;font-size:10px;color:rgba(228,185,106,.5);letter-spacing:.24em;margin-bottom:2px;}
+
+  /* ============ 右列：皮革容器 ============ */
+  .col{display:flex;flex-direction:column;gap:26px;}
+  .leather-box{
+    background:
+      radial-gradient(140% 120% at 50% -20%, rgba(255,255,255,.12), transparent 50%),
+      repeating-linear-gradient(38deg, rgba(0,0,0,.07) 0 4px, transparent 4px 8px),
+      linear-gradient(180deg,var(--leather-lt) 0%,var(--leather) 45%,var(--leather-dk) 100%);
+    border-radius:16px;border:1px solid rgba(0,0,0,.5);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.22),
+      inset 0 -4px 8px rgba(0,0,0,.4),
+      0 12px 26px rgba(0,0,0,.55),
+      0 3px 6px rgba(0,0,0,.4);
+    padding:20px 22px 22px;position:relative;
+  }
+  .leather-box::before{
+    content:"";position:absolute;inset:7px;border-radius:11px;
+    border:1.6px dashed rgba(232,224,208,.42);
+    pointer-events:none;
+  }
+  .box-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:0 4px;}
+  .box-head .ico{font-size:18px;color:var(--stitch);filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));}
+  .box-head h2{font-size:15px;font-weight:600;letter-spacing:.16em;}
+  .box-head .count{margin-left:auto;font-size:11px;color:rgba(232,224,208,.7);letter-spacing:.12em;
+    background:rgba(0,0,0,.28);border-radius:10px;padding:4px 10px;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.4);}
+
+  /* 内凹搜索槽 */
+  .groove-search{position:relative;margin-bottom:14px;}
+  .groove-search .ico{
+    position:absolute;left:13px;top:50%;transform:translateY(-50%);
+    font-size:15px;color:rgba(232,224,208,.5);pointer-events:none;
+  }
+  .groove-search input{
+    width:100%;height:42px;border-radius:21px;border:1px solid rgba(0,0,0,.5);
+    background:linear-gradient(180deg,#3E2C24,#4C382E);
+    box-shadow:inset 0 3px 7px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,255,255,.1), 0 1px 0 rgba(255,255,255,.15);
+    color:var(--stitch);font-size:13px;padding:0 16px 0 38px;
+    font-family:inherit;outline:none;letter-spacing:.04em;
+  }
+  .groove-search input::placeholder{color:rgba(232,224,208,.42);}
+
+  /* 纸页节目卡 */
+  .epile{
+    display:flex;gap:13px;align-items:center;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.06) 0 3px, transparent 3px),
+      linear-gradient(180deg,#FAF4E4,var(--paper) 60%,#E8DFC8);
+    border-radius:10px;
+    border:1px solid #8F8266;
+    box-shadow:
+      0 2px 0 #B7AC8F,
+      0 5px 10px rgba(0,0,0,.35),
+      inset 0 1px 0 rgba(255,255,255,.7);
+    padding:12px 14px;margin-bottom:12px;cursor:pointer;
+    transition:transform .3s ease, box-shadow .3s ease;
+    position:relative;
+  }
+  .epile:last-child{margin-bottom:0;}
+  .epile:active{transform:translateY(1px);}
+  .epile.selected{
+    box-shadow:0 1px 0 #B7AC8F, 0 3px 7px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.7);
+    transform:translateY(2px);
+  }
+  .cover{
+    width:56px;height:56px;border-radius:8px;flex:none;
+    border:2px solid #FFFDF6;
+    box-shadow:0 2px 5px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.15);
+    background-size:cover;background-position:center;
+    position:relative;
+  }
+  .cover::after{ /* 纸张折角 */
+    content:"";position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;
+    background:linear-gradient(315deg, var(--leather-dk) 0 50%, transparent 50%);
+  }
+  .epile .ep-body{flex:1;min-width:0;}
+  .epile .ep-title{font-size:14px;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    text-shadow:0 1px 0 rgba(255,255,255,.5);}
+  .epile .ep-sub{font-size:11px;color:var(--ink-soft);margin-top:4px;letter-spacing:.04em;}
+  .epile .ep-len{
+    font-family:Georgia,serif;font-size:12px;color:#7A6A50;flex:none;
+    background:rgba(122,106,80,.1);border-radius:6px;padding:5px 9px;
+    border:1px solid rgba(122,106,80,.25);
+  }
+  .epile .tag-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;}
+
+  /* ============ 麦克风输入控制（毛毡台面） ============ */
+  .felt-pad{
+    background:
+      radial-gradient(120% 130% at 50% -25%, rgba(255,255,255,.14), transparent 55%),
+      repeating-linear-gradient(30deg, rgba(0,0,0,.1) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(120deg, rgba(255,255,255,.05) 0 2px, transparent 2px 6px),
+      radial-gradient(circle at 50% 60%, #358A38, var(--felt) 55%, var(--felt-dk) 100%);
+    border-radius:16px;
+    border:2px solid var(--felt-dk);
+    box-shadow:
+      inset 0 2px 2px rgba(255,255,255,.22),
+      inset 0 -5px 10px rgba(0,0,0,.4),
+      0 12px 26px rgba(0,0,0,.55);
+    padding:22px 24px;position:relative;
+  }
+  .felt-pad::before{ /* 毛毡垫缝线 */
+    content:"";position:absolute;inset:8px;border-radius:11px;
+    border:1.8px dashed rgba(232,224,208,.55);
+    pointer-events:none;
+  }
+  .mic-row{display:flex;gap:22px;align-items:stretch;}
+  .mic-gauge{
+    flex:none;width:118px;display:flex;flex-direction:column;align-items:center;gap:9px;
+  }
+  .knob{
+    width:92px;height:92px;border-radius:50%;cursor:grab;position:relative;
+    background:
+      conic-gradient(from 210deg, rgba(0,0,0,.22) 0 18deg, transparent 18deg 342deg, rgba(0,0,0,.22) 342deg),
+      repeating-conic-gradient(from 0deg, rgba(0,0,0,.14) 0 3deg, transparent 3deg 9deg),
+      radial-gradient(circle at 42% 32%, #E6E1D3 0 30%, var(--metal) 62%, #877F6E 100%);
+    border:1px solid #5E5849;
+    box-shadow:
+      inset 0 2px 1px rgba(255,255,255,.8),
+      inset 0 -4px 8px rgba(0,0,0,.35),
+      0 6px 12px rgba(0,0,0,.55);
+  }
+  .knob::after{ /* 指示刻纹 */
+    content:"";position:absolute;left:50%;top:9px;width:4px;height:22px;border-radius:2px;
+    background:linear-gradient(180deg,var(--red),#8A2A1E);
+    transform:translateX(-50%);
+    box-shadow:0 1px 1px rgba(255,255,255,.4);
+  }
+  .knob-ring{
+    width:104px;height:104px;border-radius:50%;flex:none;
+    background:linear-gradient(180deg,#1F2B1C,#141D12);
+    box-shadow:inset 0 3px 8px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.25);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .mic-gauge .val{font-family:Georgia,serif;font-size:14px;color:var(--stitch);text-shadow:0 1px 1px rgba(0,0,0,.5);}
+  .mic-gauge .lbl{font-size:11px;letter-spacing:.22em;color:rgba(232,224,208,.75);}
+
+  .mic-controls{flex:1;display:flex;flex-direction:column;gap:12px;}
+  .toggle-row{display:flex;align-items:center;gap:12px;}
+  .toggle-row .t-lbl{font-size:12px;letter-spacing:.1em;min-width:64px;text-shadow:0 1px 1px rgba(0,0,0,.45);}
+  /* 拨动开关：轨道+旋钮 */
+  .switch{
+    width:58px;height:30px;border-radius:15px;border:1px solid rgba(0,0,0,.45);
+    background:linear-gradient(180deg,#20491F,#173716);
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.22);
+    cursor:pointer;position:relative;flex:none;
+    transition:background .3s ease;
+  }
+  .switch .thumb{
+    position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;
+    background:radial-gradient(circle at 36% 30%, #EFEAE0 0 30%, var(--metal-lt) 55%, #948D7C 100%);
+    box-shadow:0 2px 4px rgba(0,0,0,.55), inset 0 -2px 3px rgba(0,0,0,.3);
+    transition:left .3s cubic-bezier(.4,1.6,.6,1);
+  }
+  .switch.on{background:linear-gradient(180deg,#8A5A2B,#6E4520);}
+  .switch.on .thumb{left:30px;}
+  /* 金属小胶囊按钮 */
+  .pill-btn{
+    cursor:pointer;border:none;font-family:inherit;
+    height:30px;padding:0 14px;border-radius:15px;
+    font-size:11px;letter-spacing:.12em;color:#453F33;font-weight:600;
+    background:linear-gradient(180deg,#E4DFD2,var(--metal-lt) 20%,var(--metal) 60%,#9C9585);
+    border:1px solid #6E6858;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.8), inset 0 -2px 4px rgba(0,0,0,.25), 0 3px 0 #7C7666, 0 5px 8px rgba(0,0,0,.35);
+    text-shadow:0 1px 0 rgba(255,255,255,.5);
+    display:inline-flex;align-items:center;gap:6px;
+    transition:box-shadow .12s ease, transform .12s ease;
+  }
+  .pill-btn .ico{font-size:12px;}
+  .pill-btn:active{transform:translateY(2px);box-shadow:inset 0 2px 4px rgba(0,0,0,.3), 0 1px 0 #7C7666;}
+
+  /* 音量推子 */
+  .fader-bank{
+    margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:26px;
+    background:linear-gradient(180deg,rgba(0,0,0,.16),rgba(0,0,0,.04));
+    border-radius:12px;border:1px solid rgba(0,0,0,.35);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.3);
+    padding:18px 26px 14px;
+  }
+  .fader{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .fader .f-lbl{font-size:11px;letter-spacing:.22em;color:rgba(232,224,208,.8);text-shadow:0 1px 1px rgba(0,0,0,.5);}
+  .fader-track-wrap{position:relative;width:56px;height:150px;}
+  .fader-scale{
+    position:absolute;right:0;top:0;bottom:0;width:14px;
+    display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;
+  }
+  .fader-scale i{width:8px;height:2px;background:rgba(232,224,208,.55);border-radius:1px;}
+  .fader-scale i.major{width:12px;background:rgba(232,224,208,.85);}
+  .fader-scale .num{position:absolute;right:17px;font-family:Georgia,serif;font-size:9px;color:rgba(232,224,208,.6);}
+  .fader-groove{
+    position:absolute;left:8px;top:6px;bottom:6px;width:8px;border-radius:4px;
+    background:linear-gradient(90deg,#16281A,#0F1D11,#16281A);
+    box-shadow:inset 0 0 4px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.2);
+  }
+  .fader-knob{
+    position:absolute;left:-8px;width:40px;height:24px;border-radius:6px;cursor:grab;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1.5px, transparent 1.5px 4px),
+      linear-gradient(180deg,#E8E3D5 0%,var(--metal-lt) 30%,var(--metal) 62%,#8B8473 100%);
+    border:1px solid #5E5849;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.85), inset 0 -3px 5px rgba(0,0,0,.3), 0 3px 7px rgba(0,0,0,.6);
+    transform:translateY(-50%);
+    z-index:2;
+  }
+  .fader-knob::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;transform:translateY(-50%);
+    background:var(--red);border-radius:1px;box-shadow:0 1px 0 rgba(255,255,255,.4);}
+  .fader .f-val{font-family:Georgia,serif;font-size:13px;color:var(--stitch);text-shadow:0 1px 1px rgba(0,0,0,.5);}
+
+  /* 底部木牌 */
+  .foot-plate{
+    max-width:1360px;margin:30px auto 0;text-align:center;
+    font-size:12px;color:rgba(232,224,208,.6);letter-spacing:.14em;
+    text-shadow:0 1px 1px rgba(0,0,0,.6);
+  }
+
+  /* toast：抽屉提示条 */
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,140%);
+    background:linear-gradient(180deg,var(--leather-lt),var(--leather-dk));
+    border-radius:12px;border:1px solid rgba(0,0,0,.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 10px 24px rgba(0,0,0,.6);
+    padding:13px 24px;font-size:13px;letter-spacing:.08em;color:var(--stitch);
+    transition:transform .3s ease;z-index:99;
+  }
+  .toast::before{content:"";position:absolute;inset:5px;border-radius:8px;border:1.4px dashed rgba(232,224,208,.4);pointer-events:none;}
+  .toast.show{transform:translate(-50%,0);}
+
+  @media (max-width:1080px){
+    .stage{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<!--ICONS-->
+<svg xmlns=""http://www.w3.org/2000/svg"" style=""display:none""><symbol id="ic-gear-fill" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872zM8 10.93a2.929 2.929 0 1 1 0-5.86a2.929 2.929 0 0 1 0 5.858z"/></symbol><symbol id="ic-headphones" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M8 3a5 5 0 0 0-5 5v1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a6 6 0 1 1 12 0v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1V8a5 5 0 0 0-5-5"/></symbol><symbol id="ic-list-ul" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" fill-rule="evenodd" d="M5 11.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m-3 1a1 1 0 1 0 0-2a1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2a1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2a1 1 0 0 0 0 2"/></symbol><symbol id="ic-mic-fill" viewBox="0 0 24 24" fill="currentColor"><g fill="currentColor"><path d="M5 3a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0z"/><path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5"/></g></symbol><symbol id="ic-mic-mute-fill" viewBox="0 0 24 24" fill="currentColor"><g fill="currentColor"><path d="M13 8c0 .564-.094 1.107-.266 1.613l-.814-.814A4 4 0 0 0 12 8V7a.5.5 0 0 1 1 0zm-5 4c.818 0 1.578-.245 2.212-.667l.718.719a5 5 0 0 1-2.43.923V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 1 0v1a4 4 0 0 0 4 4m3-9v4.879L5.158 2.037A3.001 3.001 0 0 1 11 3"/><path d="M9.486 10.607L5 6.12V8a3 3 0 0 0 4.486 2.607m-7.84-9.253l12 12l.708-.708l-12-12z"/></g></symbol><symbol id="ic-pause-fill" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5m5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5"/></symbol><symbol id="ic-play-fill" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="m11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/></symbol><symbol id="ic-record-circle-fill" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-8 3a3 3 0 1 0 0-6a3 3 0 0 0 0 6"/></symbol><symbol id="ic-search" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0a5.5 5.5 0 0 1 11 0"/></symbol><symbol id="ic-skip-end-fill" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M12.5 4a.5.5 0 0 0-1 0v3.248L5.233 3.612C4.693 3.3 4 3.678 4 4.308v7.384c0 .63.692 1.01 1.233.697L11.5 8.753V12a.5.5 0 0 0 1 0z"/></symbol><symbol id="ic-skip-start-fill" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M4 4a.5.5 0 0 1 1 0v3.248l6.267-3.636c.54-.313 1.232.066 1.232.696v7.384c0 .63-.692 1.01-1.232.697L5 8.753V12a.5.5 0 0 1-1 0z"/></symbol><symbol id="ic-stop-fill" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M5 3.5h6A1.5 1.5 0 0 1 12.5 5v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5"/></symbol><symbol id="ic-volume-down-fill" viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M9 4a.5.5 0 0 0-.812-.39L5.825 5.5H3.5A.5.5 0 0 0 3 6v4a.5.5 0 0 0 .5.5h2.325l2.363 1.89A.5.5 0 0 0 9 12zm3.025 4a4.5 4.5 0 0 1-1.318 3.182L10 10.475A3.5 3.5 0 0 0 11.025 8A3.5 3.5 0 0 0 10 5.525l.707-.707A4.5 4.5 0 0 1 12.025 8"/></symbol><symbol id="ic-volume-up-fill" viewBox="0 0 24 24" fill="currentColor"><g fill="currentColor"><path d="M11.536 14.01A8.47 8.47 0 0 0 14.026 8a8.47 8.47 0 0 0-2.49-6.01l-.708.707A7.48 7.48 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303z"/><path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.48 5.48 0 0 1 11.025 8a5.48 5.48 0 0 1-1.61 3.89z"/><path d="M8.707 11.182A4.5 4.5 0 0 0 10.025 8a4.5 4.5 0 0 0-1.318-3.182L8 5.525A3.5 3.5 0 0 1 9.025 8A3.5 3.5 0 0 1 8 10.475zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06"/></g></symbol></svg>
+<!--/ICONS-->
+
+  <!-- 顶栏 -->
+  <header class="beamer">
+    <span class="rivet"></span>
+    <div class="brand">
+      <div class="brand-badge"><svg class="ico"><use href="#ic-mic-fill"/></svg></div>
+      <div>
+        <h1 class="engrave">拾音坊</h1>
+        <p>桌面播客录音工作室</p>
+      </div>
+    </div>
+    <div class="beamer-spacer"></div>
+    <div class="clock-chip"><small>本周录制</small>3 集 · 156 分钟</div>
+    <div class="clock-chip"><small>当前时间</small><span id="clock">14:32</span></div>
+    <span class="rivet"></span>
+  </header>
+
+  <main class="stage">
+    <!-- 录音机主体 -->
+    <section class="machine" aria-label="录音机主体">
+      <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+      <div class="machine-head">
+        <h2 class="engrave-dark">开盘式录音主舱</h2>
+        <span class="sub">REEL-TO-REEL · 通道 A/B</span>
+      </div>
+
+      <div class="tape-bay">
+        <div class="reel" id="reelL"><span class="spoke"></span><span class="spoke s2"></span><span class="spoke s3"></span><span class="hub"></span></div>
+        <div class="tape-label">
+          <div class="title serif" id="tapeTitle">第 41 期 · 城市夜声采集手记</div>
+          <div class="meta">磁带 A 面 · 44.1kHz / 24bit · 剩余 62:40</div>
+          <div class="tape-window" id="tapeWindow"></div>
+        </div>
+        <div class="reel" id="reelR"><span class="spoke"></span><span class="spoke s2"></span><span class="spoke s3"></span><span class="hub"></span></div>
+      </div>
+
+      <div class="vu-row">
+        <div class="vu">
+          <div class="face-title serif">电平表 VU · 左声道</div>
+          <svg class="dial" viewBox="0 0 200 96">
+            <path d="M22 88 A 82 82 0 0 1 178 88" fill="none" stroke="#8A7A5C" stroke-width="2"/>
+            <g stroke="#6B5A44" stroke-width="1.5">
+              <line x1="30" y1="66" x2="36" y2="69"/><line x1="58" y1="42" x2="62" y2="47"/>
+              <line x1="100" y1="32" x2="100" y2="38"/><line x1="142" y1="42" x2="138" y2="47"/>
+              <line x1="170" y1="66" x2="164" y2="69"/>
+            </g>
+            <text x="26" y="84" font-size="9" fill="#7A6A50" font-family="Georgia">-20</text>
+            <text x="95" y="26" font-size="9" fill="#7A6A50" font-family="Georgia">0</text>
+            <text x="158" y="84" font-size="9" fill="#B03024" font-family="Georgia">+6</text>
+            <line class="needle" id="vuL" x1="100" y1="92" x2="100" y2="34" stroke="#B03024" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="100" cy="92" r="6" fill="#8A7A5C"/>
+          </svg>
+          <div class="led-strip"><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span></div>
+        </div>
+        <div class="vu">
+          <div class="face-title serif">电平表 VU · 右声道</div>
+          <svg class="dial" viewBox="0 0 200 96">
+            <path d="M22 88 A 82 82 0 0 1 178 88" fill="none" stroke="#8A7A5C" stroke-width="2"/>
+            <g stroke="#6B5A44" stroke-width="1.5">
+              <line x1="30" y1="66" x2="36" y2="69"/><line x1="58" y1="42" x2="62" y2="47"/>
+              <line x1="100" y1="32" x2="100" y2="38"/><line x1="142" y1="42" x2="138" y2="47"/>
+              <line x1="170" y1="66" x2="164" y2="69"/>
+            </g>
+            <text x="26" y="84" font-size="9" fill="#7A6A50" font-family="Georgia">-20</text>
+            <text x="95" y="26" font-size="9" fill="#7A6A50" font-family="Georgia">0</text>
+            <text x="158" y="84" font-size="9" fill="#B03024" font-family="Georgia">+6</text>
+            <line class="needle" id="vuR" x1="100" y1="92" x2="100" y2="34" stroke="#B03024" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="100" cy="92" r="6" fill="#8A7A5C"/>
+          </svg>
+          <div class="led-strip"><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span><span class="led"></span></div>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button class="key" id="btnRew" aria-label="快退"><svg class="ico"><use href="#ic-skip-start-fill"/></svg><small>快退</small></button>
+        <button class="key" id="btnPlay" aria-label="走带播放"><span class="lamp" id="playLamp"></span><svg class="ico"><use href="#ic-play-fill"/></svg><small>走带</small></button>
+        <button class="key primary" id="btnRec" aria-label="录制"><svg class="ico"><use href="#ic-record-circle-fill"/></svg><small>录制</small></button>
+        <button class="key" id="btnPause" aria-label="暂停"><svg class="ico"><use href="#ic-pause-fill"/></svg><small>暂停</small></button>
+        <button class="key" id="btnStop" aria-label="停止"><svg class="ico"><use href="#ic-stop-fill"/></svg><small>停止</small></button>
+        <button class="key" id="btnFwd" aria-label="快进"><svg class="ico"><use href="#ic-skip-end-fill"/></svg><small>快进</small></button>
+        <div class="time-chip"><small>走带计时</small><span id="timecode">00:00:00</span></div>
+      </div>
+    </section>
+
+    <!-- 右列 -->
+    <div class="col">
+      <!-- 节目库 -->
+      <section class="leather-box" aria-label="节目库">
+        <div class="box-head">
+          <svg class="ico"><use href="#ic-list-ul"/></svg>
+          <h2 class="engrave">节目库 · 未剪辑</h2>
+          <span class="count">7 集</span>
+        </div>
+        <div class="groove-search">
+          <svg class="ico"><use href="#ic-search"/></svg>
+          <input type="text" id="epSearch" placeholder="检索节目名称或嘉宾…" aria-label="检索节目">
+        </div>
+        <div id="epList">
+          <div class="epile selected" data-len="42:18">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=120&h=120&fit=crop&q=60')"></div>
+            <div class="ep-body">
+              <div class="ep-title">第 41 期 · 城市夜声采集手记</div>
+              <div class="ep-sub"><span class="tag-dot" style="background:#B03024"></span>今晚 20:00 直录 · 嘉宾：陈叙</div>
+            </div>
+            <span class="ep-len">42:18</span>
+          </div>
+          <div class="epile" data-len="38:52">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=120&h=120&fit=crop&q=60')"></div>
+            <div class="ep-body">
+              <div class="ep-title">第 40 期 · 老唱片行维修间访谈</div>
+              <div class="ep-sub"><span class="tag-dot" style="background:#C98B2D"></span>待剪辑 · 嘉宾：顾聿</div>
+            </div>
+            <span class="ep-len">38:52</span>
+          </div>
+          <div class="epile" data-len="51:06">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=120&h=120&fit=crop&q=60')"></div>
+            <div class="ep-body">
+              <div class="ep-title">第 39 期 · 收音机天线塔登顶记</div>
+              <div class="ep-sub"><span class="tag-dot" style="background:#3E7C3F"></span>已归档 · 双人对谈</div>
+            </div>
+            <span class="ep-len">51:06</span>
+          </div>
+          <div class="epile" data-len="29:44">
+            <div class="cover" style="background-image:url('https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=120&h=120&fit=crop&q=60')"></div>
+            <div class="ep-body">
+              <div class="ep-title">第 38 期 · 拟物界面三十年</div>
+              <div class="ep-sub"><span class="tag-dot" style="background:#3E7C3F"></span>已归档 · 单人独白</div>
+            </div>
+            <span class="ep-len">29:44</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 麦克风输入控制 -->
+      <section class="felt-pad" aria-label="麦克风输入控制">
+        <div class="box-head">
+          <svg class="ico"><use href="#ic-mic-fill"/></svg>
+          <h2 class="engrave">话筒输入控制</h2>
+          <span class="count" id="micState">卡农口 · 就绪</span>
+        </div>
+        <div class="mic-row">
+          <div class="mic-gauge">
+            <div class="knob-ring"><div class="knob" id="gainKnob" role="slider" aria-label="话放增益" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" tabindex="0"></div></div>
+            <span class="val">增益 <b id="gainVal">62</b></span>
+            <span class="lbl">GAIN</span>
+          </div>
+          <div class="mic-controls">
+            <div class="toggle-row">
+              <span class="t-lbl engrave">幻象供电</span>
+              <div class="switch on" id="sw48v" role="switch" aria-checked="true" tabindex="0"><span class="thumb"></span></div>
+              <span class="t-lbl engrave">+48V</span>
+            </div>
+            <div class="toggle-row">
+              <span class="t-lbl engrave">监听</span>
+              <div class="switch on" id="swMon" role="switch" aria-checked="true" tabindex="0"><span class="thumb"></span></div>
+              <button class="pill-btn" id="btnMute"><svg class="ico"><use href="#ic-mic-mute-fill"/></svg>静音</button>
+            </div>
+            <div class="toggle-row">
+              <span class="t-lbl engrave">防喷罩</span>
+              <div class="switch" id="swPop" role="switch" aria-checked="false" tabindex="0"><span class="thumb"></span></div>
+              <span class="t-lbl engrave" style="color:rgba(232,224,208,.6)">建议开启</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 音量推子 -->
+        <div class="fader-bank">
+          <div class="fader">
+            <span class="f-lbl">监听音量</span>
+            <div class="fader-track-wrap" id="faderMon">
+              <div class="fader-scale"><i class="major"></i><i></i><i></i><i></i><i class="major"></i><i></i><i></i><i></i><i class="major"></i><i></i><i></i>
+                <span class="num" style="top:-2px">10</span><span class="num" style="top:47%">5</span><span class="num" style="bottom:-2px">0</span>
+              </div>
+              <div class="fader-groove"></div>
+              <div class="fader-knob" style="top:32%"></div>
+            </div>
+            <span class="f-val">7.2 / 10</span>
+          </div>
+          <div class="fader">
+            <span class="f-lbl">返送电平</span>
+            <div class="fader-track-wrap" id="faderBack">
+              <div class="fader-scale"><i class="major"></i><i></i><i></i><i></i><i class="major"></i><i></i><i></i><i></i><i class="major"></i><i></i><i></i>
+                <span class="num" style="top:-2px">10</span><span class="num" style="top:47%">5</span><span class="num" style="bottom:-2px">0</span>
+              </div>
+              <div class="fader-groove"></div>
+              <div class="fader-knob" style="top:58%"></div>
+            </div>
+            <span class="f-val">4.2 / 10</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot-plate">拾音坊 · 声音在一比一还原的机器里被认真对待 · 第 41 期筹备中</footer>
+  <div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);};
+  var playing=false,recording=false,sec=0,timer=null;
+
+  function fmt(n){return (n<10?'0':'')+n;}
+  function tc(s){return fmt(Math.floor(s/3600))+':'+fmt(Math.floor(s%3600/60))+':'+fmt(s%60);}
+
+  function setTransport(){
+    $('#reelL').classList.toggle('spin',playing||recording);
+    $('#reelR').classList.toggle('spin',playing||recording);
+    $('#tapeWindow').style.display=(playing||recording)?'':'none';
+    $('#playLamp').classList.toggle('lit',playing);
+    $('#btnPlay').classList.toggle('pressed',playing);
+    $('#btnRec').classList.toggle('pressed',recording);
+    $('#micState').textContent=recording?'卡农口 · 录制中':(playing?'卡农口 · 走带中':'卡农口 · 就绪');
+  }
+  function tick(){
+    sec++;
+    $('#timecode').textContent=tc(sec);
+  }
+  function toast(m){
+    var t=$('#toast');t.textContent=m;t.classList.add('show');
+    clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},1800);
+  }
+
+  $('#btnPlay').addEventListener('click',function(){
+    if(recording)stopRec();
+    playing=!playing;
+    if(playing){if(!timer)timer=setInterval(tick,1000);toast('磁带走带 · 播放第 41 期');}
+    else{clearInterval(timer);timer=null;toast('走带暂停');}
+    setTransport();
+  });
+  function stopRec(){
+    recording=false;clearInterval(timer);timer=null;
+    toast('录音结束 · 本段时长 '+tc(sec));
+  }
+  $('#btnRec').addEventListener('click',function(){
+    if(recording){stopRec();setTransport();return;}
+    playing=false;
+    recording=true;sec=0;$('#timecode').textContent='00:00:00';
+    timer=setInterval(tick,1000);
+    toast('红色指示灯亮起 · 正在录制');
+    setTransport();
+  });
+  $('#btnStop').addEventListener('click',function(){
+    var wasOn=playing||recording;
+    playing=false;recording=false;sec=0;
+    clearInterval(timer);timer=null;
+    $('#timecode').textContent='00:00:00';
+    if(wasOn)toast('走带停止 · 磁带回零');
+    setTransport();
+  });
+  $('#btnPause').addEventListener('click',function(){
+    if(recording){toast('录制中 · 请先停止');return;}
+    if(playing){playing=false;clearInterval(timer);timer=null;toast('暂停');setTransport();}
+    else{playing=true;timer=setInterval(tick,1000);toast('继续走带');setTransport();}
+  });
+  $('#btnRew').addEventListener('click',function(){sec=Math.max(0,sec-15);$('#timecode').textContent=tc(sec);toast('快退 15 秒');});
+  $('#btnFwd').addEventListener('click',function(){sec+=15;$('#timecode').textContent=tc(sec);toast('快进 15 秒');});
+
+  /* VU 表针抖动 */
+  var vuL=$('#vuL'),vuR=$('#vuR'),leds=document.querySelectorAll('.led');
+  setInterval(function(){
+    if(!(playing||recording)){vuL.setAttribute('transform','rotate(0 100 92)');vuR.setAttribute('transform','rotate(0 100 92)');
+      leds.forEach(function(l){l.classList.remove('on','hot');});return;}
+    var a=(Math.random()*36-6).toFixed(1),b=(Math.random()*30-2).toFixed(1);
+    vuL.setAttribute('transform','rotate('+a+' 100 92)');
+    vuR.setAttribute('transform','rotate('+b+' 100 92)');
+    var hot=a>26;
+    leds.forEach(function(l,i){
+      l.classList.toggle('on',i<5);l.classList.toggle('hot',hot&&i>=5);
+    });
+  },300);
+
+  /* 节目卡选择 */
+  document.querySelectorAll('.epile').forEach(function(card){
+    card.addEventListener('click',function(){
+      document.querySelectorAll('.epile').forEach(function(c){c.classList.remove('selected');});
+      card.classList.add('selected');
+      $('#tapeTitle').textContent=card.querySelector('.ep-title').textContent.replace('· 城市夜声','· 城市夜声');
+      toast('已上带：'+card.querySelector('.ep-title').textContent+'（'+card.dataset.len+'）');
+    });
+  });
+  $('#epSearch').addEventListener('input',function(){
+    var q=this.value.trim();
+    document.querySelectorAll('.epile').forEach(function(c){
+      c.style.display=(!q||c.textContent.indexOf(q)>-1)?'':'none';
+    });
+  });
+
+  /* 增益旋钮（垂直拖拽） */
+  var knob=$('#gainKnob'),gain=62;
+  function renderKnob(){
+    var deg=-135+gain*2.7;
+    knob.style.transform='rotate('+deg+'deg)';
+    knob.setAttribute('aria-valuenow',gain);
+    $('#gainVal').textContent=gain;
+  }
+  renderKnob();
+  var dragging=false,lastY=0;
+  knob.addEventListener('pointerdown',function(e){dragging=true;lastY=e.clientY;knob.setPointerCapture(e.pointerId);});
+  knob.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    gain=Math.max(0,Math.min(100,gain-(e.clientY-lastY)/2|0||((e.clientY<lastY)?1:-1)));
+    gain=Math.max(0,Math.min(100,gain));
+    lastY=e.clientY;renderKnob();
+  });
+  knob.addEventListener('pointerup',function(){dragging=false;});
+  knob.addEventListener('keydown',function(e){
+    if(e.key==='ArrowUp'||e.key==='ArrowRight'){gain=Math.min(100,gain+2);renderKnob();e.preventDefault();}
+    if(e.key==='ArrowDown'||e.key==='ArrowLeft'){gain=Math.max(0,gain-2);renderKnob();e.preventDefault();}
+  });
+
+  /* 拨动开关 */
+  document.querySelectorAll('.switch').forEach(function(s){
+    function flip(){
+      s.classList.toggle('on');
+      var on=s.classList.contains('on');
+      s.setAttribute('aria-checked',on);
+      if(s.id==='sw48v')toast('幻象供电 '+(on?'已接通 +48V':'已断开'));
+      if(s.id==='swMon')toast('耳机监听 '+(on?'开启':'关闭'));
+      if(s.id==='swPop')toast('防喷罩算法 '+(on?'已启用':'已停用'));
+    }
+    s.addEventListener('click',flip);
+    s.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){flip();e.preventDefault();}});
+  });
+
+  /* 推子 */
+  function fader(id,fmtFn){
+    var wrap=$(id),k=wrap.querySelector('.fader-knob'),drag=false;
+    function setTo(clientY){
+      var r=wrap.getBoundingClientRect();
+      var p=Math.max(4,Math.min(96,(clientY-r.top)/r.height*100));
+      k.style.top=p+'%';
+      fmtFn(Math.round((100-p)/10*10)/10);
+    }
+    k.addEventListener('pointerdown',function(e){drag=true;k.setPointerCapture(e.pointerId);e.preventDefault();});
+    k.addEventListener('pointermove',function(e){if(drag)setTo(e.clientY);});
+    k.addEventListener('pointerup',function(){drag=false;});
+    wrap.addEventListener('click',function(e){setTo(e.clientY);});
+  }
+  fader('#faderMon',function(v){$('#faderMon').parentElement.querySelector('.f-val').textContent=v.toFixed(1)+' / 10';});
+  fader('#faderBack',function(v){$('#faderBack').parentElement.querySelector('.f-val').textContent=v.toFixed(1)+' / 10';});
+
+  $('#btnMute').addEventListener('click',function(){
+    var sw=$('#swMon');
+    sw.classList.remove('on');sw.setAttribute('aria-checked','false');
+    toast('话筒已静音 · 监听随之关闭');
+  });
+
+  /* 时钟 */
+  function clock(){
+    var d=new Date();
+    $('#clock').textContent=fmt(d.getHours())+':'+fmt(d.getMinutes());
+  }
+  clock();setInterval(clock,15000);
+})();
+</script>
+</body>
+</html>

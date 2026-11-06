@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>声屿 · 音乐与心事同在</title>
+<style>
+:root{
+  --red:#C20C0C;
+  --red-grad:linear-gradient(135deg,#E5484D 0%,#C20C0C 100%);
+  --ink:#1A1A1A;
+  --ink-2:#666666;
+  --ink-3:#999999;
+  --line:#F0F0F0;
+  --bg:#FFFFFF;
+  --bg-soft:#F8F8F8;
+  --shadow-card:0 4px 16px rgba(0,0,0,.06);
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-full:999px;
+  --t:.3s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Source Han Sans SC","Microsoft YaHei",sans-serif;background:#EDEDED;color:var(--ink);font-size:14px;line-height:1.7;letter-spacing:-.2px}
+.phone{max-width:480px;width:100%;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.08)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+img{display:block}
+.icon{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-align:-.12em}
+
+/* 场景切换 */
+.scene{display:none;flex-direction:column;flex:1}
+.scene.on{display:flex}
+.scroll{flex:1;overflow-y:auto;padding-bottom:150px}
+
+/* 状态栏 + 顶部导航 */
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 4px;font-size:12px;font-weight:600;background:var(--bg);color:var(--ink)}
+.statusbar .sig{display:flex;gap:5px;align-items:center}
+.statusbar .sig i{width:15px;height:9px;border-radius:2px;background:var(--ink);opacity:.9}
+.statusbar .sig i:nth-child(2){opacity:.7}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);display:flex;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.topnav .title{font-size:17px;font-weight:800;flex:1;text-align:center}
+.topnav .navbtn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--ink-2);transition:var(--t)}
+.topnav .navbtn:hover{color:var(--red);background:#FDF0F0}
+.topnav .brand-mini{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800}
+.topnav .brand-mini .mark{width:24px;height:24px;border-radius:var(--r-sm);background:var(--red-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+/* 金刚区圆宫格 */
+.kingkong{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;padding:20px 16px 8px}
+.kk{text-align:center;cursor:pointer}
+.kk .circ{width:52px;height:52px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;transition:var(--t)}
+.kk:hover .circ{transform:translateY(-3px);box-shadow:0 8px 16px rgba(0,0,0,.12)}
+.kk.g1 .circ{background:var(--red-grad)}
+.kk.g2 .circ{background:linear-gradient(135deg,#FF9A6C,#F2703E)}
+.kk.g3 .circ{background:linear-gradient(135deg,#5CB8FF,#2E8BE6)}
+.kk.g4 .circ{background:linear-gradient(135deg,#B58AFF,#8A5CF6)}
+.kk p{font-size:12px;color:var(--ink-2);margin-top:6px}
+
+/* 横滑 Banner */
+.banner{display:flex;gap:12px;overflow-x:auto;padding:12px 16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.banner::-webkit-scrollbar{display:none}
+.bn{flex:none;width:82%;scroll-snap-align:center;border-radius:var(--r-md);overflow:hidden;position:relative;background:#1A1A1A;box-shadow:var(--shadow-card)}
+.bn img{width:100%;height:130px;object-fit:cover;opacity:.85}
+.bn .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,26,26,.8) 0%,rgba(26,26,26,.1) 70%,transparent 100%)}
+.bn .cap{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#fff}
+.bn .cap .tag{display:inline-block;font-size:10px;background:rgba(194,12,12,.92);border-radius:var(--r-full);padding:2px 10px;margin-bottom:6px;letter-spacing:1px}
+.bn .cap b{font-size:15px;display:block;line-height:1.4}
+.bn .cap span{font-size:11px;color:rgba(255,255,255,.75)}
+.bn .dots{position:absolute;right:14px;bottom:10px;display:flex;gap:4px}
+.bn .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4)}
+.bn .dots i.on{background:var(--red)}
+
+/* 区块标题 */
+.sec-head{display:flex;align-items:baseline;gap:10px;padding:16px 16px 12px}
+.sec-head h3{font-size:17px;font-weight:800}
+.sec-head .hint{font-size:11px;color:var(--ink-3)}
+.sec-head .more{margin-left:auto;font-size:11px;color:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-full);padding:2px 12px;transition:var(--t)}
+.sec-head .more:hover{color:var(--red);border-color:var(--red)}
+
+/* 歌单网格（两列圆角卡） */
+.plays{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:0 16px}
+.pcard{cursor:pointer}
+.pcard .cover{position:relative;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-card)}
+.pcard img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:var(--t)}
+.pcard:hover img{transform:scale(1.04)}
+.pcard .stat{position:absolute;left:6px;top:6px;display:inline-flex;align-items:center;gap:3px;background:rgba(0,0,0,.42);color:#fff;font-size:10px;border-radius:var(--r-full);padding:2px 9px}
+.pcard .stat .icon{font-size:10px}
+.pcard .cmcount{position:absolute;right:6px;top:6px;display:inline-flex;align-items:center;gap:3px;background:rgba(194,12,12,.85);color:#fff;font-size:10px;border-radius:var(--r-full);padding:2px 9px}
+.pcard h4{font-size:13px;font-weight:600;margin-top:8px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:var(--t)}
+.pcard:hover h4{color:var(--red)}
+.pcard .by{font-size:11px;color:var(--ink-3);margin-top:2px}
+
+/* 榜单区块 */
+.board{margin:0 16px;border-radius:var(--r-md);background:var(--bg);box-shadow:var(--shadow-card);overflow:hidden}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 14px;transition:var(--t);cursor:pointer}
+.srow:hover{background:var(--bg-soft)}
+.srow .idx{width:20px;font-size:14px;font-weight:800;font-style:italic;color:var(--ink-3);text-align:center;flex:none}
+.srow:nth-child(1) .idx,.srow:nth-child(2) .idx,.srow:nth-child(3) .idx{color:var(--red)}
+.srow img{width:42px;height:42px;border-radius:var(--r-sm);object-fit:cover;flex:none}
+.srow .meta{flex:1;min-width:0}
+.srow .meta b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .meta span{font-size:11px;color:var(--ink-3)}
+.srow .cm{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--red);flex:none}
+.srow .cm .icon{font-size:13px}
+.play-all{display:inline-flex;align-items:center;gap:6px;background:var(--red-grad);color:#fff;font-size:12px;font-weight:600;border-radius:var(--r-full);padding:7px 18px;box-shadow:0 3px 10px rgba(194,12,12,.3);transition:var(--t)}
+.play-all:hover{filter:brightness(1.08)}
+.play-all:active{transform:scale(.95)}
+.play-all-wrap{text-align:center;padding:16px}
+
+/* 乐评墙 */
+.wall{padding:0 16px;display:flex;flex-direction:column;gap:12px}
+.hcard{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;transition:var(--t)}
+.hcard:hover{box-shadow:var(--shadow-card)}
+.hcard .song-tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--red);background:#FDF0F0;border-radius:var(--r-full);padding:2px 10px;margin-bottom:10px}
+.hcard .song-tag .icon{font-size:10px}
+.hcard .quote{font-size:14px;font-weight:600;line-height:1.8}
+.hcard .from{font-size:11px;color:var(--ink-3);margin-top:10px;display:flex;align-items:center;gap:7px}
+.hcard .from img{width:22px;height:22px;border-radius:50%}
+.hcard .from .lk{margin-left:auto;display:inline-flex;align-items:center;gap:4px;color:var(--ink-3);transition:var(--t);cursor:pointer}
+.hcard .from .lk:hover{color:var(--red)}
+.like.liked{color:var(--red)}
+.like.bump{animation:bump .45s ease}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.35)}65%{transform:scale(.9)}100%{transform:scale(1)}}
+
+/* 评论区 */
+.cmt-tabs{display:flex;gap:8px;padding:0 16px 14px}
+.ctab{font-size:12px;color:var(--ink-2);border-radius:var(--r-full);padding:5px 16px;transition:var(--t)}
+.ctab.on{background:var(--red-grad);color:#fff;font-weight:600}
+.cmt-input{display:flex;gap:10px;align-items:center;background:var(--bg-soft);border-radius:var(--r-full);padding:6px 6px 6px 16px;margin:0 16px 8px}
+.cmt-input img{width:28px;height:28px;border-radius:50%;flex:none}
+.cmt-input input{flex:1;border:none;outline:none;font-size:12px;font-family:inherit;background:none;color:var(--ink);min-width:0}
+.cmt-input input::placeholder{color:#C0C0C0}
+.cmt-input .send{background:var(--red-grad);color:#fff;font-size:11px;border-radius:var(--r-full);padding:6px 14px;transition:var(--t)}
+.cmt-input .send:hover{filter:brightness(1.08)}
+.cmt{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cmt img{width:34px;height:34px;border-radius:50%;flex:none}
+.cmt .body{flex:1;min-width:0}
+.cmt .who{font-size:11px;color:var(--ink-3)}
+.cmt .who b{color:var(--ink-2);font-weight:500;margin-right:8px}
+.cmt .txt{font-size:13px;line-height:1.8;margin:3px 0 7px}
+.cmt .foot{display:flex;align-items:center;gap:16px;font-size:11px;color:var(--ink-3)}
+.cmt .foot .op{display:inline-flex;align-items:center;gap:4px;transition:var(--t);cursor:pointer}
+.cmt .foot .op:hover{color:var(--red)}
+.cmt .foot .op .icon{font-size:13px}
+.cmt .foot .op.hot{color:var(--red)}
+.cmt .reply{background:var(--bg-soft);border-radius:var(--r-sm);padding:9px 12px;font-size:11px;color:var(--ink-2);margin-top:8px;line-height:1.7}
+.cmt .reply b{color:var(--red);font-weight:500}
+
+/* 全局迷你播放条（悬于 Tab 之上） */
+.miniplayer{position:absolute;left:10px;right:10px;bottom:64px;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-radius:var(--r-lg);box-shadow:0 6px 24px rgba(0,0,0,.12);display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;border:1px solid var(--line)}
+.miniplayer img{width:40px;height:40px;border-radius:var(--r-sm);flex:none}
+.miniplayer .mp-meta{flex:1;min-width:0}
+.miniplayer .mp-meta b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.miniplayer .mp-meta span{font-size:10px;color:var(--ink-3)}
+.miniplayer .mp-cm{display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--red);flex:none;margin-right:4px}
+.miniplayer .mp-cm .icon{font-size:13px}
+.miniplayer .mp-toggle{width:34px;height:34px;border-radius:50%;background:var(--red-grad);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 3px 8px rgba(194,12,12,.3);transition:var(--t)}
+.miniplayer .mp-toggle:hover{filter:brightness(1.08)}
+.miniplayer .bar{position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:#EDEDED;border-radius:1px;overflow:hidden}
+.miniplayer .bar i{display:block;height:100%;width:38%;background:var(--red)}
+
+/* 底部 Tab（圆面性选中底） */
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(10px + env(safe-area-inset-bottom))}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--ink-3);cursor:pointer;transition:var(--t)}
+.tab .pill{width:52px;height:30px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;font-size:19px;transition:var(--t)}
+.tab span{line-height:1.2}
+.tab.on{color:var(--red);font-weight:600}
+.tab.on .pill{background:#FDF0F0}
+.tab:hover{color:var(--red)}
+
+/* 播放页场景（全屏黑胶唱机，全 App 密度巅峰） */
+.pp-scroll{padding-top:14px}
+.pp-head{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 24px;text-align:center}
+.pp-head .from{font-size:11px;color:var(--ink-3)}
+.pp-head h2{font-size:20px;font-weight:800}
+.pp-head .artist{font-size:12px;color:var(--ink-3)}
+.vinyl-stage{position:relative;width:min(300px,78vw);height:min(300px,78vw);margin:26px auto 0}
+.vinyl{position:absolute;inset:0;border-radius:50%;background:
+  radial-gradient(circle at 38% 32%, #3A3A3A 0%, #161616 45%, #0B0B0B 100%);
+  box-shadow:0 20px 48px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.06);
+  animation:spin 8s linear infinite;animation-play-state:paused}
+.vinyl.spin{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-radial-gradient(circle at center, rgba(255,255,255,.045) 0 1px, transparent 1px 5px)}
+.vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg, rgba(255,255,255,.08), transparent 22%, rgba(255,255,255,.05) 45%, transparent 68%, rgba(255,255,255,.07) 92%, transparent)}
+.vinyl .label{position:absolute;left:50%;top:50%;width:36%;height:36%;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;border:5px solid #101010;box-shadow:0 0 0 2px rgba(255,255,255,.1)}
+.vinyl .label img{width:100%;height:100%;object-fit:cover}
+.vinyl .hole{position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%);background:#2A2A2A;border-radius:50%;box-shadow:inset 0 1px 2px rgba(0,0,0,.8), 0 0 0 2px rgba(255,255,255,.15);z-index:2}
+.tonearm{position:absolute;right:-4%;top:-2%;width:52%;height:52%;transform:rotate(8deg);transform-origin:88% 14%;transition:transform .5s ease;z-index:3}
+.tonearm.on{transform:rotate(24deg)}
+.tonearm .arm{position:absolute;right:26px;top:26px;width:7px;height:72%;background:linear-gradient(180deg,#4A4A4A,#2E2E2E);border-radius:4px;box-shadow:2px 3px 8px rgba(0,0,0,.3)}
+.tonearm .pivot{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5A5A5A,#333);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.tonearm .head{position:absolute;right:14px;bottom:0;width:22px;height:28px;background:#3C3C3C;border-radius:5px;box-shadow:2px 2px 6px rgba(0,0,0,.35)}
+.pp-ctrl{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:24px}
+.pp-ctrl .sm{font-size:22px;color:var(--ink-2);transition:var(--t)}
+.pp-ctrl .sm:hover{color:var(--red)}
+.pp-ctrl .big{width:56px;height:56px;border-radius:50%;background:var(--red-grad);color:#fff;font-size:21px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(194,12,12,.35);transition:var(--t)}
+.pp-ctrl .big:active{transform:scale(.94)}
+.pp-progress{width:78%;margin:20px auto 0}
+.pp-progress .bar{height:3px;background:#E8E8E8;border-radius:2px;position:relative}
+.pp-progress .bar i{position:absolute;left:0;top:0;bottom:0;width:42%;background:var(--red);border-radius:2px}
+.pp-progress .bar i::after{content:"";position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--red)}
+.pp-progress .times{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-3);margin-top:6px;font-variant-numeric:tabular-nums}
+.pp-acts{display:flex;justify-content:center;gap:34px;margin-top:18px}
+.pp-acts .ab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--ink-3);cursor:pointer;transition:var(--t)}
+.pp-acts .ab .icon{font-size:20px}
+.pp-acts .ab:hover{color:var(--red)}
+.pp-acts .ab.hot{color:var(--red)}
+.lrc-peek{margin:24px 16px 0;background:var(--bg-soft);border-radius:var(--r-md);padding:16px 20px;text-align:center}
+.lrc-peek p{font-size:13px;color:#B8B8B8;line-height:2}
+.lrc-peek p.cur{color:var(--ink);font-weight:700;font-size:14px}
+.pp-gest{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:10px;color:#C8C8C8;letter-spacing:1px;z-index:5}
+</style>
+</head>
+<body>
+<div class="phone">
+  <!-- 场景一：主页（五层骨架） -->
+  <section class="scene on" id="sc-home">
+    <!-- 层1 状态栏 -->
+    <div class="statusbar"><span>22:47</span><span class="sig"><i></i><i></i><svg class="icon" style="font-size:13px"><use href="#ic-share-forward-2-line"></use></svg></span></div>
+    <!-- 层2 顶部导航 -->
+    <div class="topnav" id="nav-home">
+      <span class="brand-mini"><span class="mark"><svg class="icon"><use href="#ic-music-fill"></use></svg></span>声屿</span>
+      <span class="title" style="font-size:15px">发现</span>
+      <button class="navbtn"><svg class="icon"><use href="#ic-search-line"></use></svg></button>
+    </div>
+    <div class="scroll">
+      <!-- 金刚区圆宫格 -->
+      <div class="kingkong">
+        <div class="kk g1" onclick="goto('pp')"><div class="circ"><svg class="icon"><use href="#ic-calendar-check-fill"></use></svg></div><p>每日推荐</p></div>
+        <div class="kk g2" onclick="goto('pp')"><div class="circ"><svg class="icon"><use href="#ic-play-list-2-fill"></use></svg></div><p>歌单广场</p></div>
+        <div class="kk g3" onclick="goto('wall')"><div class="circ"><svg class="icon"><use href="#ic-chat-heart-line"></use></svg></div><p>乐评专列</p></div>
+        <div class="kk g4" onclick="goto('cm')"><div class="circ"><svg class="icon"><use href="#ic-heart-3-fill"></use></svg></div><p>心动乐评</p></div>
+      </div>
+      <!-- 横滑 Banner -->
+      <div class="banner">
+        <div class="bn">
+          <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=900&q=80" alt="深夜电台">
+          <div class="veil"></div>
+          <div class="cap"><span class="tag">乐评专列 · 214 期</span><b>那些没说出口的话</b><span>4,872 位岛民的心事</span></div>
+          <div class="dots"><i class="on"></i><i></i><i></i></div>
+        </div>
+        <div class="bn">
+          <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=900&q=80" alt="夏日现场">
+          <div class="veil"></div>
+          <div class="cap"><span class="tag">限时歌单</span><b>夏天结束前听完这 40 首</b><span>96.7 万次播放</span></div>
+          <div class="dots"><i></i><i class="on"></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="sec-head"><h3>推荐歌单</h3><span class="hint">按你的深夜循环生成</span><a class="more" href="#">更多</a></div>
+      <div class="plays" id="plGrid"></div>
+
+      <div class="sec-head"><h3>热歌榜</h3><span class="hint">评论区正在上演人间悲喜</span></div>
+      <div class="board" id="board"></div>
+
+      <div class="sec-head" id="wall"><h3>乐评墙 · 岛民心事</h3><span class="hint">本周最热 3 条</span></div>
+      <div class="wall" id="wallGrid"></div>
+    </div>
+  </section>
+
+  <!-- 场景二：播放页（黑胶唱机 + 歌词 + 评论入口） -->
+  <section class="scene" id="sc-pp">
+    <div class="statusbar"><span>22:47</span><span class="sig"><i></i><i></i><svg class="icon" style="font-size:13px"><use href="#ic-share-forward-2-line"></use></svg></span></div>
+    <div class="topnav">
+      <button class="navbtn" onclick="goto('home')"><svg class="icon"><use href="#ic-share-forward-2-line" style="transform:rotate(90deg)"></use></svg></button>
+      <span class="title" style="font-size:15px">正在播放</span>
+      <button class="navbtn"><svg class="icon"><use href="#ic-share-forward-2-line"></use></svg></button>
+    </div>
+    <div class="scroll pp-scroll" id="ppScroll">
+      <div class="pp-head">
+        <span class="from">来自歌单 · 深夜电台 一个人的凌晨三点</span>
+        <h2>晚风信箱</h2>
+        <span class="artist">陈屿声 · 专辑《六月的岛》</span>
+      </div>
+      <div class="vinyl-stage">
+        <div class="vinyl spin" id="vinyl">
+          <div class="label"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&q=80" alt="专辑封面"></div>
+          <div class="hole"></div>
+        </div>
+        <div class="tonearm on" id="tonearm"><div class="arm"></div><div class="pivot"></div><div class="head"></div></div>
+      </div>
+      <div class="pp-ctrl">
+        <button class="sm" onclick="swapTrack(-1)"><svg class="icon"><use href="#ic-skip-left-fill"></use></svg></button>
+        <button class="big" id="ppToggle" onclick="toggleVinyl()"><svg class="icon"><use href="#ic-pause-fill"></use></svg></button>
+        <button class="sm" onclick="swapTrack(1)"><svg class="icon"><use href="#ic-skip-right-fill"></use></svg></button>
+      </div>
+      <div class="pp-progress"><div class="bar"><i></i></div><div class="times"><span>01:47</span><span>04:12</span></div></div>
+      <div class="pp-acts">
+        <span class="ab like" onclick="like(this)"><svg class="icon"><use href="#ic-heart-3-line"></use></svg>2.3万</span>
+        <span class="ab hot" onclick="goto('cm')"><svg class="icon"><use href="#ic-chat-heart-line"></use></svg>4.8万</span>
+        <span class="ab"><svg class="icon"><use href="#ic-share-forward-2-line"></use></svg>分享</span>
+      </div>
+      <div class="lrc-peek" id="lrcPeek">
+        <p>把没寄出的信折成纸船</p><p>放进晚风经过的河流</p>
+        <p class="cur">中间隔着一整个心跳</p>
+        <p>晚风啊 晚风</p><p>替我把晚安送到他窗口</p>
+      </div>
+
+      <!-- 下滑到评论 -->
+      <div class="sec-head" id="cm"><h3>评论 <span style="font-size:12px;color:var(--ink-3);font-weight:400">4.8万</span></h3><span class="hint">听这首歌的人，也在听自己的心事</span></div>
+      <div class="cmt-tabs"><button class="ctab on">推荐</button><button class="ctab">最热</button><button class="ctab">最新</button></div>
+      <div class="cmt-input">
+        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&q=80" alt="我">
+        <input type="text" placeholder="随乐评一句话，或许被万人读深夜…">
+        <button class="send">发送</button>
+      </div>
+      <div id="cmtList"></div>
+    </div>
+    <div class="pp-gest">上滑回主页 · 下滑到评论 · 左右切歌</div>
+  </section>
+
+  <!-- 层4 全局迷你播放条（全场景常驻） -->
+  <div class="miniplayer" id="miniplayer" onclick="goto('pp')">
+    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=120&q=80" alt="封面">
+    <div class="mp-meta"><b>晚风信箱</b><span>陈屿声 · 六月的岛</span></div>
+    <span class="mp-cm"><svg class="icon"><use href="#ic-chat-heart-line"></use></svg>4.8万</span>
+    <button class="mp-toggle" id="mpToggle" onclick="event.stopPropagation();toggleVinyl()"><svg class="icon"><use href="#ic-pause-fill"></use></svg></button>
+    <div class="bar"><i></i></div>
+  </div>
+
+  <!-- 层5 底部 Tab -->
+  <nav class="tabs">
+    <div class="tab on" data-tab="home" onclick="goto('home')"><span class="pill"><svg class="icon"><use href="#ic-home-2-fill"></use></svg></span><span>首页</span></div>
+    <div class="tab" onclick="goto('home')"><span class="pill"><svg class="icon"><use href="#ic-play-list-2-line"></use></svg></span><span>歌单</span></div>
+    <div class="tab" onclick="goto('pp')"><span class="pill"><svg class="icon"><use href="#ic-music-fill"></use></svg></span><span>播放</span></div>
+    <div class="tab" onclick="goto('cm')"><span class="pill"><svg class="icon"><use href="#ic-chat-heart-line"></use></svg></span><span>乐评</span></div>
+    <div class="tab" onclick="goto('home')"><span class="pill"><svg class="icon"><use href="#ic-heart-3-line"></use></svg></span><span>我的心</span></div>
+  </nav>
+</div>
+
+<!--ICONS-->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="ic-calendar-check-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M9 1v2h6V1h2v2h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4V1zm11 7H4v11h16zm-4.964 2.136l1.414 1.414l-4.95 4.95l-3.536-3.536L9.38 11.55l2.121 2.122z"/></symbol>
+<symbol id="ic-chat-heart-line" viewBox="0 0 24 24"><path fill="currentColor" d="M6.455 19L2 22.5V4a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1zM4 18.385L5.763 17H20V5H4zm8.018-3.685l-3.359-3.36a2.25 2.25 0 0 1 3.182-3.182l.177.177l.176-.177a2.25 2.25 0 0 1 3.182 3.182z"/></symbol>
+<symbol id="ic-compass-3-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10m4.5-14.5L10 10l-2.5 6.5L14 14zM12 13a1 1 0 1 1 0-2a1 1 0 0 1 0 2"/></symbol>
+<symbol id="ic-heart-3-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2"/></symbol>
+<symbol id="ic-heart-3-line" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2m-3.566 15.604a27 27 0 0 0 2.42-1.701C18.335 14.533 20 11.943 20 9c0-2.36-1.537-4-3.5-4c-1.076 0-2.24.57-3.086 1.414L12 7.828l-1.414-1.414C9.74 5.57 8.576 5 7.5 5C5.56 5 4 6.657 4 9c0 2.944 1.666 5.533 4.645 7.903c.745.593 1.54 1.146 2.421 1.7c.299.189.595.37.934.572c.339-.202.635-.383.934-.571"/></symbol>
+<symbol id="ic-home-2-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M20 20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9H1l10.327-9.388a1 1 0 0 1 1.346 0L23 11h-3z"/></symbol>
+<symbol id="ic-home-2-line" viewBox="0 0 24 24"><path fill="currentColor" d="M19 21H5a1 1 0 0 1-1-1v-9H1l10.327-9.388a1 1 0 0 1 1.346 0L23 11h-3v9a1 1 0 0 1-1 1M6 19h12V9.157l-6-5.454l-6 5.454z"/></symbol>
+<symbol id="ic-music-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M12 13.535V3h8v3h-6v11a4 4 0 1 1-2-3.465"/></symbol>
+<symbol id="ic-pause-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h2v14H6zm10 0h2v14h-2z"/></symbol>
+<symbol id="ic-play-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M19.376 12.416L8.777 19.482A.5.5 0 0 1 8 19.066V4.934a.5.5 0 0 1 .777-.416l10.599 7.066a.5.5 0 0 1 0 .832"/></symbol>
+<symbol id="ic-play-list-2-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M22 18v2H2v-2zM2 3.5l8 5l-8 5zM22 11v2H12v-2zm0-7v2H12V4z"/></symbol>
+<symbol id="ic-play-list-2-line" viewBox="0 0 24 24"><path fill="currentColor" d="M22 18v2H2v-2zM2 3.5l8 5l-8 5zM22 11v2H12v-2zM4 7.109v2.783L6.226 8.5zM22 4v2H12V4z"/></symbol>
+<symbol id="ic-search-line" viewBox="0 0 24 24"><path fill="currentColor" d="m18.031 16.617l4.283 4.282l-1.415 1.415l-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9s9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617m-2.006-.742A6.98 6.98 0 0 0 18 11c0-3.867-3.133-7-7-7s-7 3.133-7 7s3.133 7 7 7a6.98 6.98 0 0 0 4.875-1.975z"/></symbol>
+<symbol id="ic-share-forward-2-line" viewBox="0 0 24 24"><path fill="currentColor" d="M4 19h16v-5h2v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-6h2zM16.172 7l-3.95-3.95l1.414-1.414L20 8l-6.364 6.364l-1.414-1.415L16.172 9H5V7z"/></symbol>
+<symbol id="ic-skip-left-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M7 18V6h2v12zm4-6l6-6v12z"/></symbol>
+<symbol id="ic-skip-right-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M17 6v12h-2V6zm-4 6l-6 6V6z"/></symbol>
+</svg>
+<!--/ICONS-->
+
+<script>
+const covers=[
+ "photo-1493225457124-a3eb161ffa5f","photo-1459749411175-04bf5292ceea","photo-1446057032656-75dabc8d4037",
+ "photo-1470019693664-1d202d2c0907","photo-1511671782779-c97d3d27a1d4","photo-1483412033650-101da69603b8"
+];
+const img=(id,w)=>`https://images.unsplash.com/${id}?w=${w}&q=80`;
+const playlists=[
+ {t:"深夜电台 · 一个人的凌晨三点",n:"岛屿失眠者",p:"38.2万",c:"1.2万",i:1},
+ {t:"夏天结束前要听完的 40 首歌",n:"城南旧调",p:"96.7万",c:"3.4万",i:2},
+ {t:"写给异地恋的 24 封声音信",n:"风与风向标",p:"21.4万",c:"8963",i:3},
+ {t:"外婆家的旧风扇在唱什么歌",n:"巷口收音机",p:"47.9万",c:"2.2万",i:5}
+];
+const board=[
+ {n:"晚风信箱",a:"陈屿声",cm:"4.8万",i:0},
+ {n:"凌晨两点的便利店",a:"苏晚棠",cm:"3.6万",i:3},
+ {n:"把心事寄给海",a:"周叙",cm:"9863",i:2},
+ {n:"六月的第一场雨",a:"陈屿声",cm:"1.5万",i:0},
+ {n:"晚安,旧站台",a:"林深见鹿",cm:"2.1万",i:1}
+];
+const wall=[
+ {q:"后来我才明白，耳机分你一半的意思，是想把我的一半人生也分给你。",s:"晚风信箱 · 陈屿声",lk:"12.4万",u:"岛屿失眠者",av:"photo-1494790108377-be9c29b29330"},
+ {q:"外婆走后我把她的旧风扇留了下来。每次听到前奏的风声，我都能闻到那年夏天凉席的味道。",s:"外婆家的旧风扇在唱什么歌",lk:"9.8万",u:"巷口收音机",av:"photo-1507003211169-0a1dd7228f2d"},
+ {q:"异地 1470 天，每听一首歌就在地图上画一条线。今天线终于连成了一座桥。",s:"写给异地恋的 24 封声音信",lk:"8.2万",u:"风与风向标",av:"photo-1438761681033-6461ffad8d80"}
+];
+const comments=[
+ {u:"岛屿失眠者",av:"photo-1494790108377-be9c29b29330",t:"2019 年听到这首歌的时候刚失恋，如今结婚了，婚礼上还是放的它。有些歌不是陪你熬过一段，是陪你长大。",l:"2.4万",time:"3 天前",hot:1,rep:{who:"陈屿声 回复",txt:"谢谢你们把我的歌听成了自己的故事，这是我写歌全部的意义。"}},
+ {u:"城南旧调",av:"photo-1507003211169-0a1dd7228f2d",t:"加班到凌晨两点，出租车窗外的城市灯火一格一格往后退。副歌进来的那一秒，突然就原谅了这一整年。",l:"9863",time:"5 天前"},
+ {u:"白噪音收藏家",av:"photo-1438761681033-6461ffad8d80",t:"爸爸生前最爱在阳台放这首歌。现在我也养成了习惯，周末早晨把窗帘拉开，声音调到和他一样大。",l:"1.7万",time:"1 周前",hot:1},
+ {u:"风与风向标",av:"photo-1500648767791-00dcc994a43e",t:"高考完的那个下午，全班的毕业歌单里它排第一。五年了，群里还有人每年发一遍链接。",l:"6428",time:"2 周前"}
+];
+
+document.getElementById('plGrid').innerHTML=playlists.map(p=>`
+ <div class="pcard" onclick="goto('pp')">
+   <div class="cover">
+     <img src="${img(covers[p.i],400)}" alt="${p.t}">
+     <span class="stat"><svg class="icon"><use href="#ic-play-list-2-fill"></use></svg>${p.p}</span>
+     <span class="cmcount"><svg class="icon"><use href="#ic-chat-heart-line"></use></svg>${p.c}</span>
+   </div>
+   <h4>${p.t}</h4><div class="by">by ${p.n}</div>
+ </div>`).join('');
+
+document.getElementById('board').innerHTML=board.map((t,i)=>`
+ <div class="srow" onclick="goto('pp')">
+   <span class="idx">${i+1}</span>
+   <img src="${img(covers[t.i],120)}" alt="${t.n}">
+   <div class="meta"><b>${t.n}</b><span>${t.a}</span></div>
+   <span class="cm"><svg class="icon"><use href="#ic-chat-heart-line"></use></svg>${t.cm}</span>
+ </div>`).join('')+`<div class="play-all-wrap"><button class="play-all" onclick="goto('pp')"><svg class="icon"><use href="#ic-play-list-2-fill"></use></svg>播放全部</button></div>`;
+
+document.getElementById('wallGrid').innerHTML=wall.map(w=>`
+ <div class="hcard">
+   <span class="song-tag"><svg class="icon"><use href="#ic-music-fill"></use></svg>${w.s}</span>
+   <p class="quote">${w.q}</p>
+   <div class="from"><img src="${img(w.av,80)}" alt="${w.u}">${w.u}
+     <span class="lk like" onclick="event.stopPropagation();like(this)"><svg class="icon"><use href="#ic-heart-3-line"></use></svg>${w.lk}</span>
+   </div>
+ </div>`).join('');
+
+document.getElementById('cmtList').innerHTML=comments.map(c=>`
+ <div class="cmt">
+   <img src="${img(c.av,100)}" alt="${c.u}">
+   <div class="body">
+     <div class="who"><b>${c.u}</b>${c.time}</div>
+     <p class="txt">${c.t}</p>
+     ${c.rep?`<div class="reply"><b>${c.rep.who}：</b>${c.rep.txt}</div>`:''}
+     <div class="foot">
+       <span class="op like ${c.hot?'hot':''}" onclick="like(this)"><svg class="icon"><use href="#ic-heart-3-line"></use></svg>${c.l}</span>
+       <span class="op"><svg class="icon"><use href="#ic-chat-heart-line"></use></svg>回复</span>
+       <span class="op"><svg class="icon"><use href="#ic-share-forward-2-line"></use></svg>分享</span>
+     </div>
+   </div>
+ </div>`).join('');
+
+function like(el){
+  el.classList.toggle('liked');
+  el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
+  const ic=el.querySelector('use');
+  if(el.classList.contains('liked'))ic.setAttribute('href','#ic-heart-3-fill');
+  else ic.setAttribute('href','#ic-heart-3-line');
+}
+function goto(name){
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on'));
+  document.getElementById('sc-'+name).classList.add('on');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===name));
+  document.querySelectorAll('.scroll').forEach(s=>s.scrollTop=0);
+}
+let playing=true;
+function setVinyl(on){
+  playing=on;
+  document.getElementById('vinyl').classList.toggle('spin',on);
+  document.getElementById('tonearm').classList.toggle('on',on);
+  const use=`<svg class="icon"><use href="#ic-${on?'pause':'play'}-fill"></use></svg>`;
+  document.getElementById('ppToggle').innerHTML=use;
+  document.getElementById('mpToggle').innerHTML=use;
+}
+function toggleVinyl(){setVinyl(!playing)}
+const pool=[["晚风信箱","陈屿声 · 专辑《六月的岛》"],["晚安,旧站台","林深见鹿 · 专辑《北回归线》"],["把心事寄给海","周叙 · 专辑《潮汐练习曲》"]];
+let cur=0;
+function swapTrack(d){
+  cur=(cur+d+pool.length)%pool.length;
+  document.querySelector('#sc-pp h2').textContent=pool[cur][0];
+  document.querySelector('#sc-pp .artist').textContent=pool[cur][1];
+  setVinyl(true);
+}
+document.querySelectorAll('.ctab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.ctab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>回声美术馆 — 移动端 · 现代美术馆导视与展览信息</title>
+<style>
+/* ===== 瑞士国际主义 · 移动端：网格折叠为纵向栏线，排印即结构 ===== */
+:root{
+  --white:#FFFFFF;
+  --ink:#111111;
+  --red:#DA291C;
+  --gray-2:#555555;
+  --gray-3:#8A8A8A;
+  --line:#1111111F;
+  --line-soft:#00000014;
+  --gutter:16px;
+  --margin:20px;
+  --t:200ms;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-font-smoothing:antialiased;}
+body{
+  background:var(--white);
+  color:var(--ink);
+  font-family:"Helvetica Neue",Helvetica,Inter,"Source Han Sans SC","Noto Sans SC","思源黑体","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:400;font-size:15px;line-height:1.5;letter-spacing:.01em;
+}
+::selection{background:var(--red);color:var(--white);}
+a{color:inherit;text-decoration:none;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";}
+
+.wrap{padding-left:var(--margin);padding-right:var(--margin);}
+
+/* ===== 字号层级 ===== */
+.t-display{font-size:52px;line-height:1.02;font-weight:700;letter-spacing:-.02em;}
+.t-h1{font-size:30px;line-height:1.15;font-weight:700;}
+.t-h2{font-size:20px;line-height:1.3;font-weight:700;}
+.t-h3{font-size:16px;line-height:1.4;font-weight:700;}
+.t-body{font-size:15px;}
+.t-small{font-size:12px;line-height:1.55;color:var(--gray-2);}
+.t-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-3);}
+
+/* ===== 顶栏：单行横排，编号导航 ===== */
+header.site{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--ink);z-index:20;}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px;}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;}
+.brand .dot{width:8px;height:8px;background:var(--red);}
+.bar .t-label{display:none;}
+nav.main{display:flex;gap:0;height:44px;border-bottom:1px solid var(--line);}
+nav.main a{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;position:relative;
+  transition:color var(--t),background var(--t);
+}
+nav.main a.a{border-left:1px solid var(--line);}
+nav.main a span.idx{font-weight:400;font-size:10px;color:var(--gray-3);margin-right:4px;}
+nav.main a:active{background:var(--ink);color:var(--white);}
+nav.main a[aria-current]{color:var(--red);}
+nav.main a[aria-current]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--red);}
+
+/* ===== Hero ===== */
+.hero{padding:40px 0 32px;border-bottom:1px solid var(--ink);}
+.kicker{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.kicker .flag{width:28px;height:28px;background:var(--red);flex:none;display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:10px;letter-spacing:.1em;}
+.hero h1{margin-bottom:24px;}
+.hero .photo{aspect-ratio:4/5;position:relative;}
+.hero .photo figcaption{position:absolute;left:0;bottom:0;transform:translateY(100%);padding-top:8px;}
+.hero .meta{margin-top:32px;border-top:1px solid var(--ink);}
+.hero .meta>div{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:16px;}
+.hero .meta>div:last-child{border-bottom:none;}
+.hero .cta{margin-top:24px;}
+
+/* ===== 通用区块 ===== */
+section.block{padding:48px 0;border-bottom:1px solid var(--ink);}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:24px;}
+.sec-head .no{font-weight:700;font-size:13px;}
+.sec-head .aside{margin-left:auto;text-align:right;}
+
+/* ===== 当前展览 ===== */
+.exhibit{padding:24px 0;border-top:1px solid var(--line);}
+.exhibit:first-of-type{border-top:none;padding-top:0;}
+.e-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.e-date{font-size:18px;font-weight:700;line-height:1.2;}
+.e-img{aspect-ratio:16/9;margin-top:16px;position:relative;}
+.e-img .red-mark{position:absolute;top:0;right:0;width:16px;height:16px;background:var(--red);}
+.e-body{margin-top:16px;}
+.status{display:inline-block;font-size:11px;letter-spacing:.12em;font-weight:700;padding:3px 8px;}
+.status.now{background:var(--red);color:var(--white);}
+.status.soon{border:1px solid var(--ink);}
+.e-spec{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 20px;}
+.e-spec span{font-size:12px;color:var(--gray-2);}
+.e-spec b{color:var(--ink);font-weight:700;}
+.e-go{display:block;margin-top:16px;}
+
+/* ===== 日历 ===== */
+.cal table{width:100%;border-collapse:collapse;font-size:13px;}
+.cal th{text-align:left;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-3);font-weight:400;padding:0 8px 8px 0;border-bottom:1px solid var(--ink);}
+.cal td{padding:14px 8px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;}
+.cal tr:hover td{background:#11111108;}
+.cal .mon{font-weight:700;font-size:15px;}
+.cal .hall{font-weight:700;}
+.cal .sub{display:block;margin-top:4px;}
+.cal .pill{display:inline-block;font-size:10px;padding:2px 6px;font-weight:700;letter-spacing:.08em;white-space:nowrap;}
+.cal .pill.open{background:var(--ink);color:var(--white);}
+.cal .pill.next{border:1px solid var(--ink);}
+
+/* ===== 参观信息 ===== */
+.v-col{padding:20px 0;border-top:1px solid var(--line);}
+.v-col:first-of-type{border-top:none;padding-top:0;}
+.v-col h3{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:4px;}
+.v-col h3 svg{width:18px;height:18px;stroke:var(--ink);flex:none;}
+.v-col ul{list-style:none;}
+.v-col li{padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:13px;display:flex;justify-content:space-between;gap:16px;}
+.v-col li .v{font-weight:700;text-align:right;}
+.hours .em{color:var(--red);}
+.tickets{margin-top:16px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.06em;
+  height:48px;border:none;cursor:pointer;background:none;
+  transition:background var(--t),color var(--t),border-color var(--t);
+}
+.btn-solid{background:var(--red);color:var(--white);}
+.btn-solid:hover,.btn-solid:active{background:var(--ink);}
+.btn-ghost{border:1px solid var(--ink);padding:0;}
+.btn-ghost:hover{background:var(--ink);color:var(--white);}
+.btn-text{width:auto;height:32px;padding:0;color:var(--ink);border-bottom:2px solid var(--ink);justify-content:flex-start;}
+.btn-text:hover{color:var(--red);border-color:var(--red);}
+.notice{margin-top:12px;padding:12px;border:1px solid var(--line);font-size:12px;color:var(--gray-2);}
+.notice b{color:var(--ink);}
+
+/* ===== 馆藏精选 ===== */
+.wcard{display:flex;flex-direction:column;gap:12px;padding:20px 0;border-top:1px solid var(--line);}
+.wcard:first-of-type{border-top:none;padding-top:0;}
+.wcard .ph{aspect-ratio:4/3;}
+.wcard .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--ink);padding-top:10px;}
+.wcard .yr{font-size:11px;color:var(--gray-3);text-align:right;}
+
+/* ===== 导视索引 ===== */
+.wf-left h2{margin-top:8px;}
+.wf-note{margin-top:16px;}
+.wf-left .btn-text{margin-top:16px;}
+.wf-list{margin-top:24px;}
+.wf-row{display:grid;grid-template-columns:56px 1fr 72px 24px;align-items:center;column-gap:8px;padding:16px 0;border-top:1px solid var(--line);transition:background var(--t);}
+.wf-row:last-child{border-bottom:1px solid var(--line);}
+.wf-row:hover{background:#11111108;}
+.wf-row .code{font-size:22px;font-weight:700;}
+.wf-row .code em{font-style:normal;color:var(--red);}
+.wf-row .nm{font-weight:700;font-size:14px;line-height:1.3;}
+.wf-row .fl{display:block;font-weight:400;font-size:11px;color:var(--gray-2);margin-top:2px;}
+.wf-row .st{font-size:11px;color:var(--gray-2);text-align:right;}
+.wf-row .arw{font-size:16px;font-weight:700;text-align:right;}
+
+/* ===== 页脚 ===== */
+footer.site{padding:40px 0 32px;}
+footer .megaline{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.02em;}
+footer .megaline span{color:var(--red);}
+footer .t-small{margin-top:12px;}
+footer .f-links{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;}
+footer .f-col{padding:12px 0;border-top:1px solid var(--line);}
+footer .f-col ul{list-style:none;margin-top:8px;}
+footer .f-col li{margin-bottom:8px;font-size:13px;}
+footer .f-col li a{border-bottom:1px solid transparent;transition:color var(--t),border-color var(--t);}
+footer .f-col li a:hover{color:var(--red);border-color:var(--red);}
+footer .f-legal{margin-top:24px;border-top:1px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:16px;font-size:10px;color:var(--gray-3);}
+
+/* ===== 淡入 ===== */
+.reveal{opacity:0;transition:opacity var(--t) linear;}
+.reveal.in{opacity:1;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}.reveal{opacity:1;}}
+</style>
+</head>
+<body>
+
+<!--ICONS--><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="ic-map-pin" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M128 68a36 36 0 1 0 36 36a36 36 0 0 0-36-36m0 64a28 28 0 1 1 28-28a28 28 0 0 1-28 28m0-112a84.09 84.09 0 0 0-84 84c0 30.42 14.17 62.79 41 93.62a250 250 0 0 0 40.73 37.66a4 4 0 0 0 4.58 0A250 250 0 0 0 171 197.62c26.81-30.83 41-63.2 41-93.62a84.09 84.09 0 0 0-84-84m37.1 172.23A254.6 254.6 0 0 1 128 227a254.6 254.6 0 0 1-37.1-34.81C73.15 171.8 52 139.9 52 104a76 76 0 0 1 152 0c0 35.9-21.15 67.8-38.9 88.23"/></g></symbol>
+<symbol id="ic-clock" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M128 28a100 100 0 1 0 100 100A100.11 100.11 0 0 0 128 28m0 192a92 92 0 1 1 92-92a92.1 92.1 0 0 1-92 92m60-92a4 4 0 0 1-4 4h-56a4 4 0 0 1-4-4V72a4 4 0 0 1 8 0v52h52a4 4 0 0 1 4 4"/></g></symbol>
+<symbol id="ic-ticket" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M232 100a4 4 0 0 0 4-4V64a12 12 0 0 0-12-12H32a12 12 0 0 0-12 12v32a4 4 0 0 0 4 4a28 28 0 0 1 0 56a4 4 0 0 0-4 4v32a12 12 0 0 0 12 12h192a12 12 0 0 0 12-12v-32a4 4 0 0 0-4-4a28 28 0 0 1 0-56M28 192v-28.22a36 36 0 0 0 0-71.56V64a4 4 0 0 1 4-4h60v136H32a4 4 0 0 1-4-4m168-64a36.06 36.06 0 0 0 32 35.78V192a4 4 0 0 1-4 4H100V60h124a4 4 0 0 1 4 4v28.22A36.06 36.06 0 0 0 196 128"/></g></symbol>
+<symbol id="ic-train" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M184 28H72a28 28 0 0 0-28 28v128a28 28 0 0 0 28 28h16l-19.2 25.6a4 4 0 1 0 6.4 4.8L98 212h60l22.8 30.4a4 4 0 0 0 6.4-4.8L168 212h16a28 28 0 0 0 28-28V56a28 28 0 0 0-28-28M52 124V76h72v48Zm80-48h72v48h-72ZM72 36h112a20 20 0 0 1 20 20v12H52V56a20 20 0 0 1 20-20m112 168H72a20 20 0 0 1-20-20v-52h152v52a20 20 0 0 1-20 20m-92-32a8 8 0 1 1-8-8a8 8 0 0 1 8 8m88 0a8 8 0 1 1-8-8a8 8 0 0 1 8 8"/></g></symbol>
+<symbol id="ic-wheelchair" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M251.79 190.73a4 4 0 0 0-5.06-2.52l-20.7 6.9l-30.45-60.9A4 4 0 0 0 192 132h-84v-31.85c1.32-.09 2.65-.15 4-.15h56a4 4 0 0 0 0-8h-56c-1.34 0-2.68 0-4 .13V75.71a28 28 0 1 0-8 0v17.37A68 68 0 0 0 112 228c31.72 0 60.27-21.45 67.87-51a4 4 0 0 0-7.74-2c-6.71 26.08-32 45-60.13 45a60 60 0 0 1-12-118.79V136a4 4 0 0 0 4 4h85.53l30.89 61.79A4 4 0 0 0 224 204a3.9 3.9 0 0 0 1.26-.21l24-8a4 4 0 0 0 2.53-5.06M84 48a20 20 0 1 1 20 20a20 20 0 0 1-20-20"/></g></symbol></svg><!--/ICONS-->
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand"><span class="dot"></span>回声美术馆</div>
+      <span class="t-label num">2026 冬季 · 导视</span>
+    </div>
+  </div>
+  <nav class="main num">
+    <a href="#now" aria-current="page"><span class="idx">01</span>展览</a>
+    <a class="a" href="#cal"><span class="idx">02</span>日历</a>
+    <a class="a" href="#visit"><span class="idx">03</span>参观</a>
+    <a class="a" href="#col"><span class="idx">04</span>馆藏</a>
+    <a class="a" href="#wf"><span class="idx">05</span>导视</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <div class="kicker reveal">
+      <span class="flag num">E</span>
+      <span class="t-label">现代美术馆 · 展览信息</span>
+    </div>
+    <h1 class="t-display reveal in">平面之下<span style="font-weight:400;">：</span>版式的秩序</h1>
+    <figure class="photo reveal in">
+      <img src="https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&fit=crop&w=800&q=80&grayscale" alt="展厅黑白摄影">
+      <figcaption class="t-small num">图 01 / A1 展厅现场，2026.09</figcaption>
+    </figure>
+    <div class="meta num reveal in">
+      <div><span class="t-label">展期</span><span class="t-h3 num">09.12 — 01.11</span></div>
+      <div><span class="t-label">展厅</span><span class="t-h3 num">A1 + A2 · 二层</span></div>
+      <div><span class="t-label">票价</span><span class="t-h3 num">¥60</span></div>
+    </div>
+    <div class="cta reveal in">
+      <a class="btn btn-solid" href="#visit">预约参观 →</a>
+    </div>
+  </div>
+
+  <!-- ===== 01 当前展览 ===== -->
+  <section class="block" id="now">
+    <div class="sec-head">
+      <span class="no num">01</span>
+      <h2 class="t-h1">当前展览</h2>
+      <span class="aside t-small">2 进行中</span>
+    </div>
+    <article class="exhibit reveal in">
+      <div class="e-top num">
+        <div class="e-date num">09.12 — 01.11</div>
+        <span class="status now">进行中</span>
+      </div>
+      <figure class="e-img">
+        <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=80&grayscale" alt="展览《平面之下》现场">
+        <span class="red-mark"></span>
+      </figure>
+      <div class="e-body">
+        <h3 class="t-h2">平面之下：版式的秩序</h3>
+        <p class="t-small" style="margin-top:8px;">从 1950 年代瑞士国际主义海报出发，梳理网格、字距与留白如何构筑现代视觉秩序。展出原版海报 68 件、手稿 24 件。</p>
+        <div class="e-spec num"><span>展厅 <b>A1 + A2</b></span><span>二层</span><span>票价 <b>¥60</b></span><span>约 <b>90 分钟</b></span></div>
+        <a class="btn btn-ghost e-go" href="#visit">查看参观信息 →</a>
+      </div>
+    </article>
+    <article class="exhibit reveal in">
+      <div class="e-top num">
+        <div class="e-date num">10.03 — 02.15</div>
+        <span class="status now">进行中</span>
+      </div>
+      <figure class="e-img">
+        <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=800&q=80&grayscale" alt="展览《城市网格》现场">
+      </figure>
+      <div class="e-body">
+        <h3 class="t-h2">城市网格：街道的比例</h3>
+        <p class="t-small" style="margin-top:8px;">以黑白纪实摄影与建筑模型对读，观察城市街区如何被网格丈量。摄影 54 幅、模型 9 组。</p>
+        <div class="e-spec num"><span>展厅 <b>B1</b></span><span>地下一层</span><span>票价 <b>¥40</b></span><span>约 <b>60 分钟</b></span></div>
+        <a class="btn btn-ghost e-go" href="#visit">查看参观信息 →</a>
+      </div>
+    </article>
+    <article class="exhibit reveal in">
+      <div class="e-top num">
+        <div class="e-date num">01.24 — 04.06</div>
+        <span class="status soon">即将开幕</span>
+      </div>
+      <figure class="e-img">
+        <img src="https://images.unsplash.com/photo-1541665234574-8e72eb7cd028?auto=format&fit=crop&w=800&q=80&grayscale" alt="展览《纸与墨》预告图">
+      </figure>
+      <div class="e-body">
+        <h3 class="t-h2">纸与墨：字体的工作室</h3>
+        <p class="t-small" style="margin-top:8px;">字体设计师驻馆计划阶段汇报：从骨架草图到可安装字库，呈现 6 组字体的诞生过程。</p>
+        <div class="e-spec num"><span>展厅 <b>C</b></span><span>三层</span><span>开幕 <b>01.24 14:00</b></span></div>
+        <a class="btn btn-ghost e-go" href="#cal">查看展期日历 →</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== 02 展期日历 ===== -->
+  <section class="block" id="cal">
+    <div class="sec-head">
+      <span class="no num">02</span>
+      <h2 class="t-h1">展期日历</h2>
+      <span class="aside t-small num">09:30 — 17:30 · 周一闭馆</span>
+    </div>
+    <div class="cal num">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:48px;">月</th>
+            <th>展览</th>
+            <th style="width:52px;">厅</th>
+            <th style="width:72px;">状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mon">11</td>
+            <td>平面之下：版式的秩序<div class="sub t-small">周二 / 周六 14:00 导览</div></td>
+            <td class="hall">A1+A2</td>
+            <td><span class="pill open">进行中</span></td>
+          </tr>
+          <tr>
+            <td class="mon">11</td>
+            <td>城市网格：街道的比例<div class="sub t-small">周日 11:00 导览</div></td>
+            <td class="hall">B1</td>
+            <td><span class="pill open">进行中</span></td>
+          </tr>
+          <tr>
+            <td class="mon">12</td>
+            <td>平面之下：版式的秩序<div class="sub t-small">12.24 下午闭馆，12.25 正常开放</div></td>
+            <td class="hall">A1+A2</td>
+            <td><span class="pill open">进行中</span></td>
+          </tr>
+          <tr>
+            <td class="mon">01</td>
+            <td>平面之下：版式的秩序<div class="sub t-small">01.11 展期结束</div></td>
+            <td class="hall">A1+A2</td>
+            <td><span class="pill open">进行中</span></td>
+          </tr>
+          <tr>
+            <td class="mon">01</td>
+            <td>纸与墨：字体的工作室<div class="sub t-small">01.24 14:00 开幕导览</div></td>
+            <td class="hall">C</td>
+            <td><span class="pill next">即将</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 03 参观信息 ===== -->
+  <section class="block" id="visit">
+    <div class="sec-head">
+      <span class="no num">03</span>
+      <h2 class="t-h1">参观信息</h2>
+    </div>
+    <div class="v-col hours reveal in">
+      <h3 class="t-h3"><svg aria-hidden="true"><use href="#ic-clock"></use></svg>开放时间</h3>
+      <ul class="num">
+        <li><span>周二 — 周五</span><span class="v">09:30 — 17:30</span></li>
+        <li><span>周六 — 周日</span><span class="v">09:30 — 20:00</span></li>
+        <li><span>周一</span><span class="v em">闭馆</span></li>
+        <li><span>停止入场</span><span class="v">闭馆前 60 分钟</span></li>
+      </ul>
+      <div class="notice">夜间场次（周六 17:30 — 20:00）仅开放 A、B 展区；<b>12.24 全天 16:00 提前闭馆</b>。</div>
+    </div>
+    <div class="v-col reveal in">
+      <h3 class="t-h3"><svg aria-hidden="true"><use href="#ic-ticket"></use></svg>票务</h3>
+      <ul class="num">
+        <li><span>常设展</span><span class="v">¥40</span></li>
+        <li><span>特展</span><span class="v">¥60</span></li>
+        <li><span>学生 / 60 岁以上</span><span class="v">半价</span></li>
+        <li><span>6 岁以下</span><span class="v em">免票</span></li>
+      </ul>
+      <div class="tickets">
+        <a class="btn btn-solid" href="#visit">在线购票 →</a>
+      </div>
+    </div>
+    <div class="v-col reveal in">
+      <h3 class="t-h3"><svg aria-hidden="true"><use href="#ic-train"></use></svg>交通</h3>
+      <ul>
+        <li><span>地铁 2 号线</span><span class="v num">C 口 · 5 分钟</span></li>
+        <li><span>公交 18 / 36 路</span><span class="v">东门站</span></li>
+        <li><span>自行车</span><span class="v">南门停放区</span></li>
+        <li><span>自驾</span><span class="v">地下 B2 库</span></li>
+      </ul>
+    </div>
+    <div class="v-col reveal in">
+      <h3 class="t-h3"><svg aria-hidden="true"><use href="#ic-wheelchair"></use></svg>无障碍</h3>
+      <ul>
+        <li><span>轮椅通道</span><span class="v">全馆覆盖</span></li>
+        <li><span>电梯</span><span class="v num">2 部 · 东厅</span></li>
+        <li><span>轮椅租借</span><span class="v">一层服务台</span></li>
+        <li><span>手语导览</span><span class="v">周六 14:00</span></li>
+      </ul>
+      <div class="notice">导盲犬可入馆；需要协助请联系<b>一层服务台</b>。</div>
+    </div>
+  </section>
+
+  <!-- ===== 04 馆藏精选 ===== -->
+  <section class="block" id="col">
+    <div class="sec-head">
+      <span class="no num">04</span>
+      <h2 class="t-h1">馆藏精选</h2>
+      <span class="aside t-small num">馆藏 2,316 件 · 选列 3 件</span>
+    </div>
+    <figure class="wcard reveal in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=80&grayscale" alt="馆藏作品《九栏习作》"></div>
+      <figcaption class="cap">
+        <span class="t-h3">《九栏习作》</span>
+        <span class="yr num">纸上丝网 · 1971 · C-0231</span>
+      </figcaption>
+    </figure>
+    <figure class="wcard reveal in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=900&q=80&grayscale" alt="馆藏作品《转角》"></div>
+      <figcaption class="cap">
+        <span class="t-h3">《转角》</span>
+        <span class="yr num">明胶银盐 · 1984 · C-0977</span>
+      </figcaption>
+    </figure>
+    <figure class="wcard reveal in">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80&grayscale" alt="馆藏作品《红点No.3》"></div>
+      <figcaption class="cap">
+        <span class="t-h3">《红点 No.3》</span>
+        <span class="yr num">石版 · 1996 · C-1503</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ===== 05 导视索引 ===== -->
+  <section class="block" id="wf" style="border-bottom:none;">
+    <div class="wf-left">
+      <span class="no num" style="font-weight:700;font-size:13px;">05</span>
+      <h2 class="t-h1">导视索引</h2>
+      <p class="wf-note t-small">按展厅编号寻路。同一编号在不同楼层以色块 + 编号双标记，入口立牌与本索引编号一致。</p>
+      <a class="btn btn-text num" href="#now">下载全馆平面图（PDF）→</a>
+    </div>
+    <div class="wf-list num">
+      <div class="wf-row">
+        <span class="code">A<em>1</em></span>
+        <span class="nm">特展主厅 · 平面之下<span class="fl">二层 · 东侧</span></span>
+        <span class="st">当前开放</span>
+        <span class="arw">→</span>
+      </div>
+      <div class="wf-row">
+        <span class="code">A<em>2</em></span>
+        <span class="nm">特展副厅 · 海报长廊<span class="fl">二层 · 东侧</span></span>
+        <span class="st">当前开放</span>
+        <span class="arw">→</span>
+      </div>
+      <div class="wf-row">
+        <span class="code">B<em>1</em></span>
+        <span class="nm">摄影厅 · 城市网格<span class="fl">地下一层 · 西侧</span></span>
+        <span class="st">当前开放</span>
+        <span class="arw">→</span>
+      </div>
+      <div class="wf-row">
+        <span class="code">C</span>
+        <span class="nm">驻馆工作室 · 纸与墨<span class="fl">三层 · 中庭</span></span>
+        <span class="st">01.24 起</span>
+        <span class="arw">→</span>
+      </div>
+      <div class="wf-row">
+        <span class="code">D</span>
+        <span class="nm">报告厅 · 公共活动<span class="fl">一层 · 南侧</span></span>
+        <span class="st">活动日</span>
+        <span class="arw">→</span>
+      </div>
+      <div class="wf-row">
+        <span class="code">S</span>
+        <span class="nm">服务台 · 寄存 · 轮椅租借<span class="fl">一层 · 入口</span></span>
+        <span class="st">开馆即开</span>
+        <span class="arw">→</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="megaline num">ECHO<span>.</span></div>
+    <p class="t-small">回声美术馆 —— 一座以版式为方法的城市美术馆。周二至周日开放，周一闭馆。</p>
+    <div class="f-links">
+      <div class="f-col">
+        <div class="t-label">参观</div>
+        <ul>
+          <li><a href="#visit">开放时间</a></li>
+          <li><a href="#visit">票务</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <div class="t-label">展览</div>
+        <ul>
+          <li><a href="#now">当前展览</a></li>
+          <li><a href="#cal">展期日历</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <div class="t-label">服务</div>
+        <ul>
+          <li><a href="#wf">导视索引</a></li>
+          <li><a href="#visit">无障碍</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <div class="t-label">联络</div>
+        <ul>
+          <li><a href="#">newsletter@echo.museum</a></li>
+          <li><a href="#">东川路 800 号</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-legal num">
+      <span>© 2026 回声美术馆 · 虚构示例</span>
+      <span>12-COL GRID</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.1});
+  els.forEach(function(el){io.observe(el);});
+  var links=document.querySelectorAll('nav.main a');
+  var secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'));});
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){a.removeAttribute('aria-current');});
+        var i=secs.indexOf(e.target);
+        if(i>-1)links[i].setAttribute('aria-current','page');
+      }
+    });
+  },{rootMargin:'-25% 0px -60% 0px'});
+  secs.forEach(function(s){if(s)spy.observe(s);});
+})();
+</script>
+</body>
+</html>

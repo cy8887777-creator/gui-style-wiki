@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衔星台 · 夜航天象台 — 今夜星象预报</title>
+<style>
+  :root{
+    --bg:#0B1026;
+    --ink:#E9EDFF;
+    --ink-soft:rgba(233,237,255,.78);
+    --ink-mute:rgba(233,237,255,.58);
+    --ink-faint:rgba(233,237,255,.42);
+    --green:#10B981;--green-soft:#34D399;
+    --cyan:#38BDF8;--cyan-soft:#7DD3FC;
+    --violet:#A78BFA;--violet-soft:#C4B5FD;
+    --panel:rgba(10,15,34,.58);
+    --panel-deep:rgba(8,12,28,.78);
+    --tile:rgba(255,255,255,.045);
+    --r-sm:12px;--r-md:16px;--r-lg:24px;
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.7;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(56,189,248,.35)}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:rgba(233,237,255,.14);border-radius:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  a{color:inherit;text-decoration:none}
+  ul,ol{list-style:none}
+  button,input{font:inherit;color:inherit;background:none;border:0}
+  button{cursor:pointer}
+  svg{display:block}
+  .ic{width:18px;height:18px;flex:none}
+  .ic-s{width:16px;height:16px;flex:none}
+  .ic-l{width:22px;height:22px;flex:none}
+  .ic-xl{width:28px;height:28px;flex:none}
+  .defs{position:absolute;width:0;height:0;overflow:hidden}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+
+  /* ========== 夜空基底 + 极光光雾（风格主体） ========== */
+  .sky{
+    position:fixed;inset:0;z-index:-4;
+    background:
+      radial-gradient(1px 1px at 12% 20%, rgba(255,255,255,.8), transparent 100%),
+      radial-gradient(1px 1px at 31% 9%, rgba(255,255,255,.6), transparent 100%),
+      radial-gradient(1.5px 1.5px at 58% 15%, rgba(255,255,255,.7), transparent 100%),
+      radial-gradient(1px 1px at 71% 28%, rgba(255,255,255,.5), transparent 100%),
+      radial-gradient(1.5px 1.5px at 86% 12%, rgba(255,255,255,.75), transparent 100%),
+      radial-gradient(1px 1px at 44% 34%, rgba(255,255,255,.55), transparent 100%),
+      radial-gradient(1px 1px at 8% 44%, rgba(255,255,255,.5), transparent 100%),
+      radial-gradient(1.5px 1.5px at 93% 40%, rgba(255,255,255,.6), transparent 100%),
+      radial-gradient(120% 90% at 50% -10%, #131B3E 0%, #0B1026 46%, #06091A 100%);
+  }
+  .aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+  #bGreen{
+    width:680px;height:680px;left:-150px;top:-140px;
+    background:radial-gradient(circle at 50% 50%, #10B981 0%, rgba(16,185,129,0) 70%);
+    animation:driftA 11s var(--ease) infinite alternate;
+  }
+  #bCyan{
+    width:640px;height:640px;right:-170px;top:-60px;
+    background:radial-gradient(circle at 50% 50%, #38BDF8 0%, rgba(56,189,248,0) 70%);
+    animation:driftB 9s var(--ease) infinite alternate;
+  }
+  #bViolet{
+    width:740px;height:740px;left:26%;bottom:-300px;
+    background:radial-gradient(circle at 50% 50%, #A78BFA 0%, rgba(167,139,250,0) 70%);
+    animation:driftC 12s var(--ease) infinite alternate;
+  }
+  @keyframes driftA{from{transform:translate(0,0) scale(1)}to{transform:translate(64px,44px) scale(1.06)}}
+  @keyframes driftB{from{transform:translate(0,0) scale(1.04)}to{transform:translate(-72px,36px) scale(.96)}}
+  @keyframes driftC{from{transform:translate(0,0) scale(1)}to{transform:translate(52px,-56px) scale(1.05)}}
+  .stars{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+  .stars .st{position:absolute;border-radius:50%;background:#FFFFFF;animation:twinkle 7s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.15}to{opacity:.85}}
+  .silk{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .silk span{
+    position:absolute;top:0;width:1px;
+    background:linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.42) 45%, rgba(255,255,255,0));
+    opacity:.5;animation:sway 12s ease-in-out infinite alternate;
+  }
+  @keyframes sway{from{transform:translateY(-8px);opacity:.32}to{transform:translateY(10px);opacity:.55}}
+
+  body.reduced .blob,body.reduced .silk span,body.reduced .stars .st{animation:none !important}
+  body.reduced .silk span{opacity:.4}
+  body.reduced .stars .st{opacity:.7}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .blob,.silk span,.stars .st{animation:none !important}
+    .silk span{opacity:.4}
+    .stars .st{opacity:.7}
+  }
+
+  /* ========== 顶栏 ========== */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,16,38,.58);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    box-shadow:0 16px 48px rgba(4,6,16,.45);
+  }
+  .bar-in{display:flex;align-items:center;gap:32px;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;flex:none}
+  .brand-badge{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    color:var(--cyan-soft);background:rgba(56,189,248,.12);
+    box-shadow:0 0 22px rgba(56,189,248,.22), inset 0 0 12px rgba(56,189,248,.10);
+    transition:box-shadow .3s var(--ease),color .3s var(--ease);
+  }
+  .brand:hover .brand-badge{color:#BAE6FD;box-shadow:0 0 30px rgba(56,189,248,.34), inset 0 0 14px rgba(56,189,248,.16)}
+  .brand-txt{display:flex;flex-direction:column;line-height:1.3}
+  .brand-txt strong{font-size:17px;font-weight:700;letter-spacing:.06em}
+  .brand-txt em{font-style:normal;font-size:11px;color:var(--ink-mute);letter-spacing:.24em}
+  .nav{display:flex;gap:4px;margin-left:8px}
+  .nav a{
+    padding:8px 18px;border-radius:999px;font-size:14px;color:var(--ink-soft);
+    transition:background .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .nav a:hover{background:rgba(255,255,255,.07);color:var(--ink)}
+  .nav a.on{background:rgba(56,189,248,.14);color:var(--cyan-soft);box-shadow:0 0 20px rgba(56,189,248,.16)}
+  .bar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .chip-loc{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
+    font-size:13px;color:var(--ink-soft);background:rgba(255,255,255,.05);
+    transition:background .3s var(--ease);
+  }
+  .chip-loc .ic-s{color:var(--violet-soft)}
+  .searchbox{display:flex;align-items:center;gap:6px}
+  .searchbox input{
+    width:0;opacity:0;padding:8px 0;border-radius:999px;background:rgba(255,255,255,.06);
+    font-size:13px;transition:width .3s var(--ease),opacity .3s var(--ease),padding .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .searchbox input::placeholder{color:var(--ink-faint)}
+  .searchbox.open input{width:210px;opacity:1;padding:8px 16px;box-shadow:0 0 18px rgba(56,189,248,.12)}
+  .searchbox input:focus{outline:none;box-shadow:0 0 22px rgba(56,189,248,.24)}
+  .icon-btn{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--ink-soft);
+    background:rgba(255,255,255,.05);
+    transition:background .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease),transform .15s var(--ease);
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:0 0 18px rgba(56,189,248,.14)}
+  .icon-btn:active{transform:translateY(1px)}
+  .setbox{position:relative}
+  .popover{
+    position:absolute;top:48px;right:0;min-width:224px;padding:14px 16px;border-radius:var(--r-md);
+    background:var(--panel-deep);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    box-shadow:0 20px 60px rgba(3,5,14,.6), 0 0 30px rgba(167,139,250,.10);font-size:13px;color:var(--ink-soft);
+  }
+  .popover label{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .popover input[type="checkbox"]{appearance:none;width:34px;height:20px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;transition:background .3s var(--ease);flex:none}
+  .popover input[type="checkbox"]::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:rgba(233,237,255,.85);transition:left .3s var(--ease),background .3s var(--ease)}
+  .popover input[type="checkbox"]:checked{background:rgba(16,185,129,.45)}
+  .popover input[type="checkbox"]:checked::after{left:17px;background:#FFFFFF}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(125,211,252,.55), 0 0 22px rgba(125,211,252,.28);border-radius:12px}
+
+  /* ========== 通用区块 ========== */
+  main{position:relative;z-index:1}
+  .sec{padding:112px 0}
+  .sec-head{margin-bottom:44px;max-width:640px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.32em;
+    color:var(--cyan-soft);margin-bottom:16px;
+  }
+  .eyebrow .ic-s{color:var(--violet-soft)}
+  .sec-head h2{font-size:28px;font-weight:700;line-height:1.35;letter-spacing:.01em}
+  .sec-head p{margin-top:12px;font-size:14px;color:var(--ink-mute);max-width:560px}
+  .panel{
+    background:var(--panel);border-radius:var(--r-lg);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    box-shadow:0 24px 80px rgba(4,6,16,.5);
+  }
+
+  /* ========== Hero ========== */
+  .hero{position:relative;padding:128px 0 96px;text-align:center}
+  .hero::before{
+    content:"";position:absolute;inset:-60px 0;pointer-events:none;
+    background:radial-gradient(56% 62% at 50% 44%, rgba(6,9,22,.55), rgba(6,9,22,0) 72%);
+  }
+  .hero .wrap{position:relative}
+  .hero .eyebrow{margin-bottom:22px}
+  .hero h1{
+    font-size:48px;font-weight:700;line-height:1.25;letter-spacing:.02em;
+    text-shadow:0 0 48px rgba(56,189,248,.22);
+  }
+  .hero .sub{margin:20px auto 0;max-width:620px;font-size:15px;color:var(--ink-soft)}
+  .hero .sub b{color:var(--cyan-soft);font-weight:600}
+  .hero-cta{margin-top:36px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;padding:13px 30px;border-radius:14px;
+    font-size:15px;font-weight:600;letter-spacing:.02em;
+    transition:background .3s var(--ease),box-shadow .3s var(--ease),color .3s var(--ease),transform .15s var(--ease);
+  }
+  .btn-primary{
+    color:#FFFFFF;background:rgba(56,189,248,.16);
+    box-shadow:0 0 28px rgba(56,189,248,.28), inset 0 0 18px rgba(56,189,248,.10);
+  }
+  .btn-primary:hover{background:rgba(56,189,248,.25);box-shadow:0 0 40px rgba(56,189,248,.4), inset 0 0 20px rgba(56,189,248,.14)}
+  .btn-primary:active{transform:translateY(1px);box-shadow:0 0 20px rgba(56,189,248,.24)}
+  .btn-ghost{color:var(--ink-soft);background:rgba(255,255,255,.06);box-shadow:0 0 20px rgba(4,6,16,.4)}
+  .btn-ghost:hover{background:rgba(255,255,255,.11);color:var(--ink)}
+  .btn-ghost:active{transform:translateY(1px)}
+  .btn .ic-s{color:currentColor}
+  .hero-chips{margin-top:56px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .chip{
+    display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;
+    background:var(--panel);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 12px 40px rgba(4,6,16,.42);
+    transition:box-shadow .3s var(--ease),background .3s var(--ease),transform .15s var(--ease);
+  }
+  .chip:hover{background:rgba(14,20,44,.72);box-shadow:0 16px 48px rgba(4,6,16,.5)}
+  .chip:active{transform:translateY(1px)}
+  .chip .ic-s{color:var(--tint,var(--cyan-soft))}
+  .chip small{font-size:13px;color:var(--ink-mute)}
+  .chip b{font-size:14px;font-weight:600;color:var(--tint,var(--ink))}
+
+  /* ========== 今夜星象 ========== */
+  .tonight{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:start}
+  .tl{padding:36px 36px 30px}
+  .tl h3,.side h3{font-size:18px;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+  .tl h3 .ic-s,.side h3 .ic-s{color:var(--cyan-soft)}
+  .tl-list li{display:grid;grid-template-columns:76px 24px 1fr;gap:14px;position:relative;padding-bottom:30px}
+  .tl-list li:last-child{padding-bottom:0}
+  .tl-time{font-size:15px;font-weight:600;color:var(--cyan-soft);font-variant-numeric:tabular-nums;line-height:1.5}
+  .tl-node{position:relative;display:grid;place-items:start center;padding-top:5px}
+  .tl-node i{
+    width:10px;height:10px;border-radius:50%;background:var(--tint,var(--cyan));
+    box-shadow:0 0 16px 3px var(--glow,rgba(56,189,248,.45));
+  }
+  .tl-list li::before{
+    content:"";position:absolute;left:99px;top:20px;bottom:2px;width:1px;
+    background:linear-gradient(180deg, var(--tintline,rgba(56,189,248,.30)), rgba(167,139,250,.06));
+  }
+  .tl-list li:last-child::before{display:none}
+  .tl-body h4{font-size:16px;font-weight:600;line-height:1.5}
+  .tl-body p{font-size:13px;color:var(--ink-mute);margin-top:2px;max-width:420px}
+  .side{display:flex;flex-direction:column;gap:24px}
+  .index-card{padding:32px;text-align:center;background:var(--panel-deep)}
+  .ring-wrap{position:relative;width:170px;height:170px;margin:0 auto}
+  .ring-wrap svg{width:100%;height:100%}
+  .ring-track{stroke:rgba(255,255,255,.08)}
+  .ring-val{stroke:url(#gRing);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+  .ring-num{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
+  .ring-num b{font-size:44px;font-weight:700;line-height:1.1}
+  .ring-num span{font-size:12px;color:var(--ink-mute);letter-spacing:.14em}
+  .grade{
+    position:absolute;right:6px;bottom:14px;padding:4px 12px;border-radius:999px;
+    font-size:12px;font-weight:600;color:#FFFFFF;background:rgba(16,185,129,.22);
+    box-shadow:0 0 18px rgba(16,185,129,.3);
+  }
+  .index-note{margin-top:18px;font-size:13px;color:var(--ink-soft)}
+  .metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 0 24px}
+  .metric{
+    display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 6px;border-radius:var(--r-md);
+    background:var(--tile);transition:background .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .metric:hover{background:rgba(255,255,255,.08);box-shadow:0 0 22px rgba(56,189,248,.10)}
+  .metric .ic{color:var(--tint,var(--cyan-soft))}
+  .metric b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+  .metric span{font-size:12px;color:var(--ink-mute)}
+  .suggest{
+    display:flex;align-items:flex-start;gap:12px;padding:15px 18px;border-radius:var(--r-md);
+    background:rgba(16,185,129,.10);box-shadow:inset 0 0 24px rgba(16,185,129,.06);
+    font-size:13px;color:var(--ink-soft);text-align:left;
+  }
+  .suggest .ic-s{color:var(--green-soft);margin-top:3px}
+
+  /* ========== 行星动态 ========== */
+  .planet-row{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding-top:30px}
+  .rail{
+    position:absolute;left:8px;right:8px;top:8px;height:1px;
+    background:linear-gradient(90deg, transparent, rgba(125,211,252,.42) 10%, rgba(167,139,250,.42) 90%, transparent);
+  }
+  .planet-card{
+    position:relative;padding:22px 20px 20px;border-radius:20px;background:var(--panel);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 20px 60px rgba(4,6,16,.46);
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease);
+  }
+  .planet-card::before{
+    content:"";position:absolute;top:-26px;left:50%;transform:translateX(-50%);
+    width:10px;height:10px;border-radius:50%;background:var(--ac);
+    box-shadow:0 0 16px 4px var(--ac-glow);
+  }
+  .planet-card:hover{transform:translateY(-4px);background:rgba(14,20,44,.7);box-shadow:0 28px 72px rgba(4,6,16,.56), 0 0 28px var(--ac-glow)}
+  .p-time{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+  .p-time span{font-size:12px;font-weight:400;color:var(--ink-mute);margin-left:6px}
+  .p-name{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .p-name .ic-l{color:var(--ac)}
+  .p-name h4{font-size:16px;font-weight:700}
+  .p-data{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+  .p-data div{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+  .p-data dt{color:var(--ink-mute)}
+  .p-data dd{color:var(--ink-soft);font-variant-numeric:tabular-nums;text-align:right}
+  .p-tag{
+    display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:5px 12px;border-radius:999px;
+    font-size:12px;font-weight:600;color:var(--ac);background:rgba(255,255,255,.05);
+  }
+  .p-tag i{width:6px;height:6px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px 2px var(--ac-glow)}
+
+  /* ========== 天象日历 ========== */
+  .cal{display:grid;grid-template-columns:1.5fr .9fr;gap:32px;align-items:start}
+  .cal-main{padding:30px 32px 34px}
+  .cal-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+  .cal-head h3{font-size:20px;font-weight:700;margin-right:auto}
+  .cal-head .icon-btn{width:34px;height:34px}
+  .cal-head .icon-btn[disabled]{opacity:.32;cursor:default;box-shadow:none;background:rgba(255,255,255,.04)}
+  .cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:10px}
+  .cal-week span{text-align:center;font-size:12px;color:var(--ink-mute);letter-spacing:.1em}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .day{
+    min-height:72px;border-radius:14px;padding:9px 10px;background:rgba(255,255,255,.03);
+    display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;
+    transition:background .3s var(--ease),box-shadow .3s var(--ease),transform .15s var(--ease);
+  }
+  .day:hover{background:rgba(255,255,255,.07)}
+  .day:active{transform:scale(.98)}
+  .day.empty{background:transparent;cursor:default;pointer-events:none}
+  .day b{font-size:14px;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums;line-height:1.2}
+  .day .dots{display:flex;gap:4px}
+  .day .dots i{width:6px;height:6px;border-radius:50%;background:var(--dc);box-shadow:0 0 8px 1px var(--dc)}
+  .day em{
+    font-style:normal;font-size:12px;line-height:1.45;color:var(--ink-mute);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .day.evt{background:var(--ebg)}
+  .day.evt:hover{background:var(--ebg-h)}
+  .day.today{box-shadow:inset 0 0 20px rgba(56,189,248,.22)}
+  .day.today b{color:var(--cyan-soft)}
+  .day.sel{background:rgba(56,189,248,.16);box-shadow:0 0 0 2px rgba(125,211,252,.65), 0 0 26px rgba(125,211,252,.3)}
+  .cal-side{display:flex;flex-direction:column;gap:24px}
+  .hl-list{padding:28px 28px 22px}
+  .hl-list li{display:flex;align-items:center;gap:12px;padding:11px 0}
+  .hl-date{
+    flex:none;padding:4px 10px;border-radius:10px;font-size:12px;font-weight:600;
+    color:var(--dc,var(--cyan-soft));background:rgba(255,255,255,.05);font-variant-numeric:tabular-nums;
+  }
+  .hl-body{min-width:0;flex:1}
+  .hl-body h4{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hl-body span{font-size:12px;color:var(--ink-mute)}
+  .hl-count{flex:none;font-size:12px;color:var(--ink-mute);font-variant-numeric:tabular-nums}
+  .cal-detail{padding:22px 24px;background:var(--panel-deep)}
+  .cal-detail h3{font-size:16px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .cal-detail h3 .ic-s{color:var(--violet-soft)}
+  .cal-detail .d-meta{font-size:12px;color:var(--ink-mute);margin-bottom:10px;font-variant-numeric:tabular-nums}
+  .cal-detail p{font-size:13px;color:var(--ink-soft)}
+
+  /* ========== 观星地点 ========== */
+  .spot-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .spot{border-radius:var(--r-lg);overflow:hidden;background:var(--panel);position:relative;
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 24px 72px rgba(4,6,16,.5);
+    transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .spot:hover{transform:translateY(-4px);box-shadow:0 32px 88px rgba(4,6,16,.58), 0 0 34px var(--ac-glow,rgba(56,189,248,.16))}
+  .s7{grid-column:span 7}.s5{grid-column:span 5}
+  .spot-hd{position:relative;height:120px;overflow:hidden}
+  .spot-hd svg{width:100%;height:100%}
+  .spot-hd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(11,16,38,0) 40%, rgba(10,15,34,.85))}
+  .spot-badge{
+    position:absolute;top:14px;left:16px;z-index:2;display:inline-flex;align-items:center;gap:7px;
+    padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--ac);
+    background:rgba(8,12,28,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .spot-badge .ic-s{color:var(--ac)}
+  .spot-bd{position:relative;padding:4px 26px 26px;margin-top:-8px}
+  .spot-bd h3{font-size:19px;font-weight:700;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .spot-bd h3 small{font-size:12px;font-weight:400;color:var(--ink-mute)}
+  .spot-bd .s-quote{margin-top:8px;font-size:13px;color:var(--ink-soft)}
+  .s-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+  .s-meta div{
+    display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:14px;
+    background:rgba(255,255,255,.04);transition:background .3s var(--ease);
+  }
+  .s-meta div:hover{background:rgba(255,255,255,.08)}
+  .s-meta .ic-s{color:var(--ac)}
+  .s-meta b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+  .s-meta span{font-size:12px;color:var(--ink-mute)}
+  .spot-ft{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .spot-ft .tag{
+    padding:4px 12px;border-radius:999px;font-size:12px;color:var(--ink-mute);background:rgba(255,255,255,.05);
+  }
+  .spot-ft .go{
+    margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:12px;
+    font-size:13px;font-weight:600;color:var(--ac);background:rgba(255,255,255,.05);
+    transition:background .3s var(--ease),box-shadow .3s var(--ease),transform .15s var(--ease);
+  }
+  .spot-ft .go:hover{background:rgba(255,255,255,.1);box-shadow:0 0 20px var(--ac-glow)}
+  .spot-ft .go:active{transform:translateY(1px)}
+
+  /* ========== 订阅与页脚 ========== */
+  .band{position:relative;padding:72px 48px;border-radius:28px;text-align:center;background:var(--panel-deep);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    box-shadow:0 32px 96px rgba(3,5,14,.6);
+  }
+  .band h2{font-size:28px;font-weight:700}
+  .band>p{margin:12px auto 30px;max-width:460px;font-size:14px;color:var(--ink-mute)}
+  .sub-form{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .sub-form input{
+    width:320px;max-width:100%;padding:13px 18px;border-radius:14px;font-size:14px;
+    background:rgba(255,255,255,.05);color:var(--ink);
+    transition:box-shadow .3s var(--ease),background .3s var(--ease);
+  }
+  .sub-form input::placeholder{color:var(--ink-faint)}
+  .sub-form input:focus{outline:none;background:rgba(255,255,255,.08);box-shadow:0 0 24px rgba(56,189,248,.22)}
+  .sub-note{margin-top:16px;font-size:12px;color:var(--ink-faint)}
+  footer{position:relative;z-index:1;padding:88px 0 40px}
+  .ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
+  .ft-brand p{margin-top:14px;font-size:13px;color:var(--ink-mute);max-width:280px}
+  .ft-col h4{font-size:14px;font-weight:600;color:var(--ink-soft);letter-spacing:.08em;margin-bottom:16px}
+  .ft-col a{display:block;font-size:13px;color:var(--ink-mute);padding:6px 0;transition:color .3s var(--ease)}
+  .ft-col a:hover{color:var(--cyan-soft)}
+  .ft-btm{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-faint)}
+  .ft-btm .sep{flex:1}
+
+  /* ========== 响应式（web 基准 1440，向下兼容） ========== */
+  @media (max-width:1100px){
+    .tonight,.cal{grid-template-columns:1fr}
+    .planet-row{grid-template-columns:repeat(5,minmax(210px,1fr));overflow-x:auto;padding-bottom:12px}
+    .rail{left:0;right:auto;width:2200px}
+    .s7,.s5{grid-column:span 12}
+    .ft-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:860px){
+    .nav,.chip-loc{display:none}
+    .wrap{padding:0 24px}
+    .hero h1{font-size:36px}
+    .sec{padding:88px 0}
+    .metric-grid{grid-template-columns:repeat(3,1fr)}
+    .s-meta{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- 夜空基底 / 极光光雾 / 星尘 / 光丝 -->
+<div class="sky" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true">
+  <div class="blob" id="bGreen"></div>
+  <div class="blob" id="bCyan"></div>
+  <div class="blob" id="bViolet"></div>
+</div>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="silk" aria-hidden="true">
+  <span style="left:17%;height:236px;animation-delay:0s"></span>
+  <span style="left:51%;height:188px;animation-delay:-4s"></span>
+  <span style="left:79%;height:252px;animation-delay:-8s"></span>
+</div>
+
+<!-- 图标 symbol 库：MingCute（Apache-2.0）+ Phosphor（MIT），chevron 与地平线装饰为手绘 -->
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gRing" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="gSilk" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-telescope" viewBox="0 0 24 24"><path fill="currentColor" d="m14.213 14.291l2.706 6.315c.151.426.068.889-.301 1.18c-.533.42-1.247.179-1.537-.392L13 16.538l-2.081 4.856c-.247.485-.788.75-1.313.525s-.706-.8-.525-1.313l2.089-4.874l-1.867 1.078c-.397.2-.808.29-1.254.222c-.359-.055-.406-.104-.692-.253l-2.018 1.165c-.398.2-.809.29-1.254.222c-.597-.092-1.074-.437-1.4-.933l-.557-.966c-.335-.666-.328-1.44.096-2.07c.187-.278.342-.404.615-.584l2.018-1.165c.032-.745.315-1.286.946-1.701l4.616-2.665c.032-.745.315-1.286.946-1.701l5.296-3.057l.37-.16c.884-.269 1.788.116 2.284.871l2.557 4.43c.267.53.327 1.116.109 1.678c-.164.42-.448.731-.82.975l-5.296 3.058c-.609.306-1.012.287-1.652.115M3.897 15.319l.494.856l1.73-.992l-.5-.866Zm2.964-2.866l1.494 2.588l4.13-2.378l.112-.262l-1.414-2.45Zm5.562-4.366l2.494 4.32l5.186-2.994l-2.494-4.32Z"/></symbol>
+  <symbol id="i-planet" viewBox="0 0 24 24"><path fill="currentColor" d="M6.256 18.924c-1.342.356-3.042.578-4.19-.379a1.97 1.97 0 0 1-.66-1.01c-.172-.63-.009-1.291.259-1.867c.358-.769.912-1.428 1.486-2.042c-.728-4.151 1.442-8.269 5.345-9.919c3.177-1.343 6.701-.745 9.333 1.443c.82-.19 1.669-.34 2.514-.266c.806.071 1.62.374 2.051 1.104c.919 1.556-.458 3.426-1.524 4.498c1.127 6.437-4.873 11.88-11.174 10.217c-1.247-.329-2.463-.931-3.44-1.779m12.737-6.767c-1.913 1.47-3.954 2.751-6.068 3.913a40 40 0 0 1-4.293 2.065c.691.35 1.387.626 2.155.76c3.402.592 6.765-1.404 7.856-4.682c.223-.671.321-1.353.35-2.056m-1.898-5.08c-.266-.115-.652-.491-.841-.636a7 7 0 0 0-3.079-1.342c-3.594-.606-7.097 1.674-7.971 5.218a7.1 7.1 0 0 0-.135 2.665c.036.255.152.687.119.971l-.137.482c-.133.279-.478.589-.663.797c-.297.333-1.015 1.178-1.034 1.657l-.003.114c.031.07.141.103.202.126c.983.37 3.17-.4 4.029-.727l1.587-.67l1.807-.886a52 52 0 0 0 4.741-2.791c1.228-.818 2.435-1.697 3.49-2.734c.494-.486 1.341-1.355 1.459-2.075c.011-.064.035-.175-.009-.235c-.039-.054-.217-.09-.257-.099c-.581-.123-1.226-.006-1.797.112c-.272.056-.713.201-1.022.175Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="m12.975 14.064l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm-4.714-3.03c.254.068.475.238.607.466c.438.76-.29 1.69-1.127 1.466a1 1 0 0 1-.607-.466c-.439-.76.29-1.69 1.127-1.466m6.687-3.998c1.343.243 2.258 1.571 2.016 2.912c-.243 1.343-1.571 2.258-2.912 2.016c-1.343-.243-2.258-1.571-2.016-2.912c.243-1.343 1.571-2.258 2.912-2.016m-.539 1.976c-.645.168-.449 1.091.182.976c.659-.121.425-1.134-.182-.976M12.78 2.029c1.747.135 3.445.737 4.888 1.731c5.51 3.795 5.807 11.855.587 16.043a10 10 0 0 1-3.237 1.734a10.02 10.02 0 0 1-8.686-1.296C.822 16.445.525 8.385 5.745 4.197a10 10 0 0 1 3.237-1.734a10.1 10.1 0 0 1 3.798-.434m-1.406 1.996a8 8 0 0 0-4.377 1.733C2.03 9.744 3.51 17.709 9.585 19.629a8 8 0 0 0 7.418-1.387c4.967-3.985 3.487-11.951-2.588-13.871a8.1 8.1 0 0 0-3.041-.346"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="currentColor" d="M16.573 9.019c.535-.025 1.047-.012 1.573.111c2.464.578 4.113 2.941 3.822 5.452a5 5 0 0 1-1.066 2.547c-.954 1.188-2.364 1.827-3.873 1.871H9.478c-3.149-.071-5.899-1.899-7.009-4.883C.327 8.362 5.684 2.592 11.582 4.292a7.5 7.5 0 0 1 3.409 2.098a7.6 7.6 0 0 1 1.582 2.629m-1.922.565a5.47 5.47 0 0 0-2.262-2.764a5.5 5.5 0 0 0-2.89-.819c-3.81-.004-6.483 3.847-5.154 7.418c.824 2.215 2.849 3.529 5.177 3.581h7.449c1.039-.03 1.994-.502 2.561-1.393c1.546-2.43-.956-5.439-3.62-4.402a3.04 3.04 0 0 0-1.164.815c-.394.442-.545 1.015-1.263.979a1.01 1.01 0 0 1-.84-.543c-.257-.503-.003-.963.294-1.376c.461-.64 1.043-1.093 1.712-1.496"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" d="M15.771 16.974c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948m-4 0c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948m-4 0c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948m8-3c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948m-4 0c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948m-4 0c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948M7 5V4a1.04 1.04 0 0 1 .22-.625c.51-.637 1.568-.401 1.754.396L9 4v1h6V4a1.04 1.04 0 0 1 .22-.625c.51-.637 1.568-.401 1.754.396L17 4v1h2c.641.026 1.229.293 1.614.819c.257.351.369.751.386 1.181v12c-.046 1.146-.854 1.954-2 2H5c-.535-.022-1.03-.202-1.414-.586S3.022 19.535 3 19V7c.022-.535.202-1.03.586-1.414S4.465 5.022 5 5Zm12 6H5v8h14ZM5 9h14V7H5Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M6.198 19c2.34 1.341 9.264 1.341 11.604 0a4.4 4.4 0 0 0-.695-.316c-.501-.177-.954-.272-1.084-.872l-.022-.26a1.005 1.005 0 0 1 .787-.929c.438-.095 1.055.185 1.444.353c.678.293 1.438.753 1.691 1.495l.092.53l-.094.534c-.108.311-.314.573-.551.794c-.715.666-1.761.968-2.687 1.187c-2.696.638-6.072.65-8.787.124c-1.135-.219-2.872-.652-3.579-1.659l-.238-.446l-.094-.534l.092-.53c.302-.886 1.331-1.383 2.148-1.673c.31-.109.65-.248.987-.175c.852.185 1.063 1.346.329 1.818c-.184.118-.456.175-.648.243a4.4 4.4 0 0 0-.695.316m5.317-6.536a3 3 0 0 1-1.638-.841c-2.047-2.046-.245-5.55 2.608-5.087c.618.1 1.196.398 1.638.841c2.047 2.046.245 5.55-2.608 5.087m.321-3.948c-1.286.211-.967 2.18.328 1.968c1.286-.211.967-2.18-.328-1.968m-.32 10.165c-.581-.156-1.612-.911-2.106-1.273c-2.553-1.865-4.898-4.574-4.911-7.904c-.018-4.394 3.82-7.867 8.182-7.474c4.383.394 7.571 4.59 6.669 8.923c-.323 1.552-1.154 2.948-2.187 4.132c-1.05 1.204-2.318 2.219-3.67 3.066c-.314.196-.646.433-1.009.53a1.9 1.9 0 0 1-.968 0M12 16.715c2.157-1.265 4.496-3.201 5.259-5.668C18.34 7.55 15.627 4.001 12 4.001S5.66 7.55 6.741 11.047c.763 2.467 3.102 4.403 5.259 5.668"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 19.093l-5.18 2.282l-.423.087l-.509-.117l-.411-.299l-.269-.448l-.048-.429l.57-5.632l-3.772-4.221l-.213-.375l-.046-.521l.157-.483l.344-.394l.393-.179l5.532-1.198l2.849-4.891l.291-.319l.481-.204h.508l.481.204l.291.319l2.849 4.891l5.533 1.198l.393.179l.343.394l.157.483l-.046.52l-.213.376l-3.772 4.221l.57 5.632l-.048.429l-.269.448l-.411.299l-.509.117l-.423-.087Zm7.621-9.069l-4.594-.995c-.356-.117-.44-.178-.661-.481L12 4.487L9.634 8.549c-.221.302-.305.363-.661.48l-4.594.995l3.132 3.505c.219.303.251.403.252.777l-.473 4.677l4.301-1.896c.357-.114.461-.114.818 0l4.301 1.896l-.473-4.677c.001-.374.033-.473.252-.777Z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M10.382 2.214L11 3zc.474-.278.762-.278 1.236 0L11 3l.618-.786A26 26 0 0 1 13.53 3.93c.133.131.418.385.529.584c.423.757-.302 1.678-1.136 1.451c-.372-.101-.62-.437-.879-.691L11 4.308C8.625 6.39 5.816 9.536 5.144 12.696c-.745 3.51 1.678 6.933 5.278 7.277a6.04 6.04 0 0 0 4.346-1.303q.443-.358.81-.792c.384-.452.625-.975 1.321-.866a1 1 0 0 1 .806.706c.16.544-.194.96-.52 1.356l-.418.471A8.05 8.05 0 0 1 11 22c-5.341.003-9.045-5.015-7.713-10.134c.948-3.642 4.198-7.313 7.095-9.652m5.5 3L16.5 6zc.474-.278.762-.278 1.236 0L16.5 6l.618-.786c1.591 1.295 3.3 3.213 3.762 5.254C21.517 13.287 19.409 16 16.5 16s-5.017-2.713-4.38-5.532c.462-2.041 2.171-3.959 3.762-5.254m.618 2.117c-1.42 1.335-3.563 3.882-1.887 5.809c.472.543 1.168.86 1.887.86s1.415-.317 1.887-.86c1.676-1.927-.467-4.474-1.887-5.809m.618-.545"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path fill="currentColor" d="M13.943 20.935c-.742-.176-1.734-.78-1.372-1.687c.098-.245.292-.444.534-.549c.79-.339.986.379 1.486.289c.443-.08.546-.691.159-.917a.6.6 0 0 0-.295-.071H7c-.755-.05-1.269-.802-.866-1.5c.186-.322.506-.476.866-.5h7.5c1.529.049 2.68 1.317 2.472 2.859c-.191 1.417-1.639 2.406-3.029 2.076M5.003 8.423c.027-.582.089-1.138.245-1.702c.369-1.335 1.195-2.518 2.283-3.368c2.674-2.089 6.523-1.691 8.793.792c.557.609.946 1.311 1.261 2.068c.563.176 1.085.386 1.59.696c2.13 1.309 3.18 3.877 2.7 6.309a5.94 5.94 0 0 1-1.846 3.227c-.323.288-.654.593-1.119.551a1.01 1.01 0 0 1-.848-1.341c.122-.332.399-.485.648-.715a4.03 4.03 0 0 0 1.267-3.362a4.03 4.03 0 0 0-2.179-3.151a4 4 0 0 0-.749-.287c-.329-.089-.646-.095-.91-.334c-.265-.24-.304-.561-.424-.882a4.54 4.54 0 0 0-2.155-2.425c-2.353-1.213-5.272-.112-6.245 2.345a4.5 4.5 0 0 0-.314 1.652c.002.371.101.731-.077 1.077c-.215.422-.596.472-.999.627q-.34.131-.638.339c-.286.199-.485.506-.785.68c-.754.438-1.692-.278-1.469-1.121c.181-.682 1.355-1.395 1.97-1.675m-2.262 6.543C1.643 14.672 1.796 13.079 3 13h7.96c.23-.009.44-.057.628-.195c.697-.51.43-1.649-.424-1.789a1.01 1.01 0 0 0-.945.364c-.148.184-.107.212-.299.378a1.01 1.01 0 0 1-1.216.068a1 1 0 0 1-.38-1.156c.152-.435.548-.824.909-1.092c1.609-1.198 3.893-.442 4.586 1.401c.171.453.21.947.152 1.426c-.184 1.514-1.49 2.55-2.971 2.595H3Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="currentColor" d="M12.485 9.036c.618.1 1.196.398 1.638.841c2.047 2.046.245 5.55-2.608 5.087a3 3 0 0 1-1.638-.841c-2.047-2.046-.245-5.55 2.608-5.087m-.649 1.98c-1.286.211-.967 2.18.328 1.968c1.286-.211.967-2.18-.328-1.968m.915-5.986c2.861.228 5.585 1.746 7.529 3.82c.739.788 1.726 2.006 1.726 3.15c0 1.266-1.269 2.724-2.121 3.551c-2.457 2.387-5.917 3.876-9.371 3.332a11 11 0 0 1-3.333-1.12c-1.778-.92-3.65-2.437-4.666-4.191c-.274-.472-.521-1.014-.521-1.572c0-1.144.987-2.362 1.726-3.15c2.286-2.439 5.641-4.091 9.031-3.82m-1.343 1.995c-1.157.092-2.28.457-3.307.989c-1.436.743-3.031 1.997-3.854 3.417c-.085.147-.241.385-.241.569s.156.422.241.569c.415.716 1.007 1.337 1.623 1.882c2.152 1.905 5.005 3.011 7.876 2.342c1.931-.449 3.725-1.572 5.074-3.011c.281-.3 1.174-1.346 1.174-1.782c0-.524-1.15-1.774-1.502-2.116c-1.86-1.805-4.447-3.07-7.084-2.859"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="m13 11.586l2.207 2.207c.424.485.38 1.238-.213 1.577c-.406.232-.864.132-1.201-.163l-2.5-2.5a1 1 0 0 1-.217-.324A1 1 0 0 1 11 12V7c.026-.46.305-.865.771-.974c.645-.15 1.193.344 1.229.974Zm7.868.904c-.612 3.445-3.219 6.192-5.964 8.164l-1.33.885c-.49.302-.976.627-1.574.627c-.214 0-.427-.037-.629-.109c-.333-.119-.646-.334-.945-.518q-.95-.585-1.838-1.261c-3.344-2.548-6.17-6.225-5.481-10.67a9 9 0 0 1 1.87-4.237C8.747.673 16 .94 19.416 5.9a9 9 0 0 1 1.346 3.036a8.85 8.85 0 0 1 .106 3.554M12 20.147c2.761-1.594 5.823-4.142 6.735-7.313C20.007 8.415 16.556 4 12 4s-8.007 4.415-6.735 8.834c.912 3.171 3.974 5.719 6.735 7.313"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path fill="currentColor" d="M11.301 13.983a14 14 0 0 1-1.325-.125c-.954-.133-1.9-.362-2.801-.701c-.27-.101-.603-.206-.827-.398a1.01 1.01 0 0 1-.249-1.192a1.01 1.01 0 0 1 1.086-.55c.172.033.338.126.499.192l.786.276a12.3 12.3 0 0 0 4.744.456a12 12 0 0 0 1.945-.35l.952-.302c.496-.186.928-.473 1.453-.115a1 1 0 0 1 .088 1.585c-.224.192-.557.297-.827.398c-.901.339-1.847.568-2.801.701l-1.276.122a15 15 0 0 1-1.447.003M15 19H9c-.084 1.14-.827 1.957-2 2H5.118c-.726-.026-1.359-.382-1.733-1.009l-.056-.097l-1.118-2.236l-.124-.323A2.3 2.3 0 0 1 2 16.764v-4.498c.014-.352.101-.68.264-.993l3.58-6.265c.205-.331.476-.606.825-.785c.285-.146.593-.212.911-.223h8.84l.317.028c.604.097 1.101.465 1.419.98l3.58 6.265c.163.313.25.641.264.993v4.498a2.3 2.3 0 0 1-.211.894l-1.118 2.236a2.1 2.1 0 0 1-.648.745a2.1 2.1 0 0 1-1.141.361H17c-1.173-.043-1.916-.86-2-2m2.006-.006h1.872l.029-.044l1.067-2.134l.019-.054l.007-.056v-4.375l-.032-.122l-3.522-6.163l-.029-.041H7.583l-.029.041l-3.522 6.163l-.032.122v4.375l.007.056l.019.054l1.067 2.134l.029.044h1.872c.013-.35-.061-.877.04-1.253c.122-.453.515-.711.966-.741h8c.451.03.844.288.966.741c.101.376.027.903.04 1.253"/></symbol>
+  <symbol id="i-mtn" viewBox="0 0 24 24"><path fill="currentColor" d="m14.799 11.812l.902-1.562c.261-.409.65-.676 1.134-.736c.169-.021.329-.008.496.028c.414.087.744.357.968.708l4.33 7.5c.283.539.264 1.19-.12 1.678c-.288.366-.721.554-1.179.572H3.072c-.566-.023-1.065-.309-1.331-.815c-.24-.458-.205-.985.032-1.435l6.928-12c.582-.911 1.821-1.019 2.495-.146l.103.146Zm1.155 2L18.372 18h2.092L17 12ZM3.938 18h12.124l-3.268-5.661c-1.454.969-1.307.854-2.794-.137c-1.487.991-1.34 1.106-2.794.137Zm4.27-7.396l.292.194c1.596-1.064 1.404-1.064 3 0l.292-.194L10 7.5Z"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path fill="currentColor" d="m10.185 13.811l-.045-.023l-7.296-2.855l-.392-.281l-.253-.527l.008-.562l.267-.52l.4-.269l17.003-6.121l.445-.051l.511.187l.373.373l.188.512l-.051.444l-6.121 17.003l-.27.4l-.52.268l-.562.007l-.527-.253l-.28-.392l-2.855-7.296ZM5.673 9.892l5.293 2.071a2.05 2.05 0 0 1 1.066 1.067l2.072 5.293L18.846 5.15Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="currentColor" d="m15.605 14.191l5.102 5.102c.359.409.404 1.01 0 1.414s-1.005.359-1.414 0l-5.102-5.102c-.696.482-1.408.878-2.226 1.116a7.03 7.03 0 0 1-8.213-3.56a7.03 7.03 0 0 1-.721-3.834a7.02 7.02 0 0 1 1.8-4.049a7.03 7.03 0 0 1 3.84-2.153a7.05 7.05 0 0 1 4.49.627a7.03 7.03 0 0 1 3.56 8.213c-.238.818-.634 1.53-1.116 2.226M9.517 5.024a5 5 0 0 0-2.888 1.285c-3.532 3.228-.904 9.121 3.854 8.667a5 5 0 0 0 2.888-1.285c3.532-3.228.904-9.121-3.854-8.667"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path fill="currentColor" d="M18 19v1l-.034.259c-.226.842-1.396.996-1.832.241c-.23-.398-.134-1.148-.134-1.5H4c-.543-.036-1-.428-1-1s.457-.964 1-1h12v-1l.034-.259c.226-.842 1.396-.996 1.832-.241c.23.398.134 1.148.134 1.5h2c.198.13.325.033.5.134c.755.436.601 1.606-.241 1.832L20 19ZM8 13c0 .352.096 1.102-.134 1.5c-.436.755-1.606.601-1.832-.241L6 14v-1H4c-.198-.13-.325-.033-.5-.134c-.755-.436-.601-1.606.241-1.832L4 11h2v-1l.034-.259c.226-.842 1.396-.996 1.832-.241c.23.398.134 1.148.134 1.5h12c.543.036 1 .428 1 1s-.457.964-1 1Zm10-6v1l-.034.259c-.226.842-1.396.996-1.832.241C15.904 8.102 16 7.352 16 7H4c-.543-.036-1-.428-1-1s.457-.964 1-1h12c0-.352-.096-1.102.134-1.5c.436-.755 1.606-.601 1.832.241L18 4v1h2c.198.13.325.033.5.134c.755.436.601 1.606-.241 1.832L20 7Z"/></symbol>
+  <symbol id="i-therm" viewBox="0 0 24 24"><path fill="currentColor" d="M10 17h4c-.174 2.66-3.826 2.66-4 0m2.485-14.964c1.469.238 2.456 1.466 2.515 2.924v7.944c.052.232.371.396.512.535l.372.409c.472.581.811 1.268.983 1.996c.74 3.128-1.654 6.158-4.867 6.158s-5.607-3.03-4.867-6.158a5 5 0 0 1 .983-1.996l.372-.409c.141-.139.46-.303.512-.535V4.96c.074-1.83 1.636-3.224 3.485-2.924m-.649 1.98c-.515.085-.816.527-.836 1.024v7.972c-.077 1.419-1.144 1.559-1.689 2.659c-.981 1.982.482 4.327 2.689 4.327s3.67-2.345 2.689-4.327c-.545-1.1-1.612-1.24-1.689-2.659V5.04c-.025-.618-.515-1.13-1.164-1.024"/></symbol>
+  <symbol id="i-sunrise" viewBox="0 0 24 24"><path fill="currentColor" d="M2.771 16.973c-.797-.186-1.033-1.244-.396-1.754a1.04 1.04 0 0 1 .625-.22h1c.307.018.583.129.78.375c.192.238.263.557.194.854c-.109.466-.514.745-.974.771H3Zm17 0c-.797-.186-1.033-1.244-.396-1.754a1.04 1.04 0 0 1 .625-.22h1c.307.018.583.129.78.375c.192.238.263.557.194.854c-.109.466-.514.745-.974.771h-1ZM4.766 10.129c-.373-.654.119-1.494.87-1.494c.279 0 .502.114.707.293l.707.707c.237.271.355.603.261.961a1 1 0 0 1-.474.616c-.406.232-.863.133-1.201-.163l-.707-.707Zm12.424 8.87H20a1 1 0 0 1 .44.102c.967.473.599 1.838-.44 1.898H4c-1.039-.06-1.407-1.425-.44-1.898a1 1 0 0 1 .44-.102h2.81a6 6 0 0 1-.782-2.418c-.474-4.934 4.945-8.308 9.156-5.669a6.05 6.05 0 0 1 1.903 1.903c.596.951.913 2.062.913 3.184a6.03 6.03 0 0 1-.81 3m-7.827 0h5.274a3.95 3.95 0 0 0 1.25-2.051a4.04 4.04 0 0 0-.12-2.298a4 4 0 0 0-1.265-1.772c-2.78-2.23-6.896.075-6.473 3.604c.116.969.595 1.88 1.334 2.517m8.788-7.787c-.654.373-1.494-.119-1.494-.87c0-.278.114-.502.293-.707l.707-.707c.27-.237.602-.355.961-.261c.259.068.483.241.616.474c.232.406.132.863-.163 1.201l-.707.707ZM11 5.293c-.254.254-.5.578-.868.675c-.726.19-1.412-.495-1.221-1.221c.052-.198.128-.302.261-.454l2.121-2.121c.205-.179.429-.293.707-.293s.502.114.707.293l2.121 2.121c.133.152.209.256.261.454c.191.726-.495 1.411-1.221 1.221c-.368-.097-.614-.421-.868-.675v2.706c-.06 1.039-1.425 1.407-1.898.44a1 1 0 0 1-.102-.44Z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><path fill="currentColor" d="M20.141 3.01c.659.094.981.755.79 1.354l-4.34 11.093a2.13 2.13 0 0 1-1.134 1.134l-11.093 4.34c-.337.108-.685.084-.974-.139c-.366-.281-.456-.733-.321-1.156l4.34-11.093a2.13 2.13 0 0 1 1.134-1.134l11.093-4.34c.186-.06.309-.087.505-.059M5.764 18.236l7.948-3.11l-4.838-4.838Zm4.524-9.362l4.838 4.838l3.11-7.948Z"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path fill="currentColor" d="M11.026 19.771c.186-.797 1.244-1.033 1.754-.396c.149.184.207.392.22.625v1c-.018.307-.129.583-.375.78a1 1 0 0 1-.854.194c-.466-.109-.745-.514-.771-.974v-1Zm5.761-1.62c-.373-.654.119-1.494.87-1.494c.278 0 .502.114.707.293l.707.707c.237.27.355.602.26.961c-.068.259-.24.483-.473.616c-.406.232-.864.132-1.201-.163l-.707-.707ZM6.13 19.234c-.654.373-1.494-.119-1.494-.87c0-.278.114-.502.293-.707l.707-.707c.27-.237.602-.355.961-.261c.259.069.483.241.616.474c.232.406.132.863-.163 1.201l-.707.707ZM16.9 14c-.163.645-.379 1.24-.754 1.796c-1.433 2.121-4.275 2.824-6.529 1.601a5.04 5.04 0 0 1-2.014-2.014c-.24-.443-.38-.897-.503-1.383H3.515a1 1 0 0 1-.456-.11c-.621-.317-.69-1.103-.251-1.597L11 4.1V3l.026-.229c.186-.797 1.244-1.033 1.754-.396c.149.184.207.392.22.625v1.101l8.192 8.192c.438.494.37 1.28-.251 1.597a1 1 0 0 1-.456.11ZM5.929 12h12.142L12 5.929Zm8.894 2H9.177c.919 2.644 4.727 2.644 5.646 0"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-meteor" viewBox="0 0 256 256"><path fill="currentColor" d="M96 120a40 40 0 1 0 40 40a40 40 0 0 0-40-40m0 64a24 24 0 1 1 24-24a24 24 0 0 1-24 24m125.66-61.66a8 8 0 0 1 0 11.32l-48 48a8 8 0 0 1-11.32-11.32l48-48a8 8 0 0 1 11.32 0M160 136a8 8 0 0 1-5.66-13.66l24-24a8 8 0 0 1 11.32 11.32l-24 24A8 8 0 0 1 160 136m69.66-66.34l-16 16a8 8 0 0 1-11.32-11.32l16-16a8 8 0 0 1 11.32 11.32M122.34 90.34l72-72a8 8 0 1 1 11.32 11.32l-72 72a8 8 0 0 1-11.32-11.32m24.57 109.26a8 8 0 0 1 0 11.31A72 72 0 1 1 45.09 109.09l82.74-82.75a8 8 0 1 1 11.32 11.32L56.4 120.4a56 56 0 0 0 79.2 79.2a8 8 0 0 1 11.31 0"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 256 256"><path fill="currentColor" d="M197.58 129.06L146 110l-19-51.62a15.92 15.92 0 0 0-29.88 0L78 110l-51.62 19a15.92 15.92 0 0 0 0 29.88L78 178l19 51.62a15.92 15.92 0 0 0 29.88 0L146 178l51.62-19a15.92 15.92 0 0 0 0-29.88ZM137 164.22a8 8 0 0 0-4.74 4.74L112 223.85L91.78 169a8 8 0 0 0-4.78-4.78L32.15 144L87 123.78a8 8 0 0 0 4.78-4.78L112 64.15L132.22 119a8 8 0 0 0 4.74 4.74L191.85 144ZM144 40a8 8 0 0 1 8-8h16V16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0V48h-16a8 8 0 0 1-8-8m104 48a8 8 0 0 1-8 8h-8v8a8 8 0 0 1-16 0v-8h-8a8 8 0 0 1 0-16h8v-8a8 8 0 0 1 16 0v8h8a8 8 0 0 1 8 8"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top" aria-label="衔星台首页">
+      <span class="brand-badge"><svg class="ic"><use href="#i-telescope"/></svg></span>
+      <span class="brand-txt"><strong>衔星台</strong><em>夜航天象台</em></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#tonight" class="on">今夜星象</a>
+      <a href="#planets">行星动态</a>
+      <a href="#calendar">天象日历</a>
+      <a href="#spots">观星地点</a>
+    </nav>
+    <div class="bar-right">
+      <span class="chip-loc"><svg class="ic-s"><use href="#i-pin"/></svg>北京 · 海淀</span>
+      <div class="searchbox" id="searchBox">
+        <input id="searchInput" type="search" placeholder="搜索天象 / 行星 / 地点" aria-label="搜索">
+        <button class="icon-btn" id="searchBtn" type="button" aria-label="展开搜索"><svg class="ic"><use href="#i-search"/></svg></button>
+      </div>
+      <div class="setbox">
+        <button class="icon-btn" id="setBtn" type="button" aria-label="显示设置" aria-expanded="false"><svg class="ic"><use href="#i-set"/></svg></button>
+        <div class="popover" id="setPop" hidden>
+          <label><input type="checkbox" id="motionChk">减弱动效（静态回退）</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero：居中大标题压暗区，光团核心避让文字带 -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><svg class="ic-s"><use href="#i-sparkle"/></svg>今夜星象预报 · 11 月 6 日 周五</span>
+      <h1>今夜，云开处见银河</h1>
+      <p class="sub">北京 · 海淀 · 农历九月廿二 —— 日落后约 <b>90 分钟</b>进入天文暗夜，下弦残月 <b>05:26</b> 才升起，后半夜是整晚最纯粹的深空窗口。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tonight"><svg class="ic-s"><use href="#i-telescope"/></svg>开始今夜观测</a>
+        <a class="btn btn-ghost" href="#calendar"><svg class="ic-s"><use href="#i-cal"/></svg>查看天象日历</a>
+      </div>
+      <div class="hero-chips">
+        <span class="chip" style="--tint:#34D399"><svg class="ic-s"><use href="#i-sparkle"/></svg><small>观测指数</small><b>86 · 优</b></span>
+        <span class="chip" style="--tint:#7DD3FC"><svg class="ic-s"><use href="#i-cloud"/></svg><small>云量</small><b>12%</b></span>
+        <span class="chip" style="--tint:#C4B5FD"><svg class="ic-s"><use href="#i-moon"/></svg><small>月相</small><b>下弦残月 47%</b></span>
+        <span class="chip" style="--tint:#34D399"><svg class="ic-s"><use href="#i-eye"/></svg><small>透明度</small><b>优</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 今夜星象预报 -->
+  <section class="sec" id="tonight">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><svg class="ic-s"><use href="#i-clock"/></svg>今夜星象预报</span>
+        <h2>暗夜窗口已开启</h2>
+        <p>从日落到晨光，今晚在北京上空依次登场的天象与观测条件，全部换算成本地时刻。</p>
+      </div>
+      <div class="tonight">
+        <article class="panel tl">
+          <h3><svg class="ic-s"><use href="#i-clock"/></svg>今夜时刻轴</h3>
+          <ul class="tl-list">
+            <li>
+              <span class="tl-time">17:01</span>
+              <span class="tl-node" style="--tint:#7DD3FC;--glow:rgba(56,189,248,.45)"><i></i></span>
+              <div class="tl-body"><h4>日落，黄昏开始</h4><p>太阳沉入西北地平线，天空余晖预计持续到 18:00 前后。</p></div>
+            </li>
+            <li>
+              <span class="tl-time">18:32</span>
+              <span class="tl-node" style="--tint:#34D399;--glow:rgba(52,211,153,.45)"><i></i></span>
+              <div class="tl-body"><h4>天文暮光结束，暗夜开始</h4><p>进入真正的黑夜，肉眼极限星等约 4.1，适合先做亮星定位。</p></div>
+            </li>
+            <li>
+              <span class="tl-time">19:40</span>
+              <span class="tl-node" style="--tint:#C4B5FD;--glow:rgba(196,181,253,.42)"><i></i></span>
+              <div class="tl-body"><h4>银河心掠过西南天际</h4><p>人马座方向银河最亮核心沉入地平线前的最后窗口，约持续 50 分钟。</p></div>
+            </li>
+            <li>
+              <span class="tl-time">22:10</span>
+              <span class="tl-node" style="--tint:#7DD3FC;--glow:rgba(56,189,248,.45)"><i></i></span>
+              <div class="tl-body"><h4>火星升起（-0.9 等）</h4><p>自东北偏东升起，亮度 -0.9 等，位于巨蟹座，肉眼即可辨认橙红色光点。</p></div>
+            </li>
+            <li>
+              <span class="tl-time">04:30</span>
+              <span class="tl-node" style="--tint:#34D399;--glow:rgba(52,211,153,.45)"><i></i></span>
+              <div class="tl-body"><h4>木星过中天，高度 68°</h4><p>-2.7 等的木星到达整夜最高点，双子座的它正适合中大倍率观察云带。</p></div>
+            </li>
+            <li>
+              <span class="tl-time">05:26</span>
+              <span class="tl-node" style="--tint:#C4B5FD;--glow:rgba(196,181,253,.42)"><i></i></span>
+              <div class="tl-body"><h4>下弦残月升起</h4><p>照亮度 47% 的残月登场，同时金星在东南低空相伴，晨光前结束守夜。</p></div>
+            </li>
+          </ul>
+        </article>
+        <div class="side">
+          <article class="panel index-card">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="54" fill="none" stroke-width="10"/>
+                <circle class="ring-val" cx="60" cy="60" r="54" fill="none" stroke-width="10"
+                  stroke-dasharray="339.3" stroke-dashoffset="47.5"/>
+              </svg>
+              <div class="ring-num"><b>86</b><span>观测指数</span></div>
+              <span class="grade">优</span>
+            </div>
+            <p class="index-note">近 30 天最佳观测夜：高透明度、微风、无月光干扰的后半夜。</p>
+            <div class="metric-grid">
+              <div class="metric" style="--tint:#7DD3FC"><svg class="ic"><use href="#i-cloud"/></svg><b>12%</b><span>云量</span></div>
+              <div class="metric" style="--tint:#7DD3FC"><svg class="ic"><use href="#i-drop"/></svg><b>38%</b><span>湿度</span></div>
+              <div class="metric" style="--tint:#C4B5FD"><svg class="ic"><use href="#i-therm"/></svg><b>3°C</b><span>气温</span></div>
+              <div class="metric" style="--tint:#7DD3FC"><svg class="ic"><use href="#i-wind"/></svg><b>6 km/h</b><span>西北风</span></div>
+              <div class="metric" style="--tint:#34D399"><svg class="ic"><use href="#i-eye"/></svg><b>1.2″</b><span>视宁度</span></div>
+              <div class="metric" style="--tint:#34D399"><svg class="ic"><use href="#i-sparkle"/></svg><b>优</b><span>透明度</span></div>
+            </div>
+            <div class="suggest">
+              <svg class="ic-s"><use href="#i-sparkle"/></svg>
+              <span>建议 22:30 后前往南向开阔地：先看火星，04:30 前后转战木星，凌晨银河将横跨东方天空。</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行星动态时间线 -->
+  <section class="sec" id="planets">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><svg class="ic-s"><use href="#i-planet"/></svg>行星动态</span>
+        <h2>五颗行星的今夜时刻表</h2>
+        <p>以北京 · 海淀为观测点，亮度为视星等，时刻均为本地时间；渐亮的光轨按升落顺序排开。</p>
+      </div>
+      <div class="planet-row">
+        <div class="rail" aria-hidden="true"></div>
+        <article class="planet-card" style="--ac:#C4B5FD;--ac-glow:rgba(196,181,253,.3)">
+          <div class="p-time">05:18<span>升起</span></div>
+          <div class="p-name"><svg class="ic-l"><use href="#i-planet"/></svg><h4>金星</h4></div>
+          <dl class="p-data">
+            <div><dt>亮度</dt><dd>-3.9 等</dd></div>
+            <div><dt>方位</dt><dd>东南低空</dd></div>
+            <div><dt>状态</dt><dd>晨星</dd></div>
+          </dl>
+          <span class="p-tag"><i></i>晨星 · 黎明前</span>
+        </article>
+        <article class="planet-card" style="--ac:#7DD3FC;--ac-glow:rgba(125,211,252,.3)">
+          <div class="p-time">19:10<span>落下</span></div>
+          <div class="p-name"><svg class="ic-l"><use href="#i-planet"/></svg><h4>水星</h4></div>
+          <dl class="p-data">
+            <div><dt>亮度</dt><dd>-0.3 等</dd></div>
+            <div><dt>方位</dt><dd>西南低空</dd></div>
+            <div><dt>大距</dt><dd>11·20 东大距</dd></div>
+          </dl>
+          <span class="p-tag"><i></i>大距在即</span>
+        </article>
+        <article class="planet-card" style="--ac:#34D399;--ac-glow:rgba(52,211,153,.3)">
+          <div class="p-time">21:47<span>升起</span></div>
+          <div class="p-name"><svg class="ic-l"><use href="#i-planet"/></svg><h4>木星</h4></div>
+          <dl class="p-data">
+            <div><dt>亮度</dt><dd>-2.7 等</dd></div>
+            <div><dt>星座</dt><dd>双子座</dd></div>
+            <div><dt>中天</dt><dd>04:30 · 高 68°</dd></div>
+          </dl>
+          <span class="p-tag"><i></i>今夜最佳</span>
+        </article>
+        <article class="planet-card" style="--ac:#34D399;--ac-glow:rgba(52,211,153,.3)">
+          <div class="p-time">22:10<span>升起</span></div>
+          <div class="p-name"><svg class="ic-l"><use href="#i-planet"/></svg><h4>火星</h4></div>
+          <dl class="p-data">
+            <div><dt>亮度</dt><dd>-0.9 等</dd></div>
+            <div><dt>星座</dt><dd>巨蟹座</dd></div>
+            <div><dt>中天</dt><dd>03:12 · 高 52°</dd></div>
+          </dl>
+          <span class="p-tag"><i></i>今夜可见</span>
+        </article>
+        <article class="planet-card" style="--ac:#7DD3FC;--ac-glow:rgba(125,211,252,.3)">
+          <div class="p-time">23:40<span>落下</span></div>
+          <div class="p-name"><svg class="ic-l"><use href="#i-planet"/></svg><h4>土星</h4></div>
+          <dl class="p-data">
+            <div><dt>亮度</dt><dd>0.8 等</dd></div>
+            <div><dt>星座</dt><dd>宝瓶座</dd></div>
+            <div><dt>中天</dt><dd>14:05 · 高 44°</dd></div>
+          </dl>
+          <span class="p-tag"><i></i>今夜可见</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 天象日历 -->
+  <section class="sec" id="calendar">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><svg class="ic-s"><use href="#i-cal"/></svg>天象日历</span>
+        <h2>十一月，流星与伴月之月</h2>
+        <p>流星雨、伴月与大距都换算成了本地时刻——把值得熬夜的夜晚提前圈出来。</p>
+      </div>
+      <div class="cal">
+        <article class="panel cal-main">
+          <div class="cal-head">
+            <h3 id="calTitle">2026年11月</h3>
+            <button class="icon-btn" id="calPrev" type="button" aria-label="上个月"><svg class="ic-s" style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+            <button class="icon-btn" id="calNext" type="button" aria-label="下个月"><svg class="ic-s"><use href="#i-chev"/></svg></button>
+          </div>
+          <div class="cal-week" aria-hidden="true">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </article>
+        <div class="cal-side">
+          <article class="panel hl-list">
+            <h3><svg class="ic-s"><use href="#i-meteor"/></svg>本月亮点</h3>
+            <ul id="hlList"></ul>
+          </article>
+          <article class="cal-detail">
+            <h3><svg class="ic-s"><use href="#i-star"/></svg>日历速览</h3>
+            <div class="d-meta" id="dMeta">2026年11月 · 已选 6 日 · 今天</div>
+            <p id="dText">今晚 22:10 火星升起，残月 05:26 才升，前后都是纯粹的行星时间。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 观星地点指南 -->
+  <section class="sec" id="spots">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><svg class="ic-s"><use href="#i-pin"/></svg>观星地点指南</span>
+        <h2>从城郊到远征的四级暗夜</h2>
+        <p>按波特尔光污染等级与今夜云量，为你挑选本周适合出发的观星点；极限星等越高，银河越清晰。</p>
+      </div>
+      <div class="spot-grid">
+        <article class="spot s7" style="--ac:#34D399;--ac-glow:rgba(52,211,153,.2)">
+          <div class="spot-hd" aria-hidden="true">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice">
+              <path d="M0 88 C70 74 140 94 210 80 C280 66 340 86 400 74 L400 120 L0 120 Z" fill="#0A0F26"/>
+              <path d="M0 100 C90 90 170 106 250 94 C310 86 360 98 400 92 L400 120 L0 120 Z" fill="#0D1430" opacity=".85"/>
+              <path d="M14 44 Q200 -18 386 40" stroke="url(#gSilk)" stroke-width="2" fill="none" opacity=".5"/>
+              <circle cx="52" cy="30" r="1.4" fill="#FFFFFF" opacity=".9"/>
+              <circle cx="121" cy="52" r="1" fill="#FFFFFF" opacity=".55"/>
+              <circle cx="183" cy="24" r="1.2" fill="#FFFFFF" opacity=".75"/>
+              <circle cx="252" cy="46" r="1" fill="#FFFFFF" opacity=".5"/>
+              <circle cx="318" cy="20" r="1.5" fill="#FFFFFF" opacity=".85"/>
+              <circle cx="364" cy="58" r="1" fill="#FFFFFF" opacity=".45"/>
+            </svg>
+            <span class="spot-badge"><svg class="ic-s"><use href="#i-lamp"/></svg>波特尔 1 级</span>
+          </div>
+          <div class="spot-bd">
+            <h3>青海 · 冷湖天文观测基地<small>远征级 · 深空圣地</small></h3>
+            <p class="s-quote">全国公认最暗的夜空之一，银河与黄道光肉眼可辨，赛什腾山上的望远镜群与你共享同一片黑。</p>
+            <div class="s-meta">
+              <div><svg class="ic-s"><use href="#i-mtn"/></svg><b>4200m</b><span>海拔</span></div>
+              <div><svg class="ic-s"><use href="#i-car"/></svg><b>950 km</b><span>西宁自驾</span></div>
+              <div><svg class="ic-s"><use href="#i-eye"/></svg><b>6.9 等</b><span>极限星等</span></div>
+              <div><svg class="ic-s"><use href="#i-cloud"/></svg><b>8%</b><span>今夜云量</span></div>
+            </div>
+            <div class="spot-ft">
+              <span class="tag">海拔高 · 备好防寒</span><span class="tag">全年可晴 300 天</span>
+              <a class="go" href="#spots"><svg class="ic-s"><use href="#i-nav"/></svg>路线导航</a>
+            </div>
+          </div>
+        </article>
+        <article class="spot s5" style="--ac:#7DD3FC;--ac-glow:rgba(125,211,252,.2)">
+          <div class="spot-hd" aria-hidden="true">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice">
+              <path d="M0 78 C80 62 150 88 230 72 C300 60 350 78 400 66 L400 120 L0 120 Z" fill="#0A0F26"/>
+              <path d="M0 96 C110 86 190 102 270 90 C330 82 370 94 400 88 L400 120 L0 120 Z" fill="#0D1430" opacity=".85"/>
+              <path d="M10 38 Q200 -10 390 34" stroke="url(#gSilk)" stroke-width="2" fill="none" opacity=".4"/>
+              <circle cx="86" cy="26" r="1.3" fill="#FFFFFF" opacity=".8"/>
+              <circle cx="168" cy="46" r="1" fill="#FFFFFF" opacity=".5"/>
+              <circle cx="246" cy="18" r="1.4" fill="#FFFFFF" opacity=".9"/>
+              <circle cx="330" cy="42" r="1" fill="#FFFFFF" opacity=".55"/>
+            </svg>
+            <span class="spot-badge"><svg class="ic-s"><use href="#i-lamp"/></svg>波特尔 2 级</span>
+          </div>
+          <div class="spot-bd">
+            <h3>内蒙古 · 明安图观测站<small>草原暗夜 · 射电阵列旁</small></h3>
+            <p class="s-quote">草原腹地的射电天线阵列旁，地平线开阔无遮挡，夏季银河拱桥与冬季触角星云都一览无余。</p>
+            <div class="s-meta">
+              <div><svg class="ic-s"><use href="#i-mtn"/></svg><b>1300m</b><span>海拔</span></div>
+              <div><svg class="ic-s"><use href="#i-car"/></svg><b>460 km</b><span>距京车程</span></div>
+              <div><svg class="ic-s"><use href="#i-eye"/></svg><b>6.4 等</b><span>极限星等</span></div>
+              <div><svg class="ic-s"><use href="#i-cloud"/></svg><b>15%</b><span>今夜云量</span></div>
+            </div>
+            <div class="spot-ft">
+              <span class="tag">地平线开阔</span>
+              <a class="go" href="#spots"><svg class="ic-s"><use href="#i-nav"/></svg>路线导航</a>
+            </div>
+          </div>
+        </article>
+        <article class="spot s5" style="--ac:#7DD3FC;--ac-glow:rgba(125,211,252,.2)">
+          <div class="spot-hd" aria-hidden="true">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice">
+              <path d="M0 70 C90 52 160 84 240 66 C310 52 360 72 400 60 L400 120 L0 120 Z" fill="#0A0F26"/>
+              <path d="M0 92 C120 80 200 100 280 86 C340 76 375 90 400 84 L400 120 L0 120 Z" fill="#0D1430" opacity=".85"/>
+              <path d="M20 32 Q200 -6 380 28" stroke="url(#gSilk)" stroke-width="2" fill="none" opacity=".35"/>
+              <circle cx="64" cy="22" r="1.2" fill="#FFFFFF" opacity=".7"/>
+              <circle cx="152" cy="40" r="1" fill="#FFFFFF" opacity=".5"/>
+              <circle cx="286" cy="16" r="1.3" fill="#FFFFFF" opacity=".8"/>
+              <circle cx="352" cy="38" r="1" fill="#FFFFFF" opacity=".45"/>
+            </svg>
+            <span class="spot-badge"><svg class="ic-s"><use href="#i-lamp"/></svg>波特尔 3 级</span>
+          </div>
+          <div class="spot-bd">
+            <h3>河北 · 海坨山<small>周末出片 · 两天往返</small></h3>
+            <p class="s-quote">北京西北的天然屏障，山顶风场稳定，天顶方向已能辨认银河；适合周五晚出发、周六清晨看晨星。</p>
+            <div class="s-meta">
+              <div><svg class="ic-s"><use href="#i-mtn"/></svg><b>2100m</b><span>海拔</span></div>
+              <div><svg class="ic-s"><use href="#i-car"/></svg><b>130 km</b><span>距京车程</span></div>
+              <div><svg class="ic-s"><use href="#i-eye"/></svg><b>5.8 等</b><span>极限星等</span></div>
+              <div><svg class="ic-s"><use href="#i-cloud"/></svg><b>20%</b><span>今夜云量</span></div>
+            </div>
+            <div class="spot-ft">
+              <span class="tag">山顶风大 · 带防风绳</span>
+              <a class="go" href="#spots"><svg class="ic-s"><use href="#i-nav"/></svg>路线导航</a>
+            </div>
+          </div>
+        </article>
+        <article class="spot s7" style="--ac:#C4B5FD;--ac-glow:rgba(196,181,253,.2)">
+          <div class="spot-hd" aria-hidden="true">
+            <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice">
+              <path d="M0 66 C80 56 150 78 230 62 C300 50 350 68 400 58 L400 120 L0 120 Z" fill="#0A0F26"/>
+              <path d="M0 88 C100 78 180 94 260 82 C320 74 365 86 400 80 L400 120 L0 120 Z" fill="#0D1430" opacity=".85"/>
+              <path d="M16 28 Q200 -2 384 24" stroke="url(#gSilk)" stroke-width="2" fill="none" opacity=".3"/>
+              <circle cx="78" cy="20" r="1.1" fill="#FFFFFF" opacity=".6"/>
+              <circle cx="176" cy="38" r="1" fill="#FFFFFF" opacity=".45"/>
+              <circle cx="304" cy="14" r="1.2" fill="#FFFFFF" opacity=".7"/>
+            </svg>
+            <span class="spot-badge"><svg class="ic-s"><use href="#i-lamp"/></svg>波特尔 4 级</span>
+          </div>
+          <div class="spot-bd">
+            <h3>北京 · 百花山<small>城郊练习场 · 新手友好</small></h3>
+            <p class="s-quote">离家最近的观星第一课：亮星、行星与月面足够精彩，用来练习赤道仪对极轴再合适不过。</p>
+            <div class="s-meta">
+              <div><svg class="ic-s"><use href="#i-mtn"/></svg><b>1991m</b><span>海拔</span></div>
+              <div><svg class="ic-s"><use href="#i-car"/></svg><b>100 km</b><span>距京车程</span></div>
+              <div><svg class="ic-s"><use href="#i-eye"/></svg><b>5.2 等</b><span>极限星等</span></div>
+              <div><svg class="ic-s"><use href="#i-cloud"/></svg><b>24%</b><span>今夜云量</span></div>
+            </div>
+            <div class="spot-ft">
+              <span class="tag">盘山公路 · 慢行</span><span class="tag">有停车位</span>
+              <a class="go" href="#spots"><svg class="ic-s"><use href="#i-nav"/></svg>路线导航</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅 -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="band">
+        <h2>把天象写进你的日程</h2>
+        <p>每周五 18:00，一封《未来七天观星预报》：云量窗口、月相、行星时刻，全部替你算好。</p>
+        <form class="sub-form" id="subForm">
+          <input type="email" id="subMail" placeholder="you@example.com" aria-label="邮箱地址" required>
+          <button class="btn btn-primary" type="submit" id="subBtn"><svg class="ic-s"><use href="#i-cal"/></svg>订阅周报</button>
+        </form>
+        <p class="sub-note">仅作风格演示 · 提交不会真的发送任何邮件</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a class="brand" href="#top">
+          <span class="brand-badge"><svg class="ic"><use href="#i-telescope"/></svg></span>
+          <span class="brand-txt"><strong>衔星台</strong><em>夜航天象台</em></span>
+        </a>
+        <p>今夜星象预报 · 天象日历 · 观星地点指南 · 行星动态时间线。愿每一次抬头，都恰好云开。</p>
+      </div>
+      <div class="ft-col">
+        <h4>本夜观测</h4>
+        <a href="#tonight">今夜星象预报</a>
+        <a href="#planets">行星动态</a>
+        <a href="#tonight">观测指数</a>
+      </div>
+      <div class="ft-col">
+        <h4>天象日历</h4>
+        <a href="#calendar">十一月天象</a>
+        <a href="#calendar">流星雨时刻</a>
+        <a href="#calendar">大距与冲日</a>
+      </div>
+      <div class="ft-col">
+        <h4>观星指南</h4>
+        <a href="#spots">观星地点</a>
+        <a href="#spots">暗夜分级</a>
+        <a href="#spots">装备建议</a>
+      </div>
+    </div>
+    <div class="ft-btm">
+      <span>© 2026 衔星台 · 夜航天象台（虚构演示品牌）</span>
+      <span class="sep"></span>
+      <span>数据为演示样例 · 图标源自 MingCute / Phosphor 开源图标库</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s){return document.querySelector(s)};
+  /* 星尘粒子 */
+  var starBox=$("#stars");
+  for(var i=0;i<72;i++){
+    var st=document.createElement("i");
+    st.className="st";
+    var sz=Math.random()<.25?2:1;
+    st.style.cssText="left:"+(Math.random()*100).toFixed(2)+"%;top:"+(Math.random()*92).toFixed(2)+
+      "%;width:"+sz+"px;height:"+sz+"px;opacity:.5;animation-duration:"+(4+Math.random()*5).toFixed(1)+
+      "s;animation-delay:-"+(Math.random()*7).toFixed(1)+"s";
+    starBox.appendChild(st);
+  }
+  /* 导航高亮 */
+  var links=document.querySelectorAll("#mainNav a");
+  var map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){a.classList.remove("on")});
+        var a=map[e.target.id];if(a)a.classList.add("on");
+      }
+    });
+  },{rootMargin:"-38% 0px -52% 0px"});
+  ["tonight","planets","calendar","spots"].forEach(function(id){spy.observe(document.getElementById(id))});
+  /* 搜索展开 */
+  var box=$("#searchBox"),sBtn=$("#searchBtn"),sIn=$("#searchInput");
+  sBtn.addEventListener("click",function(){
+    box.classList.toggle("open");
+    if(box.classList.contains("open"))sIn.focus();
+  });
+  document.addEventListener("click",function(e){
+    if(!box.contains(e.target))box.classList.remove("open");
+  });
+  /* 设置弹层：减弱动效（静态回退） */
+  var setBtn=$("#setBtn"),pop=$("#setPop"),chk=$("#motionChk");
+  setBtn.addEventListener("click",function(e){
+    e.stopPropagation();
+    var h=pop.hidden;pop.hidden=!h;setBtn.setAttribute("aria-expanded",String(!pop.hidden));
+  });
+  document.addEventListener("click",function(e){
+    if(!pop.hidden&&!pop.contains(e.target)&&e.target!==setBtn){pop.hidden=true;setBtn.setAttribute("aria-expanded","false")}
+  });
+  chk.addEventListener("change",function(){document.body.classList.toggle("reduced",chk.checked)});
+  /* 天象日历 */
+  var TYPE={
+    meteor:{dot:"#C4B5FD",bg:"rgba(196,181,253,.10)",bgH:"rgba(196,181,253,.18)",name:"流星雨"},
+    conj:{dot:"#34D399",bg:"rgba(52,211,153,.10)",bgH:"rgba(52,211,153,.18)",name:"伴月合月"},
+    peak:{dot:"#7DD3FC",bg:"rgba(125,211,252,.10)",bgH:"rgba(125,211,252,.18)",name:"大距冲日"},
+    full:{dot:"#A5F3FC",bg:"rgba(165,243,252,.08)",bgH:"rgba(165,243,252,.16)",name:"月相"}
+  };
+  var WEEK=["周日","周一","周二","周三","周四","周五","周六"];
+  var MONTHS=[
+    {label:"2026年10月",first:3,days:31,events:[
+      {d:15,name:"天王星冲日",type:"peak",tip:"天王星整夜可见，亮度 5.6 等，双筒镜里是一枚青色小圆面。",count:-22},
+      {d:21,name:"猎户座流星雨极大",type:"meteor",tip:"ZHR≈20，后半夜辐射点升高，恰逢无月夜，适合守候火流星。",count:-16},
+      {d:22,name:"火星伴月",type:"conj",tip:"凌晨残月与火星同升东南方，最近间距约 3°。",count:-15},
+      {d:26,name:"满月",type:"full",tip:"23:41 月上中天，高度 61°；此后一周银河观测窗口收窄。",count:-11}
+    ]},
+    {label:"2026年11月",first:6,days:30,events:[
+      {d:6,name:"火星伴月 · 后半夜",type:"conj",tip:"今晚 22:10 火星升起，残月 05:26 才升，前后都是纯粹的行星时间。",count:0},
+      {d:9,name:"金星伴月 · 晨空",type:"conj",tip:"日出前 05:30 前后，残月与 -3.9 等金星在东南低空相会，间距约 4°。",count:3},
+      {d:13,name:"木星伴月",type:"conj",tip:"13 日深夜月亮贴近木星，间距约 2.5°，双筒同框的好机会。",count:7},
+      {d:17,name:"狮子座流星雨极大",type:"meteor",tip:"ZHR≈15，辐射点 22 时后升高，下弦前的月相让后半夜条件很好。",count:11},
+      {d:20,name:"水星东大距",type:"peak",tip:"角距 22°，日落后约 40 分钟内在西南低空寻找 -0.3 等的小亮点。",count:14},
+      {d:24,name:"满月",type:"full",tip:"00:56 月上中天，高度 64°；本周银河与深空窗口明显收窄。",count:18},
+      {d:28,name:"土星合月",type:"conj",tip:"傍晚月亮与土星同现南方天空，间距约 4°。",count:22}
+    ]},
+    {label:"2026年12月",first:1,days:31,events:[
+      {d:7,name:"火星合月",type:"conj",tip:"凌晨月亮从火星近旁掠过，最近间距约 1.5°，肉眼可见双星伴月。",count:31},
+      {d:14,name:"双子座流星雨极大",type:"meteor",tip:"年度三大流星雨之一，ZHR≈120，月相近残月，几乎整夜可观测。",count:38},
+      {d:22,name:"冬至 · 全年最长夜",type:"peak",tip:"黑夜长达 14 小时 47 分，是年度深空马拉松的最佳窗口。",count:46},
+      {d:24,name:"满月",type:"full",tip:"03:28 月上中天，高度 68°，是全年升得最高的满月。",count:48}
+    ]}
+  ];
+  var grid=$("#calGrid"),title=$("#calTitle"),hl=$("#hlList");
+  var dMeta=$("#dMeta"),dText=$("#dText");
+  var prev=$("#calPrev"),next=$("#calNext");
+  var mi=1,sel=null;
+  function countText(c){
+    if(c<0)return "已过";
+    if(c===0)return "就在今晚";
+    return "还有 "+c+" 天";
+  }
+  function render(){
+    var m=MONTHS[mi];
+    title.textContent=m.label;
+    prev.disabled=mi===0;next.disabled=mi===MONTHS.length-1;
+    grid.innerHTML="";hl.innerHTML="";
+    for(var e=0;e<m.first;e++){
+      var em=document.createElement("div");em.className="day empty";grid.appendChild(em);
+    }
+    m.events.forEach(function(ev){ev.el=null});
+    var byDay={};m.events.forEach(function(ev){byDay[ev.d]=ev});
+    for(var d=1;d<=m.days;d++){
+      var cell=document.createElement("button");
+      cell.type="button";cell.className="day";
+      cell.setAttribute("aria-label",m.label+" "+d+" 日");
+      var num=document.createElement("b");num.textContent=d;cell.appendChild(num);
+      var ev=byDay[d];
+      if(mi===1&&d===6)cell.classList.add("today");
+      if(ev){
+        var t=TYPE[ev.type];
+        cell.classList.add("evt");
+        cell.style.setProperty("--ebg",t.bg);
+        cell.style.setProperty("--ebg-h",t.bgH);
+        var dots=document.createElement("span");dots.className="dots";
+        var dot=document.createElement("i");dot.style.setProperty("--dc",t.dot);dots.appendChild(dot);
+        cell.appendChild(dots);
+        var nm=document.createElement("em");nm.textContent=ev.name;cell.appendChild(nm);
+        ev.el=cell;
+        cell.addEventListener("click",function(evx){
+          return function(){
+            select(this,{d:evx.d,ev:evx});
+            dMeta.textContent=MONTHS[mi].label+" · 已选 "+evx.d+" 日 · "+WEEK[new Date(2026,mi+9,evx.d).getDay()];
+            dText.textContent=evx.tip;
+          };
+        }(ev));
+      }else{
+        cell.addEventListener("click",function(dd){
+          return function(){
+            select(this,{d:dd});
+            dMeta.textContent=MONTHS[mi].label+" · 已选 "+dd+" 日 · "+WEEK[new Date(2026,mi+9,dd).getDay()];
+            dText.textContent="该日无标记天象，适合常规巡天与亮星定位练习。";
+          };
+        }(d));
+      }
+      grid.appendChild(cell);
+    }
+    /* 本月亮点 */
+    m.events.forEach(function(ev){
+      var t=TYPE[ev.type];
+      var li=document.createElement("li");
+      li.innerHTML='<span class="hl-date">'+String(mi+1).padStart(2,"0")+'·'+String(ev.d).padStart(2,"0")+" "+WEEK[new Date(2026,mi+9,ev.d).getDay()]+"</span>";
+      li.querySelector(".hl-date").style.setProperty("--dc",t.dot);
+      var body=document.createElement("div");body.className="hl-body";
+      body.innerHTML="<h4>"+ev.name+"</h4><span>"+t.name+"</span>";
+      var ct=document.createElement("span");ct.className="hl-count";ct.textContent=countText(ev.count);
+      li.appendChild(body);li.appendChild(ct);
+      li.style.cursor="pointer";
+      li.addEventListener("click",function(){
+        if(ev.el){ev.el.click()}
+      });
+      hl.appendChild(li);
+    });
+    if(sel){sel=null}
+  }
+  function select(cell){
+    var old=grid.querySelector(".day.sel");
+    if(old)old.classList.remove("sel");
+    cell.classList.add("sel");sel=cell;
+  }
+  prev.addEventListener("click",function(){if(mi>0){mi--;render()}});
+  next.addEventListener("click",function(){if(mi<MONTHS.length-1){mi++;render()}});
+  render();
+  /* 默认选中今天 */
+  var todayCell=grid.querySelector(".day.today");
+  if(todayCell){todayCell.click()}
+  /* 订阅表单（演示） */
+  var form=$("#subForm"),mail=$("#subMail"),btn=$("#subBtn");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!mail.value||mail.value.indexOf("@")<1)return;
+    btn.textContent="已订阅，周五见";
+    btn.style.background="rgba(16,185,129,.2)";
+    btn.style.boxShadow="0 0 28px rgba(16,185,129,.3)";
+    btn.disabled=true;mail.disabled=true;
+  });
+})();
+</script>
+</body>
+</html>

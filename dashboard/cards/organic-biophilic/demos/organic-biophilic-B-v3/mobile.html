@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>栖雾茶园 · 高山云雾茶与山居生活</title>
+<style>
+  :root{
+    --bg:#F0F5EA;
+    --green:#3E7C4F;
+    --leaf:#8FBC5A;
+    --sun:#F4B860;
+    --ink:#2C4634;
+    --ink-soft:rgba(44,70,52,.72);
+    --paper:#FBFDF8;
+    --shadow-soft:0 20px 40px rgba(62,124,79,.14);
+    --radius-blob:62% 38% 55% 45% / 48% 60% 40% 52%;
+    --radius-blob2:45% 55% 40% 60% / 55% 42% 58% 45%;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+    line-height:1.8;overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:Georgia,'Songti SC','STSong','SimSun',serif;font-weight:600;line-height:1.25;}
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{width:100%;max-width:640px;margin:0 auto;padding:0 20px;}
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.28) 0 1px,transparent 1px 4px),
+      repeating-linear-gradient(90deg,rgba(62,124,79,.03) 0 1px,transparent 1px 5px);
+    opacity:.5;
+  }
+  main{position:relative;z-index:1;}
+
+  /* 导航 */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(240,245,234,.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(62,124,79,.12);
+  }
+  .nav-inner{max-width:640px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px;}
+  .brand{display:flex;align-items:center;gap:8px;font-family:Georgia,'Songti SC',serif;font-size:18px;color:var(--green);}
+  .brand svg{width:24px;height:24px;color:var(--leaf);}
+  .brand .dot{width:7px;height:7px;background:var(--sun);border-radius:60% 40% 55% 45%/50% 60% 40% 50%;}
+  .nav-cta{
+    margin-left:auto;background:var(--green);color:#FBFDF8;font-size:13px;
+    padding:8px 20px;border-radius:20px 24px 20px 24px/24px 18px 22px 20px;
+    transition:background .3s ease,transform .3s ease;
+  }
+  .nav-cta:hover,.nav-cta:active{background:#356C45;transform:translateY(-1px);}
+
+  /* 首屏 */
+  .hero{padding:36px 0 72px;position:relative;}
+  .hero-media{position:relative;margin-bottom:36px;}
+  .hero-photo{
+    width:100%;aspect-ratio:4/3.4;object-fit:cover;
+    border-radius:var(--radius-blob);box-shadow:var(--shadow-soft);
+  }
+  .blob-leaf{
+    position:absolute;width:84px;height:84px;background:rgba(143,188,90,.35);
+    border-radius:var(--radius-blob2);right:-14px;top:-18px;
+    animation:blobMorph 14s ease-in-out infinite alternate;
+  }
+  .blob-sun{
+    position:absolute;width:40px;height:40px;background:var(--sun);opacity:.85;
+    border-radius:50% 50% 46% 54%/54% 48% 52% 46%;left:-8px;bottom:36px;
+    animation:blobMorph 10s ease-in-out infinite alternate-reverse;
+  }
+  .hero-drop{position:absolute;left:-4px;top:28px;color:var(--leaf);}
+  .hero-drop svg{width:32px;height:32px;animation:sway 7s ease-in-out infinite alternate;}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(143,188,90,.2);color:var(--green);
+    font-size:12px;padding:5px 14px;
+    border-radius:16px 20px 16px 20px/20px 14px 18px 16px;margin-bottom:16px;
+  }
+  .hero-tag svg{width:13px;height:13px;flex:none;}
+  .hero h1{font-size:32px;letter-spacing:1px;color:var(--green);margin-bottom:14px;}
+  .hero h1 em{font-style:normal;color:#6BA35D;}
+  .hero p{font-size:15px;color:var(--ink-soft);margin-bottom:24px;}
+  .btn-primary{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--green);color:#FBFDF8;font-size:15px;
+    padding:14px 30px;border:none;cursor:pointer;font-family:inherit;
+    border-radius:26px 30px 26px 32px/30px 24px 32px 26px;
+    box-shadow:0 14px 28px rgba(62,124,79,.24);
+    transition:background .3s ease,transform .3s ease,box-shadow .3s ease;
+  }
+  .btn-primary svg{width:16px;height:16px;transition:transform .3s ease;}
+  .btn-primary:hover,.btn-primary:active{background:#356C45;transform:translateY(-1px);}
+  .btn-primary:hover svg{transform:translateX(3px);}
+  .btn-ghost{display:inline-flex;align-items:center;font-size:14px;color:var(--green);padding:14px 6px;transition:color .3s ease;}
+  .btn-ghost:hover{color:#6BA35D;}
+  .hero-stats{display:flex;gap:24px;margin-top:28px;}
+  .hero-stats .num{font-family:Georgia,serif;font-size:22px;color:var(--green);}
+  .hero-stats .num small{font-size:12px;color:var(--leaf);margin-left:2px;}
+  .hero-stats .lbl{font-size:12px;color:var(--ink-soft);}
+
+  .curve{display:block;width:100%;height:64px;}
+  .curve path{fill:var(--paper);}
+
+  /* 分区通用 */
+  .sec-head{margin-bottom:36px;}
+  .sec-kicker{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--leaf);letter-spacing:3px;margin-bottom:10px;}
+  .sec-kicker svg{width:13px;height:13px;}
+  .sec-head h2{font-size:26px;color:var(--green);margin-bottom:10px;}
+  .sec-head p{font-size:14px;color:var(--ink-soft);}
+
+  /* 品牌故事 */
+  .story{background:var(--paper);padding:64px 0 72px;border-radius:64px 24px 0 0/44px 36px 0 0;margin-top:-40px;}
+  .story-media{position:relative;margin-bottom:32px;}
+  .story-media img{width:100%;aspect-ratio:4/3.2;object-fit:cover;border-radius:var(--radius-blob2);box-shadow:var(--shadow-soft);}
+  .story-badge{
+    position:absolute;right:-10px;bottom:-18px;
+    background:var(--sun);color:#6B4A16;
+    padding:14px 18px;border-radius:50% 50% 46% 54%/54% 48% 52% 46%;
+    font-size:11px;text-align:center;line-height:1.5;
+    box-shadow:0 10px 20px rgba(244,184,96,.4);
+    animation:blobMorph 12s ease-in-out infinite alternate;
+  }
+  .story-badge strong{display:block;font-family:Georgia,serif;font-size:20px;}
+  .story-text p{font-size:14.5px;color:var(--ink-soft);margin-bottom:16px;}
+  .story-veins{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+  .vein{
+    display:flex;align-items:baseline;gap:12px;
+    background:rgba(240,245,234,.8);border:1px solid rgba(62,124,79,.14);
+    padding:14px 18px;border-radius:22px 26px 24px 20px/24px 20px 26px 22px;
+    transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .vein:hover{transform:translateX(4px);box-shadow:0 10px 20px rgba(62,124,79,.12);}
+  .vein .v-num{font-family:Georgia,serif;font-size:20px;color:var(--green);}
+  .vein .v-num small{font-size:12px;color:var(--leaf);margin-left:2px;}
+  .vein .v-lbl{font-size:13px;color:var(--ink-soft);}
+
+  /* 风土 */
+  .terroir{padding:72px 0 56px;}
+  .terroir-card{
+    background:var(--paper);border-radius:30px 36px 32px 26px/32px 26px 38px 30px;
+    overflow:hidden;box-shadow:0 10px 24px rgba(62,124,79,.1);
+    transition:transform .3s ease,box-shadow .3s ease;margin-bottom:20px;
+  }
+  .terroir-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-soft);}
+  .terroir-card img{width:100%;height:180px;object-fit:cover;transition:transform .3s ease;}
+  .terroir-card:hover img{transform:scale(1.04);}
+  .tc-body{padding:20px 22px 24px;}
+  .tc-body h3{font-size:18px;color:var(--green);margin-bottom:8px;display:flex;align-items:center;gap:9px;}
+  .tc-body h3 svg{width:16px;height:16px;color:var(--leaf);flex:none;}
+  .tc-body p{font-size:13.5px;color:var(--ink-soft);}
+  .tc-meta{margin-top:12px;font-size:12px;color:var(--leaf);letter-spacing:1px;}
+
+  /* 工艺 */
+  .craft{background:var(--green);padding:64px 0 76px;color:#FBFDF8;border-radius:100px 0 80px 24px/60px 0 56px 32px;position:relative;overflow:hidden;}
+  .craft .blob-bg{position:absolute;width:280px;height:280px;background:rgba(143,188,90,.22);border-radius:var(--radius-blob);top:-100px;right:-90px;animation:blobMorph 18s ease-in-out infinite alternate;}
+  .craft .blob-bg2{position:absolute;width:180px;height:180px;background:rgba(244,184,96,.16);border-radius:var(--radius-blob2);bottom:-60px;left:-50px;animation:blobMorph 14s ease-in-out infinite alternate-reverse;}
+  .craft .sec-kicker{color:rgba(251,253,248,.7);}
+  .craft .sec-head h2{color:#FBFDF8;}
+  .craft .sec-head p{color:rgba(251,253,248,.75);}
+  .craft-steps{position:relative;display:flex;flex-direction:column;gap:16px;}
+  .craft-step{
+    position:relative;background:rgba(251,253,248,.1);
+    border:1px solid rgba(251,253,248,.18);
+    padding:24px 22px;border-radius:28px 34px 30px 24px/30px 24px 36px 28px;
+    transition:background .3s ease,transform .3s ease;
+  }
+  .craft-step:hover{background:rgba(251,253,248,.16);transform:translateY(-3px);}
+  .cs-icon{
+    width:46px;height:46px;background:var(--sun);color:#6B4A16;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50% 50% 44% 56%/54% 46% 54% 46%;margin-bottom:14px;float:left;margin-right:16px;
+  }
+  .cs-icon svg{width:22px;height:22px;}
+  .cs-no{position:absolute;top:16px;right:20px;font-family:Georgia,serif;font-size:14px;color:rgba(251,253,248,.45);}
+  .craft-step h3{font-size:17px;margin-bottom:6px;color:#FBFDF8;}
+  .craft-step p{font-size:13px;color:rgba(251,253,248,.78);clear:both;padding-top:8px;}
+  .craft-step .cs-meta{display:block;margin-top:10px;font-size:11px;color:var(--sun);letter-spacing:1.5px;}
+
+  /* 茶品 */
+  .teas{padding:72px 0 56px;}
+  .tea-card{
+    background:var(--paper);border-radius:32px 26px 36px 28px/28px 36px 26px 32px;
+    overflow:hidden;box-shadow:0 10px 24px rgba(62,124,79,.1);
+    transition:transform .3s ease,box-shadow .3s ease;margin-bottom:20px;
+  }
+  .tea-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-soft);}
+  .tea-media{position:relative;}
+  .tea-media img{width:100%;height:190px;object-fit:cover;transition:transform .3s ease;}
+  .tea-card:hover .tea-media img{transform:scale(1.05);}
+  .tea-badge{
+    position:absolute;top:14px;left:14px;background:rgba(143,188,90,.92);color:#2C4634;
+    font-size:11px;padding:4px 12px;border-radius:14px 18px 14px 18px/18px 12px 16px 14px;
+  }
+  .tea-badge.gold{background:rgba(244,184,96,.92);color:#6B4A16;}
+  .tea-body{padding:22px 22px 26px;}
+  .tea-body h3{font-size:19px;color:var(--green);margin-bottom:4px;}
+  .tea-sub{font-size:12px;color:var(--leaf);letter-spacing:.5px;margin-bottom:10px;}
+  .tea-body p{font-size:13.5px;color:var(--ink-soft);}
+  .tea-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:12px;}
+  .tea-price{font-family:Georgia,serif;font-size:19px;color:var(--green);}
+  .tea-price small{font-size:12px;color:var(--ink-soft);font-family:'Segoe UI','PingFang SC',sans-serif;}
+  .tea-buy{
+    display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--green);
+    background:rgba(143,188,90,.2);padding:9px 18px;border:none;cursor:pointer;font-family:inherit;
+    border-radius:20px 24px 20px 24px/24px 18px 22px 20px;
+    transition:background .3s ease,color .3s ease;
+  }
+  .tea-buy svg{width:14px;height:14px;}
+  .tea-buy:hover,.tea-buy:active{background:var(--green);color:#FBFDF8;}
+
+  /* 山居预订 */
+  .stay{padding:16px 0 72px;}
+  .stay-card{
+    background:var(--paper);border-radius:64px 28px 60px 28px/44px 32px 48px 28px;
+    padding:44px 24px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden;
+  }
+  .stay-card .blob-deco{position:absolute;width:220px;height:220px;background:rgba(143,188,90,.14);border-radius:var(--radius-blob);top:-80px;left:-70px;animation:blobMorph 16s ease-in-out infinite alternate;}
+  .stay-info{position:relative;margin-bottom:32px;}
+  .stay-info h2{font-size:24px;color:var(--green);margin-bottom:12px;}
+  .stay-info p{font-size:14px;color:var(--ink-soft);margin-bottom:20px;}
+  .stay-list{display:flex;flex-direction:column;gap:11px;}
+  .stay-list li{list-style:none;display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--ink-soft);}
+  .stay-list svg{width:16px;height:16px;color:var(--leaf);flex:none;margin-top:4px;}
+  .stay-form{position:relative;}
+  .sf-field{margin-bottom:16px;}
+  .sf-field label{display:block;font-size:12.5px;color:var(--green);margin-bottom:6px;}
+  .sf-field label svg{width:13px;height:13px;vertical-align:-2px;margin-right:6px;color:var(--leaf);}
+  .sf-field input,.sf-field select{
+    width:100%;padding:13px 16px;font-size:15px;color:var(--ink);font-family:inherit;
+    background:rgba(240,245,234,.7);border:1.5px solid rgba(62,124,79,.22);
+    border-radius:18px 22px 18px 22px/22px 16px 20px 18px;
+    outline:none;transition:border-color .3s ease,background .3s ease,box-shadow .3s ease;
+  }
+  .sf-field input:hover,.sf-field select:hover{border-color:rgba(62,124,79,.4);}
+  .sf-field input:focus,.sf-field select:focus{border-color:var(--leaf);background:#fff;box-shadow:0 0 0 4px rgba(143,188,90,.18);}
+  .stay-form .btn-primary{width:100%;margin-top:4px;}
+  .sf-msg{margin-top:12px;font-size:13px;color:#4E8B5E;min-height:20px;}
+  .sf-note{font-size:12px;color:var(--ink-soft);margin-top:10px;}
+
+  /* 页脚 */
+  footer{background:var(--green);color:rgba(251,253,248,.8);padding:56px 0 32px;border-radius:80px 0 0 0/48px 0 0 0;}
+  .foot-brand{font-family:Georgia,'Songti SC',serif;font-size:19px;color:#FBFDF8;display:flex;align-items:center;gap:9px;margin-bottom:12px;}
+  .foot-brand svg{width:22px;height:22px;color:var(--leaf);}
+  footer p{font-size:13px;margin-bottom:28px;}
+  .foot-grid{display:flex;gap:48px;margin-bottom:36px;}
+  footer h4{font-size:14px;color:#FBFDF8;margin-bottom:10px;font-weight:600;}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  footer ul a{font-size:13px;transition:color .3s ease;}
+  footer ul a:hover{color:var(--sun);}
+  .foot-bottom{border-top:1px solid rgba(251,253,248,.18);padding-top:20px;font-size:11.5px;color:rgba(251,253,248,.55);display:flex;flex-direction:column;gap:6px;}
+
+  .rise{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+  .rise.on{opacity:1;transform:none;}
+
+  @keyframes blobMorph{
+    0%{border-radius:62% 38% 55% 45%/48% 60% 40% 52%;}
+    100%{border-radius:40% 60% 42% 58%/56% 40% 60% 44%;}
+  }
+  @keyframes sway{
+    0%{transform:rotate(-6deg);}
+    100%{transform:rotate(7deg);}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <svg><use href="#ic-leaf"></use></svg>
+      栖雾茶园<span class="dot"></span>
+    </a>
+    <a class="nav-cta" href="#stay">山居预订</a>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-media">
+        <div class="blob-leaf"></div>
+        <div class="blob-sun"></div>
+        <span class="hero-drop"><svg><use href="#ic-droplet"></use></svg></span>
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1563514227147-6d2fa771ab07?auto=format&fit=crop&w=900&q=75" alt="清晨云雾中的高山茶园">
+      </div>
+      <span class="hero-tag">
+        <svg><use href="#ic-mountain"></use></svg>
+        滇西 · 云岭南段 · 海拔 1080 米
+      </span>
+      <h1>一片茶叶里，<br>藏着<em>整座山的清晨</em></h1>
+      <p>栖雾茶园守着北回归线附近最后一片原始云雾林。每年只取清明与谷雨之间的四十天，把山间的雾气、晨光与鸟鸣，一并收进茶汤。</p>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="location.href='#teas'">选购本季春茶
+          <svg><use href="#ic-arrow-right"></use></svg>
+        </button>
+        <a class="btn-ghost" href="#story">先听听山的故事</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">1080<small>米</small></div><div class="lbl">茶园平均海拔</div></div>
+        <div><div class="num">28<small>年</small></div><div class="lbl">无农药耕作</div></div>
+        <div><div class="num">40<small>天</small></div><div class="lbl">全年采摘窗口</div></div>
+      </div>
+    </div>
+  </header>
+
+  <svg class="curve" viewBox="0 0 390 64" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,42 C90,6 190,58 280,32 C340,14 370,44 390,24 L390,64 L0,64 Z"/>
+  </svg>
+
+  <!-- 品牌故事 -->
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="story-media rise">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=75" alt="晨光下的嫩茶叶脉">
+        <div class="story-badge">1998 年<br><strong>开垦至今</strong>三代茶人</div>
+      </div>
+      <div class="rise">
+        <div class="sec-kicker">
+          <svg><use href="#ic-leaf-2"></use></svg>品牌故事
+        </div>
+        <div class="sec-head" style="margin-bottom:16px;">
+          <h2>我们把家安在雾散的地方</h2>
+        </div>
+        <p>1998 年春，祖父带着一杆秤、两袋茶籽上了云岭。他说山上的雾每天只散一次，散雾之后的两小时采下的芽头，香气里带着水汽的甜。</p>
+        <p>如今茶园由第三代茶人接手，仍然只做一件事：不打药、不催芽，让茶树按山自己的节奏生长。</p>
+        <div class="story-veins">
+          <div class="vein"><div class="v-num">320<small>亩</small></div><div class="v-lbl">生态茶园核心区</div></div>
+          <div class="vein"><div class="v-num">12<small>种</small></div><div class="v-lbl">原生伴生林木</div></div>
+          <div class="vein"><div class="v-num">0<small>农残</small></div><div class="v-lbl">历届抽检记录</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 茶园风土 -->
+  <section class="terroir" id="terroir">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <span class="sec-kicker">
+          <svg><use href="#ic-wind"></use></svg>茶园风土
+        </span>
+        <h2>云雾、红壤与昼夜温差</h2>
+        <p>好茶不靠工艺补，靠山养。云岭南段的这三样东西，缺一样，茶汤就少一层滋味。</p>
+      </div>
+      <article class="terroir-card rise">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=70" alt="云雾缭绕的山谷">
+        <div class="tc-body">
+          <h3><svg><use href="#ic-wind"></use></svg>终年云雾带</h3>
+          <p>茶园位于海拔 980–1180 米的云雾层中，年均雾日 187 天。漫射光让芽叶积累更多氨基酸，茶汤鲜爽回甘。</p>
+          <div class="tc-meta">年均气温 16.4°C · 相对湿度 82%</div>
+        </div>
+      </article>
+      <article class="terroir-card rise">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=70" alt="肥沃的红壤与植被">
+        <div class="tc-body">
+          <h3><svg><use href="#ic-leaf-2"></use></svg>深层红壤土</h3>
+          <p>火山岩风化形成的酸性红壤，土层深达 1.2 米，排水通透。茶树主根深扎，把矿物质一路带进叶片。</p>
+          <div class="tc-meta">pH 4.8 · 有机质含量 3.6%</div>
+        </div>
+      </article>
+      <article class="terroir-card rise">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=70" alt="山间晨昏光线">
+        <div class="tc-body">
+          <h3><svg><use href="#ic-sun"></use></svg>悬殊昼夜温差</h3>
+          <p>白天光合、夜里锁香，昼夜温差常年在 11°C 以上。芽头长得慢，内含物质却攒得更足。</p>
+          <div class="tc-meta">全年无霜期 268 天 · 年日照 1950 小时</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 制茶工艺 -->
+  <section class="craft" id="craft">
+    <div class="blob-bg"></div>
+    <div class="blob-bg2"></div>
+    <div class="wrap" style="position:relative;">
+      <div class="sec-head rise">
+        <span class="sec-kicker">
+          <svg><use href="#ic-droplet"></use></svg>制茶工艺
+        </span>
+        <h2>四道手上功夫</h2>
+        <p>从一枚芽头到一罐春茶，只隔四道工序和四十八个小时。每一步都由茶师手上拿捏。</p>
+      </div>
+      <div class="craft-steps">
+        <div class="craft-step rise">
+          <span class="cs-no">壹</span>
+          <div class="cs-icon"><svg><use href="#ic-leaf"></use></svg></div>
+          <h3>晨采</h3>
+          <p>雾散后两小时内，只采一芽二叶初展。茶师指腹轻提，不用指甲掐，断口才不会红变。</p>
+          <span class="cs-meta">5:30 – 8:00 · 日均鲜叶 60 公斤</span>
+        </div>
+        <div class="craft-step rise">
+          <span class="cs-no">贰</span>
+          <div class="cs-icon"><svg><use href="#ic-wind"></use></svg></div>
+          <h3>摊晾</h3>
+          <p>竹匾薄摊于通风阁楼，让鲜叶散去表面水汽，青草气退去，香气初显。</p>
+          <span class="cs-meta">6 – 8 小时 · 含水率降至 72%</span>
+        </div>
+        <div class="craft-step rise">
+          <span class="cs-no">叁</span>
+          <div class="cs-icon"><svg><use href="#ic-flame"></use></svg></div>
+          <h3>杀青揉捻</h3>
+          <p>锅温 220°C 高温快炒锁住绿意，再经十二分钟轻揉成条。火候差五度，香气便走另一个方向。</p>
+          <span class="cs-meta">锅温 220°C · 揉捻 12 分钟</span>
+        </div>
+        <div class="craft-step rise">
+          <span class="cs-no">肆</span>
+          <div class="cs-icon"><svg><use href="#ic-sun"></use></svg></div>
+          <h3>文火慢焙</h3>
+          <p>炭火低温焙足六小时，把香气焙进茶骨里。焙好的茶静置半月再出厂。</p>
+          <span class="cs-meta">60°C × 6 小时 · 静置 15 天</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 茶品系列 -->
+  <section class="teas" id="teas">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <span class="sec-kicker">
+          <svg><use href="#ic-leaf-2"></use></svg>茶品系列
+        </span>
+        <h2>2026 年谷雨批次</h2>
+        <p>每款茶都标注批次、海拔与采制日期，喝到哪一泡，都能对回哪一天的山。</p>
+      </div>
+      <article class="tea-card rise">
+        <div class="tea-media">
+          <span class="tea-badge">谷雨 · 限量 200 斤</span>
+          <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=70" alt="云雾绿茶茶汤与干茶">
+        </div>
+        <div class="tea-body">
+          <h3>云雾青 · 明前绿茶</h3>
+          <div class="tea-sub">批次 CG-2604-05 · 海拔 1080 米 · 2026-04-04 采制</div>
+          <p>豆香清鲜，汤色杏绿透亮。入口是雨后青草的凉意，三泡之后回甘从喉底慢慢漫上来。</p>
+          <div class="tea-foot">
+            <div class="tea-price">¥168 <small>/ 100g 罐装</small></div>
+            <button class="tea-buy" onclick="addTea(this)">加入茶单<svg><use href="#ic-arrow-right"></use></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tea-card rise">
+        <div class="tea-media">
+          <span class="tea-badge gold">谷雨 · 限量 120 斤</span>
+          <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=800&q=70" alt="手作红茶与茶器">
+        </div>
+        <div class="tea-body">
+          <h3>霞染红 · 谷雨红茶</h3>
+          <div class="tea-sub">批次 CH-2604-20 · 海拔 1120 米 · 2026-04-20 采制</div>
+          <p>全手作萎凋发酵，蜜香沉稳带山场花韵。汤色如晚霞琥珀，冷了也不涩。</p>
+          <div class="tea-foot">
+            <div class="tea-price">¥228 <small>/ 100g 罐装</small></div>
+            <button class="tea-buy" onclick="addTea(this)">加入茶单<svg><use href="#ic-arrow-right"></use></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tea-card rise">
+        <div class="tea-media">
+          <span class="tea-badge">老树 · 限量 60 斤</span>
+          <img src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=800&q=70" alt="古树茶干茶与叶底">
+        </div>
+        <div class="tea-body">
+          <h3>岭上白 · 老树白茶</h3>
+          <div class="tea-sub">批次 CB-2603-28 · 海拔 980 米 · 2026-03-28 采制</div>
+          <p>取自茶园留养的 28 株老茶树，只经萎凋与文火，日晒足六十小时。枣香与药香并存，越存越厚。</p>
+          <div class="tea-foot">
+            <div class="tea-price">¥388 <small>/ 100g 罐装</small></div>
+            <button class="tea-buy" onclick="addTea(this)">加入茶单<svg><use href="#ic-arrow-right"></use></svg></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 山居预订 -->
+  <section class="stay" id="stay">
+    <div class="wrap">
+      <div class="stay-card rise">
+        <div class="blob-deco"></div>
+        <div class="stay-info">
+          <span class="sec-kicker">
+            <svg><use href="#ic-moon"></use></svg>山居预订
+          </span>
+          <h2>上山住两晚，跟一季春茶住在一起</h2>
+          <p>茶园山房共六间，推窗就是云雾层。住客可随茶师走一遍晨采、摊晾与焙火。</p>
+          <ul class="stay-list">
+            <li><svg><use href="#ic-calendar-event"></use></svg>采茶季开放：2026-03-25 至 2026-05-05</li>
+            <li><svg><use href="#ic-sun"></use></svg>含晨采体验、四道工序观摩与三餐山蔬</li>
+            <li><svg><use href="#ic-phone"></use></svg>山房管家可接送 · 山脚停车场步行 20 分钟</li>
+          </ul>
+        </div>
+        <form class="stay-form" onsubmit="return bookStay(event)">
+          <div class="sf-field">
+            <label><svg><use href="#ic-calendar-event"></use></svg>入住日期</label>
+            <input type="date" id="sf-date" min="2026-03-25" max="2026-05-05" required>
+          </div>
+          <div class="sf-field">
+            <label><svg><use href="#ic-leaf"></use></svg>入住晚数</label>
+            <select id="sf-nights">
+              <option>两晚 · 建议体验完整工序</option>
+              <option>一晚</option>
+              <option>三晚</option>
+            </select>
+          </div>
+          <div class="sf-field">
+            <label><svg><use href="#ic-phone"></use></svg>联系电话</label>
+            <input type="tel" id="sf-tel" placeholder="138 0000 0000" pattern="[0-9 ]{11,16}" required>
+          </div>
+          <div class="sf-field">
+            <label><svg><use href="#ic-map-pin"></use></svg>同行人数</label>
+            <select id="sf-guests">
+              <option>2 人</option><option>1 人</option><option>3 人</option><option>4 人</option>
+            </select>
+          </div>
+          <button class="btn-primary" type="submit">提交预订申请
+            <svg><use href="#ic-arrow-right"></use></svg>
+          </button>
+          <div class="sf-msg" id="sf-msg"></div>
+          <div class="sf-note">提交后管家将在 24 小时内电话确认房态；采茶季房源紧张，建议提前两周预订。</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand"><svg><use href="#ic-leaf"></use></svg>栖雾茶园</div>
+    <p>云南省云岭山脉南段 · 栖雾生态茶园<br>茶品按节气限量采制，山房按季节开放预订。</p>
+    <div class="foot-grid">
+      <div>
+        <h4>了解茶园</h4>
+        <ul>
+          <li><a href="#story">品牌故事</a></li>
+          <li><a href="#terroir">茶园风土</a></li>
+          <li><a href="#craft">制茶工艺</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>茶与山居</h4>
+        <ul>
+          <li><a href="#teas">本季茶品</a></li>
+          <li><a href="#stay">山居预订</a></li>
+          <li><a href="#stay">采茶体验</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 栖雾茶园 · 慢慢做茶，慢慢生活</span>
+      <span>本页为风格演示页面，品牌与数据均为虚构</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.rise').forEach(el => io.observe(el));
+
+  function addTea(btn) {
+    const old = btn.innerHTML;
+    btn.innerHTML = '已入茶单';
+    btn.style.background = '#356C45';
+    btn.style.color = '#FBFDF8';
+    setTimeout(() => { btn.innerHTML = old; btn.style.background = ''; btn.style.color = ''; }, 1600);
+  }
+
+  function bookStay(ev) {
+    ev.preventDefault();
+    const d = document.getElementById('sf-date').value;
+    const n = document.getElementById('sf-nights').value;
+    const g = document.getElementById('sf-guests').value;
+    document.getElementById('sf-msg').textContent =
+      '已收到 ' + d + ' 起 ' + n + ' · ' + g + ' 的申请，管家会尽快与您联系。';
+    return false;
+  }
+</script>
+
+<!--ICONS--><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="ic-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 21c.5-4.5 2.5-8 7-10"/><path d="M9 18c6.218 0 10.5-3.288 11-12V4h-4.014c-9 0-11.986 4-12 9c0 1 0 3 2 5z"/></g></symbol>
+<symbol id="ic-leaf-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 21c.5-4.5 2.5-8 7-10"/><path d="M7.5 15Q4 15 3 9a8.4 8.4 0 0 1 3.438.402a12 12 0 0 1-.052-.793C6.386 5.003 9.59 3 9.59 3s2.003 1.252 2.842 3.557Q15 5 19 5q.396 3.775-1.557 6.568C19.748 12.407 21 14.41 21 14.41S18 17 14 17c0 1 0 1 .5 3q-6 0-7-5"/></g></symbol>
+<symbol id="ic-droplet" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0s3.262-5.708 1.566-8.546l-4.89-7.26c-.42-.625-1.287-.803-1.936-.397a1.4 1.4 0 0 0-.41.397l-4.893 7.26C4.24 13.715 4.9 17.318 7.502 19.423"/></symbol>
+<symbol id="ic-mountain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 20h18L14.079 5.388a2.3 2.3 0 0 0-4.158 0z"/><path d="m7.5 11l2 2.5L12 11l2 3l2.5-2"/></g></symbol>
+<symbol id="ic-wind" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h8.5a2.5 2.5 0 1 0-2.34-3.24M3 12h15.5a2.5 2.5 0 1 1-2.34 3.24M4 16h5.5a2.5 2.5 0 1 1-2.34 3.24"/></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0m-5 0h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></symbol>
+<symbol id="ic-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10.941c2.333-3.308.167-7.823-1-8.941c0 3.395-2.235 5.299-3.667 6.706C5.903 10.114 5 12 5 14.294C5 17.998 8.134 21 12 21s7-3.002 7-6.706c0-1.712-1.232-4.403-2.333-5.588c-2.084 3.353-3.257 3.353-4.667 2.235"/></symbol>
+<symbol id="ic-calendar-event" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm12-4v4M8 3v4m-4 4h16"/><path d="M8 15h2v2H8z"/></g></symbol>
+<symbol id="ic-map-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/><path d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0"/></g></symbol>
+<symbol id="ic-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6"/></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"/></symbol>
+</svg><!--/ICONS-->
+</body>
+</html>

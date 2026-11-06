@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鲸落电台 · 深海网络电台（移动端）</title>
+<style>
+:root{
+  --pool:#1EC8D6; --deep:#0E7490; --pink:#FF7BAC; --ink:#001946; --abyss:#001439;
+  --seafoam:#2FF0B2; --cobalt:#00ACEF; --violet:#401FBC; --foam:#D4FBF8;
+  --teal2:#9BECE6; --teal3:#43D3CC; --coralred:#FF2B50; --sun:#FCBC00;
+  --r-lg:24px; --r-md:16px; --r-sm:12px;
+  --px-font:"Courier New",Courier,"Consolas",monospace;
+  --body-font:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body-font);color:var(--ink);background:var(--abyss);line-height:1.7;overflow-x:hidden}
+/* 海水渐变底 + 落日 + 气泡 */
+.water-bg{position:fixed;inset:0;z-index:0;
+  background:linear-gradient(180deg,#1EC8D6 0%,#0FA8BE 26%,#0E7490 52%,#0A4E68 76%,#001946 100%)}
+.water-bg::before{content:"";position:absolute;inset:0;opacity:.14;
+  background-image:repeating-radial-gradient(circle at 30% 15%,rgba(212,251,248,.9) 0 2px,transparent 2px 20px),
+                   repeating-radial-gradient(circle at 80% 55%,rgba(255,255,255,.7) 0 2px,transparent 2px 26px)}
+.water-bg::after{content:"";position:absolute;inset:0;opacity:.1;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,rgba(0,25,70,.5) 0 1px,transparent 1px 4px)}
+.sun{position:absolute;left:50%;top:4%;width:180px;height:180px;transform:translateX(-50%);
+  border-radius:50%;background:linear-gradient(180deg,var(--pink),#FF9EBE 60%,var(--sun));
+  overflow:hidden;box-shadow:0 0 60px 16px rgba(255,123,172,.45)}
+.sun i{position:absolute;left:-10%;width:120%;height:9px;background:var(--pool);opacity:.9;border-radius:4px;
+  animation:sunDrift 7s linear infinite}
+.sun i:nth-child(1){top:16%}.sun i:nth-child(2){top:38%;height:13px}.sun i:nth-child(3){top:62%;height:18px}.sun i:nth-child(4){top:82%;height:22px}
+@keyframes sunDrift{0%{transform:translateX(-10px)}50%{transform:translateX(10px)}100%{transform:translateX(-10px)}}
+.bubbles{position:absolute;inset:0;overflow:hidden}
+.bubbles b{position:absolute;bottom:-30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(212,251,248,.25) 65%,transparent);
+  border:1px solid rgba(255,255,255,.4);animation:rise linear infinite}
+.bubbles b:nth-child(1){left:10%;width:10px;height:10px;animation-duration:9s}
+.bubbles b:nth-child(2){left:32%;width:6px;height:6px;animation-duration:12s;animation-delay:2s}
+.bubbles b:nth-child(3){left:56%;width:14px;height:14px;animation-duration:8s;animation-delay:1s}
+.bubbles b:nth-child(4){left:78%;width:8px;height:8px;animation-duration:11s;animation-delay:4s}
+.bubbles b:nth-child(5){left:44%;width:12px;height:12px;animation-duration:10s;animation-delay:3s}
+@keyframes rise{0%{transform:translateY(0);opacity:.9}50%{transform:translateY(-48vh) translateX(14px)}100%{transform:translateY(-100vh) translateX(-8px);opacity:0}}
+/* 顶栏 */
+header{position:sticky;top:0;z-index:20;background:rgba(0,25,70,.8);backdrop-filter:blur(6px);
+  border-bottom:3px solid var(--seafoam)}
+.h-bar{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:8px}
+.brand .logo{width:32px;height:32px;color:var(--pink);filter:drop-shadow(0 0 6px rgba(255,123,172,.7))}
+.brand .name{font-family:var(--px-font);font-size:19px;font-weight:700;letter-spacing:2px;
+  background:linear-gradient(180deg,#FFF 20%,var(--teal2) 45%,var(--cobalt) 55%,#FFF 75%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:3px 3px 0 rgba(64,31,188,.3)}
+.h-bar .listeners{margin-left:auto;display:flex;align-items:center;gap:6px;font-family:var(--px-font);
+  font-size:11px;color:var(--abyss);background:var(--pink);padding:6px 10px;border-radius:999px;
+  border:2px solid var(--foam);font-weight:700}
+.listeners .dot{width:6px;height:6px;border-radius:50%;background:var(--coralred);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.h-nav{display:flex;gap:6px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
+.h-nav::-webkit-scrollbar{display:none}
+.h-nav a{flex:none;font-family:var(--px-font);font-size:12px;letter-spacing:1px;color:var(--teal2);
+  padding:6px 14px;border-radius:999px;border:2px solid rgba(155,236,230,.4)}
+.h-nav a.on{color:var(--abyss);background:var(--seafoam);border-color:var(--foam);font-weight:700}
+.h-nav a:hover{color:var(--foam);border-color:var(--seafoam)}
+/* 主体 */
+main{position:relative;z-index:2;padding:24px 16px 0}
+section{margin-bottom:48px}
+.sect-title{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sect-title .tag{font-family:var(--px-font);font-size:10px;letter-spacing:2px;color:var(--abyss);
+  background:var(--seafoam);padding:3px 10px;border-radius:999px;border:2px solid var(--abyss);font-weight:700}
+.sect-title h2{font-family:var(--px-font);font-size:20px;font-weight:700;letter-spacing:3px;color:var(--foam);
+  text-shadow:3px 3px 0 rgba(0,25,70,.55)}
+.sect-title .wave-line{flex:1;height:8px}
+h1,h2,h3{line-height:1.25}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;transition:all .3s ease}
+img{display:block;max-width:100%}
+/* HERO */
+.hero{position:relative;z-index:2;padding-top:28px;text-align:center}
+.hero .kicker{font-family:var(--px-font);font-size:11px;letter-spacing:3px;color:var(--abyss);
+  background:var(--teal2);display:inline-block;padding:5px 14px;border-radius:8px;border:2px solid var(--abyss);
+  transform:rotate(-2deg);box-shadow:3px 3px 0 rgba(0,20,57,.4)}
+.hero h1{margin:16px 0 12px;font-family:var(--px-font);font-size:34px;font-weight:700;letter-spacing:5px;
+  color:#fff;text-shadow:4px 4px 0 var(--violet),8px 8px 0 rgba(0,25,70,.5)}
+.hero h1 .pink{color:var(--pink);text-shadow:4px 4px 0 var(--abyss)}
+.hero p{font-size:14px;color:var(--foam);background:rgba(0,25,70,.42);padding:12px 16px;
+  border-radius:var(--r-md);border:2px dashed rgba(212,251,248,.5);text-align:left;margin:0 4px}
+.hero .cta{margin-top:16px;display:flex;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--px-font);font-size:14px;font-weight:700;
+  letter-spacing:1px;padding:12px 20px;border-radius:999px;border:3px solid var(--abyss);
+  box-shadow:4px 4px 0 rgba(0,20,57,.5)}
+.btn-primary{background:var(--pink);color:var(--abyss)}
+.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(0,20,57,.55);background:#FF9EBE}
+.btn-primary:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,20,57,.5)}
+.btn-ghost{background:rgba(212,251,248,.14);color:var(--foam);border-color:var(--teal2)}
+.btn-ghost:hover{background:rgba(47,240,178,.22)}
+.btn svg{width:16px;height:16px}
+/* 移动声呐 */
+.sonar{position:relative;width:240px;height:240px;margin:20px auto 0}
+.sonar .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(47,240,178,.55);
+  animation:sonarPing 3.2s ease-out infinite}
+.sonar .ring:nth-child(2){animation-delay:1.05s}.sonar .ring:nth-child(3){animation-delay:2.1s}
+@keyframes sonarPing{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+.sonar .disc{position:absolute;inset:36px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle,rgba(47,240,178,.28),rgba(0,25,70,.78) 70%);
+  border:3px solid var(--seafoam);box-shadow:0 0 40px rgba(47,240,178,.35),inset 0 0 24px rgba(0,20,57,.6)}
+.sonar .disc::before{content:"";position:absolute;inset:0;
+  background:repeating-radial-gradient(circle at center,transparent 0 22px,rgba(47,240,178,.35) 22px 24px),
+             repeating-conic-gradient(from 0deg,rgba(212,251,248,.22) 0deg 1deg,transparent 1deg 30deg);
+  animation:discSpin 12s linear infinite}
+@keyframes discSpin{to{transform:rotate(360deg)}}
+.sonar .core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sonar .core svg.dolphin{width:60px;height:60px;color:var(--pink);filter:drop-shadow(0 0 10px rgba(255,123,172,.8));
+  animation:dolphinBob 4s ease-in-out infinite}
+@keyframes dolphinBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+.sonar .core .freq{font-family:var(--px-font);font-size:14px;letter-spacing:2px;color:var(--seafoam);font-weight:700}
+/* 游鱼 */
+.fish-layer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fish-layer svg{position:absolute;color:var(--abyss);opacity:.55}
+.fish-layer .f1{top:22%;width:36px;height:36px;animation:swim 14s linear infinite}
+.fish-layer .f2{top:46%;width:24px;height:24px;animation:swim 20s linear infinite;animation-delay:-6s}
+.fish-layer .f3{top:68%;width:30px;height:30px;animation:swim 17s linear infinite reverse;animation-delay:-9s}
+@keyframes swim{0%{transform:translateX(-50px)}100%{transform:translateX(110vw)}}
+/* 波浪分隔 */
+.wave-divider{position:relative;z-index:2;height:28px;margin:8px 0}
+.wave-divider svg{width:100%;height:100%}
+.wave-divider path{fill:none;stroke:var(--foam);stroke-width:4;stroke-linecap:round;animation:waveShift 6s ease-in-out infinite}
+@keyframes waveShift{0%,100%{transform:translateX(0)}50%{transform:translateX(-20px)}}
+/* 面板通用 */
+.panel{background:var(--foam);border:3px solid var(--abyss);border-radius:var(--r-lg);
+  box-shadow:6px 6px 0 rgba(0,20,57,.45);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;background:linear-gradient(90deg,var(--pool),var(--deep));border-bottom:3px solid var(--abyss)}
+.panel-head h3{font-family:var(--px-font);font-size:15px;letter-spacing:2px;color:var(--abyss);font-weight:700}
+.panel-head .live{font-family:var(--px-font);font-size:10px;letter-spacing:1px;color:var(--foam);
+  background:var(--coralred);padding:3px 10px;border-radius:999px;border:2px solid var(--abyss);font-weight:700}
+/* 正在播放 */
+.now-cover{position:relative;min-height:180px;overflow:hidden;border-bottom:3px solid var(--abyss)}
+.now-cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:saturate(1.35) hue-rotate(-8deg)}
+.now-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,200,214,.28),rgba(0,25,70,.35));mix-blend-mode:multiply}
+.now-cover .cd{position:absolute;right:-28px;bottom:-28px;width:96px;height:96px;border-radius:50%;
+  background:conic-gradient(#401FBC,#00ACEF,#2FF0B2,#FF7BAC,#401FBC);border:4px solid var(--foam);
+  opacity:.85;animation:discSpin 8s linear infinite}
+.now-info{padding:16px;display:flex;flex-direction:column;gap:12px}
+.now-info .track{font-family:var(--px-font);font-size:19px;font-weight:700;color:var(--ink);letter-spacing:1px}
+.now-info .artist{font-size:12px;color:var(--deep)}
+.progress{height:12px;border-radius:999px;background:var(--teal2);border:2px solid var(--abyss);overflow:hidden}
+.progress i{display:block;height:100%;width:62%;border-radius:999px;
+  background:linear-gradient(90deg,var(--pink),var(--violet));animation:barPulse 2.4s ease-in-out infinite}
+@keyframes barPulse{50%{filter:brightness(1.2)}}
+.now-meta{display:flex;justify-content:space-between;font-family:var(--px-font);font-size:11px;color:var(--deep)}
+.now-ctrl{display:flex;align-items:center;gap:12px}
+.ctrl-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--ink);color:var(--seafoam);border:3px solid var(--abyss)}
+.ctrl-btn svg{width:18px;height:18px}
+.ctrl-btn:hover{background:var(--deep);transform:translateY(-2px)}
+.ctrl-btn.big{width:56px;height:56px;background:var(--pink);color:var(--abyss)}
+.ctrl-btn.big:hover{background:#FF9EBE}
+.vol{display:flex;align-items:center;gap:6px;margin-left:auto;color:var(--deep)}
+.vol svg{width:18px;height:18px}
+.vol .bars{display:flex;align-items:flex-end;gap:3px;height:18px}
+.vol .bars b{width:4px;background:var(--cobalt);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.vol .bars b:nth-child(1){height:7px}.vol .bars b:nth-child(2){height:13px;animation-delay:.15s}
+.vol .bars b:nth-child(3){height:18px;animation-delay:.3s}.vol .bars b:nth-child(4){height:10px;animation-delay:.45s}
+@keyframes eq{50%{transform:scaleY(.45)}}
+/* 节目单 */
+.sched-list{display:flex;flex-direction:column;gap:12px}
+.sched-item{padding:12px 16px;background:rgba(212,251,248,.92);border:3px solid var(--abyss);
+  border-radius:var(--r-md);box-shadow:4px 4px 0 rgba(0,20,57,.35);transition:transform .3s,box-shadow .3s,background .3s}
+.sched-item:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(0,20,57,.45);background:#fff}
+.sched-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sched-top .time{font-family:var(--px-font);font-size:16px;font-weight:700;color:var(--violet)}
+.sched-top .st{margin-left:auto;font-family:var(--px-font);font-size:10px;letter-spacing:1px;padding:3px 10px;
+  border-radius:999px;border:2px solid var(--abyss);font-weight:700}
+.st.on-air{background:var(--pink);color:var(--abyss)}
+.st.next{background:var(--sun);color:var(--abyss)}
+.st.later{background:var(--teal2);color:var(--deep)}
+.sched-item .show b{font-size:15px;color:var(--ink);display:block}
+.sched-item .show span{font-size:12px;color:var(--deep);display:block}
+.sched-item .host{display:inline-block;margin-top:8px;font-family:var(--px-font);font-size:11px;color:var(--abyss);
+  background:var(--teal2);padding:3px 10px;border-radius:999px;border:2px solid var(--abyss)}
+/* 声呐可视化 */
+.viz-panel .panel-body{padding:16px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:150px;padding:12px;
+  background:rgba(0,25,70,.85);border-radius:var(--r-md);border:3px solid var(--abyss);margin-bottom:12px}
+.bars b{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--seafoam),var(--cobalt) 60%,var(--violet));
+  animation:eq2 1.6s ease-in-out infinite}
+@keyframes eq2{0%,100%{height:22%}30%{height:74%}55%{height:38%}80%{height:88%}}
+.bars b:nth-child(odd){animation-duration:1.3s}
+.bars b:nth-child(3n){animation-duration:1.9s;animation-delay:.2s}
+.viz-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.viz-stat{background:var(--foam);border:3px solid var(--abyss);border-radius:var(--r-sm);padding:10px 12px;
+  box-shadow:3px 3px 0 rgba(0,20,57,.35)}
+.viz-stat .k{font-family:var(--px-font);font-size:10px;letter-spacing:1px;color:var(--deep)}
+.viz-stat .v{font-family:var(--px-font);font-size:20px;font-weight:700;color:var(--violet)}
+.viz-stat .v em{font-style:normal;font-size:11px;color:var(--deep)}
+.viz-stat.wide{grid-column:1 / -1}
+/* 留言板 */
+.msg-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.msg{display:flex;gap:10px;padding:12px 14px;background:rgba(212,251,248,.92);
+  border:3px solid var(--abyss);border-radius:14px 22px 22px 22px;box-shadow:3px 3px 0 rgba(0,20,57,.35)}
+.msg .ava{width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--abyss);color:var(--abyss)}
+.msg:nth-child(1) .ava{background:var(--pink)}.msg:nth-child(2) .ava{background:var(--seafoam)}
+.msg:nth-child(3) .ava{background:var(--sun)}.msg:nth-child(4) .ava{background:var(--teal3)}
+.msg .ava svg{width:18px;height:18px}
+.msg .body{flex:1;min-width:0}
+.msg .body b{font-size:13px;color:var(--ink)}
+.msg .body .t{font-family:var(--px-font);font-size:10px;color:var(--deep);margin-left:6px}
+.msg .body p{font-size:13px;color:#0B3B5E;margin-top:2px}
+.msg .like{flex:none;display:flex;align-items:center;gap:4px;font-family:var(--px-font);font-size:11px;
+  color:var(--pink);background:none;border:none;font-weight:700}
+.msg .like svg{width:14px;height:14px}
+.msg .like:hover{transform:scale(1.12)}
+.comm-form{padding:16px}
+.comm-form label{display:block;font-family:var(--px-font);font-size:12px;letter-spacing:2px;color:var(--deep);
+  margin-bottom:6px;font-weight:700}
+.comm-form input,.comm-form textarea{width:100%;font-family:var(--body-font);font-size:14px;color:var(--ink);
+  padding:10px 14px;border:3px solid var(--abyss);border-radius:var(--r-sm);background:#fff;margin-bottom:12px;
+  transition:border-color .3s,box-shadow .3s}
+.comm-form input:focus,.comm-form textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,123,172,.3)}
+.comm-form textarea{height:80px;resize:vertical}
+.comm-form .btn-primary{width:100%;justify-content:center}
+/* 页脚 */
+footer{position:relative;z-index:2;padding:28px 16px;background:rgba(0,20,57,.85);border-top:4px solid var(--seafoam);
+  text-align:center}
+footer .f-brand{font-family:var(--px-font);font-size:16px;letter-spacing:2px;color:var(--foam);font-weight:700}
+footer p{font-size:12px;color:var(--teal2);margin-top:8px}
+footer .f-icons{margin-top:16px;display:flex;justify-content:center;gap:12px}
+footer .f-icons a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:var(--seafoam);border:2px solid rgba(47,240,178,.5);transition:all .3s}
+footer .f-icons a:hover{background:var(--seafoam);color:var(--abyss);transform:translateY(-3px)}
+footer .f-icons svg{width:16px;height:16px}
+</style>
+</head>
+<body>
+<div class="water-bg">
+  <div class="sun"><i></i><i></i><i></i><i></i></div>
+  <div class="bubbles"><b></b><b></b><b></b><b></b><b></b></div>
+</div>
+<div class="fish-layer" aria-hidden="true">
+  <svg class="f1"><use href="#ic-fish"></use></svg>
+  <svg class="f2"><use href="#ic-fish"></use></svg>
+  <svg class="f3"><use href="#ic-fish"></use></svg>
+</div>
+
+<header>
+  <div class="h-bar">
+    <div class="brand">
+      <svg class="logo"><use href="#ic-trident"></use></svg>
+      <span class="name">鲸落电台</span>
+    </div>
+    <div class="listeners"><span class="dot"></span>在线 12,734</div>
+  </div>
+  <nav class="h-nav">
+    <a href="#now" class="on">正在播放</a>
+    <a href="#sched">节目单</a>
+    <a href="#viz">声呐频谱</a>
+    <a href="#comm">深海留言板</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="kicker">DEEP SEA FM · 深海频率 88.06</span>
+    <h1>潜入<span class="pink">声波</span>之海</h1>
+    <p>一条鲸鱼坠落，一万条海豚合唱。鲸落电台游在光缆深处——碧海电子、像素海豚与珊瑚色合成器，全天候不停播。</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#now"><svg><use href="#ic-play"></use></svg>立即收听</a>
+      <a class="btn btn-ghost" href="#sched"><svg><use href="#ic-music"></use></svg>节目单</a>
+    </div>
+    <div class="sonar" aria-hidden="true">
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <div class="disc">
+        <div class="core">
+          <svg class="dolphin"><use href="#ic-dolphin"></use></svg>
+          <span class="freq">88.06 MHz</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 390 28" preserveAspectRatio="none">
+      <path d="M-30 14 Q 15 4 60 14 T 150 14 T 240 14 T 330 14 T 420 14"/>
+    </svg>
+  </div>
+
+  <section id="now">
+    <div class="sect-title">
+      <span class="tag">NOW PLAYING</span><h2>正在播放</h2>
+      <svg class="wave-line" viewBox="0 0 160 8" preserveAspectRatio="none"><path d="M0 4 Q 10 1 20 4 T 40 4 T 60 4 T 80 4 T 100 4 T 120 4 T 140 4 T 160 4" fill="none" stroke="#D4FBF8" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>深海夜航</h3><span class="live">LIVE 直播中</span></div>
+      <div class="now-cover">
+        <img src="https://images.unsplash.com/photo-1518877593221-1f28583780b4?w=800&q=60&auto=format&fit=crop" alt="深海中的鲸">
+        <span class="cd" aria-hidden="true"></span>
+      </div>
+      <div class="now-info">
+        <div>
+          <div class="track">《马里亚纳夜车》</div>
+          <div class="artist">DJ 珊瑚礁 · 专辑《万米之下》 · 2026</div>
+        </div>
+        <div class="progress"><i></i></div>
+        <div class="now-meta"><span>03:47</span><span>已播 62%</span><span>06:05</span></div>
+        <div class="now-ctrl">
+          <button class="ctrl-btn" aria-label="上一首"><svg><use href="#ic-wave-crest"></use></svg></button>
+          <button class="ctrl-btn big" aria-label="播放暂停"><svg><use href="#ic-play"></use></svg></button>
+          <button class="ctrl-btn" aria-label="下一首"><svg><use href="#ic-big-wave"></use></svg></button>
+          <div class="vol"><svg><use href="#ic-volume"></use></svg>
+            <div class="bars"><b></b><b></b><b></b><b></b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sched">
+    <div class="sect-title">
+      <span class="tag">TIMETABLE</span><h2>今日节目单</h2>
+      <svg class="wave-line" viewBox="0 0 160 8" preserveAspectRatio="none"><path d="M0 4 Q 10 1 20 4 T 40 4 T 60 4 T 80 4 T 100 4 T 120 4 T 140 4 T 160 4" fill="none" stroke="#D4FBF8" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="sched-list">
+      <div class="sched-item">
+        <div class="sched-top"><span class="time">08:00</span><span class="st later">已播完</span></div>
+        <div class="show"><b>晨间浮游 · 泡泡新闻</b><span>海面之下的晨报，气泡一样新鲜</span></div>
+        <span class="host">主播：浪里鲸</span>
+      </div>
+      <div class="sched-item">
+        <div class="sched-top"><span class="time">12:00</span><span class="st later">已播完</span></div>
+        <div class="show"><b>正午潮汐 · 碧海电子精选</b><span>泳池青律动，一小时不间断浪潮</span></div>
+        <span class="host">主播：DJ 珊瑚礁</span>
+      </div>
+      <div class="sched-item">
+        <div class="sched-top"><span class="time">20:00</span><span class="st on-air">直播中</span></div>
+        <div class="show"><b>深海夜航 · 像素海豚舞池</b><span>海豚粉合成器与 Y2K 水花节拍</span></div>
+        <span class="host">主播：DJ 珊瑚礁</span>
+      </div>
+      <div class="sched-item">
+        <div class="sched-top"><span class="time">22:30</span><span class="st next">即将开始</span></div>
+        <div class="show"><b>声呐慢速 · 深潜氛围序列</b><span>万米之下，让声呐替你呼吸</span></div>
+        <span class="host">主播：浪里鲸</span>
+      </div>
+      <div class="sched-item">
+        <div class="sched-top"><span class="time">00:00</span><span class="st later">待播出</span></div>
+        <div class="show"><b>午夜珊瑚 · 听众点歌深夜场</b><span>全部曲目来自留言板听众点播</span></div>
+        <span class="host">主播：海星七号</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="viz">
+    <div class="sect-title">
+      <span class="tag">SONAR VISUAL</span><h2>深海声呐可视化</h2>
+      <svg class="wave-line" viewBox="0 0 160 8" preserveAspectRatio="none"><path d="M0 4 Q 10 1 20 4 T 40 4 T 60 4 T 80 4 T 100 4 T 120 4 T 140 4 T 160 4" fill="none" stroke="#D4FBF8" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="panel viz-panel">
+      <div class="panel-head"><h3>实时频谱回波</h3><span class="live">SONAR ON</span></div>
+      <div class="panel-body">
+        <div class="bars" aria-hidden="true">
+          <b style="height:34%"></b><b style="height:58%"></b><b style="height:42%"></b><b style="height:76%"></b>
+          <b style="height:52%"></b><b style="height:88%"></b><b style="height:36%"></b><b style="height:64%"></b>
+          <b style="height:48%"></b><b style="height:72%"></b><b style="height:30%"></b><b style="height:82%"></b>
+          <b style="height:56%"></b><b style="height:40%"></b><b style="height:68%"></b><b style="height:90%"></b>
+        </div>
+        <div class="viz-stats">
+          <div class="viz-stat"><div class="k">回波深度</div><div class="v">10,911<em> 米</em></div></div>
+          <div class="viz-stat"><div class="k">频道数</div><div class="v">8<em> 个</em></div></div>
+          <div class="viz-stat wide"><div class="k">本月开播时长</div><div class="v">412<em> 小时</em></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comm">
+    <div class="sect-title">
+      <span class="tag">COMMUNITY</span><h2>深海留言板</h2>
+      <svg class="wave-line" viewBox="0 0 160 8" preserveAspectRatio="none"><path d="M0 4 Q 10 1 20 4 T 40 4 T 60 4 T 80 4 T 100 4 T 120 4 T 140 4 T 160 4" fill="none" stroke="#D4FBF8" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="msg-list">
+      <div class="msg">
+        <span class="ava"><svg><use href="#ic-dolphin"></use></svg></span>
+        <div class="body"><b>深潜的小海豚</b><span class="t">21:46</span><p>《马里亚纳夜车》前奏一出我直接沉底了，这就是万米之下的感觉吗！</p></div>
+        <button class="like"><svg><use href="#ic-heart"></use></svg>214</button>
+      </div>
+      <div class="msg">
+        <span class="ava"><svg><use href="#ic-coral"></use></svg></span>
+        <div class="body"><b>珊瑚色少女</b><span class="t">21:31</span><p>今晚粉色合成器浓度刚刚好，求慢速场加一首旧的泳池青 Remix！</p></div>
+        <button class="like"><svg><use href="#ic-heart"></use></svg>188</button>
+      </div>
+      <div class="msg">
+        <span class="ava"><svg><use href="#ic-anchor"></use></svg></span>
+        <div class="body"><b>抛锚不走了</b><span class="t">21:12</span><p>连续听了三个月，声呐可视化开屏那一刻永远像第一次潜海。</p></div>
+        <button class="like"><svg><use href="#ic-heart"></use></svg>97</button>
+      </div>
+      <div class="msg">
+        <span class="ava"><svg><use href="#ic-fish"></use></svg></span>
+        <div class="body"><b>洄游鱼群一号</b><span class="t">20:58</span><p>像素海豚舞池太顶了，整段节拍我已经录下来循环了。</p></div>
+        <button class="like"><svg><use href="#ic-heart"></use></svg>156</button>
+      </div>
+    </div>
+    <form class="panel comm-form" onsubmit="return false">
+      <div class="panel-head"><h3>投递一条深海气泡</h3></div>
+      <div style="padding-top:16px">
+        <label for="nick">昵称</label>
+        <input id="nick" type="text" placeholder="例如：搁浅的收音机">
+        <label for="text">留言内容</label>
+        <textarea id="text" placeholder="写下你想对深海说的话，午夜场主播会挑中点播……"></textarea>
+        <button class="btn btn-primary" type="submit"><svg><use href="#ic-message"></use></svg>发送到深海</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span class="f-brand">鲸落电台 DEEP SEA FM</span>
+  <p>碧海电子 · 全天候深海频率 · 8 个频道，12,734 位听众与你同潜</p>
+  <div class="f-icons">
+    <a href="#now" aria-label="收音"><svg><use href="#ic-headphones"></use></svg></a>
+    <a href="#viz" aria-label="声呐"><svg><use href="#ic-radar"></use></svg></a>
+    <a href="#comm" aria-label="留言"><svg><use href="#ic-message"></use></svg></a>
+  </div>
+</footer>
+
+<!--ICONS--><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="ic-fish" viewBox="0 0 512 512"><path fill="currentColor" d="M443.9 30.89c-15.7 2.5-30.9 5.3-44 9.58c-13.5 4.4-24.9 10.12-33.7 18.09c17.2 3.33 34.3 8.43 50.1 15.3c.1-.58.3-1.16.4-1.73c1.9-7.79 6-14.79 10.8-21.53c4.9-6.76 10.7-13.35 16.4-19.71M317.8 71.93c-19.2.15-37.3 3.03-52 8.63c-20.9 7.95-34.6 20.54-38.8 38.94c-.9 3.8.2 13.1 5 23.5s12.9 22.1 24 32.5c22.1 20.8 55.5 36.7 100.3 29.9c20.5-3.1 37.4 3.2 47.2 16c9.8 12.9 13.2 30.5 13.4 50.3c.5 32.7-8.1 72.3-18.9 109.2c77.8-53.4 109.2-156.9 77.4-231.8c-17.5-41.1-75.9-69.75-132.7-75.89c-7-.77-14.1-1.17-21-1.27h-3.9zM61.39 84.51c-1.86 22.09-.41 44.59 2.78 66.19c10.85-12 23.14-23 36.73-32.6c-13.59-7.7-26.79-18.81-39.51-33.59m240.01 2.15a9.875 10.38 69.37 0 1 .1 0a9.875 10.38 69.37 0 1 9.3 5.94a9.875 10.38 69.37 0 1-5.8 13.1a9.875 10.38 69.37 0 1-13.4-5.1a9.875 10.38 69.37 0 1 5.8-13.11a9.875 10.38 69.37 0 1 4-.83m36 41.44c27.8 5.3 58.8 9.2 83.5 26.3s40.9 47.8 38.9 99.8l-18-.6c1.9-48.3-11.4-70.7-31.1-84.4c-19.8-13.7-48.3-18.1-76.7-23.5zm-160.6 1.8c-14.6 2.6-29.3 3-43.8.2c-5.1 17-9.8 34.7-13.3 51.9c20.4-14.7 40-32.6 57.1-52.1m-62.8 1.2C36.23 184.5 4.78 288 36.58 362.9c17.52 41.2 75.92 69.8 132.62 75.9c28.4 3.1 56.1.6 77-7.3c20.9-8 34.6-20.6 38.8-39c.9-3.8-.2-13.1-5-23.5s-12.9-22.1-24-32.5c-22.1-20.8-55.5-36.7-100.4-29.9c-20.4 3.1-37.3-3.2-47.1-16c-9.8-12.9-13.2-30.5-13.4-50.3c-.5-32.7 8.1-72.3 18.9-109.2m163.8 15.1a9.875 10.38 69.37 0 1 9.3 6a9.875 10.38 69.37 0 1-5.7 13.1a9.875 10.38 69.37 0 1-13.4-5.2a9.875 10.38 69.37 0 1 5.7-13a9.875 10.38 69.37 0 1 4.1-.9m87 76.4c-1.8.1-3.8.3-5.8.6c-15.3 2.3-29.6 2.2-42.8.3c8.4 19 26 34.7 45.5 49c-.8-6.8-1.6-13.9-1.7-21.2c-.1-9.2 1.1-19.1 4.8-28.7m-214.5 16.9c.8 6.8 1.6 13.9 1.7 21.2c.1 9.2-1.1 19.1-4.8 28.7c1.8-.1 3.8-.3 5.8-.6c15.3-2.3 29.6-2.2 42.8-.3c-8.4-19-26-34.7-45.5-49m-98.12 18.3l17.98.6c-1.85 48.3 11.4 70.7 31.14 84.4c19.8 13.7 48.3 18.1 76.7 23.5l-3.4 17.6c-27.8-5.3-58.8-9.2-83.5-26.3s-40.92-47.8-38.92-99.8M392.3 330c-20.4 14.7-40 32.6-57.1 52.1c14.6-2.6 29.3-3 43.8-.2c5.1-17 9.8-34.7 13.3-51.9m-157.6 15.9a9.875 10.38 69.37 0 1 9.4 5.9a9.875 10.38 69.37 0 1-5.8 13.1a9.875 10.38 69.37 0 1-13.4-5.1a9.875 10.38 69.37 0 1 5.8-13.1a9.875 10.38 69.37 0 1 4-.8m213.1 15.4c-10.8 12-23.1 23-36.7 32.6c13.6 7.8 26.8 18.8 39.5 33.6c1.9-22.1.4-44.5-2.8-66.2m-236.9 44.2a9.875 10.38 69.37 0 1 .1 0a9.875 10.38 69.37 0 1 9.3 5.9a9.875 10.38 69.37 0 1-5.8 13.1a9.875 10.38 69.37 0 1-13.4-5.1a9.875 10.38 69.37 0 1 5.8-13.1a9.875 10.38 69.37 0 1 4-.8M95.7 438.2c-.1.5-.3 1.1-.4 1.7c-1.9 7.8-5.95 14.8-10.8 21.5c-4.87 6.8-10.62 13.3-16.32 19.7c15.62-2.5 30.82-5.3 43.92-9.6c13.5-4.4 24.9-10.1 33.7-18c-17.2-3.4-34.3-8.5-50.1-15.3"/></svg></symbol>
+<symbol id="ic-trident" viewBox="0 0 512 512"><path fill="currentColor" d="M17.156 16.438v41.656L192.78 234.22l-51.436 51.405l-11.97 12L140.782 309l106.69 106.688l-24.532 24.53l125.75 53.844l-53.875-125.718l-23.407 23.406l-94.72-94.72l48.44-48.436l135.78 135.75l-23.97 23.937l125.72 53.876l-53.844-125.72l-23.968 23.97l-135.78-135.75l48.467-48.47l94.72 94.72l-23.375 23.406l125.72 53.844l-53.876-125.72l-24.533 24.533L309.5 140.28l-11.406-11.374l-11.97 11.97l-51.468 51.436L58.812 16.438z"/></svg></symbol>
+<symbol id="ic-anchor" viewBox="0 0 512 512"><path fill="currentColor" d="M90.53 23c-18.345 0-36.688 7.002-50.686 21c-27.996 27.996-27.994 73.38 0 101.375c21.776 21.776 54.08 26.603 80.53 14.5l53.69 53.688c-21.425 19.696-44 38.257-67.44 55.937l30.126 30.125c18.734-22.545 37.953-44.474 57.844-65.53l169.594 169.593c-51.845 40.444-120.866 53.838-192.813 42.562L173 424.906L72.47 404.47l95.405 88.405l1.97-26c86.593 36.97 177.603 34.61 241.343-11.75l63.062 21.313l-21.47-63.594c44.61-63.62 46.408-153.412 9.908-238.875l26.03-1.97l-88.406-95.375l20.438 100.53l21.344-1.624c11.278 71.983-2.168 141.017-42.656 192.876l-169.782-169.75c21.075-20.34 42.93-39.665 65.78-57.72l-30.123-30.124c-17.015 24.154-35.673 46.66-55.688 67.813l-53.97-53.97C167.834 98.183 163.032 65.814 141.22 44c-14-13.998-32.343-21-50.69-21m0 27.03c11.434.002 22.872 4.34 31.595 13.064c17.447 17.447 17.446 45.742 0 63.187c-17.446 17.447-45.71 17.447-63.156 0c-17.447-17.444-17.448-45.74 0-63.186C67.69 54.37 79.097 50.03 90.53 50.03"/></svg></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path fill="currentColor" d="M15 11h-2V9h2zm0 4h-2v-2h2zm-2 2h-2v-2h2zm0-8h-2V7h2zm-2-2H9V5h2zM9 21H7V3h2zm6-8h2v-2h-2zm-6 4h2v2H9z"/></svg></symbol>
+<symbol id="ic-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M13 22h-2v-2h2zm-2-2H9v-2h2zm4 0h-2v-2h2zm-6-2H7v-2h2zm8 0h-2v-2h2zM7 16H5v-2h2zm12 0h-2v-2h2zM5 14H3v-2h2zm16 0h-2v-2h2zM3 12H1V6h2zm20 0h-2V6h2zM13 8h-2V6h2zM5 6H3V4h2zm6 0H9V4h2zm4 0h-2V4h2zm6 0h-2V4h2zM9 4H5V2h4zm10 0h-4V2h4z"/></svg></symbol>
+<symbol id="ic-dolphin" viewBox="0 0 512 512"><path fill="currentColor" d="M123.22 47.23c29.498 15.152 55.025 36.05 55.53 67.366c-93.62 83.867-83.862 179.356-97.002 270.34c-67.68 55.552-67.57 90.948-60.9 101.227c3.94.743 29.11-25.94 48.326-30.397c14.23-4.094 12.284-15.99 16.273-25.275c2.438 14.55 7.17 22.612 17.133 25.485c12.874 3.36 44.932 28.15 51.53 25.504c1.374-20.382-26.01-63.854-48.028-90.087c41.012-63.28 81.365-136.458 211.162-207.77c-3.21-3.706-6.216-6.45-8.8-7.986l9.198-15.472c11.617 6.907 20.522 19.56 29.248 35.033c5.94 10.532 11.528 22.644 16.96 35.117c15.682-32.87 22.983-66.406 16.402-90.254l17.35-4.786a87 87 0 0 1 1.927 8.83c33.29-4.253 55.718-13.083 85.11-29.322c3.744-2.068 19.054-13.012-.117-16.03c12.62-9.017 7.54-12.063 1.973-15.152c-6.486-3.6-20.302-8.948-35.758-8.556c-12.124-27.863-39.63-47.772-82.225-47.696c-28.532.052-63.842 9.086-105.828 30.688C217.895 27.64 164.92 20.468 123.22 47.23m286.942 28.74a9 9 0 1 1 0 18a9 9 0 0 1 0-18"/></svg></symbol>
+<symbol id="ic-big-wave" viewBox="0 0 512 512"><path fill="currentColor" d="M319.406 75.156c-50.542.49-104.39 20.876-150.094 72.844c-10.232 9.65-19.88 19.59-29.187 29.313c-20.516 21.433-39.694 41.877-60.22 56.468c-18.484 13.142-37.73 21.617-61 22.75v89.876c53.93-32.793 59.934-67.832 115.595-136.312c6.38-6.524 12.727-13.19 19.125-19.875c9.96-10.407 20.016-20.803 30.563-30.657c46.422-36.83 92.022-27.93 107.218 2.5c4.6-49.27 57.958-30.564 66.813 18.875c6.91-33.696 20.327-44.354 34.03-31.625c-28.136 49.585-26.61 110.87-8.406 164.937c20.51 60.915 61.743 114.13 110.344 133.75v-20.563c-38.34-19.194-74.662-65.71-92.657-119.156c-15.937-47.336-17.777-99.07 2.75-141.655c8.492 16.92 16.342 43.406 21.94 79.53c17.992-84.587 54.762-72.463 56.624-10.593c42.998-66.287-52.197-161.48-163.438-160.406zm-35.656 95.78C194.225 181.69 66.158 359.648 43.625 494.97h91.25c1.02-133.954 71.114-282.045 148.875-324.033zm32.406 13.69c-76.76 49.056-114.574 208.732-109.812 310.343h78.437c-41.213-80.74-23.207-252.666 31.376-310.345zm21.875 26.218c-34.686 82.23-25.705 191.077 25.158 284.125h78c-75.605-53.774-120.09-190.455-103.157-284.126z"/></svg></symbol>
+<symbol id="ic-coral" viewBox="0 0 512 512"><path fill="currentColor" d="M292.5 25.06c-.4 9.84-.9 19.71-1.4 29.59c-3.8-.38-7.7-2.4-12.3-5.8c-6.9-5.12-14-13.21-21.2-20.3L245 41.43c6.4 6.27 13.9 15 23 21.84c6.3 4.69 14.1 8.57 22.6 9.22c-1.1 37.51-.4 74.91 6.9 111.21c-10.9 14.4-19.6 31-26 48.2c-1 2.7-1.9 5.4-2.9 8.1c-13.4-6-27.7-15.6-41.6-26.8c-13.7-34-14.6-68.6 5-95.7c9.8-6 14.6-17.76 16-29.81l-17.9-2.09c-1 9.34-6.4 16.3-8.9 17.1c-.2.1-.4.1-.6.2l-.1-.1c0 .1-.1.1-.1.2c-1 .2-2.1-.1-4.5-1.7c-3-2.06-7.3-6.96-11.9-15.69l-16 8.32c5.4 10.37 11.1 17.57 17.6 22.17c1.5 1 3 1.8 4.5 2.5c-11.5 22.1-13.4 47.1-8.5 72c-.9-.8-1.7-1.7-2.6-2.5c-24.7-24.5-43.3-48.2-56.6-60.1c-.9-9.9-1.5-17.9-.9-24.5c.9-10.73 3.7-17.78 12.9-26.71l-12.6-12.88c-11.6 11.36-17.1 24.16-18.3 38.09c-.7 9.3.1 19.7 1.3 31c-21.3-11.9-41.34-21.2-66.46-27.5L54 123c25.1 6.3 44.29 15.5 66.7 28.4c6.9 6.1 29.3 33.1 55.8 59.4c24.2 24 52.8 48.7 84.8 60.8c-3.2 23.7-.9 47.2 9.9 67c-6.4 6.7-12 13.8-16.9 21.2c-2.7 4.1-5.1 8.2-7.4 12.4c-22.2-7.7-52.1-26.6-76.8-47.8c-.7-.6-1.4-1.3-2.2-1.9c.3-7.2 3.2-15.7 7.8-24c5.8-10.5 14.2-20.4 21.6-27.1L185.2 258c-8.9 8.1-18.3 19.2-25.2 31.7c-3.2 5.8-6 11.9-7.8 18.2c-7.1-7-13.5-13.9-18.7-20.2c-9.3-11.4-14.6-22.2-15-24.5c-7.3-38.6-10.7-51.1-40.03-90.9l-25.77 19c7.18 9.7 12.44 17.1 16.43 23.2c-13.82 1.5-29.01-2.2-37.78-10.2l-12.1 13.4c15.54 14.1 38.51 18.3 58.95 13.6c3.77 9.4 5.25 19.2 8.8 37.9c.28 1.5.64 2.9 1.05 4.4h-1.03c-19.91.8-37.54 11.6-51.15 26.6l13.32 12.1c14.08-15.5 29.07-23.8 47.67-20.2c3.34 5.2 7.34 10.3 11.84 15.8c10.9 13.3 24.9 27.4 40.5 40.8c10.9 9.3 22.5 18.3 34.3 26.4c-21.2 8.1-52.6 12.5-76.5 8.5l-3 17.7c11.6 2 24 2.6 36.3 1.8c-1.3 4.7-1.4 9.6-.5 14.1c2 10.1 8.7 18.7 17.7 24.8l10.1-14.8c-5.8-4-9.3-9.2-10.2-13.6s-.2-8.3 4.8-13.1c14.7-2.8 28.5-7.4 39.7-13.8c10.7 6.1 21.5 11.3 32.1 15c-11.2 32.6-13 64.6-13.7 84.6h32c.9-27.3 4.6-72.3 28.7-108.8c9.8-14.8 22.6-28.5 40.5-39.3c23.6 4.6 46.6 9.7 67.6 17c-1.8 9.6-7.9 14.5-15.2 22.9c-3.8 4.5-7.9 10-9.8 17.3c-2 7.3-1.7 16 1.5 25.9l17.2-5.4c-2.5-7.6-2.3-12.2-1.4-15.8c1-3.6 3-6.6 6.2-10.2c5.4-6.3 14.8-14.4 18.4-28c10.2 4.5 19.8 9.7 28.6 16l10.4-14.7c-28-20-61.5-30.2-96-37.7c22.6-7.8 50.9-11.8 86.9-10.6c5.4 11.5 16.1 21.7 29.2 30l9.7-15.2c-17.3-11-25.5-23.9-24.7-32.6c.5-4.4 2.9-8.9 9.4-13.9c6.6-5 17.4-10.1 33.3-14l-4.4-17.5c-17.4 4.3-30.4 10-39.9 17.2c-5.2 4.1-9.5 8.8-12.2 13.9c-4.9-.1-9.4-.2-13.9-.1c-13.4.1-26 1-37.9 2.5c19.8-24 31.8-51.9 36.1-83l-17.7-2.5c-1.9 13-5.1 25.2-9.9 36.8c-5.5-.6-10.4-2.9-14.6-6.2c-5.8-4.7-9.9-11.6-11.1-17.7l-17.7 3.6c2.2 10.7 8.4 20.8 17.5 28.1c5 4 11.2 7.2 17.7 8.9c-7.8 13.8-18.1 26.4-30.9 38.1c-22.5 5.9-41.5 14.8-57.4 25.6c-6.7-19.3-5-47 4.9-73.8c10.6-28.4 29.9-54.2 49.9-66.7c4.9 2.1 10.4 3.1 15.7 3.4c11 .6 22.7-1.3 33.7-4c22.1-5.3 41.6-13.9 41.6-13.9l-7.2-16.5s-18.5 8.1-38.6 12.9c-10 2.4-20.4 4-28.5 3.5c-8-.4-12.5-2.5-14.6-5.7c-.8-1.3-1.2-3.8.6-8.6c1.8-4.9 5.6-11 9.9-16.7c8.5-11.3 18.6-20.8 18.6-20.8l-12.2-13.16S359.2 107.1 349.5 120c-4.9 6.5-9.5 13.6-12.3 21.2c-.9 2.4-1.6 4.9-2 7.5c-8.1 4.8-15.7 10.7-22.6 17.5c-6.8-44.5-4.3-92.12-2.2-140.32z"/></svg></symbol>
+<symbol id="ic-music" viewBox="0 0 24 24"><path fill="currentColor" d="M4 12h4v2H4zm-2 2h2v4H2zm2 4h4v2H4zM8 6h2v12H8zm10 0h2v12h-2zm-6 8h2v4h-2zm2-2h4v2h-4zm0 6h4v2h-4zM10 4h8v2h-8z"/></svg></symbol>
+<symbol id="ic-wave-crest" viewBox="0 0 512 512"><path fill="currentColor" d="M298.844 21.47c-19.177.074-37.7 9.793-43.156 29.06c-21.613-18.783-57.038-5.957-57.97 13.907c-.397.11-.79.234-1.187.344c-12.147-4.116-20.077-.304-24.186 7.44c-18.52-14.45-44.42-1.614-51.188 19.218c-14.786-17.19-42.58 4.042-30.406 25.124c.188.327.397.63.594.938a341 341 0 0 0-14.063 11.28a51.34 51.34 0 0 0-23.56-5.155c-13.145.303-26.367 5.78-36.19 17.625v118.063c6.726 4.154 16.51 6.48 24.94 5.375a372 372 0 0 0-16.75 58.437c-.277.918-.546 1.85-.782 2.813c-.782 3.182-1.24 6.21-1.407 9.093c-9.176 55.403-5.31 111.628 13.095 161.126H56.72c-15.91-39.335-21.726-84.3-18.095-129.875c20.554 13.602 55.617 7.05 63.563-25.31c7.245-29.515-15.273-47.982-38.126-47.876c-4.062.02-8.143.638-12.062 1.875c5.06-17.025 11.418-33.773 19.063-49.94a342 342 0 0 1 19.75-36.03c13.37 8.93 38.33 6.824 41.25-21c1.343 4.814 9.112 7.514 15.656 7.438c-10.532 23.45-18.023 48.2-22.564 73.343c-8.506 47.1-6.837 95.784 4.625 140.564c-22.214 3.28-24.636 38.295 1.22 38.844c4.18.087 7.748-.735 10.72-2.188c7.164 17.84 16.073 34.685 26.686 50.156h23.156c-45.083-57.982-62.535-143.55-48-224.03c.185-1.024.4-2.042.594-3.063c12.583 16.662 30.995 16.28 44.313 7.156c.098 7.433.444 14.858 1.06 22.25c6.366 76.193 39.422 149.527 91.626 197.686h29.156c-57.272-43.11-95.5-119.53-102.156-199.22c-5.615-67.22 10.893-136.265 56.125-190.155c-22.662 48.81-28.814 101.335-22.405 152.032c-10.69 7.01-16.59 20.936-7.063 35.813c4.65 7.262 10.705 10.994 16.938 12.125a330 330 0 0 0 6.72 20.78c25.606 71.122 74.834 133.122 135.936 168.626h43.28c-69.03-26.022-128.378-90.037-158.405-166.47c12.857.64 25.67-14.788 16.658-29.686c-3.872-6.39-9.452-9.026-14.97-9c3.396-7.17 3.52-15.913-2-24.53c-4.954-7.738-11.826-11.5-18.874-12.25c-5.378-44.973-.098-91.102 18.812-134.345l.906 1.75C273.37 181.75 290.925 240.357 322.625 289c10 15.346 21.402 29.735 33.906 42.938a20 20 0 0 0-3.592-.313c-19.654.194-25.004 31.01-1.75 36.72c15.508 3.807 23.524-8.896 21.687-20.408c34.925 31.702 76.562 54.554 119.906 64.094v-19.217c-59.818-14.523-117.576-57.376-154.5-114.032c-24.12-37.01-39.39-79.608-41.092-124c4.408-66.014 98.113-44.375 115.656-5.155c-6.523-34.758-23.54-58.183-46.094-73.188c15.407-13.958-4.283-37.503-20.813-26.156c-8.08-19.323-27.917-28.886-47.093-28.81zm-138.625 2c-2.13.103-4.395.752-6.72 2.03c-16.766 9.213-4.997 35.847 12.75 26.094c15.18-8.345 7.774-27.85-5.125-28.125c-.3-.008-.602-.016-.906 0zm264.155 22.874c-19.126-.404-22.245 28.57-2 29c20.526.43 21.4-28.59 2-29M53.5 75.687C43.338 76.05 33.672 88.067 40.562 100c10.167 17.61 36.35 2.13 25.594-16.5c-3.315-5.743-8.037-7.977-12.656-7.813m69.906 42.282c.402.812.812 1.623 1.28 2.436c2.326 4.027 5.03 7.26 7.97 9.813a320 320 0 0 0-29.875 30.936a44.6 44.6 0 0 0-10.25-20.78c6.11-5.04 12.437-9.807 18.907-14.376c4.71-1.154 9.05-4.033 11.97-8.03zM181 123.062a46.4 46.4 0 0 0 7.063 7.374a273 273 0 0 0-11.97 15.5a37.8 37.8 0 0 0-10.593-10.812a36.76 36.76 0 0 0 15.5-12.063zm240 51.593c-25.802.693-29.64 40.193-1.594 40.78c28.89.61 30.117-40.2 2.813-40.78c-.422-.01-.81-.01-1.22 0zm-244.188 4.625c3.198 9.806 12.542 14.786 22.125 13.69a286 286 0 0 0-5.718 25.124c-6.353-6.258-13.926-9.102-21.5-9.25c-3.403-.067-6.787.43-10.064 1.375a277 277 0 0 1 15.156-30.94zm280.47 42.22c-18.49-.39-21.542 27.59-1.97 28c19.844.417 20.725-27.608 1.97-28"/></svg></symbol>
+<symbol id="ic-headphones" viewBox="0 0 512 512"><path fill="currentColor" d="M256 51c-54.994 0-107.32 25.053-148.22 66.826l16.525 8.264C163.22 88.012 210.558 65 256 65c45.45 0 92.803 22.997 131.725 61.074l16.496-8.248C363.32 76.053 310.995 51 256 51M95.178 131.652C54.13 180.022 27.215 246.514 25.195 321h14.022c2.225-70.647 30.325-133.29 69.992-178.906c.695-.8 1.403-1.583 2.106-2.373l-16.138-8.068zm321.644 0l-16.107 8.055c.692.778 1.39 1.548 2.076 2.336C442.46 187.646 470.56 250.29 472.784 321h14.022c-2.02-74.486-28.935-140.978-69.983-189.348zM128.042 262.8c-3.485-.013-6.98 1.078-7.042 3.415V458c0 4 14 4 14 0V266c0-2.074-3.473-3.19-6.96-3.2zm255.917 0c-3.487.01-6.96 1.126-6.96 3.2v192c0 4 14 4 14 0V266.215c-.06-2.337-3.557-3.428-7.04-3.416zM103 275.73c-15.623 2.393-25.644 11.16-33.133 24.64C61.022 316.294 57 339 57 362s4.022 45.707 12.867 61.63c7.49 13.48 17.51 22.247 33.133 24.64zm306 0v172.54c15.623-2.393 25.644-11.16 33.133-24.64C450.978 407.706 455 385 455 362s-4.022-45.707-12.867-61.63c-7.49-13.48-17.51-22.247-33.133-24.64M25 339v46h14v-46zm448 0v46h14v-46z"/></svg></symbol>
+<symbol id="ic-volume" viewBox="0 0 24 24"><path fill="currentColor" d="M11 22H9v-2H7v-2h2V6H7V4h2V2h2zm8 0h-6v-2h6zm2-2h-2v-2h2zM7 18H5v-2h2zm10 0h-4v-2h4zm6 0h-2V6h2zM5 10H3v4h2v2H1V8h4zm14 6h-2V8h2zm-4-2h-2v-4h2zM7 8H5V6h2zm10 0h-4V6h4zm4-2h-2V4h2zm-2-2h-6V2h6z"/></svg></symbol>
+<symbol id="ic-radar" viewBox="0 0 512 512"><path fill="currentColor" d="M252.78 20.875c-1.302.012-2.6.03-3.905.063c-37.928.974-76.148 11.153-111.28 31.437C25.164 117.285-13.41 261.322 51.5 373.75s208.946 151.036 321.375 86.125c77.7-44.86 120.1-127.513 117.47-211.406c-3.563 65.847-35.898 128.573-91 169.374a218 218 0 0 1-35.814 25.844c-103.68 59.86-235.983 24.4-295.842-79.282c-59.86-103.68-24.43-235.984 79.25-295.844c35.64-20.576 74.67-29.88 112.968-29.03c63.304 1.4 124.623 30.57 165.438 82.53l-32.594 23.032c-33.27-42.835-84.01-66.6-136.063-67c-.96-.008-1.91-.012-2.875 0c-.964.01-1.943.038-2.906.062c-28.006.717-56.222 8.215-82.156 23.188c-82.99 47.914-111.508 154.322-63.594 237.312s154.32 111.51 237.313 63.594c51.37-29.66 81.862-81.724 86.28-136.78c-12.53 45.37-42.32 86.745-85.438 114.186c-.02.013-.043.018-.062.03l-.344.22a158 158 0 0 1-9.78 6.156c-74.245 42.865-168.918 17.494-211.782-56.75c-42.864-74.243-17.493-168.917 56.75-211.78c23.2-13.396 48.39-20.122 73.375-20.782c47.953-1.266 95.138 19.858 125.968 59.156l-39.844 28.156c-20.232-24.32-50.055-37.79-80.594-38.03c-1.17-.01-2.33 0-3.5.03c-17.035.432-34.176 4.995-49.938 14.094c-50.435 29.12-67.806 93.877-38.687 144.313c29.12 50.434 93.908 67.806 144.344 38.686c21.245-12.267 36.623-30.85 45.124-52.03c-18.815 21.064-44.364 36.888-73.938 44.155c-.04.013-.084.02-.125.033c-37.507 10.787-78.796-4.816-99.217-40.188c-24.07-41.688-9.845-94.712 31.843-118.78c13.028-7.523 27.143-11.314 41.156-11.69c25.66-.685 50.898 10.098 68.188 30.25l-41 28.97c-5.497-4.796-12.664-7.72-20.53-7.72c-17.277 0-31.283 14.007-31.283 31.282c0 17.276 14.004 31.282 31.282 31.282s31.28-14.007 31.28-31.283c0-1.187-.06-2.347-.188-3.5l120.094-57.312l4.03-1.75l-.06-.156l62.25-29.72l9.25-4.438l-5.282-8.812l-19.97-33.375l-5.155-8.625l-8.25 5.813l-8.095 5.718c-45.9-58.864-116.14-91.053-187.844-90.405z"/></svg></symbol>
+<symbol id="ic-message" viewBox="0 0 24 24"><path fill="currentColor" d="M20 2H4v2h16zm0 14H6v2h14zm2-12h-2v12h2zM4 4H2v18h2zm2 14H4v2h2z"/></svg></symbol>
+</svg><!--/ICONS-->
+</body>
+</html>

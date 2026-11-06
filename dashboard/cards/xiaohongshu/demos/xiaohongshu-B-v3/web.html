@@ -1,0 +1,455 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光记 — 生活方式种草社区</title>
+<style>
+  :root{
+    --brand:#FF2442;
+    --brand-comp:#FF2E4D;
+    --star:#FDBC5F;
+    --canvas:#F5F5F5;
+    --card:#FFFFFF;
+    --ink:rgba(48,48,52,.92);
+    --ink-2:rgba(48,48,52,.60);
+    --ink-3:rgba(48,48,52,.40);
+    --line:rgba(48,48,52,.10);
+    --wash:rgba(48,48,52,.05);
+    --press:rgba(48,48,52,.20);
+    --radius:12px;
+    --dur:.3s;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;}
+  body{
+    background:var(--canvas);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    font-weight:400;
+    letter-spacing:0;
+  }
+  button{font-family:inherit;letter-spacing:0;border:0;background:none;cursor:pointer;color:inherit;}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";}
+  svg.ic{width:1em;height:1em;display:block;fill:currentColor;}
+
+  /* ===== 顶栏 ===== */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(255,255,255,.94);
+    border-bottom:1px solid var(--wash);
+  }
+  .topbar-in{
+    max-width:1440px;margin:0 auto;
+    display:flex;align-items:center;gap:24px;
+    padding:12px 40px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;flex:none;}
+  .brand-mark{
+    width:32px;height:32px;border-radius:8px;background:var(--brand);
+    color:#fff;font-size:18px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .brand-name{font-size:20px;font-weight:600;color:var(--ink);}
+  .search-wrap{flex:1;display:flex;justify-content:center;}
+  .search{
+    width:min(420px,100%);height:36px;
+    background:var(--wash);border-radius:999px;
+    display:flex;align-items:center;gap:8px;
+    padding:0 16px;color:var(--ink-3);font-size:14px;
+    transition:background var(--dur);
+  }
+  .search:hover{background:var(--line);}
+  .search svg.ic{font-size:16px;flex:none;}
+  .search b{font-weight:400;}
+  .search .hot-tag{
+    margin-left:auto;flex:none;
+    font-size:12px;font-weight:500;color:#fff;
+    background:linear-gradient(90deg,#FF2442,#FF7A3D);
+    border-radius:999px;padding:1px 8px;
+  }
+  .top-actions{display:flex;align-items:center;gap:16px;flex:none;}
+  .top-btn{
+    display:flex;align-items:center;gap:6px;
+    font-size:14px;font-weight:500;color:var(--ink-2);
+    padding:8px 12px;border-radius:10px;
+    transition:background var(--dur),color var(--dur);
+  }
+  .top-btn:hover{background:var(--wash);color:var(--ink);}
+  .top-btn:active{background:var(--press);}
+  .top-btn svg.ic{font-size:20px;}
+  .pub-btn{
+    width:40px;height:40px;border-radius:999px;
+    background:var(--brand);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;
+    transition:transform var(--dur),background var(--dur);
+  }
+  .pub-btn:hover{background:var(--brand-comp);}
+  .pub-btn:active{transform:scale(.94);}
+
+  /* ===== 话题标签条 ===== */
+  .chips-bar{max-width:1440px;margin:0 auto;padding:16px 40px 0;}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;}
+  .chip{
+    font-size:14px;font-weight:400;color:var(--ink-2);
+    background:var(--card);border-radius:999px;
+    padding:7px 16px;
+    transition:color var(--dur),background var(--dur);
+  }
+  .chip:hover{color:var(--ink);}
+  .chip.on{color:var(--ink);font-weight:500;}
+  .chip.on .hash{color:var(--brand);font-weight:600;}
+  .hash{margin-right:2px;}
+
+  /* ===== 双列瀑布流 ===== */
+  .feed{
+    max-width:960px;margin:0 auto;
+    padding:16px 40px 64px;
+    column-count:2;column-gap:12px;
+  }
+  .note-card{
+    break-inside:avoid;margin-bottom:12px;
+    background:var(--card);border-radius:var(--radius);
+    overflow:hidden;cursor:pointer;
+    transition:box-shadow var(--dur),transform var(--dur);
+  }
+  .note-card:hover{box-shadow:0 6px 20px rgba(48,48,52,.10);}
+  .note-card:active{transform:scale(.99);}
+  .cover{position:relative;display:block;}
+  .cover img{width:100%;display:block;}
+  .cover-word{
+    position:absolute;left:12px;bottom:12px;right:12px;
+    color:#fff;font-weight:600;line-height:1.25;
+    font-size:22px;letter-spacing:0;
+    text-shadow:0 1px 8px rgba(0,0,0,.35);
+  }
+  .cover-album{
+    position:absolute;top:10px;right:10px;
+    display:flex;align-items:center;gap:4px;
+    background:rgba(0,0,0,.35);color:#fff;
+    font-size:12px;font-weight:500;border-radius:999px;padding:3px 10px;
+  }
+  .cover-album svg.ic{font-size:12px;}
+  .note-body{padding:10px 12px 12px;}
+  .note-title{
+    font-size:15px;font-weight:500;line-height:1.5;color:var(--ink);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .author-row{margin-top:8px;display:flex;align-items:center;gap:6px;}
+  .avatar{width:20px;height:20px;border-radius:999px;object-fit:cover;flex:none;}
+  .nickname{font-size:12px;color:var(--ink-3);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .like{
+    display:flex;align-items:center;gap:4px;
+    font-size:12px;color:var(--ink-3);
+    padding:2px 4px;border-radius:6px;
+    transition:color var(--dur);
+  }
+  .like svg.ic{font-size:14px;transition:color var(--dur),transform var(--dur);}
+  .like:hover{color:var(--brand-comp);}
+  .like.liked{color:var(--brand);}
+  .like.liked svg.ic{animation:pop .3s;}
+  @keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.25);}100%{transform:scale(1);}}
+
+  /* ===== 详情弹窗（PC 弹窗投影例外） ===== */
+  .mask{
+    position:fixed;inset:0;z-index:60;
+    background:rgba(48,48,52,.50);
+    opacity:0;visibility:hidden;
+    transition:opacity var(--dur),visibility var(--dur);
+  }
+  .mask.show{opacity:1;visibility:visible;}
+  .modal{
+    position:fixed;z-index:61;left:50%;top:50%;
+    width:min(960px,92vw);height:min(640px,86vh);
+    transform:translate(-50%,-46%);
+    background:var(--card);border-radius:16px;
+    box-shadow:0 24px 64px rgba(48,48,52,.20);
+    display:flex;overflow:hidden;
+    opacity:0;visibility:hidden;
+    transition:opacity var(--dur),transform var(--dur),visibility var(--dur);
+  }
+  .modal.show{opacity:1;visibility:visible;transform:translate(-50%,-50%);}
+  .modal-gallery{
+    flex:1.25;min-width:0;background:#1A1A1C;
+    display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;
+  }
+  .modal-gallery img{height:100%;flex:none;object-fit:contain;scroll-snap-align:center;}
+  .modal-main{
+    flex:1;min-width:0;display:flex;flex-direction:column;border-left:1px solid var(--wash);
+  }
+  .modal-author{
+    display:flex;align-items:center;gap:10px;
+    padding:14px 16px;border-bottom:1px solid var(--wash);flex:none;
+  }
+  .modal-author .avatar{width:36px;height:36px;}
+  .ma-info{flex:1;min-width:0;}
+  .ma-name{font-size:14px;font-weight:600;color:var(--ink);}
+  .ma-sub{font-size:12px;color:var(--ink-3);margin-top:2px;}
+  .follow-btn{
+    font-size:13px;font-weight:500;color:var(--brand-comp);
+    border:1px solid var(--brand-comp);border-radius:999px;
+    padding:5px 14px;transition:background var(--dur),color var(--dur);
+  }
+  .follow-btn:hover{background:var(--brand-comp);color:#fff;}
+  .follow-btn.on{background:var(--wash);color:var(--ink-3);border-color:transparent;}
+  .modal-scroll{flex:1;overflow-y:auto;padding:16px;}
+  .modal-title{font-size:20px;font-weight:600;line-height:1.4;color:var(--ink);}
+  .modal-date{font-size:12px;color:var(--ink-3);margin-top:6px;}
+  .modal-text{font-size:14px;line-height:1.8;color:var(--ink);margin-top:12px;}
+  .topic-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+  .topic-tag{font-size:13px;color:var(--ink-2);background:var(--wash);border-radius:999px;padding:4px 12px;}
+  .topic-tag b{font-weight:400;color:var(--brand-comp);}
+  .cmt-head{font-size:14px;font-weight:600;margin-top:20px;padding-bottom:8px;border-bottom:1px solid var(--wash);}
+  .cmt{display:flex;gap:10px;padding:12px 0;}
+  .cmt .avatar{width:28px;height:28px;}
+  .cmt-body{flex:1;min-width:0;}
+  .cmt-name{font-size:12px;color:var(--ink-3);}
+  .cmt-text{font-size:14px;line-height:1.6;color:var(--ink);margin-top:3px;}
+  .cmt-meta{font-size:12px;color:var(--ink-3);margin-top:5px;display:flex;gap:12px;}
+  .modal-bar{
+    flex:none;display:flex;align-items:center;
+    border-top:1px solid var(--wash);padding:10px 16px;gap:8px;
+  }
+  .bar-btn{
+    display:flex;align-items:center;gap:6px;
+    font-size:14px;color:var(--ink-2);
+    padding:6px 10px;border-radius:10px;
+    transition:color var(--dur),background var(--dur);
+  }
+  .bar-btn:hover{background:var(--wash);}
+  .bar-btn:active{background:var(--press);}
+  .bar-btn svg.ic{font-size:20px;transition:color var(--dur);}
+  .bar-btn.liked{color:var(--brand);}
+  .bar-btn.starred{color:var(--star);}
+  .bar-gap{flex:1;}
+  .modal-close{
+    position:absolute;top:12px;right:12px;
+    width:32px;height:32px;border-radius:999px;
+    background:var(--wash);color:var(--ink-2);
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+    transition:background var(--dur);
+  }
+  .modal-close:hover{background:var(--press);}
+
+  footer{padding:24px 40px 40px;text-align:center;font-size:12px;color:var(--ink-3);}
+</style>
+</head>
+<body>
+<!--ICONS-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="ic-add-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2z"/></symbol>
+<symbol id="ic-fire-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M12 23a7.5 7.5 0 0 1-5.138-12.963C8.204 8.774 11.5 6.5 11 1.5c6 4 9 8 3 14c1 0 2.5 0 5-2.47c.27.773.5 1.604.5 2.47A7.5 7.5 0 0 1 12 23"/></symbol>
+<symbol id="ic-folder-3-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12.414 5H21a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h7.414zM4 7v12h16V7z"/></symbol>
+<symbol id="ic-heart-2-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M20.243 4.757a6 6 0 0 1 .236 8.236l-8.48 8.492l-8.478-8.492a6 6 0 0 1 6.74-9.553L6.343 7.358l1.414 1.415L12 4.53l-.013-.014l.014.013a6 6 0 0 1 8.242.228"/></symbol>
+<symbol id="ic-heart-2-line" viewBox="0 0 24 24"><path fill="currentColor" d="M20.243 4.757a6 6 0 0 1 .236 8.236l-8.48 8.492l-8.478-8.492a6 6 0 0 1 8.48-8.464a6 6 0 0 1 8.242.228M5.172 6.172a4 4 0 0 0-.192 5.451L12 18.654l7.02-7.03a4 4 0 0 0-5.646-5.64l-4.202 4.203l-1.415-1.414l2.825-2.827l-.082-.069a4 4 0 0 0-5.328.295"/></symbol>
+<symbol id="ic-home-2-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M20 20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9H1l10.327-9.388a1 1 0 0 1 1.346 0L23 11h-3z"/></symbol>
+<symbol id="ic-home-2-line" viewBox="0 0 24 24"><path fill="currentColor" d="M19 21H5a1 1 0 0 1-1-1v-9H1l10.327-9.388a1 1 0 0 1 1.346 0L23 11h-3v9a1 1 0 0 1-1 1M6 19h12V9.157l-6-5.454l-6 5.454z"/></symbol>
+<symbol id="ic-menu-search-line" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M10 8.5a5.5 5.5 0 1 1 10.032 3.117l2.675 2.676l-1.414 1.414l-2.675-2.675A5.5 5.5 0 0 1 10 8.5M3 4h5v2H3zm0 7h5v2H3zm18 7v2H3v-2z"/></symbol>
+<symbol id="ic-message-2-line" viewBox="0 0 24 24"><path fill="currentColor" d="M6.455 19L2 22.5V4a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1zm-.692-2H20V5H4v13.385zM11 10h2v2h-2zm-4 0h2v2H7zm8 0h2v2h-2z"/></symbol>
+<symbol id="ic-share-line" viewBox="0 0 24 24"><path fill="currentColor" d="m13.12 17.023l-4.199-2.29a4 4 0 1 1 0-5.465l4.2-2.29a4 4 0 1 1 .958 1.755l-4.2 2.29a4 4 0 0 1 0 1.954l4.2 2.29a4 4 0 1 1-.959 1.755M6 14a2 2 0 1 0 0-4a2 2 0 0 0 0 4m11-6a2 2 0 1 0 0-4a2 2 0 0 0 0 4m0 12a2 2 0 1 0 0-4a2 2 0 0 0 0 4"/></symbol>
+<symbol id="ic-star-fill" viewBox="0 0 24 24"><path fill="currentColor" d="m12 18.26l-7.053 3.948l1.575-7.928L.588 8.792l8.027-.952L12 .5l3.385 7.34l8.027.952l-5.934 5.488l1.575 7.928z"/></symbol>
+<symbol id="ic-star-line" viewBox="0 0 24 24"><path fill="currentColor" d="m12 18.26l-7.053 3.948l1.575-7.928L.588 8.792l8.027-.952L12 .5l3.385 7.34l8.027.952l-5.934 5.488l1.575 7.928zm0-2.292l4.247 2.377l-.948-4.773l3.573-3.305l-4.833-.573l-2.038-4.419l-2.039 4.42l-4.833.572l3.573 3.305l-.948 4.773z"/></symbol>
+<symbol id="ic-user-3-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M20 22H4v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5zm-8-9a6 6 0 1 1 0-12a6 6 0 0 1 0 12"/></symbol>
+<symbol id="ic-user-3-line" viewBox="0 0 24 24"><path fill="currentColor" d="M20 22h-2v-2a3 3 0 0 0-3-3H9a3 3 0 0 0-3 3v2H4v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5zm-8-9a6 6 0 1 1 0-12a6 6 0 0 1 0 12m0-2a4 4 0 1 0 0-8a4 4 0 0 0 0 8"/></symbol>
+</svg>
+<!--/ICONS-->
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark">拾</div>
+      <div class="brand-name">拾光记</div>
+    </div>
+    <div class="search-wrap">
+      <button class="search" id="searchBtn">
+        <svg class="ic"><use href="#ic-menu-search-line"></use></svg>
+        <b>搜索 想住的出租屋</b>
+        <span class="hot-tag">热</span>
+      </button>
+    </div>
+    <div class="top-actions">
+      <button class="top-btn"><svg class="ic"><use href="#ic-folder-3-line"></use></svg>收藏夹</button>
+      <button class="pub-btn" aria-label="发布"><svg class="ic"><use href="#ic-add-fill"></use></svg></button>
+      <button class="top-btn"><svg class="ic"><use href="#ic-user-3-line"></use></svg>我的</button>
+    </div>
+  </div>
+</header>
+
+<div class="chips-bar">
+  <div class="chips">
+    <button class="chip on"><span class="hash">#</span>全部</button>
+    <button class="chip"><span class="hash">#</span>出租屋改造</button>
+    <button class="chip"><span class="hash">#</span>一人食晚餐</button>
+    <button class="chip"><span class="hash">#</span>周末去露营</button>
+    <button class="chip"><span class="hash">#</span>通勤穿搭公式</button>
+    <button class="chip"><span class="hash">#</span>手帐排版</button>
+    <button class="chip"><span class="hash">#</span>城市夜骑</button>
+  </div>
+</div>
+
+<main class="feed" id="feed"></main>
+
+<div class="mask" id="mask"></div>
+<aside class="modal" id="modal" aria-hidden="true">
+  <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+  <div class="modal-gallery" id="mGallery"></div>
+  <div class="modal-main">
+    <div class="modal-author">
+      <img class="avatar" id="mAvatar" alt="">
+      <div class="ma-info">
+        <div class="ma-name" id="mName"></div>
+        <div class="ma-sub num" id="mFans"></div>
+      </div>
+      <button class="follow-btn" id="followBtn">关注</button>
+    </div>
+    <div class="modal-scroll">
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-date num" id="mDate"></div>
+      <div class="modal-text" id="mText"></div>
+      <div class="topic-tags" id="mTags"></div>
+      <div class="cmt-head num" id="mCmtHead"></div>
+      <div id="mCmts"></div>
+    </div>
+    <div class="modal-bar">
+      <button class="bar-btn" id="mLike"><svg class="ic"><use href="#ic-heart-2-line"></use></svg><span class="num" id="mLikeN"></span></button>
+      <button class="bar-btn" id="mStar"><svg class="ic"><use href="#ic-star-line"></use></svg><span class="num" id="mStarN"></span></button>
+      <button class="bar-btn"><svg class="ic"><use href="#ic-message-2-line"></use></svg><span class="num" id="mCmtN"></span></button>
+      <span class="bar-gap"></span>
+      <button class="bar-btn" aria-label="分享"><svg class="ic"><use href="#ic-share-line"></use></svg></button>
+    </div>
+  </div>
+</aside>
+
+<footer>拾光记 · 记下别人的生活，过好自己的日子</footer>
+
+<script>
+(function(){
+  var U = function(id,w,h){return "https://images.unsplash.com/"+id+"?w="+w+(h?("&h="+h+"&fit=crop"):"")+"&q=80&auto=format";};
+  var NOTES = [
+    {t:"12㎡出租屋爆改｜一面墙的置顶书桌角落",a:"阿岚不加班",av:"photo-1494790108377-be9c29b29330",like:"2.4万",fans:"8.6万",date:"3 天前",
+     cov:["photo-1522708323590-d24dbb6b0267",600,800],
+     gal:["photo-1522708323590-d24dbb6b0267","photo-1493809842364-78817a7a769f","photo-1499951360447-b19be8fe80f5"],
+     txt:"搬进来第七个月，终于把这面白墙用起来了。搁板是一米二的白橡木，桌腿换了可升降的，白天办公晚上写字，一盏落地灯够用。最满意的是洞洞板，钥匙、胶带、信封全上墙，桌面常年只剩一杯咖啡。",
+     tags:["出租屋改造","租房好物","书桌角落"],
+     cmts:[["慢慢住","洞洞板求链接！我房东不让打孔呜呜","312 赞"],["北屿","白橡木色好温柔，收藏了等发工资","87 赞"]],cn:"1024"},
+    {t:"一人食第 46 晚｜番茄浓汤面的极简做法",a:"小满食堂",av:"photo-1500648767791-00dcc994a43e",like:"8712",fans:"3.2万",date:"昨天",
+     cov:["photo-1504674900247-0877df9cc836",600,600],
+     gal:["photo-1504674900247-0877df9cc836","photo-1512621776951-a57141f2eefd","photo-1467003909585-2f8a72700288"],
+     txt:"两个人吃是晚餐，一个人吃就是照顾自己。番茄要炒到出沙，加一勺番茄膏，汤才够浓；面煮到八分熟再丢进汤里，吸饱汁水。全程十五分钟，锅只脏一个。",
+     tags:["一人食","快手晚餐","汤面"],
+     cmts:[["阿汤","试了，真的出沙关键在小火慢炒","156 赞"],["晚风食堂","周五下班就吃这个！","64 赞"]],cn:"318"},
+    {t:"周末去露营｜新手第一次过夜清单（避坑版）",a:"野岛扎营中",av:"photo-1534528741775-53994a69daeb",like:"1.3万",fans:"12万",date:"2 天前",
+     cov:["photo-1504280390367-361c6d9f38f3",600,900],
+     gal:["photo-1504280390367-361c6d9f38f3","photo-1478131143081-80f7f84ca84d","photo-1510312305653-8ed496efae75"],
+     txt:"第一次过夜营，血泪总结：气垫比睡袋重要，防潮垫一定带满；天幕选白色，下午四点后基本告别暴晒；食材提前一晚腌好，现场只做加热。炉头选一体式的，别为了颜值买分体。",
+     tags:["露营","新手清单","周末出走"],
+     cmts:[["山系小雨","气垫真的，第一晚没睡好全是它的锅","420 赞"],["半糖","清单截图了，这周末就去","201 赞"]],cn:"876"},
+    {t:"通勤穿搭公式｜一件燕麦色开衫的五种下班形态",a:"枝枝穿什么",av:"photo-1544005313-94ddf0286df2",like:"5630",fans:"5.8万",date:"4 天前",
+     cov:["photo-1483985988355-763728e1935b",600,800],
+     gal:["photo-1483985988355-763728e1935b","photo-1445205170230-053b83016050","photo-1594633312681-425c7b97ccd1"],
+     txt:"开会塞进西装外套里是安静版，下班拆掉衬衫只留开衫是咖啡版，周五配牛仔裙直接去市集。一件开衫的五种形态，全靠包里的丝巾和一双帆布鞋切换。",
+     tags:["通勤穿搭","开衫","一衣多穿"],
+     cmts:[["蓝椰","丝巾那套绝了，明天就抄作业","230 赞"],["一颗李","燕麦色真的是黄皮救星","98 赞"]],cn:"210"},
+    {t:"手帐排版｜周计划只留三行，反而坚持了两年",a:"纸间慢递",av:"photo-1438761681033-6461ffad8d80",like:"9204",fans:"7.4万",date:"1 天前",
+     cov:["photo-1512314889357-e157c22f938d",600,750],
+     gal:["photo-1512314889357-e157c22f938d","photo-1518998053901-5348d3961a04","photo-1456735190827-d1262f71b8a3"],
+     txt:"以前一页塞满三十个待办，一周写两页就放弃。现在只留三行：本周最重要的事、想留住的瞬间、下周少做的一件事。本子从计划表变成了相册，翻回去全是生活。",
+     tags:["手帐","周计划","极简排版"],
+     cmts:[["墨水猫","「下周少做的一件事」这个栏目太妙了","305 赞"],["纸飞机","两年坚持者前来拜见","77 赞"]],cn:"445"},
+    {t:"城市夜骑路线｜沿江 18 公里，终点是糖水铺",a:"夜风骑士",av:"photo-1506794778202-cad84cf45f1d",like:"3.1万",fans:"22万",date:"3 天前",
+     cov:["photo-1477959858617-67f85cf4f1df",600,680],
+     gal:["photo-1477959858617-67f85cf4f1df","photo-1449824913935-59a10b8d2000","photo-1519501025264-65ba15a82390"],
+     txt:"晚上八点出发，避开车流的主干道，全程江边绿道。骑到一半会在旧灯塔停留十分钟，那是整条线最安静的地方。终点永远定在糖水铺，杨枝甘露是给自己的完赛奖牌。",
+     tags:["夜骑","骑行路线","城市探索"],
+     cmts:[["追风少年","灯塔那段我熟！周末偶遇一下","512 赞"],["甜甜","糖水铺叫什么，想去打卡","189 赞"]],cn:"1532"},
+    {t:"窗台香草园｜薄荷迷迭香的自救与丰收",a:"一盆一世界",av:"photo-1487412720507-e7ab37603c6f",like:"4388",fans:"1.9万",date:"6 天前",
+     cov:["photo-1416879595882-3373a0480b5b",600,820],
+     gal:["photo-1416879595882-3373a0480b5b","photo-1466692476868-aef1dfb1e735","photo-1524594154908-edd0b3479ad9"],
+     txt:"养死三盆薄荷之后才明白：它不是怕晒，是怕闷。换到通风最好的窗台，两天一次透水，一个月就疯长。迷迭香反过来，宁干勿湿。现在泡茶、烤面包都去窗台现摘。",
+     tags:["窗台植物","香草","阳台花园"],
+     cmts:[["绿手指","薄荷怕闷，记下来了","128 赞"],["一颗葱","迷迭香烤鸡肩肉绝配","52 赞"]],cn:"167"},
+    {t:"早餐计划｜电饭煲预约的燕麦酸奶碗七日搭配",a:"晨光小灶",av:"photo-1531123897727-8f129e1688ce",like:"6891",fans:"4.5万",date:"5 天前",
+     cov:["photo-1490474418585-ba9bad8fd0ea",600,700],
+     gal:["photo-1490474418585-ba9bad8fd0ea","photo-1484723091739-30a097e8f929","photo-1506084868230-bb9d95c24759"],
+     txt:"睡前一分钟：燕麦、水、一小撮奇亚籽丢进饭煲，预约到早上六点。起来只做两件事——铺酸奶、摆水果。周一蓝莓周三香蕉，周末煎个蛋奖励自己。再也没在地铁站啃过包子。",
+     tags:["早餐","燕麦碗","提前备餐"],
+     cmts:[["早八人","被「再也没在地铁站啃过包子」击中","236 赞"],["一颗莓","奇亚籽是灵魂","71 赞"]],cn:"289"}
+  ];
+  var CREDIT = "图源 Unsplash 演示";
+
+  function likeHTML(n){return '<svg class="ic"><use href="#ic-heart-2-line"></use></svg><span class="num">'+n+'</span>';}
+  function build(){
+    var feed=document.getElementById("feed");
+    var html="";
+    NOTES.forEach(function(note,i){
+      html+='<article class="note-card" data-i="'+i+'">'
+        +'<div class="cover"><img src="'+U(note.cov[0],note.cov[1],note.cov[2])+'" alt="'+note.t+'" loading="lazy">'
+        +(note.gal.length>1?'<span class="cover-album num"><svg class="ic"><use href="#ic-message-2-line"></use></svg>'+note.gal.length+'</span>':'')
+        +'</div><div class="note-body"><div class="note-title">'+note.t+'</div>'
+        +'<div class="author-row"><img class="avatar" src="'+U(note.av,80,80)+'" alt="'+note.a+'"><span class="nickname">'+note.a+'</span>'
+        +'<button class="like num" data-i="'+i+'">'+likeHTML(note.like)+'</button></div></div></article>';
+    });
+    feed.innerHTML=html;
+    feed.addEventListener("click",function(e){
+      var like=e.target.closest(".like");
+      if(like){like.classList.toggle("liked");e.stopPropagation();return;}
+      var card=e.target.closest(".note-card");
+      if(card)openModal(+card.dataset.i);
+    });
+  }
+  var cur=-1;
+  function openModal(i){
+    cur=i;var n=NOTES[i];
+    document.getElementById("mGallery").innerHTML=n.gal.map(function(id,k){
+      return '<img src="'+U(id,700,900)+'" alt="'+n.t+' 图'+(k+1)+'" loading="lazy">';
+    }).join("");
+    document.getElementById("mAvatar").src=U(n.av,80,80);
+    document.getElementById("mName").textContent=n.a;
+    document.getElementById("mFans").textContent=n.fans+" 位关注的人";
+    document.getElementById("mTitle").textContent=n.t;
+    document.getElementById("mDate").textContent=n.date+" · "+CREDIT;
+    document.getElementById("mText").textContent=n.txt;
+    document.getElementById("mTags").innerHTML=n.tags.map(function(t){return '<span class="topic-tag"><b>#</b>'+t+'</span>';}).join("");
+    document.getElementById("mCmtHead").textContent="共 "+n.cn+" 条评论";
+    document.getElementById("mCmts").innerHTML=n.cmts.map(function(c){
+      return '<div class="cmt"><img class="avatar" src="'+U("photo-1517841905240-472988babdf9",60,60)+'" alt="'+c[0]+'"><div class="cmt-body"><div class="cmt-name">'+c[0]+'</div><div class="cmt-text">'+c[1]+'</div><div class="cmt-meta num"><span>'+c[2]+'</span><span>回复</span></div></div></div>';
+    }).join("");
+    var lk=document.getElementById("mLike");lk.classList.remove("liked");
+    lk.querySelector("use").setAttribute("href","#ic-heart-2-line");
+    document.getElementById("mLikeN").textContent=n.like;
+    var st=document.getElementById("mStar");st.classList.remove("starred");
+    st.querySelector("use").setAttribute("href","#ic-star-line");
+    document.getElementById("mStarN").textContent="收藏";
+    document.getElementById("mCmtN").textContent=n.cn;
+    document.getElementById("followBtn").classList.remove("on");
+    document.getElementById("followBtn").textContent="关注";
+    document.getElementById("mask").classList.add("show");
+    document.getElementById("modal").classList.add("show");
+  }
+  function closeModal(){
+    document.getElementById("mask").classList.remove("show");
+    document.getElementById("modal").classList.remove("show");
+  }
+  document.getElementById("mask").addEventListener("click",closeModal);
+  document.getElementById("modalClose").addEventListener("click",closeModal);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+  document.getElementById("followBtn").addEventListener("click",function(){
+    var on=this.classList.toggle("on");
+    this.textContent=on?"已关注":"关注";
+  });
+  document.getElementById("mLike").addEventListener("click",function(){
+    var on=this.classList.toggle("liked");
+    this.querySelector("use").setAttribute("href",on?"#ic-heart-2-fill":"#ic-heart-2-line");
+  });
+  document.getElementById("mStar").addEventListener("click",function(){
+    var on=this.classList.toggle("starred");
+    this.querySelector("use").setAttribute("href",on?"#ic-star-fill":"#ic-star-line");
+    document.getElementById("mStarN").textContent=on?"已收藏":"收藏";
+  });
+  build();
+})();
+</script>
+</body>
+</html>

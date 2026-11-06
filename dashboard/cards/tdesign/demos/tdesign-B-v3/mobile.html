@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汇援 · 客服工单 H5</title>
+<style>
+  :root{
+    --brand:#0052D9; --brand-hover:#366EF4; --brand-active:#003CAB; --brand-disabled:#B5C7FF;
+    --success:#2BA471; --warning:#E37318; --error:#D54941;
+    --page:#EEEEEE; --surface-2:#F3F3F3; --surface:#FFFFFF;
+    --line:#E8E8E8; --line-strong:#DDDDDD;
+    --text-1:rgba(0,0,0,.9); --text-2:rgba(0,0,0,.6); --text-3:rgba(0,0,0,.4); --text-4:rgba(0,0,0,.26);
+    --shadow-2:0 3px 8px rgba(0,0,0,.10);
+    --ease-out:cubic-bezier(0,0,.15,1);
+    --r-ctl:3px; --r-card:6px; --r-modal:9px;
+    --font:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    --mono:"SF Mono","JetBrains Mono",Consolas,monospace;
+  }
+  html[data-theme="dark"]{
+    --brand:#4582E6;
+    --page:#181818; --surface-2:#1F1F1F; --surface:#242424;
+    --line:#333333; --line-strong:#3D3D3D;
+    --text-1:rgba(255,255,255,.9); --text-2:rgba(255,255,255,.6); --text-3:rgba(255,255,255,.4); --text-4:rgba(255,255,255,.26);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{font:14px/22px var(--font);color:var(--text-1);background:var(--page);transition:background .24s var(--ease-out)}
+  button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
+  svg.ic{width:16px;height:16px;flex:none;fill:currentColor}
+
+  .app{max-width:100%;min-height:100vh}
+  /* 顶栏 */
+  .bar{position:sticky;top:0;z-index:20;height:48px;background:var(--brand);color:#fff;display:flex;align-items:center;padding:0 16px;gap:8px}
+  .bar h1{font-size:17px;font-weight:600;flex:1}
+  .bar .icon-btn{width:32px;height:32px;border-radius:var(--r-ctl);display:flex;align-items:center;justify-content:center;color:#fff;transition:background .2s var(--ease-out)}
+  .bar .icon-btn:active{background:rgba(255,255,255,.16)}
+  .bar .avatar{width:28px;height:28px;border-radius:50%;overflow:hidden}
+  .bar .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+  .wrap{padding:12px;display:grid;gap:12px}
+
+  /* 卡片 */
+  .card{background:var(--surface);border-radius:var(--r-card);overflow:hidden}
+  .card-hd{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .card-hd h2{font-size:16px;font-weight:600}
+  .card-hd .more{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:13px;color:var(--text-3)}
+  .card-pad{padding:12px 16px}
+
+  /* 统计横滑 */
+  .stats{display:grid;grid-auto-flow:column;grid-auto-columns:44%;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .stats::-webkit-scrollbar{display:none}
+  .stat{background:var(--surface);border-radius:var(--r-card);padding:12px 16px}
+  .stat-label{font-size:12px;color:var(--text-3)}
+  .stat-num{font-size:24px;font-weight:600;font-family:var(--mono);margin-top:2px}
+  .stat-sub{font-size:12px;color:var(--text-2);margin-top:2px}
+  .up{color:var(--success)}.down{color:var(--error)}
+
+  /* 分段器 */
+  .seg{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-radius:var(--r-card);padding:2px;gap:2px}
+  .seg button{height:32px;border-radius:2px;font-size:13px;color:var(--text-2);transition:all .2s var(--ease-out)}
+  .seg button.on{background:var(--brand);color:#fff;font-weight:600}
+  .seg button:not(.on):active{background:var(--surface-2)}
+
+  /* 工单卡列表 */
+  .tcard{background:var(--surface);border-radius:var(--r-card)}
+  .tcard + .tcard{margin-top:8px}
+  .t-top{display:flex;align-items:center;gap:8px;padding:12px 16px 0}
+  .t-id{font-family:var(--mono);font-size:12px;color:var(--text-3)}
+  .bdg{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;border-radius:var(--r-ctl);font-size:11px;line-height:1}
+  .bdg svg{width:12px;height:12px;fill:currentColor}
+  .bdg-warn{background:rgba(227,115,24,.08);color:var(--warning)}
+  .bdg-danger{background:rgba(213,73,65,.08);color:var(--error)}
+  .bdg-ok{background:rgba(43,164,113,.08);color:var(--success)}
+  .bdg-info{background:rgba(0,82,217,.06);color:var(--brand)}
+  .bdg-gray{background:var(--surface-2);color:var(--text-3)}
+  .t-title{padding:6px 16px 0;font-size:15px;line-height:24px}
+  .t-meta{display:flex;align-items:center;gap:12px;padding:8px 16px 12px;font-size:12px;color:var(--text-3)}
+  .t-meta b{font-weight:400;color:var(--text-2)}
+  .t-foot{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--line);background:var(--surface)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 16px;border-radius:var(--r-ctl);font-size:14px;transition:all .2s var(--ease-out)}
+  .btn-outline{border:1px solid var(--line-strong);color:var(--text-1);background:var(--surface)}
+  .btn-outline:active{border-color:var(--brand);color:var(--brand)}
+  .btn-primary{background:var(--brand);color:#fff;flex:1}
+  .btn-primary:active{background:var(--brand-active)}
+
+  /* 处理流 */
+  .flow{display:flex;align-items:center;padding:14px 16px;gap:4px}
+  .fs{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:56px;font-size:11px;color:var(--text-3)}
+  .fs .n{width:20px;height:20px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:11px;font-family:var(--mono);background:var(--surface)}
+  .fs.done{color:var(--text-2)}
+  .fs.done .n{background:var(--brand);border-color:var(--brand);color:#fff}
+  .fs.cur{color:var(--brand);font-weight:600}
+  .fs.cur .n{border-color:var(--brand);color:var(--brand)}
+  .fs-lk{flex:1;height:1px;background:var(--line-strong)}
+  .fs.done + .fs-lk{background:var(--brand)}
+
+  /* 绩效 */
+  .kpi{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .kpi:last-child{border-bottom:none}
+  .kpi span{color:var(--text-2)}
+  .kpi b{font-family:var(--mono);font-weight:400}
+  .bar-row{margin-top:8px}
+  .bar-row .lb{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2)}
+  .bar-row .lb b{font-family:var(--mono);font-weight:400;color:var(--text-1)}
+  .bar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;border-radius:3px;background:var(--brand)}
+
+  /* 知识库 */
+  .kb{display:flex;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .kb:last-child{border-bottom:none}
+  .kb svg{color:var(--text-3);margin-top:1px}
+  .kb .kt{font-size:13px;color:var(--text-1)}
+  .kb .km{font-size:12px;color:var(--text-3);margin-top:2px}
+  .kb:active .kt{color:var(--brand)}
+
+  /* 底部导航 */
+  .tabbar{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;font-size:11px;color:var(--text-3);text-decoration:none;transition:color .2s var(--ease-out)}
+  .tabbar a.on{color:var(--brand);font-weight:600}
+  .fade-up{animation:fadeUp .28s var(--ease-out) both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<!--ICONS-->
+  <symbol id="ic-dashboard" viewBox="0 0 24 24"><path fill="currentColor" d="M18.313 16.903a7.96 7.96 0 0 0 1.454-6.825a8.03 8.03 0 0 0-2.561-4.152a8 8 0 0 0-3.908-1.821c-5.147-.839-9.734 3.433-9.265 8.625a7.97 7.97 0 0 0 1.654 4.173c.162-.162.314-.301.542-.366a1.01 1.01 0 0 1 1.271.945c.005.278-.105.504-.28.712l-.849.88c-.41.385-1.008.405-1.425.014c-.556-.52-1.037-1.161-1.438-1.805c-2.312-3.71-1.92-8.551.945-11.844C8.621.648 16.163.914 19.987 5.982a10 10 0 0 1 1.59 3.13a10.08 10.08 0 0 1-1.085 8.171q-.409.655-.914 1.242c-.429.498-.897 1.087-1.625.773a1 1 0 0 1-.324-.224l-.849-.88c-.175-.208-.285-.434-.28-.712a1.01 1.01 0 0 1 1.271-.945c.228.065.38.204.542.366M13 12.273C14.76 13.366 14.029 16 12 16s-2.76-2.634-1-3.727V7c.031-.544.431-1 1-1s.969.456 1 1Z"/></symbol>
+  <symbol id="ic-ticket" viewBox="0 0 24 24"><path fill="currentColor" d="M14.034 13.241c.226-.842 1.396-.996 1.832-.241c.169.292.155.679.134 1c-.018.271-.096.511-.293.707c-.25.25-.624.351-.966.259c-.704-.189-.782-.846-.741-1.466Zm0-3.5c.226-.842 1.396-.996 1.832-.241c.169.292.155.679.134 1c-.018.271-.096.511-.293.707c-.25.25-.624.351-.966.259c-.704-.189-.782-.846-.741-1.466Zm5.371-5.712C20.919 4.213 21.955 5.519 22 7v10c-.015.505-.122 1.003-.374 1.446a3.2 3.2 0 0 1-.453.619c-.564.607-1.356.91-2.173.935h-2c-.427-.027-.803-.258-.946-.677c-.072-.21-.038-.43-.108-.639a1.005 1.005 0 0 0-.946-.681c-.424 0-.812.278-.946.681c-.063.188-.024.168-.057.396c-.061.424-.322.78-.751.889L13 20H5c-.817-.025-1.609-.328-2.173-.935C2.294 18.493 2.023 17.778 2 17V7c.051-1.697 1.303-2.949 3-3h8l.246.031c.429.109.69.465.751.889c.033.228-.006.208.057.396c.134.403.522.681.946.681s.812-.278.946-.681c.137-.411-.003-.701.376-1.051c.193-.178.421-.249.678-.265c.075-.005 1.74-.051 2.405.029M17.826 18c.908 0 2.124.213 2.174-1.04V7.04C19.95 5.787 18.734 6 17.826 6c-1.093 2.669-4.559 2.669-5.652 0H5.04c-.622.025-1.015.418-1.04 1.04v9.92c.014.336.132.641.412.845c.188.138.398.186.628.195h7.134c1.092-2.669 4.56-2.669 5.652 0"/></symbol>
+  <symbol id="ic-listcheck" viewBox="0 0 24 24"><path fill="currentColor" d="m4.975 17.564l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm15.284.47c1.098.294.945 1.887-.259 1.966H9c-.543-.036-1-.428-1-1s.457-.964 1-1h11Zm-15.284-7.47l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm15.284.47c1.098.294.945 1.887-.259 1.966H9c-.543-.036-1-.428-1-1s.457-.964 1-1h11ZM4.975 3.564l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm15.284.47c1.098.294.945 1.887-.259 1.966H9c-.543-.036-1-.428-1-1s.457-.964 1-1h11Z"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24"><path fill="currentColor" d="M20.264 12.036c.538.147.856.728.691 1.261c-.105.338-.37.498-.609.738a3.52 3.52 0 0 0-.992 2.873a3.47 3.47 0 0 0 .992 2.057c.384.386.775.644.627 1.266l-.096.249c-.183.334-.509.495-.877.52H7.5c-1.87-.047-3.569-1.138-4.217-2.931C2.198 15.064 4.35 12.079 7.5 12H20ZM17.932 19a5.55 5.55 0 0 1 0-5H7.531c-1.393.043-2.529 1.063-2.529 2.5s1.136 2.457 2.529 2.5Zm-1.37-16.998c.559.03 1.098.109 1.62.325c2.267.938 3.443 3.555 2.491 5.855a4.6 4.6 0 0 1-2.005 2.261c-.666.374-1.41.538-2.168.557H4c-.368-.025-.694-.186-.877-.52a1 1 0 0 1-.122-.514c.016-.479.346-.691.653-1.001q.271-.273.476-.598c.279-.44.457-.941.516-1.459a3.52 3.52 0 0 0-.992-2.873c-.239-.24-.504-.4-.609-.738C2.835 2.62 3.333 2.045 4 2h12.5ZM6.068 4a5.55 5.55 0 0 1 0 5h10.401c1.393-.043 2.529-1.063 2.529-2.5S17.862 4.043 16.469 4Z"/></symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12.75 13.022c2.566.154 5.641 1.2 7.328 3.241c.893 1.081 1.347 2.552.391 3.761c-.914 1.154-2.707 1.521-4.081 1.719c-1.451.209-2.924.257-4.388.257c-1.675 0-3.373-.054-5.023-.361c-1.215-.225-2.64-.597-3.446-1.615c-1.094-1.384-.345-3.044.741-4.146c2.097-2.129 5.57-3.031 8.478-2.856m-1.38 1.998a10.4 10.4 0 0 0-2.88.588a8.7 8.7 0 0 0-1.823.896c-.584.382-1.193.87-1.519 1.504c-.088.17-.18.394-.131.591c.159.634 1.816.979 2.325 1.073c1.284.239 2.601.301 3.904.322c1.418.023 2.845-.001 4.256-.156c.715-.078 3.092-.383 3.451-1.156c.286-.615-.857-1.624-1.254-1.922c-1.773-1.333-4.142-1.872-6.329-1.74m1.212-12.988a5.03 5.03 0 0 1 2.955 1.431a5.03 5.03 0 0 1 1.333 2.391c.787 3.362-2.024 6.511-5.452 6.114a5.03 5.03 0 0 1-2.955-1.431A5.03 5.03 0 0 1 7.13 8.146c-.787-3.362 2.024-6.511 5.452-6.114m-.933 1.99a3 3 0 0 0-1.524.638c-2.339 1.876-.751 5.663 2.226 5.318a3 3 0 0 0 1.524-.638c2.339-1.876.751-5.663-2.226-5.318"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M10.625 20.896a9 9 0 0 1-3.67-1.443a9.06 9.06 0 0 1-3.259-3.982a9 9 0 0 1-.42-1.26c-.164-.651-.327-1.384.419-1.736c.195-.092.419-.118.63-.074c.274.057.521.206.787.294l.607.167c.428.094.842.137 1.281.138a6.03 6.03 0 0 0 4.777-2.369a6.03 6.03 0 0 0 1.188-4.282a6 6 0 0 0-.269-1.237c-.188-.568-.537-1.046-.105-1.603a1 1 0 0 1 .331-.276c.198-.103.411-.127.63-.097c1.457.2 3.024.979 4.153 1.905c5.506 4.515 3.804 13.395-2.988 15.542a9.1 9.1 0 0 1-4.092.313m-5.001-6.015a7.1 7.1 0 0 0 1.849 2.457a7 7 0 0 0 3.887 1.633c4.849.439 8.686-4.14 7.387-8.84a7 7 0 0 0-1.409-2.658a7.1 7.1 0 0 0-2.457-1.849c.089.683.148 1.343.092 2.032c-.294 3.636-3.074 6.653-6.675 7.239c-.901.147-1.774.104-2.674-.014"/></symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24"><path fill="currentColor" d="M11.034 19.741c.196-.73 1.139-.983 1.673-.448c.197.196.275.436.293.707v1c-.018.271-.096.511-.293.707c-.25.25-.624.351-.966.259c-.453-.122-.711-.515-.741-.966v-1Zm5.757-1.584c-.378-.654.11-1.5.866-1.5c.278 0 .503.114.707.293l.707.707c.179.204.293.43.293.707c0 .354-.193.689-.5.866c-.407.235-.868.139-1.207-.159l-.707-.707ZM6.602 16.691c.255.068.475.237.607.466c.235.406.139.867-.159 1.207l-.707.707c-.339.298-.8.394-1.207.159a1 1 0 0 1-.466-.607c-.096-.36.021-.695.259-.966l.707-.707c.271-.238.607-.356.966-.259m4.786 1.279a6.02 6.02 0 0 1-5.119-4.186C4.997 9.691 8.354 5.598 12.612 6.03a6.02 6.02 0 0 1 5.119 4.186c1.272 4.093-2.085 8.186-6.343 7.754m.202-9.948a4 4 0 0 0-2.133.892c-3.04 2.508-.966 7.461 2.953 7.064a4 4 0 0 0 2.133-.892c3.04-2.508.966-7.461-2.953-7.064m-8.849 4.944c-.73-.196-.983-1.139-.448-1.673c.196-.197.436-.275.707-.293h1c.271.018.511.096.707.293c.25.25.351.624.259.966c-.122.453-.515.711-.966.741H3Zm17 0c-.73-.196-.983-1.139-.448-1.673c.196-.197.436-.275.707-.293h1c.271.018.511.096.707.293c.25.25.351.624.259.966c-.122.453-.515.711-.966.741h-1ZM4.77 6.136c-.378-.654.11-1.5.866-1.5c.278 0 .503.114.707.293l.707.707c.179.204.293.429.293.707c0 .354-.193.689-.5.866c-.406.235-.867.139-1.207-.159l-.707-.707ZM18.623 4.67c.254.068.475.237.607.466c.235.406.139.867-.159 1.207l-.707.707c-.34.298-.8.394-1.207.159a1 1 0 0 1-.466-.607c-.096-.36.021-.695.259-.966l.707-.707c.271-.238.606-.355.966-.259m-7.589-1.929c.196-.73 1.139-.983 1.673-.448c.197.196.275.436.293.707v1c-.018.271-.096.511-.293.707c-.25.25-.624.351-.966.259c-.453-.122-.711-.515-.741-.966V3Z"/></symbol>
+  <symbol id="ic-alert" viewBox="0 0 24 24"><path fill="currentColor" d="M11.741 16.966a1 1 0 0 1-.607-.466c-.439-.759.29-1.69 1.127-1.465c.254.068.475.237.607.466c.439.759-.29 1.69-1.127 1.465m-.707-8.224c.226-.843 1.396-.997 1.832-.242c.101.175.121.302.134.5v4.001c-.03.45-.288.844-.741.965c-.656.176-1.217-.326-1.259-.965V9ZM3.213 20.341c-1.104-.129-1.653-1.272-1.146-2.238l8.634-14.955c.414-.648 1.24-.953 1.951-.596c.274.138.482.338.647.596l8.634 14.955c.263.501.265 1.076-.04 1.56c-.276.437-.751.67-1.259.69H3.366Zm1.019-1.988h15.536L12 4.898Z"/></symbol>
+  <symbol id="ic-time" viewBox="0 0 24 24"><path fill="currentColor" d="m13 11.586l2.707 2.707c.359.409.404 1.01 0 1.414s-1.005.359-1.414 0l-3-3l-.159-.207c-.101-.175-.121-.302-.134-.5V7c.03-.451.288-.844.741-.966c.656-.176 1.217.327 1.259.966Zm-1.742 10.386c-1.75-.119-3.446-.731-4.895-1.712C1.054 16.668.538 9.075 5.166 4.701a9.8 9.8 0 0 1 3.148-1.999a10.2 10.2 0 0 1 4.428-.674c1.75.119 3.446.731 4.895 1.712c5.309 3.592 5.825 11.185 1.197 15.559a9.8 9.8 0 0 1-3.148 1.999a10.2 10.2 0 0 1-4.428.674m.116-17.947a8 8 0 0 0-4.377 1.733C2.03 9.744 3.51 17.709 9.585 19.629a8 8 0 0 0 7.418-1.387c4.967-3.985 3.487-11.951-2.588-13.871a8.1 8.1 0 0 0-3.041-.346"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path fill="currentColor" d="m10.586 13.331l4.949-4.95c.485-.424 1.238-.38 1.577.213c.232.406.133.864-.162 1.201l-5.657 5.657l-.214.163c-.405.232-.863.132-1.2-.163L7.05 12.624c-.295-.338-.394-.796-.163-1.201c.339-.594 1.092-.638 1.577-.213Zm11.306.147a10 10 0 0 1-1.905 4.54c-3.824 5.068-11.366 5.334-15.534.543a10 10 0 0 1-2.03-3.673a10 10 0 0 1 1.59-8.906C7.837.914 15.379.648 19.547 5.439a10 10 0 0 1 2.03 3.673c.424 1.409.53 2.91.315 4.366m-17.787-.18a8 8 0 0 0 1.821 3.908c4.218 4.918 12.29 3.01 13.841-3.284a8 8 0 0 0-1.693-7.128c-4.218-4.918-12.29-3.01-13.841 3.284a8.1 8.1 0 0 0-.128 3.22"/></symbol>
+  <symbol id="ic-add" viewBox="0 0 24 24"><path fill="currentColor" d="M13 13v6c-.036.543-.428 1-1 1s-.964-.457-1-1v-6H5c-.543-.036-1-.428-1-1s.457-.964 1-1h6V5c.036-.543.428-1 1-1s.964.457 1 1v6h6c.543.036 1 .428 1 1s-.457.964-1 1Z"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24"><path fill="currentColor" d="M5.006 19.994h13.988l.006-.051V16l.034-.259a1.01 1.01 0 0 1 1.466-.607c.322.186.476.506.5.866v4c-.027.721-.385 1.384-1.024 1.742A2.1 2.1 0 0 1 19 22H5a2.3 2.3 0 0 1-.566-.085C3.575 21.662 3.032 20.878 3 20v-4c.03-.451.288-.844.741-.966c.656-.176 1.217.327 1.259.966v3.943ZM11 13.243V3c.036-.543.428-1 1-1s.964.457 1 1v10.243l2.535-2.536l.208-.159a1.01 1.01 0 0 1 1.466.607c.096.36-.021.695-.259.966l-4.243 4.243c-.204.179-.429.293-.707.293s-.503-.114-.707-.293L7.05 12.121c-.238-.271-.355-.606-.259-.966a1.01 1.01 0 0 1 1.466-.607l.207.159Z"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><path fill="currentColor" d="m17.176 15.762l3.652 3.652c.359.41.405 1.01 0 1.414c-.404.405-1.004.359-1.414 0l-3.652-3.652c-1.145.85-2.399 1.459-3.814 1.702C5.871 19.921.72 14.327 2.272 8.355a8.5 8.5 0 0 1 1.979-3.618A8.55 8.55 0 0 1 7.68 2.478c6.112-2.146 12.292 3.095 11.198 9.47c-.243 1.415-.852 2.669-1.702 3.814M9.938 4.025a6.5 6.5 0 0 0-3.844 1.697a6.5 6.5 0 0 0-1.727 2.622c-1.558 4.436 2.021 9.03 6.695 8.631a6.5 6.5 0 0 0 3.844-1.697a6.5 6.5 0 0 0 1.727-2.622c1.558-4.436-2.021-9.03-6.695-8.631"/></symbol>
+  <symbol id="ic-filter" viewBox="0 0 24 24"><path fill="currentColor" d="M9.741 18.966c-.842-.226-.996-1.396-.241-1.832c.175-.101.302-.121.5-.134h4c.451.03.844.288.966.741c.176.656-.327 1.217-.966 1.259h-4Zm-3-6C5.643 12.672 5.796 11.079 7 11h10c.543.036 1 .428 1 1s-.457.964-1 1H7Zm-3-6C2.643 6.672 2.796 5.079 4 5h16c.543.036 1 .428 1 1s-.457.964-1 1H4Z"/></symbol>
+  <symbol id="ic-more" viewBox="0 0 24 24"><path fill="currentColor" d="m18.475 10.564l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm-6 0l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm-6 0l.418.216c.985.72.742 2.274-.418 2.656L6 13.513l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656L6 10.487Z"/></symbol>
+<!--/ICONS-->
+</svg>
+
+<div class="app">
+  <header class="bar">
+    <h1>汇援 · 工单中心</h1>
+    <button class="icon-btn" id="themeBtn" aria-label="切换亮暗模式"><svg class="ic" id="themeIcon"><use href="#ic-moon"/></svg></button>
+    <button class="icon-btn" aria-label="搜索"><svg class="ic"><use href="#ic-search"/></svg></button>
+    <div class="avatar"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=56&h=56&fit=crop" alt="客服头像"></div>
+  </header>
+
+  <div class="wrap">
+    <!-- 今日关键指标 -->
+    <section class="stats fade-up" aria-label="今日关键指标">
+      <div class="stat"><div class="stat-label">今日接入</div><div class="stat-num">126</div><div class="stat-sub"><span class="up">▲ 12.5%</span> 较昨日</div></div>
+      <div class="stat"><div class="stat-label">首次响应中位</div><div class="stat-num">18<span style="font-size:12px;font-weight:400;color:var(--text-3)"> 分钟</span></div><div class="stat-sub">SLA 目标 30 分钟</div></div>
+      <div class="stat"><div class="stat-label">SLA 达标率</div><div class="stat-num">96.4%</div><div class="stat-sub"><span class="down">▼ 0.8%</span> 周均 97.2%</div></div>
+      <div class="stat"><div class="stat-label">客户满意度</div><div class="stat-num">4.8<span style="font-size:12px;font-weight:400;color:var(--text-3)"> / 5.0</span></div><div class="stat-sub">近 30 天 1,032 条评价</div></div>
+    </section>
+
+    <!-- 状态分段器 -->
+    <nav class="seg fade-up" style="animation-delay:.04s">
+      <button class="on">全部</button><button>待响应</button><button>处理中</button><button>已挂起</button><button>已完成</button>
+    </nav>
+
+    <!-- 工单卡 -->
+    <section class="fade-up" style="animation-delay:.08s" aria-label="工单列表">
+      <div class="tcard">
+        <div class="t-top"><span class="t-id">HY-20241206-014</span><span class="bdg bdg-danger">P0 紧急</span><span class="bdg bdg-danger" style="margin-left:auto"><svg><use href="#ic-time"/></svg>超时 12 分钟</span></div>
+        <div class="t-title">批量导出报表失败，提示「系统繁忙」</div>
+        <div class="t-meta">在线会话 · 处理人 <b>林晚晴</b> · <b>待响应</b></div>
+        <div class="t-foot">
+          <button class="btn btn-outline">转派</button>
+          <button class="btn btn-outline">挂起</button>
+          <button class="btn btn-primary">立即响应</button>
+        </div>
+      </div>
+
+      <div class="tcard">
+        <div class="t-top"><span class="t-id">HY-20241206-013</span><span class="bdg bdg-warn">P1 高</span><span class="bdg bdg-warn" style="margin-left:auto"><svg><use href="#ic-time"/></svg>剩 26 分钟</span></div>
+        <div class="t-title">发票抬头变更后无法同步开票信息</div>
+        <div class="t-meta">电话 · 处理人 <b>沈一舟</b> · <b>处理中</b></div>
+        <div class="t-foot">
+          <button class="btn btn-outline">转派</button>
+          <button class="btn btn-outline">挂起</button>
+          <button class="btn btn-primary">提交回复</button>
+        </div>
+      </div>
+
+      <div class="tcard">
+        <div class="t-top"><span class="t-id">HY-20241206-011</span><span class="bdg bdg-warn">P1 高</span><span class="bdg bdg-ok" style="margin-left:auto"><svg><use href="#ic-time"/></svg>剩 1.2 小时</span></div>
+        <div class="t-title">子账号登录频繁触发安全验证</div>
+        <div class="t-meta">在线会话 · 处理人 <b>林晚晴</b> · <b>处理中</b></div>
+        <div class="t-foot">
+          <button class="btn btn-outline">转派</button>
+          <button class="btn btn-outline">挂起</button>
+          <button class="btn btn-primary">提交回复</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 详情处理流 -->
+    <section class="card fade-up" style="animation-delay:.12s">
+      <div class="card-hd"><h2>处理进度 · 013</h2><span class="more">详情 ›</span></div>
+      <div class="flow">
+        <div class="fs done"><span class="n">✓</span>接入确认</div><div class="fs-lk"></div>
+        <div class="fs done"><span class="n">✓</span>问题定位</div><div class="fs-lk"></div>
+        <div class="fs cur"><span class="n">3</span>方案回复</div><div class="fs-lk"></div>
+        <div class="fs"><span class="n">4</span>回访关闭</div>
+      </div>
+      <div class="card-pad" style="border-top:1px solid var(--line);font-size:13px;color:var(--text-2)">
+        客户 <b style="color:var(--text-1)">恒数科技 · 陈晓萌</b> · 预计解决 <b style="color:var(--text-1)">今日 19:40 前</b>
+      </div>
+    </section>
+
+    <!-- 绩效看板 -->
+    <section class="card fade-up" style="animation-delay:.16s">
+      <div class="card-hd"><h2>我的绩效 · 本周</h2><span class="more">全部 ›</span></div>
+      <div class="card-pad">
+        <div class="kpi"><span>人均日处理</span><b>21.5 单</b></div>
+        <div class="kpi"><span>一次解决率</span><b style="color:var(--success)">87.2%</b></div>
+        <div class="bar-row">
+          <div class="lb"><span>回复及时率</span><b>96.4%</b></div>
+          <div class="bar"><i style="width:96.4%"></i></div>
+        </div>
+        <div class="bar-row">
+          <div class="lb"><span>质检抽检合格率</span><b>92.8%</b></div>
+          <div class="bar"><i style="width:92.8%;background:var(--success)"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 知识库 -->
+    <section class="card fade-up" style="animation-delay:.2s">
+      <div class="card-hd"><h2><svg class="ic" style="margin-right:4px"><use href="#ic-book"/></svg>知识库速查</h2><span class="more">进入 ›</span></div>
+      <div class="card-pad" style="padding-top:4px;padding-bottom:4px">
+        <a class="kb" href="#"><svg class="ic"><use href="#ic-book"/></svg><span><span class="kt">发票抬头变更操作指引（新版）</span><br><span class="km">更新于 12-05 · 查看 328</span></span></a>
+        <a class="kb" href="#"><svg class="ic"><use href="#ic-book"/></svg><span><span class="kt">导出报表「系统繁忙」排查三步法</span><br><span class="km">更新于 12-04 · 查看 156</span></span></a>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底部导航 -->
+  <nav class="tabbar">
+    <a href="#" class="on"><svg class="ic"><use href="#ic-ticket"/></svg>工单</a>
+    <a href="#"><svg class="ic"><use href="#ic-listcheck"/></svg>质检</a>
+    <a href="#"><svg class="ic"><use href="#ic-book"/></svg>知识库</a>
+    <a href="#"><svg class="ic"><use href="#ic-user"/></svg>我的</a>
+  </nav>
+</div>
+
+<script>
+  // 亮暗双模式切换
+  var btn=document.getElementById('themeBtn'),icon=document.getElementById('themeIcon');
+  btn.addEventListener('click',function(){
+    var root=document.documentElement;
+    var dark=root.getAttribute('data-theme')==='dark';
+    if(dark){root.removeAttribute('data-theme');icon.innerHTML='<use href="#ic-moon"/>';}
+    else{root.setAttribute('data-theme','dark');icon.innerHTML='<use href="#ic-sun"/>';}
+  });
+</script>
+</body>
+</html>

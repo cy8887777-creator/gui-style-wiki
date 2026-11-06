@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星屿 OS · 设置与性能管家</title>
+<style>
+:root{
+  --bg:#F7F8FA; --panel:#FFFFFF; --ink:#1A1A1A; --ink-2:#8A8A8E; --ink-3:#B9B9BE;
+  --hair:rgba(0,0,0,.06); --tile-press:rgba(0,0,0,.04);
+  --blue:#2A63F5; --blue-soft:#EAF0FE;
+  --green:#34B369; --amber:#E8A23B; --purple:#8B6BE8; --teal:#2AA8A0; --red:#E5533C;
+  --glass-bg:rgba(255,255,255,.55); --glass-line:rgba(255,255,255,.75);
+  --wall-1:#DCE7FB; --wall-2:#F3E6FA; --wall-3:#DDF2EE; --wall-glow:#FFFFFF;
+  --shadow:0 8px 28px rgba(30,40,80,.08);
+  --r-card:22px; --r-tile:13px;
+  --ease:cubic-bezier(.34,1.2,.4,1);
+}
+html[data-theme="dark"]{
+  --bg:#111113; --panel:#1C1C1E; --ink:#F2F2F4; --ink-2:#9A9AA0; --ink-3:#5A5A60;
+  --hair:rgba(255,255,255,.08); --tile-press:rgba(255,255,255,.06);
+  --blue:#4B80FF; --blue-soft:rgba(74,128,255,.16);
+  --glass-bg:rgba(32,32,36,.55); --glass-line:rgba(255,255,255,.16);
+  --wall-1:#0E1B33; --wall-2:#1E1430; --wall-3:#0D2622; --wall-glow:#2A3C55;
+  --shadow:0 8px 28px rgba(0,0,0,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{
+  font-family:"MiSans","MiSans VF","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--ink); font-size:14px; line-height:1.7;
+  transition:background .3s var(--ease),color .3s var(--ease);
+}
+.ic{width:1em;height:1em;display:block;fill:currentColor}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+
+/* ---------- 状态栏与顶栏 ---------- */
+.statusbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 20px 4px;font-size:12px;font-weight:600;color:var(--ink);
+}
+.statusbar .sicons{display:flex;gap:6px;align-items:center}
+.statusbar .sicons .ic{font-size:13px;color:var(--ink)}
+.appbar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
+  padding:10px 16px;
+  background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--hair);
+}
+.appbar .brand-mark{
+  width:26px;height:26px;border-radius:8px;color:#fff;font-size:13px;font-weight:700;
+  background:linear-gradient(135deg,#2A63F5,#6B8DFF);
+  display:flex;align-items:center;justify-content:center;
+}
+.appbar .t{font-size:15px;font-weight:700;flex:1}
+.appbar .t small{font-size:11px;font-weight:400;color:var(--blue);border:1px solid var(--blue);border-radius:5px;padding:0 4px;margin-left:4px;vertical-align:2px}
+.night-btn{
+  display:flex;align-items:center;justify-content:center;width:32px;height:32px;
+  border-radius:999px;border:1px solid var(--hair);background:var(--panel);color:var(--ink-2);
+  transition:all .3s var(--ease);
+}
+.night-btn:active{transform:scale(.94)}
+.night-btn .ic{font-size:15px}
+
+main{padding:8px 16px 72px;display:flex;flex-direction:column;gap:48px}
+
+/* ---------- 大标题与搜索 ---------- */
+.page-head h1{font-size:36px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.page-head .sub{color:var(--ink-2);font-size:12.5px;margin-top:2px}
+.search-pill{
+  margin-top:16px;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;
+  background:var(--panel);border:1px solid var(--hair);border-radius:999px;color:var(--ink-3);
+  box-shadow:0 1px 3px rgba(0,0,0,.03);transition:all .3s var(--ease);
+}
+.search-pill:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.search-pill .ic{font-size:16px;color:var(--ink-3)}
+.search-pill input{flex:1;min-width:0;border:none;outline:none;background:none;font:inherit;font-size:14px;color:var(--ink)}
+.search-pill input::placeholder{color:var(--ink-3)}
+
+/* ---------- 分组列表 ---------- */
+.group{margin-top:20px}
+.group-label{font-size:12px;color:var(--ink-2);padding:0 8px 6px}
+.card{
+  background:var(--panel);border:1px solid var(--hair);border-radius:var(--r-card);
+  box-shadow:0 1px 3px rgba(0,0,0,.03);overflow:hidden;
+}
+.row{
+  display:flex;align-items:center;gap:12px;padding:0 16px;min-height:56px;position:relative;
+  transition:background .2s var(--ease);
+}
+.row.clickable{cursor:pointer}
+.row.clickable:active{background:var(--tile-press)}
+.row + .row::before{content:"";position:absolute;top:0;left:74px;right:0;height:1px;background:var(--hair)}
+.tile{
+  width:34px;height:34px;border-radius:var(--r-tile);flex:none;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;
+}
+.t-blue{background:linear-gradient(135deg,#2A63F5,#5A85F7)}
+.t-green{background:linear-gradient(135deg,#34B369,#5BC98A)}
+.t-amber{background:linear-gradient(135deg,#E8A23B,#F2BE6B)}
+.t-purple{background:linear-gradient(135deg,#8B6BE8,#A88BF2)}
+.t-teal{background:linear-gradient(135deg,#2AA8A0,#55C2BB)}
+.t-red{background:linear-gradient(135deg,#E5533C,#F07964)}
+.t-slate{background:linear-gradient(135deg,#6E7683,#939BAA)}
+.row-body{flex:1;min-width:0}
+.row-title{font-size:14.5px;font-weight:500;line-height:1.35}
+.row-meta{font-size:11.5px;color:var(--ink-2);line-height:1.4}
+.row-value{font-size:13px;color:var(--ink-2);flex:none}
+.chev{color:var(--ink-3);font-size:17px;flex:none}
+.seg{display:flex;background:var(--tile-press);border-radius:999px;padding:2px;flex:none}
+.seg button{font-size:11.5px;color:var(--ink-2);padding:3px 10px;border-radius:999px;transition:all .3s var(--ease)}
+.seg button.on{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.switch{
+  width:48px;height:29px;border-radius:999px;flex:none;position:relative;cursor:pointer;
+  background:var(--tile-press);transition:background .3s var(--ease);
+}
+.switch::after{
+  content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);transition:transform .3s var(--ease);
+}
+.switch.on{background:var(--blue)}
+.switch.on::after{transform:translateX(19px)}
+html[data-theme="dark"] .switch.on::after{background:#EDEDED}
+
+/* ---------- 性能管家 ---------- */
+.perf-head h1{font-size:36px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.score-hero{
+  margin-top:16px;background:var(--panel);border:1px solid var(--hair);border-radius:var(--r-card);
+  box-shadow:var(--shadow);padding:24px;position:relative;overflow:hidden;
+}
+.score-hero::before{
+  content:"";position:absolute;top:-30%;right:-25%;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,var(--blue-soft),transparent 65%);pointer-events:none;
+}
+.badge{
+  display:inline-flex;font-size:11px;font-weight:600;color:var(--blue);
+  background:var(--blue-soft);border-radius:999px;padding:3px 10px;width:fit-content;
+}
+.score-num{font-size:64px;font-weight:200;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:10px}
+.score-num small{font-size:18px;font-weight:300;color:var(--ink-2);margin-left:6px}
+.score-desc{font-size:12.5px;color:var(--ink-2);margin-top:8px;max-width:30em}
+.score-btn{
+  margin-top:14px;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 20px;
+  border-radius:999px;background:var(--blue);color:#fff;font-size:13.5px;font-weight:600;
+  transition:all .3s var(--ease);box-shadow:0 4px 14px rgba(42,99,245,.28);
+}
+.score-btn:active{transform:scale(.96);border-radius:16px}
+.score-btn .ic{font-size:15px}
+.perf-grid{margin-top:16px;display:flex;flex-direction:column;gap:16px}
+.perf-card{
+  background:var(--panel);border:1px solid var(--hair);border-radius:var(--r-card);
+  box-shadow:0 1px 3px rgba(0,0,0,.03);padding:20px;
+}
+.perf-top{display:flex;align-items:center;gap:10px}
+.perf-top .tile{width:32px;height:32px;font-size:16px;border-radius:11px}
+.perf-top .name{font-size:13.5px;font-weight:600}
+.perf-top .state{margin-left:auto;font-size:11px;font-weight:600;color:var(--green);background:rgba(52,179,105,.12);border-radius:999px;padding:2px 10px}
+.perf-big{font-size:40px;font-weight:200;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin-top:10px}
+.perf-big .unit{font-size:14px;font-weight:300;color:var(--ink-2);margin-left:4px}
+.bar{margin-top:12px;height:8px;border-radius:999px;background:var(--tile-press);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px}
+.bar-blue i{background:var(--blue)} .bar-amber i{background:var(--amber)} .bar-teal i{background:var(--teal)}
+.perf-foot{margin-top:8px;font-size:11.5px;color:var(--ink-2);display:flex;justify-content:space-between}
+.perf-list{margin-top:12px}
+.perf-item{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);padding:6px 0;border-top:1px solid var(--hair)}
+.perf-item b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+
+/* ---------- 控制中心 ---------- */
+.cc-wrap{
+  border-radius:28px;overflow:hidden;padding:48px 20px 40px;
+  background:
+   radial-gradient(60% 90% at 12% 8%, var(--wall-2) 0%, transparent 60%),
+   radial-gradient(55% 80% at 88% 20%, var(--wall-3) 0%, transparent 60%),
+   radial-gradient(70% 90% at 55% 110%, var(--wall-glow) 0%, transparent 55%),
+   linear-gradient(135deg,var(--wall-1),var(--wall-2) 55%,var(--wall-3));
+  transition:background .3s var(--ease);
+}
+.cc-title{font-size:24px;font-weight:700;color:var(--ink)}
+.cc-title + p{font-size:12px;color:var(--ink-2);margin-top:2px}
+.cc-panel{
+  margin-top:20px;
+  background:var(--glass-bg);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
+  border:1px solid var(--glass-line);border-radius:24px;box-shadow:var(--shadow);padding:16px;
+}
+.cc-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cc-tile{
+  display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;
+  border-radius:18px;background:rgba(255,255,255,.4);border:1px solid var(--glass-line);
+  font-size:10.5px;color:var(--ink);transition:all .3s var(--ease);cursor:pointer;
+}
+.cc-tile .tile{width:36px;height:36px;font-size:18px;background:rgba(255,255,255,.7);color:var(--ink-2)}
+.cc-tile.on{background:var(--blue-soft);border-color:transparent}
+.cc-tile.on .tile{background:var(--blue);color:#fff}
+.cc-tile:active{transform:scale(.94)}
+.cc-sliders{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.slider{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.slider .ic{font-size:16px;color:var(--ink-2)}
+.slider input[type=range]{
+  flex:1;appearance:none;-webkit-appearance:none;height:32px;background:none;cursor:pointer;
+}
+.slider input[type=range]::-webkit-slider-runnable-track{
+  height:32px;border-radius:999px;
+  background:linear-gradient(to right,var(--blue) var(--fill,50%),rgba(255,255,255,.5) var(--fill,50%));
+  border:1px solid var(--glass-line);
+}
+.slider input[type=range]::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 6px rgba(0,0,0,.2);margin-top:3px;
+}
+.slider .val{font-size:11px;color:var(--ink-2);width:32px;text-align:right;font-variant-numeric:tabular-nums}
+.cc-note{margin-top:14px;font-size:11px;color:var(--ink-2)}
+
+footer{padding:24px 16px 40px;text-align:center;font-size:11px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+<symbol id="ic-ri-account-box-2-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4.995C3 3.893 3.893 3 4.995 3h14.01C20.107 3 21 3.893 21 4.995v14.01A1.995 1.995 0 0 1 19.005 21H4.995A1.995 1.995 0 0 1 3 19.005zM12 8a1 1 0 1 1 0 2a1 1 0 0 1 0-2m0 4a3 3 0 1 0 0-6a3 3 0 0 0 0 6m0 3a2 2 0 0 1 2 2h2a4 4 0 0 0-8 0h2a2 2 0 0 1 2-2"/></symbol>
+<symbol id="ic-ri-arrow-right-s-line" viewBox="0 0 24 24"><path fill="currentColor" d="m13.172 12l-4.95-4.95l1.414-1.413L16 12l-6.364 6.364l-1.414-1.415z"/></symbol>
+<symbol id="ic-ri-battery-2-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="ic-ri-bluetooth-fill" viewBox="0 0 24 24"><path fill="currentColor" d="m14.312 12l4.343 4.343L12.998 22h-2v-6.686l-4.364 4.364l-1.414-1.415l5.778-5.778v-.97L5.22 5.737l1.414-1.415l4.364 4.364V2h2l5.657 5.657zm-1.314 1.515v5.657l2.828-2.829zm0-3.03l2.828-2.828l-2.828-2.829z"/></symbol>
+<symbol id="ic-ri-cpu-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M14 20h-4v2H8v-2H5a1 1 0 0 1-1-1v-3H2v-2h2v-4H2V8h2V5a1 1 0 0 1 1-1h3V2h2v2h4V2h2v2h3a1 1 0 0 1 1 1v3h2v2h-2v4h2v2h-2v3a1 1 0 0 1-1 1h-3v2h-2zM7 7v4h4V7z"/></symbol>
+<symbol id="ic-ri-dashboard-2-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12S6.477 2 12 2m0 3a7 7 0 0 0-5.106 11.789l.156.16l1.414-1.414a5 5 0 0 1 4.83-8.366l1.564-1.56A7 7 0 0 0 12 5m6.392 4.143l-1.561 1.562a5.01 5.01 0 0 1-1.295 4.83l1.414 1.415A6.98 6.98 0 0 0 19 12a7 7 0 0 0-.608-2.857m-2.15-2.8l-3.725 3.725A2.003 2.003 0 0 0 10 12a2 2 0 1 0 3.932-.517l3.725-3.726z"/></symbol>
+<symbol id="ic-ri-database-2-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M21 9.5v3c0 2.485-4.03 4.5-9 4.5s-9-2.015-9-4.5v-3c0 2.485 4.03 4.5 9 4.5s9-2.015 9-4.5m-18 5c0 2.485 4.03 4.5 9 4.5s9-2.015 9-4.5v3c0 2.485-4.03 4.5-9 4.5s-9-2.015-9-4.5zm9-2.5c-4.97 0-9-2.015-9-4.5S7.03 3 12 3s9 2.015 9 4.5s-4.03 4.5-9 4.5"/></symbol>
+<symbol id="ic-ri-file-shield-2-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M21 10H11v7.382c0 1.563.777 3.023 2.074 3.892l1.083.726H3.993A.993.993 0 0 1 3 21.008V2.992C3 2.455 3.447 2 3.998 2h11.999L21 7zm-8 2h8v5.382c0 .897-.446 1.734-1.187 2.23L17 21.499l-2.812-1.885A2.68 2.68 0 0 1 13 17.383z"/></symbol>
+<symbol id="ic-ri-fingerprint-2-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1a9 9 0 0 1 9 9v4a8.99 8.99 0 0 1-3.811 7.355c.527-1.692.811-3.49.811-5.355v-2.001h-2V16l-.003.315a15.9 15.9 0 0 1-1.431 6.315a9.1 9.1 0 0 1-3.576.314A12.93 12.93 0 0 0 13 16V9h-2v7l-.004.288a10.95 10.95 0 0 1-2.088 6.167a9 9 0 0 1-2.625-1.503A7.96 7.96 0 0 0 8 16v-6l.005-.2a4 4 0 0 1 .549-1.832L7.109 6.523A5.97 5.97 0 0 0 6 10v6l-.004.225a5.97 5.97 0 0 1-1.12 3.272A8.95 8.95 0 0 1 3 14v-4a9 9 0 0 1 9-9m0 3c-1.296 0-2.496.41-3.476 1.11l1.444 1.444A4 4 0 0 1 16 10v2h2v-2a6 6 0 0 0-6-6"/></symbol>
+<symbol id="ic-ri-fire-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M12 23a7.5 7.5 0 0 1-5.138-12.963C8.204 8.774 11.5 6.5 11 1.5c6 4 9 8 3 14c1 0 2.5 0 5-2.47c.27.773.5 1.604.5 2.47A7.5 7.5 0 0 1 12 23"/></symbol>
+<symbol id="ic-ri-flashlight-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M13 10h7l-9 13v-9H4l9-13z"/></symbol>
+<symbol id="ic-ri-home-wifi-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M20 20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9H1l10.327-9.388a1 1 0 0 1 1.346 0L23 11h-3zM7 11v2a5 5 0 0 1 5 5h2a7 7 0 0 0-7-7m0 4v3h3a3 3 0 0 0-3-3"/></symbol>
+<symbol id="ic-ri-moon-clear-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M9.822 2.238a9 9 0 0 0 11.94 11.94C20.768 18.654 16.775 22 12 22C6.477 22 2 17.523 2 12c0-4.775 3.346-8.768 7.822-9.762m8.342.053L19 2.5v1l-.836.209a2 2 0 0 0-1.455 1.455L16.5 6h-1l-.209-.836a2 2 0 0 0-1.455-1.455L13 3.5v-1l.836-.209A2 2 0 0 0 15.29.836L15.5 0h1l.209.836a2 2 0 0 0 1.455 1.455m5 5L24 7.5v1l-.836.209a2 2 0 0 0-1.455 1.455L21.5 11h-1l-.209-.836a2 2 0 0 0-1.455-1.455L18 8.5v-1l.836-.209a2 2 0 0 0 1.455-1.455L20.5 5h1l.209.836a2 2 0 0 0 1.455 1.455"/></symbol>
+<symbol id="ic-ri-notification-3-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M20 17h2v2H2v-2h2v-7a8 8 0 1 1 16 0zM9 21h6v2H9z"/></symbol>
+<symbol id="ic-ri-search-line" viewBox="0 0 24 24"><path fill="currentColor" d="m18.031 16.617l4.283 4.282l-1.415 1.415l-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9s9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617m-2.006-.742A6.98 6.98 0 0 0 18 11c0-3.867-3.133-7-7-7s-7 3.133-7 7s3.133 7 7 7a6.98 6.98 0 0 0 4.875-1.975z"/></symbol>
+<symbol id="ic-ri-smartphone-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1m6 15a1 1 0 1 0 0 2a1 1 0 0 0 0-2"/></symbol>
+<symbol id="ic-ri-sun-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M12 18a6 6 0 1 1 0-12a6 6 0 0 1 0 12M11 1h2v3h-2zm0 19h2v3h-2zM3.515 4.929l1.414-1.414L7.05 5.636L5.636 7.05zM16.95 18.364l1.414-1.414l2.121 2.121l-1.414 1.414zm2.121-14.85l1.414 1.415l-2.121 2.121l-1.414-1.414zM5.636 16.95l1.414 1.414l-2.121 2.121l-1.414-1.414zM23 11v2h-3v-2zM4 11v2H1v-2z"/></symbol>
+<symbol id="ic-ri-volume-up-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M2 16h3.889l5.294 4.332a.5.5 0 0 0 .817-.387V4.055a.5.5 0 0 0-.817-.387L5.89 8H2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1m21-4c0 3.292-1.446 6.246-3.738 8.262l-1.418-1.418A8.98 8.98 0 0 0 21 12a8.98 8.98 0 0 0-3.155-6.844l1.417-1.418A10.97 10.97 0 0 1 23 12m-5 0a5.99 5.99 0 0 0-2.287-4.713l-1.429 1.429A4 4 0 0 1 16 12c0 1.36-.679 2.561-1.716 3.284l1.43 1.43A5.99 5.99 0 0 0 18 12"/></symbol>
+<!--/ICONS-->
+</svg>
+
+<div class="statusbar">
+  <span>18:26</span>
+  <div class="sicons">
+    <svg class="ic"><use href="#ic-ri-home-wifi-fill"/></svg>
+    <svg class="ic"><use href="#ic-ri-bluetooth-fill"/></svg>
+    <svg class="ic"><use href="#ic-ri-battery-2-fill"/></svg>
+    <span>76%</span>
+  </div>
+</div>
+
+<header class="appbar">
+  <div class="brand-mark">星</div>
+  <div class="t">星屿<small>OS</small></div>
+  <button class="night-btn" id="nightBtn" aria-label="切换夜色模式"><svg class="ic"><use href="#ic-ri-moon-clear-fill"/></svg></button>
+</header>
+
+<main>
+  <!-- ================= 设置主页 ================= -->
+  <section id="settings">
+    <div class="page-head">
+      <h1>设置</h1>
+      <div class="sub">星屿 OS 3.2 · 已运行 128 天</div>
+      <div class="search-pill">
+        <svg class="ic"><use href="#ic-ri-search-line"/></svg>
+        <input type="text" placeholder="搜索设置项，如「深色模式」「存储」">
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">网络与连接</div>
+      <div class="card">
+        <div class="row clickable">
+          <div class="tile t-blue"><svg class="ic"><use href="#ic-ri-home-wifi-fill"/></svg></div>
+          <div class="row-body"><div class="row-title">WLAN</div><div class="row-meta">已连接「屿上人家-5G」</div></div>
+          <svg class="ic chev"><use href="#ic-ri-arrow-right-s-line"/></svg>
+        </div>
+        <div class="row clickable">
+          <div class="tile t-teal"><svg class="ic"><use href="#ic-ri-bluetooth-fill"/></svg></div>
+          <div class="row-body"><div class="row-title">蓝牙</div><div class="row-meta">星屿 buds 2 · 电量 82%</div></div>
+          <div class="switch on" role="switch" aria-checked="true"></div>
+        </div>
+        <div class="row clickable">
+          <div class="tile t-amber"><svg class="ic"><use href="#ic-ri-smartphone-fill"/></svg></div>
+          <div class="row-body"><div class="row-title">个人热点</div><div class="row-meta">1 台设备正在使用</div></div>
+          <div class="switch" role="switch" aria-checked="false"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">显示与声音</div>
+      <div class="card">
+        <div class="row clickable">
+          <div class="tile t-purple"><svg class="ic"><use href="#ic-ri-sun-fill"/></svg></div>
+          <div class="row-body"><div class="row-title">亮度与护眼</div><div class="row-meta">自动亮度已开启</div></div>
+          <svg class="ic chev"><use href="#ic-ri-arrow-right-s-line"/></svg>
+        </div>
+        <div class="row clickable">
+          <div class="tile t-blue"><svg class="ic"><use href="#ic-ri-volume-up-fill"/></svg></div>
+          <div class="row-body"><div class="row-title">声音与触感</div><div class="row-meta">媒体音量 60% · 线性马达</div></div>
+          <svg class="ic chev"><use href="#ic-ri-arrow-right-s-line"/></svg>
+        </div>
+        <div class="row clickable">
+          <div class="tile t-slate"><svg class="ic"><use href="#ic-ri-notification-3-fill"/></svg></div>
+          <div class="row-body"><div class="row-title">通知与控制中心</div><div class="row-meta">12 款应用允许通知</div></div>
+          <svg class="ic chev"><use href="#ic-ri-arrow-right-s-line"/></svg>
+        </div>
+        <div class="row clickable">
+          <div class="tile t-red"><svg class="ic"><use href="#ic-ri-flashlight-fill"/></svg></div>
+          <div class="row-body"><div class="row-title">手势与快捷操作</div><div class="row-meta">背敲两下开启手电筒</div></div>
+          <svg class="ic chev"><use href="#ic-ri-arrow-right-s-line"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-label">安全与账户</div>
+      <div class="card">
+        <div class="row clickable">
+          <div class="tile t-green"><svg class="ic"><use href="#ic-ri-file-shield-2-fill"/></svg></div>
+          <div class="row-body"><div class="row-title">安全与隐私</div><div class="row-meta">上次扫描：今天 09:12 · 未发现风险</div></div>
+          <svg class="ic chev"><use href="#ic-ri-arrow-right-s-line"/></svg>
+        </div>
+        <div class="row clickable">
+          <div class="tile t-amber"><svg class="ic"><use href="#ic-ri-fingerprint-2-fill"/></svg></div>
+          <div class="row-body"><div class="row-title">指纹与人脸解锁</div><div class="row-meta">已录入 2 枚指纹 · 1 组面容</div></div>
+          <svg class="ic chev"><use href="#ic-ri-arrow-right-s-line"/></svg>
+        </div>
+        <div class="row clickable">
+          <div class="tile t-blue"><svg class="ic"><use href="#ic-ri-account-box-2-fill"/></svg></div>
+          <div class="row-body"><div class="row-title">星屿账户</div><div class="row-meta">云空间 21.5GB / 50GB</div></div>
+          <svg class="ic chev"><use href="#ic-ri-arrow-right-s-line"/></svg>
+        </div>
+        <div class="row clickable">
+          <div class="tile t-teal"><svg class="ic"><use href="#ic-ri-battery-2-fill"/></svg></div>
+          <div class="row-body"><div class="row-title">电池与省电</div><div class="row-meta">电量 76% · 剩余约 9 小时 20 分</div></div>
+          <div class="switch on" role="switch" aria-checked="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 性能管家 ================= -->
+  <section id="perf">
+    <div class="perf-head">
+      <h1>性能管家</h1>
+    </div>
+
+    <div class="score-hero">
+      <div class="badge">星屿评测 v5 · 今日已完成校准</div>
+      <div class="score-num">1,287,463<small>分</small></div>
+      <div class="score-desc">综合跑分超过本机历史 96% 的记录，处理器与图形子系统均处于健康区间。</div>
+      <button class="score-btn"><svg class="ic"><use href="#ic-ri-dashboard-2-fill"/></svg>重新跑分</button>
+    </div>
+
+    <div class="perf-grid">
+      <div class="perf-card">
+        <div class="perf-top">
+          <div class="tile t-red"><svg class="ic"><use href="#ic-ri-fire-fill"/></svg></div>
+          <div class="name">机身温度</div>
+          <span class="state">正常</span>
+        </div>
+        <div class="perf-big">31.5<span class="unit">°C</span></div>
+        <div class="bar bar-amber"><i style="width:32%"></i></div>
+        <div class="perf-foot"><span>温凉区间（22–38°C）</span><span>核心 39.2°C</span></div>
+        <div class="perf-list">
+          <div class="perf-item"><span>处理器核心</span><b>39.2°C</b></div>
+          <div class="perf-item"><span>电池区域</span><b>30.1°C</b></div>
+          <div class="perf-item"><span>后盖中框</span><b>31.5°C</b></div>
+        </div>
+      </div>
+
+      <div class="perf-card">
+        <div class="perf-top">
+          <div class="tile t-blue"><svg class="ic"><use href="#ic-ri-cpu-fill"/></svg></div>
+          <div class="name">运行负载</div>
+          <span class="state">流畅</span>
+        </div>
+        <div class="perf-big">42<span class="unit">%</span></div>
+        <div class="bar bar-blue"><i style="width:42%"></i></div>
+        <div class="perf-foot"><span>内存 8.2GB / 16GB</span><span>占用 51%</span></div>
+        <div class="perf-list">
+          <div class="perf-item"><span>前台应用 · 岚光相册</span><b>18%</b></div>
+          <div class="perf-item"><span>后台常驻 · 系统服务</span><b>14%</b></div>
+          <div class="perf-item"><span>其他后台（6 项）</span><b>10%</b></div>
+        </div>
+      </div>
+
+      <div class="perf-card">
+        <div class="perf-top">
+          <div class="tile t-teal"><svg class="ic"><use href="#ic-ri-database-2-fill"/></svg></div>
+          <div class="name">存储空间</div>
+          <span class="state">充裕</span>
+        </div>
+        <div class="perf-big">96.4<span class="unit">GB / 256GB</span></div>
+        <div class="bar bar-teal"><i style="width:38%"></i></div>
+        <div class="perf-foot"><span>已用 38%</span><span>预计可用 22 个月</span></div>
+        <div class="perf-list">
+          <div class="perf-item"><span>照片与视频</span><b>38.2GB</b></div>
+          <div class="perf-item"><span>应用与数据</span><b>41.6GB</b></div>
+          <div class="perf-item"><span>系统与缓存</span><b>16.6GB</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 控制中心 ================= -->
+  <section id="cc">
+    <div class="cc-wrap">
+      <div class="cc-title">控制中心</div>
+      <p>柔光玻璃面板 · 下滑右上角唤起</p>
+      <div class="cc-panel">
+        <div class="cc-tiles">
+          <button class="cc-tile on"><span class="tile"><svg class="ic"><use href="#ic-ri-home-wifi-fill"/></svg></span>WLAN</button>
+          <button class="cc-tile on"><span class="tile"><svg class="ic"><use href="#ic-ri-bluetooth-fill"/></svg></span>蓝牙</button>
+          <button class="cc-tile"><span class="tile"><svg class="ic"><use href="#ic-ri-flashlight-fill"/></svg></span>手电筒</button>
+          <button class="cc-tile"><span class="tile"><svg class="ic"><use href="#ic-ri-moon-clear-fill"/></svg></span>勿扰</button>
+          <button class="cc-tile"><span class="tile"><svg class="ic"><use href="#ic-ri-smartphone-fill"/></svg></span>热点</button>
+          <button class="cc-tile on"><span class="tile"><svg class="ic"><use href="#ic-ri-file-shield-2-fill"/></svg></span>防护</button>
+          <button class="cc-tile"><span class="tile"><svg class="ic"><use href="#ic-ri-fingerprint-2-fill"/></svg></span>锁屏</button>
+          <button class="cc-tile"><span class="tile"><svg class="ic"><use href="#ic-ri-account-box-2-fill"/></svg></span>投送</button>
+        </div>
+        <div class="cc-sliders">
+          <div class="slider">
+            <svg class="ic"><use href="#ic-ri-sun-fill"/></svg>
+            <input type="range" min="0" max="100" value="70" style="--fill:70%">
+            <span class="val">70%</span>
+          </div>
+          <div class="slider">
+            <svg class="ic"><use href="#ic-ri-volume-up-fill"/></svg>
+            <input type="range" min="0" max="100" value="60" style="--fill:60%">
+            <span class="val">60%</span>
+          </div>
+        </div>
+      </div>
+      <div class="cc-note">面板通透度随壁纸内容自适应；点按与拖拽均有光随行，圆角在移动中连续变化。</div>
+    </div>
+  </section>
+</main>
+
+<footer>星屿 OS 风格示例 · 设置与性能管家 · 数据为演示用虚构数据</footer>
+
+<script>
+(function(){
+  // 夜色模式：壁纸与面板一起入夜
+  var btn=document.getElementById('nightBtn');
+  btn.addEventListener('click',function(){
+    var r=document.documentElement;
+    var dark=r.getAttribute('data-theme')==='dark';
+    r.setAttribute('data-theme',dark?'light':'dark');
+  });
+  // 开关
+  document.querySelectorAll('.switch').forEach(function(s){
+    s.addEventListener('click',function(){
+      s.classList.toggle('on');
+      s.setAttribute('aria-checked',s.classList.contains('on')?'true':'false');
+    });
+  });
+  // 控制中心瓷贴
+  document.querySelectorAll('.cc-tile').forEach(function(t){
+    t.addEventListener('click',function(){t.classList.toggle('on');});
+  });
+  // 滑杆填充
+  document.querySelectorAll('.slider input[type=range]').forEach(function(r){
+    var upd=function(){r.style.setProperty('--fill',r.value+'%');
+      r.parentElement.querySelector('.val').textContent=r.value+'%';};
+    r.addEventListener('input',upd);upd();
+  });
+})();
+</script>
+</body>
+</html>

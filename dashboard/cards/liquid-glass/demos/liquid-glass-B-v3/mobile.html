@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>澈途 · 智能座舱 HMI — 液态玻璃（移动端）</title>
+<style>
+  :root{
+    --bg-deep:#06202A;
+    --txt:#F4FBFD;
+    --txt-dim:rgba(244,251,253,.68);
+    --txt-faint:rgba(244,251,253,.46);
+    --hl:rgba(255,255,255,.92);
+    --glass-bg:rgba(255,255,255,.09);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","HarmonyOS Sans",system-ui,sans-serif;
+    color:var(--txt);background:var(--bg-deep);
+    letter-spacing:.2px;overflow-x:hidden;
+  }
+  .scene{position:fixed;inset:0;z-index:0}
+  .scene img{width:100%;height:100%;object-fit:cover;display:block}
+  .scene::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(130% 80% at 30% 0%, rgba(14,116,144,.45) 0%, rgba(14,116,144,0) 55%),
+      linear-gradient(180deg, rgba(6,32,42,.58) 0%, rgba(6,32,42,.14) 38%, rgba(6,32,42,.66) 100%);
+  }
+  .glass{
+    position:relative;
+    background:var(--glass-bg);
+    -webkit-backdrop-filter:blur(24px) saturate(1.7) brightness(1.08);
+    backdrop-filter:blur(24px) saturate(1.7) brightness(1.08);
+    border-radius:28px;
+    transition:transform .3s cubic-bezier(.32,1.4,.5,1), background .3s ease;
+    box-shadow:0 14px 40px rgba(2,14,20,.42), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.10);
+  }
+  .glass::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.2px;
+    background:linear-gradient(160deg, rgba(255,255,255,.85) 0%, rgba(244,114,182,.35) 28%, rgba(255,255,255,.18) 52%, rgba(103,232,249,.38) 78%, rgba(255,255,255,.65) 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+  }
+  .glass::after{
+    content:"";position:absolute;top:0;left:12%;right:12%;height:1px;pointer-events:none;
+    background:linear-gradient(90deg, transparent, var(--hl) 50%, transparent);
+  }
+  .glass.press:active{transform:scale(.97);background:rgba(255,255,255,.15)}
+  .ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+  .stage{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px}
+
+  /* 顶栏 */
+  .topbar{display:flex;align-items:center;gap:16px;padding:12px 12px 12px 20px;border-radius:999px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+  .brand-dot{width:10px;height:10px;border-radius:50% 50% 50% 4px;
+    background:linear-gradient(135deg,#67E8F9,#F472B6);box-shadow:0 0 10px rgba(103,232,249,.6)}
+  .clock{margin-left:auto;font-size:20px;font-weight:300;font-variant-numeric:tabular-nums}
+  .icon-btn{
+    width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;flex:none;
+    background:rgba(255,255,255,.08);color:var(--txt-dim);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .3s ease,color .3s ease,transform .3s ease;
+  }
+  .icon-btn .ic{width:17px;height:17px}
+  .icon-btn:hover{background:rgba(255,255,255,.16);color:var(--txt)}
+  .icon-btn:active{transform:scale(.9)}
+
+  /* 速度主区 */
+  .speed-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 16px 22px}
+  .speed-unit{font-size:12px;color:var(--txt-faint);letter-spacing:4px}
+  .speed{font-size:72px;font-weight:200;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 2px 20px rgba(2,14,20,.5)}
+  .speed-sub{display:flex;align-items:center;gap:12px;margin-top:6px}
+  .speed-limit{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.9);
+    background:rgba(10,26,34,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600}
+  .speed-sub small{font-size:12px;color:var(--txt-faint)}
+
+  /* 导航卡 */
+  .nav-card{padding:20px;display:flex;flex-direction:column;gap:16px}
+  .nav-turn{display:flex;gap:14px;align-items:center}
+  .turn-ring{width:56px;height:56px;flex:none;border-radius:50% 50% 50% 8px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg, rgba(255,255,255,.28), rgba(255,255,255,.06));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 6px 18px rgba(2,14,20,.35)}
+  .turn-ring .ic{width:26px;height:26px;transform:rotate(45deg)}
+  .turn-info h2{font-size:14px;font-weight:400;color:var(--txt-dim);margin-bottom:4px}
+  .turn-info p{font-size:18px;font-weight:600;line-height:1.3}
+  .nav-meta{display:flex;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+  .nav-meta div{flex:1;text-align:center}
+  .nav-meta div+div{border-left:1px solid rgba(255,255,255,.12)}
+  .nav-meta small{display:block;font-size:11px;color:var(--txt-faint);margin-bottom:4px}
+  .nav-meta strong{font-size:17px;font-weight:400;font-variant-numeric:tabular-nums}
+  .nav-meta em{font-style:normal;font-size:11px;color:var(--txt-faint);margin-left:1px}
+
+  /* 快捷磁贴 */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .tile{border:none;font-family:inherit;cursor:pointer;color:var(--txt);
+    padding:14px 0;border-radius:22px;position:relative;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    font-size:11px;color:var(--txt-dim);
+    background:var(--glass-bg);
+    -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+    box-shadow:0 10px 26px rgba(2,14,20,.35), inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .3s cubic-bezier(.32,1.4,.5,1), background .3s ease}
+  .tile::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;
+    background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.08) 60%, rgba(103,232,249,.3));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude}
+  .tile:active{transform:scale(.93);background:rgba(255,255,255,.16)}
+  .tile.on{color:#fff}
+  .tile.on .ic{filter:drop-shadow(0 0 6px rgba(103,232,249,.8))}
+  .tile .ic{width:22px;height:22px}
+
+  /* 空调 */
+  .panel{padding:18px;display:flex;flex-direction:column;gap:14px}
+  .panel h3{font-size:12px;font-weight:400;color:var(--txt-faint);letter-spacing:2px}
+  .climate-temp{display:flex;align-items:center;justify-content:center;gap:18px;font-variant-numeric:tabular-nums}
+  .temp-btn{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;
+    background:rgba(255,255,255,.1);color:var(--txt);font-size:18px;font-family:inherit;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:background .3s ease, transform .3s ease}
+  .temp-btn:active{transform:scale(.9);background:rgba(255,255,255,.2)}
+  .temp-val{text-align:center}
+  .temp-val b{font-size:36px;font-weight:200}
+  .temp-val small{display:block;font-size:11px;color:var(--txt-faint);margin-top:2px}
+  .wind-row{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--txt-dim)}
+  .wind-row .ic{width:15px;height:15px;flex:none}
+  .slider{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;
+    box-shadow:inset 0 1px 2px rgba(2,14,20,.4)}
+  .slider i{position:absolute;left:0;top:0;height:100%;width:42%;border-radius:999px;
+    background:linear-gradient(90deg, rgba(255,255,255,.35), rgba(103,232,249,.8))}
+  .slider b{position:absolute;left:42%;top:50%;width:18px;height:18px;border-radius:50%;
+    transform:translate(-50%,-50%);background:rgba(255,255,255,.92);
+    box-shadow:0 2px 8px rgba(2,14,20,.5), 0 0 0 4px rgba(255,255,255,.14)}
+  .climate-toggles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .ctoggle{border:none;font-family:inherit;cursor:pointer;padding:9px 0;border-radius:14px;
+    background:rgba(255,255,255,.07);color:var(--txt-dim);font-size:11px;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    transition:background .3s ease, color .3s ease, transform .3s ease}
+  .ctoggle .ic{width:14px;height:14px}
+  .ctoggle:active{transform:scale(.94)}
+  .ctoggle.on{background:rgba(103,232,249,.18);color:#A5F3FC;box-shadow:inset 0 0 0 1px rgba(103,232,249,.4)}
+
+  /* 车辆状态 */
+  .status-row{display:flex;justify-content:space-between;align-items:baseline}
+  .status-row small{font-size:12px;color:var(--txt-dim)}
+  .status-row strong{font-size:19px;font-weight:400;font-variant-numeric:tabular-nums}
+  .battery-bar{height:10px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);
+    box-shadow:inset 0 1px 2px rgba(2,14,20,.4)}
+  .battery-bar i{display:block;height:100%;width:68%;border-radius:999px;
+    background:linear-gradient(90deg,#0E7490,#67E8F9);box-shadow:0 0 12px rgba(103,232,249,.55)}
+  .status-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .status-grid div{padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.07);
+    font-size:11px;color:var(--txt-dim);display:flex;justify-content:space-between;align-items:center}
+  .status-grid strong{font-size:13px;font-weight:400;color:var(--txt)}
+
+  /* 媒体胶囊 */
+  .media{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:999px}
+  .cover{width:48px;height:48px;border-radius:50% 50% 50% 12px;flex:none;
+    background:linear-gradient(135deg,#155E75 0%,#0E7490 45%,#F472B6 130%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 6px 16px rgba(2,14,20,.45);
+    display:flex;align-items:center;justify-content:center}
+  .cover .ic{width:20px;height:20px;color:rgba(255,255,255,.9)}
+  .media-info{min-width:0;flex:1}
+  .media-info b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .media-info span{font-size:11px;color:var(--txt-faint)}
+  .media-ctrl{display:flex;align-items:center;gap:4px}
+  .mbtn{width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;
+    background:transparent;color:var(--txt-dim);display:flex;align-items:center;justify-content:center;
+    transition:background .3s ease,color .3s ease,transform .3s ease}
+  .mbtn:active{transform:scale(.88)}
+  .mbtn.main{width:48px;height:48px;background:rgba(255,255,255,.92);color:#0A1A22;
+    box-shadow:0 6px 16px rgba(2,14,20,.4), inset 0 1px 0 #fff}
+  .mbtn .ic{width:17px;height:17px}
+  .mbtn.main .ic{width:20px;height:20px}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <img src="https://images.unsplash.com/photo-1516112841140-95d14a5b9472?q=80&w=1200&auto=format&fit=crop" alt="">
+</div>
+
+<main class="stage">
+  <header class="glass topbar press">
+    <div class="brand"><span class="brand-dot"></span>澈途</div>
+    <div class="clock">21:47</div>
+    <button class="icon-btn press" aria-label="目的地"><svg class="ic"><use href="#ic-search"></use></svg></button>
+    <button class="icon-btn press" aria-label="设置"><svg class="ic"><use href="#ic-settings"></use></svg></button>
+  </header>
+
+  <section class="glass speed-card press" aria-label="车速">
+    <span class="speed-unit">KM/H</span>
+    <span class="speed">62</span>
+    <div class="speed-sub">
+      <div class="speed-limit">80</div>
+      <small>限速 · 当前路段</small>
+    </div>
+  </section>
+
+  <section class="glass nav-card press" aria-label="导航">
+    <div class="nav-turn">
+      <div class="turn-ring"><svg class="ic"><use href="#ic-navigation"></use></svg></div>
+      <div class="turn-info">
+        <h2>800 米后右转</h2>
+        <p>进入滨江大道</p>
+      </div>
+    </div>
+    <div class="nav-meta">
+      <div><small>到达时间</small><strong>22:16</strong></div>
+      <div><small>剩余里程</small><strong>26<em>km</em></strong></div>
+      <div><small>剩余续航</small><strong>412<em>km</em></strong></div>
+    </div>
+  </section>
+
+  <div class="tiles">
+    <button class="tile on press"><svg class="ic"><use href="#ic-house"></use></svg>回家</button>
+    <button class="tile press"><svg class="ic"><use href="#ic-bluetooth"></use></svg>蓝牙</button>
+    <button class="tile press"><svg class="ic"><use href="#ic-phone"></use></svg>接听</button>
+    <button class="tile press"><svg class="ic"><use href="#ic-wind"></use></svg>除雾</button>
+  </div>
+
+  <section class="glass panel press" aria-label="空调控制">
+    <h3>空调</h3>
+    <div class="climate-temp">
+      <button class="temp-btn press" aria-label="降低温度">−</button>
+      <div class="temp-val"><b>22.5°C</b><small>自动 · 双区</small></div>
+      <button class="temp-btn press" aria-label="升高温度">＋</button>
+    </div>
+    <div class="wind-row">
+      <svg class="ic"><use href="#ic-fan"></use></svg>
+      <div class="slider"><i></i><b></b></div>
+      <span>3 档</span>
+    </div>
+    <div class="climate-toggles">
+      <button class="ctoggle on press"><svg class="ic"><use href="#ic-snowflake"></use></svg>A/C</button>
+      <button class="ctoggle press"><svg class="ic"><use href="#ic-thermometer"></use></svg>座椅加热</button>
+      <button class="ctoggle press"><svg class="ic"><use href="#ic-wind"></use></svg>外循环</button>
+    </div>
+  </section>
+
+  <section class="glass panel press" aria-label="车辆状态">
+    <h3>车辆状态</h3>
+    <div class="status-row"><small>剩余续航</small><strong>412 km</strong></div>
+    <div class="battery-bar"><i></i></div>
+    <div class="status-grid">
+      <div>电量<strong>68%</strong></div>
+      <div>车外<strong>19°C</strong></div>
+      <div>胎压<strong>2.4 bar</strong></div>
+      <div>续驶<strong>258 km</strong></div>
+    </div>
+  </section>
+
+  <section class="glass media press" aria-label="媒体控制">
+    <div class="cover"><svg class="ic"><use href="#ic-music"></use></svg></div>
+    <div class="media-info">
+      <b>夜航西行</b>
+      <span>潮汐电台 · 深夜驾驶歌单</span>
+    </div>
+    <div class="media-ctrl">
+      <button class="mbtn press" aria-label="上一曲"><svg class="ic" style="transform:scaleX(-1)"><use href="#ic-skip"></use></svg></button>
+      <button class="mbtn main press" aria-label="播放/暂停"><svg class="ic"><use href="#ic-pause"></use></svg></button>
+      <button class="mbtn press" aria-label="下一曲"><svg class="ic"><use href="#ic-skip"></use></svg></button>
+    </div>
+  </section>
+</main>
+
+<!--ICONS--><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="ic-navigation" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m3 11l19-9l-9 19l-2-8z"/></symbol>
+<symbol id="ic-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g></symbol>
+<symbol id="ic-battery" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m11 7l-3 5h4l-3 5m5.856-11H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935M22 14v-4M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"/></symbol>
+<symbol id="ic-fan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618zM12 12v.01"/></symbol>
+<symbol id="ic-snowflake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 20l-1.25-2.5L6 18m4-14L8.75 6.5L6 6m8 14l1.25-2.5L18 18M14 4l1.25 2.5L18 6"/><path d="m17 21l-3-6h-4m7-12l-3 6l1.5 3M2 12h6.5L10 9m10 1l-1.5 2l1.5 2"/><path d="M22 12h-6.5L14 15M4 10l1.5 2L4 14m3 7l3-6l-1.5-3M7 3l3 6h4"/></g></symbol>
+<symbol id="ic-thermometer" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0"/></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="ic-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0a2.34 2.34 0 0 0 3.319 1.915a2.34 2.34 0 0 1 2.33 4.033a2.34 2.34 0 0 0 0 3.831a2.34 2.34 0 0 1-2.33 4.033a2.34 2.34 0 0 0-3.319 1.915a2.34 2.34 0 0 1-4.659 0a2.34 2.34 0 0 0-3.32-1.915a2.34 2.34 0 0 1-2.33-4.033a2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="ic-house" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol>
+<symbol id="ic-volume" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6m3.364 3.364a9 9 0 0 0 0-12.728"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="ic-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="5" height="18" x="14" y="3" rx="1"/><rect width="5" height="18" x="5" y="3" rx="1"/></g></symbol>
+<symbol id="ic-skip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></symbol>
+<symbol id="ic-bluetooth" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 7l10 10l-5 5V2l5 5L7 17"/></symbol>
+<symbol id="ic-wind" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.8 19.6A2 2 0 1 0 14 16H2m15.5-8a2.5 2.5 0 1 1 2 4H2m7.8-7.6A2 2 0 1 1 11 8H2"/></symbol>
+</svg><!--/ICONS-->
+</body>
+</html>

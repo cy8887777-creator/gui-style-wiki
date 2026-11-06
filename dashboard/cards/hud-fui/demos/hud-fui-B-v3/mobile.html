@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凌云航电 · 平显移动端 HUD</title>
+<style>
+:root{
+  --bg:#04121C;--cyan:#00E5FF;--white:#FFFFFF;--warn:#FF3D00;
+  --glow-c-soft:0 0 4px rgba(0,229,255,.6);
+  --glow-w:0 0 6px rgba(255,61,0,.9),0 0 18px rgba(255,61,0,.5);
+  --f-label:"Eurostile","Bank Gothic","Orbitron","Courier New",monospace;
+  --f-mono:"Consolas","SF Mono","Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--bg);color:var(--white);font-family:var(--f-mono);}
+.scene{position:fixed;inset:0;z-index:0;}
+.scene img{width:100%;height:100%;object-fit:cover;filter:brightness(.3) saturate(.5) contrast(1.15);}
+.scene::after{content:"";position:absolute;inset:0;background:rgba(4,18,28,.66);}
+.scanline{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,229,255,.025) 0 1px,transparent 1px 4px);}
+.lbl{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.28em;font-weight:600;}
+.data{font-variant-numeric:tabular-nums;}
+.cy{color:var(--cyan);}.wn{color:var(--warn);text-shadow:var(--glow-w);}
+
+.wrap{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;min-height:100vh;}
+
+/* 顶栏 */
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(0,229,255,.25);}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand svg{width:34px;height:34px;filter:drop-shadow(var(--glow-c-soft));}
+.brand-name{font-size:16px;color:var(--cyan);}
+.brand-sub{font-size:9px;letter-spacing:.3em;color:rgba(255,255,255,.5);margin-top:2px;}
+.dot{width:8px;height:8px;background:var(--warn);box-shadow:var(--glow-w);animation:blink .5s steps(1) infinite;display:inline-block;}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+
+/* 航向带 */
+.hdg{margin:16px 0;border-bottom:1px solid rgba(0,229,255,.4);position:relative;overflow:hidden;}
+.tape-inner{display:flex;width:max-content;animation:tape 14s linear infinite;}
+@keyframes tape{to{transform:translateX(-50%)}}
+.tape-seg{width:56px;text-align:center;padding-bottom:6px;border-left:1px solid rgba(0,229,255,.35);}
+.tape-seg b{display:block;font-size:12px;font-weight:400;}
+.tape-seg i{display:block;width:1px;height:7px;background:var(--cyan);margin:5px auto 0;box-shadow:var(--glow-c-soft);}
+.tape-seg.card i{height:12px;}
+.hdg-read{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:3;font-size:13px;
+  background:rgba(4,18,28,.85);border:1px solid var(--cyan);padding:1px 10px;letter-spacing:.15em;}
+
+/* 中心对焦环 */
+.ring-wrap{display:flex;justify-content:center;margin:24px 0;}
+.focus-ring{width:min(78vw,320px);aspect-ratio:1;position:relative;animation:ringBreath 3.2s ease-in-out infinite;}
+@keyframes ringBreath{50%{opacity:.72}}
+.focus-ring svg{width:100%;height:100%;filter:drop-shadow(0 0 5px rgba(0,229,255,.5));}
+.sweep{position:absolute;inset:0;animation:spin 4.5s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring-cap{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:10px;white-space:nowrap;color:var(--cyan);}
+
+/* 读数双列 */
+.reads{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 16px;}
+.read{border:1px solid var(--cyan);box-shadow:inset 0 0 10px rgba(0,229,255,.1),var(--glow-c-soft);padding:10px 12px;background:rgba(4,18,28,.55);position:relative;}
+.read::before,.read::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--cyan);border-style:solid;}
+.read::before{top:-1px;left:-1px;border-width:1.5px 0 0 1.5px;}
+.read::after{bottom:-1px;right:-1px;border-width:0 1.5px 1.5px 0;}
+.read .cap{font-size:10px;color:var(--cyan);letter-spacing:.25em;margin-bottom:4px;}
+.read .num{font-size:26px;text-align:right;text-shadow:0 0 8px rgba(255,255,255,.4);}
+.read .sub{display:flex;justify-content:space-between;font-size:10px;color:var(--cyan);margin-top:4px;}
+
+/* 雷达 + 状态条双列 */
+.duo{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin-bottom:16px;}
+.radar{width:120px;text-align:center;}
+.radar-scope{width:110px;height:110px;position:relative;margin:0 auto;}
+.radar-scope svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 5px rgba(0,229,255,.5));}
+.radar-sweep{animation:spin 2.8s linear infinite;}
+.radar-cap{font-size:10px;letter-spacing:.2em;margin-top:8px;color:var(--cyan);}
+.sysbars{min-width:0;}
+.bar-row{display:grid;grid-template-columns:64px 1fr 36px;gap:8px;align-items:center;margin-bottom:10px;font-size:10px;}
+.bar-row .name{color:rgba(255,255,255,.7);letter-spacing:.1em;font-family:var(--f-label);}
+.bar-track{height:5px;border:1px solid rgba(0,229,255,.5);background:rgba(0,229,255,.06);position:relative;}
+.bar-fill{position:absolute;inset:1px auto 1px 1px;background:var(--cyan);box-shadow:var(--glow-c-soft);}
+.bar-fill.warn{background:var(--warn);box-shadow:var(--glow-w);}
+.bar-val{text-align:right;}
+
+/* 目标锁定 */
+.locks{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:16px;}
+.lock{position:relative;padding:18px 14px 10px;}
+.lock svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);filter:drop-shadow(0 0 4px rgba(255,61,0,.6));}
+.lock .tag{font-size:10px;color:var(--warn);letter-spacing:.15em;position:relative;}
+.lock .rng{font-size:10px;color:rgba(255,255,255,.6);margin-top:4px;position:relative;}
+
+/* 警报条 */
+.alert{border:1px solid var(--warn);background:rgba(255,61,0,.08);padding:8px 12px;font-size:11px;letter-spacing:.2em;display:flex;gap:8px;align-items:center;animation:blink 1s steps(1) infinite;margin-bottom:16px;}
+
+/* 日志 */
+.log{border:1px solid rgba(0,229,255,.4);position:relative;padding:12px 14px;margin-bottom:16px;background:rgba(4,18,28,.5);}
+.log::before,.log::after{content:"";position:absolute;width:12px;height:12px;border-color:var(--cyan);border-style:solid;}
+.log::before{top:-1px;left:-1px;border-width:1.5px 0 0 1.5px;}
+.log::after{bottom:-1px;right:-1px;border-width:0 1.5px 1.5px 0;}
+.log h4{font-size:11px;color:var(--cyan);margin-bottom:8px;}
+.log li{list-style:none;font-size:10px;line-height:2;color:rgba(255,255,255,.65);}
+.log li b{color:var(--cyan);font-weight:400;margin-right:6px;}
+.log li.hot b{color:var(--warn);}
+
+/* 底部操作 */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding:12px 0 20px;}
+.btn{font-family:var(--f-label);letter-spacing:.2em;font-size:12px;text-transform:uppercase;
+  color:var(--cyan);background:transparent;border:1px solid var(--cyan);padding:12px 8px;cursor:pointer;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  transition:background .15s steps(2),color .15s steps(2);}
+.btn:active,.btn:hover{background:var(--cyan);color:var(--bg);}
+.btn.warn{color:var(--warn);border-color:var(--warn);}
+.btn.warn:hover,.btn.warn:active{background:var(--warn);color:var(--bg);}
+.charge{animation:charge .3s steps(4) backwards;}
+@keyframes charge{from{opacity:0;filter:brightness(2.4)}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="scene"><img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?q=80&w=1200&auto=format&fit=crop" alt="座舱外天空地平线"></div>
+<div class="scanline"></div>
+
+<div class="wrap">
+  <header class="top charge">
+    <div class="brand">
+      <svg viewBox="0 0 44 44" fill="none" stroke="#00E5FF" stroke-width="1.5">
+        <circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="10" stroke-dasharray="4 3"/>
+        <path d="M22 4v8M22 32v8M4 22h8M32 22h8"/><path d="M22 22l10-10" stroke="#FF3D00"/>
+      </svg>
+      <div><div class="lbl brand-name">凌云航电</div><div class="brand-sub">HUD 移动终端</div></div>
+    </div>
+    <div class="lbl wn" style="font-size:11px;display:flex;align-items:center;gap:8px;"><span class="dot"></span>WRN 告警</div>
+  </header>
+
+  <div class="hdg charge">
+    <div class="tape-inner" id="tape"></div>
+    <div class="hdg-read data" id="hdg-read">HDG 214°</div>
+  </div>
+
+  <div class="ring-wrap charge">
+    <div class="focus-ring">
+      <svg viewBox="0 0 420 420" fill="none" stroke="#00E5FF" stroke-width="1.5">
+        <circle cx="210" cy="210" r="176" stroke-dasharray="2 6" opacity=".6"/>
+        <circle cx="210" cy="210" r="150"/>
+        <circle cx="210" cy="210" r="96" stroke-dasharray="30 18"/>
+        <circle cx="210" cy="210" r="34"/>
+        <path d="M210 6v46M210 368v46M6 210h46M368 210h46"/>
+        <path d="M210 150v-34M210 270v34M150 210h-34M270 210h34" stroke-width="2"/>
+        <path d="M186 186l48 48M234 186l-48 48" opacity=".5"/>
+        <path d="M210 60a150 150 0 0 1 106 44" stroke="#FF3D00" stroke-width="2.5"/>
+      </svg>
+      <div class="sweep"><svg viewBox="0 0 420 420" fill="none"><path d="M210 210L210 22" stroke="rgba(0,229,255,.8)" stroke-width="1.5"/><circle cx="210" cy="22" r="3" fill="#00E5FF"/></svg></div>
+      <div class="ring-cap lbl">主目标 SEC-07 · 42.6 KM</div>
+    </div>
+  </div>
+
+  <div class="reads charge">
+    <div class="read"><div class="cap lbl">SPD 空速</div><div class="num data" id="spd-big">486</div>
+      <div class="sub data"><span>MACH <b id="spd-mach">0.81</b></span><span>KT</span></div></div>
+    <div class="read"><div class="cap lbl">ALT 高度</div><div class="num data" id="alt-big">3150</div>
+      <div class="sub data"><span>VS +2.4</span><span>M</span></div></div>
+  </div>
+
+  <div class="duo charge">
+    <div class="radar">
+      <div class="radar-scope">
+        <svg viewBox="0 0 150 150" fill="none" stroke="#00E5FF" stroke-width="1.5">
+          <circle cx="75" cy="75" r="70" opacity=".5"/><circle cx="75" cy="75" r="46" stroke-dasharray="3 5" opacity=".6"/>
+          <circle cx="75" cy="75" r="22" opacity=".7"/><path d="M75 5v10M75 140v-10M5 75h10M145 75h-10"/>
+        </svg>
+        <div class="radar-sweep"><svg viewBox="0 0 150 150"><path d="M75 75L75 5" stroke="rgba(0,229,255,.85)" stroke-width="1.5"/></svg></div>
+        <svg viewBox="0 0 150 150" style="filter:drop-shadow(0 0 4px rgba(255,61,0,.8))" fill="#FF3D00"><path d="M112 34l4 8-8 1z"/><path d="M44 104l3 6-6 1z"/></svg>
+      </div>
+      <div class="radar-cap lbl">RWR · 2 源</div>
+    </div>
+    <div class="sysbars">
+      <div class="bar-row"><span class="name">液压</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><span class="bar-val data">86</span></div>
+      <div class="bar-row"><span class="name">电源</span><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div><span class="bar-val data">93</span></div>
+      <div class="bar-row"><span class="name">燃油</span><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><span class="bar-val data">61</span></div>
+      <div class="bar-row"><span class="name">防御</span><div class="bar-track"><div class="bar-fill warn" style="width:34%"></div></div><span class="bar-val data wn">34</span></div>
+    </div>
+  </div>
+
+  <div class="locks charge">
+    <div class="lock">
+      <svg viewBox="0 0 150 90" fill="none" stroke="#FF3D00" stroke-width="1.5" preserveAspectRatio="none">
+        <path d="M2 2h30M2 2v24M148 2h-30M148 2v24M2 88h30M2 88v-24M148 88h-30M148 88v-24"/>
+        <path d="M40 2h70M40 88h70" stroke-dasharray="6 5"/>
+        <circle cx="75" cy="45" r="12"/><path d="M75 29v-8M75 61v8M59 45h-9M91 45h9"/>
+      </svg>
+      <div class="tag lbl">TGT-01 敌 · 机</div><div class="rng data">距离 42.6 KM · 方位 287°</div>
+    </div>
+    <div class="lock">
+      <svg viewBox="0 0 110 90" fill="none" stroke="#FF3D00" stroke-width="1.5" preserveAspectRatio="none">
+        <path d="M2 2h24M2 2v20M108 2h-24M108 2v20M2 88h24M2 88v-20M108 88h-24M108 88v-20"/>
+        <circle cx="55" cy="45" r="9"/>
+      </svg>
+      <div class="tag lbl">TGT-02 敌 · 面</div><div class="rng data">距离 18.2 KM</div>
+    </div>
+  </div>
+
+  <div class="alert lbl wn"><svg width="14" height="12" viewBox="0 0 16 14" fill="none" stroke="#FF3D00" stroke-width="1.5"><path d="M8 1l7 12H1z"/><path d="M8 5v4M8 11v.5"/></svg>方位 287° 建议机动</div>
+
+  <section class="log charge">
+    <h4 class="lbl">事件日志</h4>
+    <ul>
+      <li><b>14:22:08</b>锁定 SEC-07 目标</li>
+      <li class="hot"><b>14:21:40</b>RWR 告警：方位 287°</li>
+      <li><b>14:20:15</b>自动驾驶接管平飞</li>
+    </ul>
+  </section>
+
+  <div class="actions">
+    <button class="btn">重锁目标</button>
+    <button class="btn warn">解除告警</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var seg=function(h){return '<div class="tape-seg'+(h%30===0?' card':'')+'"><b>'+(h%360===0?'N':h%360)+'</b><i></i></div>';};
+  var s='';for(var i=0;i<48;i++)s+=seg(i*10);
+  document.getElementById('tape').innerHTML=s+s;
+})();
+var hdg=214.0,spd=486,alt=3150;
+setInterval(function(){
+  hdg=(hdg+0.3+Math.random()*0.25)%360;
+  spd+=(Math.random()-0.48)*1.6;spd=Math.min(560,Math.max(440,spd));
+  alt+=(Math.random()-0.42)*3;alt=Math.min(3400,Math.max(3000,alt));
+  document.getElementById('hdg-read').textContent='HDG '+Math.round(hdg)+'°';
+  document.getElementById('spd-big').textContent=Math.round(spd);
+  document.getElementById('spd-mach').textContent=(spd*0.0015+0.05).toFixed(2);
+  document.getElementById('alt-big').textContent=Math.round(alt);
+},520);
+</script>
+</body>
+</html>

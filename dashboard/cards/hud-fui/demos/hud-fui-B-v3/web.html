@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凌云航电 · 平显系统 LINGYUN HUD v7.2</title>
+<style>
+/* ===== 令牌 ===== */
+:root{
+  --bg:#04121C;
+  --cyan:#00E5FF;
+  --white:#FFFFFF;
+  --warn:#FF3D00;
+  --line-w:1.5px;
+  --glow-c:0 0 6px rgba(0,229,255,.9),0 0 18px rgba(0,229,255,.45);
+  --glow-c-soft:0 0 4px rgba(0,229,255,.6);
+  --glow-w:0 0 6px rgba(255,61,0,.9),0 0 18px rgba(255,61,0,.5);
+  --f-label:"Eurostile","Bank Gothic","Orbitron","Courier New",monospace;
+  --f-mono:"Consolas","SF Mono","Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--bg);color:var(--white);font-family:var(--f-mono);overflow-x:hidden;}
+::selection{background:rgba(0,229,255,.3);}
+
+/* ===== 场景底层 ===== */
+.scene{position:fixed;inset:0;z-index:0;}
+.scene img{width:100%;height:100%;object-fit:cover;filter:brightness(.34) saturate(.55) contrast(1.15);}
+.scene::after{content:"";position:absolute;inset:0;background:rgba(4,18,28,.62);}
+.scanline{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,229,255,.025) 0 1px,transparent 1px 4px);}
+
+/* ===== 标签体例 ===== */
+.lbl{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.32em;font-weight:600;}
+.data{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;}
+.cy{color:var(--cyan);}
+.wh{color:var(--white);}
+.wn{color:var(--warn);text-shadow:var(--glow-w);}
+
+/* ===== 通用括号框 ===== */
+.brk{position:relative;padding:16px 20px;}
+.brk::before,.brk::after{content:"";position:absolute;width:14px;height:14px;
+  border-color:var(--cyan);border-style:solid;filter:drop-shadow(0 0 4px rgba(0,229,255,.7));}
+.brk::before{top:0;left:0;border-width:var(--line-w) 0 0 var(--line-w);}
+.brk::after{bottom:0;right:0;border-width:0 var(--line-w) var(--line-w) 0;}
+
+/* ===== 顶栏 ===== */
+.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
+  padding:20px 48px;border-bottom:1px solid rgba(0,229,255,.25);}
+.brand{display:flex;align-items:center;gap:16px;}
+.brand svg{width:44px;height:44px;filter:drop-shadow(var(--glow-c-soft));}
+.brand-name{font-size:20px;color:var(--cyan);text-shadow:var(--glow-c-soft);}
+.brand-sub{font-size:11px;letter-spacing:.4em;color:rgba(255,255,255,.55);margin-top:4px;}
+.top-status{display:flex;gap:32px;align-items:center;}
+.sys-pill{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;}
+.dot{width:8px;height:8px;background:var(--cyan);box-shadow:var(--glow-c);animation:breath 2.2s steps(2,end) infinite;}
+.dot.err{background:var(--warn);box-shadow:var(--glow-w);animation:blink .5s steps(1) infinite;}
+@keyframes breath{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+
+/* ===== 主 HUD 舞台 ===== */
+.stage{position:relative;z-index:2;height:calc(100vh - 180px);min-height:620px;}
+.hud-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);}
+
+/* 中心对焦环 */
+.focus-ring{width:420px;height:420px;position:relative;animation:ringBreath 3.2s ease-in-out infinite;}
+@keyframes ringBreath{0%,100%{opacity:1}50%{opacity:.72}}
+.focus-ring svg{width:100%;height:100%;filter:drop-shadow(0 0 6px rgba(0,229,255,.55));}
+.sweep{position:absolute;inset:0;animation:spin 4.5s linear infinite;transform-origin:50% 50%;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reticle-label{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);
+  font-size:12px;letter-spacing:.3em;white-space:nowrap;}
+
+/* 环绕弧形仪表（左右） */
+.arc-gauge{position:absolute;top:50%;transform:translateY(-50%);width:230px;}
+.arc-gauge.left{left:6%;}
+.arc-gauge.right{right:6%;}
+.arc-gauge svg{width:100%;filter:drop-shadow(0 0 5px rgba(0,229,255,.5));}
+.gauge-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.gauge-title{font-size:13px;color:var(--cyan);text-shadow:var(--glow-c-soft);}
+.gauge-val{font-size:26px;color:var(--white);text-shadow:0 0 8px rgba(255,255,255,.4);}
+.gauge-foot{margin-top:10px;display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.15em;}
+.tickflash{color:var(--cyan);}
+
+/* 航向刻度带 */
+.hdg-tape{position:absolute;top:36px;left:50%;transform:translateX(-50%);
+  width:560px;overflow:hidden;border-bottom:1px solid rgba(0,229,255,.4);padding-bottom:0;}
+.hdg-tape::before,.hdg-tape::after{content:"";position:absolute;bottom:0;width:80px;height:100%;z-index:2;}
+.hdg-tape::before{left:0;background:linear-gradient(90deg,var(--bg) 10%,transparent);}
+.hdg-tape::after{right:0;background:linear-gradient(-90deg,var(--bg) 10%,transparent);}
+.tape-inner{display:flex;width:max-content;animation:tape 14s linear infinite;}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tape-seg{width:70px;text-align:center;padding-bottom:8px;border-left:1px solid rgba(0,229,255,.35);position:relative;}
+.tape-seg b{display:block;font-family:var(--f-mono);font-size:13px;font-weight:400;color:var(--white);}
+.tape-seg i{display:block;width:1px;height:8px;background:var(--cyan);margin:6px auto 0;box-shadow:var(--glow-c-soft);}
+.tape-seg.card i{height:14px;}
+.hdg-cursor{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:3;}
+.hdg-cursor svg{filter:drop-shadow(0 0 5px rgba(0,229,255,.8));}
+.hdg-read{position:absolute;top:26px;left:50%;transform:translateX(-50%);z-index:3;
+  font-size:15px;background:rgba(4,18,28,.85);border:1px solid var(--cyan);
+  padding:2px 14px;letter-spacing:.2em;color:var(--white);}
+
+/* 高度速度大读数 */
+.big-read{position:absolute;top:50%;transform:translateY(-50%);width:170px;}
+.big-read.spd{left:calc(6% + 250px);}
+.big-read.alt{right:calc(6% + 250px);}
+.big-read .box{border:1px solid var(--cyan);box-shadow:inset 0 0 12px rgba(0,229,255,.12),var(--glow-c-soft);
+  padding:10px 14px;background:rgba(4,18,28,.55);}
+.big-read .cap{font-size:11px;color:var(--cyan);letter-spacing:.3em;margin-bottom:6px;}
+.big-read .num{font-size:34px;line-height:1.1;color:var(--white);text-align:right;
+  text-shadow:0 0 10px rgba(255,255,255,.45);font-variant-numeric:tabular-nums;}
+.big-read .unit{text-align:right;font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;letter-spacing:.2em;}
+.big-read .trend{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--cyan);}
+
+/* 目标锁定框 */
+.lock{position:absolute;z-index:4;}
+.lock svg{overflow:visible;}
+.lock-a{left:58%;top:30%;width:150px;height:110px;}
+.lock-b{left:26%;top:58%;width:110px;height:80px;}
+.lock svg{width:100%;height:100%;filter:drop-shadow(0 0 5px rgba(255,61,0,.6));}
+.lock .tag{position:absolute;top:-22px;left:0;font-size:11px;letter-spacing:.2em;color:var(--warn);white-space:nowrap;}
+
+/* 雷达告警面板 */
+.radar{position:absolute;left:6%;bottom:36px;width:190px;text-align:center;}
+.radar-scope{width:150px;height:150px;margin:0 auto;position:relative;}
+.radar-scope svg{width:100%;height:100%;filter:drop-shadow(0 0 6px rgba(0,229,255,.5));}
+.radar-sweep{position:absolute;inset:0;animation:spin 2.8s linear infinite;}
+.radar-cap{margin-top:10px;font-size:12px;letter-spacing:.3em;color:var(--cyan);}
+
+/* 系统状态条 */
+.sysbars{position:absolute;right:6%;bottom:36px;width:250px;}
+.bar-row{display:grid;grid-template-columns:76px 1fr 44px;gap:10px;align-items:center;margin-bottom:12px;font-size:11px;}
+.bar-row .name{color:rgba(255,255,255,.7);letter-spacing:.15em;}
+.bar-track{height:6px;border:1px solid rgba(0,229,255,.5);position:relative;background:rgba(0,229,255,.06);}
+.bar-fill{position:absolute;inset:1px auto 1px 1px;background:var(--cyan);box-shadow:var(--glow-c-soft);
+  transition:width .3s steps(6);}
+.bar-fill.warn{background:var(--warn);box-shadow:var(--glow-w);}
+.bar-val{text-align:right;color:var(--white);font-variant-numeric:tabular-nums;}
+
+/* 警报条 */
+.alert{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);z-index:5;
+  border:1px solid var(--warn);padding:8px 26px;font-size:13px;letter-spacing:.35em;
+  background:rgba(255,61,0,.08);animation:blink 1s steps(1) infinite;display:flex;gap:12px;align-items:center;}
+
+/* 事件日志 */
+.log{position:absolute;left:calc(6% + 250px);bottom:36px;width:230px;}
+.log h4{font-size:12px;letter-spacing:.3em;color:var(--cyan);margin-bottom:10px;}
+.log ul{list-style:none;font-size:11px;line-height:1.9;color:rgba(255,255,255,.65);}
+.log li b{color:var(--cyan);font-weight:400;margin-right:8px;}
+.log li.hot b{color:var(--warn);}
+
+/* 底栏 */
+.bottom{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 48px;border-top:1px solid rgba(0,229,255,.25);font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.2em;}
+.bottom .btns{display:flex;gap:12px;}
+.btn{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.28em;font-size:12px;
+  color:var(--cyan);background:transparent;border:1px solid var(--cyan);padding:9px 22px;cursor:pointer;
+  position:relative;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  transition:background .15s steps(2),color .15s steps(2),box-shadow .15s steps(2);}
+.btn:hover{background:rgba(0,229,255,.14);box-shadow:var(--glow-c-soft);}
+.btn:active{background:var(--cyan);color:var(--bg);box-shadow:var(--glow-c);}
+.btn.warn{color:var(--warn);border-color:var(--warn);}
+.btn.warn:hover{background:rgba(255,61,0,.12);box-shadow:var(--glow-w);}
+.btn.warn:active{background:var(--warn);color:var(--bg);}
+
+/* 角括号取景框（全屏取景） */
+.frame{position:fixed;z-index:2;width:60px;height:60px;pointer-events:none;}
+.frame svg{width:100%;height:100%;filter:drop-shadow(0 0 4px rgba(0,229,255,.6));}
+.f-tl{top:100px;left:28px;}
+.f-tr{top:100px;right:28px;transform:rotate(90deg);}
+.f-br{bottom:80px;right:28px;transform:rotate(180deg);}
+.f-bl{bottom:80px;left:28px;transform:rotate(270deg);}
+
+/* 入场充电点亮 */
+.charge{animation:charge .3s steps(4) backwards;}
+@keyframes charge{from{opacity:0;filter:brightness(2.4)}to{opacity:1;filter:brightness(1)}}
+</style>
+</head>
+<body>
+
+<div class="scene"><img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?q=80&w=1600&auto=format&fit=crop" alt="座舱外天空地平线"></div>
+<div class="scanline"></div>
+
+<!-- 角括号取景框 -->
+<div class="frame f-tl"><svg viewBox="0 0 60 60" fill="none" stroke="#00E5FF" stroke-width="1.5"><path d="M2 24V2h22M2 36v10h10"/></svg></div>
+<div class="frame f-tr"><svg viewBox="0 0 60 60" fill="none" stroke="#00E5FF" stroke-width="1.5"><path d="M2 24V2h22M2 36v10h10"/></svg></div>
+<div class="frame f-br"><svg viewBox="0 0 60 60" fill="none" stroke="#00E5FF" stroke-width="1.5"><path d="M2 24V2h22M2 36v10h10"/></svg></div>
+<div class="frame f-bl"><svg viewBox="0 0 60 60" fill="none" stroke="#00E5FF" stroke-width="1.5"><path d="M2 24V2h22M2 36v10h10"/></svg></div>
+
+<!-- 顶栏 -->
+<header class="top charge">
+  <div class="brand">
+    <svg viewBox="0 0 44 44" fill="none" stroke="#00E5FF" stroke-width="1.5">
+      <circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="10" stroke-dasharray="4 3"/>
+      <path d="M22 4v8M22 32v8M4 22h8M32 22h8"/><path d="M22 22l10-10" stroke="#FF3D00"/>
+    </svg>
+    <div>
+      <div class="lbl brand-name">凌云航电</div>
+      <div class="brand-sub">LINGYUN AVIONICS · HUD SYS</div>
+    </div>
+  </div>
+  <div class="top-status lbl" style="font-size:12px;">
+    <div class="sys-pill"><span class="dot"></span><span class="cy">导航 NAV</span></div>
+    <div class="sys-pill"><span class="dot"></span><span class="cy">自动驾驶 AP</span></div>
+    <div class="sys-pill"><span class="dot err"></span><span class="wn">告警 WRN</span></div>
+    <div class="sys-pill wh">任务时 <span class="data wh" id="t-tmr">01:42:08</span></div>
+  </div>
+</header>
+
+<!-- 主舞台 -->
+<main class="stage">
+
+  <!-- 航向刻度带 -->
+  <div class="hdg-tape charge">
+    <div class="tape-inner" id="tape"></div>
+    <div class="hdg-cursor"><svg width="24" height="14" viewBox="0 0 24 14" fill="none" stroke="#00E5FF" stroke-width="1.5"><path d="M12 14L2 2h20z"/></svg></div>
+    <div class="hdg-read data" id="hdg-read">HDG 214°</div>
+  </div>
+
+  <!-- 中心对焦环 + 十字准星 -->
+  <div class="hud-center charge">
+    <div class="focus-ring">
+      <svg viewBox="0 0 420 420" fill="none" stroke="#00E5FF" stroke-width="1.5">
+        <circle cx="210" cy="210" r="176" stroke-dasharray="2 6" opacity=".6"/>
+        <circle cx="210" cy="210" r="150"/>
+        <circle cx="210" cy="210" r="96" stroke-dasharray="30 18"/>
+        <circle cx="210" cy="210" r="34"/>
+        <path d="M210 6v46M210 368v46M6 210h46M368 210h46"/>
+        <path d="M210 150v-34M210 270v34M150 210h-34M270 210h34" stroke-width="2"/>
+        <path d="M186 186l48 48M234 186l-48 48" opacity=".5"/>
+        <path d="M96 88l26 26M324 88l-26 26" opacity=".55"/>
+        <path d="M210 60a150 150 0 0 1 106 44" stroke="#FF3D00" stroke-width="2.5"/>
+        <rect x="190" y="30" width="40" height="14" fill="#04121C" stroke="none"/>
+        <text x="210" y="41" text-anchor="middle" fill="#00E5FF" font-size="11" font-family="monospace" stroke="none">ROLL 03</text>
+      </svg>
+      <div class="sweep"><svg viewBox="0 0 420 420" fill="none"><path d="M210 210L210 22" stroke="rgba(0,229,255,.8)" stroke-width="1.5"/><circle cx="210" cy="22" r="3" fill="#00E5FF"/></svg></div>
+      <div class="reticle-label lbl cy">主目标 · SEC-07 · 距离 42.6 KM</div>
+    </div>
+  </div>
+
+  <!-- 左弧形仪表：速度 -->
+  <div class="arc-gauge left charge">
+    <div class="gauge-head"><span class="lbl gauge-title">空速 SPD</span><span class="data gauge-val" id="spd-val">486</span></div>
+    <svg viewBox="0 0 230 130" fill="none" stroke="#00E5FF" stroke-width="1.5">
+      <path d="M20 120A100 100 0 0 1 210 120" opacity=".45"/>
+      <path id="spd-arc" d="M20 120A100 100 0 0 1 118 20" stroke-width="2.5"/>
+      <g id="spd-ticks"></g>
+      <path d="M115 120l35-32" stroke-width="2"/>
+    </svg>
+    <div class="gauge-foot"><span>MIN 120</span><span class="tickflash data" id="spd-dt">GS 502</span><span>MAX 620</span></div>
+  </div>
+
+  <!-- 右弧形仪表：高度 -->
+  <div class="arc-gauge right charge">
+    <div class="gauge-head"><span class="lbl gauge-title">高度 ALT</span><span class="data gauge-val" id="alt-val">3150</span></div>
+    <svg viewBox="0 0 230 130" fill="none" stroke="#00E5FF" stroke-width="1.5">
+      <path d="M20 120A100 100 0 0 1 210 120" opacity=".45"/>
+      <path id="alt-arc" d="M20 120A100 100 0 0 1 166 45" stroke-width="2.5"/>
+      <g id="alt-ticks"></g>
+      <path d="M115 120l48-40" stroke-width="2"/>
+    </svg>
+    <div class="gauge-foot"><span>0</span><span class="tickflash data" id="alt-dt">VS +2.4</span><span>8000 M</span></div>
+  </div>
+
+  <!-- 大读数：速度 -->
+  <div class="big-read spd charge">
+    <div class="cap lbl">SPD 空速</div>
+    <div class="box"><div class="num" id="spd-big">486</div><div class="unit">KT · 节</div>
+      <div class="data trend"><span>MACH <b id="spd-mach">0.81</b></span><span>THROTTLE 78%</span></div></div>
+  </div>
+
+  <!-- 大读数：高度 -->
+  <div class="big-read alt charge">
+    <div class="cap lbl">ALT 高度</div>
+    <div class="box"><div class="num" id="alt-big">3150</div><div class="unit">M · 米</div>
+      <div class="data trend"><span>RALT <b id="ralt">3122</b> M</span><span>BARO 1013</span></div></div>
+  </div>
+
+  <!-- 目标锁定框（威胁橙红） -->
+  <div class="lock lock-a charge">
+    <svg viewBox="0 0 150 110" fill="none" stroke="#FF3D00" stroke-width="1.5" preserveAspectRatio="none">
+      <path d="M2 2h34M2 2v26M148 2h-34M148 2v26M2 108h34M2 108v-26M148 108h-34M148 108v-26"/>
+      <path d="M40 2h70M40 108h70" stroke-dasharray="6 5"/>
+      <path d="M2 40v30M148 40v30" stroke-dasharray="6 5"/>
+      <circle cx="75" cy="55" r="14"/><path d="M75 37v-10M75 73v10M57 55h-10M93 55h10"/>
+    </svg>
+    <span class="tag lbl">TGT-01 敌 · 机</span>
+  </div>
+  <div class="lock lock-b charge">
+    <svg viewBox="0 0 110 80" fill="none" stroke="#FF3D00" stroke-width="1.5" preserveAspectRatio="none">
+      <path d="M2 2h24M2 2v20M108 2h-24M108 2v20M2 78h24M2 78v-20M108 78h-24M108 78v-20"/>
+      <circle cx="55" cy="40" r="10"/>
+    </svg>
+    <span class="tag lbl">TGT-02 敌 · 面</span>
+  </div>
+
+  <!-- 雷达告警 -->
+  <div class="radar charge">
+    <div class="radar-scope">
+      <svg viewBox="0 0 150 150" fill="none" stroke="#00E5FF" stroke-width="1.5">
+        <circle cx="75" cy="75" r="70" opacity=".5"/><circle cx="75" cy="75" r="46" stroke-dasharray="3 5" opacity=".6"/>
+        <circle cx="75" cy="75" r="22" opacity=".7"/>
+        <path d="M75 5v10M75 140v-10M5 75h10M145 75h-10"/>
+      </svg>
+      <div class="radar-sweep"><svg viewBox="0 0 150 150"><path d="M75 75L75 5" stroke="rgba(0,229,255,.85)" stroke-width="1.5"/><path d="M75 75L45 18" stroke="rgba(0,229,255,.25)" stroke-width="1"/></svg></div>
+      <svg viewBox="0 0 150 150" style="position:absolute;inset:0;filter:drop-shadow(0 0 4px rgba(255,61,0,.8))" fill="#FF3D00" stroke="none">
+        <path d="M112 34l4 8-8 1z"/><path d="M44 104l3 6-6 1z"/>
+      </svg>
+    </div>
+    <div class="radar-cap lbl">RWR 雷达告警 · 2 源</div>
+  </div>
+
+  <!-- 事件日志 -->
+  <section class="log brk charge">
+    <h4 class="lbl">事件日志 EVENT</h4>
+    <ul class="data" style="text-align:left;">
+      <li><b>14:22:08</b>锁定 SEC-07 目标</li>
+      <li><b>14:21:52</b>导航航路重算完成</li>
+      <li class="hot"><b>14:21:40</b>RWR 告警：方位 287°</li>
+      <li><b>14:20:15</b>自动驾驶接管平飞</li>
+      <li><b>14:19:03</b>大气数据自检通过</li>
+    </ul>
+  </section>
+
+  <!-- 系统状态条 -->
+  <section class="sysbars brk charge">
+    <div class="bar-row"><span class="name lbl">液压 HYD</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><span class="bar-val">86</span></div>
+    <div class="bar-row"><span class="name lbl">电源 ELEC</span><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div><span class="bar-val">93</span></div>
+    <div class="bar-row"><span class="name lbl">燃油 FUEL</span><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><span class="bar-val">61</span></div>
+    <div class="bar-row"><span class="name lbl">氧系 OXY</span><div class="bar-track"><div class="bar-fill" style="width:97%"></div></div><span class="bar-val">97</span></div>
+    <div class="bar-row"><span class="name lbl">防御 DFN</span><div class="bar-track"><div class="bar-fill warn" style="width:34%"></div></div><span class="bar-val wn">34</span></div>
+  </section>
+
+  <!-- 警报条 -->
+  <div class="alert lbl wn"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="#FF3D00" stroke-width="1.5"><path d="M8 1l7 12H1z"/><path d="M8 5v4M8 11v.5"/></svg>RWR 告警 · 方位 287° · 建议机动</div>
+</main>
+
+<!-- 底栏 -->
+<footer class="bottom charge">
+  <div>LINGYUN HUD v7.2 · 大气数据 ADIRU 正常 · 限制 620 KT / 8000 M</div>
+  <div class="btns">
+    <button class="btn">充电点亮 · 自检</button>
+    <button class="btn">重锁目标</button>
+    <button class="btn warn">解除告警</button>
+  </div>
+</footer>
+
+<script>
+/* ===== 航向刻度带 ===== */
+(function(){
+  var seg=function(h){return '<div class="tape-seg'+(h%30===0?' card':'')+'"><b>'+(h%360===0?'N':h%360)+'</b><i></i></div>';};
+  var s='';for(var i=0;i<48;i++)s+=seg(i*10);
+  document.getElementById('tape').innerHTML=s+s;
+})();
+
+/* ===== 弧形仪表刻度 ===== */
+function ticks(id,n){var g=document.getElementById(id),s='';
+  for(var i=0;i<=n;i++){var a=Math.PI*(1+i/n),x1=115+92*Math.cos(a),y1=120-92*Math.sin(a),x2=115+(i%4===0?82:87)*Math.cos(a),y2=120-(i%4===0?82:87)*Math.sin(a);
+    s+='<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'" opacity="'+(i%4===0?.9:.45)+'"/>';}
+  g.innerHTML=s;}
+ticks('spd-ticks',20);ticks('alt-ticks',16);
+
+/* ===== 数据咬合刷新（高度/速度/航向自洽） ===== */
+var hdg=214.0, spd=486, alt=3150, sec=14*3600+22*60+8;
+function fmt(n){return Math.round(n).toString();}
+setInterval(function(){
+  hdg=(hdg+0.3+Math.random()*0.25)%360;
+  spd+= (Math.random()-0.48)*1.6; spd=Math.min(560,Math.max(440,spd));
+  alt+= (Math.random()-0.42)*3; alt=Math.min(3400,Math.max(3000,alt));
+  sec++;
+  var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s2=sec%60;
+  document.getElementById('hdg-read').textContent='HDG '+fmt(hdg)+'°';
+  document.getElementById('spd-val').textContent=fmt(spd);
+  document.getElementById('spd-big').textContent=fmt(spd);
+  document.getElementById('spd-mach').textContent=(spd*0.0015+0.05).toFixed(2);
+  document.getElementById('spd-dt').textContent='GS '+fmt(spd*1.03);
+  document.getElementById('alt-val').textContent=fmt(alt);
+  document.getElementById('alt-big').textContent=fmt(alt);
+  document.getElementById('alt-dt').textContent='VS +'+(2+Math.random()).toFixed(1);
+  document.getElementById('ralt').textContent=fmt(alt-28);
+  document.getElementById('t-tmr').textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s2<10?'0':'')+s2;
+},520);
+</script>
+</body>
+</html>

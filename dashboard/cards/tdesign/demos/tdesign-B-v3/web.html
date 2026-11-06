@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汇援 · 客服工单管理系统</title>
+<style>
+  :root{
+    --brand:#0052D9; --brand-hover:#366EF4; --brand-active:#003CAB; --brand-disabled:#B5C7FF;
+    --success:#2BA471; --warning:#E37318; --error:#D54941;
+    --page:#EEEEEE; --surface-2:#F3F3F3; --surface:#FFFFFF;
+    --line:#E8E8E8; --line-strong:#DDDDDD;
+    --text-1:rgba(0,0,0,.9); --text-2:rgba(0,0,0,.6); --text-3:rgba(0,0,0,.4); --text-4:rgba(0,0,0,.26);
+    --shadow-1:0 1px 4px rgba(0,0,0,.06);
+    --shadow-2:0 3px 8px rgba(0,0,0,.10);
+    --shadow-3:0 6px 20px rgba(0,0,0,.14);
+    --ease-standard:cubic-bezier(.38,0,.24,1);
+    --ease-out:cubic-bezier(0,0,.15,1);
+    --ease-in:cubic-bezier(.82,0,1,.9);
+    --r-ctl:3px; --r-card:6px; --r-modal:9px; --r-xl:12px;
+    --font:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    --mono:"SF Mono","JetBrains Mono",Consolas,monospace;
+  }
+  html[data-theme="dark"]{
+    --brand:#4582E6;
+    --page:#181818; --surface-2:#1F1F1F; --surface:#242424;
+    --line:#333333; --line-strong:#3D3D3D;
+    --text-1:rgba(255,255,255,.9); --text-2:rgba(255,255,255,.6); --text-3:rgba(255,255,255,.4); --text-4:rgba(255,255,255,.26);
+    --shadow-1:0 1px 4px rgba(0,0,0,.3);
+    --shadow-2:0 3px 8px rgba(0,0,0,.4);
+    --shadow-3:0 6px 20px rgba(0,0,0,.5);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font:14px/22px var(--font);color:var(--text-1);background:var(--page);transition:background .24s var(--ease-standard)}
+  button{font:inherit;border:none;background:none;cursor:pointer;color:inherit}
+  svg.ic{width:16px;height:16px;flex:none;fill:currentColor}
+
+  /* 布局：侧边导航 + 顶栏 + 白色内容容器 */
+  .app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+  .side{background:var(--surface);border-right:1px solid var(--line);padding:16px 0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+  .logo{display:flex;align-items:center;gap:8px;padding:4px 24px 16px;border-bottom:1px solid var(--line)}
+  .logo-mark{width:32px;height:32px;border-radius:var(--r-card);background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600}
+  .logo b{font-size:16px;font-weight:600}
+  .logo small{display:block;font-size:12px;line-height:16px;color:var(--text-3);font-weight:400}
+  .nav{padding:12px 8px;flex:1}
+  .nav-label{font-size:12px;color:var(--text-3);padding:8px 16px 4px}
+  .nav a{display:flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:var(--r-ctl);color:var(--text-2);text-decoration:none;font-size:14px;transition:all .2s var(--ease-standard)}
+  .nav a:hover{background:var(--surface-2);color:var(--text-1)}
+  .nav a.on{background:var(--surface-2);color:var(--brand);font-weight:600}
+  .nav .cnt{margin-left:auto;font-size:12px;color:var(--text-3);font-family:var(--mono)}
+  .nav a.on .cnt{color:var(--brand)}
+
+  .main{min-width:0}
+  .topbar{height:56px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;z-index:20}
+  .crumb{display:flex;align-items:center;gap:8px;color:var(--text-3);font-size:14px}
+  .crumb b{color:var(--text-1);font-weight:600}
+  .top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .icon-btn{width:32px;height:32px;border-radius:var(--r-ctl);display:flex;align-items:center;justify-content:center;color:var(--text-2);transition:all .2s var(--ease-standard)}
+  .icon-btn:hover{background:var(--surface-2);color:var(--text-1)}
+  .avatar{width:32px;height:32px;border-radius:50%;overflow:hidden;margin-left:4px}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+  .content{padding:24px;display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+
+  /* 卡片 */
+  .card{background:var(--surface);border-radius:var(--r-card);border:1px solid var(--line)}
+  .card-pad{padding:16px 24px}
+  .card-hd{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
+  .card-hd h2{font-size:16px;font-weight:600}
+
+  /* 统计 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+  .stat .card-pad{padding:16px 24px}
+  .stat-label{font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:4px}
+  .stat-num{font-size:28px;font-weight:600;font-family:var(--mono);letter-spacing:-.5px;margin-top:4px}
+  .stat-sub{font-size:12px;color:var(--text-2);margin-top:4px;display:flex;align-items:center;gap:4px}
+  .trend-up{color:var(--success)}.trend-down{color:var(--error)}
+
+  /* 按钮：一屏一颗实底主按钮 */
+  .btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 16px;border-radius:var(--r-ctl);font-size:14px;transition:all .2s var(--ease-standard)}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-hover)}
+  .btn-primary:active{background:var(--brand-active)}
+  .btn-outline{border:1px solid var(--line-strong);color:var(--text-1);background:var(--surface)}
+  .btn-outline:hover{border-color:var(--brand);color:var(--brand)}
+  .btn-text{color:var(--brand);height:32px;padding:0 8px;border-radius:var(--r-ctl)}
+  .btn-text:hover{background:var(--surface-2)}
+  .btn-sm{height:28px;padding:0 12px;font-size:13px}
+
+  /* 筛选区 */
+  .filter-bar{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .seg{display:inline-flex;background:var(--surface-2);border-radius:var(--r-ctl);padding:2px}
+  .seg button{height:28px;padding:0 16px;border-radius:2px;font-size:13px;color:var(--text-2);transition:all .2s var(--ease-standard)}
+  .seg button.on{background:var(--surface);color:var(--text-1);font-weight:600;box-shadow:var(--shadow-1)}
+  .field{display:flex;align-items:center;gap:8px;height:32px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);padding:0 8px 0 12px;background:var(--surface);color:var(--text-4);transition:all .2s var(--ease-standard)}
+  .field:focus-within{border-color:var(--brand)}
+  .field input{border:none;outline:none;background:none;font:13px var(--font);color:var(--text-1);width:180px}
+  .field input::placeholder{color:var(--text-4)}
+  .select{position:relative}
+  .select select{appearance:none;height:32px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);background:var(--surface);color:var(--text-1);font:13px var(--font);padding:0 28px 0 12px;outline:none;cursor:pointer;transition:border-color .2s var(--ease-standard)}
+  .select select:hover{border-color:var(--brand)}
+  .select::after{content:"";position:absolute;right:12px;top:14px;width:0;height:0;border:4px solid transparent;border-top-color:var(--text-3);pointer-events:none}
+
+  /* 表格：第一主角 */
+  table{width:100%;border-collapse:collapse}
+  thead th{background:var(--surface-2);font-size:12px;font-weight:400;color:var(--text-2);text-align:left;height:40px;padding:0 16px;white-space:nowrap;border-bottom:1px solid var(--line)}
+  tbody td{padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--text-1);white-space:nowrap;vertical-align:middle}
+  tbody tr{transition:background .2s var(--ease-standard)}
+  tbody tr:hover{background:var(--surface-2);box-shadow:var(--shadow-1);position:relative;z-index:1}
+  td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .td-id{font-family:var(--mono);font-size:13px;color:var(--text-2)}
+  .td-title{font-weight:400;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+  .ch{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--text-3)}
+  .ch .box{width:16px;height:16px;border:1px solid var(--line-strong);border-radius:var(--r-ctl);display:inline-flex;align-items:center;justify-content:center;background:var(--surface);transition:all .2s var(--ease-standard)}
+  .ch .box svg{width:12px;height:12px;fill:#fff;opacity:0;transform:scale(.6);transition:all .2s var(--ease-standard)}
+  .ch input{display:none}
+  .ch input:checked+.box{background:var(--brand);border-color:var(--brand)}
+  .ch input:checked+.box svg{opacity:1;transform:scale(1)}
+  .ch input:checked~.ch-txt{color:var(--text-1)}
+
+  /* 徽标：功能色只表状态 */
+  .bdg{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:var(--r-ctl);font-size:12px;line-height:1}
+  .bdg svg{width:12px;height:12px;fill:currentColor}
+  .bdg-warn{background:rgba(227,115,24,.08);color:var(--warning)}
+  .bdg-danger{background:rgba(213,73,65,.08);color:var(--error)}
+  .bdg-ok{background:rgba(43,164,113,.08);color:var(--success)}
+  .bdg-info{background:rgba(0,82,217,.06);color:var(--brand)}
+  .bdg-gray{background:var(--surface-2);color:var(--text-3)}
+  .dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+  .st{display:inline-flex;align-items:center;gap:6px}
+  .st i{font-style:normal;font-size:12px;color:var(--text-2)}
+
+  /* 分页 */
+  .tfoot{display:flex;align-items:center;gap:12px;padding:12px 24px;border-top:1px solid var(--line);color:var(--text-3);font-size:13px}
+  .pager{margin-left:auto;display:flex;gap:4px}
+  .pager button{min-width:28px;height:28px;border-radius:var(--r-ctl);font-size:13px;color:var(--text-2);font-family:var(--mono);transition:all .2s var(--ease-standard)}
+  .pager button:hover{background:var(--surface-2);color:var(--text-1)}
+  .pager button.on{background:var(--brand);color:#fff}
+  .pager button:disabled{color:var(--text-4);cursor:not-allowed}
+
+  /* 右栏：绩效 + 知识库 */
+  .aside{display:grid;gap:16px}
+  .kpi-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .kpi-row:last-child{border-bottom:none}
+  .kpi-row span{color:var(--text-2)}
+  .kpi-row b{font-family:var(--mono);font-weight:400}
+  .bar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;border-radius:3px;background:var(--brand);transition:width .28s var(--ease-out)}
+  .kb-item{display:flex;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .kb-item:last-child{border-bottom:none}
+  .kb-item .kb-t{font-size:13px;color:var(--text-1);line-height:20px}
+  .kb-item:hover .kb-t{color:var(--brand)}
+  .kb-item .kb-m{font-size:12px;color:var(--text-3);margin-top:2px}
+  .kb-item svg{color:var(--text-3);margin-top:2px}
+  .kb-item:hover svg{color:var(--brand)}
+  .chart-wrap{padding:8px 0 4px}
+  .chart-legend{display:flex;gap:16px;font-size:12px;color:var(--text-2);padding-top:8px}
+  .chart-legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:4px}
+
+  /* 详情处理流 */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px 24px;border-bottom:1px solid var(--line)}
+  .flow-step{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-3)}
+  .flow-step .n{width:20px;height:20px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:12px;font-family:var(--mono);flex:none;background:var(--surface)}
+  .flow-step.done{color:var(--text-2)}
+  .flow-step.done .n{background:var(--brand);border-color:var(--brand);color:#fff}
+  .flow-step.cur{color:var(--brand);font-weight:600}
+  .flow-step.cur .n{border-color:var(--brand);color:var(--brand)}
+  .flow-step .lk{flex:1;height:1px;background:var(--line-strong);margin:0 4px}
+  .flow-step.done .lk{background:var(--brand)}
+  .flow-meta{display:flex;align-items:center;gap:12px;padding:12px 24px;background:var(--surface-2);border-radius:0 0 var(--r-card) var(--r-card);font-size:13px;color:var(--text-2)}
+  .flow-meta b{color:var(--text-1);font-weight:600}
+
+  /* 浮层：三档投影之三 */
+  .tooltip-demo{position:relative}
+  .tip{position:absolute;top:calc(100% + 6px);right:0;width:260px;background:var(--surface);border-radius:var(--r-modal);box-shadow:var(--shadow-3);padding:16px;z-index:30;animation:pop .28s var(--ease-out)}
+  @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .tip h4{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .tip p{font-size:13px;color:var(--text-2);margin-top:6px}
+
+  /* 动效：0.28s 慢速档 */
+  .fade-up{animation:fadeUp .28s var(--ease-out) both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* 响应式 */
+  @media (max-width:1180px){
+    .content{grid-template-columns:1fr}
+    .aside{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<!--ICONS-->
+  <symbol id="ic-dashboard" viewBox="0 0 24 24"><path fill="currentColor" d="M18.313 16.903a7.96 7.96 0 0 0 1.454-6.825a8.03 8.03 0 0 0-2.561-4.152a8 8 0 0 0-3.908-1.821c-5.147-.839-9.734 3.433-9.265 8.625a7.97 7.97 0 0 0 1.654 4.173c.162-.162.314-.301.542-.366a1.01 1.01 0 0 1 1.271.945c.005.278-.105.504-.28.712l-.849.88c-.41.385-1.008.405-1.425.014c-.556-.52-1.037-1.161-1.438-1.805c-2.312-3.71-1.92-8.551.945-11.844C8.621.648 16.163.914 19.987 5.982a10 10 0 0 1 1.59 3.13a10.08 10.08 0 0 1-1.085 8.171q-.409.655-.914 1.242c-.429.498-.897 1.087-1.625.773a1 1 0 0 1-.324-.224l-.849-.88c-.175-.208-.285-.434-.28-.712a1.01 1.01 0 0 1 1.271-.945c.228.065.38.204.542.366M13 12.273C14.76 13.366 14.029 16 12 16s-2.76-2.634-1-3.727V7c.031-.544.431-1 1-1s.969.456 1 1Z"/></symbol>
+  <symbol id="ic-ticket" viewBox="0 0 24 24"><path fill="currentColor" d="M14.034 13.241c.226-.842 1.396-.996 1.832-.241c.169.292.155.679.134 1c-.018.271-.096.511-.293.707c-.25.25-.624.351-.966.259c-.704-.189-.782-.846-.741-1.466Zm0-3.5c.226-.842 1.396-.996 1.832-.241c.169.292.155.679.134 1c-.018.271-.096.511-.293.707c-.25.25-.624.351-.966.259c-.704-.189-.782-.846-.741-1.466Zm5.371-5.712C20.919 4.213 21.955 5.519 22 7v10c-.015.505-.122 1.003-.374 1.446a3.2 3.2 0 0 1-.453.619c-.564.607-1.356.91-2.173.935h-2c-.427-.027-.803-.258-.946-.677c-.072-.21-.038-.43-.108-.639a1.005 1.005 0 0 0-.946-.681c-.424 0-.812.278-.946.681c-.063.188-.024.168-.057.396c-.061.424-.322.78-.751.889L13 20H5c-.817-.025-1.609-.328-2.173-.935C2.294 18.493 2.023 17.778 2 17V7c.051-1.697 1.303-2.949 3-3h8l.246.031c.429.109.69.465.751.889c.033.228-.006.208.057.396c.134.403.522.681.946.681s.812-.278.946-.681c.137-.411-.003-.701.376-1.051c.193-.178.421-.249.678-.265c.075-.005 1.74-.051 2.405.029M17.826 18c.908 0 2.124.213 2.174-1.04V7.04C19.95 5.787 18.734 6 17.826 6c-1.093 2.669-4.559 2.669-5.652 0H5.04c-.622.025-1.015.418-1.04 1.04v9.92c.014.336.132.641.412.845c.188.138.398.186.628.195h7.134c1.092-2.669 4.56-2.669 5.652 0"/></symbol>
+  <symbol id="ic-listcheck" viewBox="0 0 24 24"><path fill="currentColor" d="m4.975 17.564l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm15.284.47c1.098.294.945 1.887-.259 1.966H9c-.543-.036-1-.428-1-1s.457-.964 1-1h11Zm-15.284-7.47l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm15.284.47c1.098.294.945 1.887-.259 1.966H9c-.543-.036-1-.428-1-1s.457-.964 1-1h11ZM4.975 3.564l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm15.284.47c1.098.294.945 1.887-.259 1.966H9c-.543-.036-1-.428-1-1s.457-.964 1-1h11Z"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24"><path fill="currentColor" d="M20.264 12.036c.538.147.856.728.691 1.261c-.105.338-.37.498-.609.738a3.52 3.52 0 0 0-.992 2.873a3.47 3.47 0 0 0 .992 2.057c.384.386.775.644.627 1.266l-.096.249c-.183.334-.509.495-.877.52H7.5c-1.87-.047-3.569-1.138-4.217-2.931C2.198 15.064 4.35 12.079 7.5 12H20ZM17.932 19a5.55 5.55 0 0 1 0-5H7.531c-1.393.043-2.529 1.063-2.529 2.5s1.136 2.457 2.529 2.5Zm-1.37-16.998c.559.03 1.098.109 1.62.325c2.267.938 3.443 3.555 2.491 5.855a4.6 4.6 0 0 1-2.005 2.261c-.666.374-1.41.538-2.168.557H4c-.368-.025-.694-.186-.877-.52a1 1 0 0 1-.122-.514c.016-.479.346-.691.653-1.001q.271-.273.476-.598c.279-.44.457-.941.516-1.459a3.52 3.52 0 0 0-.992-2.873c-.239-.24-.504-.4-.609-.738C2.835 2.62 3.333 2.045 4 2h12.5ZM6.068 4a5.55 5.55 0 0 1 0 5h10.401c1.393-.043 2.529-1.063 2.529-2.5S17.862 4.043 16.469 4Z"/></symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12.75 13.022c2.566.154 5.641 1.2 7.328 3.241c.893 1.081 1.347 2.552.391 3.761c-.914 1.154-2.707 1.521-4.081 1.719c-1.451.209-2.924.257-4.388.257c-1.675 0-3.373-.054-5.023-.361c-1.215-.225-2.64-.597-3.446-1.615c-1.094-1.384-.345-3.044.741-4.146c2.097-2.129 5.57-3.031 8.478-2.856m-1.38 1.998a10.4 10.4 0 0 0-2.88.588a8.7 8.7 0 0 0-1.823.896c-.584.382-1.193.87-1.519 1.504c-.088.17-.18.394-.131.591c.159.634 1.816.979 2.325 1.073c1.284.239 2.601.301 3.904.322c1.418.023 2.845-.001 4.256-.156c.715-.078 3.092-.383 3.451-1.156c.286-.615-.857-1.624-1.254-1.922c-1.773-1.333-4.142-1.872-6.329-1.74m1.212-12.988a5.03 5.03 0 0 1 2.955 1.431a5.03 5.03 0 0 1 1.333 2.391c.787 3.362-2.024 6.511-5.452 6.114a5.03 5.03 0 0 1-2.955-1.431A5.03 5.03 0 0 1 7.13 8.146c-.787-3.362 2.024-6.511 5.452-6.114m-.933 1.99a3 3 0 0 0-1.524.638c-2.339 1.876-.751 5.663 2.226 5.318a3 3 0 0 0 1.524-.638c2.339-1.876.751-5.663-2.226-5.318"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M10.625 20.896a9 9 0 0 1-3.67-1.443a9.06 9.06 0 0 1-3.259-3.982a9 9 0 0 1-.42-1.26c-.164-.651-.327-1.384.419-1.736c.195-.092.419-.118.63-.074c.274.057.521.206.787.294l.607.167c.428.094.842.137 1.281.138a6.03 6.03 0 0 0 4.777-2.369a6.03 6.03 0 0 0 1.188-4.282a6 6 0 0 0-.269-1.237c-.188-.568-.537-1.046-.105-1.603a1 1 0 0 1 .331-.276c.198-.103.411-.127.63-.097c1.457.2 3.024.979 4.153 1.905c5.506 4.515 3.804 13.395-2.988 15.542a9.1 9.1 0 0 1-4.092.313m-5.001-6.015a7.1 7.1 0 0 0 1.849 2.457a7 7 0 0 0 3.887 1.633c4.849.439 8.686-4.14 7.387-8.84a7 7 0 0 0-1.409-2.658a7.1 7.1 0 0 0-2.457-1.849c.089.683.148 1.343.092 2.032c-.294 3.636-3.074 6.653-6.675 7.239c-.901.147-1.774.104-2.674-.014"/></symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24"><path fill="currentColor" d="M11.034 19.741c.196-.73 1.139-.983 1.673-.448c.197.196.275.436.293.707v1c-.018.271-.096.511-.293.707c-.25.25-.624.351-.966.259c-.453-.122-.711-.515-.741-.966v-1Zm5.757-1.584c-.378-.654.11-1.5.866-1.5c.278 0 .503.114.707.293l.707.707c.179.204.293.43.293.707c0 .354-.193.689-.5.866c-.407.235-.868.139-1.207-.159l-.707-.707ZM6.602 16.691c.255.068.475.237.607.466c.235.406.139.867-.159 1.207l-.707.707c-.339.298-.8.394-1.207.159a1 1 0 0 1-.466-.607c-.096-.36.021-.695.259-.966l.707-.707c.271-.238.607-.356.966-.259m4.786 1.279a6.02 6.02 0 0 1-5.119-4.186C4.997 9.691 8.354 5.598 12.612 6.03a6.02 6.02 0 0 1 5.119 4.186c1.272 4.093-2.085 8.186-6.343 7.754m.202-9.948a4 4 0 0 0-2.133.892c-3.04 2.508-.966 7.461 2.953 7.064a4 4 0 0 0 2.133-.892c3.04-2.508.966-7.461-2.953-7.064m-8.849 4.944c-.73-.196-.983-1.139-.448-1.673c.196-.197.436-.275.707-.293h1c.271.018.511.096.707.293c.25.25.351.624.259.966c-.122.453-.515.711-.966.741H3Zm17 0c-.73-.196-.983-1.139-.448-1.673c.196-.197.436-.275.707-.293h1c.271.018.511.096.707.293c.25.25.351.624.259.966c-.122.453-.515.711-.966.741h-1ZM4.77 6.136c-.378-.654.11-1.5.866-1.5c.278 0 .503.114.707.293l.707.707c.179.204.293.429.293.707c0 .354-.193.689-.5.866c-.406.235-.867.139-1.207-.159l-.707-.707ZM18.623 4.67c.254.068.475.237.607.466c.235.406.139.867-.159 1.207l-.707.707c-.34.298-.8.394-1.207.159a1 1 0 0 1-.466-.607c-.096-.36.021-.695.259-.966l.707-.707c.271-.238.606-.355.966-.259m-7.589-1.929c.196-.73 1.139-.983 1.673-.448c.197.196.275.436.293.707v1c-.018.271-.096.511-.293.707c-.25.25-.624.351-.966.259c-.453-.122-.711-.515-.741-.966V3Z"/></symbol>
+  <symbol id="ic-alert" viewBox="0 0 24 24"><path fill="currentColor" d="M11.741 16.966a1 1 0 0 1-.607-.466c-.439-.759.29-1.69 1.127-1.465c.254.068.475.237.607.466c.439.759-.29 1.69-1.127 1.465m-.707-8.224c.226-.843 1.396-.997 1.832-.242c.101.175.121.302.134.5v4.001c-.03.45-.288.844-.741.965c-.656.176-1.217-.326-1.259-.965V9ZM3.213 20.341c-1.104-.129-1.653-1.272-1.146-2.238l8.634-14.955c.414-.648 1.24-.953 1.951-.596c.274.138.482.338.647.596l8.634 14.955c.263.501.265 1.076-.04 1.56c-.276.437-.751.67-1.259.69H3.366Zm1.019-1.988h15.536L12 4.898Z"/></symbol>
+  <symbol id="ic-time" viewBox="0 0 24 24"><path fill="currentColor" d="m13 11.586l2.707 2.707c.359.409.404 1.01 0 1.414s-1.005.359-1.414 0l-3-3l-.159-.207c-.101-.175-.121-.302-.134-.5V7c.03-.451.288-.844.741-.966c.656-.176 1.217.327 1.259.966Zm-1.742 10.386c-1.75-.119-3.446-.731-4.895-1.712C1.054 16.668.538 9.075 5.166 4.701a9.8 9.8 0 0 1 3.148-1.999a10.2 10.2 0 0 1 4.428-.674c1.75.119 3.446.731 4.895 1.712c5.309 3.592 5.825 11.185 1.197 15.559a9.8 9.8 0 0 1-3.148 1.999a10.2 10.2 0 0 1-4.428.674m.116-17.947a8 8 0 0 0-4.377 1.733C2.03 9.744 3.51 17.709 9.585 19.629a8 8 0 0 0 7.418-1.387c4.967-3.985 3.487-11.951-2.588-13.871a8.1 8.1 0 0 0-3.041-.346"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path fill="currentColor" d="m10.586 13.331l4.949-4.95c.485-.424 1.238-.38 1.577.213c.232.406.133.864-.162 1.201l-5.657 5.657l-.214.163c-.405.232-.863.132-1.2-.163L7.05 12.624c-.295-.338-.394-.796-.163-1.201c.339-.594 1.092-.638 1.577-.213Zm11.306.147a10 10 0 0 1-1.905 4.54c-3.824 5.068-11.366 5.334-15.534.543a10 10 0 0 1-2.03-3.673a10 10 0 0 1 1.59-8.906C7.837.914 15.379.648 19.547 5.439a10 10 0 0 1 2.03 3.673c.424 1.409.53 2.91.315 4.366m-17.787-.18a8 8 0 0 0 1.821 3.908c4.218 4.918 12.29 3.01 13.841-3.284a8 8 0 0 0-1.693-7.128c-4.218-4.918-12.29-3.01-13.841 3.284a8.1 8.1 0 0 0-.128 3.22"/></symbol>
+  <symbol id="ic-add" viewBox="0 0 24 24"><path fill="currentColor" d="M13 13v6c-.036.543-.428 1-1 1s-.964-.457-1-1v-6H5c-.543-.036-1-.428-1-1s.457-.964 1-1h6V5c.036-.543.428-1 1-1s.964.457 1 1v6h6c.543.036 1 .428 1 1s-.457.964-1 1Z"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24"><path fill="currentColor" d="M5.006 19.994h13.988l.006-.051V16l.034-.259a1.01 1.01 0 0 1 1.466-.607c.322.186.476.506.5.866v4c-.027.721-.385 1.384-1.024 1.742A2.1 2.1 0 0 1 19 22H5a2.3 2.3 0 0 1-.566-.085C3.575 21.662 3.032 20.878 3 20v-4c.03-.451.288-.844.741-.966c.656-.176 1.217.327 1.259.966v3.943ZM11 13.243V3c.036-.543.428-1 1-1s.964.457 1 1v10.243l2.535-2.536l.208-.159a1.01 1.01 0 0 1 1.466.607c.096.36-.021.695-.259.966l-4.243 4.243c-.204.179-.429.293-.707.293s-.503-.114-.707-.293L7.05 12.121c-.238-.271-.355-.606-.259-.966a1.01 1.01 0 0 1 1.466-.607l.207.159Z"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><path fill="currentColor" d="m17.176 15.762l3.652 3.652c.359.41.405 1.01 0 1.414c-.404.405-1.004.359-1.414 0l-3.652-3.652c-1.145.85-2.399 1.459-3.814 1.702C5.871 19.921.72 14.327 2.272 8.355a8.5 8.5 0 0 1 1.979-3.618A8.55 8.55 0 0 1 7.68 2.478c6.112-2.146 12.292 3.095 11.198 9.47c-.243 1.415-.852 2.669-1.702 3.814M9.938 4.025a6.5 6.5 0 0 0-3.844 1.697a6.5 6.5 0 0 0-1.727 2.622c-1.558 4.436 2.021 9.03 6.695 8.631a6.5 6.5 0 0 0 3.844-1.697a6.5 6.5 0 0 0 1.727-2.622c1.558-4.436-2.021-9.03-6.695-8.631"/></symbol>
+  <symbol id="ic-filter" viewBox="0 0 24 24"><path fill="currentColor" d="M9.741 18.966c-.842-.226-.996-1.396-.241-1.832c.175-.101.302-.121.5-.134h4c.451.03.844.288.966.741c.176.656-.327 1.217-.966 1.259h-4Zm-3-6C5.643 12.672 5.796 11.079 7 11h10c.543.036 1 .428 1 1s-.457.964-1 1H7Zm-3-6C2.643 6.672 2.796 5.079 4 5h16c.543.036 1 .428 1 1s-.457.964-1 1H4Z"/></symbol>
+  <symbol id="ic-more" viewBox="0 0 24 24"><path fill="currentColor" d="m18.475 10.564l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm-6 0l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm-6 0l.418.216c.985.72.742 2.274-.418 2.656L6 13.513l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656L6 10.487Z"/></symbol>
+<!--/ICONS-->
+</svg>
+
+<div class="app">
+  <!-- 侧边导航 -->
+  <aside class="side">
+    <div class="logo">
+      <div class="logo-mark">汇</div>
+      <div><b>汇援</b><small>客服工单管理系统</small></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">工作台</div>
+      <a href="#" ><svg class="ic"><use href="#ic-dashboard"/></svg>绩效看板</a>
+      <a href="#" class="on"><svg class="ic"><use href="#ic-ticket"/></svg>工单中心<span class="cnt">32</span></a>
+      <a href="#" ><svg class="ic"><use href="#ic-listcheck"/></svg>质检任务<span class="cnt">6</span></a>
+      <div class="nav-label">支持</div>
+      <a href="#" ><svg class="ic"><use href="#ic-book"/></svg>知识库</a>
+      <a href="#" ><svg class="ic"><use href="#ic-user"/></svg>客服团队</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <!-- 顶栏 -->
+    <header class="topbar">
+      <div class="crumb">工单中心 / <b>全部工单</b></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" title="切换亮暗模式" aria-label="切换亮暗模式">
+          <svg class="ic" id="themeIcon"><use href="#ic-moon"/></svg>
+        </button>
+        <button class="icon-btn tooltip-demo" id="alertBtn" aria-label="SLA 预警通知">
+          <svg class="ic"><use href="#ic-alert"/></svg>
+          <div class="tip" id="slaTip" hidden>
+            <h4><svg class="ic" style="color:var(--warning)"><use href="#ic-time"/></svg>SLA 超时预警</h4>
+            <p>3 张工单距首次响应时限不足 30 分钟，其中 <b style="color:var(--error)">HY-20241206-014</b> 已超时 12 分钟，请优先处理。</p>
+          </div>
+        </button>
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=64&h=64&fit=crop" alt="客服头像"></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section>
+        <!-- 绩效统计 -->
+        <div class="stats fade-up">
+          <div class="card stat"><div class="card-pad">
+            <div class="stat-label">今日接入工单</div>
+            <div class="stat-num">126</div>
+            <div class="stat-sub"><span class="trend-up">▲ 12.5%</span> 较昨日</div>
+          </div></div>
+          <div class="card stat"><div class="card-pad">
+            <div class="stat-label">首次响应中位时长</div>
+            <div class="stat-num">18<span style="font-size:14px;font-weight:400;color:var(--text-3)"> 分钟</span></div>
+            <div class="stat-sub"><span class="trend-up">▲ 提速 4 分钟</span> SLA 目标 30 分钟</div>
+          </div></div>
+          <div class="card stat"><div class="card-pad">
+            <div class="stat-label">SLA 达标率</div>
+            <div class="stat-num">96.4<span style="font-size:14px;font-weight:400;color:var(--text-3)">%</span></div>
+            <div class="stat-sub"><span class="trend-down">▼ 0.8%</span> 本周均值 97.2%</div>
+          </div></div>
+          <div class="card stat"><div class="card-pad">
+            <div class="stat-label">客户满意度</div>
+            <div class="stat-num">4.8<span style="font-size:14px;font-weight:400;color:var(--text-3)"> / 5.0</span></div>
+            <div class="stat-sub">近 30 天评价 <b style="color:var(--text-1)">1,032</b> 条</div>
+          </div></div>
+        </div>
+
+        <!-- 工单列表 -->
+        <div class="card fade-up" style="animation-delay:.04s">
+          <div class="card-hd">
+            <h2>工单列表</h2>
+            <span class="bdg bdg-info">待处理 32</span>
+            <span class="bdg bdg-gray">已完成 1,847</span>
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <button class="btn btn-outline btn-sm"><svg class="ic" style="width:14px;height:14px"><use href="#ic-download"/></svg>导出</button>
+              <button class="btn btn-primary btn-sm"><svg class="ic" style="width:14px;height:14px"><use href="#ic-add"/></svg>新建工单</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="seg">
+              <button class="on">全部</button><button>待响应</button><button>处理中</button><button>已挂起</button><button>已完成</button>
+            </div>
+            <label class="field">
+              <svg class="ic"><use href="#ic-search"/></svg>
+              <input type="text" placeholder="搜索工单号 / 客户 / 描述关键词">
+            </label>
+            <div class="select"><select><option>全部优先级</option><option>P0 紧急</option><option>P1 高</option><option>P2 中</option><option>P3 低</option></select></div>
+            <div class="select"><select><option>全部渠道</option><option>在线会话</option><option>电话</option><option>邮件</option></select></div>
+            <button class="btn btn-text btn-sm" style="margin-left:auto"><svg class="ic" style="width:14px;height:14px"><use href="#ic-filter"/></svg>更多筛选</button>
+          </div>
+
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:44px"><label class="ch"><input type="checkbox"><span class="box"><svg><use href="#ic-check"/></svg></span></label></th>
+                  <th>工单号</th>
+                  <th>问题摘要</th>
+                  <th>优先级</th>
+                  <th>渠道</th>
+                  <th>处理人</th>
+                  <th class="num">SLA 剩余</th>
+                  <th>状态</th>
+                  <th style="width:48px"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><label class="ch"><input type="checkbox"><span class="box"><svg><use href="#ic-check"/></svg></span></label></td>
+                  <td class="td-id">HY-20241206-014</td>
+                  <td class="td-title">批量导出报表失败，提示「系统繁忙」</td>
+                  <td><span class="bdg bdg-danger">P0 紧急</span></td>
+                  <td class="st"><span class="dot" style="background:var(--brand)"></span><i>在线会话</i></td>
+                  <td>林晚晴</td>
+                  <td class="num"><span class="bdg bdg-danger"><svg><use href="#ic-time"/></svg>超时 12 分钟</span></td>
+                  <td class="st"><span class="dot" style="background:var(--error)"></span><i>待响应</i></td>
+                  <td><button class="icon-btn" aria-label="更多操作"><svg class="ic"><use href="#ic-more"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td><label class="ch"><input type="checkbox"><span class="box"><svg><use href="#ic-check"/></svg></span></label></td>
+                  <td class="td-id">HY-20241206-013</td>
+                  <td class="td-title">发票抬头变更后无法同步开票信息</td>
+                  <td><span class="bdg bdg-warn">P1 高</span></td>
+                  <td class="st"><span class="dot" style="background:var(--success)"></span><i>电话</i></td>
+                  <td>沈一舟</td>
+                  <td class="num"><span class="bdg bdg-warn"><svg><use href="#ic-time"/></svg>剩 26 分钟</span></td>
+                  <td class="st"><span class="dot" style="background:var(--warning)"></span><i>处理中</i></td>
+                  <td><button class="icon-btn" aria-label="更多操作"><svg class="ic"><use href="#ic-more"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td><label class="ch"><input type="checkbox"><span class="box"><svg><use href="#ic-check"/></svg></span></label></td>
+                  <td class="td-id">HY-20241206-011</td>
+                  <td class="td-title">子账号登录频繁触发安全验证</td>
+                  <td><span class="bdg bdg-warn">P1 高</span></td>
+                  <td class="st"><span class="dot" style="background:var(--brand)"></span><i>在线会话</i></td>
+                  <td>林晚晴</td>
+                  <td class="num"><span class="bdg bdg-ok"><svg><use href="#ic-time"/></svg>剩 1.2 小时</span></td>
+                  <td class="st"><span class="dot" style="background:var(--warning)"></span><i>处理中</i></td>
+                  <td><button class="icon-btn" aria-label="更多操作"><svg class="ic"><use href="#ic-more"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td><label class="ch"><input type="checkbox"><span class="box"><svg><use href="#ic-check"/></svg></span></label></td>
+                  <td class="td-id">HY-20241206-009</td>
+                  <td class="td-title">希望开放 API 对接自建排班系统</td>
+                  <td><span class="bdg bdg-info">P2 中</span></td>
+                  <td class="st"><span class="dot" style="background:var(--warning)"></span><i>邮件</i></td>
+                  <td>程砚</td>
+                  <td class="num"><span class="bdg bdg-ok"><svg><use href="#ic-time"/></svg>剩 4.5 小时</span></td>
+                  <td class="st"><span class="dot" style="background:var(--text-4)"></span><i>已挂起</i></td>
+                  <td><button class="icon-btn" aria-label="更多操作"><svg class="ic"><use href="#ic-more"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td><label class="ch"><input type="checkbox"><span class="box"><svg><use href="#ic-check"/></svg></span></label></td>
+                  <td class="td-id">HY-20241206-006</td>
+                  <td class="td-title">咨询专业版套餐席位扩容价格</td>
+                  <td><span class="bdg bdg-gray">P3 低</span></td>
+                  <td class="st"><span class="dot" style="background:var(--brand)"></span><i>在线会话</i></td>
+                  <td>沈一舟</td>
+                  <td class="num"><span class="bdg bdg-ok"><svg><use href="#ic-time"/></svg>剩 7 小时</span></td>
+                  <td class="st"><span class="dot" style="background:var(--warning)"></span><i>处理中</i></td>
+                  <td><button class="icon-btn" aria-label="更多操作"><svg class="ic"><use href="#ic-more"/></svg></button></td>
+                </tr>
+                <tr>
+                  <td><label class="ch"><input type="checkbox"><span class="box"><svg><use href="#ic-check"/></svg></span></label></td>
+                  <td class="td-id">HY-20241205-088</td>
+                  <td class="td-title">知识库搜索结果排序不符合预期</td>
+                  <td><span class="bdg bdg-info">P2 中</span></td>
+                  <td class="st"><span class="dot" style="background:var(--brand)"></span><i>在线会话</i></td>
+                  <td>程砚</td>
+                  <td class="num"><span class="bdg bdg-gray">已达标</span></td>
+                  <td class="st"><span class="dot" style="background:var(--success)"></span><i>已完成</i></td>
+                  <td><button class="icon-btn" aria-label="更多操作"><svg class="ic"><use href="#ic-more"/></svg></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tfoot">
+            <span>已选 0 / 共 32 条待处理</span>
+            <div class="pager">
+              <button disabled>‹</button>
+              <button class="on">1</button><button>2</button><button>3</button><button>4</button>
+              <button>›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 详情处理流 -->
+        <div class="card fade-up" style="margin-top:16px;animation-delay:.08s">
+          <div class="card-hd">
+            <h2>当前处理 · HY-20241206-013</h2>
+            <span class="bdg bdg-warn"><svg><use href="#ic-time"/></svg>SLA 剩 26 分钟</span>
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <button class="btn btn-outline btn-sm">转派</button>
+              <button class="btn btn-outline btn-sm">挂起</button>
+              <button class="btn btn-primary btn-sm">提交回复</button>
+            </div>
+          </div>
+          <div class="flow">
+            <div class="flow-step done"><span class="n">✓</span>接入确认<span class="lk"></span></div>
+            <div class="flow-step done"><span class="n">✓</span>问题定位<span class="lk"></span></div>
+            <div class="flow-step cur"><span class="n">3</span>方案回复<span class="lk"></span></div>
+            <div class="flow-step"><span class="n">4</span>回访关闭</div>
+          </div>
+          <div class="flow-meta">
+            <span>客户：<b>恒数科技 · 陈晓萌</b></span><span>渠道：电话</span>
+            <span>预计解决：<b>今日 19:40 前</b></span>
+            <span style="margin-left:auto;display:flex;gap:12px">
+              <label class="ch"><input type="checkbox"><span class="box"><svg><use href="#ic-check"/></svg></span><span class="ch-txt">同步知识库</span></label>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右栏 -->
+      <aside class="aside">
+        <!-- 客服绩效 -->
+        <div class="card fade-up" style="animation-delay:.06s">
+          <div class="card-hd"><h2>客服绩效 · 本周</h2><button class="icon-btn" style="margin-left:auto" aria-label="刷新"><svg class="ic" style="transform:rotate(90deg)"><use href="#ic-more"/></svg></button></div>
+          <div class="card-pad">
+            <div class="chart-wrap">
+              <svg viewBox="0 0 252 72" width="100%" height="72" aria-label="每日工单量">
+                <rect x="4"   y="30" width="22" height="38" rx="2" fill="#0052D9" opacity=".28"/>
+                <rect x="38"  y="22" width="22" height="46" rx="2" fill="#0052D9" opacity=".28"/>
+                <rect x="72"  y="34" width="22" height="34" rx="2" fill="#0052D9" opacity=".28"/>
+                <rect x="106" y="16" width="22" height="52" rx="2" fill="#0052D9"/>
+                <rect x="140" y="24" width="22" height="44" rx="2" fill="#0052D9"/>
+                <rect x="174" y="10" width="22" height="58" rx="2" fill="#0052D9"/>
+                <rect x="208" y="38" width="22" height="30" rx="2" fill="#0052D9" opacity=".28"/>
+              </svg>
+              <div class="chart-legend"><span><i style="background:#0052D9"></i>接单量（深色 = 今日）</span></div>
+            </div>
+            <div style="margin-top:8px">
+              <div class="kpi-row"><span>人均日处理</span><b>21.5 单</b></div>
+              <div class="kpi-row"><span>一次解决率</span><b style="color:var(--success)">87.2%</b></div>
+            </div>
+            <div style="margin-top:8px">
+              <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-2)">回复及时率</span><b style="font-family:var(--mono)">96.4%</b></div>
+              <div class="bar"><i style="width:96.4%"></i></div>
+            </div>
+            <div style="margin-top:12px">
+              <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-2)">质检抽检合格率</span><b style="font-family:var(--mono)">92.8%</b></div>
+              <div class="bar"><i style="width:92.8%;background:var(--success)"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 知识库 -->
+        <div class="card fade-up" style="animation-delay:.1s">
+          <div class="card-hd">
+            <h2><svg class="ic" style="margin-right:4px"><use href="#ic-book"/></svg>知识库速查</h2>
+            <label class="field" style="margin-left:auto;height:28px;padding:0 8px">
+              <svg class="ic" style="width:14px;height:14px"><use href="#ic-search"/></svg>
+              <input type="text" placeholder="搜索文档" style="width:96px">
+            </label>
+          </div>
+          <div class="card-pad" style="padding-top:8px;padding-bottom:12px">
+            <a class="kb-item" href="#">
+              <svg class="ic"><use href="#ic-book"/></svg>
+              <span><span class="kb-t">发票抬头变更操作指引（新版）</span><br><span class="kb-m">更新于 12-05 · 查看 328</span></span>
+            </a>
+            <a class="kb-item" href="#">
+              <svg class="ic"><use href="#ic-book"/></svg>
+              <span><span class="kb-t">导出报表「系统繁忙」排查三步法</span><br><span class="kb-m">更新于 12-04 · 查看 156</span></span>
+            </a>
+            <a class="kb-item" href="#">
+              <svg class="ic"><use href="#ic-book"/></svg>
+              <span><span class="kb-t">子账号安全验证触发规则说明</span><br><span class="kb-m">更新于 12-02 · 查看 97</span></span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+</div>
+
+<script>
+  // 亮暗双模式切换
+  var btn=document.getElementById('themeBtn'),icon=document.getElementById('themeIcon');
+  btn.addEventListener('click',function(){
+    var root=document.documentElement;
+    var dark=root.getAttribute('data-theme')==='dark';
+    if(dark){root.removeAttribute('data-theme');icon.innerHTML='<use href="#ic-moon"/>';}
+    else{root.setAttribute('data-theme','dark');icon.innerHTML='<use href="#ic-sun"/>';}
+  });
+  // SLA 预警浮层
+  var ab=document.getElementById('alertBtn'),tip=document.getElementById('slaTip');
+  ab.addEventListener('click',function(e){e.stopPropagation();tip.hidden=!tip.hidden;});
+  document.addEventListener('click',function(e){if(!tip.hidden&&!tip.contains(e.target))tip.hidden=true;});
+</script>
+</body>
+</html>
