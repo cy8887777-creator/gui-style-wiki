@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>晨昏线 Aurorae · 极光观测站</title>
+<style>
+:root{--aurora:#10B981;--glacier:#38BDF8;--ink:#F5F7FF;--dim:rgba(245,247,255,.8);--faint:rgba(245,247,255,.6);--panel:rgba(11,16,38,.72)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:#070B1C;color:var(--ink);line-height:1.7}
+.aurora-sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(#0B1026,#0A0F22 54%,#070B1C)}
+.blob-green{position:absolute;top:-24%;left:-26%;width:150%;height:60vh;background:radial-gradient(closest-side,rgba(16,185,129,.55),transparent);filter:blur(90px);animation:a 11s ease-in-out infinite alternate}
+.blob-cyan{position:absolute;bottom:-28%;right:-28%;width:150%;height:56vh;background:radial-gradient(closest-side,rgba(56,189,248,.5),transparent);filter:blur(90px);animation:b 9s ease-in-out infinite alternate}
+.light-strand{position:absolute;top:15%;left:-26%;width:150%;height:110px;background:linear-gradient(93deg,transparent,rgba(255,255,255,.14) 40%,transparent 85%);transform:rotate(-9deg);filter:blur(2px)}
+.star-field{position:absolute;inset:0;opacity:.9;background-image:radial-gradient(1.4px 1.4px at 12% 8%,#F5F7FF 40%,transparent),radial-gradient(1px 1px at 43% 15%,rgba(255,255,255,.6) 40%,transparent),radial-gradient(1.2px 1.2px at 76% 10%,rgba(255,255,255,.85) 40%,transparent),radial-gradient(.9px .9px at 27% 24%,rgba(255,255,255,.5) 40%,transparent);animation:s 8s ease-in-out infinite alternate}
+@keyframes a{from{transform:translate3d(-3%,2%,0)}to{transform:translate3d(4%,-3%,0)}}
+@keyframes b{from{transform:translate3d(4%,-2%,0)}to{transform:translate3d(-4%,3%,0)}}
+@keyframes s{from{opacity:.5}to{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.blob-green,.blob-cyan,.star-field{animation:none}}
+.nav-bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:rgba(11,16,38,.58);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.brand-mark{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.brand-mark svg{width:18px;height:18px;flex:none}
+.nav-links{font-size:11px;letter-spacing:.1em;color:var(--faint)}
+.page{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 20px}
+.sec{padding:26px 0}
+.sec-head{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.2em;margin-bottom:14px;color:var(--dim);text-shadow:0 1px 14px rgba(7,11,28,.9)}
+.sec-head svg{width:15px;height:15px;flex:none}
+.hero-zone{padding:60px 4px 44px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(80% 60% at 30% 40%,rgba(11,16,38,.6),transparent 72%)}
+.kp-badge{display:inline-flex;padding:4px 12px;border-radius:999px;font-size:12px;color:var(--aurora);background:rgba(16,185,129,.1)}
+.panel-dark{background:var(--panel);border-radius:16px;box-shadow:0 0 30px rgba(16,185,129,.06),0 18px 40px rgba(7,11,28,.45)}
+.forecast-card,.log-item,.station-item,.btn-ghost{transition:filter .3s}
+.forecast-card{padding:17px;margin-bottom:14px}
+.log-list{position:relative;padding:8px 18px}
+.log-list::before{content:"";position:absolute;left:11px;top:16px;bottom:16px;width:1px;background:linear-gradient(rgba(16,185,129,.4),rgba(56,189,248,.28))}
+.log-item{position:relative;padding:15px 0 15px 24px}
+.log-item::before{content:"";position:absolute;left:4px;top:25px;width:7px;height:7px;border-radius:50%;background:var(--aurora);box-shadow:0 0 10px rgba(16,185,129,.5)}
+.station-grid{display:flex;flex-direction:column;gap:10px}
+.station-item{display:flex;align-items:center;gap:12px;padding:13px 15px}
+.tag-pill{flex:none;margin-left:auto;padding:3px 10px;border-radius:999px;font-size:11px;color:var(--glacier);background:rgba(56,189,248,.1);white-space:nowrap}
+.cta-zone{margin-top:32px;padding:24px 18px;text-align:center}
+.btn-ghost{display:inline-flex;gap:8px;margin-top:14px;padding:11px 24px;border-radius:999px;border:1px solid rgba(16,185,129,.45);color:var(--aurora);font-size:14px}
+.footer-line{padding:26px 4px 42px;text-align:center;font-size:11px;color:var(--faint)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.muted{font-size:12px;color:var(--faint)}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:600}
+svg{display:inline-block;vertical-align:middle}
+::selection{background:rgba(16,185,129,.28);color:var(--ink)}
+.forecast-card:hover,.log-item:hover,.station-item:hover,.btn-ghost:hover{filter:brightness(1.07)}
+.forecast-card:active,.log-item:active,.station-item:active,.btn-ghost:active{filter:brightness(1.14)}
+.footer-line,.cta-zone p{text-shadow:0 1px 12px rgba(7,11,28,.9)}
+@media (min-width:520px){.page{padding:0 24px}}
+@media (prefers-reduced-motion:reduce){.forecast-card,.log-item,.station-item,.btn-ghost{transition:none}}
+</style>
+</head>
+<body>
+<div class="aurora-sky" aria-hidden="true"><div class="blob-green"></div><div class="blob-cyan"></div><div class="light-strand"></div><div class="star-field"></div></div>
+<nav class="nav-bar"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#F5F7FF" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 15c2.5-5.5 5.5-5.5 9-1.5s6.5 4 9-1.5M5 19h14"/></svg>晨昏线 AURORAE</span><span class="nav-links">实况·预报·日志·站点</span></nav>
+<main class="page">
+<header class="hero-zone" id="top">
+<p style="font-size:12px;letter-spacing:.3em;color:var(--glacier)">AURORAE STATION 07 · 北纬圈观测网</p>
+<h1 class="hero-title" style="font-size:28px;font-weight:600;line-height:1.4;letter-spacing:.06em;text-shadow:0 2px 18px rgba(7,11,28,.9)">晨昏线以北，<br>今夜有极光</h1>
+<p style="font-size:15px;color:var(--dim)">地磁 KP 指数 4.33 · 正在抬升，云窗开启中　<span class="kp-badge">可见等级 中高</span></p>
+</header>
+<section class="sec" id="now">
+<div class="sec-head"><svg viewBox="0 0 24 24" fill="none" stroke="#F5F7FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>当前实况<span style="font-size:10px;color:var(--faint)">LIVE</span></div>
+<div class="panel-dark" style="padding:18px 18px 14px">
+<div class="row"><span style="font-size:36px;font-weight:600;color:var(--aurora)">KP 4.33</span><span class="muted">三维磁力计 · 每 3 分钟回传</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">预计峰值</span><span style="font-size:14px">22:40 – 23:20 · 方位 北偏东 12°</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">全天云量</span><span style="font-size:14px">12% · 高云 21 时后过境</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">月相干扰</span><span style="font-size:14px">盈凸月 68% · 01:40 西沉</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">太阳天光</span><span style="font-size:14px">地平线下 4.2° · 已退场</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">地磁 Bz 分量</span><span style="font-size:14px">−6.2 nT · 南向，利于注入</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">Dst 指数</span><span style="font-size:14px">−18 nT · 缓降，无暴落迹象</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">地平线遮挡</span><span style="font-size:14px">湖岸树线 4° · 不挡 18° 幕帘</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">月出月落</span><span style="font-size:14px">15:42 东北升 · 01:40 西沉</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">星象速览</span><span style="font-size:14px">木星西天 21° · 月沉后净空</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">今夜走势</span><span style="font-size:14px">20 时 3.9 → 22 时 4.33 → 23 时 5.17</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">站内设备</span><span style="font-size:14px">在线 6 / 6 · 两台镜头除霜中</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">体感 / 装备</span><span style="font-size:14px">−9℃ · 羽绒、双袜、暖贴</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">今夜风况</span><span style="font-size:14px">西北 2 级 · 湖面无浪</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">色序预期</span><span style="font-size:14px">绿为主 · 帘底偶见粉缘</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">21 时可见概率</span><span style="font-size:14px">38% · 幕帘酝酿</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">22 时可见概率</span><span style="font-size:14px">72% · 建议就位</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">23 时可见概率</span><span style="font-size:14px">81% · 全夜最高</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">00 时可见概率</span><span style="font-size:14px">64% · 幕帘转弧</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">01 时可见概率</span><span style="font-size:14px">47% · 月落后回升</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">02 时可见概率</span><span style="font-size:14px">41% · 适合长曝收尾</span></div>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:12px">综合判读：今晚属「中高强度」窗口。绿色幕帘预计 22 时前后先从北方低空亮起，随 KP 抬升向上展开成帘，23 时前后到达全夜最佳；22 时后肉眼可见概率 72%。摄影建议 ISO 3200 / f2.0 / 8s 起步，白平衡 3800K，间隔拍摄 5s 一张，便于回溯爆发瞬间。</p>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:8px">观测提示：强光手电仅在对焦时短开；手机屏幕调至最低亮度并翻转朝下，入场十分钟后再谈暗适应。</p>
+<p style="font-size:13px;color:var(--glacier);line-height:1.9;margin-top:8px">铃声策略：KP 越过 4.5 鸣铃一次，越过 5.0 连响两声；01:40 月沉后加发一次「暗夜确认」，提醒银河与气辉的窗口同样打开。</p>
+</div>
+</section>
+<section class="sec" id="forecast">
+<div class="sec-head"><svg viewBox="0 0 24 24" fill="none" stroke="#F5F7FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.8A8 8 0 1 1 11.2 4a6.4 6.4 0 0 0 8.8 8.8z"/></svg>未来三夜预报<span style="font-size:10px;color:var(--faint)">FORECAST</span></div>
+<p class="muted" style="margin:0 2px 12px">以 22 时为界的概率预报，每小时自动校准一次；置信度按近七天实况回测。</p>
+<div class="forecast-card panel-dark">
+<div class="row"><span style="font-size:15px;font-weight:600">今晚 · 11月06日 周五</span><span class="tag-pill">最佳窗口</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">KP 区间</span><span style="font-size:14px;color:var(--aurora)">4.33 → 5.17 · 小磁暴级</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">云量 / 风</span><span style="font-size:14px">12% · 西北风 2 级</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">建议时段</span><span style="font-size:14px">22:40 – 23:20 · 备选 00:10</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">幕帘高度</span><span style="font-size:14px">仰角 18° 起 · 渐抬至 55°</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">月相影响</span><span style="font-size:14px">月亮 68% · 仰角低，干扰可忍</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">交通提示</span><span style="font-size:14px">摆渡车 21:00 末班 · 步道 40 分钟</span></div>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:12px">16:12 日落后天光退得快，北方低空预计 22 时先亮。湖面未结冰，倒影机位只有一处，18:30 前去占；体感按 −12℃ 备保暖，热饮由站点补给。错过摆渡车就走东侧步道，结伴而行，头灯全程红光。</p>
+</div>
+<div class="forecast-card panel-dark">
+<div class="row"><span style="font-size:15px;font-weight:600">明晚 · 11月07日 周六</span><span class="tag-pill">尚可</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">KP 区间</span><span style="font-size:14px;color:var(--aurora)">3.66 → 4.05 · 活跃级</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">云量 / 风</span><span style="font-size:14px">34% · 阵风 4 级</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">建议时段</span><span style="font-size:14px">23:10 – 00:05 · 云缝期短</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">幕帘高度</span><span style="font-size:14px">仰角 22° 起 · 中段波动大</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">云缝窗口</span><span style="font-size:14px">23:20 – 23:50 · 概率最高</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">装备提示</span><span style="font-size:14px">防风罩 · 石袋 · 电池贴身</span></div>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:12px">碎云过境快，移步西侧湖岸或垭口等云缝更稳。风大，三脚架务必压石袋；曝光收紧到 6s 保留幕帘纹理，弱光对焦用手电预照远处树线。垭口无遮挡，风声大，人之间喊话要靠对讲。</p>
+</div>
+<div class="forecast-card panel-dark">
+<div class="row"><span style="font-size:15px;font-weight:600">后晚 · 11月08日 周日</span><span class="tag-pill">待定</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<div class="row"><span class="muted">KP 区间</span><span style="font-size:14px;color:var(--glacier)">2.90 → 3.38 · 不稳定级</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">云量 / 风</span><span style="font-size:14px">61% · 湿度偏高易起雾</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">建议时段</span><span style="font-size:14px">23:30 – 00:40 · 先看云图再动身</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">幕帘高度</span><span style="font-size:14px">仰角 15° 附近 · 低空绿弧为主</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">月相影响</span><span style="font-size:14px">月亮更高 · 后半夜才退场</span></div>
+<div class="row" style="margin-top:7px"><span class="muted">路况提示</span><span style="font-size:14px">晨雾路段 · 返程务必慢行</span></div>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:12px">两家模式的云图分歧仍大，出门前再看一次短临云图。若恰逢破云，低空绿弧依然值得等；镜头除霜贴必备，雾气上来就收工，不必恋战。路边停车只允许两处，先到先得，勿占应急带。</p>
+</div>
+</section>
+<section class="sec" id="log">
+<div class="sec-head"><svg viewBox="0 0 24 24" fill="none" stroke="#F5F7FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4z"/><path d="M13.5 6.5l3 3"/></svg>观测日志<span style="font-size:10px;color:var(--faint)">FIELD LOG</span></div>
+<p class="muted" style="margin:0 2px 6px">只记肉眼确认的夜。KP 为峰值时段读数。</p>
+<p class="muted" style="margin:0 2px 12px">本月出勤 9 夜 · 目击 5 夜 · 平均峰值 KP 3.8 · 归档影像 214 组 · 双机位 8mm/240mm</p>
+<div class="log-list panel-dark">
+<div class="log-item">
+<div class="row"><span style="font-size:14px;font-weight:600">10月30日 · 磁暴过境夜</span><span class="muted">KP 5.67</span></div>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:8px">22:07 绿色幕帘自北方地平线升起，八分钟内铺开整面夜空，帘底泛出短暂粉边。值班员按规程连响两铃，全站十七人到场，湖岸安静得只剩快门声。</p>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:6px">01:20 幕帘收拢成弧，02:40 彻底退场，全程 4 小时 33 分，是本站入秋以来最长的一次。</p>
+<div class="row" style="margin-top:8px"><span class="muted">值班</span><span class="muted">林晚 · 苏牧原</span></div>
+</div>
+<div class="log-item">
+<div class="row"><span style="font-size:14px;font-weight:600">10月21日 · 云缝里的紫缘</span><span class="muted">KP 4.02</span></div>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:8px">东风把高云吹成絮状，幕帘恰好在云缝里亮了六分钟，上缘出现一次短暂紫色——罕见但真实。志愿者的 240mm 长曝已归档，编号 AU-1021-07，次日复歘认证通过。</p>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:6px">紫色上缘持续约四分钟，肉眼可辨但相机更诚实；这类色缘多出现在幕帘顶部二十公里以上，是当晚最大的意外收获。</p>
+<div class="row" style="margin-top:8px"><span class="muted">值班</span><span class="muted">阿澜 · 志愿者周湊</span></div>
+</div>
+<div class="log-item">
+<div class="row"><span style="font-size:14px;font-weight:600">10月12日 · 静夜校准</span><span class="muted">KP 1.33</span></div>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:8px">无极光夜，正好做工。完成全向磁力计基线校准、三台相机镜头除霜贴更换与备用电池低温测试；天顶通透，顺手补拍了两组星轨底片作归档素材。</p>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:6px">日志不只有极光：没有极光的夜，同样是观测的一部分。</p>
+<p style="font-size:13px;color:var(--dim);line-height:1.9;margin-top:6px">当夜记录：天顶极限星等 5.9，气辉微弱可辨，补拍的暗场底片将用于整季降噪标定。</p>
+<div class="row" style="margin-top:8px"><span class="muted">值班</span><span class="muted">苏牧原</span></div>
+</div>
+</div>
+<p class="muted" style="margin:14px 2px 0">完整日志与影像归档在站内终端可查，编号规则 AU-月日-序号。</p>
+</section>
+<section class="sec" id="stations">
+<div class="sec-head"><svg viewBox="0 0 24 24" fill="none" stroke="#F5F7FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 5-5 2.2 2.2-5z"/></svg>可去观测点<span style="font-size:10px;color:var(--faint)">STATIONS</span></div>
+<p class="muted" style="margin:0 2px 12px">六个合作观测点，按「可达性 · 云量 · 光污染」综合排序，实时余位以站内确认为准。</p>
+<div class="station-grid">
+<div class="station-item panel-dark"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">特罗姆瑟 · 挪威</div><div class="muted" style="margin-top:2px">69.65°N · 市区驱车 25 分钟上山</div><div class="muted" style="margin-top:2px">看点：峡湾山脊线，山阶处视野最佳</div></div><span class="tag-pill">即刻可达</span></div>
+<div class="station-item panel-dark"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">阿比斯库 · 瑞典</div><div class="muted" style="margin-top:2px">68.36°N · 天空站缆车 22:00 末班</div><div class="muted" style="margin-top:2px">看点：蓝洞小气候，晴夜率常年占优</div></div><span class="tag-pill">缆车夜行</span></div>
+<div class="station-item panel-dark"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">摩尔曼斯克 · 俄罗斯</div><div class="muted" style="margin-top:2px">68.97°N · 需预约本地向导带路</div><div class="muted" style="margin-top:2px">看点：极夜长窗，港口灯与绿弧同框</div></div><span class="tag-pill">需向导</span></div>
+<div class="station-item panel-dark"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">费尔班克斯 · 美国</div><div class="muted" style="margin-top:2px">64.84°N · 沿 2 号公路向北 40 分钟</div><div class="muted" style="margin-top:2px">看点：内陆晴夜多，地磁数据公开可查</div></div><span class="tag-pill">驱车可达</span></div>
+<div class="station-item panel-dark"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">黄刀镇 · 加拿大</div><div class="muted" style="margin-top:2px">62.45°N · 湖区开阔，光污染极低</div><div class="muted" style="margin-top:2px">看点：湖面封冻后，冰上可拍倒影</div></div><span class="tag-pill">视野开阔</span></div>
+<div class="station-item panel-dark"><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">霍芬 · 冰岛</div><div class="muted" style="margin-top:2px">64.25°N · 冬季 1 号公路视路况</div><div class="muted" style="margin-top:2px">看点：冰舌与黑滩前景，蓝调时刻动人</div></div><span class="tag-pill">视路况</span></div>
+</div>
+<div class="panel-dark" style="padding:16px 18px;margin-top:22px">
+<div class="row"><span style="font-size:14px;font-weight:600">观测礼仪</span><span class="tag-pill">ETIQUETTE</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<p class="muted" style="line-height:2.1">— 极光亮起先看，再谈快门，别让快门声盖过惊叹<br>— 帘下走动压低脚步，苔原恢复要许多年<br>— 手电、头灯、屏幕，一律红光与最低亮度<br>— 音响外放谢绝，湖岸的安静属于所有人<br>— 垃圾随手带走，暖贴冷透后再丢弃<br>— 连铃响起时，摄影位让给第一次见到极光的人<br>— 夜里问路轻声，手电别指向别人的镜头</p>
+</div>
+<div class="panel-dark" style="padding:16px 18px;margin-top:22px">
+<div class="row"><span style="font-size:14px;font-weight:600">出发前六件事</span><span class="tag-pill">CHECKLIST</span></div>
+<div style="height:1px;background:rgba(245,247,255,.07);margin:12px 0"></div>
+<p class="muted" style="line-height:2.1">— 看一眼 22 时短临云图，确认云缝方位<br>— 电池贴身保暖，镜头换上除霜贴<br>— 头灯调红光，保温壶装满热水<br>— 三脚架压好石袋，快门线试一次<br>— 把返程时间报给值班站员<br>— 车停划线区，别挡观测坪<br>— 相机和手机都留两成电，低温掉电快</p>
+</div>
+<div class="cta-zone panel-dark">
+<p style="font-size:15px;line-height:1.9">极光从不等人——订阅晨昏线警报，<br>KP 越线前 40 分钟，我们先叫醒你。</p>
+<a class="btn-ghost" href="#top">订阅极光警报<svg viewBox="0 0 24 24" fill="none" stroke="#F5F7FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:15px;height:15px"><path d="M5 12h13M12 6l6 6-6 6"/></svg></a>
+<p class="muted" style="margin-top:10px">每周三封站维护 · 警报免费 · 随时退订<br>警报示例：22:03「KP 4.6，北方低空已亮，快抬头」<br>推送走卫星信道，山里无网也可收到</p>
+</div>
+<footer class="footer-line">© 2026 晨昏线 Aurorae 观测网络 · 第 07 站 · 北纬 68.9°<br>本页所有数据均为演示虚构<br>北纬 60° 以北，下一次日出之前，晨昏线见<br>与夜守约，与光同行</footer>
+</section>
+</main>
+<script>(function(){
+'use strict';
+var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+var g=document.querySelector('.blob-green'),c=document.querySelector('.blob-cyan');
+function drift(){
+if(mq.matches){g.style.animation='none';c.style.animation='none';return}
+g.style.animation='';c.style.animation='';
+g.style.animationDuration=(9+Math.random()*3).toFixed(1)+'s';
+c.style.animationDuration=(8+Math.random()*3).toFixed(1)+'s';
+}
+if(mq.addEventListener){mq.addEventListener('change',drift)}else if(mq.addListener){mq.addListener(drift)}
+drift();
+var els=document.querySelectorAll('.forecast-card,.log-item,.station-item,.btn-ghost,.kp-badge');
+Array.prototype.forEach.call(els,function(el){
+var on=function(){el.style.filter='brightness(1.13)'};
+var off=function(){el.style.filter=''};
+el.addEventListener('pointerdown',on);
+el.addEventListener('pointerup',off);
+el.addEventListener('pointerleave',off);
+el.addEventListener('pointercancel',off);
+});
+})();</script>
+</body>
+</html>

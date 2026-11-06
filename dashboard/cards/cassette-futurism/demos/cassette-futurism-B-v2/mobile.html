@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>诺玛号 NOMA-7 工程控制台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#B8AD92;color:#1A1A1A;font-family:"Courier New",monospace}
+.zh{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.console-shell{min-height:100vh;min-height:100dvh;background:#D8CFC0;padding:10px;display:flex;flex-direction:column;gap:8px}
+.panel-face{background:#D8CFC0;border:2px solid #1A1A1A;border-radius:6px;padding:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(26,26,26,.15),2px 2px 0 #1A1A1A}
+.shell-top,.shell-bottom{display:flex;align-items:center;gap:8px}
+.nameplate{flex:1;display:flex;align-items:center;justify-content:space-between;background:#B8AD92;border:2px solid #1A1A1A;border-radius:4px;padding:6px 10px;box-shadow:inset 0 2px 3px rgba(26,26,26,.45),0 1px 0 rgba(255,255,255,.55)}
+.np-code{font-size:14px;font-weight:700;letter-spacing:3px}
+.np-sub{font-size:9px;letter-spacing:1px;color:rgba(26,26,26,.7)}
+.engraved-text{color:rgba(26,26,26,.78);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.timecode{background:#141610;border:2px solid #1A1A1A;border-radius:4px;color:#74FF9A;font-size:13px;font-weight:700;letter-spacing:1px;padding:8px 6px;min-width:94px;text-align:center}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px}
+.label-plate{background:#B8AD92;border:1px solid #1A1A1A;border-radius:3px;padding:3px 7px;font-size:10px;letter-spacing:1px;color:rgba(26,26,26,.75);text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:inset 0 1px 2px rgba(26,26,26,.35);white-space:nowrap}
+.tag{font-size:9px;letter-spacing:1px;color:rgba(26,26,26,.55);white-space:nowrap}
+.bezel-screen{background:#B8AD92;border:2px solid #1A1A1A;border-radius:6px;padding:7px;box-shadow:inset 0 2px 4px rgba(26,26,26,.5),2px 2px 0 #1A1A1A}
+.crt-screen{position:relative;background:#141610;border:2px solid #1A1A1A;border-radius:4px;padding:9px;color:#74FF9A;overflow:hidden}
+.crt-screen::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(20,22,16,.55) 0 1px,transparent 1px 3px)}
+.crt-screen::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(120% 100% at 50% 45%,transparent 52%,rgba(20,22,16,.72) 100%)}
+.noise{position:absolute;inset:-10px;z-index:2;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");animation:njit 1.1s steps(4) infinite}
+@keyframes njit{0%{transform:none}25%{transform:translate(-7px,4px)}50%{transform:translate(5px,-6px)}75%{transform:translate(-4px,-3px)}100%{transform:none}}
+.glow{text-shadow:0 0 4px rgba(116,255,154,.9),0 0 11px rgba(116,255,154,.35)}
+.crt-body{position:relative;z-index:1;animation:boot 2.2s steps(1,end) 1 both}
+@keyframes boot{0%{opacity:0}8%{opacity:1}12%{opacity:.15}20%{opacity:.9}26%{opacity:.3}34%{opacity:1}100%{opacity:1}}
+.crt-line{display:block;font-size:12px;line-height:1.65;letter-spacing:.5px;word-break:break-all;white-space:pre-wrap}
+.cur::after{content:"█";animation:blk 1s steps(1) infinite}
+@keyframes blk{50%{opacity:0}}
+.bar-readout{display:flex;gap:3px;align-items:flex-end;height:84px;margin:4px 0 6px}
+.bar-readout.slim{height:38px}
+.bar-cell{flex:1;border:1px solid rgba(116,255,154,.55);background:rgba(116,255,154,.08)}
+.bar-cell.on{background:#74FF9A;border-color:#74FF9A;box-shadow:0 0 7px rgba(116,255,154,.75)}
+.gauge-row{display:flex;gap:8px;margin-top:8px}
+.gauge{flex:1;min-width:0}
+.gauge-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+.gauge-name{font-size:10px;letter-spacing:1px;color:rgba(26,26,26,.75)}
+.gauge-val{font-size:12px;font-weight:700}
+.gauge-scale{height:9px;border:1px solid #1A1A1A;border-radius:2px;background:repeating-linear-gradient(90deg,#1A1A1A 0 2px,transparent 2px 8px);box-shadow:inset 0 1px 1px rgba(26,26,26,.4)}
+.gauge-foot{display:flex;align-items:center;gap:5px;margin-top:4px}
+.led-indicator{width:10px;height:10px;border-radius:50%;flex:none;background:rgba(26,26,26,.55);border:1px solid #1A1A1A;box-shadow:inset 0 1px 1px rgba(26,26,26,.6)}
+.led-indicator.on{background:#74FF9A;box-shadow:0 0 6px rgba(116,255,154,.85),inset 0 0 2px rgba(255,255,255,.8)}
+.led--alert{width:16px;height:16px;background:rgba(192,57,43,.22)}
+.led--alert.on{background:#C0392B;box-shadow:0 0 12px rgba(192,57,43,.95)}
+.led-txt{font-size:9px;letter-spacing:1px;color:rgba(26,26,26,.6);white-space:nowrap}
+.blink.on{animation:alrt .8s steps(2) infinite}
+@keyframes alrt{0%,100%{opacity:1}50%{opacity:.2}}
+.key-bank{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.key-sq{border:2px solid #1A1A1A;border-radius:4px;background:#D8CFC0;box-shadow:0 3px 0 #1A1A1A,inset 0 1px 0 rgba(255,255,255,.6);padding:7px 2px;font-family:inherit;font-size:10px;font-weight:700;letter-spacing:1px;color:#1A1A1A;cursor:pointer;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.key-sq:active,.key-sq.down{transform:translateY(3px);background:#B8AD92;box-shadow:0 0 0 #1A1A1A,inset 0 2px 3px rgba(26,26,26,.4)}
+.key-en{display:block;font-size:8px;letter-spacing:1px;color:rgba(26,26,26,.6);margin-top:2px;font-family:"Courier New",monospace}
+.stripe-hazard{height:14px;border:2px solid #1A1A1A;border-radius:3px;background:repeating-linear-gradient(45deg,#FFB23E 0 9px,#1A1A1A 9px 18px)}
+.alarm-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.alarm-plate{flex:1;background:#141610;border:2px solid #1A1A1A;border-radius:3px;padding:6px 8px;font-size:11px;font-weight:700;letter-spacing:1px;color:#FFB23E;text-shadow:0 1px 0 #1A1A1A,0 0 6px rgba(255,178,62,.35)}
+.log-terminal{position:relative;background:#141610;border:2px solid #1A1A1A;border-radius:4px;height:138px;overflow:hidden;color:#74FF9A}
+.log-terminal.crt-screen{padding:8px}
+.log-line{position:relative;z-index:1;display:block;font-size:11px;line-height:1.75;word-break:break-all;white-space:pre-wrap}
+.log-line .t{color:rgba(116,255,154,.55)}
+.log-line.warn{background:#74FF9A;color:#141610;text-shadow:none;font-weight:700}
+.grille-vent{flex:1;height:16px;border:2px solid #1A1A1A;border-radius:3px;background:repeating-linear-gradient(0deg,#1A1A1A 0 3px,#B8AD92 3px 7px);box-shadow:inset 0 1px 2px rgba(26,26,26,.5)}
+.screw-rivet{width:14px;height:14px;border-radius:50%;flex:none;position:relative;background:#D8CFC0;border:1px solid #1A1A1A;box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -2px 2px rgba(26,26,26,.45)}
+.screw-rivet::after{content:"";position:absolute;left:2px;right:2px;top:6px;height:2px;background:#1A1A1A;transform:rotate(-35deg)}
+.mt6{margin-top:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mb0{margin-bottom:0}
+</style>
+</head>
+<body>
+<div class="console-shell">
+<header class="shell-top">
+<i class="screw-rivet"></i>
+<div class="nameplate"><span class="np-code engraved-text">NOMA-7</span><span class="np-sub zh">深空货船 · 工程控制台</span></div>
+<div class="timecode glow" id="tc">T+10:21:01</div>
+<i class="screw-rivet"></i>
+</header>
+<section class="panel-face" id="sec-nav">
+  <div class="sec-head">
+    <span class="label-plate zh">NAV · 航行导航核心</span>
+    <span class="tag">CRT-01 · P1 GREEN</span>
+  </div>
+  <div class="bezel-screen">
+    <div class="crt-screen">
+      <div class="noise"></div>
+      <div class="crt-body">
+        <span class="crt-line glow">== NOMA-7 NAV CORE R2.31 ==</span>
+        <span class="crt-line">&gt; MODE: LONG-RANGE TRANSIT 深空巡航</span>
+        <span class="crt-line" id="navL0"></span>
+        <span class="crt-line" id="navL1"></span>
+        <span class="crt-line" id="navL2"></span>
+        <span class="crt-line" id="navL3"></span>
+        <span class="crt-line" id="navL4"></span>
+        <span class="crt-line zh" id="navL5"></span>
+        <span class="crt-line mt6">WPT-01 J-STATION PASS 42D</span>
+        <span class="crt-line">WPT-02 K-GATE PASS 78D</span>
+        <span class="crt-line">WPT-03 BRAKE BURN PASS 109D</span>
+        <span class="crt-line mt6 glow">STAR FIELD 星图基准</span>
+        <span class="crt-line" id="starmap"></span>
+      </div>
+    </div>
+  </div>
+  <div class="row mt6">
+    <span class="label-plate">R 134.72 AU</span>
+    <span class="label-plate">V 0.184C</span>
+    <span class="label-plate">LOCK 4/4</span>
+    <span class="label-plate">GYRO OK</span>
+  </div>
+  <div class="bezel-screen mt6">
+    <div class="crt-screen">
+      <div class="noise"></div>
+      <div class="crt-body" style="animation-delay:.7s">
+        <span class="crt-line glow">== GYRO PLATFORM 陀螺平台 ==</span>
+        <span class="crt-line">X=+0.012 Y=-0.004 Z=+0.021</span>
+        <span class="crt-line">PRECESS=0.0003 TEMP=310K</span>
+        <span class="crt-line zh" id="gyro">状态：锁定运行 STABLE</span>
+      </div>
+    </div>
+  </div>
+  <div class="row mt6">
+    <span class="label-plate">PRE 0.0003</span>
+    <span class="label-plate">TEMP 310K</span>
+    <span class="label-plate">MODE TRNS</span>
+    <span class="label-plate">FREQ 60HZ</span>
+  </div>
+  <div class="row">
+    <span class="label-plate">ECC 0.002</span>
+    <span class="label-plate">INC 1.4D</span>
+    <span class="label-plate">APS OK</span>
+    <span class="label-plate">NAV LAMP</span>
+  </div>
+  <div class="row mt6">
+    <span class="tag zh">读数逐字打印 · 光标为整块字符 · 帧步进</span>
+    <span class="label-plate engraved-text zh">航路已备案</span>
+  </div>
+  <div class="sec-head mt6 mb0">
+    <span class="tag zh">扫描进行中 · 帧步进刷新 · 无顺滑</span>
+    <span class="label-plate engraved-text zh">校准有效</span>
+  </div>
+</section>
+<section class="panel-face" id="sec-pwr">
+  <div class="sec-head">
+    <span class="label-plate zh">PWR · 反应堆输出</span>
+    <span class="tag">RX-A / RX-B / FUEL</span>
+  </div>
+  <div class="bezel-screen">
+    <div class="crt-screen">
+      <div class="noise"></div>
+      <div class="crt-body" style="animation-delay:.3s">
+        <span class="crt-line glow">RX-A MAIN REACTOR 主堆输出</span>
+        <div class="bar-readout" id="barsA"></div>
+        <span class="crt-line" id="pwrA">OUT=061% LOAD=STABLE</span>
+        <span class="crt-line mt6 glow">RX-B AUXILIARY 辅堆输出</span>
+        <div class="bar-readout slim" id="barsB"></div>
+        <span class="crt-line" id="pwrB">AUX=039% MODE=IDLE</span>
+        <span class="crt-line mt6 glow">FUEL CELL 燃料棒余量</span>
+        <div class="bar-readout slim" id="barsF"></div>
+        <span class="crt-line" id="pwrF">FUEL=083% BURN=NOMINAL</span>
+        <span class="crt-line mt6 glow">SHIELD DUST 屏蔽场功率</span>
+        <div class="bar-readout slim"><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell on"></i><i class="bar-cell"></i><i class="bar-cell"></i></div>
+        <span class="crt-line">SHD=088% MODE=FORWARD</span>
+      </div>
+    </div>
+  </div>
+  <div class="row mt6">
+    <span class="label-plate">CORE 1204K</span>
+    <span class="label-plate">FLUX 3.2GW</span>
+    <span class="label-plate">COOL OK</span>
+    <span class="label-plate">SHD 88%</span>
+  </div>
+  <div class="row mt6">
+    <span class="label-plate">BUS 28V DC</span>
+    <span class="label-plate">INV-2 OK</span>
+    <span class="label-plate">PUMP A</span>
+    <span class="label-plate">HEAT OK</span>
+  </div>
+  <div class="row mt6">
+    <span class="tag zh">离散格数 18 · 每格 5.5% · 步进 0.62S</span>
+    <span class="label-plate engraved-text zh">调整前先闭锁</span>
+  </div>
+  <div class="sec-head mt6 mb0">
+    <span class="label-plate zh">记录：本航次输出波动 ±1 格</span>
+    <span class="label-plate">RX-LOG 07</span>
+  </div>
+</section>
+<section class="panel-face" id="sec-sys">
+  <div class="sec-head">
+    <span class="label-plate zh">SYS · 环境维持面板</span>
+    <span class="tag">PANEL B · REV.4</span>
+  </div>
+  <div class="gauge-row">
+    <div class="gauge">
+      <div class="gauge-top"><span class="gauge-name zh">氧气 O2</span><span class="gauge-val" id="vO2">20.9%</span></div>
+      <div class="gauge-scale"></div>
+      <div class="gauge-foot"><i class="led-indicator on" id="lO2"></i><span class="led-txt" id="sO2">NOM</span></div>
+    </div>
+    <div class="gauge">
+      <div class="gauge-top"><span class="gauge-name zh">温度 TEMP</span><span class="gauge-val" id="vT">21.4C</span></div>
+      <div class="gauge-scale"></div>
+      <div class="gauge-foot"><i class="led-indicator on" id="lT"></i><span class="led-txt" id="sT">NOM</span></div>
+    </div>
+    <div class="gauge">
+      <div class="gauge-top"><span class="gauge-name zh">压力 PRES</span><span class="gauge-val" id="vP">101.2K</span></div>
+      <div class="gauge-scale"></div>
+      <div class="gauge-foot"><i class="led-indicator on" id="lP"></i><span class="led-txt" id="sP">NOM</span></div>
+    </div>
+  </div>
+  <div class="gauge-row">
+    <div class="gauge">
+      <div class="gauge-top"><span class="gauge-name zh">辐射 RAD</span><span class="gauge-val" id="vR">0.42M</span></div>
+      <div class="gauge-scale"></div>
+      <div class="gauge-foot"><i class="led-indicator on" id="lR"></i><span class="led-txt" id="sR">NOM</span></div>
+    </div>
+    <div class="gauge">
+      <div class="gauge-top"><span class="gauge-name zh">冷却 COOL</span><span class="gauge-val" id="vC">64%</span></div>
+      <div class="gauge-scale"></div>
+      <div class="gauge-foot"><i class="led-indicator on" id="lC"></i><span class="led-txt" id="sC">NOM</span></div>
+    </div>
+    <div class="gauge">
+      <div class="gauge-top"><span class="gauge-name zh">电池 BUS</span><span class="gauge-val" id="vU">88%</span></div>
+      <div class="gauge-scale"></div>
+      <div class="gauge-foot"><i class="led-indicator on" id="lU"></i><span class="led-txt" id="sU">NOM</span></div>
+    </div>
+  </div>
+  <div class="row mt6">
+    <i class="led-indicator on"></i><span class="led-txt">O2</span>
+    <i class="led-indicator on"></i><span class="led-txt">T</span>
+    <i class="led-indicator on"></i><span class="led-txt">P</span>
+    <i class="led-indicator on"></i><span class="led-txt">RAD</span>
+    <i class="led-indicator on"></i><span class="led-txt">COOL</span>
+    <i class="led-indicator on"></i><span class="led-txt">BUS</span>
+    <span class="tag zh">绿=正常 · 熄=越限</span>
+  </div>
+  <div class="gauge-row">
+    <div class="gauge">
+      <div class="gauge-top"><span class="gauge-name zh">湿度 HUM</span><span class="gauge-val">45.2%</span></div>
+      <div class="gauge-scale"></div>
+      <div class="gauge-foot"><i class="led-indicator on"></i><span class="led-txt">NOM</span></div>
+    </div>
+    <div class="gauge">
+      <div class="gauge-top"><span class="gauge-name zh">转速 RPM</span><span class="gauge-val">1240</span></div>
+      <div class="gauge-scale"></div>
+      <div class="gauge-foot"><i class="led-indicator on"></i><span class="led-txt">NOM</span></div>
+    </div>
+    <div class="gauge">
+      <div class="gauge-top"><span class="gauge-name zh">流量 FLOW</span><span class="gauge-val">3.6L</span></div>
+      <div class="gauge-scale"></div>
+      <div class="gauge-foot"><i class="led-indicator on"></i><span class="led-txt">NOM</span></div>
+    </div>
+  </div>
+  <div class="key-bank">
+    <button class="key-sq zh" data-k="CHK">自检<span class="key-en">CHECK</span></button>
+    <button class="key-sq zh" data-k="PRG">排气<span class="key-en">PURGE</span></button>
+    <button class="key-sq zh" data-k="LAM">舱灯<span class="key-en">LAMP</span></button>
+    <button class="key-sq zh" data-k="MUT">静音<span class="key-en">MUTE</span></button>
+  </div>
+  <div class="key-bank" style="margin-top:7px">
+    <button class="key-sq zh" data-k="PMP">泵切<span class="key-en">PUMP</span></button>
+    <button class="key-sq zh" data-k="VLV">阀组<span class="key-en">VALVE</span></button>
+    <button class="key-sq zh" data-k="RST">复位<span class="key-en">RESET</span></button>
+    <button class="key-sq zh" data-k="HLD">保持<span class="key-en">HOLD</span></button>
+  </div>
+  <div class="row mt6">
+    <span class="label-plate engraved-text zh">勿带电维护</span>
+    <span class="tag zh">旋钮未装 · 键面压字硬边</span>
+  </div>
+</section>
+<section class="panel-face" id="sec-log">
+  <div class="sec-head">
+    <span class="label-plate zh">LOG · 系统日志</span>
+    <span class="tag">TAPE 07 · AUTO</span>
+  </div>
+  <div class="log-terminal crt-screen">
+    <div class="noise"></div>
+    <span class="log-line glow">-- 诺玛号 日志 TAPE 07 回放 --</span>
+    <span class="log-line"><span class="t">08:12:04</span> 离港程序完成 DEPART SEQ OK</span>
+    <span class="log-line"><span class="t">08:30:41</span> 主堆 RX-A 点火 IGNITION OK</span>
+    <span class="log-line"><span class="t">09:01:12</span> 货舱 HOLD-1 除湿完成</span>
+    <span class="log-line"><span class="t">09:03:52</span> 引导完成 BOOT SEQUENCE OK</span>
+    <span class="log-line"><span class="t">09:04:10</span> 对接环密封 SEAL VERIFIED</span>
+    <span class="log-line"><span class="t">09:05:02</span> 天线 GAIN 复位 +2.1DB</span>
+    <span class="log-line warn"><span class="t">09:05:44</span> HOLD-3 压力波动 P-DEV +4.2%</span>
+    <span class="log-line"><span class="t">09:06:18</span> 泵组切换 PUMP CUTOVER OK</span>
+    <span class="log-line"><span class="t">09:07:33</span> 冷凝器 CON-3 排水 0.4L</span>
+    <span class="log-line"><span class="t">09:08:51</span> 星图更新 STAR LOCK 4/4</span>
+    <span class="log-line"><span class="t">09:10:05</span> 电池组 BUS-B 均衡完成</span>
+    <span class="log-line warn"><span class="t">09:11:29</span> 冷却回路 CL-2 流量 -3%</span>
+    <span class="log-line"><span class="t">09:12:40</span> 备用泵 PUMP-B 并联 OK</span>
+  </div>
+  <div class="row mt6">
+    <span class="tag zh">短行折叠 · 离散定时追加 · 打字机节奏</span>
+    <span class="label-plate">REC ON</span>
+  </div>
+  <div class="sec-head mt6 mb0">
+    <span class="label-plate zh">纸带余量 62%</span>
+    <span class="label-plate engraved-text zh">保存全部警报</span>
+  </div>
+</section>
+<section class="panel-face" id="sec-alm">
+  <div class="stripe-hazard"></div>
+  <div class="alarm-row">
+    <div class="alarm-plate zh">警告：HOLD-3 压力异常 · 泵组切换中</div>
+    <i class="led-indicator led--alert on blink" id="almLed"></i>
+  </div>
+  <div class="row mt6">
+    <span class="tag zh">主警灯红色 · 帧步进闪烁 · 屏内无红色</span>
+    <span class="label-plate engraved-text zh">按静音键消音</span>
+  </div>
+  <div class="row mt6">
+    <span class="label-plate">ALM-01 09:05:44</span>
+    <span class="label-plate">ALM-02 03:12:07</span>
+    <span class="label-plate">CNT 002</span>
+  </div>
+  <div class="row">
+    <span class="label-plate engraved-text zh">切不可阻塞通风格栅</span>
+    <span class="tag zh">琥珀=压字警示 · 红色=仅主警灯</span>
+  </div>
+  <div class="row mt6">
+    <span class="label-plate">PANEL C</span>
+    <span class="label-plate">REV.4</span>
+    <span class="tag zh">诺玛号 NOMA-7 深空货船 · 卡带未来主义工程控制台</span>
+  </div>
+  <div class="stripe-hazard mt6"></div>
+</section>
+<footer class="shell-bottom">
+<i class="screw-rivet"></i>
+<div class="grille-vent"></div>
+<span class="np-sub">SER A-114 · 220V 3PH</span>
+<div class="grille-vent"></div>
+<i class="screw-rivet"></i>
+</footer>
+</div>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function pad(n){return (n<10?"0":"")+n}
+function p3(n){return n<100?(n<10?"00":"0")+n:""+n}
+/* 外壳顶栏 MET 时间码：每秒一步进，无顺滑 */
+var t0=Date.now();
+setInterval(function(){
+var s=Math.floor((Date.now()-t0)/1e3)+37261;
+$("tc").textContent="T+"+pad((s/3600)|0)+":"+pad((s/60)%60|0)+":"+pad(s%60);
+},1000);
+/* 段2 打字机：导航核心读数逐字打印 */
+var NAV=["FIX=PROXIMA-3 R=134.72AU","VEL=0.184C HDG=217.44D","DRIFT=+0.0021 YAW=+0.02D","DST=4.62LY ETA=114D 06H","GYRO=NOMINAL STAR 4/4 LOCK","航向锁定 · 姿态平稳 ALL GO"];
+var li=0,ci=0,cur=document.createElement("i");cur.className="cur";
+var typer=setInterval(function(){
+if(li>=NAV.length){clearInterval(typer);return}
+var el=$("navL"+li);
+if(!el.firstChild){el.appendChild(document.createElement("span"));el.appendChild(cur)}
+el.firstChild.textContent=NAV[li].slice(0,++ci);
+if(ci>=NAV[li].length){li++;ci=0}
+},36);
+/* 星图：字符矩阵帧步进闪烁，#为比邻星 */
+var SM=$("starmap");
+function starMap(){
+var r=[];
+for(var y=0;y<7;y++){var l="";for(var x=0;x<18;x++){l+=(x===9&&y===3)?"#":(Math.random()<.12?"*":".")}r.push(l)}
+SM.textContent=r.join("\n");
+}
+starMap();
+setInterval(starMap,900);
+/* 陀螺状态行：离散步进换读数 */
+var GY=["状态：锁定运行 STABLE","状态：微进动 PRE 0.0003","状态：再对准 REALIGN OK"];
+var gi=0;
+setInterval(function(){gi=(gi+1)%GY.length;$("gyro").textContent=GY[gi]},1400);
+/* 段3 条形读数：18 离散格，±1 格步进刷新 */
+function bars(id){var b=$(id);for(var i=0;i<18;i++)b.appendChild(document.createElement("i")).className="bar-cell";return b}
+var BA=bars("barsA"),BB=bars("barsB"),BF=bars("barsF");
+function setB(b,v){for(var i=0;i<18;i++)b.children[i].className=i<v?"bar-cell on":"bar-cell"}
+var a=11,b2=7,f=15;
+setB(BA,a);setB(BB,b2);setB(BF,f);
+setInterval(function(){
+a=Math.max(5,Math.min(17,a+(Math.random()<.5?-1:1)));
+b2=Math.max(3,Math.min(15,b2+(Math.random()<.5?-1:1)));
+f=Math.max(13,Math.min(17,f+(Math.random()<.15?-1:1)));
+setB(BA,a);setB(BB,b2);setB(BF,f);
+$("pwrA").textContent="OUT="+p3(Math.round(a/18*100))+"% LOAD="+(a>13?"HIGH":"STABLE");
+$("pwrB").textContent="AUX="+p3(Math.round(b2/18*100))+"% MODE="+(b2>9?"BOOST":"IDLE");
+$("pwrF").textContent="FUEL="+p3(Math.round(f/18*100))+"% BURN="+(f>14?"NOMINAL":"WATCH");
+},620);
+/* 段4 表盘：值越限则 LED 熄灭并标 DEV */
+var G=[["vO2","sO2","lO2",20.9,.8,19.5,22,"%",1],["vT","sT","lT",21.4,.7,18,26,"C",1],["vP","sP","lP",101.2,1.2,96,106,"K",1],["vR","sR","lR",.42,.06,.2,1.5,"M",1],["vC","sC","lC",64,3,55,80,"%",0],["vU","sU","lU",88,1.5,70,100,"%",0]];
+G.forEach(function(g){
+setInterval(function(){
+var v=g[3]+(Math.random()-.5)*2*g[4];
+if(v<g[5]||v>g[6])v=Math.max(g[5],Math.min(g[6],v));
+$(g[0]).textContent=g[8]?v.toFixed(1)+g[7]:Math.round(v)+g[7];
+var dev=Math.random()<.06;
+$(g[1]).textContent=dev?"DEV":"NOM";
+$(g[2]).className="led-indicator"+(dev?"":" on");
+},1100+Math.random()*400);
+});
+/* 段5 日志追加：离散定时 2.6S，打字机节奏，超出折叠 */
+var LOG=["姿态微调 RCS-2 冲量 0.3S","电池组 BUS-B 均衡完成","货舱 HOLD-1 温度回归正常","导航星图更新 STAR 4/4","水循环泵 WPM-2 转速 +5%","尘埃屏蔽 SHD 前向 88%","冷凝器 CON-3 排水 0.4L","陀螺再对准 GYRO REALIGN OK","通风阀 VENT-1 开度 40%","货舱 HOLD-4 抽检完成 SPOT OK"];
+var WLOG=["HOLD-3 压力波动 P-DEV +0.4%","冷却回路 CL-2 流量 -3%","天线 GAIN 短时降低 -6%","辅堆 RX-B 温升 +2K WATCH"];
+var LT=$("logTerm");
+function addLog(msg,w){
+var d=new Date(),ln=document.createElement("span");
+ln.className="log-line"+(w?" warn":"");
+ln.innerHTML='<span class="t">'+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())+"</span> "+msg;
+LT.appendChild(ln);
+while(LT.children.length>16)LT.removeChild(LT.firstChild);
+LT.scrollTop=LT.scrollHeight;
+}
+setInterval(function(){
+var w=Math.random()<.22;
+addLog(w?WLOG[(Math.random()*WLOG.length)|0]:LOG[(Math.random()*LOG.length)|0],w);
+},2600);
+/* 段4 按键：压下硬反馈 + 写日志 + 警灯消音联动 */
+var KMSG={CHK:"自检序列启动 CHECK RUN",PRG:"排气阀开启 PURGE OPEN",LAM:"舱灯切换 LAMP TOGGLE",MUT:"主警消音 6S ALARM MUTE",PMP:"备用泵切换 PUMP CUTOVER",VLV:"阀组重置 VALVE RESET",RST:"面板复位 PANEL RESET",HLD:"读数保持 HOLD ON"};
+document.querySelectorAll(".key-sq").forEach(function(k){
+k.addEventListener("click",function(){
+k.classList.add("down");
+addLog(KMSG[k.dataset.k]||k.dataset.k,k.dataset.k==="MUT");
+if(k.dataset.k==="MUT"){var L=$("almLed");L.classList.remove("on");setTimeout(function(){L.classList.add("on")},6000)}
+setTimeout(function(){k.classList.remove("down")},420);
+});
+});
+})();
+</script>
+</body>
+</html>
