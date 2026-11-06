@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KVL-7 节目带档案 — 内部检索终端</title>
+<style>
+  :root{
+    --bg:#0A0A0A;
+    --txt:#E8E8E8;
+    --red:#FF3B30;
+    --dim:rgba(232,232,232,0.55);
+    --faint:rgba(232,232,232,0.28);
+    --yellow:#E8C51C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--bg);color:var(--txt);}
+  body{
+    font-family:"Courier New","Courier",ui-monospace,"Sarasa Mono SC",monospace;
+    min-height:100vh;
+    overflow-x:hidden;
+    letter-spacing:0.04em;
+  }
+  ::selection{background:rgba(232,232,232,0.25);}
+
+  /* ===== CRT 全局覆层：扫描线 + 暗角 + 噪点 ===== */
+  .crt-scan{
+    position:fixed;inset:0;pointer-events:none;z-index:60;
+    background:repeating-linear-gradient(180deg,
+      rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px,
+      rgba(0,0,0,0.10) 2px, rgba(0,0,0,0.10) 4px);
+  }
+  .crt-vignette{
+    position:fixed;inset:0;pointer-events:none;z-index:61;
+    background:radial-gradient(ellipse at center,
+      rgba(10,10,10,0) 55%, rgba(10,10,10,0.55) 100%);
+  }
+  .crt-noise{
+    position:fixed;inset:-50%;pointer-events:none;z-index:59;opacity:0.10;
+    background-image:
+      repeating-conic-gradient(rgba(232,232,232,0.5) 0% 25%, rgba(10,10,10,0.5) 0% 50%);
+    background-size:3px 3px;
+    animation:noiseShift 0.45s steps(4) infinite;
+  }
+  @keyframes noiseShift{
+    0%{transform:translate(0,0);}
+    25%{transform:translate(-2px,1px);}
+    50%{transform:translate(1px,-2px);}
+    75%{transform:translate(-1px,-1px);}
+    100%{transform:translate(2px,1px);}
+  }
+
+  /* ===== 页面骨架：桌面三栏 ===== */
+  .frame{
+    max-width:1440px;margin:0 auto;
+    padding:20px 28px 48px;
+    position:relative;z-index:1;
+  }
+  .masthead{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    border-bottom:1px solid rgba(232,232,232,0.22);
+    padding-bottom:12px;margin-bottom:20px;
+  }
+  .masthead h1{
+    font-size:18px;font-weight:700;text-transform:uppercase;
+    letter-spacing:0.22em;
+  }
+  .masthead h1 span{color:var(--dim);font-weight:400;letter-spacing:0.12em;margin-left:14px;font-size:13px;}
+  .masthead .osd-id{
+    font-size:13px;color:var(--dim);text-transform:uppercase;text-align:right;line-height:1.7;
+  }
+  .masthead .osd-id b{color:var(--txt);font-weight:700;}
+
+  .cols{
+    display:grid;
+    grid-template-columns:300px 1fr 320px;
+    gap:24px;
+    align-items:start;
+  }
+
+  /* 走带分区标题：OSD 方括号式，不做卡片容器 */
+  .sect-label{
+    font-size:12px;text-transform:uppercase;letter-spacing:0.24em;
+    color:var(--dim);margin-bottom:14px;
+  }
+  .sect-label::before{content:"[";color:var(--txt);}
+  .sect-label::after{content:"]";color:var(--txt);}
+
+  /* ===== 左栏：磁带列表 ===== */
+  .tape-list{list-style:none;}
+  .tape-list li{
+    border-bottom:1px dashed rgba(232,232,232,0.16);
+    padding:11px 6px 11px 2px;
+    cursor:pointer;
+    display:flex;gap:10px;align-items:baseline;
+    transition:none;
+  }
+  .tape-list li:hover{background:rgba(232,232,232,0.06);}
+  .tape-list li.active{background:rgba(232,232,232,0.10);}
+  .tape-list li.active .tape-no::after{content:" <";color:var(--txt);}
+  .tape-no{
+    font-size:13px;font-weight:700;color:var(--dim);
+    white-space:nowrap;text-transform:uppercase;min-width:74px;
+  }
+  .tape-list li.active .tape-no{color:var(--txt);}
+  .tape-meta{min-width:0;}
+  .tape-title{font-size:14px;font-weight:700;letter-spacing:0.06em;display:block;}
+  .tape-sub{font-size:12px;color:var(--faint);display:block;margin-top:3px;letter-spacing:0.08em;}
+  .tape-missing .tape-title{color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(232,232,232,0.4);}
+
+  /* ===== 中央：录像画面 ===== */
+  .monitor{position:relative;}
+  .screen{
+    position:relative;
+    aspect-ratio:4 / 3;
+    background:#050505;
+    overflow:hidden;
+    border:1px solid rgba(232,232,232,0.18);
+  }
+  .screen img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    filter:grayscale(1) contrast(0.82) brightness(0.72) blur(1px);
+  }
+  .screen .cam-tag{
+    position:absolute;left:14px;bottom:12px;
+    font-size:12px;color:var(--dim);letter-spacing:0.18em;text-transform:uppercase;
+    text-shadow:0 0 3px rgba(0,0,0,0.9);
+  }
+  .screen .img-double{
+    position:absolute;inset:0;opacity:0.14;transform:translateX(6px);
+    filter:grayscale(1) contrast(0.8) brightness(0.7) blur(2px);
+    mix-blend-mode:screen;
+  }
+  /* OSD 四角 */
+  .osd{position:absolute;font-weight:700;text-transform:uppercase;letter-spacing:0.16em;text-shadow:0 0 4px rgba(0,0,0,0.8);}
+  .osd.rec{top:14px;left:16px;font-size:15px;color:var(--txt);}
+  .osd.rec .dot{
+    display:inline-block;width:11px;height:11px;border-radius:50%;
+    background:var(--red);margin-right:8px;vertical-align:baseline;
+    animation:recBlink 1.2s steps(1) infinite;
+  }
+  @keyframes recBlink{0%,60%{opacity:1;}61%,100%{opacity:0.12;}}
+  .osd.clock{top:14px;right:16px;font-size:15px;color:var(--txt);}
+  .osd.tape-label{top:50%;left:50%;transform:translate(-50%,-50%);font-size:26px;color:var(--txt);letter-spacing:0.34em;}
+  .osd.counter{bottom:14px;right:16px;font-size:14px;color:var(--dim);}
+  .osd.ch{bottom:14px;left:16px;font-size:14px;color:var(--dim);}
+
+  /* 中央贴标下的低密度留白字：不排大标题，只一句瘆人的字 */
+  .osd.whisper{
+    top:62%;left:50%;transform:translate(-50%,-50%);
+    font-size:14px;color:var(--faint);letter-spacing:0.5em;font-weight:400;
+  }
+
+  /* 隐藏单帧：暂停时显现 */
+  .hidden-frame{
+    position:absolute;inset:0;display:none;
+    align-items:center;justify-content:center;text-align:center;
+    background:rgba(5,5,5,0.92);z-index:5;
+    padding:40px;
+  }
+  .screen.paused .hidden-frame{display:flex;}
+  .hidden-frame p{
+    font-size:18px;letter-spacing:0.3em;line-height:2.2;color:var(--txt);
+  }
+  .hidden-frame small{
+    display:block;margin-top:26px;font-size:12px;color:var(--faint);letter-spacing:0.2em;
+  }
+
+  /* 走带跟踪抖动：底部水平错位条 */
+  .tracking{
+    position:absolute;left:0;right:0;bottom:0;height:26px;z-index:4;overflow:hidden;
+    background:repeating-linear-gradient(180deg, rgba(232,232,232,0.06) 0 2px, rgba(0,0,0,0.5) 2px 5px);
+    opacity:0.6;
+  }
+  .tracking::before{
+    content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;
+    background:linear-gradient(90deg, rgba(232,232,232,0) 0%, rgba(232,232,232,0.18) 50%, rgba(232,232,232,0) 100%);
+    animation:trackRoll 6.5s linear infinite;
+  }
+  @keyframes trackRoll{0%{left:-40%;}100%{left:100%;}}
+
+  /* EAS 警报条：硬切 */
+  .eas{
+    position:absolute;left:0;right:0;top:34%;z-index:6;display:none;
+    background:var(--yellow);color:#0A0A0A;
+    font-weight:700;text-transform:uppercase;
+    padding:12px 16px;font-size:17px;letter-spacing:0.18em;
+    border-top:3px solid #0A0A0A;border-bottom:3px solid #0A0A0A;
+    overflow:hidden;white-space:nowrap;
+  }
+  .eas .em-dash{letter-spacing:0;word-spacing:14px;}
+  .eas.on{display:block;animation:none;}
+  .eas .run{display:inline-block;animation:easScroll 9s linear infinite;}
+  @keyframes easScroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  /* OSD 控件条（退成文本） */
+  .deck{
+    margin-top:16px;
+    display:flex;gap:0;align-items:center;flex-wrap:wrap;
+    font-size:14px;text-transform:uppercase;letter-spacing:0.14em;
+  }
+  .deck .btn{
+    background:none;border:none;color:var(--txt);
+    font:inherit;letter-spacing:inherit;cursor:pointer;
+    padding:8px 14px;
+  }
+  .deck .btn:hover{background:rgba(232,232,232,0.14);}
+  .deck .btn.on{background:var(--txt);color:#0A0A0A;}
+  .deck .sep{color:var(--faint);padding:0 6px;}
+  .deck .status{margin-left:auto;color:var(--dim);font-size:13px;}
+  .deck .status b{color:var(--txt);}
+  .hint{margin-top:10px;font-size:12px;color:var(--faint);letter-spacing:0.12em;}
+
+  /* ===== 右栏：打字机记录 ===== */
+  .log{
+    font-size:13px;line-height:1.95;letter-spacing:0.05em;
+    color:var(--dim);
+  }
+  .log .entry{margin-bottom:18px;}
+  .log .t{color:var(--txt);font-weight:700;}
+  .log .redact{
+    background:var(--txt);color:var(--txt);padding:0 6px;user-select:none;
+  }
+  .log h3{
+    font-size:12px;text-transform:uppercase;letter-spacing:0.24em;color:var(--dim);
+    margin-bottom:14px;font-weight:700;
+  }
+  .log hr{border:none;border-top:1px dashed rgba(232,232,232,0.2);margin:18px 0;}
+  .flag-note{
+    margin-top:6px;font-size:12px;color:var(--faint);letter-spacing:0.14em;line-height:1.9;
+  }
+
+  /* 底部 OSD 页脚 */
+  footer{
+    margin-top:34px;border-top:1px solid rgba(232,232,232,0.22);
+    padding-top:14px;display:flex;justify-content:space-between;
+    font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:0.2em;
+  }
+
+  /* 亮度不稳：整屏极轻微闪动，不许平滑缓动 */
+  .flicker{
+    animation:flick 4s steps(3) infinite;
+  }
+  @keyframes flick{
+    0%,88%{opacity:1;}
+    90%{opacity:0.94;}
+    94%{opacity:1;}
+    96%{opacity:0.96;}
+    100%{opacity:1;}
+  }
+</style>
+</head>
+<body>
+<div class="crt-noise"></div>
+<div class="crt-scan"></div>
+<div class="crt-vignette"></div>
+
+<div class="frame flicker">
+
+  <header class="masthead">
+    <h1>KVL-7 节目带档案<span>内部检索终端 / 仅限值机人员</span></h1>
+    <div class="osd-id">
+      机房 <b>B-2</b> &nbsp;·&nbsp; 走带机 <b>VTR-03</b><br>
+      检索授权 <b>[已过期 41 天]</b>
+    </div>
+  </header>
+
+  <div class="cols">
+
+    <!-- 左：磁带目录 -->
+    <aside>
+      <div class="sect-label">带架目录 shelf-a</div>
+      <ul class="tape-list" id="tapeList">
+        <li class="active" data-tape="03">
+          <span class="tape-no">TAPE 03</span>
+          <span class="tape-meta">
+            <span class="tape-title">晚间七点档 · 未播出版</span>
+            <span class="tape-sub">1994-11-02 · 22:41 入库 · 00:36:12</span>
+          </span>
+        </li>
+        <li data-tape="04">
+          <span class="tape-no">TAPE 04</span>
+          <span class="tape-meta">
+            <span class="tape-title">第七演播室 · 监视回路</span>
+            <span class="tape-sub">1994-11-02 · 23:55 入库 · 01:12:47</span>
+          </span>
+        </li>
+        <li data-tape="05">
+          <span class="tape-no">TAPE 05</span>
+          <span class="tape-meta">
+            <span class="tape-title">天气连线 · 插播备用带</span>
+            <span class="tape-sub">1994-11-03 · 01:07 入库 · 00:18:03</span>
+          </span>
+        </li>
+        <li data-tape="06">
+          <span class="tape-no">TAPE 06</span>
+          <span class="tape-meta">
+            <span class="tape-title">（标签磨损 · 内容未登记）</span>
+            <span class="tape-sub">入库时间不详 · 计数残缺</span>
+          </span>
+        </li>
+        <li class="tape-missing">
+          <span class="tape-no">TAPE 07</span>
+          <span class="tape-meta">
+            <span class="tape-title">借出未还 · 无借阅人记录</span>
+            <span class="tape-sub">1994-11-04 登记缺口</span>
+          </span>
+        </li>
+      </ul>
+      <p class="flag-note">注：TAPE 06 之后走带机计数器出现负值，<br>已按机房规程不再回卷。</p>
+    </aside>
+
+    <!-- 中：监视器 -->
+    <main class="monitor">
+      <div class="screen" id="screen">
+        <img src="https://picsum.photos/seed/kvl7studio/960/720?grayscale" alt="第七演播室截获画面"
+             onerror="this.style.display='none'">
+        <img class="img-double" src="https://picsum.photos/seed/kvl7studio/960/720?grayscale" alt=""
+             onerror="this.style.display='none'" aria-hidden="true">
+        <span class="cam-tag">CAM-2 · 第七演播室固定机位</span>
+
+        <!-- OSD 四角 -->
+        <span class="osd rec"><span class="dot"></span>REC</span>
+        <span class="osd clock" id="osdClock">1994-11-02 19:07:41</span>
+        <span class="osd tape-label" id="osdTape">TAPE 03</span>
+        <span class="osd whisper">不要回卷这一段</span>
+        <span class="osd counter" id="osdCounter">00:36:12:07</span>
+        <span class="osd ch">CH-07 · SP</span>
+
+        <!-- 隐藏单帧 -->
+        <div class="hidden-frame">
+          <p>
+            值机记录与画面不符<br>
+            画面里没有第二个人<small>本帧为逐帧检索偶然截获 · 档案科不作解释</small>
+          </p>
+        </div>
+
+        <!-- 跟踪抖动条 -->
+        <div class="tracking"></div>
+
+        <!-- EAS 警报条（硬切） -->
+        <div class="eas" id="eas">
+          <span class="run">
+            <span class="em-dash">——&nbsp;&nbsp;应急警报系统&nbsp;&nbsp;EAS&nbsp;&nbsp;——&nbsp;&nbsp;本区域非测试&nbsp;&nbsp;请勿靠近第七演播室&nbsp;&nbsp;——&nbsp;&nbsp;本信息将重复&nbsp;&nbsp;</span><span class="em-dash">——&nbsp;&nbsp;应急警报系统&nbsp;&nbsp;EAS&nbsp;&nbsp;——&nbsp;&nbsp;本区域非测试&nbsp;&nbsp;请勿靠近第七演播室&nbsp;&nbsp;——&nbsp;&nbsp;本信息将重复&nbsp;&nbsp;</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- OSD 控件 -->
+      <div class="deck">
+        <button class="btn on" id="btnPlay">[PLAY]</button>
+        <button class="btn" id="btnPause">[PAUSE]</button>
+        <span class="sep">/</span>
+        <button class="btn" id="btnRew">[&lt;&lt;REW]</button>
+        <button class="btn" id="btnFf">[FF&gt;&gt;]</button>
+        <span class="status">走带 <b id="deckStatus">PLAY</b> · 磁速 <b>SP</b> · 计数 <b id="deckCount">00:36:12</b></span>
+      </div>
+      <p class="hint">提示：画面在 [PAUSE] 时可能暴露插入帧。值班规程要求不看第二遍。</p>
+    </main>
+
+    <!-- 右：打字机值机记录 -->
+    <aside class="log">
+      <div class="sect-label">值机记录 log-b2</div>
+      <div class="entry">
+        <span class="t">19:04</span> 换带 TAPE 03，画面正常。演播室申请重录七点档口播，理由：原版「节奏不对」。
+      </div>
+      <div class="entry">
+        <span class="t">19:07</span> 信号出现 0.8 秒黑场。导播称没有下指令。未立案。
+      </div>
+      <div class="entry">
+        <span class="t">19:11</span> 监视回路 CAM-2 画面内出现<span class="redact">　　　　</span>，与在场人员名单核对不上。
+      </div>
+      <div class="entry">
+        <span class="t">19:14</span> 台里要求回收全部复制带。只找回来六盘。第七盘去向见左侧目录。
+      </div>
+      <hr>
+      <h3>[纸带附注]</h3>
+      <div class="entry">
+        「口播重录了十四次，每一遍念到同一句都会停。<br>没人肯说停在哪一句。」
+      </div>
+      <div class="entry">
+        <span class="t">19:17</span> EAS 警报条出现一次，来源不明。值机员按规程切断伴音，此后仅保留画面。
+      </div>
+    </aside>
+
+  </div>
+
+  <footer>
+    <span>KVL-7 BROADCAST ARCHIVE · TAPE VAULT B-2</span>
+    <span>SP MODE · 计数与实际走带不符属正常现象</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var screen = document.getElementById('screen');
+  var deckStatus = document.getElementById('deckStatus');
+  var deckCount = document.getElementById('deckCount');
+  var osdCounter = document.getElementById('osdCounter');
+  var osdClock = document.getElementById('osdClock');
+  var eas = document.getElementById('eas');
+
+  // 假数据基准：与 22:41 入库、00:36:12 计数自洽
+  var counter = 36*60 + 12;          // 秒
+  var baseClock = new Date(1994,10,2,19,7,41).getTime();
+  var playing = true;
+  var speed = 1;
+
+  function pad(n,w){ var s=String(Math.floor(Math.abs(n))); while(s.length<(w||2)) s='0'+s; return s; }
+  function fmt(sec){
+    var f = Math.floor((sec%1)*30);
+    return pad(sec/3600)+':'+pad((sec%3600)/60)+':'+pad(sec%60)+':'+pad(f);
+  }
+
+  setInterval(function(){
+    if(!playing) return;
+    counter += speed;
+    deckCount.textContent = pad(counter/3600)+':'+pad((counter%3600)/60)+':'+pad(counter%60);
+    osdCounter.textContent = fmt(counter);
+    baseClock += 1000;
+    var d = new Date(baseClock);
+    osdClock.textContent = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())
+      +' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  },1000);
+
+  function setMode(m){
+    playing = (m==='PLAY');
+    deckStatus.textContent = m;
+    document.getElementById('btnPlay').classList.toggle('on', m==='PLAY');
+    document.getElementById('btnPause').classList.toggle('on', m==='PAUSE');
+    screen.classList.toggle('paused', m==='PAUSE');
+    if(m!=='PLAY') speed = 1;
+  }
+  document.getElementById('btnPlay').addEventListener('click',function(){ setMode('PLAY'); });
+  document.getElementById('btnPause').addEventListener('click',function(){ setMode('PAUSE'); });
+  document.getElementById('btnRew').addEventListener('click',function(){ speed=-4; if(!playing) setMode('PLAY'); deckStatus.textContent='REW'; });
+  document.getElementById('btnFf').addEventListener('click',function(){ speed=4; if(!playing) setMode('PLAY'); deckStatus.textContent='FF'; });
+
+  // EAS 硬切：每 24 秒切入 6 秒，无过渡
+  function fireEas(){
+    eas.classList.add('on');
+    setTimeout(function(){ eas.classList.remove('on'); }, 6000);
+  }
+  setTimeout(fireEas, 9000);
+  setInterval(fireEas, 24000);
+
+  // 换带：目录联动 OSD（同案例同数据口径，仅换贴标与计数）
+  var tapes = {
+    '03':{label:'TAPE 03', start:36*60+12, clock:'1994-11-02 19:07:41'},
+    '04':{label:'TAPE 04', start:18*60+5,  clock:'1994-11-02 23:55:10'},
+    '05':{label:'TAPE 05', start:4*60+44,  clock:'1994-11-03 01:07:02'},
+    '06':{label:'TAPE 06', start:0,        clock:'1994-11-0? ??:??:??'}
+  };
+  document.getElementById('tapeList').addEventListener('click',function(e){
+    var li = e.target.closest('li');
+    if(!li || !li.dataset.tape) return;
+    var t = tapes[li.dataset.tape];
+    if(!t) return;
+    Array.prototype.forEach.call(this.querySelectorAll('li'),function(x){x.classList.remove('active');});
+    li.classList.add('active');
+    document.getElementById('osdTape').textContent = t.label;
+    counter = t.start;
+    deckCount.textContent = pad(counter/3600)+':'+pad((counter%3600)/60)+':'+pad(counter%60);
+    osdCounter.textContent = fmt(counter);
+    osdClock.textContent = t.clock;
+    setMode('PLAY');
+  });
+})();
+</script>
+</body>
+</html>

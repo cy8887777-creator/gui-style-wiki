@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYTEWERK 终端运维台 — 字符即像素</title>
+<style>
+  /* ============================================================
+     ASCII 艺术 · web 端（1440 基准）
+     色彩：底 #050505 / 字符 #E8E8E8；ANSI 色仅状态与强调
+     材质：无阴影 无圆角 无渐变 无辉光；框线全部由字符拼装
+     ============================================================ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: #050505; }
+  body {
+    background: #050505;
+    color: #E8E8E8;
+    font-family: Consolas, Menlo, "Courier New", Courier, monospace;
+    font-size: 14px;
+    line-height: 21px;      /* 行高 = 字符格高 */
+    letter-spacing: 0;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: unset;
+    text-rendering: optimizeSpeed;
+  }
+  pre { font-family: inherit; font-size: inherit; line-height: inherit; }
+
+  .ansi-red   { color: #FF5F56; }
+  .ansi-green { color: #27C93F; }
+  .ansi-dim   { color: #9A9A9A; }
+
+  a { color: #E8E8E8; text-decoration: none; }
+
+  /* ---- 顶栏：字符导航 ---- */
+  .topbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px 0 24px;
+  }
+  .topnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 0; /* 框线由字符画负责，禁止 CSS 边框 */
+  }
+  .brandmark { font-size: 14px; white-space: pre; }
+  .navlinks { white-space: pre; font-size: 14px; }
+  .navlinks span { margin-left: 18px; cursor: pointer; }
+  .navlinks span:hover::before { content: ">"; color: #27C93F; }
+  .navlinks span.active::before { content: ">"; color: #27C93F; }
+
+  /* ---- 主布局：三栏字符网格 ---- */
+  .frame {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px 40px 24px;
+    display: grid;
+    grid-template-columns: 220px 1fr 300px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* ---- 面板：+----+ 框线盒由 pre 内字符承担 ---- */
+  .panel pre { white-space: pre; overflow-x: auto; }
+  .panel-title { margin: 0 0 8px 0; white-space: pre; }
+
+  /* ---- 按钮：方括号块 ---- */
+  .btn {
+    background: none; border: 0;
+    font: inherit; color: #E8E8E8;
+    cursor: pointer;
+    white-space: pre;
+    padding: 0;
+  }
+  .btn:hover { color: #27C93F; }
+  .btn.primary { color: #050505; background: #E8E8E8; }
+  .btn.primary:hover { background: #27C93F; color: #050505; }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ---- 英雄区 figlet 横幅 ---- */
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 24px 8px 24px;
+  }
+  .hero .banner { white-space: pre; overflow-x: auto; }
+  .hero .sub { white-space: pre; margin-top: 8px; }
+
+  /* ---- ASCII 密度图（负载热力） ---- */
+  .heat pre { white-space: pre; overflow-x: auto; }
+
+  /* ---- 进度条：字符填充 ---- */
+  .bar { white-space: pre; }
+
+  /* ---- 表格：等宽列对齐，全在 pre 里 ---- */
+  .tbl pre { white-space: pre; }
+  .tbl tr-hl { color: #27C93F; }
+
+  /* ---- 日志流 ---- */
+  .log pre { white-space: pre; overflow-x: auto; }
+  .log .t { color: #9A9A9A; }
+
+  /* ---- 逐字符打字出场（线性阶跃，点到即止） ---- */
+  .type-in .ch { display: inline-block; animation: chIn 0s steps(1) both; }
+  @keyframes chIn { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .type-in .ch { animation: none; }
+  }
+
+  /* ---- 光标 ---- */
+  .cursor::after { content: "\2588"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor::after { animation: none; } }
+
+  /* ---- 页脚 ---- */
+  .footer {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 24px 32px 24px;
+  }
+  .footer pre { white-space: pre; color: #9A9A9A; }
+
+  /* ---- 宽屏以下温和收栏（非手机形态） ---- */
+  @media (max-width: 1100px) {
+    .frame { grid-template-columns: 200px 1fr; }
+    .frame .side-r { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶栏 -->
+<div class="topbar">
+  <div class="topnav">
+    <div class="brandmark type-in" data-type> BYTEWERK :: TERM-OPS v3.1
+    </div>
+    <div class="navlinks">
+      <span class="active">总览</span><span>主机</span><span>任务</span><span>日志</span><span>设置</span>
+    </div>
+  </div>
+  <pre class="ansi-dim">+================================================================================================+</pre>
+</div>
+
+<!-- 英雄区：figlet 横幅大字 -->
+<div class="hero">
+  <pre class="banner type-in" data-type>
+ ____  _____ _   _  _____ _    _ _____ __   __ _____ _____
+| __ )| ____| \ | || ____| |  | | ____|  \ | || ____|_   _|
+|  _ \|  _| |  \| ||  _| | |  | |  _| | \ | ||  _|   | |
+| |_) | |___| |\  || |___| |__| | |___| |\  || |___  | |
+|____/|_____|_| \_||_____|\____/|_____|_| \_||_____| |_|
+
+</pre>
+  <pre class="sub ansi-dim">[ 字符即像素 :: 集群运维监控台 ]  采样周期 5s  ·  节点 12  ·  告警 <span class="ansi-red">2</span>  ·  运行正常 <span class="ansi-green">10</span><span class="cursor"></span></pre>
+</div>
+
+<!-- 三栏主框架 -->
+<div class="frame">
+
+  <!-- 左栏：集群树 -->
+  <div class="side-l">
+    <div class="panel">
+      <pre class="panel-title">[ 集群拓扑 ]</pre>
+      <pre>
++--------------------+
+| PROD-CLUSTER       |
+|  |- web-01  [*] ok |
+|  |- web-02  [*] ok |
+|  |- api-01  [!] <span class="ansi-red">hot</span>|
+|  |- api-02  [*] ok |
+|  |- db-mst  [*] ok |
+|  |- db-slave[!] <span class="ansi-red">lag</span>|
+|  |- cache-1 [*] ok |
+|  |- queue-1 [*] ok |
++--------------------+
+| STAGING-CLUSTER    |
+|  |- stg-01  [*] ok |
+|  |- stg-02  [*] ok |
+|  |- stg-db  [*] ok |
++--------------------+</pre>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <pre class="panel-title">[ 快捷操作 ]</pre>
+      <div class="btn-row" style="flex-direction:column; align-items:flex-start">
+        <button class="btn">[ 部署新版本 ]</button>
+        <button class="btn">[ 回滚上一版 ]</button>
+        <button class="btn">[ 重启 api-01 ]</button>
+        <button class="btn primary">[ 运行巡检 ]</button>
+      </div>
+      <pre class="ansi-dim" style="margin-top:12px">
++----------------------+
+| 提示：巡检约耗时      |
+| 90s，期间面板自动     |
+| 刷新采样数据。        |
++----------------------+</pre>
+    </div>
+  </div>
+
+  <!-- 中栏：负载热力 + 主机表 -->
+  <div class="main-c">
+    <div class="panel heat">
+      <pre class="panel-title">[ 24h 负载热力图 ]  密字符=@ 压深  疏字符=. 铺浅  空格=闲</pre>
+      <pre>
+CPU  |<span class="ansi-dim">                    00        04        08        12        16        20      24</span>
+     |                    ..........:::::::---===%%%@@%%%===---:::::::..........
+MEM  |                    ........::::::---==%%%@@@@@@%%%==---:::::::.........
+DISK |                    ......:::::---==%%%@@@%%%%%@@%%%==---:::::...........
+NET  |                    ....::::---==%%@@@@@%%%%%%%%@@@%%==---::::...........
+     |<span class="ansi-dim">                    图例  . 闲  : 低  - 中  = 偏高  % 高  @ 峰值</span></pre>
+    </div>
+
+    <div class="panel tbl" style="margin-top:20px">
+      <pre class="panel-title">[ 主机状态表 ]  采样于 14:32:05</pre>
+      <pre>
+  节点        状态    CPU%   内存%   磁盘%   网络(KB/s)   运行时长
+  ----------------------------------------------------------------
+  web-01      ok       32     51      44        1,204      45d 06h
+  web-02      ok       28     49      43          987      45d 06h
+  <span class="ansi-red">api-01      hot      91     77      52        6,431      12d 22h</span>
+  api-02      ok       41     58      47        1,733      30d 14h
+  db-mst      ok       55     69      61          842      92d 03h
+  <span class="ansi-red">db-slave    lag      37     62      88          402      92d 03h</span>
+  cache-1     ok       19     33      21           96      77d 11h
+  queue-1     ok       24     41      29          356      30d 14h
+  ----------------------------------------------------------------
+  汇总        8 节点   均值    41      55      48          —          —</pre>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <pre class="panel-title">[ 部署进度 :: v3.1.0-rc4 ]</pre>
+      <pre>
+  编译打包   [####################] 100%  <span class="ansi-green">done</span>
+  制品推送   [####################] 100%  <span class="ansi-green">done</span>
+  灰度 10%   [##########----------]  50%  running
+  全量发布   [--------------------]   0%  pending
+  验证收尾   [--------------------]   0%  pending</pre>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn">[ 暂停 ]</button>
+        <button class="btn">[ 查看制品 ]</button>
+        <button class="btn primary">[ 继续发布 ]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右栏：告警 + 日志 -->
+  <div class="side-r">
+    <div class="panel">
+      <pre class="panel-title">[ 活跃告警 ]  <span class="ansi-red">2</span> 条</pre>
+      <pre>
++----------------------------+
+| <span class="ansi-red">CRIT</span> api-01 CPU 持续 &gt;90%  |
+| 已持续 26m · 阈值 85%      |
+| 动作: [ 扩容 ] [ 静默 ]    |
++----------------------------+
+| <span class="ansi-red">WARN</span> db-slave 复制延迟      |
+| 延迟 47s · 阈值 10s        |
+| 动作: [ 诊断 ] [ 静默 ]    |
++----------------------------+</pre>
+    </div>
+
+    <div class="panel log" style="margin-top:20px">
+      <pre class="panel-title">[ 实时日志 ]</pre>
+      <pre>
+<span class="t">14:31:58</span> web-01 health ok 200
+<span class="t">14:31:59</span> api-02 route /v1 221ms
+<span class="t">14:32:01</span> <span class="ansi-red">api-01 cpu=91.4% spike</span>
+<span class="t">14:32:02</span> cache-1 hit-rate 96.2%
+<span class="t">14:32:03</span> queue-1 drained 1.2k msg
+<span class="t">14:32:04</span> db-mst qps 3,410
+<span class="t">14:32:05</span> <span class="ansi-red">db-slave lag 47s</span>
+<span class="t">14:32:05</span> deploy rc4 gray 50%
+<span class="cursor"></span></pre>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <pre class="panel-title">[ 今日指标 ]</pre>
+      <pre>
+  请求数      1,204,580
+  错误率      0.21%
+  P95 延迟    187ms
+  可用性      99.97%
+  发布次数    3
+  巡检通过    <span class="ansi-green">yes</span></pre>
+    </div>
+  </div>
+</div>
+
+<!-- 页脚 -->
+<div class="footer">
+  <pre>+================================================================================================+</pre>
+  <pre>BYTEWERK :: TERM-OPS v3.1  |  单色终端美学  |  上次构建 2026-11-06  |  [ 帮助 ]  [ 退出登录 ]</pre>
+</div>
+
+<script>
+(function () {
+  // 逐字符打字出场：线性阶跃，仅顶部横幅与 figlet，点到即止
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.type-in');
+  if (reduced || !nodes.length) return;
+  nodes.forEach(function (el, i) {
+    var text = el.textContent;
+    el.textContent = '';
+    var delay = 120 + i * 400;
+    var step = 12;
+    for (var k = 0; k < text.length; k++) {
+      (function (ch, t) {
+        setTimeout(function () {
+          if (ch === '\n') { el.appendChild(document.createTextNode('\n')); }
+          else { el.appendChild(document.createTextNode(ch)); }
+        }, t);
+      })(text[k], delay + k * step);
+    }
+  });
+})();
+</script>
+</body>
+</html>

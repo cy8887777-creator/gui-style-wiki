@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYTEWERK 终端运维台 · 移动端 — 字符即像素</title>
+<style>
+  /* ============================================================
+     ASCII 艺术 · mobile 端（390 流式重排，移动习惯信息架构）
+     色彩：底 #050505 / 字符 #E8E8E8；ANSI 色仅状态与强调
+     材质：无阴影 无圆角 无渐变；框线全部由字符拼装
+     ============================================================ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: #050505; }
+  body {
+    background: #050505;
+    color: #E8E8E8;
+    font-family: Consolas, Menlo, "Courier New", Courier, monospace;
+    font-size: 13px;
+    line-height: 19px;      /* 行高 = 字符格高 */
+    -webkit-font-smoothing: none;
+    text-rendering: optimizeSpeed;
+    padding-bottom: 72px;   /* 给底部 Tab 留位 */
+  }
+  pre { font-family: inherit; font-size: inherit; line-height: inherit; }
+
+  .ansi-red   { color: #FF5F56; }
+  .ansi-green { color: #27C93F; }
+  .ansi-dim   { color: #9A9A9A; }
+
+  /* ---- 精简顶栏 ---- */
+  .topbar {
+    padding: 14px 16px 0 16px;
+  }
+  .topbar pre { white-space: pre; }
+
+  /* ---- 横向滑动分区导航（移动习惯替代桌面导航） ---- */
+  .tabstrip {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 8px 16px;
+  }
+  .tabstrip span { margin-right: 20px; cursor: pointer; }
+  .tabstrip span.active::before { content: ">"; color: #27C93F; }
+
+  /* ---- 单列流式面板 ---- */
+  .col { padding: 4px 16px 8px 16px; }
+  .panel pre { white-space: pre; overflow-x: auto; }
+  .panel-title { margin: 0 0 6px 0; white-space: pre; }
+  .panel { margin-bottom: 20px; }
+
+  /* ---- 按钮：方括号块 ---- */
+  .btn {
+    background: none; border: 0;
+    font: inherit; color: #E8E8E8;
+    cursor: pointer; white-space: pre; padding: 0;
+  }
+  .btn:hover { color: #27C93F; }
+  .btn.primary { color: #050505; background: #E8E8E8; }
+  .btn.primary:hover { background: #27C93F; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 0 2px 0; }
+
+  /* ---- 底部 Tab 栏（字符块形态，无 CSS 边框） ---- */
+  .bottom-tab {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: #050505;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 12px;
+  }
+  .bottom-tab pre { white-space: pre; }
+  .bottom-tab .tab {
+    display: inline-block; text-align: center;
+    width: 25%; cursor: pointer;
+  }
+  .bottom-tab .tab.on { color: #27C93F; }
+
+  .cursor::after { content: "\2588"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor::after { animation: none; } }
+</style>
+</head>
+<body>
+
+<!-- 精简顶栏：品牌 + 状态一行 -->
+<div class="topbar">
+  <pre>BYTEWERK :: TERM-OPS
++==================================+</pre>
+  <pre class="ansi-dim">节点 12 · 正常 <span class="ansi-green">10</span> · 告警 <span class="ansi-red">2</span><span class="cursor"></span></pre>
+</div>
+
+<!-- 分区导航 -->
+<div class="tabstrip">
+  <span class="active">总览</span><span>主机</span><span>任务</span><span>日志</span><span>设置</span>
+</div>
+
+<!-- 单列流式内容 -->
+<div class="col">
+
+  <!-- 状态速览（移动首屏优先级最高） -->
+  <div class="panel">
+    <pre class="panel-title">[ 今日速览 ]</pre>
+    <pre>
+  请求数   1,204,580
+  错误率   0.21%
+  P95      187ms
+  可用性   99.97%</pre>
+  </div>
+
+  <!-- 告警卡片：+----+ 框线盒 -->
+  <div class="panel">
+    <pre class="panel-title">[ 活跃告警 ]  <span class="ansi-red">2</span> 条</pre>
+    <pre>
++--------------------------+
+| <span class="ansi-red">CRIT</span> api-01 CPU&gt;90%      |
+| 持续 26m · 阈值 85%      |
++--------------------------+</pre>
+    <div class="btn-row">
+      <button class="btn primary">[ 扩容 ]</button>
+      <button class="btn">[ 静默 ]</button>
+    </div>
+    <pre style="margin-top:10px">
++--------------------------+
+| <span class="ansi-red">WARN</span> db-slave 复制延迟    |
+| 延迟 47s · 阈值 10s      |
++--------------------------+</pre>
+    <div class="btn-row">
+      <button class="btn">[ 诊断 ]</button>
+      <button class="btn">[ 静默 ]</button>
+    </div>
+  </div>
+
+  <!-- 负载热力（密字符压深/疏字符铺浅） -->
+  <div class="panel">
+    <pre class="panel-title">[ 24h 负载 ]  .闲 :低 -中 =偏高 %高 @峰</pre>
+    <pre>
+CPU  00    06    12    18    24
+     ::---==%%%@@%%%==---::
+MEM  ::--==%%@@@@%%==--::::
+DISK :--==%%%@@@%%%==--::..
+NET  .::-==%%@@@%%==--::...</pre>
+  </div>
+
+  <!-- 主机列表（多栏表降为紧凑行） -->
+  <div class="panel">
+    <pre class="panel-title">[ 主机 ]  采样 14:32</pre>
+    <pre>
+  web-01    ok   cpu 32%  <span class="ansi-dim">45d</span>
+  web-02    ok   cpu 28%  <span class="ansi-dim">45d</span>
+  <span class="ansi-red">api-01    hot  cpu 91%  12d</span>
+  api-02    ok   cpu 41%  <span class="ansi-dim">30d</span>
+  db-mst    ok   cpu 55%  <span class="ansi-dim">92d</span>
+  <span class="ansi-red">db-slave  lag  cpu 37%  92d</span>
+  cache-1   ok   cpu 19%  <span class="ansi-dim">77d</span>
+  queue-1   ok   cpu 24%  <span class="ansi-dim">30d</span></pre>
+    <div class="btn-row">
+      <button class="btn">[ 全部节点 ]</button>
+    </div>
+  </div>
+
+  <!-- 部署进度 -->
+  <div class="panel">
+    <pre class="panel-title">[ 部署 v3.1.0-rc4 ]</pre>
+    <pre>
+  编译    [####] 100% <span class="ansi-green">done</span>
+  推送    [####] 100% <span class="ansi-green">done</span>
+  灰度    [##--]  50% running
+  全量    [----]   0% pending</pre>
+    <div class="btn-row">
+      <button class="btn">[ 暂停 ]</button>
+      <button class="btn primary">[ 继续发布 ]</button>
+    </div>
+  </div>
+
+  <!-- 实时日志 -->
+  <div class="panel">
+    <pre class="panel-title">[ 实时日志 ]</pre>
+    <pre>
+<span class="ansi-dim">14:32:01</span> <span class="ansi-red">api-01 cpu=91.4%</span>
+<span class="ansi-dim">14:32:03</span> queue drained 1.2k
+<span class="ansi-dim">14:32:05</span> <span class="ansi-red">db-slave lag 47s</span>
+<span class="ansi-dim">14:32:05</span> deploy rc4 gray 50%
+<span class="cursor"></span></pre>
+  </div>
+
+  <!-- 快捷操作 -->
+  <div class="panel">
+    <pre class="panel-title">[ 快捷操作 ]</pre>
+    <div class="btn-row">
+      <button class="btn">[ 运行巡检 ]</button>
+      <button class="btn">[ 重启节点 ]</button>
+      <button class="btn">[ 回滚版本 ]</button>
+    </div>
+    <pre class="ansi-dim" style="margin-top:10px">
++--------------------------+
+| 巡检约耗时 90s，期间     |
+| 面板自动刷新采样。       |
++--------------------------+</pre>
+  </div>
+</div>
+
+<!-- 底部 Tab 栏（字符块，无 CSS 边框） -->
+<div class="bottom-tab">
+  <pre>
++==================================+
+   总览    主机    任务    日志
+   <span class="tab on">[01]</span>   <span class="tab">[02]</span>   <span class="tab">[03]</span>   <span class="tab">[04]</span></pre>
+</div>
+
+</body>
+</html>

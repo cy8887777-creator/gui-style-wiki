@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歪轴唱片 WONKY AXIS RECORDS — 独立厂牌</title>
+<style>
+  :root{
+    --orange:#FF4D00;
+    --ink:#141414;
+    --paper:#F2EFE9;
+    --purple:#6B21C9;
+    --acid:#C6F432;
+    --f-impact:Impact,'Arial Black','Microsoft YaHei',sans-serif;
+    --f-times:'Times New Roman','SimSun',serif;
+    --f-mono:'Courier New',monospace;
+    --f-hand:'Comic Sans MS','KaiTi','STKaiti',cursive;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{background:var(--paper);}
+  body{font-family:var(--f-times);color:var(--ink);overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--purple);color:var(--acid);}
+  .tape{position:absolute;width:72px;height:20px;background:rgba(255,214,90,.78);
+    box-shadow:0 1px 0 rgba(0,0,0,.18);pointer-events:none;}
+  .tape.t1{transform:rotate(-12deg);}
+  .tape.t2{transform:rotate(8deg);background:rgba(198,244,50,.6);}
+  .tape.t3{transform:rotate(-5deg);background:rgba(107,33,201,.35);}
+
+  /* ---------- 移动顶栏（精简顶栏 + 抽屉） ---------- */
+  .mhead{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    background:var(--paper);border-bottom:3px solid var(--ink);padding:14px 18px;}
+  .logo{position:relative;background:var(--orange);color:var(--paper);
+    font-family:var(--f-impact);font-size:19px;padding:8px 14px 10px;transform:rotate(-3deg);
+    box-shadow:4px 4px 0 var(--ink);}
+  .logo small{display:block;font-family:var(--f-mono);font-size:8px;letter-spacing:2px;}
+  .burger{width:46px;height:42px;border:3px solid var(--ink);background:var(--paper);
+    transform:rotate(2deg);cursor:pointer;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:5px;}
+  .burger i{display:block;width:24px;height:3px;background:var(--ink);}
+  .burger i:nth-child(2){width:16px;transform:rotate(-4deg);}
+  .burger i:nth-child(3){width:22px;}
+  .drawer{position:fixed;inset:0;z-index:60;display:none;}
+  .drawer.open{display:block;}
+  .drawer .mask{position:absolute;inset:0;background:rgba(20,20,20,.55);}
+  .drawer .panel{position:absolute;top:0;right:0;width:min(78%,320px);height:100%;
+    background:var(--paper);border-left:4px solid var(--ink);padding:80px 30px 40px;
+    transform:rotate(.6deg);}
+  .drawer .panel a{display:block;font-size:24px;padding:18px 6px;border-bottom:2px dashed var(--ink);}
+  .drawer .panel a:nth-child(1){font-family:var(--f-hand);transform:rotate(-2deg);}
+  .drawer .panel a:nth-child(2){font-family:var(--f-impact);transform:rotate(1.4deg);}
+  .drawer .panel a:nth-child(3){font-family:var(--f-times);font-style:italic;transform:rotate(-1deg);}
+  .drawer .panel a:nth-child(4){font-family:var(--f-mono);font-size:18px;transform:rotate(2deg);}
+  .drawer .close{position:absolute;top:18px;right:22px;width:44px;height:44px;
+    border:3px solid var(--ink);background:var(--orange);color:var(--paper);
+    font-family:var(--f-impact);font-size:20px;transform:rotate(6deg);cursor:pointer;}
+
+  /* ---------- 跑马灯 ---------- */
+  .ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;}
+  .ticker span{display:inline-block;font-family:var(--f-mono);font-size:11px;
+    padding:7px 0;animation:tick 22s linear infinite;}
+  @keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- HERO（移动形态：大字竖排堆叠） ---------- */
+  .hero{position:relative;padding:44px 20px 120px;}
+  .hero-kicker{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:3px;
+    background:var(--purple);color:var(--paper);padding:5px 12px;transform:rotate(-1.5deg);}
+  h1{font-family:var(--f-impact);font-size:88px;line-height:.95;margin-top:20px;letter-spacing:-3px;}
+  h1 .l1{display:block;transform:rotate(-3deg);
+    text-shadow:4px 3px 0 var(--orange),-5px -2px 0 rgba(107,33,201,.85);}
+  h1 .l2{display:block;transform:rotate(2deg) translateX(26px);margin-top:-8px;
+    font-family:var(--f-times);font-style:italic;font-weight:400;font-size:58px;
+    letter-spacing:0;color:var(--orange);}
+  .hero-cn{display:inline-block;margin-top:26px;font-family:var(--f-hand);font-size:26px;
+    color:var(--paper);background:var(--ink);padding:8px 18px;transform:rotate(-4deg);
+    box-shadow:-6px 6px 0 var(--purple);}
+  .hero-copy{margin-top:30px;font-size:14px;line-height:1.85;transform:rotate(.6deg);max-width:300px;}
+  .hero-img{position:relative;margin-top:44px;margin-left:34px;width:min(64%,240px);height:250px;
+    background:#DAD5CB;border:3px solid var(--ink);transform:rotate(3deg);box-shadow:9px 9px 0 var(--ink);}
+  .hero-img .broken{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:10px;}
+  .hero-img .broken svg{transform:rotate(-6deg);}
+  .hero-img .broken p{font-family:var(--f-mono);font-size:11px;color:#5a564e;text-align:center;line-height:1.8;}
+  .hero-img .broken p em{font-style:normal;background:var(--paper);padding:0 4px;}
+  .hero-img .tape.t1{top:-11px;left:-24px;}
+  .hero-img .tape.t2{bottom:-9px;right:-18px;}
+  .hero-cta{display:flex;gap:18px;margin-top:38px;align-items:center;}
+  .btn{display:inline-block;font-family:var(--f-impact);font-size:17px;letter-spacing:1px;
+    padding:12px 20px;border:3px solid var(--ink);cursor:pointer;
+    transition:transform .12s steps(2),box-shadow .3s;}
+  .btn-a{background:var(--orange);color:var(--paper);transform:rotate(-2deg);box-shadow:5px 5px 0 var(--ink);}
+  .btn-b{background:var(--paper);transform:rotate(1.5deg);box-shadow:-4px 4px 0 var(--purple);
+    font-family:var(--f-mono);font-size:14px;}
+  .btn:hover,.btn:active{transform:rotate(0) translate(-1px,-2px);box-shadow:8px 8px 0 var(--ink);}
+  .wobble-circle{position:absolute;width:110px;height:110px;border:5px solid var(--ink);
+    border-radius:50%;border-bottom-color:transparent;border-left-color:var(--purple);
+    right:-24px;top:180px;transform:rotate(24deg);pointer-events:none;}
+
+  /* ---------- 分区标题 ---------- */
+  .sec-head{padding:0 20px;margin-bottom:30px;}
+  .sec-head h2{font-family:var(--f-impact);font-size:38px;transform:rotate(-1.5deg);}
+  .sec-head .en{display:inline-block;font-family:var(--f-times);font-style:italic;font-size:17px;
+    color:var(--purple);transform:rotate(2deg) translateX(8px);margin-top:4px;}
+  .sec-head .no{float:right;font-family:var(--f-mono);font-size:10px;transform:rotate(-3deg);
+    color:var(--paper);background:var(--ink);padding:4px 8px;margin-top:10px;}
+
+  /* ---------- 发行（单列卡片流） ---------- */
+  .releases{padding:64px 0 80px;}
+  .rel-list{padding:0 20px;display:flex;flex-direction:column;gap:36px;}
+  .rel{position:relative;border:3px solid var(--ink);background:#fff;padding:14px 14px 18px;}
+  .rel:nth-child(1){transform:rotate(-1.8deg);box-shadow:7px 7px 0 var(--orange);}
+  .rel:nth-child(2){transform:rotate(1.4deg);box-shadow:-7px 8px 0 var(--purple);}
+  .rel:nth-child(3){transform:rotate(-1deg);box-shadow:6px -6px 0 var(--ink);}
+  .rel:nth-child(4){transform:rotate(1.8deg);box-shadow:-5px 7px 0 var(--acid);border-color:var(--purple);}
+  .rel-row{display:flex;gap:14px;}
+  .cover{width:118px;height:118px;flex:none;border:2px solid var(--ink);position:relative;overflow:hidden;}
+  .cov-1{background:repeating-linear-gradient(24deg,var(--orange) 0 14px,var(--ink) 14px 17px,#fff 17px 34px);}
+  .cov-2{background:radial-gradient(circle at 30% 30%,var(--purple) 0 26%,transparent 27%),radial-gradient(circle at 72% 66%,var(--acid) 0 20%,transparent 21%),#141414;}
+  .cov-3{background:repeating-radial-gradient(circle at 60% 40%,#fff 0 8px,var(--orange) 8px 11px);}
+  .cov-4{background:linear-gradient(115deg,var(--ink) 0 46%,var(--purple) 46% 52%,#fff 52%);}
+  .cover .cat{position:absolute;font-family:var(--f-mono);font-size:9px;background:var(--paper);
+    border:1px solid var(--ink);padding:1px 4px;transform:rotate(-4deg);left:5px;top:5px;}
+  .rel h3{font-family:var(--f-impact);font-size:20px;margin:0 0 2px;transform:rotate(-1deg);}
+  .rel:nth-child(2) h3{font-family:var(--f-hand);transform:rotate(1.4deg);}
+  .rel:nth-child(3) h3{font-family:var(--f-times);font-style:italic;font-weight:700;transform:rotate(-1.6deg);}
+  .rel:nth-child(4) h3{transform:rotate(1deg);}
+  .rel .meta{font-family:var(--f-mono);font-size:11px;color:#57534a;line-height:1.8;}
+  .rel .tofu{font-family:var(--f-mono);font-size:11px;letter-spacing:2px;color:var(--purple);margin-top:6px;}
+  .rel .glitch-line{font-family:var(--f-mono);font-size:10px;color:#9b968c;margin-top:6px;display:inline-block;}
+  .rel .price{position:absolute;right:-12px;top:-14px;background:var(--ink);color:var(--acid);
+    font-family:var(--f-impact);font-size:14px;padding:5px 10px;transform:rotate(8deg);border:2px solid var(--paper);}
+  .rel .tape{width:60px;height:16px;top:-9px;left:16px;}
+  .rel:nth-child(even) .tape{left:auto;right:22px;}
+
+  /* ---------- 巡演（移动列表） ---------- */
+  .tour{background:var(--ink);color:var(--paper);padding:64px 0 76px;position:relative;}
+  .tour .sec-head h2{color:var(--paper);}
+  .tour .sec-head .en{color:var(--acid);}
+  .tour .stamp2{display:inline-block;margin-left:20px;font-family:var(--f-mono);font-size:10px;
+    color:var(--orange);border:2px dashed var(--orange);padding:6px 10px;transform:rotate(4deg);}
+  .tour-rows{padding:26px 20px 0;}
+  .trow{display:flex;align-items:center;gap:14px;border:2px solid #3a3a3a;
+    padding:14px;margin-bottom:16px;}
+  .trow:nth-child(odd){transform:rotate(-.8deg);}
+  .trow:nth-child(even){transform:rotate(.9deg) translateX(6px);}
+  .trow:active{background:#1f1f1f;}
+  .trow .date{font-family:var(--f-impact);font-size:22px;color:var(--orange);flex:none;min-width:64px;}
+  .trow:nth-child(3) .date{font-family:var(--f-times);font-style:italic;color:var(--acid);transform:rotate(-3deg);}
+  .trow .info{flex:1;min-width:0;}
+  .trow .city{font-family:var(--f-hand);font-size:19px;display:block;}
+  .trow .venue{font-family:var(--f-mono);font-size:10px;color:#bdb8ae;display:block;margin-top:3px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .trow .go{flex:none;font-family:var(--f-impact);font-size:12px;border:2px solid var(--acid);
+    color:var(--acid);padding:8px 12px;transform:rotate(-3deg);background:none;cursor:pointer;}
+  .trow .go:active{background:var(--acid);color:var(--ink);transform:rotate(0);}
+  .trow .go.sold{border-color:#5a564e;color:#5a564e;transform:rotate(5deg);}
+
+  /* ---------- 艺人（移动堆叠名单） ---------- */
+  .roster{padding:64px 0 80px;position:relative;}
+  .roster-stage{padding:0 20px;position:relative;}
+  .artist{display:inline-block;font-size:34px;line-height:1.15;margin:0 0 22px;cursor:pointer;
+    transition:transform .12s steps(3);}
+  .artist:active{transform:rotate(0deg) scale(1.04)!important;}
+  .artist small{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:2px;
+    margin-top:5px;color:#57534a;}
+  .artist.a1{font-family:var(--f-impact);transform:rotate(-3deg);text-shadow:3px 3px 0 var(--orange);}
+  .artist.a2{font-family:var(--f-times);font-style:italic;transform:rotate(2deg);color:var(--purple);margin-left:40px;}
+  .artist.a3{font-family:var(--f-hand);transform:rotate(-1.4deg);background:var(--acid);padding:5px 14px;}
+  .artist.a4{font-family:var(--f-impact);transform:rotate(1.8deg);color:var(--paper);
+    background:var(--orange);padding:8px 20px;letter-spacing:1px;margin-left:26px;}
+  .artist.a5{font-family:var(--f-times);font-weight:700;transform:rotate(-2.4deg);
+    border-bottom:5px solid var(--purple);}
+  .artist.a6{font-family:var(--f-mono);font-size:24px;transform:rotate(3deg);color:#57534a;margin-left:50px;}
+  .roster .wobble-circle{width:80px;height:80px;right:6px;top:auto;bottom:-30px;transform:rotate(70deg);}
+
+  /* ---------- 订阅 ---------- */
+  .news{padding:56px 20px 80px;border-top:3px solid var(--ink);
+    background:repeating-linear-gradient(-45deg,var(--paper) 0 22px,#EBE7DE 22px 24px);}
+  .news-box{position:relative;background:#fff;border:3px solid var(--ink);
+    padding:28px 22px 32px;transform:rotate(-1.2deg);box-shadow:8px 9px 0 var(--ink);}
+  .news-box .tape.t3{top:-11px;left:36%;}
+  .news-box h2{font-family:var(--f-impact);font-size:28px;transform:rotate(1deg);}
+  .news-box h2 span{color:var(--orange);}
+  .news-box p{font-family:var(--f-mono);font-size:12px;color:#57534a;margin:10px 0 18px;line-height:1.9;}
+  .news-form{display:flex;flex-direction:column;gap:14px;}
+  .news-form input{border:3px solid var(--ink);padding:12px 14px;font-family:var(--f-mono);
+    font-size:14px;background:var(--paper);transform:rotate(.5deg);width:100%;}
+  .news-form input:focus{outline:none;background:#fff;box-shadow:4px 4px 0 var(--purple);}
+  .news-form button{font-family:var(--f-impact);font-size:16px;letter-spacing:2px;background:var(--purple);
+    color:var(--paper);border:3px solid var(--ink);padding:13px 20px;transform:rotate(-1.4deg);
+    cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform .12s steps(2);}
+  .news-form button:active{transform:rotate(0) translate(-1px,-1px);}
+  .news-msg{margin-top:14px;font-family:var(--f-hand);font-size:15px;color:var(--purple);
+    min-height:20px;transform:rotate(-.8deg);}
+
+  /* ---------- 页脚 ---------- */
+  footer{background:var(--ink);color:#8f8a80;padding:40px 20px 56px;position:relative;}
+  .foot-logo{display:inline-block;font-family:var(--f-impact);font-size:24px;color:var(--paper);
+    transform:rotate(-3deg);border:3px solid var(--orange);padding:8px 14px;letter-spacing:1px;margin-bottom:26px;}
+  .foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 10px;}
+  .foot-col{font-family:var(--f-mono);font-size:12px;line-height:2.2;}
+  .foot-col b{color:var(--paper);display:block;transform:rotate(-1deg);font-family:var(--f-hand);font-size:14px;}
+  .foot-col a{display:inline-block;}
+  .foot-col a:nth-child(odd):active{color:var(--orange);}
+  .foot-col a:nth-child(even):active{color:var(--acid);}
+  .foot-garble{margin-top:30px;font-family:var(--f-mono);font-size:10px;color:#4a463f;
+    transform:rotate(.5deg);letter-spacing:1px;line-height:2;}
+  .foot-tofu{position:absolute;right:18px;bottom:36px;font-size:24px;color:#33302b;transform:rotate(-6deg);letter-spacing:4px;}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+
+<div class="mhead">
+  <div class="logo">歪轴唱片<small>WONKY AXIS</small>
+    <div class="tape t1" style="top:-11px;left:-18px;"></div>
+  </div>
+  <button class="burger" id="burger" aria-label="打开菜单">
+    <i></i><i></i><i></i>
+  </button>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="mask" id="mask"></div>
+  <div class="panel">
+    <button class="close" id="dclose">×</button>
+    <a href="#releases">最新发行</a>
+    <a href="#tour">巡演</a>
+    <a href="#roster">艺人阵容</a>
+    <a href="#news">订阅通讯</a>
+  </div>
+</div>
+
+<div class="ticker"><span>新碟《错频 CAPACITIVE ERROR》现已发行 ▸▸ 西安站已售罄 ▸▸ 订阅抢先听 B 面 ▸▸ demo 投至 tape@wonkyaxis.example ▸▸ 新碟《错频 CAPACITIVE ERROR》现已发行 ▸▸ 西安站已售罄 ▸▸ 订阅抢先听 B 面 ▸▸ demo 投至 tape@wonkyaxis.example ▸▸</span></div>
+
+<section class="hero">
+  <span class="hero-kicker">C60/C90 TAPE ONLY</span>
+  <h1>
+    <span class="l1">WONKY</span>
+    <span class="l2">Axis Rec.</span>
+  </h1>
+  <div class="hero-cn">歪的东西，才记得住。</div>
+  <div class="wobble-circle"></div>
+  <p class="hero-copy">只发磁带的独立厂牌：<b>27 盘</b>专辑、<b>11 组</b>艺人。排版故意歪，歌是真心的——每盘附手写歌词纸与一张错版贴纸。</p>
+  <div class="hero-img">
+    <div class="broken">
+      <svg width="60" height="50" viewBox="0 0 72 60" fill="none">
+        <rect x="1.5" y="1.5" width="69" height="57" stroke="#5a564e" stroke-width="3" stroke-dasharray="10 5"/>
+        <circle cx="24" cy="22" r="8" stroke="#5a564e" stroke-width="3" fill="none"/>
+        <path d="M10 50 L32 28 L44 40 L54 32 L66 50" stroke="#5a564e" stroke-width="3" fill="none"/>
+        <path d="M50 12 L66 28 M66 12 L50 28" stroke="#FF4D00" stroke-width="4"/>
+      </svg>
+      <p><em>IMG_0417.jpg</em><br>加载失败 ERR_0x2E</p>
+    </div>
+    <div class="tape t1"></div>
+    <div class="tape t2"></div>
+  </div>
+  <div class="hero-cta">
+    <a class="btn btn-a" href="#releases">听新碟</a>
+    <a class="btn btn-b" href="#roster">看艺人 →</a>
+  </div>
+</section>
+
+<section class="releases" id="releases">
+  <div class="sec-head">
+    <span class="no">WA-027→030</span>
+    <h2>最新发行</h2>
+    <span class="en">Fresh Tapes · 2026 上半年</span>
+  </div>
+  <div class="rel-list">
+    <article class="rel">
+      <div class="price">¥68</div>
+      <div class="rel-row">
+        <div class="cover cov-1"><span class="cat">WA-027</span></div>
+        <div>
+          <h3>错频</h3>
+          <p class="meta">Capacitive Error<br>合成器流行 · 38 分钟<br>B 面藏隐藏曲目</p>
+          <p class="tofu">□□□□□ □□ □□□</p>
+        </div>
+      </div>
+      <div class="tape t1"></div>
+    </article>
+    <article class="rel">
+      <div class="price">¥60</div>
+      <div class="rel-row">
+        <div class="cover cov-2"><span class="cat">WA-028</span></div>
+        <div>
+          <h3>地下室日记</h3>
+          <p class="meta">Basement Diary<br>后朋 · 42 分钟<br>现场一轨，带咳嗽声</p>
+          <span class="glitch-line">trk04 ▸ [data corrupt] ▸ ok</span>
+        </div>
+      </div>
+      <div class="tape t1"></div>
+    </article>
+    <article class="rel">
+      <div class="price">¥55</div>
+      <div class="rel-row">
+        <div class="cover cov-3"><span class="cat">WA-029</span></div>
+        <div>
+          <h3>潮湿信号</h3>
+          <p class="meta">Damp Signal<br>氛围电子 · 51 分钟<br>雨夜天台即兴录音</p>
+          <p class="tofu">□□□□ □□□□□□□</p>
+        </div>
+      </div>
+      <div class="tape t1"></div>
+    </article>
+    <article class="rel">
+      <div class="price">¥72</div>
+      <div class="rel-row">
+        <div class="cover cov-4"><span class="cat">WA-030</span></div>
+        <div>
+          <h3>歪轴合辑 Vol.4</h3>
+          <p class="meta">Various Artists<br>11 组艺人 · 74 分钟<br>附一张错版贴纸</p>
+          <span class="glitch-line">xk#92~fel ▸ERR▸ 404 tape</span>
+        </div>
+      </div>
+      <div class="tape t1"></div>
+    </article>
+  </div>
+</section>
+
+<section class="tour" id="tour">
+  <div class="sec-head">
+    <span class="no">更新 03.28</span>
+    <h2>春季巡演</h2>
+    <span class="en">Wonky Tour 2026 · 五城</span>
+  </div>
+  <div class="stamp2">20:00 开演 · 现场只收现金</div>
+  <div class="tour-rows">
+    <div class="trow"><span class="date">04.12</span><span class="info"><span class="city">上海</span><span class="venue">育音堂公园 · KYPark</span></span><button class="go">抢票</button></div>
+    <div class="trow"><span class="date">04.19</span><span class="info"><span class="city">杭州</span><span class="venue">酒球会 · MAO</span></span><button class="go">抢票</button></div>
+    <div class="trow"><span class="date">04.26</span><span class="info"><span class="city">武汉</span><span class="venue">VOX 武昌店</span></span><button class="go">抢票</button></div>
+    <div class="trow"><span class="date">05.03</span><span class="info"><span class="city">西安</span><span class="venue">光圈 CLAP Club</span></span><button class="go sold">售罄</button></div>
+    <div class="trow"><span class="date">05.10</span><span class="info"><span class="city">北京</span><span class="venue">SCHOOL 府学胡同</span></span><button class="go">抢票</button></div>
+  </div>
+</section>
+
+<section class="roster" id="roster">
+  <div class="sec-head">
+    <h2>艺人阵容</h2>
+    <span class="en">11 groups · 点名字试听</span>
+  </div>
+  <div class="roster-stage">
+    <div class="artist a1">错频乐队<small>SYNTH-POP / 上海</small></div><br>
+    <div class="artist a2">潮湿信号<small>AMBIENT / 杭州</small></div><br>
+    <div class="artist a3">地下室日记<small>POST-PUNK / 武汉</small></div><br>
+    <div class="artist a4">白噪合唱团<small>NOISE-ROCK / 北京</small></div><br>
+    <div class="artist a5">慢速降落<small>SLOWCORE / 成都</small></div><br>
+    <div class="artist a6">fx_09<small>GLITCH / 网络</small></div>
+    <div class="wobble-circle"></div>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="news-box">
+    <div class="tape t3"></div>
+    <h2>订阅<span>歪轴通讯</span></h2>
+    <p>每月一封：新碟预告、巡演优先购、一段手打的乱码诗。绝不发广告。</p>
+    <form class="news-form" id="subForm">
+      <input type="email" id="subMail" placeholder="your@mail.example" required>
+      <button type="submit">订 了</button>
+    </form>
+    <p class="news-msg" id="subMsg"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">歪轴唱片</div>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <b>厂牌</b>
+      <a href="#releases">全部磁带</a><br>
+      <a href="#roster">艺人阵容</a><br>
+      <a href="#tour">巡演日历</a>
+    </div>
+    <div class="foot-col">
+      <b>联系</b>
+      <a href="#">tape@wonkyaxis.example</a><br>
+      <a href="#">demo 投稿须知</a><br>
+      <a href="#">演出报价</a>
+    </div>
+    <div class="foot-col">
+      <b>冷知识</b>
+      <a href="#">错版贴纸图鉴</a><br>
+      <a href="#">磁带保养指南</a><br>
+      <a href="#">为什么不做 CD</a>
+    </div>
+    <div class="foot-col">
+      <b>社交</b>
+      <a href="#">电台直播表</a><br>
+      <a href="#">实体店地址</a><br>
+      <a href="#">唱片交换日</a>
+    </div>
+  </div>
+  <p class="foot-garble">© 2019–2026 WONKY AXIS ▸ xk#92~fel ▸ 错版即正版的亲戚 ▸ □□□□</p>
+  <div class="foot-tofu">□□□</div>
+</footer>
+
+<script>
+  // 抽屉菜单
+  var drawer=document.getElementById('drawer');
+  document.getElementById('burger').addEventListener('click',function(){drawer.classList.add('open');});
+  document.getElementById('mask').addEventListener('click',close);
+  document.getElementById('dclose').addEventListener('click',close);
+  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  function close(){drawer.classList.remove('open');}
+  // 艺人试听（演示）
+  document.querySelectorAll('.artist').forEach(function(el){
+    el.addEventListener('click',function(){alert('试听：'+el.childNodes[0].textContent+'（演示环境无音源）');});
+  });
+  // 订阅
+  document.getElementById('subForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var m=document.getElementById('subMail').value.trim();
+    document.getElementById('subMsg').textContent = m ? '好，'+m+' 已歪着记下了 ▸ 下月见。' : '写个邮箱再走。';
+    if(m) document.getElementById('subMail').value='';
+  });
+  // 抢票
+  document.querySelectorAll('.go').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.classList.contains('sold'))return;
+      b.textContent='已锁！';b.style.background='var(--acid)';b.style.color='#141414';
+    });
+  });
+</script>
+</body>
+</html>

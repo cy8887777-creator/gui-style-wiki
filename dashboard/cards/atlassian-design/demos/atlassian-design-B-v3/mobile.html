@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纳流协作 · 交付管线</title>
+<style>
+  :root{
+    --n0:#FFFFFF; --n20:#F4F5F7; --n30:#EBECF0; --n40:#DFE1E6; --n50:#C1C7D0;
+    --n200:#6B778C; --n800:#172B4D; --n900:#091E42;
+    --b400:#0052CC; --b200:#2684FF; --b500:#0747A6; --b50:#DEEBFF;
+    --g400:#00875A; --y500:#FF991F; --r400:#DE350B;
+    --shadow-card:0 1px 1px rgba(9,30,66,0.12), 0 0 1px rgba(9,30,66,0.12);
+    --shadow-overlay:0 8px 12px rgba(9,30,66,0.15), 0 0 1px rgba(9,30,66,0.31);
+    --ease:cubic-bezier(0.4,1,0.6,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:ui-sans-serif,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--n20); color:var(--n800); font-size:14px; line-height:20px;
+    display:flex; flex-direction:column;
+  }
+  a{color:var(--b400);text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    height:52px;background:var(--b400);display:flex;align-items:center;gap:8px;
+    padding:0 12px;color:#FFFFFF;flex:none;position:sticky;top:0;z-index:40;
+  }
+  .topbar .avatar{width:28px;height:28px;border-radius:50%;background:#0747A6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;}
+  .proj-pick{display:flex;align-items:center;gap:6px;margin-left:4px;}
+  .proj-name{font-weight:600;font-size:16px;line-height:24px;}
+  .topbar .icon-btn{
+    width:32px;height:32px;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;margin-left:auto;
+    transition:background 100ms var(--ease);
+  }
+  .topbar .icon-btn:hover{background:rgba(255,255,255,0.15);}
+  /* ---------- 迭代摘要 ---------- */
+  .sprint-card{
+    background:var(--n0);border-bottom:1px solid var(--n40);padding:12px 16px;flex:none;
+  }
+  .sprint-title{display:flex;align-items:baseline;gap:8px;}
+  .sprint-title h1{font-size:16px;line-height:24px;font-weight:600;}
+  .sprint-title span{font-size:12px;color:var(--n200);}
+  .sprint-stats{display:flex;align-items:center;gap:16px;margin-top:8px;}
+  .stat b{font-size:16px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums;display:block;}
+  .stat span{font-size:12px;color:var(--n200);}
+  .progress{flex:1;height:6px;background:var(--n30);border-radius:3px;overflow:hidden;}
+  .progress > i{display:block;height:100%;width:62%;background:var(--g400);border-radius:3px;}
+  .pct{font-size:12px;color:var(--n200);font-variant-numeric:tabular-nums;}
+  /* ---------- 视图切换 ---------- */
+  .seg{
+    margin:12px 16px 0;background:var(--n30);border-radius:3px;padding:2px;display:flex;flex:none;
+  }
+  .seg button{
+    flex:1;height:28px;border-radius:2px;font-size:14px;font-weight:500;color:var(--n200);
+    transition:background 100ms var(--ease),color 100ms var(--ease);
+  }
+  .seg button.active{background:var(--n0);color:var(--n800);box-shadow:var(--shadow-card);}
+  /* ---------- 看板视图 ---------- */
+  .view{flex:1;overflow:hidden;display:flex;flex-direction:column;}
+  .board{
+    flex:1;display:flex;gap:12px;overflow-x:auto;padding:12px 16px 16px;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  }
+  .col{
+    flex:0 0 260px;background:var(--n30);border-radius:4px;padding:8px;scroll-snap-align:start;
+    display:flex;flex-direction:column;
+  }
+  .col-head{display:flex;align-items:center;gap:6px;padding:2px 4px 8px;}
+  .col-title{font-size:12px;font-weight:600;color:var(--n200);letter-spacing:0.3px;}
+  .col-count{font-size:12px;color:var(--n200);background:var(--n40);border-radius:10px;padding:0 7px;line-height:18px;}
+  .card-stack{display:flex;flex-direction:column;gap:8px;}
+  .kcard{
+    background:var(--n0);border-radius:2px;box-shadow:var(--shadow-card);padding:10px 12px;
+    transition:box-shadow 150ms var(--ease),transform 150ms var(--ease);
+  }
+  .kcard:active{box-shadow:var(--shadow-overlay);transform:translateY(1px);}
+  .kcard-title{font-weight:500;margin-bottom:6px;}
+  .kcard-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .tag{display:inline-block;font-size:11px;line-height:16px;font-weight:600;padding:0 6px;border-radius:2px;}
+  .tag-purple{background:#EAE6FF;color:#403294;}
+  .tag-green{background:#E3FCEF;color:#006644;}
+  .tag-blue{background:#DEEBFF;color:#0747A6;}
+  .tag-orange{background:#FFF0B3;color:#7F5F01;}
+  .tag-red{background:#FFEBE6;color:#BF2600;}
+  .kcard-foot{display:flex;align-items:center;margin-top:8px;}
+  .kcard-key{font-size:12px;color:var(--n200);}
+  .avatar{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#FFFFFF;flex:none;}
+  .av1{background:#6554C0;} .av2{background:#00875A;} .av3{background:#BF2600;} .av4{background:#0747A6;} .av5{background:#827217;}
+  .kcard-foot .avatar{margin-left:-4px;border:1.5px solid var(--n0);}
+  .kcard-foot .avatar:first-child{margin-left:0;}
+  .due{margin-left:auto;font-size:12px;color:var(--n200);}
+  .due.late{color:var(--r400);font-weight:600;}
+  /* ---------- 列表视图 ---------- */
+  .list{display:none;flex:1;overflow-y:auto;padding:12px 16px 88px;}
+  .list.show{display:block;}
+  .list-group{font-size:12px;font-weight:600;color:var(--n200);letter-spacing:0.3px;padding:12px 0 6px;}
+  .lrow{
+    background:var(--n0);border-radius:2px;box-shadow:var(--shadow-card);padding:10px 12px;margin-bottom:8px;
+    display:flex;align-items:center;gap:10px;transition:background 100ms var(--ease);
+  }
+  .lrow:active{background:var(--n20);}
+  .lrow-main{flex:1;min-width:0;}
+  .lrow-title{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .lrow-sub{font-size:12px;color:var(--n200);margin-top:2px;display:flex;align-items:center;gap:6px;}
+  .status{
+    display:inline-block;font-size:11px;line-height:18px;font-weight:600;padding:0 6px;border-radius:2px;white-space:nowrap;flex:none;
+  }
+  .st-done{background:#E3FCEF;color:#006644;}
+  .st-progress{background:#DEEBFF;color:#0747A6;}
+  .st-review{background:#FFF0B3;color:#7F5F01;}
+  .st-todo{background:#EBECF0;color:#42526E;}
+  /* ---------- 底部 Tab ---------- */
+  .tabbar{
+    flex:none;background:var(--n0);border-top:1px solid var(--n40);display:flex;
+    padding:6px 8px 10px;position:sticky;bottom:0;z-index:40;
+  }
+  .tab-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--n200);
+    padding:4px 0;border-radius:3px;transition:color 100ms var(--ease);
+  }
+  .tab-item.active{color:var(--b400);font-weight:500;}
+  .fab{
+    position:fixed;right:16px;bottom:76px;width:48px;height:48px;border-radius:50%;
+    background:var(--b400);color:#FFFFFF;box-shadow:var(--shadow-overlay);
+    display:flex;align-items:center;justify-content:center;z-index:50;
+    transition:background 100ms var(--ease),transform 150ms var(--ease);
+  }
+  .fab:active{background:var(--b500);transform:scale(0.96);}
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:16px;right:16px;bottom:132px;background:var(--n0);border:1px solid var(--n40);border-radius:4px;
+    box-shadow:var(--shadow-overlay);padding:12px 16px;display:flex;align-items:center;gap:10px;
+    transform:translateY(12px);opacity:0;transition:transform 250ms var(--ease),opacity 250ms var(--ease);z-index:60;
+  }
+  .toast.show{transform:translateY(0);opacity:1;}
+  .toast-ico{color:var(--g400);flex:none;}
+  .toast b{font-weight:600;font-size:13px;}
+  .toast span{color:var(--n200);font-size:12px;display:block;}
+</style>
+</head>
+<body>
+
+<!-- 顶栏：精简项目切换 + 通知 -->
+<header class="topbar">
+  <span class="avatar" title="林晓">林</span>
+  <div class="proj-pick">
+    <span class="proj-name">交付管线</span>
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"><path d="M2 3.5 L5 6.5 L8 3.5"/></svg>
+  </div>
+  <button class="icon-btn" title="通知">
+    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 2 a4 4 0 0 1 4 4 v3 l1.5 2.5 H2.5 L4 9 V6 a4 4 0 0 1 4-4 Z"/><path d="M6.5 13.5 a1.5 1.5 0 0 0 3 0"/>
+    </svg>
+  </button>
+  <button class="icon-btn" title="搜索">
+    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 L14 14"/>
+    </svg>
+  </button>
+</header>
+
+<!-- 迭代摘要卡 -->
+<section class="sprint-card">
+  <div class="sprint-title"><h1>Sprint 42</h1><span>11 月 2 日 – 13 日 · 剩 3 天</span></div>
+  <div class="sprint-stats">
+    <div class="stat"><b>15 / 24</b><span>已完成</span></div>
+    <div class="progress"><i></i></div>
+    <span class="pct">62%</span>
+  </div>
+</section>
+
+<!-- 视图切换 -->
+<div class="seg" role="tablist">
+  <button class="active" id="segBoard">看板</button>
+  <button id="segList">列表</button>
+</div>
+
+<!-- 看板视图：横向滑动列 -->
+<div class="view" id="boardView">
+  <div class="board">
+    <section class="col">
+      <div class="col-head"><span class="col-title">待办</span><span class="col-count">6</span></div>
+      <div class="card-stack">
+        <article class="kcard">
+          <div class="kcard-title">对账单导出支持自定义列模板</div>
+          <div class="kcard-meta"><span class="tag tag-blue">后端</span><span class="tag tag-orange">Sprint 42</span></div>
+          <div class="kcard-foot"><span class="kcard-key">NL-1284</span><span class="avatar av3" title="苏帆">苏</span><span class="due">11-12</span></div>
+        </article>
+        <article class="kcard">
+          <div class="kcard-title">Webhook 重试策略加退避上限</div>
+          <div class="kcard-meta"><span class="tag tag-blue">集成</span><span class="tag tag-red">缺陷</span></div>
+          <div class="kcard-foot"><span class="kcard-key">NL-1297</span><span class="avatar av2" title="陈弈">陈</span><span class="due late">逾期 1 天</span></div>
+        </article>
+        <article class="kcard">
+          <div class="kcard-title">项目归档后仍可检索历史附件</div>
+          <div class="kcard-meta"><span class="tag tag-purple">存储</span></div>
+          <div class="kcard-foot"><span class="kcard-key">NL-1291</span><span class="avatar av4" title="赵一鸣">赵</span><span class="due">11-13</span></div>
+        </article>
+      </div>
+    </section>
+    <section class="col">
+      <div class="col-head"><span class="col-title">进行中</span><span class="col-count">5</span></div>
+      <div class="card-stack">
+        <article class="kcard">
+          <div class="kcard-title">结算引擎灰度切换与回滚预案</div>
+          <div class="kcard-meta"><span class="tag tag-blue">后端</span><span class="tag tag-green">已评审</span></div>
+          <div class="kcard-foot"><span class="kcard-key">NL-1270</span><span class="avatar av2" title="陈弈">陈</span><span class="avatar av5" title="文青">文</span><span class="due">11-11</span></div>
+        </article>
+        <article class="kcard">
+          <div class="kcard-title">审批节点批量委托</div>
+          <div class="kcard-meta"><span class="tag tag-purple">前端</span></div>
+          <div class="kcard-foot"><span class="kcard-key">NL-1276</span><span class="avatar av1" title="林晓">林</span><span class="due">11-12</span></div>
+        </article>
+        <article class="kcard">
+          <div class="kcard-title">看板列配置按项目记忆</div>
+          <div class="kcard-meta"><span class="tag tag-purple">前端</span></div>
+          <div class="kcard-foot"><span class="kcard-key">NL-1282</span><span class="avatar av5" title="文青">文</span><span class="due">11-13</span></div>
+        </article>
+      </div>
+    </section>
+    <section class="col">
+      <div class="col-head"><span class="col-title">待验收</span><span class="col-count">4</span></div>
+      <div class="card-stack">
+        <article class="kcard">
+          <div class="kcard-title">导出任务进度推送改长连接</div>
+          <div class="kcard-meta"><span class="tag tag-blue">后端</span><span class="tag tag-green">已评审</span></div>
+          <div class="kcard-foot"><span class="kcard-key">NL-1263</span><span class="avatar av4" title="赵一鸣">赵</span><span class="due">11-10</span></div>
+        </article>
+        <article class="kcard">
+          <div class="kcard-title">成员席位到期提醒文案与节奏</div>
+          <div class="kcard-meta"><span class="tag tag-orange">产品</span></div>
+          <div class="kcard-foot"><span class="kcard-key">NL-1279</span><span class="avatar av1" title="林晓">林</span><span class="due">11-11</span></div>
+        </article>
+      </div>
+    </section>
+    <section class="col">
+      <div class="col-head"><span class="col-title">已完成</span><span class="col-count">9</span></div>
+      <div class="card-stack">
+        <article class="kcard">
+          <div class="kcard-title">批量导入字段映射校验</div>
+          <div class="kcard-meta"><span class="tag tag-purple">前端</span><span class="tag tag-green">已验收</span></div>
+          <div class="kcard-foot"><span class="kcard-key">NL-1240</span><span class="avatar av2" title="陈弈">陈</span><span class="due">11-07</span></div>
+        </article>
+        <article class="kcard">
+          <div class="kcard-title">操作日志保留策略升级到 180 天</div>
+          <div class="kcard-meta"><span class="tag tag-blue">后端</span><span class="tag tag-green">已验收</span></div>
+          <div class="kcard-foot"><span class="kcard-key">NL-1252</span><span class="avatar av3" title="苏帆">苏</span><span class="due">11-08</span></div>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 列表视图 -->
+<div class="list" id="listView">
+  <div class="list-group">进行中 · 5</div>
+  <div class="lrow">
+    <div class="lrow-main">
+      <div class="lrow-title">结算引擎灰度切换与回滚预案</div>
+      <div class="lrow-sub"><span>NL-1270</span><span class="avatar av2">陈</span><span>陈弈 · 剩 6h</span></div>
+    </div>
+    <span class="status st-progress">进行中</span>
+  </div>
+  <div class="lrow">
+    <div class="lrow-main">
+      <div class="lrow-title">审批节点批量委托</div>
+      <div class="lrow-sub"><span>NL-1276</span><span class="avatar av1">林</span><span>林晓 · 剩 4h</span></div>
+    </div>
+    <span class="status st-progress">进行中</span>
+  </div>
+  <div class="list-group">待验收 · 4</div>
+  <div class="lrow">
+    <div class="lrow-main">
+      <div class="lrow-title">导出任务进度推送改长连接</div>
+      <div class="lrow-sub"><span>NL-1263</span><span class="avatar av4">赵</span><span>赵一鸣 · 剩 2h</span></div>
+    </div>
+    <span class="status st-review">待验收</span>
+  </div>
+  <div class="lrow">
+    <div class="lrow-main">
+      <div class="lrow-title">成员席位到期提醒文案与节奏</div>
+      <div class="lrow-sub"><span>NL-1279</span><span class="avatar av1">林</span><span>林晓 · 剩 3h</span></div>
+    </div>
+    <span class="status st-review">待验收</span>
+  </div>
+  <div class="list-group">待办 · 6</div>
+  <div class="lrow">
+    <div class="lrow-main">
+      <div class="lrow-title">对账单导出支持自定义列模板</div>
+      <div class="lrow-sub"><span>NL-1284</span><span class="avatar av3">苏</span><span>苏帆 · 剩 8h</span></div>
+    </div>
+    <span class="status st-todo">待办</span>
+  </div>
+  <div class="lrow">
+    <div class="lrow-main">
+      <div class="lrow-title">Webhook 重试策略加退避上限</div>
+      <div class="lrow-sub"><span>NL-1297</span><span class="avatar av2">陈</span><span>陈弈 · 剩 5h</span></div>
+    </div>
+    <span class="status st-todo">待办</span>
+  </div>
+  <div class="list-group">已完成 · 9</div>
+  <div class="lrow">
+    <div class="lrow-main">
+      <div class="lrow-title">批量导入字段映射校验</div>
+      <div class="lrow-sub"><span>NL-1240</span><span class="avatar av2">陈</span><span>陈弈 · 11-07 完成</span></div>
+    </div>
+    <span class="status st-done">已完成</span>
+  </div>
+  <div class="lrow">
+    <div class="lrow-main">
+      <div class="lrow-title">操作日志保留策略升级到 180 天</div>
+      <div class="lrow-sub"><span>NL-1252</span><span class="avatar av3">苏</span><span>苏帆 · 11-08 完成</span></div>
+    </div>
+    <span class="status st-done">已完成</span>
+  </div>
+</div>
+
+<!-- 悬浮创建 -->
+<button class="fab" title="创建事项">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><path d="M9 3 V15 M3 9 H15"/></svg>
+</button>
+
+<!-- 底部 Tab -->
+<nav class="tabbar">
+  <a class="tab-item active" href="#">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 h5 v5 H4 Z M11 4 h5 v5 h-5 Z M4 11 h5 v5 H4 Z M11 11 h5 v5 h-5 Z"/></svg>
+    看板
+  </a>
+  <a class="tab-item" href="#">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5 h14 M3 10 h14 M3 15 h9"/></svg>
+    事项
+  </a>
+  <a class="tab-item" href="#">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 16 V9 M8 16 V4 M13 16 V11 M18 16 V7"/></svg>
+    报表
+  </a>
+  <a class="tab-item" href="#">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="7" r="3"/><path d="M4.5 16 a5.5 5.5 0 0 1 11 0"/></svg>
+    我的
+  </a>
+</nav>
+
+<!-- 状态反馈 -->
+<div class="toast" id="toast">
+  <span class="toast-ico">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.5"/><path d="M5 8.2 L7.2 10.4 L11 6.4"/></svg>
+  </span>
+  <div><b>NL-1276 已移至「待验收」</b><span>变更已同步到全团队</span></div>
+</div>
+
+<script>
+  (function(){
+    var segBoard=document.getElementById('segBoard'),segList=document.getElementById('segList');
+    var boardView=document.getElementById('boardView'),listView=document.getElementById('listView');
+    segBoard.addEventListener('click',function(){
+      segBoard.classList.add('active');segList.classList.remove('active');
+      boardView.style.display='flex';listView.classList.remove('show');
+    });
+    segList.addEventListener('click',function(){
+      segList.classList.add('active');segBoard.classList.remove('active');
+      boardView.style.display='none';listView.classList.add('show');
+    });
+    // 看板卡片点按 → 即时移列反馈示例
+    var toast=document.getElementById('toast'),timer=null;
+    document.querySelectorAll('.kcard').forEach(function(card){
+      card.addEventListener('click',function(){
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer=setTimeout(function(){toast.classList.remove('show');},2200);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
