@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>铁纪重工局 · 机务掌上调度</title>
+<style>
+:root{
+  --steel:#3B2F2A; --steel-dk:#2A211D; --steel-lt:#4A3B34;
+  --brass:#C9A227; --brass-dim:#8A7220; --rust:#C0392B;
+  --ink:#D8D2C4; --ink-dim:#A79F8E; --amber:#E8A33D; --line:#5A483F;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--steel-dk);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:14px;line-height:1.7;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(201,162,39,.06), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 2px, transparent 2px 6px);
+  max-width:560px;margin:0 auto;min-height:100vh;
+}
+.disp{font-family:"Arial Black","Impact",sans-serif;letter-spacing:.24em;text-transform:uppercase;}
+.mono{font-family:Consolas,"Courier New",monospace;}
+
+/* 顶栏 */
+.topbar{
+  position:sticky;top:0;z-index:9;
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(180deg,var(--steel-lt),var(--steel) 55%,#241B17);
+  border-bottom:3px solid var(--brass-dim);
+  box-shadow:0 6px 16px rgba(0,0,0,.55);
+  padding:12px 16px;
+}
+.topbar .gear{width:34px;height:34px;flex:none;}
+.topbar .t1{font-size:15px;color:var(--brass);letter-spacing:.3em;font-weight:900;}
+.topbar .t2{font-size:9px;color:var(--ink-dim);letter-spacing:.3em;}
+.topbar .clock{margin-left:auto;text-align:right;}
+.topbar .clock .v{font-size:15px;color:var(--amber);text-shadow:0 0 8px rgba(232,163,61,.45);}
+.topbar .clock .l{font-size:9px;color:var(--ink-dim);letter-spacing:.25em;}
+
+/* 分段切换（移动习惯：顶部胶囊分段，替代桌面多栏） */
+.segbar{display:flex;gap:0;margin:14px 16px 0;border:1px solid var(--line);}
+.seg{flex:1;text-align:center;padding:9px 0;font-size:12px;letter-spacing:.2em;color:var(--ink-dim);background:#241B17;}
+.seg.on{color:var(--amber);background:rgba(201,162,39,.12);border-bottom:2px solid var(--brass);}
+
+.panel{
+  position:relative;margin:14px 16px;
+  background:linear-gradient(180deg,var(--steel-lt),var(--steel) 40%,#332823);
+  border:1px solid var(--line);
+  outline:1px solid rgba(201,162,39,.28);outline-offset:3px;
+  box-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(216,210,196,.08);
+  padding:14px;
+}
+.panel::before,.panel::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#8A7B60,#3B2F2A 70%);box-shadow:0 1px 2px rgba(0,0,0,.8);}
+.panel::before{top:5px;left:5px;}
+.panel::after{top:5px;right:5px;}
+.p-title{
+  display:flex;align-items:center;gap:8px;font-size:12px;color:var(--brass);
+  letter-spacing:.25em;font-weight:700;border-bottom:2px solid var(--brass-dim);
+  padding-bottom:6px;margin-bottom:12px;
+}
+.p-title .sq{width:8px;height:8px;background:var(--brass);flex:none;}
+
+/* 仪表：两列滑动（移动端横向轻扫习惯） */
+.gauge-scroll{display:grid;grid-auto-flow:column;grid-auto-columns:44%;gap:12px;overflow-x:auto;padding-bottom:6px;}
+.gauge{
+  background:radial-gradient(circle at 50% 42%,#4A3B34,#2A211D 72%);
+  border:1px solid var(--line);padding:10px 6px;text-align:center;
+  box-shadow:inset 0 0 14px rgba(0,0,0,.65);
+}
+.dial{position:relative;width:86px;height:86px;margin:0 auto 6px;border-radius:50%;
+  background:conic-gradient(from 210deg,rgba(201,162,39,.25) 0deg,rgba(59,47,42,.1) 240deg,rgba(59,47,42,.1) 360deg);
+  border:3px solid var(--brass-dim);
+  box-shadow:inset 0 0 12px rgba(0,0,0,.8),0 0 14px rgba(201,162,39,.18);}
+.dial .needle{position:absolute;left:50%;top:50%;width:3px;height:30px;
+  background:linear-gradient(180deg,var(--rust),#7A2018);transform-origin:50% 100%;}
+.g1 .needle{transform:translate(-50%,-100%) rotate(-38deg);}
+.g2 .needle{transform:translate(-50%,-100%) rotate(16deg);}
+.g3 .needle{transform:translate(-50%,-100%) rotate(58deg);}
+.g4 .needle{transform:translate(-50%,-100%) rotate(-72deg);}
+.dial .hub{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--brass);}
+.g-lbl{font-size:11px;letter-spacing:.15em;color:var(--ink);}
+.g-val{font-size:16px;color:var(--amber);text-shadow:0 0 8px rgba(232,163,61,.5);}
+.g-unit{font-size:9px;color:var(--ink-dim);}
+.gauge.warn{border-color:var(--rust);}
+.gauge.warn .dial{border-color:var(--rust);box-shadow:inset 0 0 12px rgba(0,0,0,.8),0 0 14px rgba(192,57,43,.35);}
+.gauge.warn .g-val{color:var(--rust);}
+
+/* 警示灯卡 */
+.big-lamp{
+  display:flex;align-items:center;gap:12px;padding:11px;margin-bottom:10px;
+  background:radial-gradient(circle at 14% 50%,rgba(232,163,61,.22),transparent 55%),#241B17;
+  border:1px solid var(--brass-dim);
+}
+.lamp{width:28px;height:28px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 40% 35%,#F4C56A,var(--amber) 55%,#8A5A12);
+  box-shadow:0 0 18px rgba(232,163,61,.6);}
+.lamp.red{background:radial-gradient(circle at 40% 35%,#E58A7B,var(--rust) 55%,#6E1B10);box-shadow:0 0 18px rgba(192,57,43,.6);}
+.big-lamp .a{font-size:13px;font-weight:700;letter-spacing:.15em;}
+.big-lamp .b{font-size:11px;color:var(--ink-dim);}
+
+/* 列表行（移动习惯：卡片行替代桌面表格） */
+.row-card{
+  display:flex;align-items:center;gap:10px;padding:10px 8px;
+  border:1px solid var(--line);margin-bottom:8px;background:rgba(0,0,0,.14);
+}
+.row-card .no{font-size:14px;color:var(--amber);flex:none;}
+.row-card .nm{flex:1;min-width:0;}
+.row-card .nm .a{font-size:13px;}
+.row-card .nm .b{font-size:10px;color:var(--ink-dim);}
+.tag{display:inline-block;padding:1px 8px;font-size:10px;letter-spacing:.15em;border:1px solid;flex:none;}
+.tag.ok{color:#9DB07A;border-color:#9DB07A;}
+.tag.run{color:var(--amber);border-color:var(--amber);}
+.tag.fix{color:var(--rust);border-color:var(--rust);}
+.fuel-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12.5px;}
+.fuel-row .v{color:var(--amber);}
+.btn{
+  display:block;width:100%;margin-top:12px;padding:11px 0;text-align:center;
+  background:linear-gradient(180deg,#5A483F,#3B2F2A);border:2px solid var(--brass-dim);
+  color:var(--brass);font-size:13px;letter-spacing:.35em;font-weight:700;
+  box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(216,210,196,.12);
+}
+.stamp{
+  display:inline-block;padding:5px 12px;border:2px double var(--rust);
+  color:var(--rust);font-size:11px;letter-spacing:.25em;font-weight:700;
+  transform:rotate(-1.5deg);opacity:.9;
+}
+
+/* 底部 Tab（移动原生导航，替代桌面侧栏格栅导航） */
+.tabbar{
+  position:sticky;bottom:0;z-index:9;display:flex;
+  background:linear-gradient(180deg,var(--steel),#241B17);
+  border-top:3px solid var(--brass-dim);
+  box-shadow:0 -6px 16px rgba(0,0,0,.5);
+}
+.tab{flex:1;text-align:center;padding:9px 0 10px;color:var(--ink-dim);font-size:10px;letter-spacing:.15em;}
+.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;display:block;margin:0 auto 2px;}
+.tab.on{color:var(--amber);}
+.grill{height:52px;margin:4px 16px 12px;
+  background:repeating-linear-gradient(90deg,#241B17 0 4px,#3B2F2A 4px 8px),repeating-linear-gradient(0deg,rgba(0,0,0,.5) 0 3px,transparent 3px 7px);
+  border:1px solid var(--line);box-shadow:inset 0 0 12px rgba(0,0,0,.8);}
+.foot-note{font-size:10px;color:var(--ink-dim);letter-spacing:.3em;text-align:center;padding:0 16px 12px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <svg class="gear" viewBox="0 0 48 48" aria-hidden="true">
+    <g fill="none" stroke="#C9A227" stroke-width="3">
+      <circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="5"/>
+      <path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4.5 4.5M33.5 33.5L38 38M38 10l-4.5 4.5M14.5 33.5L10 38"/>
+    </g>
+  </svg>
+  <div>
+    <div class="t1 disp">铁纪重工局</div>
+    <div class="t2 disp">机务掌上调度</div>
+  </div>
+  <div class="clock">
+    <div class="v mono">08:42</div>
+    <div class="l disp">标准时</div>
+  </div>
+</div>
+
+<div class="segbar">
+  <div class="seg on">总览</div>
+  <div class="seg">编组</div>
+  <div class="seg">燃料</div>
+  <div class="seg">日志</div>
+</div>
+
+<!-- 仪表阵列：横向轻扫 -->
+<section class="panel">
+  <div class="p-title"><span class="sq"></span>一号机厅 · 主仪表</div>
+  <div class="gauge-scroll">
+    <div class="gauge">
+      <div class="dial g1"><span class="needle"></span><span class="hub"></span></div>
+      <div class="g-lbl disp">锅炉汽压</div>
+      <div class="g-val mono">11.6</div>
+      <div class="g-unit mono">kgf/cm²</div>
+    </div>
+    <div class="gauge">
+      <div class="dial g2"><span class="needle"></span><span class="hub"></span></div>
+      <div class="g-lbl disp">柴油总管</div>
+      <div class="g-val mono">4.2</div>
+      <div class="g-unit mono">bar</div>
+    </div>
+    <div class="gauge warn">
+      <div class="dial g3"><span class="needle"></span><span class="hub"></span></div>
+      <div class="g-lbl disp">三号缸温</div>
+      <div class="g-val mono">392</div>
+      <div class="g-unit mono">°C · 越限</div>
+    </div>
+    <div class="gauge">
+      <div class="dial g4"><span class="needle"></span><span class="hub"></span></div>
+      <div class="g-lbl disp">电网负荷</div>
+      <div class="g-val mono">62</div>
+      <div class="g-unit mono">%</div>
+    </div>
+  </div>
+</section>
+
+<!-- 当班警示 -->
+<section class="panel">
+  <div class="p-title"><span class="sq"></span>当班警示</div>
+  <div class="big-lamp">
+    <span class="lamp red"></span>
+    <span>
+      <span class="a">缸温越限 · 降速行驶</span><br>
+      <span class="b">TK-121 限速 40km/h，至检修库</span>
+    </span>
+  </div>
+  <div class="big-lamp" style="margin-bottom:0;">
+    <span class="lamp"></span>
+    <span>
+      <span class="a">煤仓余量 · 两日</span><br>
+      <span class="b">东区煤仓 34%，48 小时内补装</span>
+    </span>
+  </div>
+</section>
+
+<!-- 编组：卡片行 -->
+<section class="panel">
+  <div class="p-title"><span class="sq"></span>机车编组 · 东线</div>
+  <div class="row-card">
+    <span class="no mono">TK-107</span>
+    <span class="nm"><span class="a">重型机车「牤牛」</span><br><span class="b">燃煤 76% · 检修 11-14</span></span>
+    <span class="tag run">运转</span>
+  </div>
+  <div class="row-card">
+    <span class="no mono">TK-113</span>
+    <span class="nm"><span class="a">装甲机车「铁壁」</span><br><span class="b">燃煤 52% · 检修 11-09</span></span>
+    <span class="tag run">运转</span>
+  </div>
+  <div class="row-card">
+    <span class="no mono">TK-121</span>
+    <span class="nm"><span class="a">调车机车「驿马」</span><br><span class="b">燃煤 18% · 检修 11-05</span></span>
+    <span class="tag fix">待修</span>
+  </div>
+  <div class="row-card" style="margin-bottom:0;">
+    <span class="no mono">TK-129</span>
+    <span class="nm"><span class="a">重型机车「牤牛」</span><br><span class="b">燃煤 94% · 检修 11-21</span></span>
+    <span class="tag ok">整备</span>
+  </div>
+</section>
+
+<!-- 燃料配给 -->
+<section class="panel">
+  <div class="p-title"><span class="sq"></span>燃料配给 · 本旬</div>
+  <div class="fuel-row"><span>优质块煤</span><span class="v mono">412 吨 / 600 吨</span></div>
+  <div class="fuel-row"><span>轻柴油</span><span class="v mono">86 吨 / 120 吨</span></div>
+  <div class="fuel-row"><span>汽缸油</span><span class="v mono">9.5 吨 / 12 吨</span></div>
+  <button class="btn disp">签发配给令</button>
+  <div style="text-align:center;margin-top:10px;"><span class="stamp disp">战备运转 · 甲级</span></div>
+</section>
+
+<div class="grill"></div>
+<div class="foot-note disp">FORM B-1938 · REV.4 · 内部资料</div>
+
+<div class="tabbar">
+  <div class="tab on">
+    <svg viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/></svg>调度
+  </div>
+  <div class="tab">
+    <svg viewBox="0 0 24 24"><path d="M3 17h18M6 17V9h12v8M9 5h6v4H9z"/></svg>编组
+  </div>
+  <div class="tab">
+    <svg viewBox="0 0 24 24"><path d="M12 3v4M5 21h14M7 21l2-9h6l2 9M9 7h6"/></svg>燃料
+  </div>
+  <div class="tab">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/></svg>日志
+  </div>
+</div>
+
+</body>
+</html>

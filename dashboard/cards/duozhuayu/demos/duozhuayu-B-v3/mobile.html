@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>洄屿 — 卖书 方便 到账快</title>
+<style>
+  :root{
+    --green:#548054;
+    --green-deep:#3F6A42;
+    --orange:#CB674F;
+    --ink:#2B2B28;
+    --gray:#8A8A84;
+    --gray-light:#B9B9B2;
+    --paper:#FFFFFF;
+    --cream:#F7F6F1;
+    --line:#ECEBE5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:15px;
+  }
+  img{display:block;max-width:100%;}
+  button{font-family:inherit;border:none;cursor:pointer;background:none;}
+  a{color:inherit;text-decoration:none;}
+  .view{display:none;}
+  .view.on{display:block;}
+  .app{min-height:100vh;}
+
+  /* ===== 五段式 · 段1 绿底标语横幅 ===== */
+  .hero{
+    background:var(--green);
+    color:#fff;
+    padding:34px 20px 0;
+    border-radius:0 0 20px 20px;
+    overflow:hidden;
+  }
+  .hero-top{display:flex;align-items:center;justify-content:space-between;}
+  .hero-brand{display:flex;align-items:center;gap:8px;}
+  .hero-brand svg.mk{width:26px;height:26px;}
+  .hero-brand span{font-size:17px;font-weight:800;letter-spacing:2px;}
+  .hero-slogan{margin-top:26px;font-size:30px;font-weight:900;letter-spacing:5px;line-height:1.35;}
+  .hero-slogan span{display:inline-block;margin-right:14px;}
+  .hero-sub{margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.85;}
+  .hero-illus{margin-top:6px;height:118px;display:flex;justify-content:center;}
+  .hero-illus svg{height:100%;}
+
+  /* ===== 段2 白色圆角搜索/工具条 ===== */
+  .toolbar{padding:16px 16px 0;}
+  .search{
+    background:var(--paper);border-radius:999px;
+    display:flex;align-items:center;gap:10px;
+    padding:11px 18px;
+    box-shadow:0 2px 8px rgba(43,43,40,.05);
+  }
+  .search svg{width:17px;height:17px;color:var(--gray);flex-shrink:0;}
+  .search input{border:none;outline:none;background:none;width:100%;font-size:14px;color:var(--ink);}
+  .search input::placeholder{color:var(--gray-light);}
+  .tools{display:flex;gap:10px;margin-top:12px;}
+  .tool{
+    flex:1;background:var(--paper);border-radius:14px;
+    padding:12px 8px;text-align:center;
+    box-shadow:0 2px 8px rgba(43,43,40,.05);
+    transition:transform .15s ease;
+  }
+  .tool:active{transform:scale(.96);}
+  .tool svg{width:22px;height:22px;color:var(--green);margin:0 auto;}
+  .tool-t{margin-top:5px;font-size:12px;font-weight:600;}
+  .tool-p{font-size:10.5px;color:var(--gray);}
+
+  /* ===== 段3 分类分栏 ===== */
+  .cats{display:flex;gap:10px;padding:18px 16px 4px;}
+  .cat{
+    flex:1;background:var(--paper);border-radius:14px;
+    padding:14px 0 12px;text-align:center;
+    box-shadow:0 2px 8px rgba(43,43,40,.05);
+    border:1.5px solid transparent;
+    transition:all .18s ease;
+  }
+  .cat.act{border-color:var(--green);}
+  .cat svg{width:24px;height:24px;color:var(--green);margin:0 auto;}
+  .cat-t{margin-top:6px;font-size:13px;font-weight:700;}
+  .cat-p{font-size:10.5px;color:var(--gray);}
+
+  /* ===== 段4 两列商品网格 ===== */
+  .shelf-head{
+    display:flex;align-items:center;padding:16px 16px 12px;
+  }
+  .shelf-title{font-size:18px;font-weight:800;letter-spacing:1px;}
+  .rank{
+    margin-left:auto;display:inline-flex;align-items:center;gap:5px;
+    border:1px solid var(--green);color:var(--green);
+    border-radius:999px;padding:5px 13px;font-size:12px;font-weight:600;
+  }
+  .rank svg{width:13px;height:13px;}
+  .grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    padding:0 16px 20px;
+  }
+  .pcard{
+    background:var(--paper);border-radius:14px;overflow:hidden;
+    box-shadow:0 2px 8px rgba(43,43,40,.05);
+    transition:transform .2s ease;
+    text-align:left;display:block;padding:0;
+  }
+  .pcard:active{transform:scale(.97);}
+  .pcard-pic{position:relative;}
+  .pcard-pic img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cream);}
+  .pcard-tag{
+    position:absolute;left:8px;top:8px;
+    background:var(--orange);color:#fff;
+    border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:600;
+  }
+  .pcard-body{padding:10px 12px 14px;}
+  .pcard-name{
+    font-size:13.5px;font-weight:700;line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .pcard-price{margin-top:6px;color:var(--green);font-weight:800;font-size:16.5px;}
+  .pcard-price small{font-size:11px;font-weight:600;margin-right:1px;}
+  .pcard-meta{margin-top:4px;font-size:11px;color:var(--gray);line-height:1.65;}
+
+  /* ===== 详情页 ===== */
+  .dhead{
+    background:var(--paper);
+    padding:12px 16px;display:flex;align-items:center;gap:12px;
+    border-bottom:1px solid var(--line);
+  }
+  .backbtn{
+    width:32px;height:32px;border-radius:999px;background:var(--cream);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:transform .15s ease;
+  }
+  .backbtn:active{transform:scale(.92);}
+  .backbtn svg{width:18px;height:18px;color:var(--ink);}
+  .dhead-t{font-size:15px;font-weight:700;}
+  .detail-body{padding:16px 16px 108px;}
+  .dcard{
+    background:var(--paper);border-radius:16px;padding:16px;
+    box-shadow:0 2px 8px rgba(43,43,40,.05);
+  }
+  .dcover img{
+    width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:12px;background:var(--cream);
+  }
+  .dcover-cap{margin-top:8px;font-size:11px;color:var(--gray);text-align:center;}
+  .dtitle{margin-top:14px;font-size:19px;font-weight:800;line-height:1.45;}
+  .dsub{margin-top:5px;font-size:12px;color:var(--gray);}
+  .dprice-row{margin-top:14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .dprice{color:var(--green);font-weight:900;font-size:27px;}
+  .dprice small{font-size:13px;font-weight:700;}
+  .dprice-note{font-size:11.5px;color:var(--gray);}
+  .dtag-drop{
+    background:var(--orange);color:#fff;border-radius:999px;
+    padding:2px 10px;font-size:11px;font-weight:700;
+  }
+  .cond-list{margin-top:14px;display:flex;gap:8px;}
+  .cond{
+    flex:1;border:1.5px solid var(--line);border-radius:12px;
+    padding:9px 6px;text-align:center;
+    transition:border-color .18s ease;
+  }
+  .cond.act{border-color:var(--green);}
+  .cond-t{font-size:12.5px;font-weight:700;}
+  .cond.act .cond-t{color:var(--green);}
+  .cond-p{margin-top:2px;font-size:10.5px;color:var(--gray);}
+  .dstats{
+    margin-top:14px;display:flex;border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);padding:12px 0;
+  }
+  .dstat{flex:1;text-align:center;}
+  .dstat + .dstat{border-left:1px solid var(--line);}
+  .dstat-n{font-size:16px;font-weight:800;color:var(--green);}
+  .dstat-l{margin-top:1px;font-size:10.5px;color:var(--gray);}
+  .dserv{margin-top:13px;display:flex;gap:16px;flex-wrap:wrap;}
+  .dserv-i{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink);}
+  .dserv-i svg{width:14px;height:14px;color:var(--green);}
+  .dbody-note{margin-top:14px;font-size:12px;color:var(--gray);line-height:1.8;}
+  .dbody-note b{color:var(--ink);}
+
+  /* 吸底操作条 */
+  .actionbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;gap:10px;
+    box-shadow:0 -4px 16px rgba(43,43,40,.06);
+  }
+  .act-ico{
+    width:44px;height:44px;border-radius:999px;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:transform .15s ease;
+  }
+  .act-ico:active{transform:scale(.9);}
+  .act-ico svg{width:20px;height:20px;color:var(--gray);}
+  .btn-main{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+    background:var(--orange);color:#fff;
+    border-radius:999px;padding:13px 0;font-size:15.5px;font-weight:800;
+    transition:transform .15s ease;
+  }
+  .btn-main:active{transform:scale(.97);}
+  .btn-main svg{width:17px;height:17px;}
+
+  /* ===== 卖书流程页 ===== */
+  .sell-notice{padding:16px 16px 0;}
+  .notice-bar{
+    display:flex;align-items:flex-start;gap:8px;
+    border:1px solid rgba(84,128,84,.35);
+    color:var(--green);border-radius:12px;
+    padding:11px 14px;font-size:12.5px;font-weight:600;line-height:1.6;
+  }
+  .notice-bar svg{width:16px;height:16px;flex-shrink:0;margin-top:2px;}
+  .sell-main{padding:16px 16px 40px;}
+  .sell-card{
+    background:var(--green);border-radius:16px;color:#fff;
+    padding:26px 22px 22px;text-align:center;
+  }
+  .sell-card .illus{height:104px;margin:0 auto 6px;}
+  .sell-card .illus svg{height:100%;}
+  .sell-card h2{font-size:22px;font-weight:900;letter-spacing:3px;line-height:1.4;}
+  .sell-card .capsule{
+    display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;padding:7px 16px;font-size:12px;font-weight:600;
+  }
+  .sell-steps{margin-top:14px;display:grid;gap:10px;}
+  .step{
+    background:var(--paper);border-radius:14px;padding:14px 16px;
+    display:flex;align-items:center;gap:14px;
+    box-shadow:0 2px 8px rgba(43,43,40,.05);
+  }
+  .step-n{
+    width:30px;height:30px;border-radius:999px;flex-shrink:0;
+    border:1.5px solid var(--green);color:var(--green);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;
+  }
+  .step-t{font-size:14.5px;font-weight:800;}
+  .step-p{margin-top:2px;font-size:12px;color:var(--gray);line-height:1.65;}
+  .sell-cta{margin-top:18px;}
+  .btn-green{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--green);color:#fff;
+    border-radius:999px;padding:14px 0;font-size:16px;font-weight:800;
+    transition:transform .15s ease;
+  }
+  .btn-green:active{transform:scale(.97);}
+  .btn-green svg{width:18px;height:18px;}
+  .sell-cta-note{margin-top:10px;text-align:center;font-size:11.5px;color:var(--gray);}
+
+  /* ===== 段5 底部细描边 tab bar ===== */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    padding:6px 8px calc(8px + env(safe-area-inset-bottom));
+    display:flex;
+  }
+  .tab{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:4px 0;color:var(--gray);
+    transition:color .18s ease;
+  }
+  .tab svg{width:22px;height:22px;}
+  .tab-t{font-size:10.5px;}
+  .tab.act{color:var(--green);}
+  .tab.act .tab-t{font-weight:700;}
+  .tab-sell .tab-t{color:var(--orange);font-weight:700;}
+  .tab-sell svg{color:var(--orange);}
+
+  footer{
+    padding:16px 0 96px;text-align:center;
+    font-size:11px;color:var(--gray-light);letter-spacing:1px;
+  }
+  .view.has-actionbar footer{padding-bottom:110px;}
+
+  @media (min-width:520px){
+    .app{max-width:480px;margin:0 auto;box-shadow:0 0 40px rgba(43,43,40,.08);}
+    .tabbar{max-width:480px;left:50%;transform:translateX(-50%);}
+    .actionbar{max-width:480px;left:50%;transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ===== 首页（移动五段式） ===== -->
+<section class="view on" id="m-home">
+  <!-- 段1 绿底标语横幅 -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-brand">
+        <svg class="mk" viewBox="0 0 40 40" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="20" cy="20" r="17"/>
+          <path d="M10 23c4-5 9-6 14-4"/>
+          <path d="M24 19c1-3 4-4 6-3l-4 4"/>
+          <path d="M26 15c2-1 5-1 6 1-2 1-5 1-6-1z"/>
+          <circle cx="15" cy="17" r="1" fill="#FFFFFF" stroke="none"/>
+        </svg>
+        <span>洄屿</span>
+      </div>
+      <span style="font-size:12px;opacity:.85;letter-spacing:2px;">HUIYU RE-CYCLE</span>
+    </div>
+    <div class="hero-slogan"><span>卖书</span><span>方便</span><span>到账快</span></div>
+    <div class="hero-sub">好书 干净 便宜 正品</div>
+    <div class="hero-illus" aria-hidden="true">
+      <!-- 白描线稿：衔贝壳的水獭 -->
+      <svg viewBox="0 0 230 150" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="118" cy="96" rx="56" ry="42"/>
+        <path d="M68 80c-8-16-4-34 8-44 4 12 12 18 12 18"/>
+        <path d="M168 80c8-16 4-34-8-44-4 12-12 18-12 18"/>
+        <circle cx="100" cy="84" r="2.6" fill="#FFFFFF" stroke="none"/>
+        <circle cx="136" cy="84" r="2.6" fill="#FFFFFF" stroke="none"/>
+        <path d="M110 100c5 4 13 4 18 0"/>
+        <ellipse cx="119" cy="107" rx="10" ry="7"/>
+        <path d="M109 107c-5 0-9 3-9 7 4 3 9 3 13 0"/>
+        <path d="M129 107c5 0 9 3 9 7-4 3-9 3-13 0"/>
+        <path d="M112 103c2 1 4 1 6 0m4 0c2 1 4 1 6 0" stroke-width="1.4"/>
+        <path d="M94 126c2 10 10 16 24 16s22-6 24-16"/>
+        <path d="M186 136c14-2 22-12 20-24-8 2-14 10-14 18"/>
+        <path d="M40 140c14 4 30 5 46 5" opacity=".5"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- 段2 白色圆角搜索/工具条 -->
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6"/></svg>
+      <input type="text" placeholder="搜一本想重逢的书…">
+    </label>
+    <div class="tools">
+      <button class="tool" onclick="mgo('sell')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2M7 12h10"/></svg>
+        <div class="tool-t">扫码估价</div>
+        <div class="tool-p">秒出回收价</div>
+      </button>
+      <button class="tool" onclick="mgo('sell')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0m10 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M5 17H3V6a1 1 0 0 1 1-1h9v12m-4 0h6m4 0h2v-6h-8m0-5h5l3 5"/></svg>
+        <div class="tool-t">上门取件</div>
+        <div class="tool-p">免费预约</div>
+      </button>
+      <button class="tool">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M7 10a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M12 14a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg>
+        <div class="tool-t">到账查询</div>
+        <div class="tool-p">平均26小时</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- 段3 分类分栏 -->
+  <div class="cats">
+    <button class="cat act" onclick="mpick(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13m9-13v13m9-13v13"/></svg>
+      <div class="cat-t">图书</div>
+      <div class="cat-p">36,402 本</div>
+    </button>
+    <button class="cat" onclick="mpick(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4l6 2v5h-3v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8H3V6l6-2a3 3 0 0 0 6 0"/></svg>
+      <div class="cat-t">服饰</div>
+      <div class="cat-p">8,760 件</div>
+    </button>
+    <button class="cat" onclick="mpick(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zm5-1h2m-1 13v.01"/></svg>
+      <div class="cat-t">电子</div>
+      <div class="cat-p">3,115 台</div>
+    </button>
+  </div>
+
+  <!-- 段4 两列商品网格 -->
+  <div class="shelf-head">
+    <span class="shelf-title">今日新贝</span>
+    <button class="rank" onclick="mgo('detail')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 17.75l-6.172 3.245l1.179-6.873l-5-4.867l6.9-1l3.086-6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/></svg>
+      新贝榜
+    </button>
+  </div>
+  <div class="grid">
+    <button class="pcard" onclick="mgo('detail')">
+      <div class="pcard-pic">
+        <img src="https://picsum.photos/seed/hy-book01/480/600" alt="《潮间带札记》书封实拍" loading="lazy">
+        <span class="pcard-tag">降价</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">潮间带札记（增订本）</div>
+        <div class="pcard-price"><small>¥</small>12.60</div>
+        <div class="pcard-meta">全九品 · 陈临 编<br>硬壳精装 · 2019年版</div>
+      </div>
+    </button>
+    <button class="pcard" onclick="mgo('detail')">
+      <div class="pcard-pic">
+        <img src="https://picsum.photos/seed/hy-book02/480/600" alt="《灯塔守夜人》书封实拍" loading="lazy">
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">灯塔守夜人</div>
+        <div class="pcard-price"><small>¥</small>8.00-¥6.40</div>
+        <div class="pcard-meta">全八五品 · 顾行之 著<br>平装 · 2016年版</div>
+      </div>
+    </button>
+    <button class="pcard" onclick="mgo('detail')">
+      <div class="pcard-pic">
+        <img src="https://picsum.photos/seed/hy-book03/480/600" alt="《群岛词典》书封实拍" loading="lazy">
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">群岛词典</div>
+        <div class="pcard-price"><small>¥</small>21.00</div>
+        <div class="pcard-meta">全九品 · 温屿 著<br>裸脊锁线 · 2021年版</div>
+      </div>
+    </button>
+    <button class="pcard" onclick="mgo('detail')">
+      <div class="pcard-pic">
+        <img src="https://picsum.photos/seed/hy-book05/480/600" alt="《慢邮年代》书封实拍" loading="lazy">
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">慢邮年代</div>
+        <div class="pcard-price"><small>¥</small>9.90</div>
+        <div class="pcard-meta">全九品 · 白汀 著<br>平装 · 2018年版</div>
+      </div>
+    </button>
+    <button class="pcard" onclick="mgo('detail')">
+      <div class="pcard-pic">
+        <img src="https://picsum.photos/seed/hy-book04/480/600" alt="《旧船票收藏指南》书封实拍" loading="lazy">
+        <span class="pcard-tag">降价</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">旧船票收藏指南</div>
+        <div class="pcard-price"><small>¥</small>15.40</div>
+        <div class="pcard-meta">全八品 · 罗帆 编<br>铜版纸 · 2013年版</div>
+      </div>
+    </button>
+    <button class="pcard" onclick="mgo('detail')">
+      <div class="pcard-pic">
+        <img src="https://picsum.photos/seed/hy-book06/480/600" alt="《纸鱼谱》书封实拍" loading="lazy">
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">纸鱼谱：藏书票小史</div>
+        <div class="pcard-price"><small>¥</small>18.80</div>
+        <div class="pcard-meta">全九五品 · 桑枚 著<br>精装 · 2020年版</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- 段5 底部细描边 tab bar -->
+  <nav class="tabbar">
+    <button class="tab act">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>
+      <span class="tab-t">书市</span>
+    </button>
+    <button class="tab tab-sell" onclick="mgo('sell')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-7-7h14"/></svg>
+      <span class="tab-t">卖书</span>
+    </button>
+    <button class="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13m9-13v13m9-13v13"/></svg>
+      <span class="tab-t">书架</span>
+    </button>
+    <button class="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+      <span class="tab-t">我的</span>
+    </button>
+  </nav>
+  <footer>洄屿循环商店 · 好东西值得一读再读</footer>
+</section>
+
+<!-- ===== 详情页（吸底操作条） ===== -->
+<section class="view has-actionbar" id="m-detail">
+  <div class="dhead">
+    <button class="backbtn" onclick="mgo('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6 6l6-6m-6-6l6 6" transform="rotate(180 12 12)"/></svg>
+    </button>
+    <span class="dhead-t">图书详情</span>
+  </div>
+
+  <div class="detail-body">
+    <div class="dcard">
+      <div class="dcover">
+        <img src="https://picsum.photos/seed/hy-book01/760/880" alt="《潮间带札记》大封面实拍">
+        <div class="dcover-cap">实拍原图 · 光下翻拍 · 无美化处理</div>
+      </div>
+      <h1 class="dtitle">潮间带札记（增订本）</h1>
+      <div class="dsub">陈临 编 · 岸线文库 · 2019年版 · 硬壳精装 · 384页</div>
+
+      <div class="dprice-row">
+        <span class="dprice"><small>¥</small>12.60-¥10.90</span>
+        <span class="dtag-drop">降价 12%</span>
+        <span class="dprice-note">品相区间价 · 以验品结果为准</span>
+      </div>
+
+      <div class="cond-list">
+        <button class="cond act" onclick="mpickCond(this)">
+          <div class="cond-t">全九品</div>
+          <div class="cond-p">¥12.60</div>
+        </button>
+        <button class="cond" onclick="mpickCond(this)">
+          <div class="cond-t">全八五品</div>
+          <div class="cond-p">¥11.70</div>
+        </button>
+        <button class="cond" onclick="mpickCond(this)">
+          <div class="cond-t">全八品</div>
+          <div class="cond-p">¥10.90</div>
+        </button>
+      </div>
+
+      <div class="dstats">
+        <div class="dstat"><div class="dstat-n">9.2 分</div><div class="dstat-l">验品评分</div></div>
+        <div class="dstat"><div class="dstat-n">332</div><div class="dstat-l">想要</div></div>
+        <div class="dstat"><div class="dstat-n">58</div><div class="dstat-l">评论</div></div>
+      </div>
+
+      <div class="dserv">
+        <span class="dserv-i">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17V4l-5 3l-5-3v13l5 3z"/></svg>
+          正品保障
+        </span>
+        <span class="dserv-i">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M3 7V5a2 2 0 0 1 2-2h2M3 17v2a2 2 0 0 0 2 2h2M17 3h2a2 2 0 0 1 2 2v2m-4 14h2a2 2 0 0 0 2-2v-2"/></svg>
+          干净卫生
+        </span>
+        <span class="dserv-i">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3l8 4.5v9L12 21l-8-4.5v-9zm0 9l8-4.5M12 12v9m0-9L4 7.5"/></svg>
+          消毒包装
+        </span>
+      </div>
+
+      <div class="dbody-note">
+        这本书由潮编逐页翻检：无水渍无缺页，书脊完好，扉页有前一位读者的一行铅笔赠言，已按<b>洄屿翻新流程</b>除尘消毒。它的回收价是 ¥4.80，转卖价随品相浮动——好东西值得一读再读。
+      </div>
+    </div>
+  </div>
+
+  <div class="actionbar">
+    <button class="act-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.572L12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/></svg>
+    </button>
+    <button class="act-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h8m-8 4h6m4-9a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg>
+    </button>
+    <button class="btn-main">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0-4 0m11 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M17 17H6V3H4"/><path d="m6 5l14 1l-1 7H6"/></svg>
+      ¥12.60 起 购买
+    </button>
+  </div>
+</section>
+
+<!-- ===== 卖书流程页 ===== -->
+<section class="view" id="m-sell">
+  <div class="dhead">
+    <button class="backbtn" onclick="mgo('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6 6l6-6m-6-6l6 6" transform="rotate(180 12 12)"/></svg>
+    </button>
+    <span class="dhead-t">卖东西给洄屿</span>
+  </div>
+
+  <div class="sell-notice">
+    <div class="notice-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M7 10a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M12 14a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg>
+      收款通知：您卖出的《慢邮年代》已验品通过，¥9.90 已到账余额
+    </div>
+  </div>
+
+  <div class="sell-main">
+    <div class="sell-card">
+      <div class="illus" aria-hidden="true">
+        <!-- 白描线稿：水獭与满筐贝壳 -->
+        <svg viewBox="0 0 210 140" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 92h130l-12 40H52z"/>
+          <path d="M40 92c-4-8 2-14 10-14h110c8 0 14 6 10 14"/>
+          <path d="M66 92c0-10 6-16 14-16 6 0 10 4 10 10"/>
+          <path d="M104 92c2-8 8-12 14-10 6 2 8 8 6 10"/>
+          <path d="M138 90c0-8 8-14 14-10 4 3 4 9 0 12"/>
+          <path d="M30 62c-6-8-2-18 6-20 2 8 8 12 8 12"/>
+          <circle cx="34" cy="56" r="2.2" fill="#FFFFFF" stroke="none"/>
+          <path d="M30 68c3 3 8 3 10 0"/>
+          <path d="M148 24c10-8 24-6 30 4 4 8 0 18-8 22"/>
+          <path d="M152 32c4-4 10-4 14 0"/>
+        </svg>
+      </div>
+      <h2>卖东西给洄屿<br>不是卖给陌生人</h2>
+      <span class="capsule">累计成交 <b>8,214,556</b> 件</span>
+    </div>
+
+    <div class="sell-steps">
+      <div class="step">
+        <span class="step-n">1</span>
+        <div>
+          <div class="step-t">扫码估价</div>
+          <div class="step-p">手机扫 ISBN 码，秒出回收价</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-n">2</span>
+        <div>
+          <div class="step-t">上门取件</div>
+          <div class="step-p">预约时间，快递员免费上门</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-n">3</span>
+        <div>
+          <div class="step-t">验品打款</div>
+          <div class="step-p">潮编分级复核，验完立即打款</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sell-cta">
+      <button class="btn-green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2M7 12h10"/></svg>
+        扫码估价
+      </button>
+      <div class="sell-cta-note">本月「退潮季」：单笔卖满 6 本，回收价上浮 ¥2.00</div>
+    </div>
+  </div>
+
+  <nav class="tabbar">
+    <button class="tab" onclick="mgo('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>
+      <span class="tab-t">书市</span>
+    </button>
+    <button class="tab tab-sell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-7-7h14"/></svg>
+      <span class="tab-t">卖书</span>
+    </button>
+    <button class="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13m9-13v13m9-13v13"/></svg>
+      <span class="tab-t">书架</span>
+    </button>
+    <button class="tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+      <span class="tab-t">我的</span>
+    </button>
+  </nav>
+  <footer style="padding-bottom:96px;"></footer>
+</section>
+
+</div>
+
+<script>
+  function mgo(name){
+    document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on');});
+    document.getElementById('m-'+name).classList.add('on');
+    window.scrollTo(0,0);
+  }
+  function mpick(btn){
+    btn.parentElement.querySelectorAll('.cat').forEach(function(c){c.classList.remove('act');});
+    btn.classList.add('act');
+  }
+  function mpickCond(btn){
+    btn.parentElement.querySelectorAll('.cond').forEach(function(c){c.classList.remove('act');});
+    btn.classList.add('act');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灰烬圣典 — 魂系远征者档案库</title>
+<style>
+:root{
+  --tomb:#141210; --stone:#8A7A5C; --stone-dim:rgba(138,122,92,.45);
+  --ember:#E8A13D; --ember-dim:rgba(232,161,61,.35);
+  --ink:#cfc6b4; --ink-dim:#8f8672;
+  --serif-title:'Palatino Linotype','Book Antiqua',Georgia,'STZhongsong','SimSun',serif;
+  --serif-body:Georgia,'STSong','NSimSun','SimSun',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#0d0b09}
+body{
+  font-family:var(--serif-body); color:var(--ink); background:var(--tomb);
+  background-image:
+    radial-gradient(ellipse 520px 420px at 50% 6%, rgba(232,161,61,.07), transparent 70%),
+    radial-gradient(ellipse 160% 80% at 50% 108%, rgba(0,0,0,.78), transparent 62%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,.012) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(23deg, rgba(0,0,0,.16) 0 1px, transparent 1px 9px);
+  min-height:100vh;
+}
+body::after{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:60;
+  background:radial-gradient(ellipse 110% 85% at 50% 38%, transparent 52%, rgba(8,6,4,.7) 100%);
+}
+a{color:inherit;text-decoration:none}
+.wrap{padding:0 18px}
+
+/* ============ 移动顶栏：石梁 + 抽屉 ============ */
+header.stone-bar{
+  position:sticky;top:0;z-index:80;
+  border-bottom:1px solid rgba(138,122,92,.4);
+  background:linear-gradient(180deg,#1a1713,#15120f);
+}
+.bar-inner{display:flex;align-items:center;height:60px;gap:12px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .sigil{width:32px;height:32px;color:var(--stone);position:relative;flex:none}
+.brand .sigil svg{position:absolute;inset:0}
+.brand .sigil .flame{color:var(--ember);filter:drop-shadow(0 0 5px rgba(232,161,61,.5));animation:breath 4.2s ease-in-out infinite;opacity:.9}
+.brand-name{font-family:var(--serif-title);letter-spacing:.28em;text-transform:uppercase;font-size:16px;color:var(--stone)}
+.brand-name b{color:var(--ember);font-weight:600}
+.menu-btn{margin-left:auto;width:40px;height:40px;display:grid;place-items:center;color:var(--stone);background:none;border:none;cursor:pointer;transition:color .9s}
+.menu-btn:hover{color:var(--ember)}
+.drawer-mask{
+  position:fixed;inset:0;background:rgba(8,6,4,.68);z-index:90;
+  opacity:0;pointer-events:none;transition:opacity 1s ease;
+}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:76%;max-width:320px;z-index:95;
+  background:linear-gradient(180deg,#1b1815,#12100d);
+  border-left:1px solid rgba(138,122,92,.4);
+  transform:translateX(102%);transition:transform 1.1s cubic-bezier(.4,0,.2,1);
+  padding:24px 26px;overflow-y:auto;
+}
+body.drawer-open .drawer-mask{opacity:1;pointer-events:auto}
+body.drawer-open .drawer{transform:translateX(0)}
+.drawer h4{font-family:var(--serif-title);font-size:13px;letter-spacing:.35em;text-transform:uppercase;color:var(--stone);font-weight:600;margin:20px 0 8px}
+.drawer a.d-item{
+  display:flex;align-items:center;gap:12px;padding:13px 4px;font-size:15px;color:var(--ink-dim);
+  letter-spacing:.12em;border-bottom:1px solid rgba(138,122,92,.16);transition:color .9s;
+}
+.drawer a.d-item:hover{color:var(--ink)}
+.drawer a.d-item.on{color:var(--ember)}
+.drawer a.d-item svg{width:17px;height:17px;flex:none}
+.drawer .close-btn{position:absolute;top:14px;right:14px;width:36px;height:36px;display:grid;place-items:center;color:var(--stone);background:none;border:none;cursor:pointer}
+.drawer .foot{margin-top:26px;font-size:12px;color:var(--ink-dim);line-height:2;letter-spacing:.08em}
+.drawer .foot b{color:var(--stone)}
+
+/* ============ 圣坛（尖拱篝火焦点） ============ */
+.vault{position:relative;padding:44px 0 40px;text-align:center;overflow:hidden}
+.vault .dust{position:absolute;inset:0;pointer-events:none;z-index:1}
+.vault .dust i{
+  position:absolute;width:2px;height:2px;background:rgba(232,161,61,.55);border-radius:50%;
+  animation:rise 11s linear infinite;opacity:0;
+}
+.vault .dust i:nth-child(1){left:14%;animation-delay:0s}
+.vault .dust i:nth-child(2){left:36%;animation-delay:3.1s}
+.vault .dust i:nth-child(3){left:58%;animation-delay:6.4s}
+.vault .dust i:nth-child(4){left:78%;animation-delay:1.7s}
+.vault .dust i:nth-child(5){left:90%;animation-delay:8.2s}
+@keyframes rise{0%{bottom:5%;opacity:0}12%{opacity:.8}80%{opacity:.4}100%{bottom:86%;opacity:0}}
+.arch-frame{position:relative;width:min(320px,84%);margin:0 auto;z-index:2}
+.arch-frame svg.arch{display:block;width:100%;height:auto;color:var(--stone)}
+.arch-frame .arch .goldline{
+  stroke:var(--ember);stroke-width:1.4;fill:none;opacity:.85;
+  stroke-dasharray:560;stroke-dashoffset:560;filter:drop-shadow(0 0 4px rgba(232,161,61,.35));
+  animation:draw 5.5s ease forwards .4s;
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+.arch-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:82%}
+.arch-core .bonfire{color:var(--ember);margin:0 auto 10px;width:34px;height:34px;animation:breath 4.2s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(232,161,61,.45))}
+@keyframes breath{0%,100%{opacity:.72;transform:scale(.97)}38%{opacity:1;transform:scale(1.03)}62%{opacity:.85;transform:scale(.99)}}
+.arch-core h1{
+  font-family:var(--serif-title);letter-spacing:.22em;text-indent:.22em;
+  font-size:18px;color:var(--ink);font-weight:600;text-shadow:0 2px 14px rgba(0,0,0,.85);
+}
+.arch-core .sub{margin-top:10px;font-size:12px;color:var(--ink-dim);letter-spacing:.14em;line-height:1.9}
+.arch-core .oath{
+  margin-top:16px;display:inline-block;font-family:var(--serif-title);letter-spacing:.3em;font-size:12px;
+  color:var(--ember);border-bottom:1px solid rgba(232,161,61,.4);padding-bottom:6px;
+  transition:text-shadow 1.2s;
+}
+.arch-core .oath:hover{text-shadow:0 0 10px rgba(232,161,61,.5)}
+.vault-stats{display:flex;margin:34px 18px 0;border:1px solid rgba(138,122,92,.32);position:relative;z-index:2;
+  background:rgba(16,14,11,.5)}
+.vault-stats .stat{flex:1;padding:14px 4px;text-align:center;border-left:1px solid rgba(138,122,92,.25)}
+.vault-stats .stat:first-child{border-left:none}
+.vault-stats .num{font-family:var(--serif-title);font-size:17px;color:var(--stone);letter-spacing:.06em}
+.vault-stats .lab{font-size:10px;color:var(--ink-dim);letter-spacing:.22em;margin-top:5px}
+
+/* ============ 快径石阶（移动导航习惯） ============ */
+.steps{display:flex;gap:10px;overflow-x:auto;padding:16px 18px 4px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps a{
+  flex:none;display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;color:var(--ink-dim);
+  border:1px solid rgba(138,122,92,.35);padding:9px 14px;transition:color .9s,border-color .9s;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+}
+.steps a svg{width:14px;height:14px}
+.steps a.on{color:var(--ember);border-color:rgba(232,161,61,.4)}
+
+/* ============ 石匾 ============ */
+.plaque{display:flex;align-items:center;gap:14px;margin:34px 18px 20px}
+.plaque .rule{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(138,122,92,.5),transparent)}
+.plaque h2{
+  font-family:var(--serif-title);letter-spacing:.3em;text-indent:.3em;
+  font-size:15px;color:var(--stone);white-space:nowrap;font-weight:600;
+}
+.plaque .kicker{font-size:10px;color:var(--ink-dim);letter-spacing:.2em;white-space:nowrap}
+
+/* ============ 王座卡（单列） ============ */
+.throne-list{padding:0 18px;display:flex;flex-direction:column;gap:18px}
+.throne{
+  border:1px solid rgba(138,122,92,.4);background:linear-gradient(180deg,#1e1a15,#171410);
+  position:relative;transition:box-shadow 1.2s ease,border-color 1.2s ease;
+  clip-path:polygon(0 20px,9px 0,calc(100% - 9px) 0,100% 20px,100% 100%,0 100%);
+}
+.throne:hover{border-color:rgba(232,161,61,.45);box-shadow:0 0 26px rgba(232,161,61,.08)}
+.throne .row{display:flex;align-items:stretch}
+.throne .arch-top{
+  width:118px;flex:none;display:grid;place-items:center;position:relative;
+  background:
+    radial-gradient(ellipse 90px 70px at 50% 92%, rgba(232,161,61,.13), transparent 72%),
+    linear-gradient(180deg,#241f18,#1a1611);
+}
+.throne .arch-top svg.archmini{position:absolute;inset:0;width:100%;height:100%;color:var(--stone)}
+.throne .arch-top .boss-rune{position:relative;z-index:2;color:var(--ember);width:26px;height:26px;animation:breath 5s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(232,161,61,.4))}
+.throne:nth-child(2) .arch-top .boss-rune{animation-delay:1.4s}
+.throne:nth-child(3) .arch-top .boss-rune{animation-delay:2.6s}
+.throne .body{padding:16px 16px 0;flex:1;min-width:0}
+.throne .epithet{font-size:10px;letter-spacing:.28em;color:var(--ink-dim);font-family:var(--serif-title);text-transform:uppercase}
+.throne h4{font-family:var(--serif-title);font-size:16px;letter-spacing:.16em;color:var(--ink);margin-top:6px;font-weight:600}
+.throne .lure{font-size:12px;color:var(--ink-dim);line-height:1.9;margin-top:8px;letter-spacing:.04em}
+.throne .meta{
+  margin:12px 16px 0;padding:12px 0 14px;border-top:1px solid rgba(138,122,92,.25);
+  display:flex;align-items:center;gap:10px;font-size:11px;color:var(--ink-dim);letter-spacing:.08em;flex-wrap:wrap;
+}
+.throne .meta .star{color:var(--ember);width:12px;height:12px}
+.throne .meta .dot{width:3px;height:3px;background:var(--stone-dim);border-radius:50%}
+
+/* ============ 篝火笔记 ============ */
+.bonfire-notes{margin:0 18px;border:1px solid rgba(138,122,92,.38);background:linear-gradient(180deg,rgba(30,26,21,.85),rgba(19,17,14,.92));position:relative}
+.bonfire-notes::before{content:'';position:absolute;inset:5px;border:1px solid rgba(138,122,92,.15);pointer-events:none}
+.bonfire-notes .head{display:flex;align-items:center;gap:9px;padding:16px 18px;border-bottom:1px solid rgba(138,122,92,.3)}
+.bonfire-notes .head svg{width:15px;height:15px;color:var(--ember);flex:none}
+.bonfire-notes .head h3{font-family:var(--serif-title);font-size:12px;letter-spacing:.28em;color:var(--stone);text-transform:uppercase;font-weight:600}
+.bonfire-notes ul{list-style:none}
+.bonfire-notes li{border-bottom:1px solid rgba(138,122,92,.16)}
+.bonfire-notes li:last-child{border-bottom:none}
+.bonfire-notes li a{display:block;padding:14px 18px;transition:background .9s}
+.bonfire-notes li a:hover{background:rgba(138,122,92,.06)}
+.bonfire-notes li a:hover .what{color:#e4dcc9}
+.bonfire-notes .when{font-size:10px;color:var(--ink-dim);letter-spacing:.18em;font-family:var(--serif-title);text-transform:uppercase}
+.bonfire-notes .what{font-size:12px;color:var(--ink);line-height:1.85;margin-top:5px;letter-spacing:.04em}
+.bonfire-notes .by{font-size:10px;color:var(--ink-dim);margin-top:4px;letter-spacing:.1em}
+.bonfire-notes .cinder-btn{
+  display:block;margin:14px 18px 16px;text-align:center;border:1px solid rgba(138,122,92,.45);
+  padding:10px;font-size:11px;letter-spacing:.3em;color:var(--stone);font-family:var(--serif-title);text-transform:uppercase;
+  transition:color .9s,border-color .9s;
+}
+.bonfire-notes .cinder-btn:hover{color:var(--ember);border-color:rgba(232,161,61,.45)}
+
+/* ============ 圣物册（移动：表册转石牌列） ============ */
+.relic-list{padding:0 18px;display:flex;flex-direction:column;gap:14px}
+.relic{
+  border:1px solid rgba(138,122,92,.35);background:rgba(20,17,14,.7);padding:15px 16px;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  position:relative;
+}
+.relic .r1{display:flex;align-items:center;gap:11px}
+.relic .r1 svg{width:17px;height:17px;color:var(--stone);flex:none}
+.relic .r1 .tt{font-size:14px;color:var(--ink);letter-spacing:.08em}
+.relic .r1 .kind{font-size:10px;color:var(--ink-dim);letter-spacing:.18em;margin-left:6px}
+.relic .r2{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:11px;letter-spacing:.1em}
+.tier{display:inline-flex;align-items:center;gap:6px;color:var(--ink-dim)}
+.tier .pip{width:5px;height:5px;transform:rotate(45deg);background:var(--stone-dim)}
+.tier.t-ember .pip{background:var(--ember);box-shadow:0 0 7px var(--ember-dim)}
+.tier.t-ember{color:var(--ember)}
+.relic .r3{margin-top:8px;font-size:12px;color:var(--ink-dim);line-height:1.8;letter-spacing:.04em}
+.relic .r4{margin-top:7px;font-size:10px;color:var(--ink-dim);letter-spacing:.12em;opacity:.85}
+
+/* ============ 立誓石牌 ============ */
+.covenant{
+  margin:34px 18px 0;border:1px solid rgba(138,122,92,.4);position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#171410,#1d1812);text-align:center;padding:30px 22px 32px;
+}
+.covenant::before{content:'';position:absolute;inset:6px;border:1px solid rgba(138,122,92,.18);pointer-events:none}
+.covenant h3{font-family:var(--serif-title);font-size:16px;letter-spacing:.3em;text-indent:.3em;color:var(--ink);font-weight:600}
+.covenant p{margin-top:10px;font-size:12px;color:var(--ink-dim);letter-spacing:.1em;line-height:2}
+.covenant .seal{
+  margin-top:18px;display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--serif-title);letter-spacing:.3em;font-size:13px;color:var(--ember);text-transform:uppercase;
+  border:1px solid rgba(232,161,61,.5);padding:11px 26px;background:transparent;cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+  transition:box-shadow 1.1s;
+}
+.covenant .seal:hover{box-shadow:0 0 20px rgba(232,161,61,.16)}
+.covenant .seal svg{width:14px;height:14px}
+
+/* ============ 石台收底 ============ */
+footer.dais{
+  margin-top:44px;border-top:1px solid rgba(138,122,92,.35);
+  background:linear-gradient(180deg,#15120f,#100e0b);padding:28px 18px 34px;text-align:center;
+}
+.dais .sigil-line{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--stone)}
+.dais .sigil-line svg{width:22px;height:22px}
+.dais .sigil-line span{font-family:var(--serif-title);letter-spacing:.3em;font-size:13px;text-transform:uppercase}
+.dais .edict{margin-top:16px;font-size:10px;color:var(--ink-dim);letter-spacing:.2em;line-height:2}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .arch-frame .arch .goldline{stroke-dashoffset:0}
+  .drawer{transform:none;display:none}
+  body.drawer-open .drawer{display:block}
+}
+</style>
+</head>
+<body>
+
+<header class="stone-bar">
+  <div class="bar-inner">
+    <a class="brand" href="#">
+      <span class="sigil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+        </svg>
+        <svg class="flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+        </svg>
+      </span>
+      <span class="brand-name">灰烬<b>圣典</b></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="展开墓穴导览">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<nav class="drawer" id="drawer">
+  <button class="close-btn" id="drawerClose" aria-label="合上导览">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <h4>殿堂</h4>
+  <a class="d-item on" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 19 6-6m-4.5 4.5L3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5m-2.672-8.328 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586M16 16l4 4m-1 1 2-2M5 14l4 4m-4 3-2-2m4.5-2.5L4 20"/></svg>
+    王座厅</a>
+  <a class="d-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+    圣物殿</a>
+  <a class="d-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg>
+    誓约堂</a>
+  <a class="d-item" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    墓穴舆图</a>
+  <h4>墓穴层阶</h4>
+  <a class="d-item" href="#">深渊王座</a>
+  <a class="d-item" href="#">灰烬荒原</a>
+  <a class="d-item" href="#">钟塔回廊</a>
+  <a class="d-item" href="#">白骨深坑</a>
+  <a class="d-item" href="#">泣血礼拜堂</a>
+  <div class="foot">铭刻续写中。本季新增 <b>7</b> 座王座，由 <b>灰烬修士会</b> 复核入典。</div>
+</nav>
+
+<section class="vault">
+  <div class="dust"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="arch-frame">
+    <svg class="arch" viewBox="0 0 320 190" fill="none">
+      <path stroke="currentColor" stroke-width="2.6" d="M38 186 V104 C38 52 106 16 160 16 C214 16 282 52 282 104 V186"/>
+      <path stroke="currentColor" stroke-width="1.4" opacity=".55" d="M52 186 V108 C52 62 112 32 160 32 C208 32 268 62 268 108 V186"/>
+      <path stroke="currentColor" stroke-width="1" opacity=".3" d="M28 186 V100 C28 44 100 8 160 8 C220 8 292 44 292 100 V186"/>
+      <path class="goldline" d="M66 186 V112 C66 72 118 46 160 46 C202 46 254 72 254 112 V186"/>
+      <path stroke="currentColor" stroke-width="2.6" d="M20 186 H300"/>
+      <path stroke="currentColor" stroke-width="1.2" opacity=".5" d="M32 194 H288"/>
+    </svg>
+    <div class="arch-core">
+      <svg class="bonfire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+      </svg>
+      <h1>于此长眠者<br>未曾熄灭</h1>
+      <p class="sub">第七纪元 · 深渊王座攻略总志<br>三千余名远征者存档于此</p>
+      <span class="oath">启读圣典 →</span>
+    </div>
+  </div>
+  <div class="vault-stats">
+    <div class="stat"><div class="num">148</div><div class="lab">王座铭刻</div></div>
+    <div class="stat"><div class="num">2,417</div><div class="lab">圣物著录</div></div>
+    <div class="stat"><div class="num">9,532</div><div class="lab">篝火笔记</div></div>
+  </div>
+</section>
+
+<!-- 快径石阶 -->
+<nav class="steps">
+  <a class="on" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.5 17-.5-1-.5 1z"/><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25a8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="12" r="1"/></svg>
+    强敌</a>
+  <a href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+    圣物</a>
+  <a href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg>
+    誓约</a>
+  <a href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    舆图</a>
+</nav>
+
+<!-- 王座厅 -->
+<div class="plaque">
+  <span class="kicker">CHAPTER I</span><div class="rule"></div>
+  <h2>王座厅 · 强敌铭刻</h2><div class="rule"></div>
+</div>
+<div class="throne-list">
+  <article class="throne">
+    <div class="row">
+      <div class="arch-top">
+        <svg class="archmini" viewBox="0 0 118 130" preserveAspectRatio="none" fill="none">
+          <path stroke="currentColor" stroke-width="2.2" d="M14 130 V52 C14 28 44 12 59 12 C74 12 104 28 104 52 V130"/>
+          <path stroke="currentColor" stroke-width="1" opacity=".4" d="M24 130 V56 C24 34 48 22 59 22 C70 22 94 34 94 56 V130"/>
+        </svg>
+        <svg class="boss-rune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.5 17-.5-1-.5 1z"/><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25a8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="12" r="1"/></svg>
+      </div>
+      <div class="body">
+        <div class="epithet">深渊王座 · 其一</div>
+        <h4>烛骸王 莫尔甘斯</h4>
+        <p class="lure">持九百年不熄之烛骸而战。二阶段焚尽场地光照，唯有贴身缠斗方能借其焰窥见破绽。</p>
+      </div>
+    </div>
+    <div class="meta">
+      <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3L2 9.4h7.6z"/></svg>
+      陨落 41,208 次
+      <span class="dot"></span>难度 Ⅳ/Ⅴ
+    </div>
+  </article>
+
+  <article class="throne">
+    <div class="row">
+      <div class="arch-top">
+        <svg class="archmini" viewBox="0 0 118 130" preserveAspectRatio="none" fill="none">
+          <path stroke="currentColor" stroke-width="2.2" d="M14 130 V52 C14 28 44 12 59 12 C74 12 104 28 104 52 V130"/>
+          <path stroke="currentColor" stroke-width="1" opacity=".4" d="M24 130 V56 C24 34 48 22 59 22 C70 22 94 34 94 56 V130"/>
+        </svg>
+        <svg class="boss-rune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 19 6-6m-4.5 4.5L3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5m-2.672-8.328 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586M16 16l4 4m-1 1 2-2M5 14l4 4m-4 3-2-2m4.5-2.5L4 20"/></svg>
+      </div>
+      <div class="body">
+        <div class="epithet">灰烬荒原 · 其七</div>
+        <h4>断誓骑士 双生像</h4>
+        <p class="lure">一持巨剑、一执残盾的石化双生。二人同时存续时互为屏障，先碎其像者，方见真身。</p>
+      </div>
+    </div>
+    <div class="meta">
+      <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3L2 9.4h7.6z"/></svg>
+      陨落 27,551 次
+      <span class="dot"></span>难度 Ⅲ/Ⅴ
+    </div>
+  </article>
+
+  <article class="throne">
+    <div class="row">
+      <div class="arch-top">
+        <svg class="archmini" viewBox="0 0 118 130" preserveAspectRatio="none" fill="none">
+          <path stroke="currentColor" stroke-width="2.2" d="M14 130 V52 C14 28 44 12 59 12 C74 12 104 28 104 52 V130"/>
+          <path stroke="currentColor" stroke-width="1" opacity=".4" d="M24 130 V56 C24 34 48 22 59 22 C70 22 94 34 94 56 V130"/>
+        </svg>
+        <svg class="boss-rune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+      </div>
+      <div class="body">
+        <div class="epithet">钟塔回廊 · 其三</div>
+        <h4>守钟人 赛勒斯汀</h4>
+        <p class="lure">每十二次钟鸣召唤一场坠铃之雨。记熟钟序者可穿雨而行，贪刀者葬身钟底。</p>
+      </div>
+    </div>
+    <div class="meta">
+      <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3L2 9.4h7.6z"/></svg>
+      陨落 19,864 次
+      <span class="dot"></span>难度 Ⅳ/Ⅴ
+    </div>
+  </article>
+</div>
+
+<!-- 篝火笔记 -->
+<div class="plaque">
+  <span class="kicker">CHAPTER II</span><div class="rule"></div>
+  <h2>篝火旁的新笔记</h2><div class="rule"></div>
+</div>
+<aside class="bonfire-notes">
+  <div class="head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+    <h3>最新四则</h3>
+  </div>
+  <ul>
+    <li><a href="#">
+      <div class="when">灰烬纪 4012 年 · 昨夜</div>
+      <div class="what">烛骸王二阶段贴脸绕背节奏实测：向其持烛手外侧翻滚两次，必出七秒硬直。</div>
+      <div class="by">远征者 · 白灰游侠 记于深渊门前</div>
+    </a></li>
+    <li><a href="#">
+      <div class="when">灰烬纪 4012 年 · 三日前</div>
+      <div class="what">断誓骑士双生像：残盾侧打碎后巨剑侧会狂化，建议先留满精力条再敲第一锤。</div>
+      <div class="by">远征者 · 拾骨人艾德温 记于断桥石台</div>
+    </a></li>
+    <li><a href="#">
+      <div class="when">灰烬纪 4012 年 · 五日前</div>
+      <div class="what">守钟人钟序口诀勘误：第七钟为假钟，坠雨自第九钟始，先前圣典所录有误。</div>
+      <div class="by">远征者 · 钟楼下老兵 记于钟塔回廊</div>
+    </a></li>
+  </ul>
+  <a class="cinder-btn" href="#">翻阅全部 9,532 篇</a>
+</aside>
+
+<!-- 圣物殿 -->
+<div class="plaque">
+  <span class="kicker">CHAPTER III</span><div class="rule"></div>
+  <h2>圣物殿 · 本季新著录</h2><div class="rule"></div>
+</div>
+<div class="relic-list">
+  <div class="relic">
+    <div class="r1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 19 6-6m-4.5 4.5L3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5m-2.672-8.328 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586M16 16l4 4m-1 1 2-2M5 14l4 4m-4 3-2-2m4.5-2.5L4 20"/></svg>
+      <span class="tt">余烬重剑<span class="kind">兵刃</span></span>
+    </div>
+    <div class="r2"><span class="tier t-ember"><i class="pip"></i>余烬阶</span><span>斩击 182 · 蓄焰：第三击附燃</span></div>
+    <div class="r3">出处：烛骸王 莫尔甘斯 · 掉落 8%</div>
+  </div>
+  <div class="relic">
+    <div class="r1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+      <span class="tt">褪色圣徽<span class="kind">护符</span></span>
+    </div>
+    <div class="r2"><span class="tier"><i class="pip"></i>石阶</span><span>祈愿回复 +14 · 不惧钟鸣震慑</span></div>
+    <div class="r3">出处：泣血礼拜堂 · 忏悔室密龛</div>
+  </div>
+  <div class="relic">
+    <div class="r1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z"/></svg>
+      <span class="tt">钟序残卷<span class="kind">法典</span></span>
+    </div>
+    <div class="r2"><span class="tier"><i class="pip"></i>石阶</span><span>识破假钟 · 坠铃之雨伤害减半</span></div>
+    <div class="r3">出处：守钟人 赛勒斯汀 · 掉落 12%</div>
+  </div>
+  <div class="relic">
+    <div class="r1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+      <span class="tt">双生石心<span class="kind">护符</span></span>
+    </div>
+    <div class="r2"><span class="tier t-ember"><i class="pip"></i>余烬阶</span><span>受致命伤时以石身延续三息</span></div>
+    <div class="r3">出处：断誓骑士 双生像 · 掉落 5%</div>
+  </div>
+</div>
+
+<!-- 立誓石牌 -->
+<section class="covenant">
+  <h3>立下你的誓约</h3>
+  <p>在册远征者方可续写王座铭刻、<br>存档篝火笔记，于圣典年录留名。</p>
+  <button class="seal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+    点燃你的篝火
+  </button>
+</section>
+
+<footer class="dais">
+  <div class="sigil-line">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+    <span>灰烬圣典</span>
+  </div>
+  <div class="edict">灰烬纪 4012 年 · 深渊修士会 监修<br>凡于此长眠者，圣典皆录其名</div>
+</footer>
+
+<script>
+(function(){
+  var body=document.body,btn=document.getElementById('menuBtn'),
+      mask=document.getElementById('drawerMask'),close=document.getElementById('drawerClose');
+  function open(){body.classList.add('drawer-open')}
+  function shut(){body.classList.remove('drawer-open')}
+  btn.addEventListener('click',open);
+  mask.addEventListener('click',shut);
+  close.addEventListener('click',shut);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>拾行集 · 数字文库 — E-Ink 纸感</title>
+<style>
+  :root{
+    --paper:#F5F1E6; --ink:#2B2620; --ink2:#5A544A; --ink3:#8A8377;
+    --line:#D8D2C2; --accent:#B4690E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+  html,body{background:var(--paper)}
+  body{
+    color:var(--ink);
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,Georgia,serif;
+    font-size:18px;line-height:2.0;
+    position:relative;min-height:100vh;
+  }
+  /* 纸纹颗粒 + 自然暗角（无发光无渐变，暗角用明度差阴影实现） */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.055'/></feComponentTransfer></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+    background-repeat:repeat;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:51;
+    box-shadow:inset 0 0 140px rgba(43,38,32,.10);
+  }
+  /* E-Ink 刷新闪动：翻页硬切时的一记轻微闪动 */
+  @keyframes inkflash{0%{opacity:0}18%{opacity:.55}36%{opacity:.12}52%{opacity:.34}100%{opacity:0}}
+  #flash{position:fixed;inset:0;background:var(--paper);opacity:0;pointer-events:none;z-index:60}
+  #flash.on{animation:inkflash .26s steps(1,end) 1}
+  .mono{font-family:"Courier New",Consolas,"Noto Sans Mono CJK SC",monospace;font-size:13px;color:var(--ink3);letter-spacing:.04em}
+  a{color:inherit;text-decoration:none;cursor:pointer}
+  .hl{background:rgba(180,105,14,.26);padding:0 2px}
+  u.acc{text-decoration:none;border-bottom:2px solid var(--accent)}
+  /* ===== 装订线 ===== */
+  .binding{
+    position:fixed;left:0;top:0;bottom:0;width:64px;z-index:40;
+    border-right:1px solid var(--line);
+    background:rgba(43,38,32,.03);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .binding .vol{writing-mode:vertical-rl;letter-spacing:.5em;color:var(--ink3);font-size:14px}
+  .binding .holes{position:absolute;left:26px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding:56px 0}
+  .binding .holes i{display:block;width:9px;height:9px;border:1px solid var(--line);border-radius:50%;background:var(--paper)}
+  /* ===== 页面骨架 ===== */
+  .page{margin-left:64px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 48px}
+  header.mast{padding:44px 0 0;border-bottom:2px solid var(--ink)}
+  .mast-row{display:flex;align-items:baseline;justify-content:space-between}
+  .brand{font-size:36px;font-weight:700;letter-spacing:.22em}
+  .brand small{font-size:14px;letter-spacing:.35em;color:var(--ink3);font-weight:400;margin-left:16px;font-family:"Courier New",Consolas,monospace}
+  .issue{display:flex;gap:24px;align-items:baseline}
+  nav.main{display:flex;gap:40px;margin-top:18px;padding:12px 0 14px;border-top:1px solid var(--line)}
+  nav.main a{font-size:16px;color:var(--ink2);padding:2px 0;border-bottom:2px solid transparent}
+  nav.main a.act{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+  /* ===== 首页流 ===== */
+  .kicker{display:flex;align-items:center;gap:14px;margin:40px 0 18px}
+  .kicker h2{font-size:20px;font-weight:700;letter-spacing:.14em}
+  .kicker .rule{flex:1;height:1px;background:var(--line)}
+  .feature{display:grid;grid-template-columns:1fr 300px;gap:44px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+  .feature h1{font-size:32px;line-height:1.5;font-weight:700;margin:10px 0 6px}
+  .byline{display:flex;gap:18px;margin-bottom:14px}
+  .feature .excerpt p{margin-bottom:12px;text-align:justify}
+  .readmore{display:inline-block;margin-top:6px;font-size:16px;color:var(--accent);border-bottom:1px solid var(--accent)}
+  .cover{border:1px solid var(--line);padding:10px;background:var(--paper)}
+  .cover img{display:block;width:100%;filter:grayscale(1) contrast(1.02) brightness(1.02) sepia(.18);mix-blend-mode:multiply}
+  .cover .cap{margin-top:8px}
+  /* 目录：纸的物理逻辑分区，非 UI 卡片 */
+  .toc{margin:8px 0 40px}
+  .toc-item{display:grid;grid-template-columns:96px 1fr 210px 96px;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+  .toc-item .no{font-family:"Courier New",Consolas,monospace;color:var(--ink3);font-size:13px}
+  .toc-item .t{font-size:19px;font-weight:700}
+  .toc-item .t:hover{border-bottom:2px solid var(--accent)}
+  .toc-item .m{white-space:nowrap}
+  .toc-item .col{font-size:14px;color:var(--ink2);text-align:right}
+  /* 专栏横排 */
+  .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .cols3 h3{font-size:18px;font-weight:700;border-left:3px solid var(--ink);padding-left:12px;margin-bottom:10px}
+  .cols3 p{font-size:16px;color:var(--ink2);text-align:justify}
+  .cols3 .mono{margin-top:10px;display:block}
+  /* 撕边分隔 */
+  .tear{height:14px;margin:6px 0 30px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='14'><path d='M0 12 L5 7 L10 12 L15 6 L20 12 L24 8 L28 12' fill='none' stroke='%23D8D2C2' stroke-width='1'/></svg>");
+    background-repeat:repeat-x}
+  /* ===== 阅读页 ===== */
+  .reader{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+  .crumb{margin-bottom:26px}
+  .crumb a{color:var(--ink3);border-bottom:1px solid var(--line)}
+  .reader h1{font-size:30px;line-height:1.6;font-weight:700;margin:8px 0 4px}
+  .reader .meta{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .reader p{margin-bottom:16px;text-align:justify}
+  .reader blockquote{margin:20px 0;padding:6px 0 6px 24px;border-left:3px solid var(--ink);color:var(--ink2)}
+  .annot{position:relative;font-size:16px;color:var(--ink3);margin:18px 0}
+  .annot .pen{position:absolute;left:-58px;top:4px;width:44px;border-top:1px solid var(--ink3);transform:rotate(-4deg)}
+  .reader .endrule{margin-top:44px;text-align:center;color:var(--ink3);letter-spacing:.6em}
+  /* 折叠分区 */
+  .fold{margin:34px 0;border-top:1px dashed var(--line);position:relative}
+  .fold .lbl{position:absolute;top:-11px;left:24px;background:var(--paper);padding:0 10px}
+  footer.site{border-top:2px solid var(--ink);margin-top:20px;padding:26px 0 48px}
+  footer.site .wrap{display:flex;justify-content:space-between;align-items:baseline}
+  button.inkbtn{background:none;border:1px solid var(--ink);color:var(--ink);font-family:inherit;font-size:14px;padding:4px 14px;cursor:pointer}
+  button.inkbtn:hover{background:rgba(43,38,32,.06)}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="binding">
+  <div class="holes"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="vol">拾行集文庫 · 第肆拾壹卷</div>
+</div>
+<div id="flash"></div>
+
+<div class="page">
+  <header class="mast">
+    <div class="wrap">
+      <div class="mast-row">
+        <div class="brand">拾行集<small>SHIHANG COLLECTION</small></div>
+        <div class="issue mono">季刊 · <span id="today"></span> · 反射屏适配版</div>
+      </div>
+      <nav class="main">
+        <a class="act" data-go="home">文库</a>
+        <a data-go="columns">专栏</a>
+        <a data-go="about">刊行说明</a>
+        <span style="flex:1"></span>
+        <span class="mono" style="align-self:center">本卷收文 24 篇 · 计 18.6 万字</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== 首页视图 ===== -->
+  <section id="v-home">
+    <div class="wrap">
+      <div class="kicker"><h2>本期头条</h2><span class="rule"></span><span class="mono">卷四十一 · 首篇</span></div>
+      <div class="feature">
+        <div class="excerpt">
+          <span class="mono">散文 · 纸与山</span>
+          <h1>山里的信，要走七天</h1>
+          <div class="byline mono"><span>撰文 / 沈孤桐</span><span>8,412 字</span><span>约 34 分钟</span></div>
+          <p>邮差的自行车在<span class="hl">雾没散尽的岭道上摇过去</span>，铃声被松涛吃掉一半。我外祖母一辈子只收过三种信：家书、汇款单，和一张迟到七年的阵亡通知。她说纸是有重量的，那重量不在克数里，<span class="hl">在写信人搁笔时叹的那口气里</span>。</p>
+          <p>如今我住在城市里，消息以毫秒计抵达，反而没有一封信值得等七天。这一年我回山里住了七个月，替她把没写完的回信写完——写在一个白纸本上，不用电，<u class="acc">只在白天有光的时候读</u>。</p>
+          <a class="readmore" data-open="r1">继续阅读 →</a>
+        </div>
+        <figure class="cover">
+          <img src="https://picsum.photos/seed/shihang41/600/440" alt="本期配图：岭道与雾" loading="lazy">
+          <figcaption class="cap mono">图一 · 岭道，清晨六时四十分（原彩照做旧为单色墨调）</figcaption>
+        </figure>
+      </div>
+
+      <div class="kicker"><h2>本卷目录</h2><span class="rule"></span><span class="mono">共 24 篇，下列 6 篇</span></div>
+      <div class="toc">
+        <div class="toc-item"><span class="no">41-02</span><a class="t" data-open="r2">字模厂的最后一批铜模</a><span class="m mono">记事 · 6,208 字 · 25 分钟</span><span class="col">活字考</span></div>
+        <div class="toc-item"><span class="no">41-03</span><a class="t" data-open="r3">盐商账本里的明代物价</a><span class="m mono">考据 · 11,930 字 · 48 分钟</span><span class="col">故纸堆</span></div>
+        <div class="toc-item"><span class="no">41-05</span><a class="t" data-open="r4">一支荧光笔的克制</a><span class="m mono">随笔 · 3,106 字 · 13 分钟</span><span class="col">读书记</span></div>
+        <div class="toc-item"><span class="no">41-08</span><a class="t" data-open="r5">夜航船与慢邮路</a><span class="m mono">小说 · 15,220 字 · 61 分钟</span><span class="col">虚构</span></div>
+        <div class="toc-item"><span class="no">41-12</span><a class="t" data-open="r6">窗台上的二十四场雨</a><span class="m mono">自然笔记 · 4,551 字 · 18 分钟</span><span class="col">节气帖</span></div>
+      </div>
+
+      <div class="tear"></div>
+      <div class="kicker"><h2>常设专栏</h2><span class="rule"></span></div>
+      <div class="cols3">
+        <div><h3>活字考</h3><p>关于铅字、铜模与印刷车间的田野笔记。主笔老周在字模厂做了二十六年拣字工，如今把车间的声音一磅一磅誊成文字。</p><span class="mono">已刊 37 篇 · 上一期：41-02</span></div>
+        <div><h3>故纸堆</h3><p>从账本、地契、族谱里打捞被折算成银两的日常。每篇考据附原件摹本与勘误表，宁可慢，不可错。</p><span class="mono">已刊 21 篇 · 上一期：41-03</span></div>
+        <div><h3>节气帖</h3><p>按节气更新的自然笔记：一场雨的湿度、一株柿子的落果数。数据用手记，图画用钢笔，不接传感器。</p><span class="mono">已刊 96 篇 · 上一期：41-12</span></div>
+      </div>
+
+      <div class="fold"><span class="lbl mono">订阅 · 印在纸上的话</span></div>
+      <div class="cols3" style="grid-template-columns:2fr 1fr;align-items:center">
+        <p style="font-size:17px">《拾行集》季刊，每卷 24 篇，纸本与墨水屏同步刊行。墨水屏版<span class="hl">只在翻页时耗一次电</span>，一卷读毕约需充电两次；纸本随卷附一枚荧光笔头，划线以三处为限。</p>
+        <div style="text-align:right"><button class="inkbtn" data-toast="已登记：下卷刊行日（三月初一）前送达">预订下一卷</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 专栏视图 ===== -->
+  <section id="v-columns" hidden>
+    <div class="wrap">
+      <div class="kicker"><h2>全部专栏</h2><span class="rule"></span><span class="mono">五栏 · 各有主笔</span></div>
+      <div class="toc">
+        <div class="toc-item"><span class="no">栏一</span><span class="t">活字考</span><span class="m mono">37 篇 · 季更</span><span class="col">主笔 / 老周</span></div>
+        <div class="toc-item"><span class="no">栏二</span><span class="t">故纸堆</span><span class="m mono">21 篇 · 季更</span><span class="col">主笔 / 顾砚秋</span></div>
+        <div class="toc-item"><span class="no">栏三</span><span class="t">读书记</span><span class="m mono">44 篇 · 不定期</span><span class="col">轮值</span></div>
+        <div class="toc-item"><span class="no">栏四</span><span class="t">虚构</span><span class="m mono">18 篇 · 季更</span><span class="col">主笔 / 迟舟</span></div>
+        <div class="toc-item"><span class="no">栏五</span><span class="t">节气帖</span><span class="m mono">96 篇 · 逢节气更</span><span class="col">主笔 / 小满</span></div>
+      </div>
+      <div class="tear"></div>
+      <div class="kicker"><h2>栏四 · 虚构 · 本卷选段</h2><span class="rule"></span></div>
+      <div style="max-width:760px;padding-bottom:48px">
+        <p style="text-align:justify;color:var(--ink2)">夜航船过第三道闸时，邮包里的信忽然多了十封。<span class="hl">船工都不问来历</span>，只把油纸重新捆紧。闸口的灯是全河唯一的光，照见水面浮着一层薄薄的墨色——像有人在天上写了字，又涂掉了。</p>
+        <a class="readmore" data-open="r5">读全文《夜航船与慢邮路》 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 刊行说明 ===== -->
+  <section id="v-about" hidden>
+    <div class="wrap" style="max-width:760px;padding-bottom:64px">
+      <div class="kicker"><h2>刊行说明</h2><span class="rule"></span></div>
+      <p style="text-align:justify;margin-bottom:14px">《拾行集》创刊于二〇一一年，季刊。纸本由闽北一家仍用铜模的印厂承印，墨水屏版为本刊<span class="hl">唯一电子形态</span>：黑白显色、反射式阅读、翻页即刷新，不支持视频与实时行情——本刊立场是，阅读应当安静。</p>
+      <p style="text-align:justify;margin-bottom:14px">来稿要求：散文、考据、虚构均可，<u class="acc">全文用字不避冷僻，但禁止连续感叹号</u>。每稿由两位轮值编辑合议，审稿周期四十天，逾期未复可另投。</p>
+      <div class="fold"><span class="lbl mono">编辑部通讯</span></div>
+      <p class="mono" style="line-height:2.2">编辑部地址：闽北·纸寮巷 17 号（来信请附回邮信封）<br>电报挂号：SHIHANG 411 · 稿务：稿字第 2026-09 号</p>
+    </div>
+  </section>
+
+  <!-- ===== 阅读视图 ===== -->
+  <section id="v-reader" hidden>
+    <div class="reader">
+      <div class="crumb mono"><a data-go="home">← 返回目录</a></div>
+      <div id="r-body"><!-- 由 JS 填充 --></div>
+      <div class="endrule">◆ 全 文 完 ◆</div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="wrap">
+      <span class="mono">《拾行集》季刊 · 拾行集文庫 第肆拾壹卷 · 冬</span>
+      <span class="mono">本页为反射屏适配 · 无背光 · 翻页耗电</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var today=new Date();
+  document.getElementById('today').textContent=
+    today.getFullYear()+' 年 '+(today.getMonth()+1)+' 月 '+today.getDate()+' 日';
+
+  var ARTICLES={
+    r1:{col:'散文 · 纸与山',title:'山里的信，要走七天',by:'撰文 / 沈孤桐',meta:'8,412 字 · 约 34 分钟 · 本卷首篇',
+      body:[
+        '邮差的自行车在雾没散尽的岭道上摇过去，铃声被松涛吃掉一半。他叫阿照，在这条邮路上走了三十一年，从步行到自行车再到那辆会漏机油的三轮，唯一的规律是<span class="hl">每月初一、十五各一班</span>，风雨不改，雪天顺延。',
+        '我外祖母一辈子只收过三种信：家书、汇款单，和一张迟到七年的阵亡通知。她说纸是有重量的，那重量不在克数里，在写信人搁笔时叹的那口气里。她不识字，信由邻村教书先生念，念完她要把信纸对着日头看一遍——<u class="acc">她说光会替她检查字句</u>，漏了什么，影子知道。',
+        '这一年我回山里住了七个月，替她把没写完的回信写完。写在一个白纸本上，不用电，只在白天有光的时候读。夜里看不成的字，就留给第二天——这很像本刊的墨水屏版：屏幕不发光，字要借天光才肯见你。',
+        '信写完那一日，阿照的邮路也停了。最后一班，他把空邮包折成四折，压在我外祖母的门墩下。纸包上有三十一年磨出的折痕，一道一道，像树的年轮。']
+    },
+    r2:{col:'记事 · 活字考',title:'字模厂的最后一批铜模',by:'撰文 / 老周',meta:'6,208 字 · 约 25 分钟 · 专栏「活字考」37 之 37',
+      body:[
+        '字模厂的车间有四台铸字机，声音像四个人在楼下吵架，吵了四十年。去年冬天，最后一批铜模出厂：<span class="hl">宋一体，二号，共六千八百四十枚</span>，装了十一只樟木盒。',
+        '拣字架上按部首排字，我做了二十六年拣字工，闭着眼能摸到「水部」第三格。现在排版用软件，一行字的成本约等于零，铜模按枚算钱的日子结束了。但零成本的字没有重量——上一节说过，<u class="acc">重量在搁笔的那口气里</u>，铸模也一样，一炉铜水浇下去，师傅的呼吸是匀的，字才立得住。',
+        '这批铜模的去向是一间中学的活字课。孩子们排第一句话时选的是「山里有信」。他们在纸上压出第一个凹痕的时候，车间声音停了。']
+    },
+    r3:{col:'考据 · 故纸堆',title:'盐商账本里的明代物价',by:'撰文 / 顾砚秋',meta:'11,930 字 · 约 48 分钟 · 专栏「故纸堆」21 之 21',
+      body:[
+        '本文依据两淮盐商沈氏账簿残卷（万历二十年至二十八年），共四百一十一页，逐条摘录可核物价一 <span class="hl">一千二百余条</span>，按年归档。勘误表附卷末，共改前刊讹误七处。',
+        '仅举一端：万历二十三年，扬州白米每石银四钱三分；同一年，抄手砚一方纹银一两六钱，<u class="acc">砚与米的比价是三石七斗</u>。到了二十七年，米价涨至七钱一分，砚价反而落到一两二钱——账本不解释原因，我们只能看见数字沉默地换了位置。',
+        '账本最动人处不是大数，是页边的杂记：某日「雨，僱脚夫加二分」；某日「与小孙买糖，一分」。盐商不记感情，但物价替他记了。']
+    },
+    r4:{col:'随笔 · 读书记',title:'一支荧光笔的克制',by:'轮值编辑',meta:'3,106 字 · 约 13 分钟 · 专栏「读书记」44 之 44',
+      body:[
+        '本刊的电子版只配一种强调色：荧光橘，一支荧光笔的量级。这条规矩来自一次失败的排版：某一版试用过七种颜色标记不同主题，结果<span class="hl">没有一个读者记得任何一句被标的话</span>。',
+        '克制的道理很简单：划线是替记忆付费的，付费的额度有限，你才会只挑最要紧的三处。后来我们把「以三处为限」写进了订阅说明，读者反而满意——他们终于不必为一页纸上五颜六色的焦虑负责。',
+        '本文写到这里，刚好划了三处。到此为止。']
+    },
+    r5:{col:'小说 · 虚构',title:'夜航船与慢邮路',by:'撰文 / 迟舟',meta:'15,220 字 · 约 61 分钟 · 本卷选载，全文见纸本',
+      body:[
+        '夜航船过第三道闸时，邮包里的信忽然多了十封。船工都不问来历，只把油纸重新捆紧。闸口的灯是全河唯一的光，照见水面浮着一层薄薄的墨色——像有人在天上写了字，又涂掉了。',
+        '跑这条水线的规矩：信不拆、不催、不问去处的活人死讯。船老大姓桑，收信钱只收「跑腿钱」，一封两文，<span class="hl">绝无加急</span>。有人出十两银子求他快一晚，他说：水有水的脚程，我有我的。',
+        '（本卷选载前两节，第三、四节见纸本第四十一卷第 88 至 104 页。）']
+    },
+    r6:{col:'自然笔记 · 节气帖',title:'窗台上的二十四场雨',by:'撰文 / 小满',meta:'4,551 字 · 约 18 分钟 · 专栏「节气帖」96 之 96',
+      body:[
+        '谷雨，夜雨。窗台接水量杯刻度：11 毫米。雨从丑时下到辰时，落在瓦上与落在晾着的宣纸上声音不同——<span class="hl">宣纸吸声，瓦片传声</span>。',
+        '本篇手记记录全年二十四场有名字的雨。不用传感器，只用水杯、纸条和一支铅笔。数据可复核：每场雨附记录时刻与量杯读数，误记处以<u class="acc">删除线更正，不涂改</u>。',
+        '芒种前的最后一场雨来得急，量杯 6 毫米，时间只够盖住水杯——这一条的字迹被吹皱了，抄录如下，原样保留。']
+    }
+  };
+
+  var views={home:'v-home',columns:'v-columns',about:'v-about',reader:'v-reader'};
+
+  function flash(){
+    var f=document.getElementById('flash');
+    f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+  }
+  function show(name){
+    for(var k in views){document.getElementById(views[k]).hidden=(k!==name);}
+    flash();
+    window.scrollTo(0,0);
+    var navs=document.querySelectorAll('nav.main a');
+    for(var i=0;i<navs.length;i++){
+      navs[i].classList.toggle('act',navs[i].getAttribute('data-go')===name);
+    }
+  }
+  function openArticle(id){
+    var a=ARTICLES[id];if(!a)return;
+    var h='<span class="mono">'+a.col+'</span><h1>'+a.title+'</h1>'+
+      '<div class="meta mono">'+a.by+' · '+a.meta+'</div>';
+    for(var i=0;i<a.body.length;i++){h+='<p>'+a.body[i]+'</p>';}
+    document.getElementById('r-body').innerHTML=h;
+    show('reader');
+  }
+
+  var els=document.querySelectorAll('[data-go],[data-open]');
+  for(var i=0;i<els.length;i++){
+    els[i].addEventListener('click',function(){
+      var g=this.getAttribute('data-go'),o=this.getAttribute('data-open');
+      if(o){openArticle(o);}else if(g){show(g);}
+    });
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t&&t.getAttribute&&t.getAttribute('data-toast')){
+      var m=t.getAttribute('data-toast');t.textContent='已登记';t.disabled=true;
+      setTimeout(function(){t.textContent='已预订';},1400);
+    }
+  });
+})();
+</script>
+</body>
+</html>
