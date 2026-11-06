@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青禾优选 · 订单</title>
+<style>
+  :root{
+    --bg:#F1F1F1; --card:#FFFFFF; --text:#303030; --text-sub:#616161;
+    --primary:#008060; --primary-hover:#004C3F; --link:#005BD3;
+    --success:#047B5D; --caution:#FFE600; --warning:#FFB800; --critical:#C70A24;
+    --border:#E3E3E3; --shadow:0 1px 0 rgba(26,26,26,0.07);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:14px; font-weight:450; line-height:1.5;
+    max-width:520px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column;
+    box-shadow:0 0 0 1px var(--border);
+  }
+  .icon{width:16px;height:16px;flex:none;}
+  .icon-20{width:20px;height:20px;flex:none;}
+  /* ── 顶栏 ── */
+  .topbar{
+    position:sticky; top:0; z-index:10; background:var(--card); border-bottom:1px solid var(--border);
+    padding:8px 12px;
+  }
+  .topbar-row{display:flex; align-items:center; gap:8px;}
+  .store-switch{
+    display:flex; align-items:center; gap:8px; height:32px; padding:0 6px;
+    border-radius:8px; font-weight:650; font-size:14px; cursor:pointer;
+  }
+  .store-logo{
+    width:28px;height:28px;border-radius:8px;background:var(--primary);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+  }
+  .icon-btn{
+    width:32px;height:32px;border-radius:8px;border:none;background:transparent;
+    display:flex;align-items:center;justify-content:center;color:var(--text-sub);
+    cursor:pointer;transition:background 100ms cubic-bezier(0.25,0.1,0.25,1);
+  }
+  .icon-btn:hover{background:#F1F1F1;color:var(--text);}
+  .search-wrap{flex:1; position:relative; display:flex; align-items:center;}
+  .search-input{
+    width:100%; height:32px; border:1px solid var(--border); border-radius:8px;
+    padding:0 12px 0 32px; font-size:13px; font-weight:450; font-family:inherit;
+    color:var(--text); background:#FAFAFA; outline:none;
+    transition:box-shadow 200ms cubic-bezier(0.25,0.1,0.25,1), background 200ms;
+  }
+  .search-input::placeholder{color:#8A8A8A;}
+  .search-input:focus{background:#fff; box-shadow:0 0 0 2px var(--link);}
+  .search-wrap .icon{position:absolute; left:10px; color:#8A8A8A; pointer-events:none;}
+  .avatar{width:32px;height:32px;border-radius:50%;background:#005BD3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:650;flex:none;cursor:pointer;}
+  /* ── 页面主体 ── */
+  .page{flex:1; padding:12px 12px 76px;}
+  .page-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;}
+  .page-title{font-size:20px; font-weight:700; letter-spacing:-0.2px;}
+  /* 分段标签 */
+  .tabs{
+    display:flex; gap:8px; overflow-x:auto; padding:8px 0 12px;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    height:32px; padding:0 12px; border-radius:8px; border:1px solid #B9B9B9;
+    background:var(--card); font-size:13px; font-weight:450; color:var(--text);
+    font-family:inherit; cursor:pointer; white-space:nowrap;
+    display:inline-flex; align-items:center; gap:6px;
+    transition:background 100ms cubic-bezier(0.25,0.1,0.25,1);
+  }
+  .tab:hover{background:#FAFAFA;}
+  .tab.active{background:var(--primary); border-color:var(--primary); color:#fff; font-weight:550;}
+  .tab-count{font-size:12px; opacity:0.8;}
+  /* 概要条 */
+  .summary{
+    background:var(--card); border:1px solid var(--border); border-radius:8px;
+    box-shadow:var(--shadow); padding:12px 16px; display:flex; align-items:center; gap:12px;
+    margin-bottom:12px;
+  }
+  .summary-item{flex:1;}
+  .summary-label{font-size:12px; color:var(--text-sub);}
+  .summary-value{font-size:20px; font-weight:650; letter-spacing:-0.2px; font-variant-numeric:tabular-nums;}
+  .summary-delta{font-size:12px; font-weight:550; color:var(--success);}
+  /* 订单卡列表 */
+  .order-list{display:flex; flex-direction:column; gap:12px;}
+  .order-card{
+    background:var(--card); border:1px solid var(--border); border-radius:8px;
+    box-shadow:var(--shadow); padding:16px; cursor:pointer;
+    transition:background 100ms cubic-bezier(0.25,0.1,0.25,1);
+  }
+  .order-card:hover{background:#FAFAFA;}
+  .order-card-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;}
+  .order-no{color:var(--link); font-weight:550; font-size:13px;}
+  .badge{
+    display:inline-flex; align-items:center; gap:4px; height:20px; padding:0 8px;
+    border-radius:8px; font-size:12px; font-weight:550;
+  }
+  .badge-success{background:#CBF3EA; color:var(--success);}
+  .badge-caution{background:#FFF7D6; color:#8A6100;}
+  .badge-critical{background:#FFD4D4; color:var(--critical);}
+  .badge-dot{width:8px;height:8px;border-radius:50%;flex:none;}
+  .order-mid{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+  .avatar-sm{width:24px;height:24px;border-radius:50%;font-size:11px;font-weight:650;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;}
+  .customer-name{font-size:13px; font-weight:550; flex:1;}
+  .order-channel{font-size:12px; color:var(--text-sub); display:flex; align-items:center; gap:4px;}
+  .order-goods{font-size:13px; color:var(--text-sub); margin-bottom:12px;}
+  .order-goods b{color:var(--text); font-weight:550;}
+  .order-card-foot{display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px;}
+  .order-time{font-size:12px; color:var(--text-sub);}
+  .order-amount{font-size:16px; font-weight:650; letter-spacing:-0.2px; font-variant-numeric:tabular-nums;}
+  /* 悬浮主按钮 */
+  .fab-wrap{
+    position:sticky; bottom:68px; display:flex; justify-content:flex-end; padding:0 4px; margin-top:-56px;
+  }
+  /* 底部 Tab 栏 */
+  .tabbar{
+    position:sticky; bottom:0; background:var(--card); border-top:1px solid var(--border);
+    display:flex; padding:4px 8px calc(4px + env(safe-area-inset-bottom));
+  }
+  .tab-item{
+    flex:1; height:52px; border:none; background:transparent; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    color:var(--text-sub); font-family:inherit; font-size:11px; font-weight:450;
+    transition:color 100ms cubic-bezier(0.25,0.1,0.25,1);
+  }
+  .tab-item.active{color:var(--primary); font-weight:650;}
+  /* Toast */
+  .toast{
+    position:fixed; left:50%; bottom:88px; transform:translate(-50%,16px);
+    background:var(--card); border:1px solid var(--border); border-radius:8px;
+    box-shadow:0 4px 12px rgba(26,26,26,0.12); padding:10px 16px;
+    display:flex; align-items:center; gap:8px; font-size:13px; font-weight:550;
+    opacity:0; pointer-events:none; max-width:340px;
+    transition:opacity 200ms cubic-bezier(0.25,0.1,0.25,1), transform 200ms cubic-bezier(0.25,0.1,0.25,1);
+    z-index:50;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  .toast .icon{color:var(--success);}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="store-switch">
+      <span class="store-logo">青</span>
+      <svg class="icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9l6 6l6-6"/></svg>
+    </div>
+    <div class="search-wrap">
+      <svg class="icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6"/></svg>
+      <input class="search-input" id="globalSearch" placeholder="搜索订单">
+    </div>
+    <div class="avatar" aria-label="账号：林晚">林</div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1 class="page-title">订单</h1>
+    <button class="icon-btn" id="bellBtn" aria-label="通知">
+      <svg class="icon-20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6M9 17v1a3 3 0 0 0 6 0v-1"/></svg>
+    </button>
+  </div>
+
+  <section class="summary" aria-label="今日概览">
+    <div class="summary-item">
+      <div class="summary-label">今日成交</div>
+      <div class="summary-value">¥12,847</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">待发货</div>
+      <div class="summary-value">23</div>
+      <div class="summary-delta">↑ 8.6% 较昨日</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">待付款</div>
+      <div class="summary-value">9</div>
+      <div class="summary-delta" style="color:var(--warning);">4 单超 24 小时</div>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="订单筛选">
+    <button class="tab active" role="tab" aria-selected="true">全部 <span class="tab-count">128</span></button>
+    <button class="tab" role="tab">待付款 <span class="tab-count">9</span></button>
+    <button class="tab" role="tab">待发货 <span class="tab-count">23</span></button>
+    <button class="tab" role="tab">已完成 <span class="tab-count">86</span></button>
+    <button class="tab" role="tab">售后 <span class="tab-count">3</span></button>
+  </div>
+
+  <section class="order-list" aria-label="订单列表" id="orderList">
+    <article class="order-card" data-toast="已打开订单 #10248">
+      <div class="order-card-top">
+        <span class="order-no">#10248</span>
+        <span class="badge badge-caution"><span class="badge-dot" style="background:var(--warning);"></span>待发货</span>
+      </div>
+      <div class="order-mid">
+        <span class="avatar-sm" style="background:#008060;">苏</span>
+        <span class="customer-name">苏婉宁</span>
+        <span class="order-channel">
+          <svg class="icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7H3l2-4h14l2 4M5 21V10.85M19 21V10.85M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>
+          微信小程序
+        </span>
+      </div>
+      <div class="order-goods">冷萃乌龙茶包 ×2、白瓷品茗杯 ×1 <b>共 3 件</b></div>
+      <div class="order-card-foot">
+        <span class="order-time">今天 09:42 · 已付款</span>
+        <span class="order-amount">¥328.00</span>
+      </div>
+    </article>
+
+    <article class="order-card" data-toast="已打开订单 #10247">
+      <div class="order-card-top">
+        <span class="order-no">#10247</span>
+        <span class="badge badge-success"><span class="badge-dot" style="background:var(--success);"></span>已发货</span>
+      </div>
+      <div class="order-mid">
+        <span class="avatar-sm" style="background:#6C4BB4;">程</span>
+        <span class="customer-name">程一舟</span>
+        <span class="order-channel">
+          <svg class="icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7H3l2-4h14l2 4M5 21V10.85M19 21V10.85M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>
+          门店 POS
+        </span>
+      </div>
+      <div class="order-goods">手工粗陶盖碗礼盒 ×1 <b>共 1 件</b></div>
+      <div class="order-card-foot">
+        <span class="order-time">今天 09:15 · 顺丰已揽收</span>
+        <span class="order-amount">¥1,180.00</span>
+      </div>
+    </article>
+
+    <article class="order-card" data-toast="已打开订单 #10246">
+      <div class="order-card-top">
+        <span class="order-no">#10246</span>
+        <span class="badge badge-caution"><span class="badge-dot" style="background:var(--warning);"></span>待付款</span>
+      </div>
+      <div class="order-mid">
+        <span class="avatar-sm" style="background:#005BD3;">贺</span>
+        <span class="customer-name">贺明轩</span>
+        <span class="order-channel">
+          <svg class="icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7H3l2-4h14l2 4M5 21V10.85M19 21V10.85M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>
+          线上商城
+        </span>
+      </div>
+      <div class="order-goods">桂花冷泡瓶 ×1 <b>共 1 件</b></div>
+      <div class="order-card-foot">
+        <span class="order-time">今天 08:58 · 剩余 22 小时</span>
+        <span class="order-amount">¥89.90</span>
+      </div>
+    </article>
+
+    <article class="order-card" data-toast="已打开订单 #10245">
+      <div class="order-card-top">
+        <span class="order-no">#10245</span>
+        <span class="badge badge-critical"><span class="badge-dot" style="background:var(--critical);"></span>缺货</span>
+      </div>
+      <div class="order-mid">
+        <span class="avatar-sm" style="background:#C05621;">孟</span>
+        <span class="customer-name">孟知遥</span>
+        <span class="order-channel">
+          <svg class="icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7H3l2-4h14l2 4M5 21V10.85M19 21V10.85M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>
+          微信小程序
+        </span>
+      </div>
+      <div class="order-goods">冷萃乌龙茶包 ×3、竹制茶则 ×1 <b>共 4 件</b></div>
+      <div class="order-card-foot">
+        <span class="order-time">昨天 21:36 · 已付款</span>
+        <span class="order-amount">¥456.80</span>
+      </div>
+    </article>
+
+    <article class="order-card" data-toast="已打开订单 #10244">
+      <div class="order-card-top">
+        <span class="order-no">#10244</span>
+        <span class="badge badge-success"><span class="badge-dot" style="background:var(--success);"></span>已发货</span>
+      </div>
+      <div class="order-mid">
+        <span class="avatar-sm" style="background:#0B7285;">阮</span>
+        <span class="customer-name">阮清越</span>
+        <span class="order-channel">
+          <svg class="icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7H3l2-4h14l2 4M5 21V10.85M19 21V10.85M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg>
+          线上商城
+        </span>
+      </div>
+      <div class="order-goods">年终茶礼定制套装 ×2 <b>共 2 件</b></div>
+      <div class="order-card-foot">
+        <span class="order-time">昨天 20:11 · 京东派送中</span>
+        <span class="order-amount">¥2,064.00</span>
+      </div>
+    </article>
+  </section>
+
+  <div class="fab-wrap">
+    <button class="btn-fab" id="createBtn" aria-label="创建订单" style="
+      width:48px;height:48px;border-radius:8px;border:none;background:var(--primary);
+      color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+      box-shadow:0 2px 6px rgba(26,26,26,0.16);transition:background 100ms cubic-bezier(0.25,0.1,0.25,1);
+    " onmouseover="this.style.background='#004C3F'" onmouseout="this.style.background='#008060'">
+      <svg class="icon-20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/></svg>
+    </button>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="底部导航">
+  <button class="tab-item" data-nav="首页">
+    <svg class="icon-20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12H3l9-9l9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>
+    首页
+  </button>
+  <button class="tab-item active" data-nav="订单">
+    <svg class="icon-20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m12 3l8 4.5v9L12 21l-8-4.5v-9zm0 9l8-4.5M12 12v9m0-9L4 7.5m12-2.25l-8 4.5"/></svg>
+    订单
+  </button>
+  <button class="tab-item" data-nav="商品">
+    <svg class="icon-20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 9h1m-1 4h6m-6 4h6"/></svg>
+    商品
+  </button>
+  <button class="tab-item" data-nav="数据">
+    <svg class="icon-20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19h16M4 15l4-6l4 2l4-5l4 4"/></svg>
+    数据
+  </button>
+  <button class="tab-item" data-nav="设置">
+    <svg class="icon-20" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37c1 .608 2.296.07 2.572-1.065"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/></svg>
+    设置
+  </button>
+</nav>
+
+<div class="toast" id="toast">
+  <svg class="icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path d="m9 12l2 2l4-4"/></svg>
+  <span id="toastText">已完成</span>
+</div>
+
+<script>
+  var toastTimer = null;
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    document.getElementById('toastText').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+  document.querySelectorAll('[data-toast]').forEach(function(card){
+    card.addEventListener('click', function(){ showToast(card.getAttribute('data-toast') + ' 详情'); });
+  });
+  document.querySelectorAll('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(t){
+        t.classList.remove('active'); t.setAttribute('aria-selected','false');
+      });
+      tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+      showToast('已切换到「' + tab.textContent.trim().replace(/\d+$/,'').trim() + '」');
+    });
+  });
+  document.querySelectorAll('.tab-item').forEach(function(item){
+    item.addEventListener('click', function(){
+      document.querySelectorAll('.tab-item').forEach(function(t){ t.classList.remove('active'); });
+      item.classList.add('active');
+      showToast('已切换到「' + item.getAttribute('data-nav') + '」');
+    });
+  });
+  document.getElementById('createBtn').addEventListener('click', function(){
+    showToast('已创建草稿订单 #10249');
+  });
+  document.getElementById('bellBtn').addEventListener('click', function(){
+    showToast('3 条未读通知：库存告急、退款待审、账单已出');
+  });
+  document.getElementById('globalSearch').addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && this.value){
+      showToast('已为你搜索“' + this.value + '”');
+    }
+  });
+</script>
+</body>
+</html>
