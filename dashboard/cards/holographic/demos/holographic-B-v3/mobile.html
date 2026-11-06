@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>虹屿 HOLOISLE — 全息贴纸研究所（移动版）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#3A3A46;
+    --ink-soft:#7A7A8C;
+    --pink:#FFD6E8;
+    --lemon:#FFF3C4;
+    --ice:#C9F2FF;
+    --mint:#7FE3D4;
+    --lilac:#E4D9FF;
+    --holo:linear-gradient(120deg,#FFD6E8 0%,#FFF3C4 22%,#C9F2FF 45%,#7FE3D4 68%,#E4D9FF 100%);
+    --shadow-sticker:0 6px 18px rgba(58,58,70,.08),0 2px 6px rgba(58,58,70,.05);
+    --shadow-foil:0 10px 28px rgba(228,217,255,.45),0 4px 10px rgba(58,58,70,.06);
+  }
+  html{ font-size:16px; }
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    color:var(--ink);
+    background:#FDFBFF;
+    line-height:1.7;
+    min-height:100vh;
+    display:flex; flex-direction:column;
+  }
+  main{ flex:1; padding-bottom:86px; }
+
+  .aurora-bg{
+    position:fixed; inset:0; z-index:-2;
+    background:
+      radial-gradient(520px 380px at 90% -4%, rgba(255,214,232,.55), transparent 62%),
+      radial-gradient(480px 360px at -10% 12%, rgba(201,242,255,.55), transparent 60%),
+      radial-gradient(420px 320px at 105% 70%, rgba(228,217,255,.5), transparent 60%),
+      radial-gradient(400px 300px at -8% 88%, rgba(127,227,212,.35), transparent 60%),
+      #FDFBFF;
+  }
+  .foil-lines{
+    position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.35;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,.5) 0 1px, transparent 1px 7px);
+    mix-blend-mode:overlay;
+  }
+
+  /* 顶栏 */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; gap:14px;
+    padding:14px 18px;
+    background:rgba(253,251,255,.8); backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(228,217,255,.6);
+  }
+  .logo{ display:flex; align-items:center; gap:10px; font-size:17px; font-weight:800; letter-spacing:1px; }
+  .logo-ring{ width:28px; height:28px; border-radius:50%; background:var(--holo); position:relative; flex:none; }
+  .logo-ring::before{ content:""; position:absolute; inset:4px; border-radius:50%; background:#FDFBFF; }
+  .logo-ring::after{ content:""; position:absolute; inset:9px; border-radius:50%; background:var(--holo); }
+  .cart-chip{ margin-left:auto; display:flex; align-items:center; gap:7px; font-size:12px; background:#fff; border:1px solid rgba(228,217,255,.8); border-radius:999px; padding:6px 12px; box-shadow:var(--shadow-sticker); }
+  .cart-chip .n{ background:var(--holo); border-radius:999px; font-size:11px; padding:0 8px; font-weight:700; }
+
+  /* HERO（移动：紧凑单列） */
+  .hero{ position:relative; padding:26px 18px 8px; overflow:hidden; }
+  .hero-tag{ display:inline-flex; align-items:center; gap:8px; font-size:11px; background:rgba(255,255,255,.72); border:1px solid rgba(255,214,232,.9); border-radius:999px; padding:5px 12px; box-shadow:var(--shadow-sticker); }
+  .hero-tag .dot{ width:8px; height:8px; border-radius:50%; background:var(--holo); flex:none; }
+  h1{ font-size:30px; line-height:1.3; margin:14px 0 10px; font-weight:800; }
+  .holo-text{
+    background:var(--holo);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    -webkit-text-stroke:.8px rgba(122,122,140,.28);
+    text-shadow:0 2px 8px rgba(201,242,255,.35);
+    background-size:200% 100%;
+  }
+  .hero p.lead{ color:var(--ink-soft); font-size:13px; margin-bottom:18px; }
+  .hero-cta{ display:flex; gap:12px; align-items:center; margin-bottom:20px; }
+  .btn-primary{ position:relative; overflow:hidden; font-size:14px; font-weight:700; color:var(--ink); text-decoration:none; background:var(--holo); padding:11px 26px; border-radius:999px; box-shadow:var(--shadow-foil); transition:transform .3s, box-shadow .3s; display:inline-block; }
+  .btn-primary::after{ content:""; position:absolute; top:-70%; bottom:-70%; left:-45%; width:32%; background:linear-gradient(105deg,transparent,rgba(255,255,255,.9),transparent); transform:skewX(-18deg); animation:sweep 4.5s ease-in-out infinite; }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{ font-size:12px; color:var(--ink-soft); text-decoration:none; border-bottom:1px dashed rgba(122,122,140,.5); padding-bottom:2px; }
+
+  /* hero 视觉：单张贴纸卡 + 圆环泡泡 */
+  .hero-visual{ position:relative; height:210px; margin:6px 4px 0; }
+  .foil-card{ position:absolute; border-radius:18px; background:var(--holo); background-size:200% 100%; box-shadow:var(--shadow-foil); overflow:hidden; transition:transform .3s, background-position .6s; }
+  .foil-card::before{ content:""; position:absolute; inset:0; background:linear-gradient(115deg,rgba(255,255,255,.6),transparent 35%,transparent 62%,rgba(255,255,255,.5)); }
+  .foil-card::after{ content:""; position:absolute; top:-70%; bottom:-70%; left:-45%; width:32%; background:linear-gradient(105deg,transparent,rgba(255,255,255,.9),transparent); transform:skewX(-18deg); animation:sweep 5s ease-in-out infinite; }
+  .fc-main{ width:72%; height:150px; right:2%; top:18px; transform:rotate(3deg); }
+  .fc-main .fc-inner{ position:relative; z-index:2; padding:16px; height:100%; display:flex; flex-direction:column; justify-content:flex-end; }
+  .fc-inner .k{ font-size:10px; letter-spacing:2px; opacity:.75; }
+  .fc-inner .t{ font-size:16px; font-weight:800; }
+  .fc-inner .p{ font-size:11px; }
+  .fc-circle{ width:110px; height:110px; left:0; top:0; border-radius:50%; transform:rotate(-8deg); animation:float 6s ease-in-out infinite; }
+  .ring-deco{ position:absolute; border-radius:50%; border:2px dashed rgba(122,122,140,.35); }
+  .ring-1{ width:64px; height:64px; right:8px; bottom:0; }
+  .bubble{ position:absolute; border-radius:50%; background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.95), rgba(201,242,255,.5) 45%, rgba(228,217,255,.4)); box-shadow:var(--shadow-sticker); animation:float 7s ease-in-out infinite; }
+  .bb-1{ width:26px; height:26px; right:34%; top:4px; animation-delay:1.4s; }
+
+  @keyframes sweep{ 0%{ left:-45%; } 55%{ left:115%; } 100%{ left:115%; } }
+  @keyframes float{ 0%,100%{ translate:0 0; } 50%{ translate:0 -10px; } }
+
+  /* 分区通用 */
+  section{ padding:34px 18px 0; }
+  .sec-head{ margin-bottom:16px; }
+  .sec-head h2{ font-size:20px; font-weight:800; }
+  .sec-head p{ color:var(--ink-soft); font-size:12px; margin-top:2px; }
+  .sec-head a{ font-size:12px; color:var(--ink-soft); text-decoration:none; border-bottom:1px dashed rgba(122,122,140,.5); }
+
+  /* 系列精选：单列大卡 */
+  .series{ position:relative; background:#fff; border-radius:18px; box-shadow:var(--shadow-sticker); overflow:hidden; margin-bottom:16px; transition:transform .3s, box-shadow .3s; }
+  .series:hover{ transform:translateY(-4px); box-shadow:var(--shadow-foil); }
+  .series .swatch{ height:132px; position:relative; background-size:200% 100%; transition:background-position .6s; }
+  .series:hover .swatch{ background-position:80% 0; }
+  .series .swatch::after{ content:""; position:absolute; top:-60%; bottom:-60%; left:-45%; width:32%; background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent); transform:skewX(-18deg); animation:sweep 5.5s ease-in-out infinite; }
+  .series .badge{ position:absolute; top:12px; left:12px; z-index:2; font-size:10px; font-weight:700; background:rgba(255,255,255,.85); border-radius:999px; padding:3px 10px; }
+  .series .body{ padding:14px 16px 16px; }
+  .series .body h3{ font-size:16px; font-weight:700; }
+  .series .body .desc{ font-size:12px; color:var(--ink-soft); margin:3px 0 10px; }
+  .series .foot{ display:flex; align-items:center; justify-content:space-between; }
+  .price{ font-size:17px; font-weight:800; }
+  .price small{ font-size:11px; font-weight:400; color:var(--ink-soft); }
+  .pill{ font-size:12px; border:1px solid rgba(127,227,212,.8); border-radius:999px; padding:5px 14px; transition:background .3s; }
+  .series:hover .pill{ background:rgba(127,227,212,.18); }
+  .sw-1{ background-image:linear-gradient(120deg,#FFD6E8,#FFF3C4 30%,#C9F2FF 60%,#E4D9FF); }
+  .sw-2{ background-image:linear-gradient(120deg,#C9F2FF,#7FE3D4 35%,#FFF3C4 70%,#FFD6E8); }
+  .sw-3{ background-image:linear-gradient(120deg,#E4D9FF,#FFD6E8 30%,#FFF3C4 60%,#7FE3D4); }
+
+  /* 定制工坊：精简三步 + 预览条 */
+  .atelier{ position:relative; border-radius:20px; background:rgba(255,255,255,.78); border:1px solid rgba(228,217,255,.8); box-shadow:var(--shadow-foil); padding:20px 18px; overflow:hidden; }
+  .atelier::before{ content:""; position:absolute; top:-70%; bottom:-70%; left:-45%; width:28%; background:linear-gradient(105deg,transparent,rgba(255,255,255,.8),transparent); transform:skewX(-18deg); animation:sweep 6.5s ease-in-out infinite; }
+  .steps{ display:flex; flex-direction:column; gap:14px; position:relative; z-index:2; }
+  .step{ display:flex; gap:12px; align-items:flex-start; }
+  .step .no{ width:32px; height:32px; flex:none; border-radius:50%; background:var(--holo); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; box-shadow:var(--shadow-sticker); position:relative; }
+  .step .no::before{ content:""; position:absolute; inset:3px; border-radius:50%; border:1.5px solid rgba(255,255,255,.9); }
+  .step h4{ font-size:14px; font-weight:700; }
+  .step p{ font-size:12px; color:var(--ink-soft); }
+  .preview{ position:relative; z-index:2; margin-top:16px; height:130px; border-radius:16px; background:var(--holo); background-size:220% 100%; box-shadow:var(--shadow-sticker); overflow:hidden; transition:background-image .3s; }
+  .preview::before{ content:""; position:absolute; inset:0; background:linear-gradient(115deg,rgba(255,255,255,.6),transparent 35%,transparent 60%,rgba(255,255,255,.5)); }
+  .preview .inner{ position:relative; z-index:2; padding:14px 16px; height:100%; display:flex; flex-direction:column; justify-content:space-between; }
+  .preview .inner .top{ display:flex; justify-content:space-between; font-size:10px; letter-spacing:2px; opacity:.8; }
+  .preview .inner .name{ font-size:20px; font-weight:800; }
+  .preview .inner .sku{ display:flex; gap:8px; flex-wrap:wrap; }
+  .preview .inner .sku i{ font-style:normal; font-size:10px; background:rgba(255,255,255,.75); border-radius:999px; padding:3px 10px; }
+  .preview-options{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; position:relative; z-index:2; }
+  .opt{ font-size:12px; background:#fff; border:1px solid rgba(228,217,255,.9); border-radius:999px; padding:6px 13px; cursor:pointer; box-shadow:var(--shadow-sticker); transition:transform .3s; }
+  .opt:hover{ transform:translateY(-2px); }
+  .opt.on{ background:var(--holo); font-weight:700; border-color:transparent; }
+
+  /* 月度虹彩盒 */
+  .sub-card{ position:relative; border-radius:20px; background:var(--holo); background-size:200% 100%; padding:22px 18px; box-shadow:var(--shadow-foil); overflow:hidden; transition:background-position .6s; }
+  .sub-card::after{ content:""; position:absolute; top:-70%; bottom:-70%; left:-45%; width:32%; background:linear-gradient(105deg,transparent,rgba(255,255,255,.9),transparent); transform:skewX(-18deg); animation:sweep 5.5s ease-in-out infinite; }
+  .sub-card h2{ font-size:20px; font-weight:800; position:relative; z-index:2; }
+  .sub-card .lead{ font-size:12px; margin:8px 0 14px; opacity:.85; position:relative; z-index:2; }
+  .sub-list{ list-style:none; display:flex; flex-direction:column; gap:8px; font-size:13px; position:relative; z-index:2; margin-bottom:16px; }
+  .sub-list li{ display:flex; align-items:center; gap:9px; }
+  .sub-list .ring-ic{ width:16px; height:16px; flex:none; border-radius:50%; border:2px solid rgba(58,58,70,.55); position:relative; }
+  .sub-list .ring-ic::after{ content:""; position:absolute; inset:3px; border-radius:50%; background:rgba(58,58,70,.55); }
+  .sub-price{ position:relative; z-index:2; background:rgba(255,255,255,.82); border-radius:16px; padding:16px 18px; box-shadow:var(--shadow-sticker); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .sub-price .p{ font-size:26px; font-weight:800; }
+  .sub-price .p small{ font-size:12px; font-weight:400; color:var(--ink-soft); }
+  .sub-price .d{ font-size:11px; color:var(--ink-soft); }
+  .btn-sub{ font-size:13px; font-weight:700; color:var(--ink); text-decoration:none; background:var(--holo); padding:10px 22px; border-radius:999px; box-shadow:var(--shadow-sticker); white-space:nowrap; }
+
+  /* 底部 Tab 导航 */
+  .tabbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:60;
+    display:flex; justify-content:space-around; align-items:center;
+    background:rgba(253,251,255,.9); backdrop-filter:blur(14px);
+    border-top:1px solid rgba(228,217,255,.7);
+    padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+  }
+  .tab{ display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; color:var(--ink-soft); text-decoration:none; transition:color .3s; }
+  .tab.on, .tab:hover{ color:var(--ink); }
+  .tab .ic{ width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .tab.on .ic{ background:var(--holo); }
+
+  /* 页脚 */
+  footer{ padding:30px 18px 20px; border-top:1px solid rgba(228,217,255,.7); margin-top:34px; }
+  footer .fn{ font-size:11px; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="aurora-bg"></div>
+<div class="foil-lines"></div>
+
+<div class="topbar">
+  <div class="logo"><span class="logo-ring"></span>虹屿 HOLOISLE</div>
+  <span class="cart-chip">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#3A3A46" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" stroke="#7FE3D4" stroke-width="1.6"/></svg>
+    购物袋 <span class="n">3</span>
+  </span>
+</div>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-tag"><span class="dot"></span>本季新箔 · 「浅海虹膜」已上架</span>
+    <h1>把一片<span class="holo-text">会流转的虹彩</span>贴进日常</h1>
+    <p class="lead">全息贴纸研究所 · 五段低饱和虹膜渐变手工调箔，光泽随角度轻转。</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#series">逛逛本周新箔</a>
+      <a class="btn-ghost" href="#atelier">定制箔面 →</a>
+    </div>
+    <div class="hero-visual">
+      <div class="foil-card fc-main">
+        <div class="fc-inner">
+          <span class="k">HOLOISLE · NO.09</span>
+          <span class="t">浅海虹膜 · 镭射大贴</span>
+          <span class="p">120mm 圆形主贴 · 防水箔面</span>
+        </div>
+      </div>
+      <div class="foil-card fc-circle"></div>
+      <div class="ring-deco ring-1"></div>
+      <div class="bubble bb-1"></div>
+    </div>
+  </div>
+
+  <!-- 系列精选 -->
+  <section id="series">
+    <div class="sec-head">
+      <h2>本周系列精选</h2>
+      <p>每季四个系列，一种情绪一张箔 · 共 217 种花色</p>
+    </div>
+    <div class="series">
+      <div class="swatch sw-1"><span class="badge">新箔</span></div>
+      <div class="body">
+        <h3>樱粉汽水</h3>
+        <div class="desc">圆环贴纸 ×24 · 手账装饰系</div>
+        <div class="foot"><span class="price">¥32 <small>/ 套</small></span><span class="pill">加入购物袋</span></div>
+      </div>
+    </div>
+    <div class="series">
+      <div class="swatch sw-2"><span class="badge">热卖 · 月售 1,204</span></div>
+      <div class="body">
+        <h3>薄荷水波</h3>
+        <div class="desc">弧线长条贴 ×16 · 拼贴底纹系</div>
+        <div class="foot"><span class="price">¥28 <small>/ 套</small></span><span class="pill">加入购物袋</span></div>
+      </div>
+    </div>
+    <div class="series">
+      <div class="swatch sw-3"><span class="badge">限量 500</span></div>
+      <div class="body">
+        <h3>柠光鱼鳞</h3>
+        <div class="desc">虹膜圆片贴 ×30 · 大面积铺陈系</div>
+        <div class="foot"><span class="price">¥45 <small>/ 套</small></span><span class="pill">加入购物袋</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 定制工坊 -->
+  <section id="atelier">
+    <div class="sec-head">
+      <h2>定制工坊</h2>
+      <p>调一层你自己的箔 · 7 天出样，起订 50 张</p>
+    </div>
+    <div class="atelier">
+      <div class="steps">
+        <div class="step"><span class="no">1</span><div><h4>选一段虹膜底</h4><p>五段渐变自由排序，或从现成花色起步。</p></div></div>
+        <div class="step"><span class="no">2</span><div><h4>定形状与箔纹</h4><p>圆环 / 泡泡 / 异形模切，可叠拉丝细纹。</p></div></div>
+        <div class="step"><span class="no">3</span><div><h4>出样确认后批量出箔</h4><p>3 张实体小样寄送，5 个工作日发货。</p></div></div>
+      </div>
+      <div class="preview" id="pv">
+        <div class="inner">
+          <div class="top"><span>ATELIER</span><span>实时预览</span></div>
+          <div class="name" id="pvName">浅海虹膜</div>
+          <div class="sku"><i>防水箔面</i><i id="pvShape">圆环模切</i><i>起订 50 张</i></div>
+        </div>
+      </div>
+      <div class="preview-options">
+        <span class="opt on" data-name="浅海虹膜" data-g="120deg,#FFD6E8 0%,#FFF3C4 22%,#C9F2FF 45%,#7FE3D4 68%,#E4D9FF 100%">浅海虹膜</span>
+        <span class="opt" data-name="柠光鱼鳞" data-g="120deg,#FFF3C4 0%,#C9F2FF 35%,#E4D9FF 70%,#FFD6E8 100%">柠光鱼鳞</span>
+        <span class="opt" data-shape="泡泡模切">改泡泡模切</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 月度虹彩盒 -->
+  <section id="subscribe">
+    <div class="sec-head">
+      <h2>月度虹彩盒</h2>
+      <p>每月 8 号寄出当月限定箔面</p>
+    </div>
+    <div class="sub-card">
+      <p class="lead">3 套限定贴纸 + 1 张调箔手记；订阅满 6 个月赠定制姓名箔一枚。</p>
+      <ul class="sub-list">
+        <li><span class="ring-ic"></span>当月 3 套限定系列先享</li>
+        <li><span class="ring-ic"></span>调箔手记与色卡小样</li>
+        <li><span class="ring-ic"></span>会员价 9 折叠加 · 随时暂停</li>
+      </ul>
+      <div class="sub-price">
+        <div>
+          <div class="p">¥69<small> / 月</small></div>
+          <div class="d">单买约 ¥96，月省 ¥27</div>
+        </div>
+        <a class="btn-sub" href="#subscribe">立即订阅</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="fn">© 2026 虹屿 HOLOISLE 全息贴纸研究所 · 本页面为风格演示，品牌与数据均为虚构</p>
+  </footer>
+</main>
+
+<!-- 底部 Tab -->
+<nav class="tabbar">
+  <a class="tab on" href="#top">
+    <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#3A3A46" stroke-width="1.6"/><circle cx="12" cy="12" r="3.5" stroke="#3A3A46" stroke-width="1.6"/></svg></span>
+    首页
+  </a>
+  <a class="tab" href="#series">
+    <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" stroke="#3A3A46" stroke-width="1.6"/><rect x="13" y="4" width="7" height="7" rx="3.5" stroke="#3A3A46" stroke-width="1.6"/><rect x="4" y="13" width="7" height="7" rx="3.5" stroke="#3A3A46" stroke-width="1.6"/><rect x="13" y="13" width="7" height="7" rx="2" stroke="#3A3A46" stroke-width="1.6"/></svg></span>
+    系列
+  </a>
+  <a class="tab" href="#atelier">
+    <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#3A3A46" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 8 8" stroke="#7FE3D4" stroke-width="2.2"/></svg></span>
+    工坊
+  </a>
+  <a class="tab" href="#subscribe">
+    <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="13" rx="4" stroke="#3A3A46" stroke-width="1.6"/><path d="M9 7a3 3 0 0 1 6 0" stroke="#3A3A46" stroke-width="1.6"/></svg></span>
+    订阅
+  </a>
+</nav>
+
+<script>
+  // 定制工坊实时预览
+  var pv = document.getElementById('pv');
+  var pvName = document.getElementById('pvName');
+  var pvShape = document.getElementById('pvShape');
+  document.querySelectorAll('.opt').forEach(function(o){
+    o.addEventListener('click', function(){
+      if(o.dataset.g){
+        pv.style.backgroundImage = o.dataset.g;
+        pvName.textContent = o.dataset.name;
+        document.querySelectorAll('.opt[data-g]').forEach(function(x){ x.classList.remove('on'); });
+        o.classList.add('on');
+      }else if(o.dataset.shape){
+        var isBubble = pvShape.textContent !== o.dataset.shape;
+        pvShape.textContent = isBubble ? o.dataset.shape : '圆环模切';
+        o.classList.toggle('on', isBubble);
+      }
+    });
+  });
+  // 色相流转母题：hover 渐变位移
+  document.querySelectorAll('.foil-card, .series .swatch, .sub-card').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ el.style.backgroundPosition = '80% 0'; });
+    el.addEventListener('mouseleave', function(){ el.style.backgroundPosition = '0 0'; });
+  });
+</script>
+</body>
+</html>

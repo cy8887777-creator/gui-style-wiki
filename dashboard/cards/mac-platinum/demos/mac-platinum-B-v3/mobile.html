@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>磁盘管家 3.0 · 掌上版</title>
+<style>
+:root{
+  --panel:#D6D6DE; --win:#F4F4F8; --ink:#222228; --mid:#8A8A96; --edge:#5E5E6A;
+  --hi:#FFFFFF; --acc:#6E7BD9; --acc-ink:#F4F4F8; --desk:#B4B4C0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--desk);
+  color:var(--ink);
+  font-family:"Geneva","Monaco",Verdana,"Microsoft YaHei",sans-serif;
+  font-size:12px; line-height:1.6;
+}
+/* ===== 顶栏（移动版精简菜单条）===== */
+.topbar{
+  position:sticky; top:0; z-index:50; height:30px;
+  background:var(--panel); border-bottom:1px solid var(--edge);
+  box-shadow:inset 0 1px 0 var(--hi);
+  display:flex; align-items:center; padding:0 8px; gap:8px;
+  font-family:"Chicago","Geneva",Verdana,"Microsoft YaHei",sans-serif;
+  letter-spacing:1px; font-size:12px; user-select:none;
+}
+.topbar svg{display:block;}
+.topbar .tt{font-weight:700;}
+.topbar .r{margin-left:auto; display:flex; align-items:center; gap:8px;}
+.dotbat{width:30px;height:12px;background:var(--win);border:1px solid var(--edge);position:relative;}
+.dotbat i{position:absolute;left:1px;top:1px;bottom:1px;width:21px;background:var(--acc);}
+/* ===== 内容列 ===== */
+.page{padding:10px 10px 76px; display:flex; flex-direction:column; gap:12px;}
+.win{
+  background:var(--win); border:1px solid var(--edge);
+  box-shadow:inset 1px 1px 0 var(--hi), inset -1px -1px 0 var(--mid);
+}
+.titlebar{
+  height:22px; display:flex; align-items:center; gap:6px; padding:0 6px;
+  background:repeating-linear-gradient(0deg, #CFCFDA 0 1px, #F4F4F8 1px 2px);
+  border-bottom:1px solid var(--edge); user-select:none;
+}
+.titlebar .box{width:12px;height:12px;background:var(--panel);border:1px solid var(--edge);
+  box-shadow:inset 1px 1px 0 var(--hi);}
+.titlebar b{font-family:"Chicago","Geneva",Verdana,"Microsoft YaHei",sans-serif; font-weight:700; font-size:12px; letter-spacing:1px;}
+.client{padding:8px;}
+/* ===== 控件 ===== */
+.btn{
+  display:inline-block; padding:3px 12px; text-align:center;
+  background:var(--panel); color:var(--ink); border:1px solid var(--edge);
+  box-shadow:inset 1px 1px 0 var(--hi), inset -1px -1px 0 var(--mid);
+  font-family:inherit; font-size:12px; cursor:pointer; user-select:none;
+}
+.btn:active{box-shadow:inset 1px 1px 0 var(--mid), inset -1px -1px 0 var(--hi); background:#CBCBD6;}
+.btn.primary{
+  background:var(--acc); color:var(--acc-ink); outline:1px solid var(--edge); outline-offset:1px;
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,0.5), inset -1px -1px 0 rgba(0,0,0,0.25);
+}
+.btn.primary:active{box-shadow:inset 1px 1px 0 rgba(0,0,0,0.25), inset -1px -1px 0 rgba(255,255,255,0.5);}
+.btn.block{display:block; width:100%; padding:5px 12px;}
+.field{
+  width:100%; background:#FFFFFF; border:1px solid var(--edge); padding:3px 6px;
+  box-shadow:inset 1px 1px 0 var(--mid), inset -1px -1px 0 var(--hi);
+  font-family:inherit; font-size:12px; color:var(--ink);
+}
+.ck{display:flex; align-items:center; gap:6px; cursor:pointer; user-select:none; padding:2px 0;}
+.ck .sq{width:12px;height:12px;background:#FFFFFF;border:1px solid var(--edge);
+  box-shadow:inset 1px 1px 0 var(--mid); flex:none; position:relative;}
+.ck.on .sq i{position:absolute;left:1px;top:1px;width:8px;height:8px;background:var(--acc);}
+.hr{border:0;border-top:1px solid var(--mid);border-bottom:1px solid var(--hi);margin:8px 0;}
+.badge{background:var(--panel); border:1px solid var(--edge);
+  box-shadow:inset 1px 1px 0 var(--hi); padding:0 6px; font-size:12px;}
+/* ===== 档案列表（单列行）===== */
+.search{display:flex; gap:6px; margin-bottom:8px;}
+.search .field{flex:1; width:auto;}
+.rows{background:#FFFFFF; max-height:330px; overflow-y:auto; scrollbar-width:none;}
+.rows::-webkit-scrollbar{width:8px;}
+.rows::-webkit-scrollbar-track{background:#C9C9D4;border-left:1px solid var(--edge);}
+.rows::-webkit-scrollbar-thumb{background:var(--panel);border:1px solid var(--edge);
+  box-shadow:inset 1px 1px 0 var(--hi);}
+.row{display:flex; align-items:center; gap:8px; padding:5px 8px;
+  border-bottom:1px solid #E4E4EA;}
+.row .meta{margin-left:auto; text-align:right; color:var(--ink);}
+.row .meta small{display:block; color:var(--mid); font-size:12px;}
+.row.sel{background:var(--acc); color:var(--acc-ink);}
+.row.sel .meta, .row.sel .meta small{color:var(--acc-ink);}
+.statusbar{display:flex; gap:8px; padding:4px 8px; background:var(--panel);
+  border-top:1px solid var(--edge); flex-wrap:wrap; font-size:12px;}
+/* ===== 传输 ===== */
+.qrow{margin-bottom:10px;}
+.qrow .qt{display:flex; justify-content:space-between; margin-bottom:2px;}
+.pbar{height:14px; background:#FFFFFF; border:1px solid var(--edge);
+  box-shadow:inset 1px 1px 0 var(--mid); padding:2px; display:flex; gap:1px;}
+.pbar i{width:6px; background:var(--acc); flex:none;}
+.pbar s{flex:1;}
+.btnrow{display:flex; gap:6px; margin-top:6px;}
+.btnrow .btn{flex:1;}
+/* ===== 磁盘信息 ===== */
+.photo{width:100%; height:132px; border:1px solid var(--edge); background:#FFFFFF;
+  box-shadow:inset 1px 1px 0 var(--mid); overflow:hidden; margin-bottom:8px;}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);}
+.kv .kv-r{display:flex; justify-content:space-between; border-bottom:1px dotted var(--mid); padding:1px 0;}
+/* ===== 底部 Tab 栏（点阵化）===== */
+.tabbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:50;
+  background:var(--panel); border-top:1px solid var(--edge);
+  box-shadow:inset 0 1px 0 var(--hi);
+  display:flex; padding:4px 0 6px; user-select:none;
+}
+.tab{flex:1; display:flex; flex-direction:column; align-items:center; gap:2px;
+  font-size:12px; color:var(--ink); cursor:pointer;}
+.tab.on{color:var(--acc); font-weight:700;}
+.tab .glyph{width:24px;height:24px;display:flex;align-items:center;justify-content:center;
+  background:var(--win);border:1px solid var(--edge);
+  box-shadow:inset 1px 1px 0 var(--hi);}
+.tab.on .glyph{background:var(--acc); border-color:var(--edge);}
+.tab.on .glyph svg rect[fill="#6E7BD9"]{fill:#F4F4F8;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+    <rect x="7" y="1" width="2" height="2" fill="#222228"/><rect x="5" y="3" width="2" height="2" fill="#222228"/>
+    <rect x="9" y="3" width="2" height="2" fill="#222228"/><rect x="3" y="5" width="2" height="2" fill="#222228"/>
+    <rect x="11" y="5" width="2" height="2" fill="#222228"/><rect x="1" y="7" width="2" height="2" fill="#222228"/>
+    <rect x="13" y="7" width="2" height="2" fill="#222228"/><rect x="3" y="9" width="2" height="2" fill="#222228"/>
+    <rect x="11" y="9" width="2" height="2" fill="#222228"/><rect x="5" y="11" width="2" height="2" fill="#222228"/>
+    <rect x="9" y="11" width="2" height="2" fill="#222228"/><rect x="7" y="13" width="2" height="2" fill="#222228"/>
+    <rect x="7" y="7" width="2" height="2" fill="#6E7BD9"/>
+  </svg>
+  <span class="tt">磁盘管家 3.0</span>
+  <span class="r">
+    <span class="dotbat" title="备用电池"><i></i></span>
+    <span id="clockTxt">14:32</span>
+  </span>
+</div>
+
+<div class="page">
+
+  <!-- 档案库 -->
+  <div class="win">
+    <div class="titlebar"><span class="box"></span><b>档案库 — 工作盘 :STORK3</b></div>
+    <div class="client">
+      <div class="search">
+        <input class="field" placeholder="查找档案…">
+        <button class="btn primary">查找</button>
+      </div>
+      <div class="rows" id="fileRows">
+        <div class="row sel"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+        <div class="row"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+        <div class="row"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+        <div class="row"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+        <div class="row"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+        <div class="row"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+        <div class="row"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+        <div class="row"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+        <div class="row"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+        <div class="row"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+        <div class="row"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+        <div class="row"><span class="ic"></span><span class="nm"></span><span class="meta"></span></div>
+      </div>
+      <div class="statusbar">
+        <span>12 项 · 34.6 MB</span><span>可用 216.4 MB</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 传输队列 -->
+  <div class="win">
+    <div class="titlebar"><span class="box"></span><b>传输队列</b></div>
+    <div class="client">
+      <div class="qrow">
+        <div class="qt"><span>季度报表.bak → 软盘 B</span><span>68%</span></div>
+        <div class="pbar" data-p="68"></div>
+      </div>
+      <div class="qrow">
+        <div class="qt"><span>像素图标包.zip → :STORK3</span><span>41%</span></div>
+        <div class="pbar" data-p="41"></div>
+      </div>
+      <div class="qrow">
+        <div class="qt"><span>扫描件 1997 合订 → :ARC9</span><span>12%</span></div>
+        <div class="pbar" data-p="12"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary">开始</button>
+        <button class="btn">暂停</button>
+        <button class="btn">移除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 磁盘信息 -->
+  <div class="win">
+    <div class="titlebar"><span class="box"></span><b>磁盘信息</b></div>
+    <div class="client">
+      <div class="photo"><img src="https://picsum.photos/seed/stork-beige/336/252?grayscale" alt="米色机箱照片"></div>
+      <div class="kv">
+        <div class="kv-r"><span>容量</span><b>256 MB</b></div>
+        <div class="kv-r"><span>已用</span><b>34.6 MB</b></div>
+        <div class="kv-r"><span>格式</span><b>帕拉丁文件系统 v2</b></div>
+      </div>
+      <hr class="hr">
+      <div class="ck on" data-ck><span class="sq"><i></i></span>启动时校验磁盘</div>
+      <div class="ck" data-ck><span class="sq"><i></i></span>写入前整理碎片</div>
+      <hr class="hr">
+      <button class="btn primary block">开始整理</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- 底部 Tab 栏 -->
+<div class="tabbar" id="tabbar">
+  <div class="tab on" data-tab>
+    <span class="glyph">
+      <svg width="14" height="12" viewBox="0 0 14 12" shape-rendering="crispEdges"><rect x="0" y="1" width="6" height="2" fill="#8A8A96"/><rect x="0" y="2" width="14" height="9" fill="#6E7BD9"/><rect x="0" y="2" width="14" height="1" fill="#FFFFFF"/><rect x="0" y="10" width="14" height="1" fill="#5E5E6A"/><rect x="13" y="2" width="1" height="9" fill="#5E5E6A"/></svg>
+    </span>档案
+  </div>
+  <div class="tab" data-tab>
+    <span class="glyph">
+      <svg width="12" height="13" viewBox="0 0 12 13" shape-rendering="crispEdges"><rect x="0" y="0" width="12" height="2" fill="#6E7BD9"/><rect x="2" y="4" width="8" height="2" fill="#6E7BD9"/><rect x="2" y="7" width="8" height="2" fill="#6E7BD9"/><rect x="2" y="10" width="5" height="2" fill="#6E7BD9"/></svg>
+    </span>传输
+  </div>
+  <div class="tab" data-tab>
+    <span class="glyph">
+      <svg width="13" height="13" viewBox="0 0 13 13" shape-rendering="crispEdges"><rect x="5" y="0" width="3" height="3" fill="#6E7BD9"/><rect x="5" y="10" width="3" height="3" fill="#6E7BD9"/><rect x="0" y="5" width="3" height="3" fill="#6E7BD9"/><rect x="10" y="5" width="3" height="3" fill="#6E7BD9"/><rect x="5" y="5" width="3" height="3" fill="#6E7BD9"/></svg>
+    </span>工具
+  </div>
+  <div class="tab" data-tab>
+    <span class="glyph">
+      <svg width="13" height="12" viewBox="0 0 13 12" shape-rendering="crispEdges"><rect x="2" y="0" width="9" height="12" fill="#6E7BD9"/><rect x="4" y="2" width="5" height="1" fill="#F4F4F8"/><rect x="4" y="4" width="5" height="1" fill="#F4F4F8"/><rect x="4" y="6" width="3" height="1" fill="#F4F4F8"/></svg>
+    </span>设置
+  </div>
+</div>
+
+<script>
+var ICONS = {
+  folder:'<svg width="14" height="12" viewBox="0 0 14 12" shape-rendering="crispEdges"><rect x="0" y="1" width="6" height="2" fill="#8A8A96"/><rect x="0" y="2" width="14" height="9" fill="#D6D6DE"/><rect x="0" y="2" width="14" height="1" fill="#FFFFFF"/><rect x="0" y="10" width="14" height="1" fill="#5E5E6A"/><rect x="13" y="2" width="1" height="9" fill="#5E5E6A"/><rect x="0" y="2" width="1" height="9" fill="#FFFFFF"/></svg>',
+  doc:'<svg width="11" height="13" viewBox="0 0 11 13" shape-rendering="crispEdges"><rect x="0" y="0" width="11" height="13" fill="#FFFFFF"/><rect x="0" y="0" width="11" height="1" fill="#8A8A96"/><rect x="0" y="12" width="11" height="1" fill="#8A8A96"/><rect x="0" y="0" width="1" height="13" fill="#8A8A96"/><rect x="10" y="0" width="1" height="13" fill="#8A8A96"/><rect x="2" y="3" width="7" height="1" fill="#6E7BD9"/><rect x="2" y="5" width="7" height="1" fill="#8A8A96"/><rect x="2" y="7" width="7" height="1" fill="#8A8A96"/><rect x="2" y="9" width="5" height="1" fill="#8A8A96"/></svg>',
+  floppy:'<svg width="13" height="13" viewBox="0 0 13 13" shape-rendering="crispEdges"><rect x="0" y="0" width="13" height="13" fill="#222228"/><rect x="1" y="1" width="11" height="11" fill="#D6D6DE"/><rect x="1" y="1" width="11" height="1" fill="#FFFFFF"/><rect x="3" y="1" width="6" height="4" fill="#8A8A96"/><rect x="7" y="1" width="1" height="4" fill="#222228"/><rect x="3" y="8" width="7" height="4" fill="#FFFFFF"/><rect x="4" y="9" width="5" height="1" fill="#6E7BD9"/></svg>',
+  img:'<svg width="13" height="12" viewBox="0 0 13 12" shape-rendering="crispEdges"><rect x="0" y="0" width="13" height="12" fill="#FFFFFF"/><rect x="0" y="0" width="13" height="1" fill="#5E5E6A"/><rect x="0" y="11" width="13" height="1" fill="#5E5E6A"/><rect x="0" y="0" width="1" height="12" fill="#5E5E6A"/><rect x="12" y="0" width="1" height="12" fill="#5E5E6A"/><rect x="2" y="2" width="3" height="3" fill="#6E7BD9"/><rect x="6" y="5" width="4" height="4" fill="#8A8A96"/><rect x="2" y="6" width="3" height="3" fill="#B4B4C0"/></svg>',
+  app:'<svg width="13" height="13" viewBox="0 0 13 13" shape-rendering="crispEdges"><rect x="0" y="0" width="13" height="13" fill="#222228"/><rect x="1" y="1" width="11" height="11" fill="#6E7BD9"/><rect x="1" y="1" width="11" height="1" fill="#9AA4E8"/><rect x="3" y="4" width="7" height="1" fill="#FFFFFF"/><rect x="3" y="6" width="7" height="1" fill="#FFFFFF"/><rect x="3" y="8" width="4" height="1" fill="#FFFFFF"/></svg>',
+  snd:'<svg width="13" height="12" viewBox="0 0 13 12" shape-rendering="crispEdges"><rect x="1" y="4" width="2" height="4" fill="#6E7BD9"/><rect x="4" y="2" width="2" height="8" fill="#6E7BD9"/><rect x="7" y="0" width="2" height="12" fill="#6E7BD9"/><rect x="10" y="3" width="2" height="6" fill="#8A8A96"/></svg>'
+};
+var FILES = [
+  ['folder','客户档案','文件夹','—'],
+  ['doc','季度报表.q4','1997-11-28','1.8 MB'],
+  ['doc','年度总结.draft','1997-12-05','864 KB'],
+  ['folder','像素图标包','文件夹','—'],
+  ['img','展台速写.tif','1997-12-11','6.2 MB'],
+  ['doc','供货合同 v3','1997-12-14','212 KB'],
+  ['app','磁盘管家 3.0','1997-12-16','2.4 MB'],
+  ['snd','开机提示音','1997-12-18','48 KB'],
+  ['img','老桌面合影.pict','1997-12-20','4.1 MB'],
+  ['floppy','备份软盘 B 映像','1997-12-22','1.4 MB'],
+  ['doc','扫描件 1997 合订','1997-12-24','12.9 MB'],
+  ['doc','值班表 12 月','1997-12-26','96 KB']
+];
+(function(){
+  var rows = document.querySelectorAll('#fileRows .row');
+  FILES.forEach(function(f,i){
+    var r = rows[i]; if(!r) return;
+    r.querySelector('.ic').innerHTML = ICONS[f[0]];
+    r.querySelector('.nm').textContent = f[1];
+    r.querySelector('.meta').innerHTML = '<small>'+f[2]+'</small>'+f[3];
+    r.addEventListener('click', function(){
+      rows.forEach(function(x){x.classList.remove('sel');});
+      r.classList.add('sel');
+    });
+  });
+})();
+document.querySelectorAll('.pbar').forEach(function(p){
+  var pct = +p.getAttribute('data-p');
+  var inner = Math.max(0, (p.clientWidth - 6));
+  var n = Math.round(inner / 7 * pct / 100);
+  for(var i=0;i<n;i++){ p.appendChild(document.createElement('i')); }
+  var s = document.createElement('s'); p.appendChild(s);
+});
+document.querySelectorAll('[data-ck]').forEach(function(c){
+  c.addEventListener('click', function(){ c.classList.toggle('on'); });
+});
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+    t.classList.add('on');
+  });
+});
+function tick(){
+  var d = new Date();
+  document.getElementById('clockTxt').textContent =
+    String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+tick(); setInterval(tick, 15000);
+</script>
+</body>
+</html>
