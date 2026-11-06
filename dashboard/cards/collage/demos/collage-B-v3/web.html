@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>碎纸周报 · 第42期 | 一份从五个世界撕来的独立刊物</title>
+<style>
+:root{
+  --paper:#F0EDE6;        /* 底纸灰 */
+  --orange:#E8542A;       /* 主碎片橘红 */
+  --teal:#0E7490;         /* 裁切青 */
+  --ink:#2B2620;
+  --old-paper:#F8F3E6;
+  --aged:#EFE5CF;
+  --newsprint:#E9E4D6;
+  --shadow:2px 3px 2px rgba(43,38,32,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{background:var(--paper);}
+body{
+  background:
+    repeating-linear-gradient(0deg, rgba(43,38,32,.022) 0 1px, transparent 1px 3px),
+    var(--paper);
+  color:var(--ink);
+  font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  overflow-x:hidden;
+}
+.serif{font-family:Georgia,"Songti SC","SimSun",serif;}
+.mono{font-family:"Courier New","Courier",monospace;}
+.hand{font-family:"Segoe Print","Kaiti SC","STKaiti","KaiTi","楷体",cursive;}
+.sans{font-family:"Arial Narrow","PingFang SC","Microsoft YaHei",sans-serif;}
+
+/* ---------- 碎片基元：撕边 + 纸边微影 ---------- */
+.frag{
+  position:relative;
+  background:var(--old-paper);
+  filter:drop-shadow(var(--shadow));
+  transform:rotate(var(--r,0deg));
+}
+.frag.white{background:#FBF8EF;}
+.frag.torn{
+  clip-path:polygon(1.2% 7%,7% 1.5%,22% 4%,38% .8%,55% 3%,71% 1%,88% 3.5%,99% 1.2%,
+    98.4% 20%,100% 42%,98.2% 63%,99.6% 82%,98% 97%,86% 99.4%,68% 97.8%,50% 100%,
+    31% 98%,14% 99.6%,1.6% 98%,.4% 80%,1.8% 58%,.2% 36%,1.5% 18%);
+}
+.frag.cut{ /* 直边裁切纸片：带虚线裁切痕 */
+  border-radius:2px;
+  outline:2px dashed rgba(43,38,32,.35);
+  outline-offset:4px;
+}
+.tape{ /* 胶带压角 */
+  position:absolute;width:86px;height:26px;
+  background:rgba(255,253,244,.55);
+  box-shadow:0 1px 1px rgba(43,38,32,.10);
+  border-left:1px solid rgba(43,38,32,.08);
+  border-right:1px solid rgba(43,38,32,.08);
+  transform:rotate(-6deg);
+  pointer-events:none;
+}
+.staple{position:absolute;width:26px;height:9px;pointer-events:none;}
+/* 贴上落定 */
+@keyframes paste{
+  from{opacity:0;transform:translateY(-16px) rotate(calc(var(--r,0deg) + 3deg));}
+  to{opacity:1;transform:rotate(var(--r,0deg));}
+}
+.paste{animation:paste .34s cubic-bezier(.22,.9,.34,1) both;animation-delay:var(--d,0s);}
+@keyframes tremor{0%{transform:rotate(var(--r,0deg));}30%{transform:rotate(calc(var(--r,0deg) - .5deg));}65%{transform:rotate(calc(var(--r,0deg) + .35deg));}100%{transform:rotate(var(--r,0deg));}}
+.frag:hover{animation:tremor .3s ease-in-out;}
+@media (prefers-reduced-motion:reduce){.paste,.frag:hover{animation:none;}}
+
+/* ---------- 报头 ---------- */
+header.masthead{
+  display:flex;align-items:flex-end;gap:28px;
+  padding:34px 56px 20px;
+  border-bottom:3px solid var(--ink);
+  position:relative;
+}
+.stamp{
+  display:inline-block;
+  border:3px solid var(--orange);
+  color:var(--orange);
+  padding:6px 14px;
+  font-weight:700;
+  letter-spacing:6px;
+  font-size:40px;
+  transform:rotate(-2deg);
+  background:rgba(251,248,239,.6);
+}
+.masthead .meta{flex:1;}
+.masthead .meta .issue{font-size:14px;letter-spacing:2px;margin-bottom:6px;}
+.masthead nav{display:flex;gap:0;align-items:flex-end;}
+.masthead nav a{
+  display:block;padding:9px 18px;text-decoration:none;color:var(--ink);
+  font-size:15px;background:var(--old-paper);
+  border:1px solid rgba(43,38,32,.28);
+}
+.masthead nav a:nth-child(1){transform:rotate(-1.2deg);}
+.masthead nav a:nth-child(2){transform:rotate(.8deg);margin-left:-4px;background:var(--newsprint);}
+.masthead nav a:nth-child(3){transform:rotate(-.6deg);margin-left:-4px;}
+.masthead nav a:nth-child(4){transform:rotate(1.4deg);margin-left:-4px;background:var(--aged);}
+.masthead nav a:hover{background:#fff;}
+.btn-sub{
+  background:var(--orange);color:#FBF8EF;border:none;cursor:pointer;
+  font-size:16px;padding:12px 26px;letter-spacing:3px;
+  transform:rotate(1.5deg);
+  clip-path:polygon(3% 10%,97% 2%,99% 84%,94% 98%,5% 94%,1% 60%);
+  box-shadow:var(--shadow);
+}
+.btn-sub:hover{filter:brightness(1.05);}
+.scr-note{
+  position:absolute;right:64px;top:12px;transform:rotate(3deg);
+  color:var(--teal);font-size:14px;
+}
+
+/* ---------- 头版拼贴 ---------- */
+.hero{
+  position:relative;
+  padding:46px 56px 64px;
+  min-height:640px;
+}
+.hero .kicker{
+  position:absolute;left:58px;top:26px;transform:rotate(-1deg);
+  font-size:13px;letter-spacing:4px;color:var(--teal);
+}
+.cover{
+  position:absolute;left:56px;top:70px;width:470px;
+  padding:34px 30px 40px;
+  background:#FBF8EF;
+  --r:-1.4deg;--d:.05s;
+}
+.cover h1{font-size:44px;line-height:1.18;letter-spacing:2px;}
+.cover h1 em{font-style:normal;color:var(--orange);}
+.cover .dek{margin-top:14px;font-size:15px;line-height:1.8;color:#4a443c;}
+.cover .cover-print{
+  margin-top:22px;height:150px;position:relative;
+  background:var(--orange);
+  clip-path:polygon(0 6%,4% 0,100% 2%,98% 100%,2% 98%);
+}
+.cover .cover-print .bar{
+  position:absolute;background:var(--teal);height:34px;width:62%;
+  left:8%;top:52%;transform:rotate(-1deg);
+  clip-path:polygon(0 18%,100% 0,99% 78%,1% 100%);
+}
+.cover .cover-print .bar2{
+  position:absolute;background:#F5D6A8;height:24px;width:38%;
+  right:6%;top:14%;transform:rotate(2deg);
+}
+.cover .stamp-label{
+  position:absolute;right:18px;bottom:16px;transform:rotate(2deg);
+  border:2px solid #FBF8EF;color:#FBF8EF;
+  font-size:12px;letter-spacing:3px;padding:4px 10px;
+}
+.cover .tape.t1{left:-24px;top:-10px;}
+.cover .staple.s1{left:50%;bottom:8px;transform:translateX(-50%) rotate(88deg);}
+
+.news-frag{
+  position:absolute;left:566px;top:64px;width:430px;
+  background:var(--newsprint);
+  padding:26px 26px 30px;
+  --r:1.6deg;--d:.16s;
+}
+.news-frag .tag{
+  display:inline-block;font-size:11px;letter-spacing:3px;
+  border:1px solid var(--ink);padding:3px 8px;margin-bottom:12px;
+}
+.news-frag h2{font-size:24px;line-height:1.4;margin-bottom:12px;}
+.news-frag p{font-size:14px;line-height:1.9;color:#43403a;}
+.news-frag .src{margin-top:14px;font-size:12px;color:#6a655c;}
+.news-frag .tape.t2{right:-20px;top:-12px;transform:rotate(8deg);}
+
+.tear-slip{
+  position:absolute;left:660px;top:330px;width:300px;
+  background:#FBF8EF;
+  padding:18px 20px;
+  --r:-3.2deg;--d:.28s;
+}
+.tear-slip h3{font-size:17px;color:var(--teal);letter-spacing:1px;margin-bottom:8px;}
+.tear-slip .cutline{border-top:2px dashed rgba(43,38,32,.4);margin:10px -20px;}
+.tear-slip ul{list-style:none;font-size:13px;line-height:2;}
+.tear-slip .hand-note{
+  position:absolute;right:-34px;bottom:-16px;transform:rotate(-6deg);
+  color:var(--orange);font-size:15px;width:130px;line-height:1.5;
+}
+
+.ticket{
+  position:absolute;right:56px;top:78px;width:300px;
+  background:var(--aged);
+  padding:20px 22px;
+  --r:2.2deg;--d:.4s;
+}
+.ticket .row{display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px dotted rgba(43,38,32,.35);}
+.ticket .no{margin-top:10px;font-size:22px;letter-spacing:4px;color:var(--ink);}
+.ticket .punch{
+  position:absolute;left:50%;top:-6px;width:22px;height:22px;border-radius:50%;
+  background:var(--paper);box-shadow:inset 0 1px 2px rgba(43,38,32,.25);
+  transform:translateX(-50%);
+}
+.quote-chit{
+  position:absolute;right:88px;top:318px;width:250px;
+  background:var(--teal);color:#F0F6F4;
+  padding:20px 22px 24px;
+  --r:-2deg;--d:.5s;
+}
+.quote-chit p{font-size:16px;line-height:1.9;}
+.quote-chit .who{margin-top:10px;font-size:12px;letter-spacing:2px;color:#CFE7EE;}
+.quote-chit .tape.t3{left:-22px;top:50%;margin-top:-13px;}
+
+/* ---------- 专题区 ---------- */
+.section-head{
+  padding:26px 56px 8px;display:flex;align-items:center;gap:18px;
+}
+.section-head .tab{
+  background:var(--ink);color:var(--paper);
+  font-size:20px;letter-spacing:6px;padding:10px 26px;
+  transform:rotate(-1deg);
+}
+.section-head .line{flex:1;border-top:2px dashed rgba(43,38,32,.4);}
+.section-head .count{font-size:13px;letter-spacing:2px;color:#6a655c;transform:rotate(1deg);}
+.features{
+  position:relative;
+  padding:30px 56px 70px;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:0 22px;
+}
+.feature{padding:26px 26px 30px;background:#FBF8EF;}
+.feature .f-tag{font-size:11px;letter-spacing:3px;margin-bottom:10px;display:inline-block;border:1px solid currentColor;padding:2px 8px;}
+.feature h3{font-size:22px;line-height:1.45;margin-bottom:10px;}
+.feature p{font-size:14px;line-height:1.9;color:#45403a;}
+.feature .byline{margin-top:14px;font-size:12px;letter-spacing:1px;color:#6a655c;}
+.feature .print-block{height:96px;margin:14px 0 4px;position:relative;}
+.f1{grid-column:1/5;--r:-1.6deg;--d:.55s;}
+.f1 .print-block{background:var(--orange);clip-path:polygon(0 8%,6% 0,100% 3%,97% 100%,0 96%);}
+.f1 .print-block i{position:absolute;left:10%;top:26%;width:44%;height:40%;background:#F5D6A8;transform:rotate(-2deg);}
+.f2{grid-column:5/9;background:var(--newsprint);--r:1.2deg;--d:.65s;margin-top:26px;}
+.f2 .print-block{background:var(--teal);clip-path:polygon(2% 0,100% 6%,98% 96%,0 100%);}
+.f2 .print-block i{position:absolute;right:8%;top:20%;width:34%;height:52%;background:#FBF8EF;transform:rotate(3deg);}
+.f3{grid-column:9/13;background:var(--aged);--r:-1deg;--d:.75s;}
+.f3 .print-block{background:#2B2620;clip-path:polygon(0 0,96% 4%,100% 94%,4% 100%);}
+.f3 .print-block i{position:absolute;left:12%;top:30%;width:56%;height:36%;background:var(--orange);transform:rotate(-1deg);}
+.f4{grid-column:2/6;background:var(--newsprint);--r:1.8deg;--d:.85s;margin-top:8px;}
+.f4 .print-block{display:none;}
+.f5{grid-column:6/10;background:#FBF8EF;--r:-2.2deg;--d:.95s;margin-top:34px;}
+.f6{grid-column:10/13;background:var(--aged);--r:1deg;--d:1.05s;margin-top:12px;}
+.swatch{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;}
+
+/* ---------- 批注与素材条 ---------- */
+.margins{
+  padding:10px 56px 66px;position:relative;
+  display:flex;gap:26px;align-items:flex-start;
+}
+.anno{
+  flex:1;background:rgba(240,237,230,.4);
+  border-top:2px dashed rgba(43,38,32,.35);
+  padding:18px 8px 8px;
+  font-size:16px;line-height:2;color:#5c5548;
+  transform:rotate(-1.4deg);
+}
+.anno b{color:var(--orange);}
+.anno-note{
+  width:230px;background:#FBF8EF;padding:16px 18px;
+  transform:rotate(2.4deg);
+  font-size:15px;line-height:1.9;color:var(--teal);
+  --r:2.4deg;--d:1.1s;
+}
+.anno-note .sig{text-align:right;margin-top:8px;color:var(--orange);}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:3px solid var(--ink);
+  padding:30px 56px 44px;
+  display:flex;gap:30px;align-items:flex-start;
+  position:relative;
+}
+footer .colophon{font-size:13px;line-height:2;color:#5c5548;}
+footer .stub{
+  background:var(--newsprint);padding:14px 20px;transform:rotate(-2deg);
+  font-size:12px;letter-spacing:2px;
+}
+footer .stamp2{
+  margin-left:auto;border:2px solid var(--teal);color:var(--teal);
+  padding:8px 14px;font-size:13px;letter-spacing:4px;transform:rotate(2deg);
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="stamp serif">碎纸周报</div>
+  <div class="meta">
+    <div class="issue mono">SCRAP WEEKLY · 第 42 期 · 2026 年 11 月 06 日 · 每周五见报</div>
+    <nav class="serif">
+      <a href="#hero">头版</a>
+      <a href="#features">本期专题</a>
+      <a href="#margins">边角料</a>
+      <a href="#colophon">关于纸</a>
+    </nav>
+  </div>
+  <button class="btn-sub serif">订一份纸</button>
+  <div class="scr-note hand">↑ 这颗按钮是从上期撕下来的</div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="kicker mono">头版拼贴 · COVER COLLAGE — 五个世界的纸片，贴成一版</div>
+
+  <article class="cover frag torn paste">
+    <span class="tape t1"></span>
+    <h1 class="serif">菜市场的<em>账本</em>，<br>是半部城市史</h1>
+    <p class="dek sans">我们收来三位摊主三十年的记账纸片：猪肉价、赊账名单、停电通知。拼在一起，物价、人情与街道的变迁一次说完。</p>
+    <div class="cover-print">
+      <span class="bar"></span>
+      <span class="bar2"></span>
+      <span class="stamp-label mono">42 / 封面故事</span>
+    </div>
+    <svg class="staple s1" viewBox="0 0 26 9"><rect x="0" y="2" width="26" height="5" fill="#9A938A"/><rect x="0" y="2" width="26" height="2" fill="#C9C2B8"/></svg>
+  </article>
+
+  <article class="news-frag frag torn paste">
+    <span class="tape t2"></span>
+    <span class="tag mono">剪自旧报 A7 版</span>
+    <h2 class="serif">老印刷厂的最后一块铅字架，搬进了社区教室</h2>
+    <p class="sans">排字工陈师傅把 4000 枚铅字按偏旁码好，每周六教小孩捡字、上墨、压纸。「字要一个一个捡回来，话才有一句一句的分量。」</p>
+    <div class="src mono">出处：城市晚报 1998 年创刊版 · 本期转裁</div>
+  </article>
+
+  <aside class="tear-slip frag paste">
+    <h3 class="hand">本期可裁栏目 · 沿虚线裁开</h3>
+    <div class="cutline"></div>
+    <ul class="mono">
+      <li>□ 菜场账本 · 三页连裁</li>
+      <li>□ 铅字教室 · 单页</li>
+      <li>□ 渡口夜航手记 · 双页</li>
+    </ul>
+    <div class="hand-note hand">裁下来贴谁家门口都行</div>
+  </aside>
+
+  <aside class="ticket frag cut paste">
+    <span class="punch"></span>
+    <div class="row mono"><span>班次</span><span>渡 07 · 夜航</span></div>
+    <div class="row mono"><span>日期</span><span>2026.11.06</span></div>
+    <div class="row mono"><span>码头</span><span>旧三号泊位</span></div>
+    <div class="row mono"><span>票价</span><span>￥3.50</span></div>
+    <div class="no mono">NO.004217</div>
+  </aside>
+
+  <aside class="quote-chit frag torn paste">
+    <span class="tape t3"></span>
+    <p class="hand">「纸比人诚实——它记得自己是从哪一摞里被撕下来的。」</p>
+    <div class="who mono">— 陈师傅，铅字教室</div>
+  </aside>
+</section>
+
+<section id="features">
+  <div class="section-head">
+    <div class="tab serif">本期专题</div>
+    <div class="line"></div>
+    <div class="count mono">6 篇 · 全部落在碎片上</div>
+  </div>
+  <div class="features">
+    <article class="feature f1 frag torn paste">
+      <span class="f-tag mono" style="color:var(--orange)">账本 01</span>
+      <h3 class="serif">三十年，猪肉价划掉了 41 次</h3>
+      <p class="sans">摊主老周的账本里，划掉一行就是涨一次价。我们数完了 11 本账：平均每年 1.4 次，最快的一年在春节前后连划 4 次。</p>
+      <div class="print-block"><i></i></div>
+      <div class="byline mono">整理 / 纸片组 · 11 本账 · 41 处划痕</div>
+    </article>
+    <article class="feature f2 frag torn paste">
+      <span class="f-tag mono" style="color:var(--teal)">手记 02</span>
+      <h3 class="serif">渡口夜航：末班船上的十七个人</h3>
+      <p class="sans">末班渡 21:40 发船。我们数了七个晚上的乘客：夜班护士 4 人、代驾 6 人、钓鱼佬 2 人，剩下 5 人不说自己去哪。</p>
+      <div class="print-block"><i></i></div>
+      <div class="byline mono">记录 / 渡口小组 · 7 个晚上</div>
+    </article>
+    <article class="feature f3 frag torn paste">
+      <span class="f-tag mono">考据 03</span>
+      <h3 class="serif">谁在 1987 年贴了这张停电通知？</h3>
+      <p class="sans">一张泛黄通知的订书钉是黄铜的，那个年代整条街只有供电所买得起。顺着钉子，我们找到了当年的抄表员。</p>
+      <div class="print-block"><i></i></div>
+      <div class="byline mono">考据 / 纸片组 · 1 颗订书钉破的案</div>
+    </article>
+    <article class="feature f4 frag torn paste">
+      <span class="f-tag mono" style="color:var(--teal)">剪报 04</span>
+      <h3 class="serif">社区教室招学员：捡字 40 名，压纸 8 名</h3>
+      <p class="sans">每周六 14:00 开课，学费一枚旧邮票。报名纸条请撕好折三折，投进传达室的饼干盒。</p>
+      <div class="byline mono">出处 / 教室门口手抄 · 转裁</div>
+    </article>
+    <article class="feature f5 frag torn paste">
+      <span class="f-tag mono" style="color:var(--orange)">对比 05</span>
+      <h3 class="serif">同一棵行道树，三家店的价签差了 2.7 倍</h3>
+      <p class="sans">树荫下的水果摊、便利店和连锁超市，同一天卖同一批桃。价签纸的材质，也差了三代。</p>
+      <div class="byline mono"><span class="swatch" style="background:var(--orange)"></span><span class="swatch" style="background:var(--teal)"></span><span class="swatch" style="background:#2B2620"></span>三种价签纸 · 一棵树</div>
+    </article>
+    <article class="feature f6 frag torn paste">
+      <span class="f-tag mono">留言 06</span>
+      <h3 class="serif">读者寄来的 63 张票根，我们拼了一面墙</h3>
+      <p class="sans">上期「把你的票根寄来」收到 63 张：火车 22、渡船 18、电影院 14，还有 9 张我们也没认出来是什么票。</p>
+      <div class="byline mono">已拼墙 · 占编辑部北墙 2.4 米</div>
+    </article>
+  </div>
+</section>
+
+<section class="margins" id="margins">
+  <div class="anno hand">
+    边角料：订报的读者会在信封里多收到<b>一张空白碎片</b>——写下你这条街本周最吵的一件事，寄回来，下期我们拼在边栏。<b>已收到 118 张</b>，吵得最多的是广场舞音响（41 张）和凌晨的垃圾车（29 张）。
+  </div>
+  <aside class="anno-note frag paste">
+    <div class="hand">编务提醒：</div>
+    <div class="mono" style="font-size:12px;line-height:1.9;margin-top:6px;">下期截稿 11.12<br>拼版夜 11.13 · 通宵<br>茶水摊赞助：老周</div>
+    <div class="sig hand">— 贴在排版台上方</div>
+  </aside>
+</section>
+
+<footer id="colophon">
+  <div class="colophon serif">
+    碎纸周报 SCRAP WEEKLY · 一份从五个世界撕来的独立刊物<br>
+    每周五见报 · 纸版 ￥6 / 电子碎片免费 · 编辑部地址随票根寄送
+  </div>
+  <div class="stub mono">存根 · 第 42 期 · 拼版完成于 2026.11.06 04:12</div>
+  <div class="stamp2 serif">本页共 9 张碎片</div>
+</footer>
+
+</body>
+</html>

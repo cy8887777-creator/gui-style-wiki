@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蔓月茶寮 · 移动端</title>
+<style>
+:root{
+  --paper:#F4EFE2; --moss:#4E6E58; --olive:#6D7A48; --gold:#B8860B;
+  --mustard:#C59E5F; --brown:#4A3B33; --paper2:#EFE7D3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:"Songti SC","STSong","SimSun",Georgia,serif;
+  color:var(--brown); background:var(--paper); overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:600;letter-spacing:.12em}
+
+/* 顶栏：精简顶栏 + 抽屉 */
+header.top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px 14px;position:relative;
+}
+header.top::after{
+  content:"";position:absolute;left:22px;right:22px;bottom:0;height:10px;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="10" viewBox="0 0 240 10"><path d="M0 5 C 20 0, 40 10, 60 5 S 100 0, 120 5 S 160 10, 180 5 S 220 0, 240 5" fill="none" stroke="%234E6E58" stroke-width="1.2"/></svg>') repeat-x;
+  opacity:.7;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:34px;height:34px}
+.brand .name{font-size:18px;letter-spacing:.26em;color:var(--moss)}
+.burger{
+  width:42px;height:34px;background:none;border:none;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:center;gap:5px;align-items:flex-end;
+}
+.burger span{display:block;height:1.6px;background:var(--moss);border-radius:2px;transition:width .3s}
+.burger span:nth-child(1){width:24px}
+.burger span:nth-child(2){width:17px}
+.burger span:nth-child(3){width:22px}
+.burger:hover span{width:24px}
+.drawer{
+  position:fixed;inset:0;z-index:40;pointer-events:none;
+}
+.drawer .mask{position:absolute;inset:0;background:rgba(74,59,51,.35);opacity:0;transition:opacity .35s}
+.drawer .panel{
+  position:absolute;top:0;right:0;bottom:0;width:76%;max-width:320px;
+  background:var(--paper2);border-left:1px solid rgba(184,134,11,.4);
+  transform:translateX(102%);transition:transform .4s ease;
+  padding:34px 30px;display:flex;flex-direction:column;gap:8px;
+}
+.drawer.open{pointer-events:auto}
+.drawer.open .mask{opacity:1}
+.drawer.open .panel{transform:none}
+.drawer .panel .dtxt{writing-mode:vertical-rl;letter-spacing:.5em;font-size:13px;color:var(--gold);position:absolute;left:18px;top:34px}
+.drawer .panel a{
+  font-size:19px;letter-spacing:.22em;color:var(--moss);
+  padding:16px 0 16px 34px;border-bottom:1px solid rgba(78,110,88,.25);
+}
+.drawer .panel a small{display:block;font-size:11px;letter-spacing:.3em;color:var(--gold);margin-top:4px}
+.drawer .close{
+  position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;
+  color:var(--olive);font-size:22px;font-family:inherit;line-height:1;padding:6px;
+}
+
+/* 首屏 */
+.hero{position:relative;padding:36px 22px 44px;text-align:left}
+.hero .vine-tl{position:absolute;top:8px;left:-10px;width:96px;height:96px;opacity:.85}
+.hero .kicker{
+  font-size:12px;letter-spacing:.44em;color:var(--gold);margin-bottom:14px;
+}
+.hero h1{font-size:32px;line-height:1.5;color:var(--moss)}
+.hero h1 .florated{color:var(--gold)}
+.hero p.lead{margin-top:16px;font-size:14.5px;line-height:2;color:#5b4b41}
+.hero .meta{
+  margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;
+}
+.hero .meta span{
+  font-size:11.5px;color:var(--olive);letter-spacing:.08em;line-height:1.7;
+  border:1px solid rgba(78,110,88,.3);border-radius:18px 5px 18px 5px;padding:10px 4px;background:#FBF7EC;
+}
+.hero .meta b{display:block;font-size:18px;color:var(--gold)}
+
+/* 通用节头 */
+.sec-head{display:flex;align-items:baseline;gap:14px;padding:0 22px;margin-bottom:22px}
+.sec-head h2{font-size:22px;color:var(--moss);letter-spacing:.22em}
+.sec-head .rule{flex:1;height:10px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="10" viewBox="0 0 300 10"><path d="M0 5 C 30 -2, 60 12, 90 5 S 150 -2, 180 5 S 240 12, 300 5" fill="none" stroke="%236D7A48" stroke-width="1.1"/></svg>') repeat-x center/300px 10px;opacity:.5}
+section{padding:34px 0}
+
+/* 茶单：单列卡 */
+.menu-list{display:flex;flex-direction:column;gap:18px;padding:0 22px}
+.tea-card{
+  background:#FBF7EC;border:1px solid rgba(78,110,88,.35);
+  border-radius:32px 9px 32px 9px;padding:20px 20px 16px;position:relative;
+  display:flex;gap:16px;align-items:flex-start;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.tea-card:active{transform:scale(.985)}
+.tea-card .ring{
+  flex:0 0 76px;width:76px;height:76px;border-radius:50%;
+  border:1px solid rgba(184,134,11,.55);display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 40% 35%, #FDFBF2, var(--paper2));
+}
+.tea-card .info h3{font-size:17px;letter-spacing:.2em;color:var(--brown)}
+.tea-card .info .alias{font-size:10.5px;color:var(--gold);letter-spacing:.28em;margin-top:2px}
+.tea-card .info p{font-size:12.5px;line-height:1.9;color:#5b4b41;margin-top:8px}
+.tea-card .info .price{margin-top:8px;font-size:13px;color:var(--moss)}
+.tea-card .info .price em{font-style:normal;color:var(--gold);font-size:16px;margin-right:2px}
+.tea-card .leaf{position:absolute;top:14px;right:14px;width:22px;height:22px;opacity:.8}
+
+/* 纪事：竖排小引 + 段落 */
+.story{padding:34px 22px;background:var(--paper2);position:relative}
+.story .quote{
+  writing-mode:vertical-rl;font-size:13px;letter-spacing:.4em;color:var(--olive);
+  position:absolute;right:22px;top:30px;height:150px;
+}
+.story h2{font-size:22px;color:var(--moss);letter-spacing:.22em}
+.story .en{font-size:11px;letter-spacing:.4em;color:var(--gold);margin-top:4px}
+.story img{
+  width:100%;height:220px;object-fit:cover;display:block;margin-top:18px;
+  border-radius:120px 120px 12px 12px;border:1px solid rgba(78,110,88,.45);
+  filter:sepia(.28) saturate(.72) brightness(1.02);
+}
+.story p{font-size:14px;line-height:2.1;color:#5b4b41;margin-top:16px}
+.story p b{color:var(--moss)}
+.story .sig{margin-top:18px;display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.2em;color:var(--olive)}
+
+/* 预约 */
+.booking{padding:0 22px 44px}
+.booking .box{
+  border:1px solid rgba(184,134,11,.45);background:#FBF7EC;
+  border-radius:36px 10px 36px 10px;padding:26px 22px;position:relative;overflow:hidden;
+}
+.booking h2{font-size:19px;color:var(--moss);letter-spacing:.22em}
+.booking .box>p{font-size:12.5px;line-height:1.9;color:#5b4b41;margin-top:10px}
+.booking form{margin-top:18px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.booking input{
+  background:#FDFBF2;border:1px solid rgba(78,110,88,.45);color:var(--brown);
+  border-radius:20px 6px 20px 6px;padding:12px 16px;font-size:14px;font-family:inherit;outline:none;
+}
+.booking input:focus{border-color:var(--gold)}
+.booking button{
+  background:var(--moss);color:var(--paper);border:none;cursor:pointer;
+  border-radius:24px 8px 24px 8px;padding:13px;font-size:15px;letter-spacing:.24em;font-family:inherit;
+  transition:background .3s;
+}
+.booking button:active{background:#3E5847}
+.booking .bvine{position:absolute;right:-26px;bottom:-26px;width:130px;height:130px;opacity:.5;pointer-events:none}
+
+/* 页脚 */
+footer{
+  border-top:1px solid rgba(78,110,88,.35);background:var(--paper2);
+  padding:30px 22px 96px;font-size:12.5px;color:#5b4b41;line-height:2;
+}
+footer .fbrand{font-size:17px;letter-spacing:.28em;color:var(--moss)}
+footer .fbrand small{display:block;font-size:10px;letter-spacing:.34em;color:var(--gold);margin-top:6px}
+footer .frow{margin-top:16px}
+footer .fin{margin-top:16px;font-size:11px;color:#7a6a5d}
+
+/* 底部 Tab（移动习惯） */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;background:#FBF7EC;
+  border-top:1px solid rgba(78,110,88,.35);display:flex;
+}
+.tabbar a{
+  flex:1;text-align:center;padding:10px 0 12px;font-size:11px;letter-spacing:.12em;color:var(--olive);
+}
+.tabbar a svg{display:block;margin:0 auto 4px}
+.tabbar a.cur{color:var(--gold)}
+
+/* 动效：藤蔓生长 + 花朵绽放，呼吸般缓慢 */
+.grow{opacity:0;transform:translateY(12px);transition:opacity 1.1s ease,transform 1.1s ease}
+.grow.in{opacity:1;transform:none}
+.draw path,.draw circle{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.4s ease}
+.draw.in path,.draw.in circle{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.grow,.draw path,.draw circle{transition:none;opacity:1;transform:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="cornerVine">
+      <path d="M8 90 C 8 50, 30 40, 44 44 C 66 50, 62 20, 90 8" fill="none" stroke="#4E6E58" stroke-width="2"/>
+      <path d="M30 62 C 44 58, 52 66, 50 78 C 40 80, 30 74, 30 62 Z" fill="#6D7A48" opacity=".8"/>
+      <path d="M52 34 C 66 28, 74 36, 72 48 C 60 50, 52 44, 52 34 Z" fill="#6D7A48" opacity=".55"/>
+      <circle cx="90" cy="8" r="5" fill="#B8860B"/>
+      <circle cx="8" cy="90" r="3" fill="#B8860B"/>
+    </g>
+    <g id="leafIcon">
+      <path d="M15 27 C 8 20, 9 10, 15 4 C 21 10, 22 20, 15 27 Z" fill="none" stroke="#4E6E58" stroke-width="1.6"/>
+      <path d="M15 6 L 15 26" stroke="#B8860B" stroke-width="1"/>
+    </g>
+    <g id="cupIcon">
+      <path d="M8 14 L 11 28 C 11.5 30, 20.5 30, 21 28 L 24 14 Z" fill="none" stroke="#4E6E58" stroke-width="1.6"/>
+      <path d="M24 16 C 29 16, 30 22, 24 23" fill="none" stroke="#4E6E58" stroke-width="1.4"/>
+      <path d="M13 10 C 12 7, 15 6, 14 3 M 18 10 C 17 7, 20 6, 19 3" fill="none" stroke="#B8860B" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g id="craftIcon">
+      <path d="M6 26 C 6 18, 26 18, 26 26 Z" fill="none" stroke="#4E6E58" stroke-width="1.6"/>
+      <path d="M16 15 C 12 12, 13 8, 16 5 C 19 8, 20 12, 16 15 Z" fill="none" stroke="#B8860B" stroke-width="1.3"/>
+    </g>
+    <g id="homeIcon">
+      <path d="M5 15 C 5 13, 8 9, 16 4 C 24 9, 27 13, 27 15" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M9 14 L 9 26 L 23 26 L 23 14" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="16" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    </g>
+    <g id="calIcon">
+      <path d="M7 10 L 25 10 C 26 10, 27 11, 27 12 L 27 25 C 27 26, 26 27, 25 27 L 7 27 C 6 27, 5 26, 5 25 L 5 12 C 5 11, 6 10, 7 10 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M9 6 L 9 12 M 23 6 L 23 12 M 5 16 L 27 16" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="16" cy="21.5" r="2.4" fill="currentColor" opacity=".7"/>
+    </g>
+    <g id="phoneIcon">
+      <path d="M10 5 C 12 9, 12 11, 9 13 C 12 18, 14 20, 19 23 C 21 20, 23 20, 27 22 C 26 26, 23 28, 20 27 C 12 25, 7 20, 5 12 C 4 9, 6 6, 10 5 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <svg class="mark draw in" viewBox="0 0 44 44" aria-hidden="true">
+      <path d="M22 40 C 12 34, 10 20, 22 5 C 34 20, 32 34, 22 40 Z" fill="none" stroke="#4E6E58" stroke-width="1.8"/>
+      <path d="M22 10 L 22 38" stroke="#B8860B" stroke-width="1.2"/>
+      <circle cx="22" cy="22" r="5" fill="none" stroke="#B8860B" stroke-width="1.2"/>
+    </svg>
+    <div class="name">蔓月茶寮</div>
+  </div>
+  <button class="burger" id="burger" aria-label="打开菜单" onclick="toggleDrawer(true)">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="mask" onclick="toggleDrawer(false)"></div>
+  <div class="panel">
+    <span class="dtxt">蔓月 · 导览</span>
+    <button class="close" onclick="toggleDrawer(false)" aria-label="关闭"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 C 9 9, 11 11, 16 16 M 16 4 C 11 9, 9 11, 4 16" fill="none" stroke="#6D7A48" stroke-width="1.6"/></svg></button>
+    <a href="#menu" onclick="toggleDrawer(false)">时令茶单<small>SEASONAL MENU</small></a>
+    <a href="#story" onclick="toggleDrawer(false)">工坊纪事<small>ATELIER</small></a>
+    <a href="#booking" onclick="toggleDrawer(false)">到店预约<small>RESERVATION</small></a>
+    <a href="#footer" onclick="toggleDrawer(false)">联络<small>CONTACT</small></a>
+  </div>
+</div>
+
+<section class="hero">
+  <svg class="vine-tl draw in" viewBox="0 0 100 100"><use href="#cornerVine"/></svg>
+  <div class="kicker grow">一盏春汛 · 与藤同眠</div>
+  <h1 class="grow">让每一盏茶，<br>沿<span class="florated">藤蔓的弧线</span>缓缓舒展</h1>
+  <p class="lead grow">蔓月茶寮藏于旧城梧桐街深处，窗棂、盏托与茶单皆出自本坊匠人一手描金。1890 年代的曲线，至今仍在杯沿生长。</p>
+  <div class="meta grow">
+    <span><b>27</b>款时令配方</span>
+    <span><b>9</b>位驻坊匠人</span>
+    <span><b>126</b>年传承</span>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="sec-head"><h2 class="grow">时令茶单</h2><div class="rule"></div></div>
+  <div class="menu-list">
+    <article class="tea-card grow">
+      <div class="ring"><svg width="34" height="34" viewBox="0 0 32 32"><use href="#cupIcon"/></svg></div>
+      <div class="info">
+        <h3>苔露</h3>
+        <div class="alias">MOSS DEW · 本季主推</div>
+        <p>苔芽与野槐花七日低温窨制，汤色近米绢，尾韵带松针清苦。</p>
+        <div class="price"><em>¥</em>68 / 壶 · 配茶点二品</div>
+      </div>
+      <svg class="leaf bloom" viewBox="0 0 30 30"><use href="#leafIcon"/></svg>
+    </article>
+    <article class="tea-card grow">
+      <div class="ring"><svg width="34" height="34" viewBox="0 0 32 32"><use href="#cupIcon"/></svg></div>
+      <div class="info">
+        <h3>金线菊</h3>
+        <div class="alias">GOLDEN CHRYSANTH</div>
+        <p>整朵杭白菊以蜜线缠芯慢焙，注水后花瓣如涡卷舒展。</p>
+        <div class="price"><em>¥</em>52 / 壶 · 可冷萃</div>
+      </div>
+      <svg class="leaf bloom" viewBox="0 0 30 30"><use href="#leafIcon"/></svg>
+    </article>
+    <article class="tea-card grow">
+      <div class="ring"><svg width="34" height="34" viewBox="0 0 32 32"><use href="#cupIcon"/></svg></div>
+      <div class="info">
+        <h3>鸢尾夜</h3>
+        <div class="alias">IRIS NOCTURNE</div>
+        <p>鸢尾根配蓝莓叶与少许茉莉，晚香沉底，仅晚间供应。</p>
+        <div class="price"><em>¥</em>74 / 壶 · 晚间限定</div>
+      </div>
+      <svg class="leaf bloom" viewBox="0 0 30 30"><use href="#leafIcon"/></svg>
+    </article>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="quote grow">采晾窨焙 · 描金收尾</div>
+  <h2 class="grow">工坊纪事</h2>
+  <div class="en grow">ATELIER · SINCE 1898</div>
+  <div class="grow"><img src="https://images.unsplash.com/photo-1563822249366-3efb23b8484b?auto=format&fit=crop&w=900&q=70" alt="茶寮内景：木案上的茶盏与干花"></div>
+  <p class="grow">初代坊主<b>沈蔓君</b>原是彩绘玻璃学徒，1898 年在梧桐街赁下半间门面，把描玻璃的金线手艺挪到茶罐与盏托上。坊内仍存她手绘的<b>三十六张茶单封套</b>，藤蔓走向无一重复。</p>
+  <div class="sig grow">
+    <svg width="24" height="24" viewBox="0 0 32 32"><use href="#craftIcon"/></svg>
+    <span>五道工序 · 不设加盟</span>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="box grow">
+    <h2>预约一席藤下</h2>
+    <p>散客每日三十席；周三午后茶会需提前两日预订，含三盏茶、四道手作茶点。</p>
+    <form onsubmit="return bookSubmit(event)">
+      <input type="text" id="bkName" placeholder="称呼" aria-label="称呼">
+      <input type="date" id="bkDate" aria-label="到店日期">
+      <button type="submit">提交预约</button>
+    </form>
+    <svg class="bvine draw in" viewBox="0 0 100 100"><use href="#cornerVine"/></svg>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="fbrand">蔓月茶寮<small>MAISON VIGNEROLLE</small></div>
+  <div class="frow">旧城 · 梧桐街 27 号院<br>每日 10:00 – 21:30 · 周一歇坊<br>预约专线 0571-8827-1898</div>
+  <div class="fin">本页为虚构品牌演示页 · © 1898–2026 Maison Vignerolle</div>
+</footer>
+
+<nav class="tabbar" aria-label="底部导航">
+  <a href="#" class="cur"><svg width="22" height="22" viewBox="0 0 32 32"><use href="#homeIcon"/></svg>首页</a>
+  <a href="#menu"><svg width="22" height="22" viewBox="0 0 32 32"><use href="#leafIcon"/></svg>茶单</a>
+  <a href="#booking"><svg width="22" height="22" viewBox="0 0 32 32"><use href="#calIcon"/></svg>预约</a>
+  <a href="tel:057188271898"><svg width="22" height="22" viewBox="0 0 32 32"><use href="#phoneIcon"/></svg>联络</a>
+</nav>
+
+<script>
+function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);}
+function bookSubmit(e){
+  e.preventDefault();
+  var n=document.getElementById('bkName').value.trim();
+  var d=document.getElementById('bkDate').value;
+  if(!n||!d){alert('请填写称呼与到店日期');return false;}
+  alert('已收到 '+n+' 的预约意向（'+d+'），坊内茶师将回电确认。');
+  return false;
+}
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.grow,.bloom,.draw').forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
