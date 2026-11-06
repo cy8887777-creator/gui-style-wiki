@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨阙 INKQUE · 東方數字藝術館 — 数字山水画展 / 文物全息档案</title>
+<style>
+:root{--bg:#0C1420;--bg2:#141F30;--cyan:#3EE6C1;--gold:#FF9E3D;--ink:#C9D6E3;--dim:#6E8299;--violet:#7C5CFF;
+--mono:"JetBrains Mono","Cascadia Mono",Consolas,"Courier New",monospace;
+--song:"NSimSun","SimSun","Songti SC","STSong",serif;
+--hei:"Microsoft YaHei","SimHei","PingFang SC","Noto Sans SC",sans-serif;
+--line:rgba(62,230,193,.3);--line2:rgba(62,230,193,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--hei);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+background:repeating-linear-gradient(0deg,rgba(62,230,193,.022) 0 1px,transparent 1px 96px),
+repeating-linear-gradient(90deg,rgba(62,230,193,.022) 0 1px,transparent 1px 96px)}
+::selection{background:rgba(62,230,193,.28);color:#EAF7F2}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+section{position:relative;z-index:1}
+/* ===== 顶栏 · 竖排霓虹灯管馆名 ===== */
+.lattice-top{position:sticky;top:0;z-index:60;display:flex;align-items:stretch;gap:18px;height:96px;
+padding:0 24px;background:rgba(12,20,32,.92);backdrop-filter:blur(6px);
+border-bottom:1px solid rgba(62,230,193,.38);box-shadow:0 0 20px rgba(62,230,193,.12)}
+.brand-neon{border:1px solid rgba(62,230,193,.5);margin:10px 0;padding:8px 12px;display:flex;align-items:center;
+box-shadow:0 0 16px rgba(62,230,193,.16),inset 0 0 12px rgba(62,230,193,.08);background:rgba(20,31,48,.6)}
+.brand-vert{writing-mode:vertical-rl;font-family:var(--song);font-weight:700;font-size:26px;letter-spacing:9px;
+color:#E9FFF8;text-shadow:0 0 6px rgba(62,230,193,.95),0 0 16px rgba(62,230,193,.55),0 0 34px rgba(62,230,193,.3);
+animation:neonFlick 7s linear infinite}
+.top-meta{display:flex;flex-direction:column;justify-content:center;gap:9px}
+.mono-tag{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--dim)}
+.top-nav{display:flex}
+.top-nav a{font-size:13px;letter-spacing:4px;padding:6px 15px;border:1px solid rgba(62,230,193,.26);
+margin-left:-1px;color:var(--ink);background:rgba(20,31,48,.35);transition:background .3s,color .3s}
+.top-nav a:first-child{margin-left:0}
+.top-nav a:hover{background:rgba(62,230,193,.1);color:var(--cyan)}
+.top-status{margin-left:auto;align-self:center;text-align:right;font-family:var(--mono);font-size:11px;
+letter-spacing:2px;color:var(--dim);display:flex;flex-direction:column;gap:6px}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);
+box-shadow:0 0 8px rgba(62,230,193,.9);margin-right:7px;animation:incensePulse 3.4s ease-in-out infinite;vertical-align:1px}
+/* ===== 首屏 · 窗棂格 ===== */
+.lattice-hero{min-height:92vh;display:grid;place-items:center;overflow:hidden;
+border-bottom:1px solid rgba(62,230,193,.22)}
+.hero-frame{position:absolute;inset:26px;border:1px solid rgba(62,230,193,.24);pointer-events:none;
+background:repeating-linear-gradient(0deg,transparent 0 95px,rgba(62,230,193,.06) 95px 96px),
+repeating-linear-gradient(90deg,transparent 0 95px,rgba(62,230,193,.06) 95px 96px)}
+.hero-frame::before,.hero-frame::after{content:"";position:absolute;width:26px;height:26px;border:2px solid rgba(62,230,193,.6)}
+.hero-frame::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
+.hero-frame::after{bottom:-2px;right:-2px;border-left:none;border-top:none}
+.crack-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.75;pointer-events:none}
+.holo-land{position:absolute;left:0;right:0;bottom:0;height:44%;pointer-events:none;opacity:.6}
+.land-svg{width:100%;height:100%}
+.land-glow{position:absolute;left:0;right:0;bottom:0;height:140px;
+background:linear-gradient(180deg,transparent,rgba(62,230,193,.07) 60%,rgba(12,20,32,.9))}
+.bead-field{position:absolute;inset:0;z-index:1;pointer-events:none;animation:slowSpin 140s linear infinite}
+.bead-orb{position:absolute;width:16px;height:16px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#B9FFE9,#3EE6C1 46%,rgba(62,230,193,.12) 78%);
+box-shadow:0 0 10px rgba(62,230,193,.85),0 0 34px rgba(62,230,193,.4),inset 0 0 6px rgba(185,255,233,.9);
+animation:beadFloat 11s ease-in-out infinite alternate}
+.bead-orb.b2{width:11px;height:11px;animation-duration:14s}
+.bead-orb.b3{width:22px;height:22px;animation-duration:9s}
+.bead-cap{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--dim)}
+.hero-copy{position:relative;z-index:2;text-align:center;max-width:840px;padding:60px 24px 140px}
+.hero-kicker{font-family:var(--mono);font-size:12px;letter-spacing:6px;color:var(--cyan);margin-bottom:26px}
+.hero-title{font-family:var(--song);font-weight:700;font-size:clamp(46px,7vw,84px);letter-spacing:16px;
+color:#E4FBF4;text-shadow:0 0 10px rgba(62,230,193,.7),0 0 30px rgba(62,230,193,.35);line-height:1.25}
+.hero-sub{margin:26px auto 14px;font-size:16px;letter-spacing:3px;color:var(--ink);max-width:560px}
+.hero-note{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--dim);margin-bottom:38px}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.gold-cta{display:inline-block;background:var(--gold);color:#1A1005;font-weight:700;font-size:17px;
+letter-spacing:9px;padding:16px 46px 16px 55px;border:1px solid #FFB35C;cursor:pointer;position:relative;
+transition:filter .3s}
+.gold-cta:hover{filter:brightness(1.1)}
+.gold-cta::after{content:"ENTER";position:absolute;right:10px;bottom:4px;font-family:var(--mono);
+font-size:9px;letter-spacing:2px;color:rgba(26,16,5,.75)}
+.btn-ghost{display:inline-block;border:1px solid var(--line);color:var(--cyan);font-size:15px;
+letter-spacing:6px;padding:15px 36px 15px 42px;background:rgba(62,230,193,.05);transition:background .3s}
+.btn-ghost:hover{background:rgba(62,230,193,.12)}
+/* ===== 分区公共 · 窗棂对齐 ===== */
+.sec-head{display:flex;align-items:flex-end;gap:20px;margin-bottom:38px}
+.sec-vert{writing-mode:vertical-rl;font-family:var(--song);font-size:15px;letter-spacing:7px;color:var(--cyan);
+border:1px solid rgba(62,230,193,.42);padding:14px 7px;text-shadow:0 0 8px rgba(62,230,193,.5);flex:none}
+.sec-title{font-family:var(--song);font-size:34px;letter-spacing:12px;color:#E8F4F0;
+text-shadow:0 0 14px rgba(62,230,193,.32);line-height:1.25}
+.sec-sub{font-size:13px;color:var(--dim);letter-spacing:2px;margin-top:8px}
+.sec-mono{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--dim);text-align:right}
+.sec-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(62,230,193,.5),transparent);
+margin:0 24px;position:relative;z-index:1}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+/* ===== 数字山水画展 ===== */
+.lattice-grid{padding:96px 0 90px}
+.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cell-art{position:relative;background:var(--bg2);border:1px solid rgba(62,230,193,.34);transition:border-color .4s,background .4s}
+.cell-art::before,.cell-art::after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(62,230,193,.65);z-index:2}
+.cell-art::before{top:-1px;left:-1px;border-right:none;border-bottom:none}
+.cell-art::after{bottom:-1px;right:-1px;border-left:none;border-top:none}
+.cell-art:hover{border-color:rgba(62,230,193,.7);background:#16233A}
+.cell-num{position:absolute;top:10px;right:12px;font-family:var(--mono);font-size:11px;
+letter-spacing:2px;color:rgba(62,230,193,.65);z-index:2}
+.art-svg{width:100%;height:205px}
+.cell-info{padding:14px 16px 16px;border-top:1px dashed rgba(62,230,193,.22)}
+.cell-name{font-size:16px;letter-spacing:3px;color:#DCE9E4}
+.cell-tag{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--dim);margin-top:7px}
+.cell-tag em{font-style:normal;color:rgba(62,230,193,.75)}
+/* ===== 文物全息档案 ===== */
+.holo-archive{padding:96px 0}
+.arch-row{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.scroll-wire{position:relative;border:1px solid rgba(62,230,193,.42);background:
+linear-gradient(180deg,rgba(62,230,193,.06),transparent 34%),#101A28;padding:20px 26px 20px 30px;
+display:flex;gap:18px;align-items:center;overflow:hidden}
+.scroll-wire::before,.scroll-wire::after{content:"";position:absolute;top:10px;bottom:10px;width:6px;
+background:linear-gradient(180deg,rgba(62,230,193,.65),rgba(62,230,193,.15));
+box-shadow:0 0 10px rgba(62,230,193,.35)}
+.scroll-wire::before{left:8px}
+.scroll-wire::after{right:8px}
+.scroll-wire .scan{position:absolute;inset:0;pointer-events:none;
+background:repeating-linear-gradient(0deg,rgba(62,230,193,.05) 0 1px,transparent 1px 5px)}
+.seal-ico{width:58px;height:58px;flex:none;border:1px solid rgba(62,230,193,.5);display:grid;place-items:center;
+color:var(--cyan);background:rgba(62,230,193,.05);box-shadow:inset 0 0 10px rgba(62,230,193,.1)}
+.incense-dot{position:absolute;top:16px;right:34px;width:6px;height:6px;border-radius:50%;background:var(--gold);
+box-shadow:0 0 9px rgba(255,158,61,.9);animation:incensePulse 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.arch-name{font-size:17px;letter-spacing:3px;color:#DCE9E4}
+.arch-meta{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--dim);margin-top:6px}
+.arch-meta em{font-style:normal;color:rgba(62,230,193,.75)}
+.data-note{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--dim);margin-top:22px}
+.data-note em{font-style:normal;color:rgba(62,230,193,.7)}
+/* ===== 活动日历 · 冰裂纹格排期 ===== */
+.lattice-cal{padding:96px 0 84px}
+.cal-head{display:grid;grid-template-columns:repeat(7,1fr);font-family:var(--mono);font-size:10px;
+letter-spacing:2px;color:var(--dim);border:1px solid var(--line2);border-bottom:none;text-align:center}
+.cal-head span{padding:7px 0;border-left:1px solid var(--line2)}
+.cal-head span:first-child{border-left:none}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid rgba(62,230,193,.32)}
+.cell-day{position:relative;min-height:98px;border:1px solid rgba(62,230,193,.14);margin:-1px 0 0 -1px;padding:10px 11px}
+.cell-day .d-num{font-family:var(--mono);font-size:13px;letter-spacing:1px;color:var(--cyan);opacity:.85}
+.cell-day.empty .d-num{opacity:.3}
+.ev-name{font-size:12px;letter-spacing:1px;color:var(--ink);margin-top:8px;line-height:1.5}
+.ev-time{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--dim);margin-top:4px}
+.cell-day.ev::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+background:linear-gradient(90deg,transparent,rgba(62,230,193,.9),transparent);
+background-size:200% 100%;animation:powerFlow 5.5s linear infinite;animation-delay:var(--d,0s)}
+/* ===== 数据带 ===== */
+.data-strip{position:relative;z-index:1;border-top:1px solid rgba(62,230,193,.34);border-bottom:1px solid rgba(62,230,193,.34);
+background:linear-gradient(90deg,rgba(62,230,193,.08),rgba(124,92,255,.06) 50%,rgba(62,230,193,.08))}
+.data-strip::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+background:linear-gradient(90deg,transparent,rgba(62,230,193,.8),transparent);
+box-shadow:0 0 10px rgba(62,230,193,.5)}
+.strip-inner{max-width:1200px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;
+gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.strip-item{min-width:120px}
+.strip-num{font-family:var(--mono);font-size:22px;letter-spacing:2px;color:var(--cyan);
+text-shadow:0 0 12px rgba(62,230,193,.45)}
+.strip-label{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--dim);margin-top:3px}
+/* ===== 页脚 · 青铜回纹 ===== */
+.lattice-foot{position:relative;z-index:1;padding:46px 24px 42px;text-align:center}
+.meander{width:min(680px,90%);height:22px;margin:0 auto 26px;opacity:.9}
+.foot-sign{font-family:var(--song);font-size:15px;letter-spacing:6px;color:var(--dim)}
+.foot-en{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--dim);margin-top:10px;opacity:.85}
+/* ===== 动效 ===== */
+.wire-cur{stroke-dasharray:10 260;animation:dashFlow 9s linear infinite;animation-delay:var(--d,0s)}
+@keyframes neonFlick{0%,91%,95%,100%{opacity:1}93%{opacity:.72}}
+@keyframes beadFloat{from{transform:translateY(-8px)}to{transform:translateY(10px)}}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+@keyframes dashFlow{to{stroke-dashoffset:-540}}
+@keyframes powerFlow{to{background-position:200% 0}}
+@keyframes incensePulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.js .rv{opacity:1;transform:none}}
+/* ===== 响应式 ===== */
+@media (max-width:960px){
+.art-grid{grid-template-columns:repeat(2,1fr)}
+.arch-row{grid-template-columns:1fr}
+.top-status{display:none}
+.sec-title{font-size:28px;letter-spacing:8px}}
+@media (max-width:640px){
+.lattice-top{height:auto;flex-wrap:wrap;padding:10px 16px;gap:10px}
+.brand-neon{margin:0;padding:6px 9px}
+.top-nav a{padding:5px 10px;letter-spacing:2px;font-size:12px}
+.art-grid{grid-template-columns:1fr}
+.cal-scroll{overflow-x:auto}
+.cal-grid,.cal-head{min-width:740px}
+.hero-title{letter-spacing:9px}
+.sec-title{font-size:24px;letter-spacing:5px}}
+</style>
+</head>
+<body>
+<header class="lattice-top">
+  <div class="brand-neon"><span class="brand-vert">墨闕</span></div>
+  <div class="top-meta">
+    <p class="mono-tag">墨阙 · INKQUE／東方 · CYBER</p>
+    <nav class="top-nav">
+      <a href="#hero">首屏</a>
+      <a href="#grid">山水画展</a>
+      <a href="#archive">全息档案</a>
+      <a href="#cal">活动日历</a>
+    </nav>
+  </div>
+  <div class="top-status">
+    <span><i class="live-dot"></i>HALL · ONLINE 电子香火常明</span>
+    <span>EST. 2026 · 東八区 GTM+8</span>
+  </div>
+</header>
+<section class="lattice-hero" id="hero">
+  <div class="hero-frame"></div>
+  <svg class="crack-svg" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="rgba(62,230,193,.26)">
+      <path d="M0,96 L258,128 302,44 528,92 648,26 830,74 1010,40 1200,88"/>
+      <path d="M258,128 L300,252 186,312 244,428 210,560"/>
+      <path d="M302,44 L420,20 470,110"/>
+      <path d="M648,26 L762,164 906,128 1042,224 1200,186"/>
+      <path d="M762,164 L722,318 862,384 826,524 908,620"/>
+      <path d="M300,252 L462,306 524,444 700,470 826,524"/>
+      <path d="M244,428 L392,470 524,444"/>
+      <path d="M1010,40 L1058,150 1180,120"/>
+      <path d="M0,360 L140,340 210,428 96,486"/>
+    </g>
+    <g fill="none" stroke="rgba(124,92,255,.22)">
+      <path d="M980,120 a46,46 0 1,0 92,0 a46,46 0 1,0 -92,0"/>
+    </g>
+  </svg>
+  <div class="bead-field" aria-hidden="true">
+    <span class="bead-orb b1" style="left:12%;top:24%"></span>
+    <span class="bead-orb b2" style="left:30%;top:60%"></span>
+    <span class="bead-orb b3" style="left:82%;top:20%"></span>
+    <span class="bead-orb b2" style="left:70%;top:64%"></span>
+    <span class="bead-cap" style="left:10.5%;top:31%">数据舍利 · SHARI-001</span>
+    <span class="bead-cap" style="left:76%;top:27%">SHARI-002</span>
+  </div>
+  <div class="holo-land" aria-hidden="true">
+    <svg class="land-svg" viewBox="0 0 1200 320" preserveAspectRatio="none">
+      <g fill="none" stroke="#3EE6C1">
+        <path d="M0,300 L118,182 212,242 332,112 442,222 562,92 702,232 822,152 952,262 1082,172 1200,282" stroke-opacity=".55"/>
+        <path d="M0,322 L162,232 282,282 422,182 562,262 722,172 882,262 1042,202 1200,302" stroke-opacity=".3"/>
+        <path d="M332,112 L332,60" stroke-opacity=".4"/>
+        <path d="M562,92 L562,44" stroke-opacity=".4"/>
+      </g>
+      <path class="wire-cur" d="M0,252 C200,202 400,302 600,242 S1000,202 1200,262" fill="none" stroke="#7C5CFF" stroke-opacity=".5"/>
+      <g fill="none" stroke="rgba(124,92,255,.4)">
+        <circle cx="1006" cy="84" r="30"/>
+        <circle cx="1006" cy="84" r="44" stroke-opacity=".18"/>
+      </g>
+    </svg>
+    <div class="land-glow"></div>
+  </div>
+  <div class="hero-copy">
+    <p class="hero-kicker">INKQUE DIGITAL ART HALL · EST. 2026</p>
+    <h1 class="hero-title">墨阙·数字山水</h1>
+    <p class="hero-sub">窗棂为界，电流为墨——生成山水长卷与文物全息档案，在玄夜青的 lattice 里徐徐展开。</p>
+    <p class="hero-note">DIGITAL SHANSHUI / HOLO ARCHIVE / INCENSE OF DATA</p>
+    <div class="hero-btns">
+      <a class="gold-cta" href="#grid">进入展厅</a>
+      <a class="btn-ghost" href="#cal">预约观展</a>
+    </div>
+  </div>
+</section>
+<section class="lattice-grid" id="grid">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-vert">山水画展</span>
+      <div>
+        <h2 class="sec-title">数字山水画展</h2>
+        <p class="sec-sub">六帧生成山水 · 神经皴法 · 粒子笔意</p>
+      </div>
+      <p class="sec-mono">EXHIBIT 01–06<br>8K MASTER / 120FPS</p>
+    </div>
+    <div class="art-grid">
+      <figure class="cell-art rv">
+        <span class="cell-num">EX·01</span>
+        <svg class="art-svg" viewBox="0 0 360 205" aria-hidden="true"><g fill="none" stroke="#3EE6C1" stroke-opacity=".6"><path d="M0,168 L60,96 108,132 168,64 232,138 292,84 360,150"/><path d="M168,64 L168,38"/><path d="M0,190 C90,160 180,196 270,172 S340,168 360,178" stroke-opacity=".35"/></g><path class="wire-cur" d="M0,140 C100,110 220,150 360,116" fill="none" stroke="#7C5CFF" stroke-opacity=".45"/></svg>
+        <figcaption class="cell-info">
+          <p class="cell-name">溪山无尽 · 生成卷</p>
+          <p class="cell-tag"><em>北宋派生</em> ／ 8K·120FPS ／ 神经皴 GEN-01</p>
+        </figcaption>
+      </figure>
+      <figure class="cell-art rv">
+        <span class="cell-num">EX·02</span>
+        <svg class="art-svg" viewBox="0 0 360 205" aria-hidden="true"><g fill="none" stroke="#3EE6C1" stroke-opacity=".6"><path d="M0,150 L88,70 150,120 236,58 300,110 360,80"/><path d="M236,58 L236,30"/><path d="M40,180 h80 M160,188 h120" stroke-opacity=".4"/></g><circle cx="300" cy="52" r="20" fill="none" stroke="#7C5CFF" stroke-opacity=".5"/></svg>
+        <figcaption class="cell-info">
+          <p class="cell-name">雪江归棹 · 粒子重构</p>
+          <p class="cell-tag"><em>南宋派生</em> ／ 6K·60FPS ／ 粒子雪 PARTICLE</p>
+        </figcaption>
+      </figure>
+      <figure class="cell-art rv">
+        <span class="cell-num">EX·03</span>
+        <svg class="art-svg" viewBox="0 0 360 205" aria-hidden="true"><g fill="none" stroke="#3EE6C1" stroke-opacity=".6"><path d="M0,120 L70,74 130,110 200,50 268,104 330,66 360,92"/><path d="M0,158 L360,158" stroke-opacity=".3"/><path d="M60,158 v20 M150,158 v14 M260,158 v22" stroke-opacity=".45"/></g><path class="wire-cur" d="M0,178 C120,160 240,190 360,170" fill="none" stroke="#7C5CFF" stroke-opacity=".4"/></svg>
+        <figcaption class="cell-info">
+          <p class="cell-name">千里江表 · 数据长卷</p>
+          <p class="cell-tag"><em>北宋派生</em> ／ 12K·30FPS ／ 数据流长卷 STREAM</p>
+        </figcaption>
+      </figure>
+      <figure class="cell-art rv">
+        <span class="cell-num">EX·04</span>
+        <svg class="art-svg" viewBox="0 0 360 205" aria-hidden="true"><g fill="none" stroke="#3EE6C1" stroke-opacity=".6"><path d="M30,170 L110,80 150,118 210,56 262,112 330,84"/><path d="M110,80 L128,58 140,92 M210,56 L226,40 238,76" stroke-opacity=".45"/><path d="M0,190 h360" stroke-opacity=".25"/></g><circle cx="86" cy="60" r="14" fill="none" stroke="#7C5CFF" stroke-opacity=".45"/></svg>
+        <figcaption class="cell-info">
+          <p class="cell-name">云崖叠嶂 · 神经皴法</p>
+          <p class="cell-tag"><em>元代派生</em> ／ 8K·90FPS ／ 皴法网络 CU-NET</p>
+        </figcaption>
+      </figure>
+      <figure class="cell-art rv">
+        <span class="cell-num">EX·05</span>
+        <svg class="art-svg" viewBox="0 0 360 205" aria-hidden="true"><g fill="none" stroke="#3EE6C1" stroke-opacity=".6"><circle cx="180" cy="96" r="44"/><path d="M180,52 v-18 M136,96 h-22 M224,96 h22" stroke-opacity=".45"/><path d="M0,178 C120,150 240,192 360,166" stroke-opacity=".4"/></g><path class="wire-cur" d="M60,60 C140,30 240,60 320,40" fill="none" stroke="#7C5CFF" stroke-opacity=".4"/></svg>
+        <figcaption class="cell-info">
+          <p class="cell-name">洞庭秋月 · 光场造景</p>
+          <p class="cell-tag"><em>明代派生</em> ／ 4K·120FPS ／ 光场重构 LIGHTFIELD</p>
+        </figcaption>
+      </figure>
+      <figure class="cell-art rv">
+        <span class="cell-num">EX·06</span>
+        <svg class="art-svg" viewBox="0 0 360 205" aria-hidden="true"><g fill="none" stroke="#3EE6C1" stroke-opacity=".6"><path d="M0,160 L52,110 96,140 150,88 204,134 258,96 312,140 360,110"/><path d="M150,88 L150,64 M258,96 L258,74" stroke-opacity=".45"/><path d="M0,186 h360" stroke-opacity=".25"/></g><path class="wire-cur" d="M0,120 C110,90 250,140 360,100" fill="none" stroke="#7C5CFF" stroke-opacity=".4"/></svg>
+        <figcaption class="cell-info">
+          <p class="cell-name">寒林平野 · 向量摹写</p>
+          <p class="cell-tag"><em>五代派生</em> ／ 10K·60FPS ／ 向量寒林 VECTOR</p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="data-note rv"><em>NOTE</em> · 全部作品为算法生成之虚构山水，与真实馆藏无关；格线即窗棂，展品对格排布。</p>
+  </div>
+</section>
+<div class="sec-divider" aria-hidden="true"></div>
+<section class="holo-archive" id="archive">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-vert">全息档案</span>
+      <div>
+        <h2 class="sec-title">文物全息档案</h2>
+        <p class="sec-sub">篆书为印 · 线框为器 · 四件器物的电子拓片</p>
+      </div>
+      <p class="sec-mono">ARCHIVE 96 ROLLS<br>SCAN 2.1E8 FACES</p>
+    </div>
+    <div class="arch-row">
+      <article class="scroll-wire rv">
+        <span class="scan" aria-hidden="true"></span><i class="incense-dot"></i>
+        <span class="seal-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5,5 h20 v4 h-20 z"/><path d="M9,9 v12 h12 v-12"/><path d="M13,13 h4 v5 h-4 z"/><path d="M5,26 h20"/></g></svg></span>
+        <div>
+          <h3 class="arch-name">青铜云纹尊</h3>
+          <p class="arch-meta"><em>商·晚期</em> ／ 全息扫描 2.1亿面 ／ 卷宗 HJ-0096</p>
+        </div>
+      </article>
+      <article class="scroll-wire rv">
+        <span class="scan" aria-hidden="true"></span><i class="incense-dot" style="--d:.8s"></i>
+        <span class="seal-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="15" cy="15" r="10"/><circle cx="15" cy="15" r="4"/><path d="M15,1 v4 M15,25 v4 M1,15 h4 M25,15 h4"/></g></svg></span>
+        <div>
+          <h3 class="arch-name">错金银纹镜</h3>
+          <p class="arch-meta"><em>战国</em> ／ 光场重建 ／ 卷宗 HJ-0042</p>
+        </div>
+      </article>
+      <article class="scroll-wire rv">
+        <span class="scan" aria-hidden="true"></span><i class="incense-dot" style="--d:1.6s"></i>
+        <span class="seal-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12,3 h6 v5 c4,3 5,8 3,14 h-12 c-2,-6 -1,-11 3,-14 z"/><path d="M9,22 h12" stroke-opacity=".7"/></g></svg></span>
+        <div>
+          <h3 class="arch-name">青花缠枝瓶</h3>
+          <p class="arch-meta"><em>明·永乐</em> ／ 体素档案 ／ 卷宗 HJ-0117</p>
+        </div>
+      </article>
+      <article class="scroll-wire rv">
+        <span class="scan" aria-hidden="true"></span><i class="incense-dot" style="--d:2.4s"></i>
+        <span class="seal-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6,3 h18 v7 h-18 z M6,14 h18 v7 h-18 z"/><path d="M10,6.5 h10 M10,17.5 h10" stroke-opacity=".7"/><path d="M15,21 v6"/></g></svg></span>
+        <div>
+          <h3 class="arch-name">兽面纹玉琮</h3>
+          <p class="arch-meta"><em>良渚文化</em> ／ 点云归档 ／ 卷宗 HJ-0003</p>
+        </div>
+      </article>
+    </div>
+    <p class="data-note rv"><em>INCENSE</em> · 香火化为粒子，每炷电子香对应一次档案唤醒；卷轴卡为全息线框，篆书为器物之印。</p>
+  </div>
+</section>
+<div class="sec-divider" aria-hidden="true"></div>
+<section class="lattice-cal" id="cal">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-vert">展事日历</span>
+      <div>
+        <h2 class="sec-title">活动日历</h2>
+        <p class="sec-sub">冰裂纹格排期 · 格线通电 · 缓缓流动</p>
+      </div>
+      <p class="sec-mono">NOV 2026<br>GT+8 · 周一为首</p>
+    </div>
+    <div class="cal-scroll">
+      <div class="cal-head" aria-hidden="true"><span>MON 一</span><span>TUE 二</span><span>WED 三</span><span>THU 四</span><span>FRI 五</span><span>SAT 六</span><span>SUN 日</span></div>
+      <div class="cal-grid">
+        <div class="cell-day"><p class="d-num">11.09</p></div>
+        <div class="cell-day"><p class="d-num">11.10</p></div>
+        <div class="cell-day"><p class="d-num">11.11</p></div>
+        <div class="cell-day ev rv" style="--d:0s"><p class="d-num">11.12</p><p class="ev-name">神经皴法工作坊</p><p class="ev-time">19:30 · HALL B</p></div>
+        <div class="cell-day"><p class="d-num">11.13</p></div>
+        <div class="cell-day ev rv" style="--d:1.2s"><p class="d-num">11.14</p><p class="ev-name">电子香火夜仪</p><p class="ev-time">20:00 · 中庭</p></div>
+        <div class="cell-day"><p class="d-num">11.15</p></div>
+        <div class="cell-day"><p class="d-num">11.16</p></div>
+        <div class="cell-day ev rv" style="--d:2.1s"><p class="d-num">11.17</p><p class="ev-name">全息档案修复日</p><p class="ev-time">14:00 · 档案库</p></div>
+        <div class="cell-day"><p class="d-num">11.18</p></div>
+        <div class="cell-day"><p class="d-num">11.19</p></div>
+        <div class="cell-day ev rv" style="--d:3s"><p class="d-num">11.20</p><p class="ev-name">数字山水对话</p><p class="ev-time">19:00 · HALL A</p></div>
+        <div class="cell-day"><p class="d-num">11.21</p></div>
+        <div class="cell-day"><p class="d-num">11.22</p></div>
+      </div>
+    </div>
+    <p class="data-note rv"><em>SCHEDULE</em> · 每逢活动，该格顶线通电流动；青线为约，金点为香。</p>
+  </div>
+</section>
+<div class="data-strip" id="strip"><div class="strip-inner">
+      <div class="strip-item"><p class="strip-num" data-count="128">128</p><p class="strip-label">在展件数 EXHIBITS</p></div>
+      <div class="strip-item"><p class="strip-num" data-count="4672">4,672</p><p class="strip-label">本月观众 VISITORS</p></div>
+      <div class="strip-item"><p class="strip-num" data-count="96">96</p><p class="strip-label">全息档案 ARCHIVE ROLLS</p></div>
+      <div class="strip-item"><p class="strip-num" data-count="12108">12,108</p><p class="strip-label">电子香火 INCENSE UNITS</p></div>
+    </div></div>
+<footer class="lattice-foot" id="foot"><svg class="meander" viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,18 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14"
+    fill="none" stroke="rgba(62,230,193,.4)" stroke-width="2"/>
+  </svg>
+  <p class="foot-sign">墨阙 · 東方意象 × 電子脈衝</p>
+  <p class="foot-en">INKQUE — CYBER GUOFENG DIGITAL ART HALL · FICTIONAL SHOWCASE · NOT A REAL MUSEUM · © 2026</p></footer>
+<script>
+(function(){
+  var d=document,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  d.documentElement.classList.add('js');
+  /* 电流沿线框流过：给每条 wire-cur 随机节奏 */
+  d.querySelectorAll('.wire-cur').forEach(function(p,i){
+    p.style.setProperty('--d',(i*1.7%9).toFixed(1)+'s');
+  });
+  /* 格线通电流动：随机相位 */
+  d.querySelectorAll('.cell-day.ev').forEach(function(c,i){
+    c.style.setProperty('--d',(i*1.1%6).toFixed(1)+'s');
+  });
+  /* 滚动显现（reduced-motion 时立即全部显现，CSS 已降级） */
+  var rv=d.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){
+    rv.forEach(function(el){el.classList.add('in')});
+  }else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+    },{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});
+  }
+  /* 数据带等宽字：缓速滚动计数（一次，克制） */
+  d.querySelectorAll('.strip-num').forEach(function(el){
+    var n=parseInt(el.dataset.count,10)||0,txt=el.textContent,hasComma=txt.indexOf(',')>-1;
+    if(reduce){return}
+    var t0=null;
+    function step(t){
+      if(!t0)t0=t;
+      var k=Math.min((t-t0)/1600,1),v=Math.round(n*(1-Math.pow(1-k,3)));
+      el.textContent=hasComma?v.toLocaleString('en-US'):String(v);
+      if(k<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+})();
+</script>
+</body>
+</html>

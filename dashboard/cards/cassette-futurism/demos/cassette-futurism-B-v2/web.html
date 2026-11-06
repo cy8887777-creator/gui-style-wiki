@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>诺玛号 NOMA-7 工程控制台 · Cassette Futurism</title>
+<style>
+:root{
+  --ink:#1A1A1A; --shell:#D8CFC0; --shell-dk:#B8AD92; --scr:#141610;
+  --grn:#74FF9A; --amb:#FFB23E; --red:#C0392B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#26241F}
+body{
+  font-family:"Courier New",Consolas,"Courier",monospace;
+  color:var(--ink);background:#26241F;
+  padding:28px 14px 40px;
+  display:flex;justify-content:center;
+}
+.cn{font-family:"Courier New","Microsoft YaHei","PingFang SC",sans-serif}
+
+/* ===== 外壳：米色塑料机身 ===== */
+.console-shell{
+  width:100%;max-width:1180px;
+  background:var(--shell);
+  border:2px solid var(--ink);
+  border-radius:6px;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.55),
+    inset 0 -3px 0 rgba(0,0,0,.22),
+    inset 3px 0 0 rgba(255,255,255,.28),
+    inset -3px 0 0 rgba(0,0,0,.10),
+    0 10px 0 #141414,
+    0 14px 0 rgba(0,0,0,.45);
+  padding:0 0 0 0;
+  position:relative;
+}
+.panel-face{
+  background:var(--shell);
+  border-bottom:2px solid var(--ink);
+  box-shadow:inset 0 -2px 0 var(--shell-dk);
+  position:relative;
+}
+.face-pad{padding:14px 18px 16px}
+
+/* ===== 顶栏铭牌 ===== */
+.shell-top{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 18px;
+  border-bottom:3px solid var(--ink);
+  box-shadow:inset 0 -3px 0 var(--shell-dk),inset 0 2px 0 rgba(255,255,255,.5);
+}
+.nameplate{
+  flex:1;background:var(--shell);
+  border:2px solid var(--ink);border-radius:4px;
+  padding:8px 14px 7px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.18),2px 2px 0 rgba(26,26,26,.35);
+}
+.plate-main{font-size:20px;font-weight:700;letter-spacing:3px}
+.plate-meta{
+  display:flex;gap:18px;margin-top:5px;
+  font-size:11px;letter-spacing:2px;color:#4A4436;font-weight:700;
+}
+.plate-cn{letter-spacing:4px}
+
+/* ===== 压字 / 凸版字 ===== */
+.engraved-text{
+  color:#5A5344;
+  text-shadow:0 1px 0 rgba(255,255,255,.65),0 -1px 0 rgba(26,26,26,.5);
+}
+.embossed-text{
+  color:#3E382C;
+  text-shadow:0 -1px 0 rgba(255,255,255,.55),0 1px 0 rgba(26,26,26,.6);
+}
+
+/* ===== CRT 屏幕总成 ===== */
+.bezel{
+  background:var(--shell);
+  border:2px solid var(--ink);border-radius:6px;
+  padding:10px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.2),3px 3px 0 rgba(26,26,26,.3);
+}
+.bezel-screen{
+  position:relative;overflow:hidden;
+  background:var(--scr);
+  border:2px solid var(--ink);border-radius:4px;
+  box-shadow:inset 0 0 0 2px #000,inset 0 6px 14px rgba(0,0,0,.85);
+  color:var(--grn);
+  font-family:"Courier New",Consolas,monospace;
+}
+.bezel-screen::before{ /* 扫描线 */
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(10,12,8,.42) 0 1px,rgba(10,12,8,0) 1px 3px);
+}
+.bezel-screen::after{ /* 暗角 */
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(0,0,0,.5) 100%);
+}
+.crt-noise{
+  position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.45 0 0 0 0 1 0 0 0 0 0.6 0 0 0 0.9 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  animation:crt-flicker 1.2s steps(2) infinite;
+}
+@keyframes crt-flicker{
+  0%{opacity:.07}50%{opacity:.13}100%{opacity:.07}
+}
+.booting{animation:boot-jitter .9s steps(3) 2}
+@keyframes boot-jitter{
+  0%{filter:brightness(2.2)}40%{filter:brightness(.4)}70%{filter:brightness(1.8)}100%{filter:brightness(1)}
+}
+.glow-text{text-shadow:0 0 6px rgba(116,255,154,.55),0 0 1px rgba(116,255,154,.9)}
+.scr-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:7px 10px;border-bottom:1px solid rgba(116,255,154,.35);
+  font-size:12px;letter-spacing:2px;font-weight:700;
+}
+.scr-body{padding:10px 12px;font-size:13px;line-height:1.8;letter-spacing:1px}
+
+/* ===== 屏内逐行打印 ===== */
+.crt-line{white-space:nowrap;overflow:hidden;min-height:1.8em}
+.crt-line .cursor{
+  display:inline-block;width:8px;height:14px;background:var(--grn);
+  vertical-align:-2px;box-shadow:0 0 6px rgba(116,255,154,.6);
+}
+.cursor.blink{animation:cur-blink 1s steps(1) infinite}
+@keyframes cur-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+/* ===== 条形读数（离散格） ===== */
+.bar-readout{display:flex;gap:3px;align-items:flex-end;height:30px}
+.bar-cell{
+  width:11px;height:100%;
+  background:#101208;
+  border:1px solid rgba(116,255,154,.4);
+  box-shadow:inset 0 0 3px rgba(0,0,0,.9);
+}
+.bar-cell.on{
+  background:var(--grn);
+  box-shadow:0 0 6px rgba(116,255,154,.5),inset 0 0 2px rgba(255,255,255,.5);
+}
+.bar-cell.hot{background:#C8FF8A}
+.bar-track{
+  display:flex;align-items:center;gap:10px;
+  padding:5px 0;border-bottom:1px dashed rgba(116,255,154,.25);
+}
+.bar-track:last-child{border-bottom:none}
+.bar-name{width:120px;font-size:12px;letter-spacing:1px;font-weight:700}
+.bar-val{width:64px;text-align:right;font-size:12px}
+
+/* ===== 刻度仪表 ===== */
+.gauge-scale{
+  position:relative;height:16px;
+  border:1px solid rgba(116,255,154,.5);
+  background:repeating-linear-gradient(90deg,rgba(116,255,154,.7) 0 1px,rgba(116,255,154,0) 1px 7px);
+}
+.gauge-scale.v{
+  width:16px;height:auto;
+  background:repeating-linear-gradient(0deg,rgba(116,255,154,.7) 0 1px,rgba(116,255,154,0) 1px 7px);
+}
+.gauge-scale .gauge-fill{
+  position:absolute;top:0;left:0;bottom:0;
+  background:rgba(116,255,154,.35);
+  border-right:2px solid var(--grn);
+  box-shadow:0 0 8px rgba(116,255,154,.35);
+}
+.gauge-scale.v .gauge-fill{top:auto;left:0;right:0;height:40%;width:auto;border-right:none;border-top:2px solid var(--grn)}
+.gauge-row{display:flex;align-items:center;gap:10px;padding:6px 0}
+.gauge-name{width:120px;font-size:12px;font-weight:700;letter-spacing:1px}
+.gauge-num{width:70px;text-align:right;font-size:12px}
+
+/* ===== 指示灯 ===== */
+.led-indicator{
+  width:11px;height:11px;display:inline-block;
+  border:1px solid var(--ink);border-radius:2px;
+  background:#5A5648;
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.6),1px 1px 0 rgba(26,26,26,.35);
+  vertical-align:middle;
+}
+.led-indicator.grn-on{background:var(--grn);box-shadow:0 0 7px rgba(116,255,154,.7),inset 0 1px 1px rgba(255,255,255,.6),1px 1px 0 rgba(26,26,26,.35)}
+.led-indicator.amb-on{background:var(--amb);box-shadow:0 0 7px rgba(255,178,62,.7),inset 0 1px 1px rgba(255,255,255,.6),1px 1px 0 rgba(26,26,26,.35)}
+.led--alert{
+  width:16px;height:16px;display:inline-block;
+  border:2px solid var(--ink);border-radius:3px;
+  background:#5E2018;
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.7),1px 2px 0 rgba(26,26,26,.4);
+  vertical-align:middle;
+}
+.led--alert.on{
+  background:var(--red);
+  box-shadow:0 0 10px rgba(192,57,43,.9),inset 0 1px 1px rgba(255,255,255,.4),1px 2px 0 rgba(26,26,26,.4);
+}
+.led--alert.on{animation:alert-step 1.6s steps(2) infinite}
+@keyframes alert-step{0%,49%{opacity:1}50%,100%{opacity:.45}}
+
+/* ===== 按键区 ===== */
+.key-bank{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.key-sq{
+  border:2px solid var(--ink);border-radius:4px;
+  background:var(--shell);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.25),2px 3px 0 rgba(26,26,26,.5);
+  font-family:inherit;font-size:11px;font-weight:700;letter-spacing:1px;
+  color:#3E382C;padding:9px 4px 8px;cursor:pointer;
+  text-transform:uppercase;
+  user-select:none;
+}
+.key-sq:active,.key-sq.pressed{
+  transform:translate(2px,3px);
+  box-shadow:inset 0 2px 4px rgba(0,0,26,.4);
+}
+.key-sq.dark{
+  background:#3A362C;color:var(--shell);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.5),2px 3px 0 rgba(26,26,26,.6);
+}
+.key-sq.amb-cap{color:#7A4E00}
+
+/* ===== 拨杆 ===== */
+.toggle-lever{
+  width:34px;height:18px;position:relative;cursor:pointer;
+  background:#4A4436;border:2px solid var(--ink);border-radius:4px;
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.55);
+  display:inline-block;vertical-align:middle;user-select:none;
+}
+.toggle-lever .lever-arm{
+  position:absolute;top:-4px;left:2px;width:14px;height:20px;
+  background:var(--shell);border:2px solid var(--ink);border-radius:3px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),1px 2px 0 rgba(26,26,26,.5);
+  transition:none;
+}
+.toggle-lever.on .lever-arm{left:14px}
+.toggle-lever .lever-tip{position:absolute;top:2px;left:3px;width:6px;height:4px;background:#7A4E00;border-radius:1px}
+
+/* ===== 旋钮 ===== */
+.knob-dial{
+  width:46px;height:46px;border-radius:50%;
+  background:#CFC5B2;
+  border:2px solid var(--ink);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.3),2px 3px 0 rgba(26,26,26,.5);
+  position:relative;cursor:pointer;user-select:none;
+}
+.knob-dial::before{
+  content:"";position:absolute;top:4px;left:50%;margin-left:-3px;
+  width:6px;height:14px;background:#3E382C;border-radius:2px;
+  box-shadow:0 0 0 1px rgba(26,26,26,.4);
+}
+.knob-dial::after{
+  content:"";position:absolute;inset:9px;border-radius:50%;
+  border:1px solid rgba(26,26,26,.35);
+}
+.knob-dial .knob-mark{
+  position:absolute;top:50%;left:50%;
+}
+.knob-dial{transform:rotate(0deg)}
+
+/* ===== 标签牌 ===== */
+.label-plate{
+  display:inline-block;
+  background:var(--shell);
+  border:1px solid var(--ink);border-radius:3px;
+  padding:3px 8px 2px;
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.2),1px 1px 0 rgba(26,26,26,.35);
+}
+.label-plate .sub-no{color:#8A8170;font-size:9px;letter-spacing:1px;margin-left:6px}
+
+/* ===== 日志终端 ===== */
+.log-terminal{
+  height:190px;overflow:hidden;
+  padding:9px 12px;font-size:12px;line-height:1.55;letter-spacing:.5px;
+}
+.log-line{white-space:nowrap;overflow:hidden}
+.log-line .t-stamp{color:rgba(116,255,154,.55);margin-right:8px}
+.log-line.warn{color:#D9FFC2}
+
+/* ===== 琥珀斜纹警示条 ===== */
+.stripe-hazard{
+  height:26px;
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  background:repeating-linear-gradient(-45deg,var(--amb) 0 16px,var(--scr) 16px 32px);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;gap:14px;
+}
+.hazard-text{
+  background:var(--ink);color:var(--amb);
+  font-size:11px;font-weight:700;letter-spacing:3px;
+  padding:3px 12px 2px;border-radius:2px;
+}
+
+/* ===== 底栏散热格栅 ===== */
+.grille-vent{
+  display:flex;align-items:center;gap:14px;
+  padding:9px 18px;
+  border-top:3px solid var(--ink);
+  background:var(--shell);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18);
+  border-radius:0 0 6px 6px;
+}
+.vent-slots{
+  flex:1;height:16px;
+  border:1px solid var(--ink);border-radius:3px;
+  background:repeating-linear-gradient(90deg,#3A362C 0 5px,var(--shell) 5px 11px);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.5);
+}
+.vent-no{
+  font-size:10px;font-weight:700;letter-spacing:2px;color:#5A5344;
+}
+
+/* ===== 螺丝铆钉 ===== */
+.screw-rivet{
+  width:14px;height:14px;border-radius:50%;
+  background:#C7BDA9;border:2px solid var(--ink);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.35),1px 1px 0 rgba(26,26,26,.4);
+  position:relative;flex:none;
+}
+.screw-rivet::after{
+  content:"";position:absolute;top:50%;left:2px;right:2px;height:2px;margin-top:-1px;
+  background:#5A5344;transform:rotate(35deg);border-radius:1px;
+}
+.screw-rivet.r2::after{transform:rotate(-20deg)}
+.screw-rivet.r3::after{transform:rotate(80deg)}
+
+/* ===== 分栏布局 ===== */
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col-gap{display:flex;flex-direction:column;gap:12px}
+.sec-label{
+  display:flex;align-items:center;gap:10px;margin:0 0 8px;
+}
+.sec-label .cn{font-size:11px;font-weight:700;letter-spacing:3px;color:#5A5344}
+.sec-label .rule{flex:1;height:2px;background:var(--shell-dk);box-shadow:0 1px 0 rgba(255,255,255,.5)}
+@media (max-width:900px){
+  .row-2{grid-template-columns:1fr}
+  .key-bank{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="console-shell">
+
+  <!-- 顶栏铭牌 -->
+  <div class="panel-face shell-top">
+    <div class="screw-rivet r2"></div>
+    <div class="nameplate">
+      <div class="plate-main engraved-text">NOMA-7 ENGINEERING CONSOLE</div>
+      <div class="plate-meta">
+        <span>SER.NO NF-7704-C</span>
+        <span class="cn plate-cn">深空货船「诺玛号」工程控制台</span>
+        <span id="timecode">TC 000:00:00:00</span>
+      </div>
+    </div>
+    <div class="screw-rivet r3"></div>
+  </div>
+
+  <div class="face-pad col-gap">
+
+  <!-- SEC2 导航屏 -->
+  <section class="panel-face bezel" id="sec-nav">
+    <div class="sec-label">
+      <span class="label-plate engraved-text">NAV<span class="sub-no">S-02</span></span>
+      <span class="rule"></span>
+      <span class="cn">导航解算屏</span>
+    </div>
+    <div class="bezel-screen" id="nav-screen">
+      <div class="scr-head"><span>NAV.SOLUTION</span><span id="nav-mode">MODE:AUTO-CRZ</span></div>
+      <div class="scr-body glow-text" id="nav-body">
+        <div class="crt-line" data-line="HDG 214.6 / 航向 二一四点六"></div>
+        <div class="crt-line" data-line="POS 04.551.8 / 20.901.3"></div>
+        <div class="crt-line" data-line="VEL 0.18C　DRIFT 0.0004"></div>
+        <div class="crt-line" data-line="ETA TAU-CETI:142D 07H 22M"></div>
+        <div class="crt-line" data-line="WAYPT 03/09 LOCKED OK"></div>
+        <div class="crt-line" data-line="允许修正窗口：T-036H 内执行"></div>
+        <div class="crt-line" data-line=""><span class="cursor blink"></span></div>
+      </div>
+      <div class="crt-noise"></div>
+    </div>
+  </section>
+
+  <!-- SEC3 动力屏 + 按键拨杆 -->
+  <section class="panel-face bezel" id="sec-pwr">
+    <div class="sec-label">
+      <span class="label-plate engraved-text">PWR<span class="sub-no">S-03</span></span>
+      <span class="rule"></span>
+      <span class="cn">反应堆输出</span>
+      <span style="flex:1"></span>
+      <span class="toggle-lever" id="lev-main" title="主回路"><span class="lever-arm"><span class="lever-tip"></span></span></span>
+      <span class="toggle-lever on" id="lev-boost" title="增压回路"><span class="lever-arm"><span class="lever-tip"></span></span></span>
+    </div>
+    <div class="bezel-screen" id="pwr-screen">
+      <div class="scr-head"><span>REACTOR.OUTPUT</span><span id="pwr-sum">SUM 62%</span></div>
+      <div class="scr-body glow-text">
+        <div class="bar-track"><span class="bar-name">RTG-A CORE</span>
+          <div class="bar-readout" id="bar-a" data-v="62"></div><span class="bar-val" id="val-a">62%</span></div>
+        <div class="bar-track"><span class="bar-name">RTG-B CORE</span>
+          <div class="bar-readout" id="bar-b" data-v="48"></div><span class="bar-val" id="val-b">48%</span></div>
+        <div class="bar-track"><span class="bar-name">DRIVE COIL</span>
+          <div class="bar-readout" id="bar-c" data-v="71"></div><span class="bar-val" id="val-c">71%</span></div>
+        <div class="bar-track"><span class="bar-name">SHIELD FEED</span>
+          <div class="bar-readout" id="bar-d" data-v="55"></div><span class="bar-val" id="val-d">55%</span></div>
+      </div>
+      <div class="crt-noise"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+      <button class="key-sq dark" data-k="IGN">IGN</button>
+      <button class="key-sq" data-k="SYNC">SYNC</button>
+      <button class="key-sq" data-k="PURGE">PURGE</button>
+      <button class="key-sq amb-cap" data-k="LIMIT">LIMIT</button>
+      <span class="label-plate engraved-text">回路正常<span class="sub-no">LED-3</span></span>
+      <span class="led-indicator grn-on" id="led-pwr"></span>
+    </div>
+  </section>
+
+  <!-- SEC4 系统分格仪表屏 -->
+  <section class="panel-face bezel" id="sec-sys">
+    <div class="sec-label">
+      <span class="label-plate engraved-text">SYS<span class="sub-no">S-04</span></span>
+      <span class="rule"></span>
+      <span class="cn">舱内环境监控</span>
+    </div>
+    <div class="bezel-screen" id="sys-screen">
+      <div class="scr-head"><span>LIFE.SUPPORT</span><span id="sys-ok">ALL.NORM</span></div>
+      <div class="scr-body glow-text">
+        <div class="gauge-row"><span class="gauge-name">O2 浓度</span>
+          <div class="gauge-scale" style="flex:1"><div class="gauge-fill" id="g-o2" style="width:78%"></div></div>
+          <span class="gauge-num" id="n-o2">20.8%</span></div>
+        <div class="gauge-row"><span class="gauge-name">舱温 TEMP</span>
+          <div class="gauge-scale" style="flex:1"><div class="gauge-fill" id="g-tmp" style="width:46%"></div></div>
+          <span class="gauge-num" id="n-tmp">21.4C</span></div>
+        <div class="gauge-row"><span class="gauge-name">舱压 PRES</span>
+          <div class="gauge-scale" style="flex:1"><div class="gauge-fill" id="g-pre" style="width:64%"></div></div>
+          <span class="gauge-num" id="n-pre">101K</span></div>
+        <div class="gauge-row"><span class="gauge-name">水箱 H2O</span>
+          <div class="gauge-scale" style="flex:1"><div class="gauge-fill" id="g-h2o" style="width:82%"></div></div>
+          <span class="gauge-num" id="n-h2o">82%</span></div>
+        <div style="display:flex;gap:18px;margin-top:8px;font-size:11px;letter-spacing:1px">
+          <span><span class="led-indicator grn-on" id="led-o2"></span> O2</span>
+          <span><span class="led-indicator grn-on" id="led-tmp"></span> TEMP</span>
+          <span><span class="led-indicator grn-on" id="led-pre"></span> PRES</span>
+          <span><span class="led-indicator amb-on" id="led-co2"></span> CO2 滤芯</span>
+          <span><span class="led-indicator grn-on" id="led-h2o"></span> H2O</span>
+        </div>
+      </div>
+      <div class="crt-noise"></div>
+    </div>
+  </section>
+
+  <!-- SEC5 按键区：方角按键 + 旋钮 + 压字标牌 -->
+  <section class="panel-face bezel" id="sec-keys">
+    <div class="sec-label">
+      <span class="label-plate engraved-text">OPS<span class="sub-no">S-05</span></span>
+      <span class="rule"></span>
+      <span class="cn">操作面板</span>
+    </div>
+    <div class="row-2">
+      <div>
+        <div class="key-bank">
+          <button class="key-sq" data-k="NAV">NAV</button>
+          <button class="key-sq" data-k="PWR">PWR</button>
+          <button class="key-sq" data-k="SYS">SYS</button>
+          <button class="key-sq" data-k="LOG">LOG</button>
+          <button class="key-sq dark" data-k="RST">RST</button>
+          <button class="key-sq amb-cap" data-k="ALM">ALM</button>
+          <button class="key-sq" data-k="COM1">COM1</button>
+          <button class="key-sq" data-k="COM2">COM2</button>
+          <button class="key-sq" data-k="SENS">SENS</button>
+          <button class="key-sq" data-k="DAMP">DAMP</button>
+          <button class="key-sq dark" data-k="HOLD">HOLD</button>
+          <button class="key-sq amb-cap" data-k="JETT">JETT</button>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap">
+          <span class="label-plate engraved-text">导航锁定<span class="sub-no">L-1</span></span>
+          <span class="led-indicator grn-on" id="led-navlock"></span>
+          <span class="label-plate engraved-text">手控超驰<span class="sub-no">L-2</span></span>
+          <span class="led-indicator" id="led-manual"></span>
+        </div>
+      </div>
+      <div style="display:flex;gap:22px;align-items:flex-start;justify-content:space-around;flex-wrap:wrap">
+        <div style="text-align:center">
+          <div class="knob-dial" id="knob-hdg" title="航向微调"></div>
+          <div style="margin-top:6px"><span class="label-plate engraved-text">HDG<span class="sub-no">K-1</span></span></div>
+        </div>
+        <div style="text-align:center">
+          <div class="knob-dial" id="knob-thr" title="推力粗调"></div>
+          <div style="margin-top:6px"><span class="label-plate engraved-text">THR<span class="sub-no">K-2</span></span></div>
+        </div>
+        <div style="text-align:center">
+          <div class="knob-dial" id="knob-com" title="通讯频道"></div>
+          <div style="margin-top:6px"><span class="label-plate engraved-text">COM<span class="sub-no">K-3</span></span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;justify-content:center">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="toggle-lever" id="lev-autop"><span class="lever-arm"><span class="lever-tip"></span></span></span>
+            <span class="label-plate engraved-text">自动驾驶<span class="sub-no">T-1</span></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="toggle-lever on" id="lev-beacon"><span class="lever-arm"><span class="lever-tip"></span></span></span>
+            <span class="label-plate engraved-text">信标发送<span class="sub-no">T-2</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC6 日志终端 -->
+  <section class="panel-face bezel" id="sec-log">
+    <div class="sec-label">
+      <span class="label-plate engraved-text">LOG<span class="sub-no">S-06</span></span>
+      <span class="rule"></span>
+      <span class="cn">系统日志终端</span>
+      <span style="flex:1"></span>
+      <button class="key-sq" data-k="MARK" style="padding:5px 10px">MARK</button>
+    </div>
+    <div class="bezel-screen" id="log-screen">
+      <div class="scr-head"><span>EVENT.LOG</span><span id="log-ctr">REC 000</span></div>
+      <div class="log-terminal glow-text" id="log-body"></div>
+      <div class="crt-noise"></div>
+    </div>
+  </section>
+
+  <!-- SEC7 警示条 -->
+  <section class="panel-face" id="sec-hazard" style="border-radius:4px;border:2px solid var(--ink);margin-top:2px">
+    <div class="stripe-hazard">
+      <span class="hazard-text cn">警告 CAUTION — 反应堆增压区 禁止拆除面板</span>
+      <span class="led--alert" id="led-alert"></span>
+      <span class="hazard-text">PWR.PLANT ZONE 03</span>
+      <span class="led--alert" id="led-alert2"></span>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- 底栏格栅 -->
+  <div class="grille-vent" id="vent-bar">
+    <div class="screw-rivet r2"></div>
+    <div class="screw-rivet r3"></div>
+    <div class="vent-slots"></div>
+    <span class="label-plate engraved-text">NOMA-7<span class="sub-no">SER.NO NF-7704-C</span></span>
+    <div class="vent-slots"></div>
+    <span class="vent-no engraved-text">VENT-A</span>
+    <div class="screw-rivet r2"></div>
+    <div class="screw-rivet r3"></div>
+  </div>
+
+</div>
+<script>
+/* NOMA-7 工程控制台 · 全部动效为帧步进，禁顺滑缓动 */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+
+/* --- 时间码 --- */
+var tc0=Date.now();
+function pad(n,l){n=String(n);while(n.length<l)n="0"+n;return n}
+setInterval(function(){
+  var s=Math.floor((Date.now()-tc0)/1000);
+  $("timecode").textContent="TC 000:"+pad(Math.floor(s/3600)%24,2)+":"+pad(Math.floor(s/60)%60,2)+":"+pad(s%60,2);
+},1000);
+
+/* --- 打字机逐字输出（帧步进） --- */
+function typeLine(el,text,done){
+  el.textContent="";
+  var cur=document.createElement("span");cur.className="cursor";
+  el.appendChild(cur);
+  var i=0;
+  var t=setInterval(function(){
+    if(i<text.length){
+      cur.insertAdjacentText("beforebegin",text.charAt(i));i++;
+    }else{
+      clearInterval(t);cur.remove();if(done)done();
+    }
+  },26);
+}
+function typeQueue(lines){
+  var idx=0;
+  function next(){
+    if(idx>=lines.length)return;
+    var el=lines[idx][0],tx=lines[idx][1];idx++;
+    typeLine(el,tx,next);
+  }
+  next();
+}
+
+/* --- 开机闪烁 --- */
+function boot(el){
+  el.classList.add("booting");
+  setTimeout(function(){el.classList.remove("booting")},1900);
+}
+
+/* --- 条形读数：离散格 --- */
+function buildBars(){
+  ["a","b","c","d"].forEach(function(k){
+    var box=$("bar-"+k),v=parseInt(box.getAttribute("data-v"),10)||0;
+    box.innerHTML="";
+    for(var i=0;i<20;i++){
+      var c=document.createElement("div");c.className="bar-cell";
+      if(i<Math.round(v/5))c.className="bar-cell on"+(i>=16?" hot":"");
+      box.appendChild(c);
+    }
+  });
+}
+function stepBars(){
+  ["a","b","c","d"].forEach(function(k){
+    var box=$("bar-"+k);
+    var v=parseInt(box.getAttribute("data-v"),10)||0;
+    var d=(Math.random()<.5?-1:1)*(Math.random()<.6?1:2);
+    if(Math.random()<.5)d=0;
+    v=Math.max(18,Math.min(94,v+d));
+    box.setAttribute("data-v",v);
+    var cells=box.children;
+    var on=Math.round(v/5);
+    for(var i=0;i<cells.length;i++){
+      var cls="bar-cell";
+      if(i<on)cls+=(i>=16?" on hot":" on");
+      cells[i].className=cls;
+    }
+    var val=$("val-"+k);
+    if(val)val.textContent=v+"%";
+  });
+  var s=Math.round((parseInt($("bar-a").getAttribute("data-v"),10)+parseInt($("bar-b").getAttribute("data-v"),10))/2);
+  $("pwr-sum").textContent="SUM "+s+"%";
+  $("led-pwr").className="led-indicator "+(s>30?"grn-on":"amb-on");
+}
+
+/* --- 系统刻度：帧步进小幅跳动 --- */
+function stepGauges(){
+  var set={o2:[76,84,"20.6","20.9","%"],tmp:[42,52,"21.1","21.8","C"],pre:[60,70,"99","103","K"],h2o:[79,85,"79","85","%"]};
+  Object.keys(set).forEach(function(k){
+    var r=set[k],p=r[0]+Math.round(Math.random()*(r[1]-r[0]));
+    $("g-"+k).style.width=p+"%";
+    var base=k==="o2"?20+(p-80)/10:k==="tmp"?18+(p-46)/8:k==="pre"?92+p/4:p;
+    var num=$("n-"+k);
+    if(num)num.textContent=(k==="o2"?base.toFixed(1):Math.round(base))+(k==="h2o"?"%":r[4]);
+  });
+  $("led-co2").className="led-indicator "+(Math.random()<.22?"amb-on":"grn-on");
+}
+
+/* --- 日志终端 --- */
+var LOGS=[
+  ["NAV","航线解算完成 偏差 0.0004 记入航迹"],
+  ["PWR","RTG-B 核心输出回落 2% 自动补偿"],
+  ["SYS","CO2 滤芯效率 76% 建议轮值更换"],
+  ["COM","收到中继站 K-9 信标回执 强度 -72dB"],
+  ["HULL","货舱 C 气密自检通过 压差 0.2K"],
+  ["NAV","T-036H 允许修正窗口 保持监控"],
+  ["SYS","水箱再循环泵切换至 B 泵"],
+  ["PWR","增压回路联锁确认 LED-3 常亮"],
+  ["DAMP","姿态阻尼脉冲 #447 已注入"],
+  ["LOG","值班交接记录归档 第 0x2F 扇区"]
+];
+var logN=0,li=0;
+function stamp(){
+  var d=new Date();
+  return pad(d.getHours(),2)+":"+pad(d.getMinutes(),2)+":"+pad(d.getSeconds(),2);
+}
+function pushLog(){
+  var body=$("log-body");
+  var ent=LOGS[li%LOGS.length];li++;
+  logN++;
+  var line=document.createElement("div");
+  line.className="log-line"+(logN%7===0?" warn":"");
+  var st=document.createElement("span");st.className="t-stamp";st.textContent=stamp();
+  line.appendChild(st);
+  body.appendChild(line);
+  typeLine(line,ent[0]+" "+ent[1],null);
+  $("log-ctr").textContent="REC "+pad(logN%1000,3);
+  while(body.children.length>11)body.removeChild(body.firstChild);
+}
+
+/* --- 控件反馈（帧步进，无过渡） --- */
+var knobAng={hdg:0,thr:0,com:0};
+function bindKnob(id,key){
+  var el=$(id);
+  el.addEventListener("click",function(){
+    knobAng[key]=(knobAng[key]+45)%360;
+    el.style.transform="rotate("+knobAng[key]+"deg)";
+    pushLog();
+  });
+}
+function bindKeys(){
+  var keys=document.querySelectorAll(".key-sq[data-k]");
+  Array.prototype.forEach.call(keys,function(b){
+    b.addEventListener("click",function(){
+      pushLog();
+      if(b.getAttribute("data-k")==="ALM"){
+        $("led-alert").classList.add("on");
+        $("led-alert2").classList.add("on");
+        setTimeout(function(){
+          $("led-alert").classList.remove("on");
+          $("led-alert2").classList.remove("on");
+        },1600);
+      }
+    });
+  });
+}
+function bindLevers(){
+  ["lev-main","lev-boost","lev-autop","lev-beacon"].forEach(function(id){
+    $(id).addEventListener("click",function(){this.classList.toggle("on");pushLog()});
+  });
+}
+
+/* --- 启动序列 --- */
+window.addEventListener("load",function(){
+  boot($("nav-screen"));boot($("pwr-screen"));boot($("sys-screen"));boot($("log-screen"));
+  buildBars();
+  var navLines=[];
+  document.querySelectorAll("#nav-body .crt-line").forEach(function(el){
+    navLines.push([el,el.getAttribute("data-line")]);
+  });
+  setTimeout(function(){typeQueue(navLines)},700);
+  setInterval(stepBars,420);
+  setInterval(stepGauges,900);
+  setInterval(pushLog,2600);
+  setTimeout(pushLog,400);setTimeout(pushLog,1200);setTimeout(pushLog,1900);
+  bindKeys();bindLevers();
+  bindKnob("knob-hdg","hdg");bindKnob("knob-thr","thr");bindKnob("knob-com","com");
+});
+})();
+</script>
+</body>
+</html>

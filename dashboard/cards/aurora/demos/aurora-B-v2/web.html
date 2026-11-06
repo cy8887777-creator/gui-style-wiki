@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晨昏线 Aurorae · 极光观测站</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --sky:#0B1026;--deep:#070B1C;--green:#10B981;--cyan:#38BDF8;--purple:#A78BFA;
+  --ink:#F5F7FF;--panel:rgba(11,16,38,.72);--strand:rgba(255,255,255,.14);
+}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.7;overflow-x:hidden}
+/* ── 极光天幕：fixed 背景层，信息区不铺光雾 ── */
+.aurora-sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,var(--sky) 0%,#0A0F22 46%,var(--deep) 100%)}
+.blob-green,.blob-purple,.blob-cyan{position:absolute;width:56vw;height:56vw;max-width:900px;max-height:900px;border-radius:50%;filter:blur(90px);will-change:transform,opacity}
+.blob-green{top:-18vw;left:-14vw;background:radial-gradient(circle at 32% 36%,rgba(16,185,129,.52),rgba(16,185,129,.16) 52%,transparent 68%);opacity:.58;animation:drift-a 11s ease-in-out infinite alternate}
+.blob-purple{top:-16vw;right:-16vw;background:radial-gradient(circle at 62% 32%,rgba(167,139,250,.44),rgba(167,139,250,.14) 54%,transparent 70%);opacity:.5;animation:drift-b 8.5s ease-in-out infinite alternate}
+.blob-cyan{bottom:-22vw;left:-10vw;background:radial-gradient(circle at 40% 62%,rgba(56,189,248,.4),rgba(56,189,248,.12) 55%,transparent 72%);opacity:.44;animation:drift-c 9.5s ease-in-out infinite alternate}
+@keyframes drift-a{from{transform:translate(0,0) scale(1)}to{transform:translate(4vw,3vw) scale(1.08)}}
+@keyframes drift-b{from{transform:translate(0,0) scale(1.04)}to{transform:translate(-3vw,2.5vw) scale(.97)}}
+@keyframes drift-c{from{transform:translate(0,0)}to{transform:translate(3vw,-2vw) scale(1.06)}}
+/* 细白光丝：两条，只呼吸不位移 */
+.light-strand{position:absolute;height:2px;background:linear-gradient(90deg,transparent,var(--strand) 28%,rgba(255,255,255,.22) 50%,var(--strand) 72%,transparent)}
+.strand-a{top:31%;left:-8%;width:64vmax;transform:rotate(-21deg);animation:strand-breathe 12s ease-in-out infinite}
+.strand-b{top:57%;left:32%;width:58vmax;transform:rotate(-15deg);animation:strand-breathe 9s ease-in-out 2.4s infinite}
+@keyframes strand-breathe{0%,100%{opacity:.26}50%{opacity:.58}}
+/* 星点：低密度散布，整层亮度微变 */
+.star-field{position:absolute;inset:0;background-image:
+radial-gradient(1.2px 1.2px at 7% 13%,rgba(245,247,255,.9),transparent),
+radial-gradient(1px 1px at 15% 27%,rgba(245,247,255,.6),transparent),
+radial-gradient(1.4px 1.4px at 23% 9%,rgba(245,247,255,.8),transparent),
+radial-gradient(1px 1px at 31% 19%,rgba(245,247,255,.55),transparent),
+radial-gradient(1.2px 1.2px at 39% 6%,rgba(245,247,255,.75),transparent),
+radial-gradient(1px 1px at 46% 15%,rgba(245,247,255,.6),transparent),
+radial-gradient(1.3px 1.3px at 54% 8%,rgba(245,247,255,.85),transparent),
+radial-gradient(1px 1px at 61% 22%,rgba(245,247,255,.5),transparent),
+radial-gradient(1.2px 1.2px at 68% 12%,rgba(245,247,255,.8),transparent),
+radial-gradient(1px 1px at 76% 25%,rgba(245,247,255,.55),transparent),
+radial-gradient(1.4px 1.4px at 84% 9%,rgba(245,247,255,.9),transparent),
+radial-gradient(1px 1px at 91% 18%,rgba(245,247,255,.6),transparent),
+radial-gradient(1.1px 1.1px at 12% 44%,rgba(245,247,255,.5),transparent),
+radial-gradient(1px 1px at 88% 41%,rgba(245,247,255,.45),transparent),
+radial-gradient(1.2px 1.2px at 50% 34%,rgba(245,247,255,.65),transparent),
+radial-gradient(1px 1px at 27% 52%,rgba(245,247,255,.4),transparent),
+radial-gradient(1px 1px at 72% 47%,rgba(245,247,255,.45),transparent),
+radial-gradient(1.1px 1.1px at 5% 66%,rgba(245,247,255,.4),transparent);
+animation:star-breathe 8s ease-in-out infinite}
+@keyframes star-breathe{0%,100%{opacity:.75}50%{opacity:1}}
+/* ── 半透明暗导航通栏 ── */
+.nav-bar{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(7,11,28,.55)}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand-mark{color:var(--ink);text-decoration:none;font-size:19px;letter-spacing:.34em;font-weight:600;display:flex;flex-direction:column;line-height:1.25}
+.brand-mark small{font-size:11px;letter-spacing:.14em;color:rgba(245,247,255,.6);font-weight:400}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:rgba(245,247,255,.72);text-decoration:none;font-size:14px;letter-spacing:.1em;transition:color .4s,filter .4s}
+.nav-links a:hover{color:var(--ink);filter:brightness(1.18)}
+main{position:relative;z-index:1}
+/* reduced-motion：全静态回退 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="aurora-sky" aria-hidden="true">
+  <div class="blob-green"></div>
+  <div class="blob-purple"></div>
+  <div class="blob-cyan"></div>
+  <div class="light-strand strand-a"></div>
+  <div class="light-strand strand-b"></div>
+  <div class="star-field"></div>
+</div>
+<header class="nav-bar">
+  <div class="nav-inner">
+    <a class="brand-mark" href="#top">AURORAE<small>晨昏线 · 极光观测站</small></a>
+    <nav class="nav-links">
+      <a href="#forecast">极光预报</a>
+      <a href="#logbook">观测日志</a>
+      <a href="#stations">观测点索引</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<style>
+.sec{max-width:1120px;margin:0 auto;padding:0 28px}
+.sec-kicker{font-size:12px;letter-spacing:.46em;color:rgba(56,189,248,.88);margin-bottom:16px}
+.sec-title{font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:.16em}
+.sec-desc{margin-top:14px;font-size:14px;color:rgba(245,247,255,.66);letter-spacing:.06em}
+.sec-head{padding:118px 0 46px;text-align:center}
+/* ── 首屏暗区：文字全落深色带，避开三团核心 ── */
+.hero-zone{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 28px 0;max-width:1120px;margin:0 auto}
+.hero-kicker{font-size:13px;letter-spacing:.52em;color:rgba(56,189,248,.85);margin-bottom:28px;text-indent:.52em}
+.hero-title{font-size:clamp(40px,6.4vw,74px);font-weight:600;letter-spacing:.14em;line-height:1.28;text-shadow:0 6px 48px rgba(7,11,28,.9)}
+.hero-sub{margin-top:24px;font-size:15px;color:rgba(245,247,255,.78);letter-spacing:.18em}
+.kp-row{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+.kp-badge{display:inline-flex;gap:10px;align-items:center;padding:11px 24px;border-radius:999px;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 34px rgba(16,185,129,.14),0 14px 34px rgba(7,11,28,.5);font-size:14px;letter-spacing:.12em;color:rgba(245,247,255,.86);transition:filter .5s}
+.kp-badge:hover{filter:brightness(1.12)}
+.kp-badge b{color:var(--green);font-size:21px;font-weight:600;letter-spacing:.04em}
+.kp-badge i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(16,185,129,.85)}
+.hero-down{margin-top:8vh;display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:50%;color:rgba(245,247,255,.66);transition:filter .5s,color .5s}
+.hero-down:hover{filter:brightness(1.4);color:var(--ink)}
+.hero-down svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="hero-zone" aria-label="首屏">
+  <p class="hero-kicker">AURORAE FORECAST · 69.6°N · 21°E</p>
+  <h1 class="hero-title">今夜，晨昏线之上</h1>
+  <p class="hero-sub">地磁宁静带正沿经线北偏 · 最佳观测窗口 22:40 — 01:20 · 南向地平线晴朗</p>
+  <div class="kp-row">
+    <span class="kp-badge">KP 指数 <b>5.3</b></span>
+    <span class="kp-badge"><i aria-hidden="true"></i>可见等级 · 中强（G2）· 目视帷幕可达头顶</span>
+    <span class="kp-badge">北向能见度 · 21 km · 云隙率整夜低于两成</span>
+  </div>
+  <p class="hero-sub" style="margin-top:18px;font-size:13px;color:rgba(245,247,255,.6)">清晨 04:00 前后预计有第二次小规模亚暴窗口，守到日出的人会看到东天泛起青灰色晨光。</p>
+  <a class="hero-down" href="#forecast" aria-label="下滑查看极光预报">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0l-5.5-5.5M12 19l5.5-5.5"/></svg>
+  </a>
+</section>
+<style>
+/* ── 暗面板：微光晕、无硬边框、只做亮度反馈 ── */
+.panel-dark{background:var(--panel);border-radius:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 44px rgba(16,185,129,.07),0 18px 44px rgba(7,11,28,.52);transition:filter .6s}
+.panel-dark:hover{filter:brightness(1.07)}
+.forecast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-bottom:40px}
+.forecast-card{padding:34px 30px 30px;display:flex;flex-direction:column}
+.fc-window{font-size:12px;letter-spacing:.3em;color:rgba(56,189,248,.9)}
+.fc-name{font-size:22px;letter-spacing:.14em;margin:10px 0 26px;display:flex;align-items:center;justify-content:space-between}
+.fc-name svg{width:26px;height:26px;stroke:rgba(245,247,255,.8);fill:none;stroke-width:1.4;stroke-linecap:round}
+.fc-kp{font-size:46px;font-weight:600;color:var(--green);line-height:1;letter-spacing:.02em}
+.fc-kp small{font-size:12px;font-weight:400;color:rgba(245,247,255,.58);letter-spacing:.24em;margin-left:12px}
+.fc-kp.mild{color:var(--cyan)}
+.fc-kp.strong{color:#34D399}
+.fc-meta{margin-top:28px;list-style:none;display:flex;flex-direction:column;gap:13px;font-size:14px;color:rgba(245,247,255,.82);letter-spacing:.08em}
+.fc-meta li{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,.08);padding-bottom:12px}
+.fc-meta li span:first-child{color:rgba(245,247,255,.56)}
+.fc-odds{margin-top:auto;padding-top:24px;font-size:13px;letter-spacing:.2em;color:rgba(56,189,248,.92)}
+</style>
+<section class="sec" id="forecast" aria-label="极光预报">
+  <div class="sec-head">
+    <p class="sec-kicker">FORECAST · 三夜窗口</p>
+    <h2 class="sec-title">极光预报</h2>
+    <p class="sec-desc">预报基于地磁台站实时通量与本地云图推算，每三小时滚动修正一次</p>
+  </div>
+  <div class="forecast-grid">
+    <article class="panel-dark forecast-card">
+      <p class="fc-window">TONIGHT · 22:40 — 01:20</p>
+      <h3 class="fc-name">今晚<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13.5A7.5 7.5 0 0 1 10.5 5a7.5 7.5 0 1 0 8.5 8.5Z"/></svg></h3>
+      <p class="fc-kp">5.3<small>KP 指数</small></p>
+      <ul class="fc-meta">
+        <li><span>云量</span><span>12% · 高层薄卷云</span></li>
+        <li><span>月相</span><span>残月 · 22:40 后落下</span></li>
+        <li><span>地磁活动</span><span>G2 中强暴</span></li>
+      </ul>
+      <p class="fc-odds">目击概率 86%</p>
+    </article>
+    <article class="panel-dark forecast-card">
+      <p class="fc-window">TOMORROW · 23:10 — 02:00</p>
+      <h3 class="fc-name">明晚<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 5.5v13M5.5 12h13"/></svg></h3>
+      <p class="fc-kp mild">4.1<small>KP 指数</small></p>
+      <ul class="fc-meta">
+        <li><span>云量</span><span>34% · 沿海碎云南移</span></li>
+        <li><span>月相</span><span>上弦月 · 后半夜偏亮</span></li>
+        <li><span>地磁活动</span><span>G1 活跃</span></li>
+      </ul>
+      <p class="fc-odds">目击概率 61%</p>
+    </article>
+    <article class="panel-dark forecast-card">
+      <p class="fc-window">WEEKEND · 22:00 — 02:30</p>
+      <h3 class="fc-name">周末<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 5.5A6.5 6.5 0 0 1 12 18.5"/></svg></h3>
+      <p class="fc-kp strong">6.2<small>KP 指数</small></p>
+      <ul class="fc-meta">
+        <li><span>云量</span><span>8% · 全境通透</span></li>
+        <li><span>月相</span><span>新月 · 全夜无月光干扰</span></li>
+        <li><span>地磁活动</span><span>G3 强暴 · 帷幕可抵中纬</span></li>
+      </ul>
+      <p class="fc-odds">目击概率 92% · 本季最佳窗口</p>
+    </article>
+  </div>
+  <div class="panel-dark kp-legend">
+    <p class="kp-legend-title">KP 速读 · 你今晚该站在哪条纬线上</p>
+    <div class="kp-key"><i style="background:rgba(245,247,255,.4)"></i>KP 0–2 · 极光沉睡，仅最高纬度可见微光弧，不必熬夜</div>
+    <div class="kp-key"><i style="background:var(--cyan)"></i>KP 3–4 · 帘幕成形，晨昏线以北的站点开始值得出发</div>
+    <div class="kp-key"><i style="background:var(--green)"></i>KP 5–6 · 中强暴发，帷幕越过头顶，南移站全线开放</div>
+    <div class="kp-key"><i style="background:var(--purple)"></i>KP 7+ · 强暴罕见夜，中纬度亦可仰望，全员出动</div>
+  </div>
+</section>
+<style>
+/* ── KP 速读图例：横排暗面板 ── */
+.kp-legend{margin-top:38px;padding:32px 36px;display:flex;flex-wrap:wrap;gap:16px 44px;align-items:center;justify-content:center}
+.kp-legend-title{width:100%;text-align:center;font-size:13px;letter-spacing:.3em;color:rgba(245,247,255,.58);margin-bottom:6px}
+.kp-key{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.08em;color:rgba(245,247,255,.74)}
+.kp-key i{flex:none;width:9px;height:9px;border-radius:50%;box-shadow:0 0 10px rgba(245,247,255,.25)}
+@media (max-width:960px){
+  .kp-legend{flex-direction:column;align-items:flex-start;gap:14px;padding:28px 26px}
+  .kp-legend-title{text-align:left;margin-bottom:2px}
+}
+</style>
+<style>
+/* ── 观测日志：纵向时间线，暗面板垫底防光雾渗入 ── */
+.log-head svg{width:30px;height:30px;stroke:rgba(56,189,248,.9);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.log-list{list-style:none;position:relative;max-width:780px;margin:0 auto;padding:6px 0 34px}
+.log-list::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.16) 10%,rgba(255,255,255,.16) 90%,transparent)}
+.log-item{position:relative;margin:0 0 26px 52px;padding:26px 30px 24px 34px;background:var(--panel);border-radius:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 36px rgba(56,189,248,.06),0 16px 40px rgba(7,11,28,.5);transition:filter .6s}
+.log-item:hover{filter:brightness(1.06)}
+.log-item::before{content:"";position:absolute;left:-46px;top:32px;width:11px;height:11px;border-radius:50%;background:var(--deep);box-shadow:0 0 0 2px rgba(16,185,129,.7),0 0 16px rgba(16,185,129,.55)}
+.log-date{font-size:12px;letter-spacing:.32em;color:rgba(56,189,248,.9)}
+.log-place{font-size:18px;letter-spacing:.1em;margin:9px 0 10px;font-weight:600}
+.log-note{font-size:14px;color:rgba(245,247,255,.76);letter-spacing:.04em;max-width:62ch}
+.log-note b{color:var(--green);font-weight:500}
+</style>
+<section class="sec" id="logbook" aria-label="观测日志">
+  <div class="sec-head log-head">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="2.6"/></svg>
+    <p class="sec-kicker">LOGBOOK · 本季记录</p>
+    <h2 class="sec-title">观测日志</h2>
+    <p class="sec-desc">由值守观测员逐夜手记整理，目击段按站内时标回放</p>
+  </div>
+  <ol class="log-list">
+    <li class="log-item">
+      <p class="log-date">2026-10-12 · 23:47 · KP 5.3</p>
+      <h3 class="log-place">灰岬灯塔 · 北偏东 12°</h3>
+      <p class="log-note">22:10 北地平线升起<b>绿帘第一段</b>，弧顶缓慢爬升至仰角 38°；23:05 转入脉动段，帘底泛出品红边缘，全程持续 47 分钟，退场时碎成三道平行光柱。灯塔光束每隔四秒扫过崖顶一次，观测位避在背光面，胶片记录完整。</p>
+    </li>
+    <li class="log-item">
+      <p class="log-date">2026-10-19 · 00:22 · KP 4.6</p>
+      <h3 class="log-place">镜湖高地 · 正北 · 湖面静风</h3>
+      <p class="log-note">子夜后<b>宁静弧段</b>横贯湖面倒影，亮度稳定在 III 级；00:40 一束紫色光丝自弧顶垂落约 9°，随即熄灭。湖面无风，倒影完整如镜，适合长曝光练习。</p>
+    </li>
+    <li class="log-item">
+      <p class="log-date">2026-11-02 · 22:58 · KP 6.1</p>
+      <h3 class="log-place">极夜观测舱 · 北偏西 7° · 海拔 412m</h3>
+      <p class="log-note">本季最强一场：<b>头顶corona汇聚段</b>于 22:58 成型，光帘自四面卷向天顶，绿紫双色交叠，持续 22 分钟；地面雪面泛起可辨的绿光，值守全员记录在案。舱顶风速计全程低于 2m/s，可在日志附录调取当夜完整通量曲线。</p>
+    </li>
+  </ol>
+</section>
+<style>
+/* ── 观测守则：三块暗面板，低密度留白 ── */
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:8px}
+.guide-card{background:var(--panel);border-radius:16px;padding:30px 28px 26px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 34px rgba(167,139,250,.06),0 16px 40px rgba(7,11,28,.5);transition:filter .6s}
+.guide-card:hover{filter:brightness(1.06)}
+.guide-ico svg{width:26px;height:26px;stroke:rgba(167,139,250,.9);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.guide-title{font-size:16px;letter-spacing:.14em;margin:16px 0 10px;font-weight:600}
+.guide-text{font-size:13.5px;color:rgba(245,247,255,.72);letter-spacing:.04em;max-width:34ch}
+@media (max-width:960px){
+  .guide-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+}
+</style>
+<section class="sec" id="notes" aria-label="观测守则">
+  <div class="sec-head">
+    <p class="sec-kicker">FIELD NOTES · 出发前读三行</p>
+    <h2 class="sec-title">观测守则</h2>
+    <p class="sec-desc">站内值守总结的底线规则，比预报更早决定这一夜是否值得出发</p>
+  </div>
+  <div class="guide-grid">
+    <article class="guide-card">
+      <p class="guide-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></p>
+      <h3 class="guide-title">红光优先</h3>
+      <p class="guide-text">白光会让暗适应清零重来。营地一律使用红光手电，屏幕调至最低亮度并加红膜，望向天空前让眼睛静置十五分钟，暗适应一旦建立就别再破坏。</p>
+    </article>
+    <article class="guide-card">
+      <p class="guide-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.6v5.2c0 4.4-3 7.6-7 9.2-4-1.6-7-4.8-7-9.2V6.1l7-2.6Z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></p>
+      <h3 class="guide-title">三十米退潮线</h3>
+      <p class="guide-text">与崖缘、冰湖岸线保持三十米以上距离，观测位一律设在标记桩内侧。起雾、起风或阵雪时即刻撤回，光帘可以再来，人不行；撤离路线只走来时踩过的那条。</p>
+    </article>
+    <article class="guide-card">
+      <p class="guide-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4h4v5l3.5 8.5A2.6 2.6 0 0 1 15 21H9a2.6 2.6 0 0 1-2.5-3.5L10 9V4Z"/><path d="M8.2 15.5h7.6"/></svg></p>
+      <h3 class="guide-title">负温装备线</h3>
+      <p class="guide-text">气温低于零下十五度即启用三层着装：排汗、保暖、防风，外层拉链必须全程可用。脚垫与热饮随身，每四十分钟回舱复温一次，手指失去知觉前永远先回屋，相机可以冻，人不行。</p>
+    </article>
+  </div>
+  <p class="sec-desc" style="text-align:center;padding-bottom:16px">守则随天气滚动更新，出发当日在本站公告栏核对最新版本；历史版本均存档于档案室，可按日期调阅，不接受口头豁免。</p>
+</section>
+<style>
+/* ── 观测点索引：无照片，纯文字卡 ── */
+.station-head svg{width:30px;height:30px;stroke:rgba(167,139,250,.9);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.station-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:10px}
+.station-item{background:var(--panel);border-radius:16px;padding:26px 26px 22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 32px rgba(56,189,248,.06),0 16px 40px rgba(7,11,28,.5);transition:filter .6s}
+.station-item:hover{filter:brightness(1.06)}
+.st-name{font-size:17px;letter-spacing:.08em;font-weight:600}
+.st-coord{margin-top:8px;font-size:13px;letter-spacing:.14em;color:rgba(245,247,255,.6)}
+.st-dir{margin-top:4px;font-size:13px;letter-spacing:.1em;color:rgba(245,247,255,.66)}
+.tag-pill{display:inline-block;align-self:flex-start;margin-top:16px;font-size:12px;letter-spacing:.2em;padding:5px 16px;border-radius:999px}
+.tag-pill.good{color:#34D399;background:rgba(16,185,129,.13)}
+.tag-pill.fair{color:var(--cyan);background:rgba(56,189,248,.12)}
+.tag-pill.far{color:rgba(245,247,255,.68);background:rgba(245,247,255,.09)}
+/* ── CTA 与页脚 ── */
+.cta-zone{margin:120px auto 0;max-width:680px;text-align:center;padding:72px 48px;background:var(--panel);border-radius:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 46px rgba(16,185,129,.08),0 18px 46px rgba(7,11,28,.55)}
+.cta-zone h2{font-size:clamp(22px,2.8vw,30px);letter-spacing:.16em;font-weight:600}
+.cta-zone p{margin-top:16px;font-size:14px;color:rgba(245,247,255,.68);letter-spacing:.08em}
+.btn-ghost{display:inline-block;margin-top:32px;padding:14px 46px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:.32em;text-indent:.32em;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:filter .5s,background .5s}
+.btn-ghost:hover{filter:brightness(1.35);background:rgba(255,255,255,.08)}
+.footer-line{padding:56px 0 42px;text-align:center;font-size:12px;letter-spacing:.18em;color:rgba(245,247,255,.5)}
+@media (max-width:960px){
+  .forecast-grid,.station-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .nav-inner{padding:0 20px}
+  .nav-links{gap:18px}
+  .nav-links a{font-size:13px}
+  .brand-mark{font-size:16px;letter-spacing:.26em}
+  .hero-zone{padding-top:104px}
+}
+</style>
+<section class="sec" id="stations" aria-label="观测点索引">
+  <div class="sec-head station-head">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10a6.5 6.5 0 0 1 13 0c0 4.6-6.5 10-6.5 10Z"/><circle cx="12" cy="10.6" r="2.2"/></svg>
+    <p class="sec-kicker">STATIONS · 站点索引</p>
+    <h2 class="sec-title">观测点索引</h2>
+    <p class="sec-desc">按纬度自北向南排列，可达性综合路况、光污染与避风条件评定；标注「远」的站点需越野车辆或雪地摩托抵达，冬季不接待单车通行，出发前请与本站值守电台确认道路开放状态。</p>
+  </div>
+  <div class="station-grid">
+    <article class="station-item"><h3 class="st-name">极夜观测舱</h3><p class="st-coord">70.1°N · 24.8°E</p><p class="st-dir">方位 北偏西 7° · 开阔苔原台地</p><span class="tag-pill good">可达性 · 优</span></article>
+    <article class="station-item"><h3 class="st-name">晨昏线本站</h3><p class="st-coord">69.6°N · 21.0°E</p><p class="st-dir">方位 正北 · 主站值守 24h</p><span class="tag-pill good">可达性 · 优</span></article>
+    <article class="station-item"><h3 class="st-name">灰岬灯塔</h3><p class="st-coord">68.4°N · 22.3°E</p><p class="st-dir">方位 北偏东 12° · 崖顶平台</p><span class="tag-pill fair">可达性 · 良</span></article>
+    <article class="station-item"><h3 class="st-name">镜湖高地</h3><p class="st-coord">67.1°N · 20.6°E</p><p class="st-dir">方位 正北 · 湖面倒影位</p><span class="tag-pill fair">可达性 · 良</span></article>
+    <article class="station-item"><h3 class="st-name">冻原公路 P3 停靠</h3><p class="st-coord">66.9°N · 23.1°E</p><p class="st-dir">方位 北偏东 4° · 路侧停车带</p><span class="tag-pill fair">可达性 · 良</span></article>
+    <article class="station-item"><h3 class="st-name">白桦哨站</h3><p class="st-coord">65.8°N · 24.5°E</p><p class="st-dir">方位 北偏西 15° · 林间空地</p><span class="tag-pill far">可达性 · 远</span></article>
+  </div>
+  <div class="cta-zone">
+    <h2>把今夜的地磁通量寄给你</h2>
+    <p>KP 指数越过 4.0 时，一封极光预警会在 15 分钟内抵达你的收件箱；越过 5.0 时，附上当夜各观测点的逐小时云量切片与路况提示。</p>
+    <p style="margin-top:10px;font-size:13px;letter-spacing:.1em;color:rgba(245,247,255,.56)">预警邮件不插广告、不做社交跳转，正文只有一张 KP 曲线图与一句话建议。</p>
+    <a class="btn-ghost" href="#top">订阅预报</a>
+    <p style="margin-top:22px;font-size:12px;letter-spacing:.14em;color:rgba(245,247,255,.5)">预警按你选定的观测点推送，退订一次点击即生效，不问理由，也不发第二封确认信。</p>
+  </div>
+  <footer class="footer-line">© <span id="yr">2026</span> 晨昏线 Aurorae 极光观测站 · 页内预报与日志均为演示虚构 · 夜间值守电台 145.500MHz · 极光之下，请注意保暖与归途</footer>
+</section>
+</main>
+<script>
+(function(){
+  'use strict';
+  /* 光团漂移由 CSS 动画完成（8–12s 周期）；此处负责静态回退与亮度微变反馈 */
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var skyParts = Array.prototype.slice.call(
+    document.querySelectorAll('.blob-green,.blob-purple,.blob-cyan,.light-strand,.star-field')
+  );
+  /* 1) reduced-motion：暂停全部天幕动画，回退为静态夜空 */
+  function applyMotionState(){
+    skyParts.forEach(function(el){
+      el.style.animation = mq.matches ? 'none' : '';
+    });
+  }
+  applyMotionState();
+  if (mq.addEventListener) { mq.addEventListener('change', applyMotionState); }
+  else if (mq.addListener) { mq.addListener(applyMotionState); }
+
+  /* 2) 滚动亮度微变：越往信息区走，光团越收敛，内容对比保持稳定 */
+  var blobs = Array.prototype.slice.call(
+    document.querySelectorAll('.blob-green,.blob-purple,.blob-cyan')
+  );
+  var baseOpacity = blobs.map(function(b){
+    return parseFloat(getComputedStyle(b).opacity) || 0.5;
+  });
+  var ticking = false;
+  function settleGlow(){
+    var y = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1.6);
+    blobs.forEach(function(b, i){
+      b.style.opacity = Math.max(baseOpacity[i] * (1 - y * 0.22), 0.12).toFixed(3);
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking && !mq.matches) {
+      ticking = true;
+      window.requestAnimationFrame(settleGlow);
+    }
+  }, { passive: true });
+
+  /* 3) 指针亮度反馈：暗面板随指针距离轻提亮度，只做亮度、无边框投影变化 */
+  var panels = Array.prototype.slice.call(
+    document.querySelectorAll('.panel-dark,.log-item,.station-item,.cta-zone,.kp-badge')
+  );
+  if (!mq.matches && window.matchMedia('(hover: hover)').matches) {
+    var frame = 0;
+    var pending = null;
+    function onMove(e){
+      pending = e;
+      if (frame) { return; }
+      frame = window.requestAnimationFrame(function(){
+        frame = 0;
+        var px = pending.clientX, py = pending.clientY;
+        panels.forEach(function(p){
+          var r = p.getBoundingClientRect();
+          var dx = Math.max(r.left - px, px - r.right, 0);
+          var dy = Math.max(r.top - py, py - r.bottom, 0);
+          var d = Math.hypot(dx, dy);
+          var near = Math.max(1 - d / 420, 0);
+          p.style.filter = near > 0.02
+            ? 'brightness(' + (1 + near * 0.06).toFixed(3) + ')'
+            : '';
+        });
+      });
+    }
+    document.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', function(){
+      panels.forEach(function(p){ p.style.filter = ''; });
+    });
+  }
+
+  /* 4) 页脚年份与锚点平滑兜底 */
+  var yr = document.getElementById('yr');
+  if (yr) { yr.textContent = String(new Date().getFullYear()); }
+})();
+</script>
+</body>
+</html>
