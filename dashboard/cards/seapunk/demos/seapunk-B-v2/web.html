@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>环流馆 GYREAQUA · 虚拟水族馆</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#001946;background:#0E7490}
+.sea-bg{position:relative;min-height:100vh;overflow:hidden;background:linear-gradient(180deg,#1EC8D6 0,#0E7490 52%,#001946 100%)}
+.sea-bg::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(104deg,rgba(217,246,249,.06) 0 2px,transparent 2px 16px),repeating-radial-gradient(circle at 25% 15%,rgba(159,232,239,.06) 0 9px,transparent 9px 30px)}
+.caustics{position:fixed;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(120px 50px at 12% 28%,rgba(159,232,239,.3),transparent 70%),radial-gradient(90px 36px at 68% 58%,rgba(217,246,249,.24),transparent 70%),radial-gradient(140px 60px at 38% 82%,rgba(159,232,239,.22),transparent 70%)}
+.scanline{position:fixed;inset:0;z-index:4;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,25,70,.08) 0 1px,transparent 1px 4px);opacity:.6}
+.nav-glass{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:22px;padding:12px 28px;background:rgba(217,246,249,.15);backdrop-filter:blur(10px);border-bottom:2px solid rgba(192,200,216,.6)}
+.chrome{background:linear-gradient(180deg,#FFFFFF 0,#C0C8D8 38%,#5E738A 50%,#FFFFFF 58%,#9FB4C6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand{font-size:21px;font-weight:900;letter-spacing:3px;text-shadow:2px 2px 0 rgba(0,25,70,.65)}
+.nav-glass a{color:#D9F6F9;text-decoration:none;font-size:14px;letter-spacing:2px}
+.nav-glass a:hover{color:#FF7BAC}
+.btn-bubble{margin-left:auto;border:0;cursor:pointer;padding:11px 24px;border-radius:1rem;font-size:15px;font-weight:800;color:#001946;background:linear-gradient(180deg,#D9F6F9,#9FE8EF);box-shadow:0 5px 0 #0E7490,0 0 16px rgba(30,200,214,.65)}
+.btn-bubble:active{transform:translateY(3px)}
+section{position:relative;padding:110px 6vw 80px;max-width:1200px;margin:0 auto}
+.footer-deep{position:relative;background:#001946;color:#9FE8EF;padding:56px 6vw 90px;border-top:3px solid #1EC8D6}
+@keyframes swim{0%{transform:translateX(-12vw)}49.9%{transform:translateX(108vw)}50%{transform:translateX(108vw) scaleX(-1)}100%{transform:translateX(-12vw) scaleX(-1)}}
+@keyframes rise{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-105vh);opacity:0}}
+@keyframes drift{to{background-position:0 -256px}}
+@keyframes sway{0%{transform:translate(0,0)}50%{transform:translate(12px,-9px)}100%{transform:translate(0,0)}}
+@keyframes bob{to{transform:translateX(-96px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sea-bg">
+<div class="caustics" id="caustics"></div>
+<div class="scanline"></div>
+<nav class="nav-glass">
+<span class="chrome brand">环流馆 GYREAQUA</span>
+<a href="#tour">展馆导览</a><a href="#dex">生物图鉴</a><a href="#ticket">门票</a>
+<button class="btn-bubble" id="buyBtn">气泡购票</button>
+</nav>
+<main>
+<section class="hero" id="top">
+<style>
+.hero{min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:150px}
+.sunset-wrap{position:relative;width:min(54vw,460px);height:min(27vw,230px);overflow:hidden}
+.sunset-disc{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(54vw,460px);aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 0 42px rgba(255,123,172,.65))}
+.sun-stripe{background:repeating-linear-gradient(180deg,#FF7BAC 0 24px,#FFA5C6 24px 38px,#6D5BD0 38px 52px,#FF7BAC 52px 64px,rgba(255,255,255,0) 64px 78px);animation:drift 2.8s steps(8) infinite}
+.wave-line{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:14px;animation:bob 1.6s steps(4) infinite}
+.chrome-title{margin-top:28px;font-size:clamp(46px,9vw,100px);font-weight:900;font-style:italic;letter-spacing:4px;transform:skewX(-6deg);text-shadow:6px 6px 0 #001946,12px 12px 0 rgba(109,91,208,.55),-3px -3px 0 rgba(255,255,255,.4)}
+.hero-tag{margin-top:26px;background:#D9F6F9;border:3px solid #001946;border-radius:1rem;padding:10px 24px;font-weight:800;color:#001946;box-shadow:6px 6px 0 rgba(0,25,70,.55)}
+.pixel-fish{position:absolute;width:110px;z-index:2;filter:drop-shadow(3px 3px 0 rgba(0,25,70,.5))}
+.f1{top:24%;left:0;animation:swim 12s steps(18) infinite}
+.f2{top:58%;left:0;width:80px;animation:swim 9s steps(14) infinite;animation-delay:-4s}
+.f2 svg{transform:scaleX(-1)}
+.wl2{position:static;width:100%;max-width:900px;height:16px;margin-top:40px}
+</style>
+<div class="sunset-wrap">
+<div class="sunset-disc sun-stripe"></div>
+<svg class="wave-line" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6q5-6 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#D9F6F9" stroke-width="2.4"/></svg>
+</div>
+<h1 class="chrome chrome-title">环流馆 GYREAQUA</h1>
+<p class="hero-tag">潜入虚拟环流 · 24bit 海水 · 像素生命大图鉴 · 环流不息</p>
+<svg class="wave-line wl2" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6q5-6 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#9FE8EF" stroke-width="2.4"/></svg>
+<div class="pixel-fish f1"><svg viewBox="0 0 15 8" shape-rendering="crispEdges"><path fill="#D9F6F9" d="M3 1h9v1h2v3h-2v1H3v1H0V6h1V2H0V1z"/><rect x="11" y="3" width="1" height="1" fill="#001946"/><rect x="4" y="1" width="5" height="1" fill="#FF7BAC"/></svg></div>
+<div class="pixel-fish f2"><svg viewBox="0 0 15 8" shape-rendering="crispEdges"><path fill="#FF7BAC" d="M3 1h9v1h2v3h-2v1H3v1H0V6h1V2H0V1z"/><rect x="11" y="3" width="1" height="1" fill="#001946"/><rect x="4" y="1" width="5" height="1" fill="#6D5BD0"/></svg></div>
+</section>
+<section id="tour">
+<style>
+.tour-head{display:flex;align-items:center;gap:16px}
+.tour-head h2{font-size:clamp(30px,4.5vw,48px);font-weight:900;letter-spacing:4px;color:#D9F6F9;text-shadow:4px 4px 0 rgba(0,25,70,.6)}
+.tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:56px}
+.tour-card{position:relative;border:0;padding:0;background:none;cursor:default;transition:transform .2s}
+.tour-card:nth-child(1){transform:rotate(-3deg) translateY(18px)}
+.tour-card:nth-child(2){transform:rotate(2deg) translateY(-22px)}
+.tour-card:nth-child(3){transform:rotate(-1.5deg) translateY(30px)}
+.tour-card:hover{transform:rotate(0) scale(1.04)}
+.poly{height:150px;clip-path:polygon(8% 0,100% 6%,92% 100%,0 88%);position:relative;overflow:hidden;border-radius:1rem}
+.poly.dolphin{background:linear-gradient(160deg,#1EC8D6,#0E7490)}
+.poly.jelly{background:linear-gradient(160deg,#6D5BD0,#0E7490)}
+.poly.coral{background:linear-gradient(160deg,#FF7BAC,#0E7490)}
+.poly::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(64deg,rgba(217,246,249,.12) 0 12px,transparent 12px 34px)}
+.float-panel{background:#D9F6F9;border:3px solid #001946;border-radius:1rem;padding:16px 18px;box-shadow:7px 7px 0 rgba(0,25,70,.55);margin-top:-22px;position:relative;z-index:2}
+.tour-card:nth-child(2) .float-panel{margin-left:20px}
+.float-panel h3{font-size:19px;font-weight:900;letter-spacing:2px}
+.float-panel p{margin-top:8px;font-size:13.5px;line-height:1.7}
+.chip{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;padding:4px 12px;border-radius:.75rem;background:#1EC8D6;color:#001946;box-shadow:2px 2px 0 #001946}
+.clip{position:absolute;right:-6px;top:-18px;width:64px;z-index:3;filter:drop-shadow(2px 2px 0 rgba(0,25,70,.5))}
+@media(max-width:860px){.tour-grid{grid-template-columns:1fr}.tour-card{transform:none!important}}
+</style>
+<div class="tour-head"><h2>展馆导览</h2></div>
+<div class="tour-grid">
+<div class="tour-card">
+<div class="poly dolphin"><svg class="clip" viewBox="0 0 32 24"><path d="M2 14c4-8 14-12 22-8l6-4-2 8c2 4-2 10-8 11l2 3h-5l-1-3c-6 0-12-3-14-7z" fill="#D9F6F9"/><circle cx="22" cy="9" r="1.6" fill="#001946"/></svg></div>
+<div class="float-panel"><h3>01 海豚池</h3><p>低速环流镜像水槽，像素海豚群沿轨道洄游，可在玻璃廊道平视它们的跃切瞬间。</p><span class="chip">B1 层 · 全天循环</span></div>
+</div>
+<div class="tour-card">
+<div class="poly jelly"><svg class="clip" viewBox="0 0 24 28"><path d="M2 12a10 10 0 0120 0v2H2z" fill="#D9F6F9"/><path d="M4 15q2 8-1 12M9 15q3 7 0 13M15 15q-2 8 1 12M19 15q3 7 0 12" stroke="#D9F6F9" stroke-width="1.8" fill="none"/></svg></div>
+<div class="float-panel"><h3>02 水母环</h3><p>360° 环形幕缸，钴紫灯光斑随焦散纹理晃动，站上中心环台即被慢速水母包围。</p><span class="chip">2F 环廊 · 每 20 分钟灯光秀</span></div>
+</div>
+<div class="tour-card">
+<div class="poly coral"><svg class="clip" viewBox="0 0 28 26"><path d="M6 26V12M6 12c-3-2-4-6-3-9m3 9c1-4 4-6 8-7m-8 7c3-1 5 1 6 4" stroke="#FF7BAC" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 26V16m0 0c2-3 5-4 8-3" stroke="#D9F6F9" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+<div class="float-panel"><h3>03 珊瑚巷</h3><p>低多边形珊瑚丛夹道，投币放大镜可切换 8-bit 配色查看珊瑚虫的像素心跳。</p><span class="chip">1F 巷道 · 步行 12 分钟</span></div>
+</div>
+</div>
+</section>
+<section id="dex">
+<style>
+.dex-head h2{font-size:clamp(30px,4.5vw,48px);font-weight:900;letter-spacing:4px;color:#D9F6F9;text-shadow:4px 4px 0 rgba(0,25,70,.6)}
+.dex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.dex-card{position:relative;margin:0;overflow:hidden;padding:26px 14px 16px;text-align:center;background:linear-gradient(#063054,#063054) padding-box,repeating-linear-gradient(45deg,#1EC8D6 0 8px,#D9F6F9 8px 16px) border-box;border:7px solid transparent;border-radius:1.1rem;box-shadow:6px 6px 0 rgba(0,25,70,.55);transition:transform .15s}
+.dex-card:hover{transform:translateY(-6px) rotate(-1deg)}
+.dex-card svg{width:64px;height:44px;image-rendering:pixelated}
+.dex-card figcaption{margin-top:10px;font-weight:900;color:#D9F6F9;letter-spacing:2px}
+.dex-card i{display:block;margin-top:5px;font-style:normal;font-size:11.5px;color:#9FE8EF}
+.chrome-hi{position:absolute;top:-9px;right:-9px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#001946 0 5px,transparent 5px),conic-gradient(#FFF,#C0C8D8,#9FE8EF,#6D5BD0,#FF7BAC,#C0C8D8,#FFF);box-shadow:0 0 12px rgba(192,200,216,.9)}
+.rise-bubble{position:absolute;bottom:6px;left:16px;width:10px;height:10px;border-radius:50%;background:rgba(217,246,249,.85);box-shadow:16px 4px 0 -3px rgba(217,246,249,.7);opacity:0}
+.dex-card:hover .rise-bubble{opacity:1;animation:rise 1.5s steps(6) infinite}
+.tile-text{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(#083A5E,#083A5E) padding-box,repeating-linear-gradient(45deg,#1EC8D6 0 8px,#D9F6F9 8px 16px) border-box}
+.dx-big{font-size:44px;font-weight:900;color:#FF7BAC;letter-spacing:2px;text-shadow:3px 3px 0 rgba(0,25,70,.6)}
+@media(max-width:900px){.dex-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div class="dex-head"><h2>像素生物图鉴</h2></div>
+<div class="dex-grid">
+<figure class="dex-card"><span class="chrome-hi"></span><svg viewBox="0 0 15 8" shape-rendering="crispEdges"><path fill="#9FE8EF" d="M3 1h9v1h2v3h-2v1H3v1H0V6h1V2H0V1z"/><rect x="11" y="3" width="1" height="1" fill="#001946"/><rect x="4" y="1" width="5" height="1" fill="#FF7BAC"/></svg><figcaption>环纹鲹</figcaption><i>环流带 · 稀有度 A</i><span class="rise-bubble"></span></figure>
+<figure class="dex-card"><span class="chrome-hi"></span><svg viewBox="0 0 20 20"><path d="M10 1l2.4 6H19l-5 4 2 7-6-4-6 4 2-7-5-4h6.6z" fill="#FF7BAC"/></svg><figcaption>铬粉海星</figcaption><i>珊瑚巷 · 稀有度 B</i><span class="rise-bubble"></span></figure>
+<figure class="dex-card"><span class="chrome-hi"></span><svg viewBox="0 0 20 20"><path d="M10 19L1 8a9 9 0 0118 0z" fill="#D9F6F9"/><path d="M10 19L6 6m4 13L10 4m0 15l4-13" stroke="#0E7490" stroke-width="1.4"/></svg><figcaption>螺纹汽水螺</figcaption><i>浅滩 · 稀有度 C</i><span class="rise-bubble"></span></figure>
+<figure class="dex-card"><span class="chrome-hi"></span><svg viewBox="0 0 24 28"><path d="M2 12a10 10 0 0120 0v2H2z" fill="#C0C8D8"/><path d="M4 15q2 8-1 12M9 15q3 7 0 13M15 15q-2 8 1 12M19 15q3 7 0 12" stroke="#9FE8EF" stroke-width="1.8" fill="none"/></svg><figcaption>玻璃水母</figcaption><i>水母环 · 稀有度 S</i><span class="rise-bubble"></span></figure>
+<figure class="dex-card"><span class="chrome-hi"></span><svg viewBox="0 0 24 16"><path d="M4 8c3-4 10-4 13 0-3 4-10 4-13 0z" fill="#FF7BAC"/><circle cx="8" cy="7" r="1.4" fill="#001946"/><path d="M6 4L3 1m1 10l-3 3m14-10l3-3m-2 10l3 3" stroke="#FF7BAC" stroke-width="1.8"/></svg><figcaption>镀铬虾</figcaption><i>环流带 · 稀有度 A</i><span class="rise-bubble"></span></figure>
+<figure class="dex-card"><span class="chrome-hi"></span><svg viewBox="0 0 15 8" shape-rendering="crispEdges"><path fill="#6D5BD0" d="M3 1h9v1h2v3h-2v1H3v1H0V6h1V2H0V1z"/><rect x="11" y="3" width="1" height="1" fill="#D9F6F9"/><rect x="4" y="1" width="5" height="1" fill="#9FE8EF"/></svg><figcaption>钴紫灯鱼</figcaption><i>深海层 · 稀有度 S</i><span class="rise-bubble"></span></figure>
+<figure class="dex-card"><span class="chrome-hi"></span><svg viewBox="0 0 20 16"><circle cx="5" cy="10" r="4" fill="none" stroke="#9FE8EF" stroke-width="2"/><circle cx="13" cy="6" r="3" fill="none" stroke="#D9F6F9" stroke-width="2"/><circle cx="16" cy="12" r="2" fill="none" stroke="#FF7BAC" stroke-width="2"/></svg><figcaption>泡纹海葵</figcaption><i>水母环 · 稀有度 B</i><span class="rise-bubble"></span></figure>
+<figure class="dex-card"><span class="chrome-hi"></span><svg viewBox="0 0 15 8" shape-rendering="crispEdges"><path fill="#FF7BAC" d="M3 1h9v1h2v3h-2v1H3v1H0V6h1V2H0V1z"/><rect x="11" y="3" width="1" height="1" fill="#001946"/><rect x="4" y="1" width="5" height="1" fill="#6D5BD0"/></svg><figcaption>气泡锵鱼</figcaption><i>海豚池 · 稀有度 A</i><span class="rise-bubble"></span></figure>
+<figure class="dex-card tile-text"><span class="chrome-hi"></span><p class="dx-big">88</p><figcaption>图鉴编号</figcaption><i>环流带样本持续打捞中 · 每月新增</i><span class="rise-bubble"></span></figure>
+<figure class="dex-card tile-text"><span class="chrome-hi"></span><p class="dx-big">12:00</p><figcaption>投喂时刻</figcaption><i>环形水槽定点投喂 · 像素饲料落水有声</i><span class="rise-bubble"></span></figure>
+</div>
+</section>
+<section id="ticket">
+<style>
+.tk-head h2{font-size:clamp(30px,4.5vw,48px);font-weight:900;letter-spacing:4px;color:#D9F6F9;text-shadow:4px 4px 0 rgba(0,25,70,.6)}
+.tk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px;align-items:start}
+.ticket-wave{position:relative;border-radius:1.5rem;padding:30px 26px 34px;background:linear-gradient(180deg,#D9F6F9,#9FE8EF);box-shadow:8px 8px 0 rgba(0,25,70,.55)}
+.ticket-wave::before,.ticket-wave::after{content:"";position:absolute;left:0;right:0;height:14px;background:radial-gradient(12px 14px at 12px 0,#1EC8D6 11px,transparent 12px) repeat-x;background-size:24px 14px}
+.ticket-wave::before{top:-10px}
+.ticket-wave::after{bottom:-10px;transform:scaleY(-1)}
+.ticket-wave h3{font-size:20px;font-weight:900;letter-spacing:3px}
+.ticket-wave .price{margin:14px 0 4px;font-size:40px;font-weight:900;letter-spacing:1px}
+.ticket-wave ul{list-style:none;margin-top:14px;font-size:13.5px;line-height:2}
+.ticket-wave li::before{content:"◆ ";color:#1EC8D6;font-size:10px}
+.ticket-wave .tk-btn{margin-top:20px;width:100%;padding:13px 0;border:0;border-radius:1rem;font-size:16px;font-weight:900;letter-spacing:4px;cursor:pointer;background:#001946;color:#D9F6F9;box-shadow:0 5px 0 rgba(0,25,70,.4)}
+.hot{background:linear-gradient(180deg,#FFA5C6,#FF7BAC);transform:scale(1.05) rotate(-1.2deg)}
+.hot .price{color:#FF7BAC}
+.hot .tk-btn{background:#FF7BAC;color:#001946}
+.price-hot{color:#FF7BAC}
+.tk-note{margin-top:24px;font-size:12.5px;color:#9FE8EF;letter-spacing:1px}
+@media(max-width:860px){.tk-grid{grid-template-columns:1fr}.hot{transform:none}}
+</style>
+<div class="tk-head"><h2>门票</h2></div>
+<div class="tk-grid">
+<div class="ticket-wave"><h3>单环票</h3><p class="price">￥88</p><ul><li>任选 1 个展区</li><li>像素图鉴基础档</li><li>玻璃廊道通行</li></ul><button class="tk-btn">预约单环</button></div>
+<div class="ticket-wave hot"><h3>环流通票</h3><p class="price">￥168</p><ul><li>三大展区无限次进出</li><li>水母环灯光秀专属环台</li><li>图鉴全档解锁 + 铬面卡套</li><li>气泡购票免排队通道</li></ul><button class="tk-btn">抢环流通票</button></div>
+<div class="ticket-wave"><h3>深夜环流票</h3><p class="price">￥128</p><ul><li>19:00 后入场</li><li>焦散光斑夜巡导览</li><li>赠 8-bit 贴纸一枚</li></ul><button class="tk-btn">预约夜场</button></div>
+</div>
+<p class="tk-note">* 虚拟水族馆演示页面，票价与展项均为虚构；扫描线与抖动为风格属性，不是故障。</p>
+</section>
+<section id="guide">
+<style>
+.gd-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;margin-top:44px;align-items:start}
+.gd-cols .float-panel{margin:0}
+.gd-cols h3{font-size:18px;letter-spacing:3px;margin-bottom:8px}
+.gd-cols li,.gd-cols p,.gd-cols dd{font-size:13.5px;line-height:2}
+.gd-cols ol{padding-left:20px}
+.gd-cols dt{font-weight:900;color:#0E7490;margin-top:14px;font-size:14.5px;letter-spacing:1px}
+.gd-cols dd{margin:4px 0 0}
+.gd-badge{display:inline-block;padding:3px 10px;border-radius:.75rem;background:#6D5BD0;color:#D9F6F9;font-size:11.5px;font-weight:800;box-shadow:2px 2px 0 rgba(0,25,70,.5);margin-left:6px;vertical-align:2px}
+@media(max-width:860px){.gd-cols{grid-template-columns:1fr}}
+</style>
+<div class="tour-head"><h2>观展须知 · 常见问答</h2></div>
+<div class="gd-cols">
+<div class="float-panel">
+<h3>观展须知</h3>
+<ol>
+<li>环形水槽全程禁用闪光灯，强光会惊扰像素鱼群并触发焦点逃散。</li>
+<li>玻璃廊道单向环流通行，逆行会被电子气泡墙温柔劝返。</li>
+<li>投喂时刻请勿敲击缸壁，像素饲料按潮汐时刻表自动投放。</li>
+<li>水母环灯光秀期间建议驻足环台中央，视野覆盖率达到 92%。</li>
+<li>珊瑚巷部分低多边形珊瑚带静电涂层，儿童请由成人牵行。</li>
+<li>扫码即可把当日遇到的生物同步进个人图鉴，离馆七日内可回看。</li>
+</ol>
+</div>
+<div class="float-panel">
+<h3>常见问答</h3>
+<dl>
+<dt>Q：页面里的抖动是坏掉了吗？</dt>
+<dd>A：不是。扫描线、条纹漂移与硬切游动都是海庞克风格的审美属性，故意不做平滑。</dd>
+<dt>Q：环流通票可以退改吗？</dt>
+<dd>A：开馆前 24 小时可免费改签一次，改签后仍保留免排队气泡通道。</dd>
+<dt>Q：夜场和白天能看到同一种鱼吗？</dt>
+<dd>A：不一定。钴紫灯鱼只在深夜环流层出现，属于夜场限定收录。</dd>
+<dt>Q：可以带自己的像素宠物入场吗？</dt>
+<dd>A：暂不可以。虚拟生物混游协议还在内测，敬请期待「共游池」企划。</dd>
+<dt>Q：馆内有餐饮和休息区吗？</dt>
+<dd>A：泡沫白巷两侧设有水色休息舱，靠窗位可边饮环流汽水边看游鱼过境。</dd>
+</dl>
+</div>
+<div class="float-panel">
+<h3>展区速览</h3>
+<p><b style="color:#0E7490">海豚池 B1</b> —— 环流镜像水槽，像素海豚群按 8 拍节奏洄游，廊道平视最佳。</p>
+<p><b style="color:#0E7490">水母环 2F</b> —— 360° 环形幕缸，灯光秀每逢整点前 20 分钟开启钴紫模式。</p>
+<p><b style="color:#0E7490">珊瑚巷 1F</b> —— 低多边形珊瑚丛夹道，投币放大镜切换 8-bit 配色查看像素心跳。</p>
+<p><b style="color:#0E7490">深夜环流层 3F</b> —— 仅夜场开放，钴紫灯鱼与焦散光斑夜巡导览在此集合。</p>
+</div>
+</div>
+</section>
+<section class="ticker-band" aria-hidden="true">
+<style>
+.ticker-band{padding:0;max-width:none;overflow:hidden;border-top:3px solid #FF7BAC;border-bottom:3px solid #FF7BAC;background:rgba(0,25,70,.35)}
+.ticker{display:flex;gap:0;width:max-content;animation:bob 9s steps(24) infinite;transform:translateX(0)}
+.ticker span{flex:none;padding:12px 34px;font-weight:900;letter-spacing:3px;font-size:15px;color:#D9F6F9;white-space:nowrap}
+.ticker span:nth-child(even){color:#FF7BAC}
+</style>
+<div class="ticker"><span>环流不息</span><span>● 水母环灯光秀 · 每 20 分钟</span><span>像素入梦</span><span>● 深夜票 19:00 开售</span><span>气泡上升</span><span>● 图鉴已收录 12 种虚拟生物</span><span>环流不息</span><span>● 水母环灯光秀 · 每 20 分钟</span><span>像素入梦</span><span>● 深夜票 19:00 开售</span><span>气泡上升</span><span>● 图鉴已收录 12 种虚拟生物</span></div>
+</section>
+<section id="info">
+<style>
+#info h2{font-size:clamp(30px,4.5vw,48px);font-weight:900;letter-spacing:4px;color:#D9F6F9;text-shadow:4px 4px 0 rgba(0,25,70,.6)}
+.splash-divider{display:block;width:min(420px,80%);height:24px;margin:18px auto 40px}
+.info-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.info-cols .float-panel{margin:0}
+.info-cols h3{font-size:18px;letter-spacing:3px}
+.info-cols p,.info-cols li{font-size:13.5px;line-height:2}
+.info-cols ul{list-style:none}
+.info-cols li::before{content:"◆ ";color:#1EC8D6;font-size:10px}
+@media(max-width:760px){.info-cols{grid-template-columns:1fr}}
+</style>
+<h2>开馆信息</h2>
+<div class="splash-divider" style="background:radial-gradient(6px 6px at 18% 40%,#D9F6F9 60%,transparent 61%),radial-gradient(8px 8px at 34% 18%,#9FE8EF 60%,transparent 61%),radial-gradient(6px 6px at 52% 50%,#D9F6F9 60%,transparent 61%),radial-gradient(9px 9px at 68% 24%,#FF7BAC 60%,transparent 61%),radial-gradient(6px 6px at 84% 44%,#D9F6F9 60%,transparent 61%),repeating-linear-gradient(90deg,rgba(255,123,172,.75) 0 2px,transparent 2px 26px);background-position:0 0,0 0,0 0,0 0,0 0,0 14px"></div>
+<div class="info-cols">
+<div class="float-panel"><h3>开馆时间</h3><ul><li>平日 09:30 – 21:00（深夜票 19:00 后入场）</li><li>周末与节假日 09:00 – 22:00</li><li>每月首个周一闭馆换水</li></ul></div>
+<div class="float-panel"><h3>交通方式</h3><ul><li>环流线 3 号「水母环站」2 号口步行 5 分钟</li><li>泡沫白巴士 B12 / B17 至「珊瑚巷」站</li><li>自驾请停潮汐车库 B2 层，凭票免 2 小时</li></ul></div>
+</div>
+</section>
+</main>
+<footer class="footer-deep">
+<style>
+.footer-deep{overflow:hidden}
+.f-cols{position:relative;display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start;max-width:1100px;margin:0 auto}
+.f-cols .fp{background:rgba(30,200,214,.12);border:2px solid #1EC8D6;border-radius:1rem;padding:14px 20px;font-size:13px;line-height:1.9;min-width:220px}
+.f-cols b{color:#D9F6F9;letter-spacing:2px}
+.dolphin-loop{position:absolute;top:-26px;left:0;width:120px;animation:swim 14s steps(20) infinite}
+.dolphin-loop svg{transform:scaleX(-1)}
+.bust{position:relative;width:44px;height:66px;margin:8px auto 0;border-radius:12px 12px 8px 8px;background:linear-gradient(160deg,#FFFFFF,#C0C8D8 62%,#9FB4C6);box-shadow:inset -7px 0 10px rgba(0,25,70,.3),4px 4px 0 rgba(0,25,70,.6)}
+.bust::before{content:"";position:absolute;top:-17px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:linear-gradient(160deg,#FFF,#C0C8D8)}
+.bust::after{content:"";position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);width:64px;height:10px;border-radius:4px;background:linear-gradient(180deg,#9FE8EF,#1EC8D6)}
+.f-note{margin-top:46px;font-size:12px;letter-spacing:1px;color:#6FA9B8;text-align:center}
+</style>
+<div class="dolphin-loop"><svg viewBox="0 0 20 12" shape-rendering="crispEdges"><g fill="#9FE8EF"><rect x="4" y="3" width="9" height="1"/><rect x="3" y="4" width="11" height="1"/><rect x="3" y="5" width="13" height="2"/><rect x="4" y="7" width="11" height="1"/><rect x="6" y="8" width="7" height="1"/><rect x="2" y="5" width="2" height="3"/><rect x="13" y="1" width="2" height="2"/></g><rect x="14" y="4" width="1" height="1" fill="#001946"/></svg></div>
+<div class="f-cols">
+<div class="fp"><b>环流馆 GYREAQUA</b><br>虚拟水族馆 · 泡沫白环带 88 号<br>全年无真实海水，仅数据环流</div>
+<div class="fp"><b>订阅环流快报</b><br>新生物入库 / 灯光秀排期<br>每月一封，绝不起浪</div>
+<div class="fp"><b>快速链接</b><br>展馆导览 · 生物图鉴 · 门票预约<br>观展须知 · 深夜场 · 共游池企划</div>
+<div class="fp"><b>无障碍服务</b><br>轮椅环流坡道 · 手语导览屏<br>低光敏感时段：每日 14:00 前</div>
+<div class="fp" style="text-align:center"><b>馆藏之魂</b><br><span class="bust" aria-hidden="true"></span></div>
+</div>
+<div class="f-cols" style="margin-top:30px">
+<div class="fp" style="flex:1;min-width:300px"><b>馆长手记</b><br>我们相信水族馆不必复刻海洋，而可以重译海洋。环流馆把潮汐写成循环语句，把鱼群编译成像素精灵，把阳光在水面的碎金渲染成永不重样的焦散光斑。请慢一点走，让扫描线落在肩上——抖动与硬切不是故障，是这座馆的心电图。</div>
+<div class="fp" style="flex:1;min-width:300px"><b>馆内商业街 · 泡沫白巷</b><br>镀铬汽水铺：海盐柠檬味「环流汽水」，瓶身印像素海豚。<br>瓷砖工坊：亲手拼一块 8×8 泳池瓷砖，离馆可带走。<br>图鉴打印站：把今日收录的生物打成铬面卡套贴纸。</div>
+</div>
+<p class="f-note">© 2026 GYREAQUA 环流馆 · 本页为风格演示，所有展项与票价均为虚构 · 图鉴编号 GYR-88-24BIT · 环流不息，气泡不止</p>
+</footer>
+<script>
+(function(){
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm)return;
+var st=document.createElement('style');
+st.textContent='.bub{position:fixed;bottom:-24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF,rgba(217,246,249,.25) 60%,rgba(159,232,239,.15));border:1px solid rgba(217,246,249,.6);pointer-events:none;z-index:8;animation:rise 5s steps(10) forwards}';
+document.head.appendChild(st);
+function bub(x,w,delay){
+var b=document.createElement('span');
+b.className='bub';
+b.style.left=x+'vw';b.style.width=b.style.height=w+'px';
+b.style.animationDelay=delay+'ms';
+document.body.appendChild(b);
+b.addEventListener('animationend',function(){b.remove()});
+}
+setInterval(function(){
+bub(4+Math.random()*92,6+Math.random()*16,0);
+if(Math.random()<.6)bub(4+Math.random()*92,4+Math.random()*10,400);
+},900);
+var ca=document.getElementById('caustics'),cx=0,cy=0;
+setInterval(function(){
+cx=(cx+7)%160;cy=(cy+5)%120;
+ca.style.backgroundPosition=cx+'px '+cy+'px,'+(-cx)+'px '+(cy*2)+'px,'+(cy)+'px '+(-cx)+'px';
+},620);
+var sun=document.querySelector('.sunset-disc'),sx=0;
+setInterval(function(){
+sx=sx===0?4:0;
+sun.style.transform='translateX(calc(-50% + '+sx+'px))';
+},700);
+var waves=document.querySelectorAll('.wave-line');
+setInterval(function(){
+waves.forEach(function(w,i){
+w.style.animationDirection=w.style.animationDirection==='reverse'?'normal':'reverse';
+});
+},2600);
+var fishes=document.querySelectorAll('.pixel-fish');
+function recyc(){
+fishes.forEach(function(f){
+f.style.animationDuration=(8+Math.random()*7).toFixed(1)+'s';
+f.style.animationDelay=(-Math.random()*8).toFixed(1)+'s';
+});
+}
+recyc();setInterval(recyc,9000);
+var btn=document.getElementById('buyBtn');
+btn.addEventListener('click',function(){
+for(var i=0;i<5;i++)bub(80+Math.random()*16,6+Math.random()*14,i*120);
+});
+})();
+</script>
+</div>
+</body>
+</html>
