@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>灵澈 OS LimpidOS · 移动端演示</title>
+<style>
+:root{--b:#3D7FFF;--b2:#5A9BFF;--m:#E8F1FF;--p:#F4F7FB;--k:#1A2430;--k5:rgba(26,36,48,.55);--k2:rgba(26,36,48,.2);--s1:rgba(61,127,255,.16);--s2:rgba(61,127,255,.32)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--k)}
+.os-canvas{position:relative;width:100%;min-height:100vh;overflow-x:hidden;background:linear-gradient(180deg,var(--m),var(--p) 36%,var(--m));padding-bottom:12px}
+.fw3{font-weight:300}.fw5{font-weight:500}.fw7{font-weight:700}.fw9{font-weight:900}
+.muted{color:var(--k5)}.accent{color:var(--b)}
+.sec{padding:20px 14px 0}
+.sec-hd{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.sec-hd i{font-style:normal;font-size:11px;font-weight:900;color:var(--b)}
+.sec-hd h2{font-size:17px}
+.sec-hd em{font-style:normal;font-size:11px;font-weight:300;color:var(--k5);margin-left:auto}
+.stage{position:relative;background:var(--p);border-radius:28px}
+.note{font-size:11px;color:var(--k5);line-height:1.7}
+.chip{display:inline-block;font-size:10px;font-weight:600;color:var(--b);background:var(--m);border-radius:999px;padding:3px 9px}
+.btn{display:inline-flex;align-items:center;background:var(--b);color:#fff;font-size:12px;font-weight:700;padding:9px 16px;border-radius:999px;box-shadow:0 6px 16px var(--s2)}
+.btn.ghost{background:#fff;color:var(--b);box-shadow:inset 0 0 0 1.5px var(--m)}
+.btn,.dock-app,.grid-icon,.edge-tab{transition:transform .15s}
+.press-done{transform:scale(.88)!important}
+.statusbar{position:relative;z-index:6;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:13px;font-weight:700}
+.punch-hole{position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;background:var(--k)}
+.dock{position:relative;z-index:8;margin:16px auto 6px;width:calc(100% - 28px);max-width:362px;background:rgba(255,255,255,.72);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.8);border-radius:34px;padding:12px 12px 10px;display:flex;justify-content:space-around;box-shadow:0 16px 36px var(--s2)}
+.dock-app{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:500;color:var(--k5)}
+.dock-app .ic{width:50px;height:50px;border-radius:17px;background:linear-gradient(155deg,var(--b2),var(--b));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 16px var(--s2)}
+.dock-app .ic svg{width:22px;height:22px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,127,255,.4)}100%{box-shadow:0 0 0 12px transparent}}
+@keyframes caustic{0%{transform:rotate(-16deg)}100%{transform:rotate(-11deg) translateX(20%)}}
+@keyframes cardIn{0%{opacity:0;transform:translateY(14px) scale(.95)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="os-canvas">
+<header class="statusbar"><span>10:21</span><span class="punch-hole" aria-hidden="true"></span><span>5G 87%</span></header>
+<style>
+.capsule{position:absolute;left:50%;top:7px;width:140px;height:32px;transform:translateX(-50%);display:flex;align-items:center;cursor:pointer}
+.cap-lobe{height:32px;background:var(--k);border-radius:16px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;transition:flex-basis .4s cubic-bezier(.34,1.25,.5,1)}
+.cap-lobe.l{flex:0 0 58px;justify-content:flex-end;border-radius:16px 5px 5px 16px}
+.cap-lobe.r{flex:0 0 58px;justify-content:flex-start;border-radius:5px 16px 16px 5px}
+.capsule .gap{flex:0 0 22px}
+.cap-tx{display:flex;align-items:center;gap:5px;max-width:0;opacity:0;font-size:11px;font-weight:600;color:#fff;transition:.3s}
+.capsule.open .cap-lobe.l{flex-basis:78px}
+.capsule.open .cap-lobe.r{flex-basis:46px}
+.capsule.open .cap-tx{max-width:72px;opacity:1;padding:0 9px}
+.rec-ring{position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);border:2.5px solid var(--b);border-radius:50%;opacity:0;transition:opacity .3s;pointer-events:none}
+.capsule.open .rec-ring{opacity:1;animation:pulse 1.5s ease-out infinite}
+</style>
+<section class="sec" id="sec1">
+<div class="sec-hd"><i>SEC 01</i><h2>打孔灵动胶囊</h2><em>录音环绕 · 展开 / 收拢</em></div>
+<div style="display:flex;align-items:baseline;gap:10px;margin:2px 2px 12px">
+<span class="fw9" style="font-size:26px">灵澈 OS</span>
+<span class="fw3 muted" style="font-size:12px">LimpidOS · 轻快蓝调移动端演示</span>
+</div>
+<div class="stage" style="padding-bottom:14px;background:linear-gradient(165deg,var(--m),var(--p))">
+<div class="statusbar" style="height:58px;font-size:12px">
+<span>10:21</span>
+<span class="capsule" id="cap" role="button" tabindex="0" aria-pressed="false" aria-label="录音胶囊，点按在收拢与录音环绕之间切换">
+<span class="cap-lobe l"><span class="cap-tx">00:42</span></span>
+<span class="gap" aria-hidden="true"></span>
+<span class="cap-lobe r"><span class="cap-tx">录音中</span></span>
+<span class="rec-ring" aria-hidden="true"></span>
+</span>
+<span class="punch-hole" aria-hidden="true"></span>
+<span>5G</span>
+</div>
+<p class="note" style="padding:4px 16px 0">胶囊天生围绕打孔而生：收拢时两瓣贴孔静默，内角倒小圆弧沿孔缘环抱；点按后两瓣沿孔弧向外舒张，蓝色脉冲环贴孔呼吸，录音时长顺势滑入左瓣，形成以打孔为轴心的环绕形态。</p>
+<div style="display:flex;gap:6px;padding:10px 16px 0;flex-wrap:wrap"><span class="chip" id="capState">当前：收拢态</span><span class="chip">双瓣环绕 · 非挖孔直译</span><span class="chip">点按或回车切换</span></div>
+</div>
+</section>
+<style>
+.desk{display:flex;flex-direction:column;gap:11px}
+.widget-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.glass-card{position:relative;background:rgba(255,255,255,.62);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.78);border-radius:24px;padding:14px;overflow:hidden;box-shadow:0 10px 26px var(--s1)}
+.glass-card::before{content:"";position:absolute;top:-45%;left:-25%;width:75%;height:130%;background:radial-gradient(60% 70% at 32% 30%,rgba(90,155,255,.35),transparent 62%),linear-gradient(115deg,transparent 42%,rgba(255,255,255,.85) 52%,transparent 62%);animation:caustic 8s ease-in-out infinite alternate;pointer-events:none}
+.glass-card>*{position:relative}
+.desk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px}
+.grid-icon{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.grid-icon .ic{width:54px;height:54px;border-radius:17px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--b);box-shadow:0 5px 14px var(--s1)}
+.grid-icon .ic svg{width:22px;height:22px}
+.grid-icon span{font-size:11px;color:var(--k5)}
+.grid-icon.sel .ic{background:var(--b);color:#fff;box-shadow:0 9px 22px var(--s2)}
+.grid-icon.sel span{font-weight:700;color:var(--b)}
+</style>
+<section class="sec" id="sec2">
+<div class="sec-hd"><i>SEC 02</i><h2>桌面网格 · 玻璃卡</h2><em>字重分级 · 蓝强调选中态</em></div>
+<div class="desk">
+<div class="glass-card" style="padding:16px">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<h3 class="fw9" style="font-size:21px">11月6日 周五</h3>
+<span class="chip">玻璃卡</span>
+</div>
+<p class="fw3 muted" style="font-size:12px;margin-top:5px">晴 18°C / 9°C · 空气优 · 湿度 42% · 紫外线弱</p>
+<div style="display:flex;gap:6px;margin-top:11px;flex-wrap:wrap">
+<span class="chip">09:30 周会</span><span class="chip">14:00 设计评审</span><span class="chip">18:00 健身</span>
+</div>
+</div>
+<div class="widget-row">
+<div class="glass-card">
+<h4 class="fw7" style="font-size:13px">相册回忆</h4>
+<p class="fw3 muted" style="font-size:11px;line-height:1.6;margin-top:4px">「秋日湖畔」已精选 12 张照片，轻点即可回顾。</p>
+</div>
+<div class="glass-card">
+<h4 class="fw7" style="font-size:13px">正在播放</h4>
+<p class="fw3 muted" style="font-size:11px;line-height:1.6;margin-top:4px">Blue Breeze · 轻快蓝调歌单，第 3 首。</p>
+</div>
+</div>
+<div class="desk-grid">
+<div class="grid-icon"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5 12 13l8.5-5.5"/></svg></span><span>邮件</span></div>
+<div class="grid-icon sel"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span><span>日历</span></div>
+<div class="grid-icon"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l5-5 4 4 2.5-2.5 3.5 3.5"/></svg></span><span>相册</span></div>
+<div class="grid-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18.5V6l10-2v12.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span><span>音乐</span></div>
+<div class="grid-icon"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg></span><span>天气</span></div>
+<div class="grid-icon"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2 2M16.5 16.5l2 2M18.5 5.5l-2 2M7.5 16.5l-2 2"/></svg></span><span>设置</span></div>
+<div class="grid-icon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4.5 19.5 15 9l3 3-10.5 10.5H4.5zM13.5 6.5l3 3 2.5-2.5a2 2 0 0 0-3-3z"/></svg></span><span>笔记</span></div>
+<div class="grid-icon"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span>时钟</span></div>
+</div>
+<p class="note">层级靠字重与蓝强调表达：日期 900、卡片标题 700、说明文字 300；选中应用整格填充主蓝并加深投影，其余保持白卡轻浮起。玻璃卡以轻模糊叠焦散光斑，微光缓慢游移，不使用重拟物高光。</p>
+</div>
+</section>
+<style>
+.edge-tab{position:absolute;top:30%;width:26px;height:66px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:24;box-shadow:0 6px 18px var(--s1)}
+.edge-tab.l{left:0;border-radius:0 16px 16px 0}
+.edge-tab.r{right:0;border-radius:16px 0 0 16px}
+.edge-tab i{width:4px;height:26px;border-radius:2px;background:var(--b)}
+.knuckle-ring{position:absolute;width:78px;height:78px;border:2.5px dashed var(--b2);border-radius:50%;opacity:0;transform:scale(.4);pointer-events:none;z-index:27;transition:opacity .3s,transform .5s cubic-bezier(.3,1.2,.4,1)}
+.knuckle-ring.draw{opacity:1;transform:scale(1)}
+.intent-panel{position:absolute;top:8px;right:8px;bottom:8px;left:8px;background:rgba(255,255,255,.93);backdrop-filter:blur(20px);border-radius:24px;box-shadow:0 18px 44px var(--s2);z-index:26;padding:14px;overflow:hidden;transform:translateX(112%);transition:transform .45s cubic-bezier(.32,.72,.25,1)}
+.intent-panel.fromL{transform:translateX(-112%)}
+.intent-panel.show{transform:translateX(0)}
+.intent-card{background:#fff;border:1px solid var(--m);border-radius:20px;padding:12px 13px;box-shadow:0 4px 14px var(--k2)}
+.intent-card h5{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.intent-card p{font-size:11px;color:var(--k5);line-height:1.65;margin-top:5px}
+.intent-card .ic{flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:var(--m);color:var(--b);display:flex;align-items:center;justify-content:center}
+.intent-card .ic svg{width:16px;height:16px;stroke-width:2}
+.intent-card.gen{animation:cardIn .5s cubic-bezier(.3,1.2,.4,1) both}
+</style>
+<section class="sec" id="sec3">
+<div class="sec-hd"><i>SEC 03</i><h2>屏缘任意门</h2><em>指关节画圈 · 识图生成服务卡</em></div>
+<div class="stage" style="height:326px;padding:0;overflow:hidden">
+<div class="edge-tab l" id="tabL" role="button" tabindex="0" aria-label="从左侧滑出意图面板"><i></i></div>
+<div class="edge-tab r" id="tabR" role="button" tabindex="0" aria-label="从右侧滑出意图面板"><i></i></div>
+<div style="padding:16px 16px 0">
+<div class="glass-card" style="border-radius:20px;padding:14px">
+<p class="fw5" style="font-size:11px;color:var(--k5)">会议纪要 · 屏幕截图</p>
+<p class="fw5" style="font-size:13px;line-height:1.75;margin-top:6px">Team sync at 3:00 pm, Room B — bring the Q3 report.</p>
+</div>
+<button class="btn" id="kbtn" style="margin-top:12px">模拟指关节画圈</button>
+<p class="note" style="margin-top:9px">指关节沿屏缘画一圈即可唤起任意门：系统识图理解圈选内容，再按当下语境动态生成服务卡，而非预置图标快捷栏。左右屏缘均可唤出，面板沿触发侧滑入。</p>
+<div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap"><span class="chip">① 画圈</span><span class="chip">② 识图</span><span class="chip">③ 生成服务卡</span></div>
+</div>
+<span class="knuckle-ring" id="kring" style="left:92px;top:60px" aria-hidden="true"></span>
+<div class="intent-panel" id="ipanel" aria-hidden="true">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h3 class="fw9" style="font-size:15px">识图结果</h3>
+<button class="btn ghost" id="iclose" style="padding:6px 13px;font-size:11px">收起</button>
+</div>
+<p class="note" style="margin-top:7px">已识别 1 条英文日程线索，动态生成以下服务：</p>
+<div style="display:grid;gap:9px;margin-top:10px">
+<div class="intent-card" hidden data-gen>
+<h5><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5h9M8.5 3.5v2c0 4.5-2 8-5.5 10M6 9c1.5 3.5 4.5 6 8 7"/><path d="M13 20l4.5-11L22 20M14.5 16.5h6"/></svg></span>翻译这段内容</h5>
+<p>「团队同步会：今天下午 3:00，B 会议室——请携带 Q3 报告。」</p>
+</div>
+<div class="intent-card" hidden data-gen>
+<h5><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg></span>建日程</h5>
+<p>今天 15:00 · B 会议室 · 提醒携带 Q3 报告，可一键添加。</p>
+</div>
+</div>
+<p class="note" style="margin-top:10px">服务卡随识别内容实时变化：圈选文字出翻译，圈选时间出日程，没有一成不变的固定快捷栏。</p>
+</div>
+</div>
+</section>
+<style>
+.control-center{background:var(--p);border-radius:30px;padding:16px;box-shadow:0 14px 34px var(--s1);transition:border-radius .5s cubic-bezier(.3,1,.4,1)}
+.control-center.morph{border-radius:12px}
+.cc-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:11px}
+.cc-card{background:#fff;border-radius:22px;padding:13px}
+.cc-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:7px 0}
+.cc-switch{position:relative;flex:0 0 auto;width:50px;height:30px;border-radius:16px;background:var(--m);cursor:pointer;transition:background .3s}
+.cc-switch::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px var(--k2);transition:transform .3s cubic-bezier(.34,1.35,.5,1)}
+.cc-switch.on{background:var(--b)}
+.cc-switch.on::after{transform:translateX(20px)}
+.cc-switch.eye.on{background:#34C77B}
+.cc-switch.torch.on{background:#FFC53D}
+.cc-slider{position:relative;height:6px;border-radius:4px;background:var(--m);margin-top:12px}
+.cc-slider i{position:absolute;left:0;top:0;bottom:0;width:64%;border-radius:4px;background:var(--b)}
+.cc-slider b{position:absolute;top:-5px;left:64%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 2px 8px var(--k2)}
+.trust-ring{position:relative;height:140px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);border-radius:26px;overflow:hidden;box-shadow:0 10px 28px var(--s1)}
+.ring-path{position:absolute;left:50%;top:50%;width:190px;height:88px;transform:translate(-50%,-50%);border:2px dashed rgba(61,127,255,.45);border-radius:50%;opacity:0}
+.trust-ring.linked .ring-path{opacity:1}
+.device-orb{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--b);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px var(--s2);transition:all .55s cubic-bezier(.3,1,.4,1)}
+.orb-a{left:24px;top:47px}
+.orb-b{right:26px;top:26px}
+.orb-c{right:96px;bottom:14px}
+.trust-ring.linked .device-orb{width:30px;height:30px;font-size:9px}
+.trust-ring.linked .orb-a{left:calc(50% - 95px);top:calc(50% - 15px)}
+.trust-ring.linked .orb-b{left:calc(50% + 65px);top:calc(50% - 15px)}
+.trust-ring.linked .orb-c{left:calc(50% - 15px);top:calc(50% - 59px)}
+.ring-note{position:absolute;left:14px;bottom:12px;display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;color:var(--b)}
+.arrow{position:relative;width:26px;height:2px;background:var(--b)}
+.arrow::after{content:"";position:absolute;right:-1px;top:-3px;border-left:6px solid var(--b);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.neg-card{background:#fff;border-radius:20px;padding:13px 15px;box-shadow:0 5px 16px var(--k2)}
+.neg-card h4{font-size:13px;font-weight:700}
+.neg-card p{font-size:11px;font-weight:300;color:var(--k5);line-height:1.7;margin-top:3px}
+.neg-flow{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+</style>
+<section class="sec" id="sec4">
+<div class="sec-hd"><i>SEC 04</i><h2>控制中心</h2><em>左通知 · 右开关 · 圆角 morph</em></div>
+<div class="control-center" id="cc">
+<div class="cc-cols">
+<div class="cc-card">
+<h4 class="fw7" style="font-size:12px">通知</h4>
+<div class="cc-row" style="align-items:flex-start;justify-content:flex-start"><div><p class="fw7" style="font-size:12px">邮件 · 王珂</p><p class="fw3 muted" style="font-size:11px;line-height:1.6;margin-top:2px">Q3 报告初稿已发送，请查收。</p></div></div>
+<div class="cc-row" style="align-items:flex-start;justify-content:flex-start"><div><p class="fw7" style="font-size:12px">日历</p><p class="fw3 muted" style="font-size:11px;line-height:1.6;margin-top:2px">15:00 团队同步 · B 会议室</p></div></div>
+<div class="cc-slider" role="slider" aria-label="亮度"><i></i><b></b></div>
+<p class="note" style="margin-top:8px">亮度 64%</p>
+</div>
+<div class="cc-card">
+<div class="cc-row"><span class="fw5" style="font-size:12px">手电</span><span class="cc-switch torch on" role="switch" aria-checked="true" tabindex="0"></span></div>
+<div class="cc-row"><span class="fw5" style="font-size:12px">护眼</span><span class="cc-switch eye on" role="switch" aria-checked="true" tabindex="0"></span></div>
+<div class="cc-row"><span class="fw5" style="font-size:12px">蓝牙</span><span class="cc-switch on" role="switch" aria-checked="true" tabindex="0"></span></div>
+<div class="cc-row"><span class="fw5" style="font-size:12px">勿扰</span><span class="cc-switch" role="switch" aria-checked="false" tabindex="0"></span></div>
+<p class="note" style="margin-top:6px">多彩仅作开关认知色：护眼绿 / 手电黄。</p>
+</div>
+</div>
+<button class="btn ghost" id="mbtn" style="margin-top:12px;width:100%;justify-content:center">圆角 morph</button>
+</div>
+<p class="note" style="margin-top:9px">灰白轻底板承载双分区：通知靠左、开关靠右，滑块保持主蓝；面板圆角可在 30 与 12 之间 morph 过渡。</p>
+</section>
+<section class="sec" id="sec5">
+<div class="sec-hd"><i>SEC 05</i><h2>信任环 · 负一屏</h2><em>设备成环 · 鼠标穿越方向</em></div>
+<div class="trust-ring linked" id="tring">
+<span class="ring-path" aria-hidden="true"></span>
+<span class="device-orb orb-a">手机</span>
+<span class="device-orb orb-b">平板</span>
+<span class="device-orb orb-c">PC</span>
+<span class="ring-note"><span class="arrow" aria-hidden="true"></span>鼠标穿越方向</span>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+<button class="btn" id="rbtn">展开设备</button>
+<span class="chip">跨设备信任连接</span>
+</div>
+<p class="note" style="margin-top:8px">设备球微缩上环即为信任态，箭头标注鼠标穿越方向；无拖拽合拢、无万能卡片、无语音助手入口。</p>
+<div class="neg-flow">
+<div class="neg-card"><h4>今日简报</h4><p>3 场会议 · 2 项待办 · 16:00 前提交周报，通勤约 24 分钟。</p></div>
+<div class="neg-card"><h4>天气</h4><p>傍晚多云 18°C，适宜开窗通风；夜间转凉，记得添衣。</p></div>
+<div class="neg-card"><h4>待办</h4><p>回复王珂的邮件 · 预订下周会议室 · 归档上周周报。</p></div>
+<div class="neg-card"><h4>跨屏续看</h4><p>「秋日湖畔」相册已同步至平板，在大屏可继续浏览。</p></div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="chip">单文件 · 无外部资源</span><span class="chip">inline SVG ×14</span><span class="chip">reduced-motion 降级</span></div>
+<p class="note" style="margin-top:8px">灵澈 OS LimpidOS · 本页为虚构系统演示，全部数据均为示例。</p>
+</section>
+<nav class="dock" id="dock" aria-label="底部 DOCK"></nav>
+<script>(function(){
+"use strict";
+var d=document,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function ic(p){return '<svg viewBox="0 0 24 24">'+p+'</svg>';}
+var apps=[
+["电话",'<path d="M6.6 3.5h3l1.5 3.9-2 1.5a11.5 11.5 0 0 0 5.9 5.9l1.5-2 3.9 1.5v3a1.7 1.7 0 0 1-1.9 1.7A15.3 15.3 0 0 1 4.9 5.4a1.7 1.7 0 0 1 1.7-1.9z"/>'],
+["信息",'<path d="M4.5 5h15v9.5H9.8L6 17.8v-3.3H4.5z"/><path d="M8.2 8.6h7.6M8.2 11.4h5"/>'],
+["浏览器",'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.2 3.6 5 3.6 8.5s-1.2 6.3-3.6 8.5C9.6 18.3 8.4 15.5 8.4 12s1.2-6.3 3.6-8.5z"/>'],
+["相机",'<rect x="3.5" y="7" width="17" height="12" rx="3"/><path d="M8.8 7l1.3-2.3h3.8L15.2 7"/><circle cx="12" cy="13" r="3.1"/>']
+];
+d.getElementById("dock").innerHTML=apps.map(function(a){return '<button class="dock-app" type="button"><span class="ic">'+ic(a[1])+'</span><span>'+a[0]+'</span></button>';}).join('');
+function press(e){var t=e.target.closest('.dock-app,.grid-icon,.cc-switch,.btn,.edge-tab');if(t)t.classList.add('press-done');}
+function release(){Array.prototype.forEach.call(d.querySelectorAll('.press-done'),function(x){x.classList.remove('press-done');});}
+d.addEventListener('pointerdown',press);
+d.addEventListener('pointerup',release);
+d.addEventListener('pointercancel',release);
+d.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[role="button"],[role="switch"]')){e.preventDefault();e.target.click();}});
+var cap=d.getElementById('cap'),cs=d.getElementById('capState');
+cap.addEventListener('click',function(){var o=cap.classList.toggle('open');cap.setAttribute('aria-pressed',o);if(cs)cs.textContent='当前：'+(o?'录音环绕态':'收拢态');});
+var ip=d.getElementById('ipanel'),kr=d.getElementById('kring');
+function genCards(){Array.prototype.forEach.call(d.querySelectorAll('[data-gen]'),function(c,i){setTimeout(function(){c.hidden=false;c.classList.add('gen');},rm?0:300+i*170);});}
+function openIP(left){if(ip.classList.contains('show'))return;ip.classList.remove('fromL');if(left){ip.classList.add('fromL');void ip.offsetWidth;}ip.setAttribute('aria-hidden','false');if(rm){ip.classList.add('show');genCards();return;}kr.classList.add('draw');setTimeout(function(){kr.classList.remove('draw');ip.classList.add('show');genCards();},620);}
+function closeIP(){ip.classList.remove('show');ip.setAttribute('aria-hidden','true');}
+d.getElementById('kbtn').addEventListener('click',function(){openIP(false);});
+d.getElementById('tabR').addEventListener('click',function(){openIP(false);});
+d.getElementById('tabL').addEventListener('click',function(){openIP(true);});
+d.getElementById('iclose').addEventListener('click',closeIP);
+var cc=d.getElementById('cc'),mb=d.getElementById('mbtn');
+mb.addEventListener('click',function(){var m=cc.classList.toggle('morph');mb.textContent=m?'恢复大圆角':'圆角 morph';});
+var tr=d.getElementById('tring'),rb=d.getElementById('rbtn');
+rb.addEventListener('click',function(){var k=tr.classList.toggle('linked');rb.textContent=k?'展开设备':'收拢成环';});
+Array.prototype.forEach.call(d.querySelectorAll('.cc-switch'),function(s){s.addEventListener('click',function(){var o=s.classList.toggle('on');s.setAttribute('aria-checked',o);});});
+})();</script>
+</body>
+</html>
