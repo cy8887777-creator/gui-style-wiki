@@ -74,9 +74,29 @@
     position:fixed; inset:0;
     background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.15) 2px 4px);
   }
+  /* 界面控件层：fastext 快捷键 hover/press（项目级动效约定） */
+  .fastext button {
+    transition:filter 80ms cubic-bezier(.4,0,.2,1);
+  }
+  .fastext button:hover { filter:brightness(1.12); }
+  .fastext button:active {
+    transition:filter 150ms cubic-bezier(.4,0,.2,1);
+    filter:brightness(0.72);
+  }
+  /* 首屏进场：一次淡入上移（仅行层；fastext 依赖 transform 定位不参与） */
+  .page.active > .row {
+    animation:tt-in 220ms cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes tt-in {
+    from { opacity:0; transform:translateY(6px); }
+    to { opacity:1; transform:translateY(0); }
+  }
   .rot .menu-line.on { background:#FFFFFF; color:#000000; }
   @media (prefers-reduced-motion: reduce) {
     .rot .menu-line.on { background:transparent; color:inherit; }
+    .page.active > .row { animation:none; }
+    .fastext button { transition:none; }
+    .fastext button:hover, .fastext button:active { filter:none; }
   }
   @media (min-width:391px) {
     body { max-width:390px; margin:0 auto; }
@@ -286,6 +306,14 @@
       lines[i].classList.add('on');
       i = (i + 1) % lines.length;
     }, 1200);
+  }
+  // 首屏进场 stagger（一次，仅首屏行层，总预算<400ms）
+  var first = document.querySelector('.page[data-page="100"]');
+  if(first && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var seq = first.querySelectorAll(':scope > .row');
+    seq.forEach(function(el, idx){
+      el.style.animationDelay = Math.min(idx * 15, 360) + 'ms';
+    });
   }
 })();
 </script>

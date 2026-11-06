@@ -32,7 +32,7 @@
   .top::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:rgba(201,162,39,.35);}
   .brand-gear{width:38px;height:38px;flex:none;animation:spinSlow 26s linear infinite;}
   .brand-name{font-size:15px;letter-spacing:.24em;color:var(--brass-hi);text-transform:uppercase;font-weight:700;
-    text-shadow:0 1px 0 #20160c, 0 0 6px rgba(227,194,90,.25);}
+    text-shadow:0 1px 0 #20160c;}
   .brand-sub{font-size:10.5px;color:var(--steam-dim);letter-spacing:.14em;margin-top:2px;}
   .clock{
     margin-left:auto;border:1px solid var(--brass);border-radius:18px;padding:5px 11px;font-size:11px;letter-spacing:.12em;color:var(--brass-hi);
@@ -92,7 +92,7 @@
   }
   .tube::before{content:"";position:absolute;top:4px;bottom:4px;left:9%;width:8%;border-radius:5px;
     background:linear-gradient(180deg, rgba(255,248,230,.28), rgba(255,248,230,.05));}
-  .mercury{position:absolute;left:0;right:0;bottom:0;transition:height 1.2s ease;
+  .mercury{position:absolute;left:0;right:0;bottom:0;transition:height 1.2s cubic-bezier(.4,0,.2,1);
     background:linear-gradient(180deg, var(--brass-hi), var(--copper) 40%, #7A4413);
     box-shadow:0 -2px 7px rgba(227,194,90,.35);}
   .mercury::after{content:"";position:absolute;top:-3px;left:0;right:0;height:5px;border-radius:50%;
@@ -107,11 +107,11 @@
     width:46px;height:46px;border-radius:50%;flex:none;cursor:pointer;border:1px solid var(--brass);
     background:radial-gradient(circle at 34% 28%, #5C4830, #3A291B 72%);
     box-shadow:inset 0 2px 4px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.4);
-    position:relative;transition:transform .5s cubic-bezier(.3,1,.4,1), box-shadow .5s;
+    position:relative;transition:transform .5s cubic-bezier(.4,0,.2,1), box-shadow .5s;
   }
   .valve::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed rgba(201,162,39,.6);}
   .valve::after{content:"";position:absolute;top:4px;left:50%;width:3px;height:12px;margin-left:-1.5px;border-radius:2px;
-    background:linear-gradient(180deg,var(--brass-hi),var(--brass-dim));transform-origin:1.5px 18.5px;transition:transform .6s cubic-bezier(.3,1,.4,1);}
+    background:linear-gradient(180deg,var(--brass-hi),var(--brass-dim));transform-origin:1.5px 18.5px;transition:transform .6s cubic-bezier(.4,0,.2,1);}
   .valve.open{transform:rotate(120deg);box-shadow:inset 0 2px 4px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.4), 0 0 10px rgba(227,194,90,.3);}
   .valve.open::after{transform:rotate(150deg);}
   .valve-meta b{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--brass-hi);text-transform:uppercase;}
@@ -160,9 +160,10 @@
     color:#2B1D0E;border:1px solid var(--brass-hi);
     background:linear-gradient(180deg,var(--brass-hi) 0%, var(--brass) 55%, #A1871F 100%);
     box-shadow:inset 0 1px 0 rgba(255,240,200,.6), 0 3px 9px rgba(0,0,0,.45), 0 0 12px rgba(201,162,39,.22);
-    transition:filter .3s;
+    transition:filter .08s cubic-bezier(.4,0,.2,1), transform .15s cubic-bezier(.4,0,.2,1);
   }
   .fab:hover{filter:brightness(1.08);}
+  .fab:active{transform:translateY(1px);}
   /* ============ 底部黄铜 Tab 栏 ============ */
   .tabbar{
     position:fixed;left:0;right:0;bottom:0;z-index:10;
@@ -171,17 +172,23 @@
     box-shadow:0 -4px 14px rgba(0,0,0,.45);
     display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));
   }
-  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;letter-spacing:.1em;color:var(--steam-dim);padding:2px 8px;transition:color .25s;}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;letter-spacing:.1em;color:var(--steam-dim);padding:2px 8px;transition:color .08s cubic-bezier(.4,0,.2,1);}
   .tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;}
   .tab.on{color:var(--brass-hi);}
-  .tab.on svg{filter:drop-shadow(0 0 4px rgba(227,194,90,.4));}
+  /* 首屏进场：一次淡入上移，同向小 stagger（总 delay<400ms） */
+  @keyframes riseIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .top{animation:riseIn .45s cubic-bezier(.4,0,.2,1) both;}
+  .duty{animation:riseIn .45s cubic-bezier(.4,0,.2,1) .12s both;}
+  section.panel:nth-of-type(1){animation:riseIn .45s cubic-bezier(.4,0,.2,1) .24s both;}
+  section.panel:nth-of-type(2){animation:riseIn .45s cubic-bezier(.4,0,.2,1) .36s both;}
   /* ============ 动效（机械逻辑：慢转/摆针/蒸汽，无弹跳） ============ */
   @keyframes spinSlow{to{transform:rotate(360deg);}}
   @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
   @keyframes puff{0%{opacity:.9;transform:translate(0,0) scale(.5);}100%{opacity:0;transform:translate(6px,-26px) scale(2.4);}}
   @media (prefers-reduced-motion: reduce){
     .brand-gear,.st.cruise i{animation:none !important;}
-    .needle,.mercury,.valve{transition:none !important;}
+    .top,.duty,section.panel{animation:none !important;opacity:1 !important;transform:none !important;}
+    .needle,.mercury,.valve,.fab,.tab{transition:none !important;}
   }
 </style>
 </head>

@@ -75,11 +75,31 @@
     position:fixed; inset:0;
     background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.18) 2px 4px);
   }
+  /* 界面控件层：fastext 快捷键 hover/press（项目级动效约定） */
+  .fastext button {
+    transition:filter 80ms cubic-bezier(.4,0,.2,1);
+  }
+  .fastext button:hover { filter:brightness(1.12); }
+  .fastext button:active {
+    transition:filter 150ms cubic-bezier(.4,0,.2,1);
+    filter:brightness(0.72);
+  }
+  /* 首屏进场：一次淡入上移 + 同向小 stagger（总 stagger<400ms，仅首屏一次） */
+  .page.active > .row, .page.active > .fastext {
+    animation:tt-in 220ms cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes tt-in {
+    from { opacity:0; transform:translateY(6px); }
+    to { opacity:1; transform:translateY(0); }
+  }
   /* 轮显高亮（克制：字符块级瞬时切换） */
   .rot .menu-line { transition:none; }
   .rot .menu-line.on { background:#FFFFFF; color:#000000; }
   @media (prefers-reduced-motion: reduce) {
     .rot .menu-line.on { background:transparent; color:inherit; }
+    .page.active > .row, .page.active > .fastext { animation:none; }
+    .fastext button { transition:none; }
+    .fastext button:hover, .fastext button:active { filter:none; }
   }
   @media (max-width:900px) {
     .row { font-size:16px; }
@@ -173,8 +193,8 @@
     <div class="row"><span class="c-y"> 出行指数</span><span class="c-w">  洗车：适宜   晨练：较适宜   紫外线：中等</span></div>
     <div class="row"><span class="c-y"> 穿衣指数</span><span class="c-w">  建议风衣或薄毛衣，早晚加外套</span></div>
     <div class="row"><span class="blocks">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span></div>
-    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 海区浪高转</span></div>
-    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> P111 副页</span></div>
+    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 海区浪高预报</span></div>
+    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 详见 P111 副页</span></div>
     <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span></div>
     <div class="fastext">
       <button class="bg-r" data-go="100">红色 目录</button>
@@ -231,9 +251,9 @@
     <div class="row"><span class="c-w"> · 星城港前三季度集装箱吞吐量 3,140 万标箱，创同期新高</span><span class="gap"></span><span class="ph">%</span></div>
     <div class="row"><span class="c-w"> · 两只新股下周二申购，发行价 12.80 元 / 9.65 元</span><span class="gap"></span><span class="ph">%%</span></div>
     <div class="row"><span class="blocks">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span></div>
-    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 个股行</span></div>
-    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 情转 P</span></div>
-    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 131 副页</span></div>
+    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 个股行情</span></div>
+    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 转 P131 副页</span></div>
+    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 132 副页</span></div>
     <div class="fastext">
       <button class="bg-r" data-go="100">红色 目录</button>
       <button class="bg-g" data-go="101">绿色 新闻</button>
@@ -261,9 +281,9 @@
     <div class="row"><span class="c-w"> 07:00  晨光新闻    12:00  午间快报</span><span class="gap"></span><span class="ph">%%%%%%</span></div>
     <div class="row"><span class="c-w"> 19:35  黄金剧场：长风渡海 第 23 集（周末连播三集）</span><span class="gap"></span><span class="ph">%%</span></div>
     <div class="row"><span class="blocks">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span></div>
-    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 其他频</span></div>
-    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 道转 P</span></div>
-    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 141 副页</span></div>
+    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 其他频道</span></div>
+    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 转 P141 副页</span></div>
+    <div class="row"><span class="ph">%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%</span><span class="c-w"> 142 副页</span></div>
     <div class="fastext">
       <button class="bg-r" data-go="100">红色 目录</button>
       <button class="bg-g" data-go="101">绿色 新闻</button>
@@ -343,6 +363,14 @@
       lines[i].classList.add('on');
       i = (i + 1) % lines.length;
     }, 1200);
+  }
+  // 首屏进场 stagger（一次，仅首屏，总预算<400ms）
+  var first = document.querySelector('.page[data-page="100"]');
+  if(first && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var seq = first.querySelectorAll(':scope > .row, :scope > .fastext');
+    seq.forEach(function(el, idx){
+      el.style.animationDelay = Math.min(idx * 15, 360) + 'ms';
+    });
   }
 })();
 </script>

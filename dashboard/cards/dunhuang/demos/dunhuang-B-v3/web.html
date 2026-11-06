@@ -48,14 +48,14 @@
   .brand small{display:block;font-size:11px;letter-spacing:3px;color:var(--zhe);}
   nav{display:flex;align-items:center;gap:36px;font-size:15px;}
   nav a{color:var(--ink);text-decoration:none;position:relative;padding-bottom:4px;}
-  nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--qing);border-radius:2px;transition:width .3s ease;}
+  nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--qing);border-radius:2px;transition:width 90ms cubic-bezier(.4,0,.2,1);}
   nav a:hover::after{width:100%;}
   .btn-primary{
     background:var(--qing);color:#F5EFE0;border:none;cursor:pointer;
     font-family:inherit;font-size:15px;letter-spacing:2px;
     padding:10px 26px;border-radius:22px 22px 22px 4px;
     box-shadow:0 4px 10px rgba(122,92,58,.35);
-    transition:background .3s ease,box-shadow .3s ease;
+    transition:background 90ms cubic-bezier(.4,0,.2,1),box-shadow 90ms cubic-bezier(.4,0,.2,1);
   }
   .btn-primary:hover{background:#276a76;box-shadow:0 6px 14px rgba(122,92,58,.4);}
 
@@ -91,7 +91,7 @@
   .btn-ghost{
     background:none;border:1px solid var(--zhe);color:var(--zhe-deep);cursor:pointer;
     font-family:inherit;font-size:15px;letter-spacing:2px;padding:10px 26px;
-    border-radius:22px 4px 22px 22px;transition:background .3s ease;
+    border-radius:22px 4px 22px 22px;transition:background 90ms cubic-bezier(.4,0,.2,1);
   }
   .btn-ghost:hover{background:rgba(122,92,58,.12);}
   /* 飘带：从一角扫向对角，三色错落 */
@@ -116,7 +116,7 @@
     background:var(--paper);border:1px solid rgba(122,92,58,.4);
     border-radius:18px 18px 18px 6px;overflow:hidden;
     box-shadow:0 8px 20px rgba(122,92,58,.22);
-    transition:transform .3s ease,box-shadow .3s ease;
+    transition:transform 90ms cubic-bezier(.4,0,.2,1),box-shadow 90ms cubic-bezier(.4,0,.2,1);
   }
   .mural-card:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(122,92,58,.3);}
   .mural-card figure{position:relative;height:210px;overflow:hidden;margin:0;}
@@ -188,7 +188,7 @@
   .field input,.field select{
     background:rgba(232,213,176,.4);border:1px solid rgba(122,92,58,.45);
     border-radius:14px 14px 14px 4px;padding:10px 14px;font-family:inherit;
-    font-size:14px;color:var(--ink);outline:none;transition:border-color .3s ease,box-shadow .3s ease;
+    font-size:14px;color:var(--ink);outline:none;transition:border-color .25s cubic-bezier(.4,0,.2,1),box-shadow .25s cubic-bezier(.4,0,.2,1);
   }
   .field input:focus,.field select:focus{border-color:var(--qing);box-shadow:0 0 0 3px rgba(46,125,138,.15);}
   .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
@@ -202,6 +202,20 @@
   .foot-links{display:flex;gap:70px;}
   .sand-strip{height:14px;background:repeating-linear-gradient(90deg,var(--zhe) 0 34px,var(--hong) 34px 68px,var(--qing) 68px 102px,var(--sand-deep) 102px 136px);opacity:.75;}
   .fading{background:linear-gradient(90deg,rgba(200,85,61,.55),rgba(46,125,138,.5),rgba(122,92,58,.55));height:3px;border-radius:3px;}
+
+  /* ===== 首屏进场：一次淡入上移，同向小 stagger（总 240ms < 400ms） ===== */
+  @keyframes dh-rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .tag-board{animation:dh-rise .55s cubic-bezier(.4,0,.2,1) 0s backwards;}
+  h1{animation:dh-rise .55s cubic-bezier(.4,0,.2,1) .08s backwards;}
+  .hero-sub{animation:dh-rise .55s cubic-bezier(.4,0,.2,1) .16s backwards;}
+  .hero-actions{animation:dh-rise .55s cubic-bezier(.4,0,.2,1) .24s backwards;}
+
+  /* ===== reduced-motion：覆盖全部新增动画与控件过渡 ===== */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .tag-board,h1,.hero-sub,.hero-actions{animation:none !important;}
+    nav a::after,.btn-primary,.btn-ghost,.mural-card,.mural-card img,.field input,.field select{transition:none !important;}
+  }
 </style>
 </head>
 <body>
@@ -495,16 +509,20 @@
 
 <script>
   // 反馈用色彩晕染：按钮按下时矿彩晕开，无闪烁无弹跳
+  var rmq=window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.btn-primary,.btn-ghost').forEach(function(b){
-    b.addEventListener('mousedown',function(){ b.style.transition='filter .3s ease'; b.style.filter='brightness(.92)'; });
+    b.addEventListener('mousedown',function(){ if(rmq.matches)return; b.style.transition='filter 150ms cubic-bezier(.4,0,.2,1)'; b.style.filter='brightness(.92)'; });
     b.addEventListener('mouseup',function(){ b.style.filter=''; });
     b.addEventListener('mouseleave',function(){ b.style.filter=''; });
   });
-  // 飘带缓动：头图飘带随滚动极缓平移
+  // 飘带缓动：头图飘带随滚动极缓平移（reduced-motion 下直接给终值）
   var rh=document.querySelector('.ribbon-hero');
-  window.addEventListener('scroll',function(){
-    rh.style.transform='translateX('+Math.min(window.scrollY*0.03,60)+'px)';
-  },{passive:true});
+  if(rmq.matches){ rh.style.transform='translateX(60px)'; }
+  else{
+    window.addEventListener('scroll',function(){
+      rh.style.transform='translateX('+Math.min(window.scrollY*0.03,60)+'px)';
+    },{passive:true});
+  }
 </script>
 </body>
 </html>

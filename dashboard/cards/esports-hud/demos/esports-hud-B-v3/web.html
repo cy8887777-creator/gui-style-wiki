@@ -123,6 +123,21 @@ html,body{background:var(--bg);color:#C8CEDD;font-family:"Arial Black","Arial",s
 #stage.shake{animation:shake 0.24s steps(3,end)}
 @keyframes shake{0%{transform:translate(0,0)}33%{transform:translate(3px,-3px)}66%{transform:translate(-3px,2px)}100%{transform:translate(0,0)}}
 svg text{font-family:"Arial Black",Arial,sans-serif}
+/* 首屏进场：一次淡入上移，同向小 stagger（translate 属性不与 skew transform 冲突） */
+#topbar,#obj,#tl,#tr,#midright,#feed{animation:enter .32s cubic-bezier(.4,0,.2,1) both}
+#obj{animation-delay:60ms}
+#tl{animation-delay:120ms}
+#tr{animation-delay:180ms}
+#midright{animation-delay:240ms}
+#feed{animation-delay:300ms}
+@keyframes enter{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+/* 击杀信息流新条目：一次性淡入上移（事件触发，非循环） */
+.feeditem{animation:feedin .18s cubic-bezier(.4,0,.2,1) both}
+@keyframes feedin{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion: reduce){
+  #topbar,#obj,#tl,#tr,#midright,#feed,.feeditem,#flash,#stage.shake{animation:none}
+  #burst.on{animation:none;opacity:1}
+}
 </style>
 </head>
 <body>
@@ -310,6 +325,7 @@ svg text{font-family:"Arial Black",Arial,sans-serif}
     {side:'r',who:'VOLT·断霜',v:'KRON·驿火',word:'击杀！',combo:'',t:'24:15'}
   ];
   var feedEl=document.getElementById('feed');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var i=kills.length-1;
   function feedItem(k){
     var d=document.createElement('div');
@@ -331,8 +347,8 @@ svg text{font-family:"Arial Black",Arial,sans-serif}
     var c=document.getElementById('bCombo');
     c.textContent=k.combo;c.className='combo '+(k.side==='g'?'tK':'tV');c.style.display=k.combo?'block':'none';
     b.classList.remove('on');void b.offsetWidth;b.classList.add('on');
-    var f=document.getElementById('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
-    var st=document.getElementById('stage');st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake');
+    if(!reduce){var f=document.getElementById('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+    var st=document.getElementById('stage');st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake');}
   }
   function loop(){
     var k=kills[i%kills.length];i++;
@@ -356,6 +372,7 @@ svg text{font-family:"Arial Black",Arial,sans-serif}
   /* 计分翻牌 */
   var scK=11,scV=9;
   function flip(el,val){
+    if(reduce){el.textContent=val;return;}
     el.style.transform='translateY(-8px)';el.style.opacity='0.2';
     setTimeout(function(){el.textContent=val;el.style.transition='none';el.style.transform='translateY(0)';
       requestAnimationFrame(function(){el.style.transition='transform 0.12s steps(2,end),opacity 0.12s';el.style.opacity='1';el.style.transition='';});},110);
