@@ -148,6 +148,10 @@
   .tab svg { width: 24px; height: 24px; stroke: currentColor; }
   .tab span { font-size: 12px; font-weight: 600; letter-spacing: 1px; }
   .tab.on { background: rgba(216,228,240,0.24); color: #F2F7FC; }
+  @media (prefers-reduced-motion: reduce) {
+    .glass, .tab { transition: none; }
+    .glass:active { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -255,7 +259,9 @@
     }));
   }
   resize(); addEventListener('resize', resize);
+  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)');
   function tick(t) {
+    if (prefersReduced.matches) return;
     ctx.clearRect(0, 0, W, H);
     for (const p of ps) {
       p.y -= p.s; if (p.y < -4) { p.y = H + 4; p.x = Math.random() * W; }
@@ -269,6 +275,7 @@
 
   // 捏合带回弹（触控按压反馈）
   document.querySelectorAll('.glass, .tab').forEach(el => {
+    if (prefersReduced.matches) return;
     el.addEventListener('pointerdown', () => {
       el.style.transform = 'scale(0.97)';
     });
