@@ -173,6 +173,18 @@ html,body{background:var(--bg);color:var(--white);font-family:var(--f-mono);over
 /* 入场充电点亮 */
 .charge{animation:charge .3s steps(4) backwards;}
 @keyframes charge{from{opacity:0;filter:brightness(2.4)}to{opacity:1;filter:brightness(1)}}
+
+/* ===== 首屏进场：一次淡入上移 + 同向小 stagger ===== */
+.hud-in{opacity:0;animation:hudIn .32s steps(4,end) forwards;}
+@keyframes hudIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.stage.hud-in{animation-delay:.05s}
+.log.hud-in{animation-delay:.16s}
+.sysbars.hud-in{animation-delay:.28s}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition:none !important;}
+  .hud-in{opacity:1;transform:none;}
+}
 </style>
 </head>
 <body>
@@ -207,7 +219,7 @@ html,body{background:var(--bg);color:var(--white);font-family:var(--f-mono);over
 </header>
 
 <!-- 主舞台 -->
-<main class="stage">
+<main class="stage hud-in">
 
   <!-- 航向刻度带 -->
   <div class="hdg-tape charge">
@@ -310,7 +322,7 @@ html,body{background:var(--bg);color:var(--white);font-family:var(--f-mono);over
   </div>
 
   <!-- 事件日志 -->
-  <section class="log brk charge">
+  <section class="log brk charge hud-in">
     <h4 class="lbl">事件日志 EVENT</h4>
     <ul class="data" style="text-align:left;">
       <li><b>14:22:08</b>锁定 SEC-07 目标</li>
@@ -322,7 +334,7 @@ html,body{background:var(--bg);color:var(--white);font-family:var(--f-mono);over
   </section>
 
   <!-- 系统状态条 -->
-  <section class="sysbars brk charge">
+  <section class="sysbars brk charge hud-in">
     <div class="bar-row"><span class="name lbl">液压 HYD</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><span class="bar-val">86</span></div>
     <div class="bar-row"><span class="name lbl">电源 ELEC</span><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div><span class="bar-val">93</span></div>
     <div class="bar-row"><span class="name lbl">燃油 FUEL</span><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><span class="bar-val">61</span></div>
@@ -362,6 +374,20 @@ ticks('spd-ticks',20);ticks('alt-ticks',16);
 /* ===== 数据咬合刷新（高度/速度/航向自洽） ===== */
 var hdg=214.0, spd=486, alt=3150, sec=14*3600+22*60+8;
 function fmt(n){return Math.round(n).toString();}
+var reduceMq=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+if(reduceMq && reduceMq.matches){
+  /* reduced：不循环刷新，直接给终值 */
+  document.getElementById('hdg-read').textContent='HDG 217°';
+  document.getElementById('spd-val').textContent='489';
+  document.getElementById('spd-big').textContent='489';
+  document.getElementById('spd-mach').textContent='0.78';
+  document.getElementById('spd-dt').textContent='GS 504';
+  document.getElementById('alt-val').textContent='3159';
+  document.getElementById('alt-big').textContent='3159';
+  document.getElementById('alt-dt').textContent='VS +2.4';
+  document.getElementById('ralt').textContent='3131';
+  document.getElementById('t-tmr').textContent='14:22:09';
+}else{
 setInterval(function(){
   hdg=(hdg+0.3+Math.random()*0.25)%360;
   spd+= (Math.random()-0.48)*1.6; spd=Math.min(560,Math.max(440,spd));
@@ -379,6 +405,7 @@ setInterval(function(){
   document.getElementById('ralt').textContent=fmt(alt-28);
   document.getElementById('t-tmr').textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s2<10?'0':'')+s2;
 },520);
+}
 </script>
 </body>
 </html>

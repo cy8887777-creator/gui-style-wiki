@@ -22,7 +22,7 @@
     --r-lg:24px; --r-md:16px; --r-sm:12px; --r-pill:999px;
     --sh:0 8px 28px rgba(38,112,217,.10);
     --sh-lg:0 16px 44px rgba(38,112,217,.16);
-    --t:.3s cubic-bezier(.32,.72,.24,1);
+    --t:.3s cubic-bezier(.4,0,.2,1);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
@@ -61,7 +61,7 @@
   }
   .capsule .punch::after{ /* 打孔环绕光环 */
     content:"";position:absolute;inset:-5px;border-radius:50%;
-    border:2px solid rgba(79,182,242,.55);animation:punchRing 2.4s ease-out infinite;
+    border:2px solid rgba(79,182,242,.55);animation:punchRing 1.2s cubic-bezier(.4,0,.2,1) .6s 1 both;
   }
   @keyframes punchRing{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
   .capsule .punch .ic{width:12px;height:12px;color:#fff}
@@ -207,8 +207,8 @@
   .check-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--r-sm);
     background:var(--bg);font-size:13px;transition:background var(--t)}
   .tick{width:22px;height:22px;border-radius:8px;border:1.5px solid var(--line);flex:none;
-    display:grid;place-items:center;color:#fff;background:#fff;transition:all var(--t)}
-  .tick .ic{width:14px;height:14px;opacity:0;transform:scale(.4);transition:all var(--t)}
+    display:grid;place-items:center;color:#fff;background:#fff;transition:background var(--t),border-color var(--t)}
+  .tick .ic{width:14px;height:14px;opacity:0;transform:scale(.4);transition:opacity var(--t),transform var(--t)}
   .check-row.done .tick{background:var(--ok);border-color:var(--ok)}
   .check-row.done .tick .ic{opacity:1;transform:scale(1)}
   .check-row.done .txt{text-decoration:line-through;color:var(--ink-3)}
@@ -252,7 +252,7 @@
   .flow-item span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
   .flow-item .act{margin-left:auto;height:30px;padding:0 14px;border-radius:var(--r-pill);font-size:12px;font-weight:600;
     background:#fff;color:var(--blue-deep);border:1px solid rgba(46,139,230,.35);
-    transition:all var(--t)}
+    transition:background var(--t),color var(--t),border-color var(--t),transform var(--t)}
   .flow-item .act:hover{background:linear-gradient(135deg,var(--flow-a),var(--flow-b));color:#fff;border-color:transparent}
   .flow-item .act:active{transform:scale(.92)}
 
@@ -282,7 +282,7 @@
     display:none;grid-template-columns:1fr 1fr;gap:14px;padding:18px;border-radius:28px;
     background:rgba(247,251,254,.86);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
     border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh-lg)}
-  .cc.show{display:grid;animation:ccIn .3s cubic-bezier(.32,.72,.24,1)}
+  .cc.show{display:grid;animation:ccIn .3s cubic-bezier(.4,0,.2,1)}
   @keyframes ccIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
   .cc-col h4{font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.08em;margin-bottom:10px;padding-left:4px}
   .cc-notes{display:flex;flex-direction:column;gap:8px}
@@ -315,6 +315,19 @@
     .stats{flex-wrap:wrap}
     .stat{min-width:44%}
     .edge{display:none}
+  }
+  /* ===== 首屏进场：淡入上移 + 小 stagger（一次性）===== */
+  .reveal{opacity:0;transform:translateY(14px)}
+  .reveal.in{animation:riseIn .5s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  /* ===== 减少动态偏好 ===== */
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;animation:none}
+    .reveal.in{animation:none}
+    .capsule .punch::after{animation:none;opacity:0}
+    .brand-mark::before{animation:none}
+    .cc.show{animation:none;opacity:1}
+    *{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
   }
 </style>
 </head>
@@ -598,10 +611,23 @@
   document.querySelectorAll('.flow-item .act').forEach(function(b){
     b.addEventListener('click',function(){
       var it=b.closest('.flow-item');
-      it.style.transition='opacity .3s,transform .3s';it.style.opacity='0';it.style.transform='translateX(20px)';
+      it.style.transition='opacity .3s cubic-bezier(.4,0,.2,1),transform .3s cubic-bezier(.4,0,.2,1)';it.style.opacity='0';it.style.transform='translateX(20px)';
       setTimeout(function(){it.remove();},300);
     });
   });
+  // 首屏进场：淡入上移 + 同向小 stagger（总 <400ms；reduced-motion 下直接终值）
+  (function(){
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els=document.querySelectorAll('.grid .card');
+    if(reduced||!('IntersectionObserver' in window)){
+      els.forEach(function(el){el.classList.add('in');el.style.opacity='1';el.style.transform='none';});
+      return;
+    }
+    els.forEach(function(el,i){el.classList.add('reveal');el.style.animationDelay=Math.min(i*60,360)+'ms';});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      els.forEach(function(el){el.classList.add('in');});
+    });});
+  })();
 </script>
 </body>
 </html>

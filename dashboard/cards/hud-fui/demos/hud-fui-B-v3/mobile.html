@@ -110,6 +110,17 @@ html,body{background:var(--bg);color:var(--white);font-family:var(--f-mono);}
 .btn.warn:hover,.btn.warn:active{background:var(--warn);color:var(--bg);}
 .charge{animation:charge .3s steps(4) backwards;}
 @keyframes charge{from{opacity:0;filter:brightness(2.4)}to{opacity:1}}
+
+/* ===== 首屏进场：一次淡入上移 + 同向小 stagger ===== */
+.hud-in{opacity:0;animation:hudIn .32s steps(4,end) forwards;}
+@keyframes hudIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.focus-ring.hud-in{animation-delay:.05s}
+.log.hud-in{animation-delay:.16s}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition:none !important;}
+  .hud-in{opacity:1;transform:none;}
+}
 </style>
 </head>
 <body>
@@ -134,7 +145,7 @@ html,body{background:var(--bg);color:var(--white);font-family:var(--f-mono);}
   </div>
 
   <div class="ring-wrap charge">
-    <div class="focus-ring">
+    <div class="focus-ring hud-in">
       <svg viewBox="0 0 420 420" fill="none" stroke="#00E5FF" stroke-width="1.5">
         <circle cx="210" cy="210" r="176" stroke-dasharray="2 6" opacity=".6"/>
         <circle cx="210" cy="210" r="150"/>
@@ -197,7 +208,7 @@ html,body{background:var(--bg);color:var(--white);font-family:var(--f-mono);}
 
   <div class="alert lbl wn"><svg width="14" height="12" viewBox="0 0 16 14" fill="none" stroke="#FF3D00" stroke-width="1.5"><path d="M8 1l7 12H1z"/><path d="M8 5v4M8 11v.5"/></svg>方位 287° 建议机动</div>
 
-  <section class="log charge">
+  <section class="log charge hud-in">
     <h4 class="lbl">事件日志</h4>
     <ul>
       <li><b>14:22:08</b>锁定 SEC-07 目标</li>
@@ -219,6 +230,13 @@ html,body{background:var(--bg);color:var(--white);font-family:var(--f-mono);}
   document.getElementById('tape').innerHTML=s+s;
 })();
 var hdg=214.0,spd=486,alt=3150;
+var reduceMq=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+if(reduceMq && reduceMq.matches){
+  document.getElementById('hdg-read').textContent='HDG 217°';
+  document.getElementById('spd-big').textContent='489';
+  document.getElementById('spd-mach').textContent='0.78';
+  document.getElementById('alt-big').textContent='3159';
+}else{
 setInterval(function(){
   hdg=(hdg+0.3+Math.random()*0.25)%360;
   spd+=(Math.random()-0.48)*1.6;spd=Math.min(560,Math.max(440,spd));
@@ -228,6 +246,7 @@ setInterval(function(){
   document.getElementById('spd-mach').textContent=(spd*0.0015+0.05).toFixed(2);
   document.getElementById('alt-big').textContent=Math.round(alt);
 },520);
+}
 </script>
 </body>
 </html>
