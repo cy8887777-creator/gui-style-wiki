@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星屿 Astrolane · 空间天文台</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: "SF Pro Display", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+    background: radial-gradient(120% 90% at 70% 20%, #3A4C6E 0%, #2B3A55 45%, #1E2A40 100%);
+    color: #D8E4F0;
+    overflow: hidden;
+    min-height: 100vh;
+  }
+  /* ---- 环境层：微光粒子 ---- */
+  #space { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .nebula {
+    position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0;
+  }
+  .nebula.n1 { width: 520px; height: 420px; left: 12%; top: 8%; background: rgba(143,168,200,0.14); }
+  .nebula.n2 { width: 460px; height: 380px; right: 8%; bottom: 6%; background: rgba(90,120,170,0.12); }
+
+  /* ---- 场景舞台：随头部视差 ---- */
+  .stage {
+    position: relative; z-index: 1; height: 100vh;
+    display: flex; align-items: center; justify-content: center; gap: 48px;
+    padding: 56px 72px;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+
+  /* ---- 玻璃面板 ---- */
+  .glass {
+    position: relative;
+    background: linear-gradient(160deg, rgba(216,228,240,0.22) 0%, rgba(216,228,240,0.10) 100%);
+    backdrop-filter: blur(28px) saturate(1.3);
+    -webkit-backdrop-filter: blur(28px) saturate(1.3);
+    border-radius: 24px;
+    box-shadow:
+      0 24px 80px rgba(10, 16, 30, 0.45),
+      0 4px 16px rgba(10, 16, 30, 0.25),
+      inset 0 1px 0 rgba(255,255,255,0.28),
+      inset 0 -1px 0 rgba(255,255,255,0.06);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease;
+    cursor: default;
+  }
+  .glass:hover {
+    transform: translateY(-6px) scale(1.015);
+    background: linear-gradient(160deg, rgba(216,228,240,0.30) 0%, rgba(216,228,240,0.15) 100%);
+    box-shadow:
+      0 34px 96px rgba(10, 16, 30, 0.55),
+      0 6px 20px rgba(10, 16, 30, 0.3),
+      inset 0 1px 0 rgba(255,255,255,0.38),
+      inset 0 -1px 0 rgba(255,255,255,0.08);
+  }
+  /* 窗口条 */
+  .wbar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 24px 0; cursor: grab;
+  }
+  .wbar .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(216,228,240,0.35); }
+  .wbar .dot:first-child { background: rgba(216,228,240,0.6); }
+  .wbar .wtitle {
+    margin-left: auto; font-size: 15px; font-weight: 600; letter-spacing: 2px;
+    color: rgba(216,228,240,0.72);
+  }
+
+  /* ---- 中央主面板：视野舒适区 ---- */
+  .panel-main {
+    width: 520px; min-height: 560px;
+    padding: 20px 40px 40px;
+    z-index: 3;
+  }
+  .eyebrow {
+    margin-top: 28px; font-size: 16px; font-weight: 600; letter-spacing: 6px;
+    color: rgba(143,168,200,0.95);
+  }
+  .target-name {
+    margin-top: 12px; font-size: 48px; font-weight: 700; line-height: 1.2; color: #F2F7FC;
+  }
+  .target-sub { margin-top: 10px; font-size: 20px; color: rgba(216,228,240,0.85); line-height: 1.7; }
+  .target-desc { margin-top: 20px; font-size: 17px; line-height: 1.8; color: rgba(216,228,240,0.72); }
+
+  .star-visual {
+    margin-top: 28px; height: 200px; border-radius: 20px;
+    background:
+      radial-gradient(circle at 62% 44%, rgba(242,247,252,0.95) 0px, rgba(242,247,252,0.35) 14px, transparent 60px),
+      radial-gradient(circle at 62% 44%, rgba(143,168,200,0.4) 0px, transparent 110px),
+      linear-gradient(150deg, rgba(30,42,64,0.55), rgba(43,58,85,0.35));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    position: relative; overflow: hidden;
+  }
+  .star-visual::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 18% 30%, rgba(216,228,240,0.9) 1.5px, transparent 3px),
+      radial-gradient(circle at 30% 70%, rgba(216,228,240,0.7) 1px, transparent 2px),
+      radial-gradient(circle at 82% 22%, rgba(216,228,240,0.8) 1.5px, transparent 3px),
+      radial-gradient(circle at 70% 76%, rgba(216,228,240,0.6) 1px, transparent 2px),
+      radial-gradient(circle at 44% 18%, rgba(216,228,240,0.5) 1px, transparent 2px);
+  }
+  .stat-row { margin-top: 28px; display: flex; gap: 16px; }
+  .stat {
+    flex: 1; padding: 16px 18px; border-radius: 18px;
+    background: rgba(216,228,240,0.10);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+  }
+  .stat .k { font-size: 15px; color: rgba(143,168,200,0.95); font-weight: 600; }
+  .stat .v { margin-top: 6px; font-size: 26px; font-weight: 700; color: #F2F7FC; }
+  .stat .u { font-size: 14px; font-weight: 400; color: rgba(216,228,240,0.6); margin-left: 4px; }
+
+  /* ---- 左右远景面板：更暗更虚 ---- */
+  .panel-side {
+    width: 330px; padding: 16px 28px 32px;
+    background: linear-gradient(160deg, rgba(143,168,200,0.14) 0%, rgba(143,168,200,0.06) 100%);
+    z-index: 2;
+  }
+  .panel-side:hover { background: linear-gradient(160deg, rgba(143,168,200,0.20) 0%, rgba(143,168,200,0.09) 100%); }
+  .side-h {
+    margin-top: 24px; display: flex; align-items: center; gap: 12px;
+    font-size: 19px; font-weight: 600; color: rgba(216,228,240,0.9); letter-spacing: 2px;
+  }
+  .side-h svg { width: 22px; height: 22px; stroke: rgba(216,228,240,0.85); }
+
+  .queue-item {
+    margin-top: 16px; display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; border-radius: 16px;
+    background: rgba(216,228,240,0.08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .queue-item:hover { background: rgba(216,228,240,0.16); transform: translateX(4px); }
+  .queue-item.active { background: rgba(216,228,240,0.18); }
+  .qi-time { font-size: 15px; font-weight: 600; color: rgba(143,168,200,1); min-width: 52px; }
+  .qi-name { font-size: 17px; font-weight: 600; color: rgba(242,247,252,0.92); }
+  .qi-tag { margin-left: auto; font-size: 13px; padding: 4px 12px; border-radius: 999px; background: rgba(216,228,240,0.14); color: rgba(216,228,240,0.8); }
+  .qi-tag.live { background: rgba(216,228,240,0.28); color: #F2F7FC; font-weight: 600; }
+
+  .env-item { margin-top: 20px; }
+  .env-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .env-k { font-size: 16px; color: rgba(216,228,240,0.78); }
+  .env-v { font-size: 20px; font-weight: 700; color: #F2F7FC; }
+  .env-bar { margin-top: 10px; height: 8px; border-radius: 999px; background: rgba(216,228,240,0.10); overflow: hidden; }
+  .env-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, rgba(143,168,200,0.8), rgba(216,228,240,0.95)); }
+
+  /* ---- 前景浮动工具条 ---- */
+  .toolbar {
+    position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%);
+    z-index: 5; display: flex; gap: 8px; padding: 10px 14px; border-radius: 999px;
+    background: rgba(216,228,240,0.22);
+    backdrop-filter: blur(30px) saturate(1.4);
+    -webkit-backdrop-filter: blur(30px) saturate(1.4);
+    box-shadow: 0 18px 50px rgba(10,16,30,0.5), inset 0 1px 0 rgba(255,255,255,0.32);
+  }
+  .tool {
+    width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent;
+    transition: background 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tool:hover { background: rgba(216,228,240,0.25); transform: scale(1.08); }
+  .tool.primary { background: rgba(242,247,252,0.85); }
+  .tool.primary:hover { background: #F2F7FC; }
+  .tool svg { width: 24px; height: 24px; stroke: rgba(242,247,252,0.92); }
+  .tool.primary svg { stroke: #2B3A55; }
+
+  /* ---- 面板间连线 ---- */
+  .link-line { position: fixed; z-index: 1; pointer-events: none; }
+
+  .brand {
+    position: fixed; top: 32px; left: 48px; z-index: 5;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .brand .logo {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: linear-gradient(150deg, rgba(242,247,252,0.9), rgba(143,168,200,0.5));
+    box-shadow: 0 8px 24px rgba(10,16,30,0.4), inset 0 1px 0 rgba(255,255,255,0.6);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand .logo svg { width: 24px; height: 24px; stroke: #2B3A55; }
+  .brand .bt { font-size: 19px; font-weight: 700; letter-spacing: 3px; color: rgba(242,247,252,0.92); }
+  .brand .be { font-size: 13px; font-weight: 600; letter-spacing: 4px; color: rgba(143,168,200,0.85); margin-top: 2px; }
+
+  .gaze-tip {
+    position: fixed; top: 36px; right: 48px; z-index: 5;
+    font-size: 15px; letter-spacing: 2px; color: rgba(143,168,200,0.9);
+    padding: 10px 20px; border-radius: 999px;
+    background: rgba(216,228,240,0.10);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+</style>
+</head>
+<body>
+<canvas id="space"></canvas>
+<div class="nebula n1"></div>
+<div class="nebula n2"></div>
+
+<div class="brand">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+    </svg>
+  </div>
+  <div>
+    <div class="bt">星屿</div>
+    <div class="be">ASTROLANE</div>
+  </div>
+</div>
+<div class="gaze-tip">目光即光标 · 轻捏确认</div>
+
+<div class="stage" id="stage">
+  <!-- 左：观测队列（远景层） -->
+  <section class="glass panel-side">
+    <div class="wbar"><span class="dot"></span><span class="dot"></span><span class="wtitle">观测队列</span></div>
+    <div class="side-h">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>
+      </svg>
+      今日行程
+    </div>
+    <div class="queue-item active">
+      <span class="qi-time">20:30</span><span class="qi-name">M42 猎户座大星云</span><span class="qi-tag live">观测中</span>
+    </div>
+    <div class="queue-item">
+      <span class="qi-time">21:45</span><span class="qi-name">土星环面测量</span><span class="qi-tag">排队</span>
+    </div>
+    <div class="queue-item">
+      <span class="qi-time">22:30</span><span class="qi-name">NGC 863 星系巡天</span><span class="qi-tag">排队</span>
+    </div>
+    <div class="queue-item">
+      <span class="qi-time">23:15</span><span class="qi-name">月球第谷环形山</span><span class="qi-tag">排队</span>
+    </div>
+  </section>
+
+  <!-- 中：主面板（中景舒适区） -->
+  <section class="glass panel-main">
+    <div class="wbar"><span class="dot"></span><span class="dot"></span><span class="wtitle">深空目标</span></div>
+    <div class="eyebrow">实时观测 · 台址 贺兰山北麓</div>
+    <h1 class="target-name">M42 猎户座大星云</h1>
+    <div class="target-sub">距离 1,344 光年 · 视面积 85′×60′ · 历元 J2000</div>
+    <p class="target-desc">猎户臂内侧的弥散星云，是距离地球最近的大质量恒星形成区。当前视野呈现电离氢的玫瑰色辉光与四边形星团的紫外辐射结构。</p>
+    <div class="star-visual"></div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">曝光时长</div><div class="v">128<span class="u">秒</span></div></div>
+      <div class="stat"><div class="k">视宁度</div><div class="v">0.8<span class="u">″</span></div></div>
+      <div class="stat"><div class="k">信噪比</div><div class="v">42<span class="u">dB</span></div></div>
+    </div>
+  </section>
+
+  <!-- 右：环境与设备（远景层） -->
+  <section class="glass panel-side">
+    <div class="wbar"><span class="dot"></span><span class="dot"></span><span class="wtitle">台址环境</span></div>
+    <div class="side-h">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.5 19a4.5 4.5 0 100-9 6 6 0 00-11.6 1.5A4 4 0 007 19h10.5z"/>
+      </svg>
+      观测条件
+    </div>
+    <div class="env-item">
+      <div class="env-top"><span class="env-k">大气透明度</span><span class="env-v">92%</span></div>
+      <div class="env-bar"><div class="env-fill" style="width:92%"></div></div>
+    </div>
+    <div class="env-item">
+      <div class="env-top"><span class="env-k">夜天光背景</span><span class="env-v">21.6 mag</span></div>
+      <div class="env-bar"><div class="env-fill" style="width:86%"></div></div>
+    </div>
+    <div class="env-item">
+      <div class="env-top"><span class="env-k">相对湿度</span><span class="env-v">38%</span></div>
+      <div class="env-bar"><div class="env-fill" style="width:38%"></div></div>
+    </div>
+    <div class="env-item">
+      <div class="env-top"><span class="env-k">地面风速</span><span class="env-v">3.2 m/s</span></div>
+      <div class="env-bar"><div class="env-fill" style="width:27%"></div></div>
+    </div>
+    <div class="side-h" style="margin-top:32px">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 20l6-6M8 8l8 8M14 4l6 6-4 4-6-6z"/>
+      </svg>
+      主镜状态
+    </div>
+    <div class="queue-item">
+      <span class="qi-name" style="font-size:16px">口径 4.1 m · 跟踪精度 0.3″</span><span class="qi-tag live">锁定</span>
+    </div>
+  </section>
+</div>
+
+<!-- 前景工具条 -->
+<nav class="toolbar">
+  <button class="tool primary" title="开始观测" aria-label="开始观测">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>
+    </svg>
+  </button>
+  <button class="tool" title="天区漫游" aria-label="天区漫游">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/>
+    </svg>
+  </button>
+  <button class="tool" title="叠加星表" aria-label="叠加星表">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>
+    </svg>
+  </button>
+  <button class="tool" title="导出观测帧" aria-label="导出观测帧">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>
+    </svg>
+  </button>
+</nav>
+
+<script>
+  // 微光粒子
+  const cv = document.getElementById('space'), ctx = cv.getContext('2d');
+  let W, H, ps = [];
+  function resize() {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    ps = Array.from({length: 70}, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.8 + 0.4, s: Math.random() * 0.25 + 0.06,
+      a: Math.random() * 0.5 + 0.15, ph: Math.random() * Math.PI * 2
+    }));
+  }
+  resize(); addEventListener('resize', resize);
+  function tick(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of ps) {
+      p.y -= p.s; if (p.y < -4) { p.y = H + 4; p.x = Math.random() * W; }
+      const tw = p.a * (0.6 + 0.4 * Math.sin(t / 900 + p.ph));
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7);
+      ctx.fillStyle = 'rgba(216,228,240,' + tw.toFixed(3) + ')'; ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // 面板随头部微视差（鼠标替代头部）
+  const stage = document.getElementById('stage');
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  addEventListener('mousemove', e => {
+    tx = (e.clientX / innerWidth - 0.5) * -18;
+    ty = (e.clientY / innerHeight - 0.5) * -10;
+  });
+  function follow() {
+    cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+    stage.style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px)';
+    requestAnimationFrame(follow);
+  }
+  follow();
+
+  // 轻捏（点击）缩放带回弹
+  document.querySelectorAll('.glass').forEach(g => {
+    g.addEventListener('click', () => {
+      g.style.transition = 'transform 0.18s cubic-bezier(0.22,1,0.36,1)';
+      g.style.transform = 'scale(0.97)';
+      setTimeout(() => {
+        g.style.transition = 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1)';
+        g.style.transform = '';
+      }, 180);
+    });
+  });
+</script>
+</body>
+</html>

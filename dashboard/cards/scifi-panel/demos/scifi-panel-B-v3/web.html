@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>玄枢-7 舰载战术终端 // XUANSHU-7 TACTICAL</title>
+<style>
+  :root{
+    --bg:#0E0B02;
+    --amber:#FFB23E;
+    --amber-dim:rgba(255,178,62,.55);
+    --amber-faint:rgba(255,178,62,.18);
+    --grid:rgba(255,178,62,.08);
+    --alert:#E8542A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--bg);color:var(--amber);}
+  body{
+    font-family:"IBM Plex Mono","VT323","Courier New",Consolas,monospace;
+    font-size:14px;line-height:1.5;letter-spacing:.03em;
+    min-height:100vh;position:relative;overflow-x:hidden;
+  }
+  /* CRT 材质层：扫描线 + 弧面暗角 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:61;
+    background:radial-gradient(ellipse 120% 105% at 50% 50%,transparent 62%,rgba(0,0,0,.55) 100%);
+  }
+  .scanbeam{
+    position:fixed;left:0;right:0;height:2px;z-index:62;pointer-events:none;
+    background:rgba(255,178,62,.06);
+    animation:beam 7s linear infinite;
+  }
+  @keyframes beam{from{top:-2px}to{top:100vh}}
+  .interfere{
+    position:fixed;left:0;right:0;height:14px;z-index:63;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,178,62,.12) 0 2px,transparent 2px 4px);
+    opacity:0;animation:hit 11s steps(1) infinite;
+  }
+  @keyframes hit{0%,96%{opacity:0;top:40%}96.5%{opacity:1;top:38%}98%{opacity:0;top:38%}98.5%{opacity:1;top:71%}99.5%{opacity:0}}
+
+  .wrap{max-width:1400px;margin:0 auto;padding:20px 24px 28px;position:relative;z-index:10;}
+
+  /* 顶栏 */
+  header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--amber-dim);padding-bottom:10px;margin-bottom:18px;}
+  .brand{font-size:20px;letter-spacing:.14em;}
+  .brand b{font-weight:700;}
+  .hmeta{text-align:right;font-size:12px;color:var(--amber-dim);text-transform:uppercase;}
+  .hmeta .live{color:var(--amber);}
+  .blink{animation:blink 1.2s steps(2) infinite;}
+  @keyframes blink{50%{opacity:0}}
+
+  /* 主栅格 */
+  .grid{display:grid;grid-template-columns:300px 1fr 320px;gap:20px;align-items:start;}
+
+  .panel{border:1px solid var(--amber-dim);padding:12px 14px;position:relative;}
+  .panel h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;border-bottom:1px dashed var(--amber-dim);padding-bottom:6px;margin-bottom:10px;}
+  .panel h3 span{color:var(--amber-dim);float:right;font-weight:400;}
+  .kv{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;}
+  .kv .k{color:var(--amber-dim);text-transform:uppercase;font-size:11px;letter-spacing:.1em;}
+  .kv .v{text-align:right;font-variant-numeric:tabular-nums;}
+  .bar{height:8px;border:1px solid var(--amber-dim);margin-top:4px;position:relative;}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--amber-faint);border-right:2px solid var(--amber);}
+  .warn{color:var(--alert);}
+
+  /* 中央战术画布 */
+  .tac{border:1px solid var(--amber-dim);position:relative;}
+  .tac .cap{position:absolute;top:8px;left:10px;font-size:11px;letter-spacing:.18em;color:var(--amber-dim);text-transform:uppercase;z-index:5;}
+  .tac .cap2{position:absolute;bottom:8px;right:10px;font-size:11px;letter-spacing:.18em;color:var(--amber-dim);z-index:5;}
+  .tac svg{display:block;width:100%;height:auto;}
+
+  .sl-label{fill:var(--amber-dim);font-family:inherit;font-size:11px;letter-spacing:2px;}
+  .sl-line{stroke:var(--amber);fill:none;}
+  .sl-dash{stroke:var(--amber);fill:none;stroke-dasharray:6 5;}
+  .sl-faint{stroke:var(--grid);}
+  .sl-dot{fill:var(--amber);}
+  .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 3.2s linear forwards;}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .tgt{animation:blink 1.4s steps(2) infinite;}
+  .tgt2{animation:blink 2.1s steps(2) infinite;}
+  .lockbox{animation:blink 1s steps(2) infinite;}
+  .trail{stroke:var(--amber-faint);fill:none;}
+
+  /* 目标清单 */
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--amber-dim);text-transform:uppercase;border-bottom:1px solid var(--amber-dim);padding:4px 6px;}
+  td{padding:5px 6px;border-bottom:1px dashed var(--amber-faint);font-variant-numeric:tabular-nums;}
+  td.num{text-align:right;}
+  tr.sel td{background:var(--amber-faint);}
+  .stat{font-size:10px;letter-spacing:.1em;}
+
+  /* 日志 */
+  .log{font-size:12px;}
+  .log p{padding:2px 0;color:var(--amber-dim);}
+  .log p b{color:var(--amber);font-weight:400;}
+  .log p.alarm{color:var(--alert);}
+
+  footer{margin-top:20px;border-top:1px solid var(--amber-dim);padding-top:10px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;color:var(--amber-dim);text-transform:uppercase;}
+
+  @media (prefers-reduced-motion:reduce){
+    .scanbeam,.interfere,.blink,.tgt,.tgt2,.lockbox{animation:none;}
+    .draw{stroke-dashoffset:0;animation:none;}
+  }
+</style>
+</head>
+<body>
+<div class="scanbeam"></div>
+<div class="interfere"></div>
+<div class="wrap">
+
+  <header>
+    <div class="brand">玄枢-7 // XUANSHU-7 <b>战术导航终端</b></div>
+    <div class="hmeta">
+      深空货运舰队 · 第七航段<br>
+      <span class="live blink">● 链路锁定</span> · 星历 2979.114 · 燃料余量 62%
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <!-- 左列：遥测 -->
+    <div>
+      <div class="panel" style="margin-bottom:16px;">
+        <h3>推进系统 <span>PROP</span></h3>
+        <div class="kv"><span class="k">主推输出</span><span class="v">74.2%</span></div>
+        <div class="bar"><i style="width:74%"></i></div>
+        <div class="kv"><span class="k">舱温</span><span class="v">-142°C</span></div>
+        <div class="kv"><span class="k">工质余量</span><span class="v">6180 KG</span></div>
+        <div class="kv"><span class="k">状态</span><span class="v">标称</span></div>
+      </div>
+      <div class="panel" style="margin-bottom:16px;">
+        <h3>生命维持 <span>LIFE</span></h3>
+        <div class="kv"><span class="k">舱内氧分压</span><span class="v">21.4 KPA</span></div>
+        <div class="bar"><i style="width:86%"></i></div>
+        <div class="kv"><span class="k">成员</span><span class="v">4 / 6</span></div>
+        <div class="kv"><span class="k">水循环</span><span class="v">97.1%</span></div>
+        <div class="kv"><span class="k">状态</span><span class="v">标称</span></div>
+      </div>
+      <div class="panel">
+        <h3>导航 <span>NAV</span></h3>
+        <div class="kv"><span class="k">当前扇区</span><span class="v">SECTOR 7</span></div>
+        <div class="kv"><span class="k">航向</span><span class="v">047.6°</span></div>
+        <div class="kv"><span class="k">速度</span><span class="v">12.4 KM/S</span></div>
+        <div class="kv"><span class="k">至中继站</span><span class="v">2.71 AU</span></div>
+        <div class="kv"><span class="k">ETA</span><span class="v">T+18H 42M</span></div>
+      </div>
+    </div>
+
+    <!-- 中央：战术图 -->
+    <div class="tac">
+      <div class="cap">SECTOR 7 // TGT MAP // SCALE 1:4.2E7</div>
+      <svg viewBox="0 0 760 560" aria-label="扇区战术图">
+        <!-- 淡网格 -->
+        <g class="sl-faint">
+          <path d="M80 40 V520 M180 40 V520 M280 40 V520 M380 40 V520 M480 40 V520 M580 40 V520 M680 40 V520"/>
+          <path d="M40 100 H720 M40 180 H720 M40 260 H720 M40 340 H720 M40 420 H720 M40 500 H720"/>
+        </g>
+        <!-- 航迹残影 -->
+        <path class="trail" d="M120 470 L200 400 L260 370 L330 320 L400 300"/>
+        <!-- 矢量折线航线（逐段描画） -->
+        <path class="sl-line draw" d="M120 470 L200 400 L260 370 L330 320 L400 300 L470 270 L560 220 L640 140"/>
+        <!-- 本舰：实心点 + 闪烁 -->
+        <circle class="sl-dot tgt" cx="120" cy="470" r="5"/>
+        <text class="sl-label" x="134" y="474">玄枢-7 // 本舰</text>
+        <!-- 航路点 -->
+        <circle class="sl-dot tgt2" cx="330" cy="320" r="3"/>
+        <text class="sl-label" x="340" y="316">WP-02 信标</text>
+        <circle class="sl-dot tgt2" cx="470" cy="270" r="3"/>
+        <text class="sl-label" x="480" y="266">WP-03 中继</text>
+        <!-- 中继站：线框矩形 -->
+        <g class="sl-line">
+          <rect x="600" y="112" width="80" height="56" fill="none"/>
+          <path d="M612 140 H668 M640 128 V152"/>
+        </g>
+        <text class="sl-label" x="600" y="104">曙站 // RELAY-A</text>
+        <!-- 目标：实心点 + 虚线锁定框 -->
+        <g>
+          <rect class="sl-dash lockbox" x="216" y="228" width="56" height="48" fill="none"/>
+          <circle class="sl-dot tgt" cx="244" cy="252" r="4"/>
+          <text class="sl-label" x="284" y="256">TGT-01 // 未辨识残骸</text>
+        </g>
+        <g>
+          <rect class="sl-dash lockbox" x="492" y="356" width="52" height="44" fill="none"/>
+          <circle class="sl-dot tgt2" cx="518" cy="378" r="4"/>
+          <text class="sl-label" x="556" y="382">TGT-02 // 货舱浮筒</text>
+        </g>
+        <!-- 大范围虚线扇区选择框 -->
+        <rect class="sl-dash" x="70" y="70" width="470" height="330" fill="none" opacity=".7"/>
+        <text class="sl-label" x="78" y="90">SECTOR 7-A // 扫描区</text>
+        <!-- 警报橘红：仅锁定警示 -->
+        <text x="216" y="296" fill="#E8542A" font-size="10" letter-spacing="2" class="blink" font-family="inherit">LOCK WARN</text>
+      </svg>
+      <div class="cap2">刷新周期 0.8S // 抖动补偿 ON</div>
+    </div>
+
+    <!-- 右列：目标清单 + 日志 -->
+    <div>
+      <div class="panel" style="margin-bottom:16px;">
+        <h3>目标清单 <span>4 项</span></h3>
+        <table>
+          <tr><th>编号</th><th>类型</th><th style="text-align:right">距离</th></tr>
+          <tr class="sel"><td>TGT-01</td><td>残骸</td><td class="num">1.82 AU</td></tr>
+          <tr><td>TGT-02</td><td>浮筒</td><td class="num">2.05 AU</td></tr>
+          <tr><td>TGT-03</td><td>信标</td><td class="num">2.33 AU</td></tr>
+          <tr><td>TGT-04</td><td>未知</td><td class="num">2.64 AU</td></tr>
+        </table>
+      </div>
+      <div class="panel log">
+        <h3>事件日志 <span>SYS LOG</span></h3>
+        <p><b>18:42:07</b> 进入第七航段，栅格校准完成</p>
+        <p><b>18:45:31</b> 捕获目标 TGT-01，虚线框锁定</p>
+        <p class="alarm"><b>18:51:12</b> TGT-04 信号特征异常，保持监视</p>
+        <p><b>18:58:40</b> 与曙站中继建立握手，延迟 84MS</p>
+        <p><b>19:03:02</b> 航线重算完毕，ΔV 预算 +0.4 KM/S</p>
+        <p class="blink"><b>_</b></p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>XUANSHU-7 TACTICAL BUILD 4.02</span>
+    <span>MONO PHOSPHOR // AMBER MODE</span>
+    <span>输入待命 <span class="blink">▮</span></span>
+  </footer>
+
+</div>
+<script>
+  // 刷新轻微抖动（机器读数，不做平滑缓动）
+  var wrap=document.querySelector('.wrap');
+  setInterval(function(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var dx=(Math.random()*2-1).toFixed(1),dy=(Math.random()*2-1).toFixed(1);
+    wrap.style.transform='translate('+dx+'px,'+dy+'px)';
+    setTimeout(function(){wrap.style.transform='';},90);
+  },8000);
+</script>
+</body>
+</html>

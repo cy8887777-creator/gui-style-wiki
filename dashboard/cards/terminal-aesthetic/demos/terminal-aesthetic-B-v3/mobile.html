@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHOSPHOR-OPS 磷光运维 · 移动端</title>
+<style>
+:root{
+  --bg:#0C1A0C;
+  --fg:#39FF14;
+  --fg-dim:rgba(57,255,20,0.55);
+  --fg-faint:rgba(57,255,20,0.28);
+  --amber:#FFB23E;
+  --red:#FF5555;
+  --cyan:#55FFFF;
+  --invert-bg:#39FF14;
+  --invert-fg:#0C1A0C;
+  --mono:'JetBrains Mono','IBM Plex Mono','Cascadia Mono','Noto Sans Mono CJK SC',Consolas,'Courier New',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0;}
+html,body{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:13px;line-height:1.55;}
+body{min-height:100vh;position:relative;overflow-x:hidden;}
+/* CRT 材质：扫描线 + 弧面暗角 */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0.10) 0px,rgba(0,0,0,0.10) 1px,transparent 1px,transparent 3px);}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:10;
+  box-shadow:inset 0 0 90px rgba(0,0,0,0.55);}
+.glow{text-shadow:0 0 4px rgba(57,255,20,0.45);}
+.amber{color:var(--amber);text-shadow:0 0 4px rgba(255,178,62,0.4);}
+.red{color:var(--red);}
+.cyan{color:var(--cyan);}
+.dim{color:var(--fg-dim);}
+.faint{color:var(--fg-faint);}
+.page{padding:12px 14px 90px;max-width:560px;margin:0 auto;}
+/* 顶栏：精简（桌面导航转移动顶栏） */
+.topbar{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--fg-faint);padding-bottom:8px;margin-bottom:10px;}
+.brand{font-size:13px;letter-spacing:1px;}
+/* 分区跳转标签（字符 tab，替代桌面多栏） */
+.tabs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px;white-space:pre;}
+.tabs button{background:none;border:none;color:var(--fg-dim);font-family:var(--mono);font-size:13px;line-height:1.55;cursor:pointer;padding:0;}
+.tabs button.cur{background:var(--invert-bg);color:var(--invert-fg);}
+.frame{border:1px solid var(--fg-faint);padding:10px 12px;margin-bottom:12px;scroll-margin-top:8px;}
+.frame-title{color:var(--fg-dim);margin-bottom:6px;overflow:hidden;white-space:pre;}
+.ind1{padding-left:2ch;}
+.ind2{padding-left:4ch;}
+.btn{display:inline-block;background:none;border:none;color:var(--fg);font-family:var(--mono);font-size:13px;line-height:1.55;cursor:pointer;padding:0;text-shadow:0 0 4px rgba(57,255,20,0.45);}
+.btn:hover,.btn:focus-visible{background:var(--invert-bg);color:var(--invert-fg);text-shadow:none;outline:none;}
+.btn-amber{color:var(--amber);text-shadow:0 0 4px rgba(255,178,62,0.4);}
+.btn-amber:hover,.btn-amber:focus-visible{background:var(--amber);color:var(--invert-fg);text-shadow:none;}
+.row{display:flex;justify-content:space-between;gap:1ch;padding:1px 4px;margin:0 -4px;cursor:pointer;}
+.row:hover,.row.sel{background:var(--invert-bg);color:var(--invert-fg);text-shadow:none;}
+.row:hover .sub,.row.sel .sub{color:var(--invert-fg);opacity:0.7;}
+.sub{color:var(--fg-dim);}
+.cmdline{display:flex;align-items:baseline;min-width:0;}
+.cmdline input{flex:1;min-width:0;background:none;border:none;color:var(--fg);font-family:var(--mono);font-size:13px;caret-color:var(--fg);outline:none;}
+.cmdline input::placeholder{color:var(--fg-faint);}
+.bar{letter-spacing:0;white-space:pre;}
+.cursor{display:inline-block;width:0.62em;height:1.05em;background:var(--fg);vertical-align:text-bottom;animation:blink 1s steps(1,end) infinite;box-shadow:0 0 4px rgba(57,255,20,0.5);}
+@keyframes blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+.log{white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;}
+.logline{opacity:0;animation:appear 1ms steps(1,end) forwards;}
+@keyframes appear{to{opacity:1;}}
+table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed;}
+td{padding:1px 0;vertical-align:top;word-break:break-all;}
+td.k{color:var(--fg-dim);padding-right:1ch;white-space:nowrap;width:8ch;}
+td.bar{width:11ch;}
+.badge{display:inline-block;padding:0 3px;}
+.badge.ok{background:var(--fg);color:var(--invert-fg);}
+.badge.warn{background:var(--amber);color:var(--invert-fg);}
+.badge.info{background:var(--cyan);color:var(--invert-fg);}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;}
+.stat b{font-weight:normal;}
+@media (prefers-reduced-motion:reduce){.cursor,.logline{animation:none;}.cursor{opacity:1;}.logline{opacity:1;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <div class="brand glow">▚▞ PHOSPHOR-OPS</div>
+    <div class="dim">移动端 · <span id="clock" class="glow">--:--</span><span class="cursor"></span></div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button onclick="go('sec-state',this)">[ 状态 ]</button>
+    <button class="cur" onclick="go('sec-pipe',this)">[ 部署 ]</button>
+    <button onclick="go('sec-log',this)">[ 日志 ]</button>
+    <button onclick="go('sec-cmd',this)">[ 命令 ]</button>
+    <button onclick="go('sec-alert',this)">[ 告警 2 ]</button>
+  </div>
+
+  <div class="frame" id="sec-state">
+    <div class="frame-title">┌─ [集群状态] ─── 4/4 在线</div>
+    <div class="row sel" onclick="selRow(this)"><span class="glow">▸ gw-edge-01</span><span class="sub">10.0.0.1</span></div>
+    <div class="row" onclick="selRow(this)"><span>  api-core-02</span><span class="sub">10.0.0.2</span></div>
+    <div class="row" onclick="selRow(this)"><span>  api-core-03</span><span class="sub">10.0.0.3</span></div>
+    <div class="row" onclick="selRow(this)"><span class="amber">  worker-fx-01</span><span class="sub">10.0.0.4</span></div>
+    <div class="ind1 faint" style="margin-top:4px">选中主机：gw-edge-01</div>
+    <table style="margin-top:6px">
+      <tr><td class="k">CPU</td><td class="bar glow">██████░░░░ 51%</td></tr>
+      <tr><td class="k">MEM</td><td class="bar glow">█████████░ 74%</td></tr>
+      <tr><td class="k">DISK</td><td class="bar glow">████░░░░░░ 33%</td></tr>
+      <tr><td class="k">NET</td><td class="bar glow">█░░░░░░░░░ 12%</td></tr>
+    </table>
+  </div>
+
+  <div class="frame" id="sec-pipe">
+    <div class="frame-title">┌─ [部署流水线] ─ build #2317 · release/2.7</div>
+    <table>
+      <tr><td class="k">1 checkout</td><td class="bar dim">██████████</td><td><span class="badge ok">OK</span></td></tr>
+      <tr><td class="k">2 build</td><td class="bar dim">██████████</td><td><span class="badge ok">OK</span></td></tr>
+      <tr><td class="k">3 unit-test</td><td class="bar dim">██████████</td><td><span class="badge ok">OK</span></td></tr>
+      <tr><td class="k">4 canary 5%</td><td id="stage4" class="bar glow">██████░░░░</td><td><span class="badge info">RUN</span></td></tr>
+      <tr><td class="k">5 full-roll</td><td class="bar faint">░░░░░░░░░░</td><td><span class="faint">──</span></td></tr>
+    </table>
+    <div class="ind1 dim" style="margin-top:4px">错误率 0.03% · P99 142ms · 样本 3,204</div>
+    <div style="margin-top:8px;white-space:pre">
+      <button class="btn glow" onclick="advance(this)">[ 全量 ]</button>  <button class="btn btn-amber" onclick="receipt(this,'ERR 需 ops 二次口令')">[ 暂停 ]</button>
+      <span id="r-pipe" class="dim"></span>
+    </div>
+  </div>
+
+  <div class="frame" id="sec-log">
+    <div class="frame-title">┌─ [实时日志] ─── api-core-02 · 每 3s 追加</div>
+    <div class="log" id="log">
+<div class="logline"><span class="dim">13:59:02</span> GET /v2/metrics 200 <span class="dim">18ms</span></div>
+<div class="logline"><span class="dim">13:59:04</span> canary 命中 shard-7 <span class="faint">w=5%</span></div>
+<div class="logline"><span class="amber">13:59:09</span> WARN redis-sentinel 重连 1 次</div>
+<div class="logline"><span class="cyan">13:59:11</span> INFO 配置热载 <span class="dim">rev=8f21c</span></div>
+    </div>
+    <div class="dim">… <span class="cursor"></span></div>
+  </div>
+
+  <div class="frame" id="sec-cmd">
+    <div class="frame-title">┌─ [命令行]</div>
+    <div class="cmdline"><span class="amber glow">p-01:~$</span>&nbsp;<input id="cmd" placeholder="输入命令回车，如 status" autocomplete="off"></div>
+    <div class="log faint" id="out" style="margin-top:6px">status / deploy / rollback / alerts / clear</div>
+  </div>
+
+  <div class="frame" id="sec-alert">
+    <div class="frame-title">┌─ [告警] ────── 2 条</div>
+    <div class="logline"><span class="amber">WARN</span> <span class="dim">14:02</span> worker-fx-01 磁盘 IO 延迟 <span class="amber">218ms</span></div>
+    <div class="logline ind1"><span class="faint">建议：扩容队列分区</span></div>
+    <div class="logline"><span class="cyan">INFO</span> <span class="dim">13:47</span> 证书 phos-dev.crt 距到期 <span class="cyan">23d</span></div>
+    <div style="margin-top:6px;white-space:pre">
+      <button class="btn" onclick="receipt(this,'DONE 已确认 1 条')">[ 确认 ]</button>
+      <span id="r-alert" class="dim"></span>
+    </div>
+  </div>
+
+  <div class="dim ind1">▚▞ 磷光运维（虚构演示品牌）· 字符即界面，光标即呼吸</div>
+</div>
+
+<script>
+(function(){
+  var c=document.getElementById('clock');
+  function tick(){var d=new Date();c.textContent=(''+d.getHours()).padStart(2,'0')+':'+(''+d.getMinutes()).padStart(2,'0');}
+  tick();setInterval(tick,30000);
+  // 分区跳转（移动端：多栏降为单列流 + 字符 tab 定位）
+  window.go=function(id,btn){
+    var t=document.querySelectorAll('#tabs button');
+    for(var i=0;i<t.length;i++)t[i].classList.remove('cur');
+    btn.classList.add('cur');
+    document.getElementById(id).scrollIntoView({behavior:'auto',block:'start'});
+  };
+  // 日志追加
+  var log=document.getElementById('log'),n=0;
+  var pool=[
+    '<span class="dim">T+0.0s</span> GET /healthz 200 <span class="dim">2ms</span>',
+    '<span class="dim">T+3.2s</span> canary shard-6 命中率 5.02%',
+    '<span class="cyan">T+6.1s</span> INFO 指标批量 flush 完成',
+    '<span class="amber">T+12.7s</span> WARN 队列延迟抬升 14ms'
+  ];
+  setInterval(function(){
+    var d=document.createElement('div');d.className='logline';d.innerHTML=pool[n%pool.length];n++;
+    log.appendChild(d);
+    while(log.children.length>30)log.removeChild(log.firstChild);
+  },3000);
+  // 灰度推进（阶跃）
+  window.advance=function(btn){
+    var st=document.getElementById('stage4');
+    var parts=st.textContent.split(/(?=[░]*$)/);
+    var m=st.textContent.match(/^([█░]*)(.*)$/);
+    var filled=(m[1].match(/█/g)||[]).length;
+    if(filled>=10){receipt(btn,'DONE #2317 全量完成');return;}
+    filled++;st.textContent='█'.repeat(filled)+'░'.repeat(10-filled)+m[2];
+    if(filled>=10)receipt(btn,'DONE #2317 全量完成');
+    else receipt(btn,'OK 灰度上调至 '+(filled*10)+'%');
+  };
+  // 回执
+  window.receipt=function(btn,msg){var el=btn.parentNode.querySelector('[id^="r-"]');el.textContent=' >> '+msg;};
+  // 行选中
+  window.selRow=function(el){
+    var rows=el.closest('.frame').querySelectorAll('.row');
+    for(var i=0;i<rows.length;i++)rows[i].classList.remove('sel');
+    el.classList.add('sel');
+    el.closest('.frame').querySelector('.ind1.faint').textContent='选中主机：'+el.textContent.trim().replace(/^[▸ ]+/,'');
+  };
+  // 命令行
+  var ci=document.getElementById('cmd'),out=document.getElementById('out');
+  ci.addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;
+    var v=ci.value.trim();ci.value='';if(!v)return;
+    var cmd=v.split(/\s+/)[0].toLowerCase();
+    var r;
+    if(cmd==='status')r='集群 OK 4/4 · 错误率 0.03% · P99 142ms';
+    else if(cmd==='deploy')r='DONE 部署任务已入队 #2321';
+    else if(cmd==='rollback')r='DONE 已回滚至 build #2316';
+    else if(cmd==='alerts')r='2 条：1 WARN 1 INFO';
+    else if(cmd==='clear'){out.textContent='';return;}
+    else r='ERR 未知命令：'+cmd+'（可用：status deploy rollback alerts clear）';
+    out.innerHTML='<span class="amber">$</span> '+v.replace(/</g,'&lt;')+'<br><span class="glow">'+r+'</span>';
+  });
+})();
+</script>
+</body>
+</html>

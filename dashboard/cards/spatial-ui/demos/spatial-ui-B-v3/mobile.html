@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星屿 Astrolane · 随身观星</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "SF Pro Display", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+    background: radial-gradient(140% 80% at 50% 0%, #3A4C6E 0%, #2B3A55 50%, #1E2A40 100%);
+    color: #D8E4F0;
+    min-height: 100vh;
+    padding-bottom: 108px;
+    overflow-x: hidden;
+  }
+  #space { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .nebula {
+    position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0;
+  }
+  .nebula.n1 { width: 340px; height: 300px; left: -80px; top: -60px; background: rgba(143,168,200,0.15); }
+  .nebula.n2 { width: 300px; height: 260px; right: -70px; bottom: 20%; background: rgba(90,120,170,0.13); }
+
+  .top {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 12px;
+    padding: 28px 24px 8px;
+  }
+  .logo {
+    width: 42px; height: 42px; border-radius: 14px;
+    background: linear-gradient(150deg, rgba(242,247,252,0.9), rgba(143,168,200,0.5));
+    box-shadow: 0 8px 24px rgba(10,16,30,0.4), inset 0 1px 0 rgba(255,255,255,0.6);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .logo svg { width: 22px; height: 22px; stroke: #2B3A55; }
+  .bt { font-size: 20px; font-weight: 700; letter-spacing: 3px; color: rgba(242,247,252,0.92); }
+  .be { font-size: 12px; font-weight: 600; letter-spacing: 4px; color: rgba(143,168,200,0.85); margin-top: 2px; }
+  .top .tip {
+    margin-left: auto; font-size: 13px; padding: 8px 14px; border-radius: 999px;
+    color: rgba(143,168,200,0.9);
+    background: rgba(216,228,240,0.10);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+
+  .stack { position: relative; z-index: 1; padding: 16px 20px 0; display: flex; flex-direction: column; gap: 22px; }
+
+  .glass {
+    position: relative;
+    background: linear-gradient(160deg, rgba(216,228,240,0.22) 0%, rgba(216,228,240,0.10) 100%);
+    backdrop-filter: blur(26px) saturate(1.3);
+    -webkit-backdrop-filter: blur(26px) saturate(1.3);
+    border-radius: 24px;
+    box-shadow:
+      0 20px 60px rgba(10, 16, 30, 0.45),
+      0 4px 14px rgba(10, 16, 30, 0.25),
+      inset 0 1px 0 rgba(255,255,255,0.28);
+    padding: 14px 24px 28px;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+  }
+  .glass:hover { background: linear-gradient(160deg, rgba(216,228,240,0.28) 0%, rgba(216,228,240,0.14) 100%); }
+  .glass:active { transform: scale(0.97); }
+
+  .wbar { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
+  .wbar .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(216,228,240,0.35); }
+  .wbar .dot:first-child { background: rgba(216,228,240,0.6); }
+  .wbar .wtitle { margin-left: auto; font-size: 15px; font-weight: 600; letter-spacing: 2px; color: rgba(216,228,240,0.72); }
+
+  /* 主面板（中景，最实） */
+  .main { background: linear-gradient(160deg, rgba(216,228,240,0.30) 0%, rgba(216,228,240,0.14) 100%); }
+  .eyebrow { margin-top: 22px; font-size: 15px; font-weight: 600; letter-spacing: 4px; color: rgba(143,168,200,0.95); }
+  .target-name { margin-top: 10px; font-size: 34px; font-weight: 700; line-height: 1.25; color: #F2F7FC; }
+  .target-sub { margin-top: 8px; font-size: 17px; color: rgba(216,228,240,0.85); line-height: 1.6; }
+  .star-visual {
+    margin-top: 22px; height: 170px; border-radius: 20px;
+    background:
+      radial-gradient(circle at 62% 44%, rgba(242,247,252,0.95) 0px, rgba(242,247,252,0.35) 13px, transparent 55px),
+      radial-gradient(circle at 62% 44%, rgba(143,168,200,0.4) 0px, transparent 100px),
+      linear-gradient(150deg, rgba(30,42,64,0.55), rgba(43,58,85,0.35));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    position: relative; overflow: hidden;
+  }
+  .star-visual::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 18% 30%, rgba(216,228,240,0.9) 1.5px, transparent 3px),
+      radial-gradient(circle at 30% 70%, rgba(216,228,240,0.7) 1px, transparent 2px),
+      radial-gradient(circle at 82% 22%, rgba(216,228,240,0.8) 1.5px, transparent 3px),
+      radial-gradient(circle at 70% 76%, rgba(216,228,240,0.6) 1px, transparent 2px);
+  }
+  .stat-row { margin-top: 20px; display: flex; gap: 12px; }
+  .stat {
+    flex: 1; padding: 12px 14px; border-radius: 16px;
+    background: rgba(216,228,240,0.10);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+  }
+  .stat .k { font-size: 14px; color: rgba(143,168,200,0.95); font-weight: 600; }
+  .stat .v { margin-top: 4px; font-size: 22px; font-weight: 700; color: #F2F7FC; }
+  .stat .u { font-size: 13px; font-weight: 400; color: rgba(216,228,240,0.6); margin-left: 3px; }
+
+  /* 远景面板：更暗更虚 */
+  .back {
+    background: linear-gradient(160deg, rgba(143,168,200,0.15) 0%, rgba(143,168,200,0.06) 100%);
+    box-shadow:
+      0 14px 44px rgba(10, 16, 30, 0.4),
+      inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+  .side-h {
+    margin-top: 18px; display: flex; align-items: center; gap: 10px;
+    font-size: 18px; font-weight: 600; color: rgba(216,228,240,0.9); letter-spacing: 2px;
+  }
+  .side-h svg { width: 20px; height: 20px; stroke: rgba(216,228,240,0.85); }
+
+  .queue-item {
+    margin-top: 14px; display: flex; align-items: center; gap: 12px;
+    padding: 13px 14px; border-radius: 16px;
+    background: rgba(216,228,240,0.08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    transition: background 0.25s ease;
+  }
+  .queue-item:active { background: rgba(216,228,240,0.18); }
+  .qi-time { font-size: 14px; font-weight: 600; color: rgba(143,168,200,1); min-width: 48px; }
+  .qi-name { font-size: 16px; font-weight: 600; color: rgba(242,247,252,0.92); }
+  .qi-tag { margin-left: auto; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(216,228,240,0.14); color: rgba(216,228,240,0.8); flex-shrink: 0; }
+  .qi-tag.live { background: rgba(216,228,240,0.28); color: #F2F7FC; font-weight: 600; }
+
+  .env-item { margin-top: 18px; }
+  .env-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .env-k { font-size: 15px; color: rgba(216,228,240,0.78); }
+  .env-v { font-size: 18px; font-weight: 700; color: #F2F7FC; }
+  .env-bar { margin-top: 8px; height: 7px; border-radius: 999px; background: rgba(216,228,240,0.10); overflow: hidden; }
+  .env-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, rgba(143,168,200,0.8), rgba(216,228,240,0.95)); }
+
+  /* 底部 Tab（移动原生导航） */
+  .tabbar {
+    position: fixed; left: 16px; right: 16px; bottom: 20px; z-index: 5;
+    display: flex; justify-content: space-around; padding: 8px 10px; border-radius: 28px;
+    background: rgba(216,228,240,0.20);
+    backdrop-filter: blur(28px) saturate(1.4);
+    -webkit-backdrop-filter: blur(28px) saturate(1.4);
+    box-shadow: 0 16px 44px rgba(10,16,30,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .tab {
+    width: 60px; height: 56px; border: none; border-radius: 20px; background: transparent;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    color: rgba(143,168,200,0.95); cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .tab svg { width: 24px; height: 24px; stroke: currentColor; }
+  .tab span { font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+  .tab.on { background: rgba(216,228,240,0.24); color: #F2F7FC; }
+</style>
+</head>
+<body>
+<canvas id="space"></canvas>
+<div class="nebula n1"></div>
+<div class="nebula n2"></div>
+
+<header class="top">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+    </svg>
+  </div>
+  <div>
+    <div class="bt">星屿 · 随身</div>
+    <div class="be">ASTROLANE MOBILE</div>
+  </div>
+  <div class="tip">轻捏确认</div>
+</header>
+
+<main class="stack">
+  <!-- 主目标（中景） -->
+  <section class="glass main">
+    <div class="wbar"><span class="dot"></span><span class="dot"></span><span class="wtitle">深空目标</span></div>
+    <div class="eyebrow">实时观测 · 贺兰山北麓</div>
+    <h1 class="target-name">M42 猎户座大星云</h1>
+    <div class="target-sub">距离 1,344 光年 · 视面积 85′×60′</div>
+    <div class="star-visual"></div>
+    <div class="stat-row">
+      <div class="stat"><div class="k">曝光</div><div class="v">128<span class="u">秒</span></div></div>
+      <div class="stat"><div class="k">视宁度</div><div class="v">0.8<span class="u">″</span></div></div>
+      <div class="stat"><div class="k">信噪比</div><div class="v">42<span class="u">dB</span></div></div>
+    </div>
+  </section>
+
+  <!-- 观测队列（远景，更暗） -->
+  <section class="glass back">
+    <div class="wbar"><span class="dot"></span><span class="dot"></span><span class="wtitle">观测队列</span></div>
+    <div class="side-h">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>
+      </svg>
+      今日行程
+    </div>
+    <div class="queue-item"><span class="qi-time">20:30</span><span class="qi-name">M42 猎户座大星云</span><span class="qi-tag live">观测中</span></div>
+    <div class="queue-item"><span class="qi-time">21:45</span><span class="qi-name">土星环面测量</span><span class="qi-tag">排队</span></div>
+    <div class="queue-item"><span class="qi-time">22:30</span><span class="qi-name">NGC 863 星系巡天</span><span class="qi-tag">排队</span></div>
+    <div class="queue-item"><span class="qi-time">23:15</span><span class="qi-name">月球第谷环形山</span><span class="qi-tag">排队</span></div>
+  </section>
+
+  <!-- 台址环境（远景） -->
+  <section class="glass back">
+    <div class="wbar"><span class="dot"></span><span class="dot"></span><span class="wtitle">台址环境</span></div>
+    <div class="env-item">
+      <div class="env-top"><span class="env-k">大气透明度</span><span class="env-v">92%</span></div>
+      <div class="env-bar"><div class="env-fill" style="width:92%"></div></div>
+    </div>
+    <div class="env-item">
+      <div class="env-top"><span class="env-k">夜天光背景</span><span class="env-v">21.6 mag</span></div>
+      <div class="env-bar"><div class="env-fill" style="width:86%"></div></div>
+    </div>
+    <div class="env-item">
+      <div class="env-top"><span class="env-k">相对湿度</span><span class="env-v">38%</span></div>
+      <div class="env-bar"><div class="env-fill" style="width:38%"></div></div>
+    </div>
+    <div class="env-item">
+      <div class="env-top"><span class="env-k">地面风速</span><span class="env-v">3.2 m/s</span></div>
+      <div class="env-bar"><div class="env-fill" style="width:27%"></div></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button class="tab on">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>
+    </svg><span>观测</span>
+  </button>
+  <button class="tab">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>
+    </svg><span>队列</span>
+  </button>
+  <button class="tab">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>
+    </svg><span>星图</span>
+  </button>
+  <button class="tab">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>
+    </svg><span>我的</span>
+  </button>
+</nav>
+
+<script>
+  const cv = document.getElementById('space'), ctx = cv.getContext('2d');
+  let W, H, ps = [];
+  function resize() {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    ps = Array.from({length: 50}, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.6 + 0.4, s: Math.random() * 0.22 + 0.05,
+      a: Math.random() * 0.5 + 0.15, ph: Math.random() * Math.PI * 2
+    }));
+  }
+  resize(); addEventListener('resize', resize);
+  function tick(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of ps) {
+      p.y -= p.s; if (p.y < -4) { p.y = H + 4; p.x = Math.random() * W; }
+      const tw = p.a * (0.6 + 0.4 * Math.sin(t / 900 + p.ph));
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7);
+      ctx.fillStyle = 'rgba(216,228,240,' + tw.toFixed(3) + ')'; ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // 捏合带回弹（触控按压反馈）
+  document.querySelectorAll('.glass, .tab').forEach(el => {
+    el.addEventListener('pointerdown', () => {
+      el.style.transform = 'scale(0.97)';
+    });
+    const up = () => {
+      el.style.transition = 'transform 0.4s cubic-bezier(0.34,1.56,0.64,1)';
+      el.style.transform = '';
+    };
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointerleave', up);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>PHOSPHOR-OPS 磷光运维 · 部署控制台</title>
+<style>
+:root{
+  --bg:#0C1A0C;
+  --fg:#39FF14;
+  --fg-dim:rgba(57,255,20,0.55);
+  --fg-faint:rgba(57,255,20,0.28);
+  --amber:#FFB23E;
+  --red:#FF5555;
+  --cyan:#55FFFF;
+  --invert-bg:#39FF14;
+  --invert-fg:#0C1A0C;
+  --mono:'JetBrains Mono','IBM Plex Mono','Cascadia Mono','Noto Sans Mono CJK SC',Consolas,'Courier New',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0;}
+html,body{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:14px;line-height:1.55;}
+body{min-height:100vh;padding:16px 24px 32px;position:relative;overflow-x:hidden;}
+/* CRT 材质：极细扫描线 + 弧面暗角 */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0.10) 0px,rgba(0,0,0,0.10) 1px,transparent 1px,transparent 3px);}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:10;
+  box-shadow:inset 0 0 140px rgba(0,0,0,0.55);}
+.glow{text-shadow:0 0 4px rgba(57,255,20,0.45);}
+.amber{color:var(--amber);text-shadow:0 0 4px rgba(255,178,62,0.4);}
+.red{color:var(--red);}
+.cyan{color:var(--cyan);}
+.dim{color:var(--fg-dim);}
+.faint{color:var(--fg-faint);}
+a{color:var(--fg);text-decoration:none;}
+/* 布局：字符网格三栏 */
+.topbar{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--fg-faint);padding-bottom:10px;margin-bottom:14px;}
+.brand{font-size:14px;letter-spacing:1px;}
+.cols{display:grid;grid-template-columns:300px 1fr 340px;gap:20px;align-items:start;}
+.frame{border:1px solid var(--fg-faint);padding:12px 14px;}
+.frame-title{color:var(--fg-dim);margin-bottom:8px;}
+.group{margin-bottom:14px;}
+.group:last-child{margin-bottom:0;}
+/* 层级：缩进 2 空格 = 2ch */
+.ind1{padding-left:2ch;}
+.ind2{padding-left:4ch;}
+.ind3{padding-left:6ch;}
+/* 控件：字符而非盒子 */
+.btn{display:inline-block;background:none;border:none;color:var(--fg);font-family:var(--mono);font-size:14px;line-height:1.55;cursor:pointer;padding:0;text-shadow:0 0 4px rgba(57,255,20,0.45);}
+.btn:hover,.btn:focus-visible{background:var(--invert-bg);color:var(--invert-fg);text-shadow:none;outline:none;}
+.btn-amber{color:var(--amber);text-shadow:0 0 4px rgba(255,178,62,0.4);}
+.btn-amber:hover,.btn-amber:focus-visible{background:var(--amber);color:var(--invert-fg);text-shadow:none;}
+/* 反色选中行 */
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:1px 6px;margin:0 -6px;cursor:pointer;}
+.row:hover,.row.sel{background:var(--invert-bg);color:var(--invert-fg);text-shadow:none;}
+.row:hover .sub,.row.sel .sub{color:var(--invert-fg);opacity:0.7;}
+.sub{color:var(--fg-dim);}
+/* 输入行 */
+.cmdline{display:flex;gap:0;align-items:baseline;}
+.cmdline input{flex:1;background:none;border:none;color:var(--fg);font-family:var(--mono);font-size:14px;caret-color:var(--fg);outline:none;}
+.cmdline input::placeholder{color:var(--fg-faint);}
+/* 进度条：█░ 字符 */
+.bar{letter-spacing:0;white-space:pre;}
+/* 光标呼吸 */
+.cursor{display:inline-block;width:0.62em;height:1.1em;background:var(--fg);vertical-align:text-bottom;animation:blink 1s steps(1,end) infinite;box-shadow:0 0 4px rgba(57,255,20,0.5);}
+.cursor.amberc{background:var(--amber);box-shadow:0 0 4px rgba(255,178,62,0.5);}
+@keyframes blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+/* 日志流 */
+.log{white-space:pre-wrap;word-break:break-all;}
+.logline{opacity:0;animation:appear 1ms steps(1,end) forwards;}
+@keyframes appear{to{opacity:1;}}
+/* 表格对齐成列 */
+table{border-collapse:collapse;width:100%;font-size:14px;}
+td{padding:1px 0;vertical-align:top;}
+td.k{color:var(--fg-dim);padding-right:2ch;white-space:nowrap;}
+/* ASCII 横幅 */
+pre.ascii{font-family:var(--mono);font-size:12px;line-height:1.25;color:var(--fg-dim);white-space:pre;overflow:hidden;}
+.divider{color:var(--fg-faint);white-space:pre;overflow:hidden;}
+.badge{display:inline-block;padding:0 4px;}
+.badge.ok{background:var(--fg);color:var(--invert-fg);}
+.badge.warn{background:var(--amber);color:var(--invert-fg);}
+.badge.err{background:var(--red);color:var(--invert-fg);}
+.badge.info{background:var(--cyan);color:var(--invert-fg);}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;}
+.stat b{font-weight:normal;}
+@media (prefers-reduced-motion:reduce){.cursor,.logline{animation:none;}.cursor{opacity:1;}.logline{opacity:1;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand glow">▚▞ PHOSPHOR-OPS 磷光运维 <span class="faint">v2.7.1</span> <span class="dim">/ 部署控制台</span></div>
+  <div class="dim">ops@prod-cluster-01 <span class="amber">$</span> session 47h12m · <span id="clock" class="glow">--:--:--</span><span class="cursor"></span></div>
+</div>
+<pre class="ascii glow"> ┌─┐┬ ┬┌─┐┌┬┐┌─┐┌┐┌   ┌─┐┌─┐┌┐┌┌─┐┌─┐┬    ┌─┐┌─┐┌┐┌
+ │  ├─┤├─┤│││├─┤│││───│ │├─┤│││├┤ ├─┤│    │ │├─┤│││
+ └─┘┴ ┴┴ ┴┴ ┴┴ ┴┘└┘   └─┘┴ ┴┘└┘└  ┴ ┴┴─┐  └─┘┴ ┴┘└┘──OPSF</pre>
+<pre class="divider">// ─────────────────────────────────────────────────────────────────────────────</pre>
+
+<div class="cols">
+  <!-- 左栏：主机 + 告警 -->
+  <div>
+    <div class="frame">
+      <div class="frame-title">┌─ [主机 HOSTS] ──────────── 4/4 在线</div>
+      <div class="row sel" onclick="selRow(this)"><span class="glow">▸ gw-edge-01</span><span class="sub">10.0.0.1</span></div>
+      <div class="row" onclick="selRow(this)"><span>  api-core-02</span><span class="sub">10.0.0.2</span></div>
+      <div class="row" onclick="selRow(this)"><span>  api-core-03</span><span class="sub">10.0.0.3</span></div>
+      <div class="row" onclick="selRow(this)"><span class="amber">  worker-fx-01</span><span class="sub">10.0.0.4</span></div>
+      <div class="group"></div>
+      <table>
+        <tr><td class="k">CPU</td><td class="bar glow">████████░░░░░░░░ 51%</td></tr>
+        <tr><td class="k">MEM</td><td class="bar glow">████████████░░░░ 74%</td></tr>
+        <tr><td class="k">DISK</td><td class="bar glow">█████░░░░░░░░░░░ 33%</td></tr>
+        <tr><td class="k">NET</td><td class="bar glow">██░░░░░░░░░░░░░░ 12%</td></tr>
+      </table>
+    </div>
+    <div class="group"></div>
+    <div class="frame">
+      <div class="frame-title">┌─ [告警 ALERTS] ────────────── 2 条</div>
+      <div class="logline"><span class="amber">WARN</span> <span class="dim">14:02:11</span> worker-fx-01 磁盘 IO 延迟 <span class="amber">218ms</span></div>
+      <div class="logline ind1"><span class="faint">建议：扩容队列分区 / 重试阈值上调</span></div>
+      <div class="logline"><span class="cyan">INFO</span> <span class="dim">13:47:56</span> 证书 phos-dev.crt 距到期 <span class="cyan">23d</span></div>
+      <div class="group"></div>
+      <button class="btn" onclick="receipt(this,'DONE 已确认 1 条告警')">[ 确认告警 ]</button>
+      <span id="r-alarm" class="dim"></span>
+    </div>
+  </div>
+
+  <!-- 中栏：流水线 + 日志 -->
+  <div>
+    <div class="frame">
+      <div class="frame-title">┌─ [部署流水线 PIPELINE] ── build #2317 · 分支 release/2.7</div>
+      <table>
+        <tr><td class="k">1 checkout</td><td class="bar dim">██████████████████</td><td class="dim">2.1s</td><td><span class="badge ok">OK</span></td></tr>
+        <tr><td class="k">2 build</td><td class="bar dim">██████████████████</td><td class="dim">48.3s</td><td><span class="badge ok">OK</span></td></tr>
+        <tr><td class="k">3 unit-test</td><td class="bar dim">██████████████████</td><td class="dim">61.7s</td><td><span class="badge ok">OK</span> <span class="faint">412 passed</span></td></tr>
+        <tr><td class="k">4 canary 5%</td><td id="stage4" class="bar glow">██████████░░░░░░░░</td><td class="dim">进行中</td><td><span class="badge info">RUN</span></td></tr>
+        <tr><td class="k">5 full-roll</td><td class="bar faint">░░░░░░░░░░░░░░░░░░</td><td class="faint">等待</td><td><span class="faint">──</span></td></tr>
+      </table>
+      <div class="group"></div>
+      <div class="ind1 dim">错误率 <span class="glow">0.03%</span> · P99 <span class="glow">142ms</span> · 灰度样本 <span class="glow">3,204</span> 请求</div>
+      <div class="group"></div>
+      <button class="btn glow" onclick="advance(this)">[ 继续全量 ]</button>  <button class="btn btn-amber" onclick="receipt(this,'ERR 需二次口令：ops 级操作已挂起')">[ 暂停 ]</button>  <button class="btn" onclick="receipt(this,'DONE 回滚预案 r-88 已生成')">[ 回滚预案 ]</button>
+      <span id="r-pipe" class="dim"></span>
+    </div>
+    <div class="group"></div>
+    <div class="frame">
+      <div class="frame-title">┌─ [实时日志 TAIL -F] ──── api-core-02 · 每 3s 追加</div>
+      <div class="log" id="log">
+<div class="logline"><span class="dim">13:59:02.114</span> GET /v2/metrics 200 <span class="dim">18ms</span></div>
+<div class="logline"><span class="dim">13:59:04.901</span> canary 路由命中 shard-7 <span class="faint">weight=5%</span></div>
+<div class="logline"><span class="dim">13:59:07.330</span> PUT /v2/deploy/2317 202 <span class="dim">44ms</span></div>
+<div class="logline"><span class="amber">13:59:09.552</span> WARN 上游 redis-sentinel 重连 1 次</div>
+<div class="logline"><span class="cyan">13:59:11.008</span> INFO 配置热载完成 <span class="dim">rev=8f21c</span></div>
+<div class="logline"><span class="dim">13:59:13.779</span> GET /healthz 200 <span class="dim">3ms</span></div>
+      </div>
+      <div class="dim">… <span id="tcursor" class="cursor"></span></div>
+    </div>
+  </div>
+
+  <!-- 右栏：命令行 + 队列 -->
+  <div>
+    <div class="frame">
+      <div class="frame-title">┌─ [命令行 SHELL] ──── 输入指令回车执行</div>
+      <div class="cmdline"><span class="amber glow">ops@p-01:~$</span>&nbsp;<input id="cmd" placeholder="输入命令，如 help" autocomplete="off"></div>
+      <div class="group"></div>
+      <div class="log" id="out">
+<div class="dim">磷光运维 shell v2.7.1 · 可用命令：</div>
+<div class="ind1"><span class="glow">status</span>      集群状态总览</div>
+<div class="ind1"><span class="glow">deploy</span>     发起部署 <span class="faint">deploy &lt;分支&gt;</span></div>
+<div class="ind1"><span class="glow">rollback</span>   回滚到上一版本</div>
+<div class="ind1"><span class="glow">alerts</span>     告警列表</div>
+<div class="ind1"><span class="glow">clear</span>      清屏</div>
+      </div>
+    </div>
+    <div class="group"></div>
+    <div class="frame">
+      <div class="frame-title">┌─ [任务队列 QUEUE] ─────── 3 项待发</div>
+      <div class="row" onclick="selRow(this)"><span>#2318 api-hotfix-签发</span><span class="sub">排队</span></div>
+      <div class="row" onclick="selRow(this)"><span>#2319 全量证书轮换</span><span class="sub">排队</span></div>
+      <div class="row" onclick="selRow(this)"><span class="amber">#2320 数据迁移 m-04</span><span class="sub">需审批</span></div>
+      <div class="group"></div>
+      <div class="statgrid">
+        <div class="stat"><span class="dim">今日部署</span> <b class="glow">6</b></div>
+        <div class="stat"><span class="dim">成功率</span> <b class="glow">100%</b></div>
+        <div class="stat"><span class="dim">平均耗时</span> <b class="glow">118s</b></div>
+        <div class="stat"><span class="dim">回滚次数</span> <b class="glow">0</b></div>
+      </div>
+    </div>
+    <div class="group"></div>
+    <div class="frame">
+      <div class="frame-title">┌─ [关于 ABOUT]</div>
+      <div class="faint">PHOSPHOR-OPS 磷光运维（虚构演示品牌）</div>
+      <div class="faint">字符即界面，光标即呼吸。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 时钟
+  var c=document.getElementById('clock');
+  function tick(){var d=new Date();c.textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(function(n){return(''+n).length<2?'0'+n:''+n}).join(':');}
+  tick();setInterval(tick,1000);
+  // 日志追加（滚动追加，线性出现）
+  var log=document.getElementById('log'),n=0;
+  var pool=[
+    '<span class="dim">T+0.0s</span> GET /v2/metrics 200 <span class="dim">21ms</span>',
+    '<span class="dim">T+3.2s</span> canary shard-6 命中率 5.02% <span class="dim">正常</span>',
+    '<span class="cyan">T+6.1s</span> INFO 指标上报批量 flush 完成',
+    '<span class="dim">T+9.4s</span> GET /healthz 200 <span class="dim">2ms</span>',
+    '<span class="amber">T+12.7s</span> WARN 队列 worker-fx-01 延迟抬升'
+  ];
+  setInterval(function(){
+    var d=document.createElement('div');d.className='logline';d.innerHTML=pool[n%pool.length];n++;
+    log.appendChild(d);
+    while(log.children.length>40)log.removeChild(log.firstChild);
+  },3000);
+  // 灰度推进（阶跃：一次一格）
+  window.advance=function(btn){
+    var st=document.getElementById('stage4');
+    var m=st.textContent.match(/^([█░]*)(.*)$/);
+    var bars=m[1],filled=(bars.match(/█/g)||[]).length;
+    if(filled>=18){st.textContent='█'.repeat(18)+m[2].replace('进行中','完成');receipt(btn,'DONE build #2317 全量发布完成');return;}
+    filled++;st.textContent='█'.repeat(filled)+'░'.repeat(18-filled)+m[2];
+    if(filled>=18){st.textContent='█'.repeat(18)+' 完成';receipt(btn,'DONE build #2317 全量发布完成');}
+    else{receipt(btn,'OK 灰度比例上调至 '+(Math.round(filled/18*100))+'%');}
+  };
+  // 回执：OK/ERR/DONE，即时、无缓动
+  window.receipt=function(btn,msg){var el=btn.parentNode.querySelector('[id^="r-"]')||document.getElementById('r-pipe');el.textContent='  >> '+msg;};
+  // 行选中（反色）
+  window.selRow=function(el){var p=el.parentNode;var rows=p.querySelectorAll('.row');for(var i=0;i<rows.length;i++)rows[i].classList.remove('sel');el.classList.add('sel');};
+  // 命令行
+  var ci=document.getElementById('cmd'),out=document.getElementById('out');
+  ci.addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;
+    var v=ci.value.trim();ci.value='';if(!v)return;
+    var line=document.createElement('div');
+    line.innerHTML='<span class="amber">ops@p-01:~$</span> '+v.replace(/</g,'&lt;');
+    out.appendChild(line);
+    var r=document.createElement('div');
+    var cmd=v.split(/\s+/)[0].toLowerCase();
+    if(cmd==='help'){r.innerHTML='<span class="dim">见上方命令表；试试 status</span>';}
+    else if(cmd==='status'){r.innerHTML='集群 <span class="badge ok">OK</span> 4/4 在线 · 错误率 <span class="glow">0.03%</span> · P99 <span class="glow">142ms</span>';}
+    else if(cmd==='deploy'){r.innerHTML='DONE 部署任务已入队 <span class="faint">#2321 '+v.replace(/</g,'&lt;')+'</span>';}
+    else if(cmd==='rollback'){r.innerHTML='DONE 已回滚至 build #2316 <span class="dim">耗时 41s</span>';}
+    else if(cmd==='alerts'){r.innerHTML='2 条：<span class="amber">1 WARN</span> <span class="cyan">1 INFO</span>';}
+    else if(cmd==='clear'){out.innerHTML='';return;}
+    else{r.innerHTML='<span class="red">ERR</span> 未知命令：'+cmd.replace(/</g,'&lt;')+' <span class="faint">（输入 help）</span>';}
+    out.appendChild(r);
+    while(out.children.length>30)out.removeChild(out.firstChild);
+  });
+})();
+</script>
+</body>
+</html>

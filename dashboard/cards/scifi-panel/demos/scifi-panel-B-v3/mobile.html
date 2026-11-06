@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>玄枢-7 移动战术终端 // XUANSHU-7 MOBILE</title>
+<style>
+  :root{
+    --bg:#0E0B02;
+    --amber:#FFB23E;
+    --amber-dim:rgba(255,178,62,.55);
+    --amber-faint:rgba(255,178,62,.18);
+    --grid:rgba(255,178,62,.08);
+    --alert:#E8542A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--bg);color:var(--amber);}
+  body{
+    font-family:"IBM Plex Mono","VT323","Courier New",Consolas,monospace;
+    font-size:14px;line-height:1.5;letter-spacing:.03em;
+    position:relative;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:61;
+    background:radial-gradient(ellipse 130% 110% at 50% 50%,transparent 60%,rgba(0,0,0,.55) 100%);
+  }
+  .scanbeam{
+    position:fixed;left:0;right:0;height:2px;z-index:62;pointer-events:none;
+    background:rgba(255,178,62,.06);
+    animation:beam 7s linear infinite;
+  }
+  @keyframes beam{from{top:-2px}to{top:100vh}}
+
+  /* 顶栏（移动精简，替代桌面多栏头） */
+  .top{
+    padding:14px 16px 12px;border-bottom:1px solid var(--amber-dim);
+    display:flex;justify-content:space-between;align-items:baseline;
+    position:relative;z-index:10;
+  }
+  .top .t1{font-size:16px;letter-spacing:.12em;}
+  .top .t2{font-size:11px;color:var(--amber-dim);text-align:right;text-transform:uppercase;}
+  .top .live{color:var(--amber);}
+  .blink{animation:blink 1.2s steps(2) infinite;}
+  @keyframes blink{50%{opacity:0}}
+
+  /* 分页切换（移动信息架构：地图 / 目标 / 日志） */
+  .tabs{
+    display:flex;border-bottom:1px solid var(--amber-dim);position:relative;z-index:10;
+  }
+  .tabs button{
+    flex:1;background:none;border:none;color:var(--amber-dim);
+    font:inherit;font-size:12px;letter-spacing:.16em;padding:10px 0;text-transform:uppercase;
+    border-bottom:2px solid transparent;cursor:pointer;
+  }
+  .tabs button.on{color:var(--amber);border-bottom-color:var(--amber);}
+  .view{display:none;padding:14px 16px 28px;position:relative;z-index:10;}
+  .view.on{display:block;}
+
+  .panel{border:1px solid var(--amber-dim);padding:12px 14px;margin-bottom:14px;}
+  .panel h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px dashed var(--amber-dim);padding-bottom:6px;margin-bottom:10px;}
+  .panel h3 span{color:var(--amber-dim);float:right;font-weight:400;}
+  .kv{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;}
+  .kv .k{color:var(--amber-dim);text-transform:uppercase;font-size:11px;letter-spacing:.1em;}
+  .kv .v{text-align:right;font-variant-numeric:tabular-nums;}
+  .bar{height:8px;border:1px solid var(--amber-dim);margin-top:4px;position:relative;}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--amber-faint);border-right:2px solid var(--amber);}
+
+  .tac{border:1px solid var(--amber-dim);position:relative;}
+  .tac .cap{position:absolute;top:6px;left:8px;font-size:10px;letter-spacing:.16em;color:var(--amber-dim);z-index:5;}
+  .tac svg{display:block;width:100%;height:auto;}
+  .sl-label{fill:var(--amber-dim);font-family:inherit;font-size:11px;letter-spacing:1px;}
+  .sl-line{stroke:var(--amber);fill:none;}
+  .sl-dash{stroke:var(--amber);fill:none;stroke-dasharray:6 5;}
+  .sl-faint{stroke:var(--grid);}
+  .sl-dot{fill:var(--amber);}
+  .draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3s linear forwards;}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .tgt{animation:blink 1.4s steps(2) infinite;}
+  .tgt2{animation:blink 2.1s steps(2) infinite;}
+  .lockbox{animation:blink 1s steps(2) infinite;}
+  .trail{stroke:var(--amber-faint);fill:none;}
+
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  th{text-align:left;font-size:10px;letter-spacing:.14em;color:var(--amber-dim);text-transform:uppercase;border-bottom:1px solid var(--amber-dim);padding:4px 4px;}
+  td{padding:6px 4px;border-bottom:1px dashed var(--amber-faint);font-variant-numeric:tabular-nums;}
+  td.num{text-align:right;}
+  tr.sel td{background:var(--amber-faint);}
+  .stat{font-size:10px;letter-spacing:.1em;color:var(--amber-dim);}
+
+  .log p{padding:3px 0;font-size:12px;color:var(--amber-dim);}
+  .log p b{color:var(--amber);font-weight:400;}
+  .log p.alarm{color:var(--alert);}
+  .log p.cur{color:var(--amber);}
+  .blinkc{animation:blink 1s steps(2) infinite;}
+
+  .foot{
+    padding:10px 16px 14px;border-top:1px solid var(--amber-dim);
+    display:flex;justify-content:space-between;font-size:10px;letter-spacing:.14em;
+    color:var(--amber-dim);text-transform:uppercase;position:relative;z-index:10;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .scanbeam,.blink,.tgt,.tgt2,.lockbox,.blinkc{animation:none;}
+    .draw{stroke-dashoffset:0;animation:none;}
+  }
+</style>
+</head>
+<body>
+<div class="scanbeam"></div>
+
+<div class="top">
+  <div class="t1">玄枢-7 // 战术终端</div>
+  <div class="t2"><span class="live blink">● 锁定</span> SECTOR 7<br>星历 2979.114</div>
+</div>
+
+<nav class="tabs" role="tablist">
+  <button class="on" data-v="v-map" role="tab">战术图</button>
+  <button data-v="v-tgt" role="tab">目标</button>
+  <button data-v="v-log" role="tab">日志</button>
+</nav>
+
+<!-- 视图1：战术图（移动端核心体验，保留全部签名母题） -->
+<section class="view on" id="v-map">
+  <div class="tac" style="margin-bottom:14px;">
+    <div class="cap">SECTOR 7 // TGT MAP</div>
+    <svg viewBox="0 0 360 300" aria-label="扇区战术图">
+      <g class="sl-faint">
+        <path d="M40 20 V280 M100 20 V280 M160 20 V280 M220 20 V280 M280 20 V280 M340 20 V280"/>
+        <path d="M10 60 H350 M10 110 H350 M10 160 H350 M10 210 H350 M10 260 H350"/>
+      </g>
+      <path class="trail" d="M40 250 L90 210 L120 190"/>
+      <path class="sl-line draw" d="M40 250 L90 210 L120 190 L170 150 L230 110 L300 70"/>
+      <circle class="sl-dot tgt" cx="40" cy="250" r="5"/>
+      <text class="sl-label" x="52" y="254">本舰</text>
+      <circle class="sl-dot tgt2" cx="170" cy="150" r="3"/>
+      <text class="sl-label" x="178" y="146">WP-02</text>
+      <g class="sl-line">
+        <rect x="284" y="46" width="52" height="36" fill="none"/>
+        <path d="M292 64 H328 M310 54 V74"/>
+      </g>
+      <text class="sl-label" x="284" y="40">曙站</text>
+      <rect class="sl-dash lockbox" x="98" y="104" width="44" height="36" fill="none"/>
+      <circle class="sl-dot tgt" cx="120" cy="122" r="4"/>
+      <text class="sl-label" x="96" y="156">TGT-01</text>
+      <rect class="sl-dash" x="24" y="30" width="240" height="180" fill="none" opacity=".7"/>
+      <text class="sl-label" x="28" y="46">7-A 扫描区</text>
+    </svg>
+  </div>
+  <div class="panel">
+    <h3>导航 <span>NAV</span></h3>
+    <div class="kv"><span class="k">航向</span><span class="v">047.6°</span></div>
+    <div class="kv"><span class="k">速度</span><span class="v">12.4 KM/S</span></div>
+    <div class="kv"><span class="k">至中继站</span><span class="v">2.71 AU</span></div>
+    <div class="kv"><span class="k">ETA</span><span class="v">T+18H 42M</span></div>
+  </div>
+</section>
+
+<!-- 视图2：目标 + 遥测 -->
+<section class="view" id="v-tgt">
+  <div class="panel" style="margin-bottom:14px;">
+    <h3>目标清单 <span>4 项</span></h3>
+    <table>
+      <tr><th>编号</th><th>类型</th><th style="text-align:right">距离</th></tr>
+      <tr class="sel"><td>TGT-01</td><td>残骸</td><td class="num">1.82 AU</td></tr>
+      <tr><td>TGT-02</td><td>浮筒</td><td class="num">2.05 AU</td></tr>
+      <tr><td>TGT-03</td><td>信标</td><td class="num">2.33 AU</td></tr>
+      <tr><td>TGT-04</td><td>未知</td><td class="num">2.64 AU</td></tr>
+    </table>
+  </div>
+  <div class="panel" style="margin-bottom:14px;">
+    <h3>推进系统 <span>PROP</span></h3>
+    <div class="kv"><span class="k">主推输出</span><span class="v">74.2%</span></div>
+    <div class="bar"><i style="width:74%"></i></div>
+    <div class="kv"><span class="k">工质余量</span><span class="v">6180 KG</span></div>
+  </div>
+  <div class="panel">
+    <h3>生命维持 <span>LIFE</span></h3>
+    <div class="kv"><span class="k">氧分压</span><span class="v">21.4 KPA</span></div>
+    <div class="bar"><i style="width:86%"></i></div>
+    <div class="kv"><span class="k">成员</span><span class="v">4 / 6</span></div>
+  </div>
+</section>
+
+<!-- 视图3：日志 -->
+<section class="view log" id="v-log">
+  <div class="panel log">
+    <h3>事件日志 <span>SYS LOG</span></h3>
+    <p><b>18:42:07</b> 进入第七航段，栅格校准完成</p>
+    <p><b>18:45:31</b> 捕获目标 TGT-01，虚线框锁定</p>
+    <p class="alarm"><b>18:51:12</b> TGT-04 信号特征异常，保持监视</p>
+    <p><b>18:58:40</b> 与曙站中继建立握手，延迟 84MS</p>
+    <p><b>19:03:02</b> 航线重算完毕，ΔV 预算 +0.4 KM/S</p>
+    <p class="cur blinkc">▮</p>
+  </div>
+</section>
+
+<div class="foot">
+  <span>BUILD 4.02</span>
+  <span>AMBER PHOSPHOR</span>
+  <span>待命 <span class="blink">▮</span></span>
+</div>
+
+<script>
+  // 移动端分页切换（无平滑转场，机器读数）
+  var tabs=document.querySelectorAll('.tabs button');
+  var views=document.querySelectorAll('.view');
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on');});
+      views.forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      document.getElementById(b.dataset.v).classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>
