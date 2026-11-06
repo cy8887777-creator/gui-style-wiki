@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="澄窗 OS ClearWin 冰蓝玻璃桌面演示：文件管理器玻璃窗体、系统设置玻璃对话框与底部通栏玻璃任务栏。">
+<title>澄窗 OS ClearWin · 冰蓝玻璃桌面演示</title>
+<!--
+  澄窗 OS ClearWin · 冰蓝玻璃桌面演示（B 版 v2 / web 端单文件）
+  案例：文件管理器玻璃窗体 + 系统设置玻璃对话框 + 底部通栏玻璃任务栏 + Flip 3D 式预览堆叠（可选触发）
+  色板：#0A3D62 壁纸深海蓝底 / #062A45 壁纸底部加深与深色文字 / #9CD6FF 玻璃冰蓝发光边 2px /
+        rgba(255,255,255,.18) 玻璃半透白填充 / #FFFFFF 顶部高光与标题栏白字 / #F3F7FB 不透明内容区 /
+        #0B5ED7 默认按钮蓝（全页唯一外发光主按钮）/ #FFD9A0 暖光斑（仅壁纸与图标小点缀）
+  纪律：玻璃三层齐备（模糊壁纸底 + 半透白填充 + 冰蓝边光），顶缘必带白色高光弧，无弧即不合格；
+        内容区 100% 不透明；窗体圆角 9px、玻璃边框 8px 级；扫光全页仅开启一次；
+        全部过渡 ≤250ms，短促安静无弹跳；无折射透镜 / 流体变形 / 悬浮胶囊 / 紫粉渐变 / 纯黑 / Metro 色块；
+        图标为 inline SVG 高光立体物件共 16 枚，零 emoji、零外链、零位图。
+-->
+<style>
+/* ============ 基础 ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit}
+html,body{height:100%}
+body{font-family:"Segoe UI","微软雅黑","PingFang SC","Noto Sans SC",sans-serif;font-size:12px;line-height:1.6;color:#062A45;overflow:hidden;background:#0A3D62}
+::selection{background:rgba(156,214,255,.45)}
+
+/* ============ 1. 壁纸：深海蓝渐变 + 极光光带 + 暖光斑 + 淡景深（z0） ============ */
+.cw-wallpaper{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#0A3D62 0%,#0A3D62 48%,#062A45 100%)}
+.cw-wallpaper::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(112deg,transparent 10%,rgba(156,214,255,.11) 20%,transparent 32%),
+ linear-gradient(100deg,transparent 50%,rgba(255,255,255,.055) 58%,transparent 68%),
+ linear-gradient(123deg,transparent 72%,rgba(156,214,255,.08) 82%,transparent 92%)}
+.cw-wallpaper::after{content:"";position:absolute;inset:0;background:
+ radial-gradient(540px 320px at 82% 16%,rgba(255,217,160,.15),transparent 66%),
+ radial-gradient(760px 430px at 10% 84%,rgba(156,214,255,.10),transparent 70%),
+ radial-gradient(1500px 950px at 50% 120%,rgba(6,42,69,.62),transparent 72%)}
+
+/* ============ 2. 玻璃通用配方：模糊壁纸底 + 18% 白填充 + 冰蓝边光 + 顶缘白色高光弧 ============ */
+.cw-glass-edge{position:relative;background:rgba(255,255,255,.18);border:2px solid rgba(156,214,255,.82);border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 0 1px rgba(156,214,255,.22),0 0 24px rgba(156,214,255,.26),0 24px 48px rgba(6,42,69,.5);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);transition:border-color .2s ease,box-shadow .2s ease}
+.cw-glass-edge:hover{border-color:rgba(156,214,255,1);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 1px rgba(156,214,255,.4),0 0 32px rgba(156,214,255,.38),0 24px 48px rgba(6,42,69,.5)}
+/* 顶缘白色高光弧（必现） */
+.cw-highlight-arc{position:absolute;z-index:6;top:1px;left:7px;right:7px;height:36px;pointer-events:none;border-radius:6px 6px 52% 52%/6px 6px 20px 20px;background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.12) 62%,rgba(255,255,255,0))}
+/* 淡斜向极光纹理 */
+.cw-aurora{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(116deg,transparent 14%,rgba(156,214,255,.10) 26%,transparent 40%,rgba(255,255,255,.06) 58%,transparent 74%,rgba(156,214,255,.07) 86%,transparent 96%)}
+/* 扫光：仅开启一次，0.24s 短促划过 */
+.cw-sweep{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden;border-radius:inherit}
+.cw-sweep i{position:absolute;top:-40%;bottom:-40%;left:-45%;width:32%;transform:skewX(-18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.3),rgba(255,255,255,0))}
+.cw-sweep.run i{animation:cwSweep .24s ease-out 1 forwards}
+@keyframes cwSweep{to{transform:skewX(-18deg) translateX(520%)}}
+
+/* ============ 3. 桌面与玻璃窗体（8px 级玻璃边包 9px 圆角窗体） ============ */
+.cw-desktop{position:fixed;inset:0 0 44px 0;z-index:1;display:flex;align-items:center;justify-content:center;padding:18px}
+.cw-window{width:min(930px,94vw);height:min(600px,88%);display:flex;flex-direction:column;color:#fff}
+.cw-titlebar{position:relative;z-index:5;height:38px;flex:none;display:flex;align-items:center;gap:8px;padding:0 6px 0 10px}
+.cw-ticon{width:18px;height:18px;flex:none}
+.cw-tt{font-size:12px;font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(6,42,69,.78)}
+.cw-wbtns{margin-left:auto;display:flex;gap:4px}
+.cw-wbtn{width:32px;height:22px;border-radius:3px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:background .18s ease,border-color .18s ease,transform .12s ease}
+.cw-wbtn:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.7)}
+.cw-wbtn i{display:block;position:relative}
+.cw-g-min{width:10px;height:2px;background:#fff;box-shadow:0 1px 1px rgba(6,42,69,.5)}
+.cw-g-max{width:10px;height:9px;border:1.5px solid #fff;border-radius:1px}
+.cw-g-x{width:11px;height:11px}
+.cw-g-x::before,.cw-g-x::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:#fff;box-shadow:0 1px 1px rgba(6,42,69,.5)}
+.cw-g-x::before{transform:translate(-50%,-50%) rotate(45deg)}
+.cw-g-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* ============ 4. 不透明内容区（浅灰白 #F3F7FB，被玻璃边界包住） ============ */
+.cw-body{position:relative;z-index:4;flex:1;min-height:0;margin:0 8px 8px;display:flex;flex-direction:column;background:#F3F7FB;border:1px solid rgba(156,214,255,.6);border-radius:3px;overflow:hidden;color:#062A45}
+/* 工具条：不透明浅灰白 */
+.cw-toolbar{display:flex;align-items:center;gap:4px;height:34px;flex:none;padding:0 8px;background:linear-gradient(#FFFFFF,#F3F7FB);border-bottom:1px solid rgba(156,214,255,.6)}
+.cw-tbtn{width:28px;height:24px;border-radius:3px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;transition:background .16s ease,border-color .16s ease,transform .12s ease}
+.cw-tbtn svg{width:15px;height:15px}
+.cw-tbtn:hover{background:#fff;border-color:rgba(156,214,255,.9)}
+.cw-tbtn.dis{opacity:.38;cursor:default}
+.cw-tsep{width:1px;height:18px;background:rgba(6,42,69,.14);margin:0 4px;flex:none}
+.cw-addr{flex:1;min-width:0;height:24px;display:flex;align-items:center;gap:5px;padding:0 9px;background:#fff;border:1px solid rgba(156,214,255,.65);border-radius:4px;overflow:hidden;white-space:nowrap}
+.cw-crumb{padding:1px 3px;border-radius:2px;flex:none}
+.cw-crumb:hover{background:rgba(156,214,255,.22)}
+.cw-crumb-on{font-weight:600}
+.cw-csep{width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:5px solid rgba(6,42,69,.4);flex:none}
+.cw-viewseg{display:flex;height:24px;flex:none;border:1px solid rgba(156,214,255,.65);border-radius:4px;overflow:hidden;background:#fff}
+.cw-viewseg button{padding:0 9px;border-left:1px solid rgba(156,214,255,.5);color:rgba(6,42,69,.7);transition:background .16s ease,transform .12s ease}
+.cw-viewseg button:first-child{border-left:0}
+.cw-viewseg button.on{background:rgba(156,214,255,.32);color:#062A45;font-weight:600}
+.cw-viewseg button:hover{background:rgba(156,214,255,.16)}
+.cw-newbtn{height:24px;padding:0 10px;flex:none;border:1px solid rgba(156,214,255,.65);border-radius:4px;background:#fff;color:#062A45;font-weight:600;transition:background .16s ease,border-color .16s ease,transform .12s ease}
+.cw-newbtn:hover{background:rgba(156,214,255,.14);border-color:rgba(156,214,255,1)}
+.cw-main{flex:1;min-height:0;display:flex}
+/* 树形侧栏：不透明浅灰白，细亮边 + 选中淡蓝 */
+.cw-sidebar{width:178px;flex:none;background:#F3F7FB;border-right:1px solid rgba(156,214,255,.55);padding:8px 6px;overflow:auto}
+.cw-sb-group{display:flex;align-items:center;gap:6px;font-weight:600;color:rgba(6,42,69,.85);padding:4px 8px 3px;margin-top:6px}
+.cw-sb-caret{width:0;height:0;border-top:5px solid rgba(6,42,69,.5);border-left:4px solid transparent;border-right:4px solid transparent;flex:none}
+.cw-sb-item{display:flex;align-items:center;gap:7px;height:25px;margin:1px 2px;padding:0 10px;border:1px solid transparent;border-radius:3px;white-space:nowrap;transition:background .15s ease,border-color .15s ease,transform .12s ease}
+.cw-sb-sub{margin-left:12px;padding-right:6px}
+.cw-sb-item:hover{background:rgba(255,255,255,.92);border-color:rgba(156,214,255,.55)}
+.cw-sb-item.on{background:rgba(156,214,255,.32);border-color:rgba(156,214,255,.95);font-weight:600}
+.cw-sb-dot{width:7px;height:7px;border-radius:2px;flex:none;background:linear-gradient(135deg,rgba(156,214,255,.95),rgba(11,94,215,.6));box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.cw-sb-dot.cw-warm{background:linear-gradient(135deg,rgba(255,217,160,.95),rgba(255,217,160,.45))}
+/* 文件网格：落不透明白面 */
+.cw-filegrid{flex:1;min-width:0;background:#F3F7FB;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;align-content:start;overflow:auto}
+.cw-fileitem{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 8px;border:1px solid transparent;border-radius:4px;text-align:center;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .12s ease;cursor:default}
+.cw-fileitem:hover{background:rgba(255,255,255,.95);border-color:rgba(156,214,255,.9);box-shadow:0 4px 10px rgba(6,42,69,.08)}
+.cw-fileitem.on{background:rgba(156,214,255,.3);border-color:rgba(156,214,255,.95)}
+.cw-fi-ico{width:46px;height:46px;flex:none}
+.cw-fi-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-fi-sub{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:rgba(6,42,69,.55)}
+.cw-status{height:23px;flex:none;display:flex;align-items:center;gap:14px;padding:0 10px;background:linear-gradient(#FFFFFF,#F3F7FB);border-top:1px solid rgba(156,214,255,.55);color:rgba(6,42,69,.7)}
+.cw-filegrid::-webkit-scrollbar,.cw-sidebar::-webkit-scrollbar{width:10px}
+.cw-filegrid::-webkit-scrollbar-thumb,.cw-sidebar::-webkit-scrollbar-thumb{background:rgba(156,214,255,.55);border:2px solid #F3F7FB;border-radius:5px}
+.cw-filegrid::-webkit-scrollbar-track,.cw-sidebar::-webkit-scrollbar-track{background:rgba(6,42,69,.05)}
+
+/* ============ 5. 系统设置玻璃对话框（默认隐藏，由小放大展开） ============ */
+.cw-dialog{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(6,42,69,.38)}
+.cw-dialog.open{display:flex}
+.cw-dialog-box{width:min(464px,92vw);display:flex;flex-direction:column;color:#fff}
+.cw-dialog.open .cw-dialog-box{animation:cwPop .22s ease-out 1}
+@keyframes cwPop{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
+.cw-dialog-title{position:relative;z-index:5;height:36px;flex:none;display:flex;align-items:center;padding:0 6px 0 12px;font-size:12px;font-weight:600;letter-spacing:.03em;text-shadow:0 1px 2px rgba(6,42,69,.78)}
+/* 内部不透明白面 */
+.cw-dialog-body{position:relative;z-index:4;margin:0 8px 8px;background:#fff;border:1px solid rgba(156,214,255,.6);border-radius:3px;padding:14px 14px 12px;color:#062A45;display:flex;flex-direction:column;gap:12px}
+.cw-tabs{position:relative;border:1px solid rgba(156,214,255,.7);border-radius:4px;background:rgba(156,214,255,.07);padding:14px 12px 10px;display:flex;flex-direction:column;gap:7px}
+.cw-tabs-label{position:absolute;top:-9px;left:10px;background:#fff;border:1px solid rgba(156,214,255,.7);border-radius:3px;padding:0 7px;font-weight:600}
+.cw-radio,.cw-check{display:flex;align-items:center;gap:7px;cursor:pointer}
+input[type=radio],input[type=checkbox]{accent-color:#0B5ED7;width:13px;height:13px;flex:none}
+.cw-field{display:flex;flex-direction:column;gap:5px}
+.cw-field-label{font-weight:600}
+.cw-input{height:28px;padding:0 9px;border:1px solid rgba(6,42,69,.3);border-radius:3px;background:rgba(6,42,69,.05);box-shadow:inset 0 1.5px 2.5px rgba(6,42,69,.16);outline:0;color:#062A45;transition:border-color .16s ease,box-shadow .16s ease}
+.cw-input:focus{border-color:rgba(156,214,255,1);box-shadow:inset 0 1.5px 2px rgba(6,42,69,.12),0 0 0 3px rgba(156,214,255,.38)}
+.cw-hint{color:rgba(6,42,69,.55)}
+.cw-dlg-actions{display:flex;justify-content:flex-end;gap:8px}
+.cw-btn{height:28px;padding:0 16px;border-radius:4px;border:1px solid rgba(6,42,69,.32);background:linear-gradient(#FFFFFF,#F3F7FB);color:#062A45;transition:background .16s ease,border-color .16s ease,transform .12s ease}
+.cw-btn:hover{background:#fff;border-color:rgba(156,214,255,1)}
+/* 蓝色外发光默认按钮：全页唯一一枚 */
+.cw-btn-primary{height:28px;padding:0 18px;border-radius:4px;color:#fff;font-weight:600;background:#0B5ED7;border:1px solid rgba(11,94,215,.55);box-shadow:0 0 0 1px rgba(11,94,215,.35),0 0 14px rgba(11,94,215,.55),inset 0 1px 0 rgba(255,255,255,.3);transition:box-shadow .16s ease,filter .16s ease,transform .12s ease}
+.cw-btn-primary:hover{filter:brightness(1.07);box-shadow:0 0 0 1px rgba(11,94,215,.45),0 0 22px rgba(11,94,215,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+
+/* ============ 6. 任务栏：底部通栏玻璃条 ============ */
+.cw-taskbar{position:fixed;left:0;right:0;bottom:0;z-index:40;height:44px;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:0;border-top-width:2px;border-left-width:0;border-right-width:0;border-bottom-width:0}
+.cw-taskbar .cw-highlight-arc{left:2px;right:2px;top:0;height:52%;border-radius:0 0 40% 40%/0 0 16px 16px}
+.cw-start{width:32px;height:32px;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(156,214,255,.5) 36%,rgba(11,94,215,.9) 88%);border:1px solid rgba(255,255,255,.6);box-shadow:0 0 10px rgba(156,214,255,.4),inset 0 -3px 6px rgba(6,42,69,.35);transition:box-shadow .16s ease,filter .16s ease,transform .12s ease}
+.cw-start:hover{filter:brightness(1.1);box-shadow:0 0 16px rgba(156,214,255,.6),inset 0 -3px 6px rgba(6,42,69,.3)}
+.cw-tb-icon{width:34px;height:34px;border-radius:4px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;position:relative;transition:background .16s ease,border-color .16s ease,transform .12s ease}
+.cw-tb-icon svg{width:20px;height:20px}
+.cw-tb-icon:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45)}
+.cw-tb-icon.on::after{content:"";position:absolute;left:7px;right:7px;bottom:1px;height:2.5px;border-radius:2px;background:rgba(255,255,255,.75);box-shadow:0 0 5px rgba(156,214,255,.7)}
+.cw-tb-sep{width:1px;height:22px;background:rgba(255,255,255,.28);margin:0 4px;flex:none}
+.cw-tb-clock{margin-left:auto;text-align:right;color:#fff;text-shadow:0 1px 2px rgba(6,42,69,.75);line-height:1.3}
+.cw-tb-time{font-size:13px;font-weight:600}
+.cw-tb-date{font-size:12px;opacity:.82}
+
+/* ============ 7. Flip 3D 式预览卡堆叠（可选触发） ============ */
+.cw-peek{position:fixed;inset:0;z-index:45;display:none;background:rgba(6,42,69,.3)}
+.cw-peek.open{display:block;cursor:pointer}
+.cw-peek-card{position:absolute;width:300px;height:186px;color:#fff;display:flex;flex-direction:column;opacity:0;transform:perspective(900px) rotateY(16deg) translate3d(30px,-14px,0) scale(.96);transition:opacity .22s ease-out,transform .22s ease-out}
+.cw-peek.open .cw-peek-card{opacity:1;transform:perspective(900px) rotateY(0) translate3d(0,0,0) scale(1)}
+.cw-peek.open .cw-peek-card:nth-child(1){transition-delay:.02s}
+.cw-peek.open .cw-peek-card:nth-child(2){transition-delay:.07s}
+.cw-peek.open .cw-peek-card:nth-child(3){transition-delay:.12s}
+.cw-peek-card .cw-highlight-arc{height:46%;border-radius:6px 6px 46% 46%/6px 6px 30px 30px}
+.cw-pk-title{position:relative;z-index:5;height:30px;flex:none;display:flex;align-items:center;gap:7px;padding:0 10px;font-size:12px;font-weight:600;text-shadow:0 1px 2px rgba(6,42,69,.75)}
+.cw-pk-dot{width:8px;height:8px;border-radius:2px;flex:none;background:linear-gradient(135deg,#9CD6FF,rgba(11,94,215,.8))}
+.cw-pk-body{position:relative;z-index:4;flex:1;margin:0 8px 8px;background:#F3F7FB;border:1px solid rgba(156,214,255,.6);border-radius:3px;padding:10px;color:#062A45}
+.cw-pk-caption{color:rgba(6,42,69,.6);margin-bottom:8px}
+.cw-pk-line{height:8px;border-radius:2px;background:rgba(6,42,69,.12);margin-bottom:8px}
+.cw-pk-line.cw-short{width:62%}
+
+/* ============ 8. 按下短促下陷 / 键盘焦点 / 降级 ============ */
+.cw-pressing{transform:translateY(1px)}
+.cw-tbtn:focus-visible,.cw-wbtn:focus-visible,.cw-btn:focus-visible,.cw-btn-primary:focus-visible,.cw-tb-icon:focus-visible,.cw-start:focus-visible,.cw-viewseg button:focus-visible,.cw-newbtn:focus-visible{outline:2px solid rgba(156,214,255,.95);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){
+ .cw-sweep i{animation:none!important}
+ .cw-dialog.open .cw-dialog-box{animation:none!important}
+ .cw-peek-card{transition:none!important;opacity:1;transform:none}
+ .cw-glass-edge{background:rgba(255,255,255,.88);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+</style>
+</head>
+<body>
+<!-- 壁纸：深海蓝渐变满铺（z0，极光光带与暖光斑均为纯 CSS 渐变） -->
+<div class="cw-wallpaper" aria-hidden="true"></div>
+
+<div class="cw-desktop">
+  <!-- 玻璃窗体：文件管理器（8px 级玻璃边包 9px 圆角） -->
+  <div class="cw-window cw-glass-edge" id="cwWindow">
+    <!-- 窗体玻璃层：18% 白填充 + 2px 冰蓝发光边由 .cw-glass-edge 承担（下方短软投影亦然）；
+         顶缘白色高光弧必现 + 淡斜向极光纹理 + 扫光仅开启一次 -->
+    <div class="cw-highlight-arc"></div>
+    <div class="cw-aurora"></div>
+    <div class="cw-sweep" id="cwSweep"><i></i></div>
+    <div class="cw-titlebar">
+      <svg class="cw-ticon" viewBox="0 0 20 20" aria-hidden="true"><defs><linearGradient id="cwgt0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CD6FF"/><stop offset="1" stop-color="#0B5ED7"/></linearGradient></defs><path d="M2.5 5.5h5l1.8 2h8.2v1.8H2.5z" fill="#0B5ED7" opacity=".85"/><rect x="2.5" y="8" width="15" height="8.5" rx="1.6" fill="url(#cwgt0)" stroke="rgba(255,255,255,.55)" stroke-width=".8"/><rect x="2.5" y="8" width="15" height="3.4" rx="1.6" fill="rgba(255,255,255,.4)"/></svg>
+      <span class="cw-tt">澄窗资源管理器 — 项目资料</span>
+      <span class="cw-wbtns">
+        <button class="cw-wbtn" aria-label="最小化" title="最小化"><i class="cw-g-min"></i></button>
+        <button class="cw-wbtn" aria-label="最大化" title="最大化"><i class="cw-g-max"></i></button>
+        <button class="cw-wbtn" aria-label="关闭" title="关闭"><i class="cw-g-x"></i></button>
+      </span>
+    </div>
+    <div class="cw-body">
+      <div class="cw-toolbar">
+        <button class="cw-tbtn" aria-label="后退" title="后退"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5" fill="none" stroke="#0B5ED7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="cw-tbtn dis" aria-label="前进" title="前进"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4.5 13.5 10 8 15.5" fill="none" stroke="#0B5ED7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="cw-tbtn" aria-label="向上一级" title="向上一级"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 12 10 6.5l5.5 5.5" fill="none" stroke="#0B5ED7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="cw-tsep"></span>
+        <span class="cw-addr"><span class="cw-crumb">文档</span><i class="cw-csep"></i><span class="cw-crumb">项目资料</span><i class="cw-csep"></i><span class="cw-crumb cw-crumb-on">2026 规划</span></span>
+        <span class="cw-viewseg"><button class="on" type="button">平铺</button><button type="button">列表</button><button type="button">详细信息</button></span>
+        <button class="cw-newbtn" type="button">新建文件夹</button>
+        <span class="cw-tsep"></span>
+        <button class="cw-tbtn" aria-label="搜索" title="搜索"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5" fill="none" stroke="#0B5ED7" stroke-width="2.2"/><path d="M13 13l4 4" stroke="#0B5ED7" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="cw-main">
+        <!-- 树形侧栏：不透明浅灰白，细亮边按钮、选中淡蓝 -->
+        <div class="cw-sidebar">
+          <div class="cw-sb-group"><i class="cw-sb-caret"></i>快速访问</div>
+          <div class="cw-sb-item cw-sb-sub" title="桌面"><i class="cw-sb-dot"></i>桌面</div>
+          <div class="cw-sb-item cw-sb-sub" title="下载"><i class="cw-sb-dot cw-warm"></i>下载</div>
+          <div class="cw-sb-item cw-sb-sub" title="最近访问"><i class="cw-sb-dot"></i>最近访问</div>
+          <div class="cw-sb-group"><i class="cw-sb-caret"></i>澄窗库</div>
+          <div class="cw-sb-item cw-sb-sub on" title="文档"><i class="cw-sb-dot"></i>文档</div>
+          <div class="cw-sb-item cw-sb-sub" title="图片"><i class="cw-sb-dot"></i>图片</div>
+          <div class="cw-sb-item cw-sb-sub" title="音乐"><i class="cw-sb-dot"></i>音乐</div>
+          <div class="cw-sb-item cw-sb-sub" title="视频"><i class="cw-sb-dot"></i>视频</div>
+          <div class="cw-sb-group"><i class="cw-sb-caret"></i>此设备</div>
+          <div class="cw-sb-item cw-sb-sub" title="本地磁盘"><i class="cw-sb-dot"></i>本地磁盘 (C)</div>
+          <div class="cw-sb-item cw-sb-sub" title="备份盘"><i class="cw-sb-dot cw-warm"></i>备份盘 (D)</div>
+          <div class="cw-sb-item cw-sb-sub" title="网络位置"><i class="cw-sb-dot"></i>网络位置</div>
+        </div>
+        <div class="cw-filegrid" id="cwGrid"><!-- 文件网格：落不透明白面 #F3F7FB；小圆角高光立体 SVG 图标，蓝青主调、暖色仅图标点缀 -->
+        <div class="cw-fileitem on" title="文件夹 · 含 128 个文件">
+          <svg class="cw-fi-ico" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="cwg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CD6FF"/><stop offset="1" stop-color="#0B5ED7"/></linearGradient></defs><path d="M6 13h11l4 4h19v5H6z" fill="#0B5ED7" opacity=".9"/><rect x="6" y="17" width="34" height="21" rx="3.5" fill="url(#cwg1)" stroke="rgba(255,255,255,.6)"/><rect x="6" y="17" width="34" height="9" rx="3.5" fill="rgba(255,255,255,.42)"/><rect x="6" y="34" width="34" height="4" rx="2" fill="rgba(6,42,69,.16)"/></svg>
+          <span class="cw-fi-name">项目资料</span><span class="cw-fi-sub">128 个文件 · 2026/10/12</span>
+        </div>
+        <div class="cw-fileitem" title="文件夹 · 相册备份">
+          <svg class="cw-fi-ico" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="cwg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CD6FF"/><stop offset="1" stop-color="#0B5ED7"/></linearGradient></defs><path d="M6 13h11l4 4h19v5H6z" fill="#0B5ED7" opacity=".9"/><rect x="6" y="17" width="34" height="21" rx="3.5" fill="url(#cwg2)" stroke="rgba(255,255,255,.6)"/><rect x="6" y="17" width="34" height="9" rx="3.5" fill="rgba(255,255,255,.42)"/><rect x="13" y="21" width="20" height="13" rx="2" fill="rgba(255,255,255,.95)"/><circle cx="18" cy="25" r="2" fill="#FFD9A0"/><path d="M14.5 33l5.5-5.5 4 4 4.5-4.5 4 6z" fill="rgba(11,94,215,.7)"/><rect x="6" y="34" width="34" height="4" rx="2" fill="rgba(6,42,69,.16)"/></svg>
+          <span class="cw-fi-name">相册备份</span><span class="cw-fi-sub">86 张照片 · 2026/09/30</span>
+        </div>
+        <div class="cw-fileitem" title="文件夹 · 轻音乐合集">
+          <svg class="cw-fi-ico" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="cwg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CD6FF"/><stop offset="1" stop-color="#0B5ED7"/></linearGradient></defs><path d="M6 13h11l4 4h19v5H6z" fill="#0B5ED7" opacity=".9"/><rect x="6" y="17" width="34" height="21" rx="3.5" fill="url(#cwg3)" stroke="rgba(255,255,255,.6)"/><rect x="6" y="17" width="34" height="9" rx="3.5" fill="rgba(255,255,255,.42)"/><path d="M19 32V21l9-2v11" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M19 21l9-2v3.4l-9 2z" fill="#fff"/><ellipse cx="17.4" cy="32" rx="2.6" ry="2" fill="#fff"/><ellipse cx="26.4" cy="30" rx="2.6" ry="2" fill="#fff"/><rect x="6" y="34" width="34" height="4" rx="2" fill="rgba(6,42,69,.16)"/></svg>
+          <span class="cw-fi-name">轻音乐合集</span><span class="cw-fi-sub">12 首 · 320kbps</span>
+        </div>
+        <div class="cw-fileitem" title="文件夹 · 今日下载">
+          <svg class="cw-fi-ico" viewBox="0 0 46 46" aria-hidden="true"><defs><linearGradient id="cwg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CD6FF"/><stop offset="1" stop-color="#0B5ED7"/></linearGradient></defs><path d="M6 13h11l4 4h19v5H6z" fill="#0B5ED7" opacity=".9"/><rect x="6" y="17" width="34" height="21" rx="3.5" fill="url(#cwg4)" stroke="rgba(255,255,255,.6)"/><rect x="6" y="17" width="34" height="9" rx="3.5" fill="rgba(255,255,255,.42)"/><path d="M23 20.5v8.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M19.5 25.5 23 29.2l3.5-3.7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 33h13" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect x="6" y="34" width="34" height="4" rx="2" fill="rgba(6,42,69,.16)"/></svg>
+          <span class="cw-fi-name">今日下载</span><span class="cw-fi-sub">6 个新文件 · 11:02</span>
+        </div>
+        <div class="cw-fileitem" title="工作簿 · 2.3 MB">
+          <svg class="cw-fi-ico" viewBox="0 0 46 46" aria-hidden="true"><path d="M13 10h13l7 7v17a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="rgba(255,255,255,.97)" stroke="rgba(6,42,69,.3)"/><path d="M26 10l7 7h-5a2 2 0 0 1-2-2z" fill="rgba(156,214,255,.9)"/><rect x="13" y="12" width="20" height="5" fill="rgba(156,214,255,.28)"/><rect x="16" y="21" width="14" height="10" fill="none" stroke="rgba(11,94,215,.55)"/><path d="M16 26h14M23 21v10" stroke="rgba(11,94,215,.55)"/></svg>
+          <span class="cw-fi-name">季度报告.xlsx</span><span class="cw-fi-sub">2.3 MB · 昨天 21:40</span>
+        </div>
+        <div class="cw-fileitem" title="图片 · 4.8 MB">
+          <svg class="cw-fi-ico" viewBox="0 0 46 46" aria-hidden="true"><rect x="11" y="13" width="24" height="19" rx="2.5" fill="#9CD6FF" stroke="rgba(255,255,255,.65)"/><rect x="11" y="13" width="24" height="8" rx="2.5" fill="rgba(255,255,255,.4)"/><circle cx="18" cy="20" r="2.2" fill="#FFD9A0"/><path d="M13 30.5l6.5-6.5 4.5 4.5 3.5-3.5 5.5 5.5z" fill="rgba(11,94,215,.72)"/></svg>
+          <span class="cw-fi-name">发布会海报.png</span><span class="cw-fi-sub">4.8 MB · 周三</span>
+        </div>
+        <div class="cw-fileitem" title="文本文档 · 3 KB">
+          <svg class="cw-fi-ico" viewBox="0 0 46 46" aria-hidden="true"><path d="M13 10h13l7 7v17a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="rgba(255,255,255,.97)" stroke="rgba(6,42,69,.3)"/><path d="M26 10l7 7h-5a2 2 0 0 1-2-2z" fill="rgba(156,214,255,.9)"/><rect x="13" y="12" width="20" height="4.5" fill="rgba(156,214,255,.25)"/><path d="M17 22h12M17 26h12M17 30h8" stroke="rgba(6,42,69,.35)" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="cw-fi-name">会议纪要.txt</span><span class="cw-fi-sub">3 KB · 周一</span>
+        </div>
+        <div class="cw-fileitem" title="工作簿 · 18.7 MB">
+          <svg class="cw-fi-ico" viewBox="0 0 46 46" aria-hidden="true"><path d="M13 10h13l7 7v17a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="rgba(255,255,255,.97)" stroke="rgba(6,42,69,.3)"/><path d="M26 10l7 7h-5a2 2 0 0 1-2-2z" fill="rgba(156,214,255,.9)"/><rect x="13" y="12" width="20" height="5" fill="rgba(156,214,255,.28)"/><rect x="16" y="21" width="14" height="10" fill="none" stroke="rgba(11,94,215,.55)"/><path d="M16 25.5h14M16 29h14M23 21v10" stroke="rgba(11,94,215,.55)"/></svg>
+          <span class="cw-fi-name">预算表.xlsx</span><span class="cw-fi-sub">18.7 MB · 上周</span>
+        </div></div>
+      </div>
+      <div class="cw-status"><span>8 个项目 · 已选中 1 个</span><span>本地磁盘可用 118 GB</span><span>视图：平铺 · 悬停边框增亮，按下短促下陷</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 系统设置玻璃对话框（默认隐藏，由小放大展开） -->
+<div class="cw-dialog" id="cwDialog" role="dialog" aria-modal="true" aria-label="系统设置">
+  <div class="cw-dialog-box cw-glass-edge">
+    <div class="cw-highlight-arc"></div>
+    <div class="cw-aurora"></div>
+    <div class="cw-dialog-title"><span>系统设置</span><span class="cw-wbtns"><button class="cw-wbtn cw-dlg-close" aria-label="关闭" title="关闭"><i class="cw-g-x"></i></button></span></div>
+    <!-- 对话框内容体：不透明白面；分组框 + 内凹输入框（聚焦蓝晕）+ 唯一蓝色外发光主按钮 -->
+    <div class="cw-dialog-body">
+      <div class="cw-tabs">
+        <span class="cw-tabs-label">外观 · 玻璃效果</span>
+        <label class="cw-radio"><input type="radio" name="cwGlass" checked>标准冰蓝玻璃（推荐）</label>
+        <label class="cw-radio"><input type="radio" name="cwGlass">柔和半透玻璃</label>
+        <label class="cw-check"><input type="checkbox" checked>开机进入桌面时播放一次扫光</label>
+        <label class="cw-check"><input type="checkbox" checked>悬停时顶缘高光弧增亮</label>
+      </div>
+      <div class="cw-tabs">
+        <span class="cw-tabs-label">任务栏 · 通知</span>
+        <label class="cw-check"><input type="checkbox" checked>任务栏置顶并保持通栏玻璃</label>
+        <label class="cw-check"><input type="checkbox">时钟显示秒（关闭后更安静）</label>
+      </div>
+      <div class="cw-field">
+        <span class="cw-field-label">设备名称</span>
+        <input class="cw-input" value="CLEARWIN-DESK" spellcheck="false" aria-label="设备名称">
+        <span class="cw-hint">重命名后需注销并重新登录澄窗 OS 后生效。</span>
+      </div>
+      <div class="cw-field">
+        <span class="cw-field-label">搜索索引范围</span>
+        <input class="cw-input" value="文档;桌面;项目资料" spellcheck="false" aria-label="搜索索引范围">
+        <span class="cw-hint">以分号分隔；索引越大，搜索越快、后台占用略增。</span>
+      </div>
+      <div class="cw-field">
+        <span class="cw-field-label">壁纸幻灯片文件夹</span>
+        <input class="cw-input" value="C:\澄窗壁纸\深海蓝" spellcheck="false" aria-label="壁纸幻灯片文件夹">
+        <span class="cw-hint">幻灯片每 30 分钟切换一张，仅使用系统内置深海蓝壁纸。</span>
+      </div>
+      <div class="cw-dlg-actions">
+        <button class="cw-btn" id="cwCancel" type="button">取消</button>
+        <button class="cw-btn-primary" id="cwOk" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 底部通栏玻璃任务栏 -->
+<div class="cw-taskbar cw-glass-edge"><!-- 任务栏：顶缘白色高光弧 + 玻璃开始球 + 高光零件图标；「设置」开对话框，「立体预览」触发 Flip 3D 堆叠 -->
+  <div class="cw-highlight-arc"></div>
+  <button class="cw-start" id="cwStart" aria-label="开始" title="开始"></button>
+  <span class="cw-tb-sep"></span>
+  <button class="cw-tb-icon on" title="澄窗资源管理器" aria-label="澄窗资源管理器"><svg viewBox="0 0 20 20" aria-hidden="true"><defs><linearGradient id="cwgt9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CD6FF"/><stop offset="1" stop-color="#0B5ED7"/></linearGradient></defs><path d="M2.5 5.5h5l1.8 2h8.2v1.8H2.5z" fill="#0B5ED7" opacity=".85"/><rect x="2.5" y="8" width="15" height="8.5" rx="1.6" fill="url(#cwgt9)" stroke="rgba(255,255,255,.55)" stroke-width=".8"/><rect x="2.5" y="8" width="15" height="3.4" rx="1.6" fill="rgba(255,255,255,.4)"/></svg></button>
+  <button class="cw-tb-icon" id="cwFlip" title="窗口立体预览（Flip 3D 式堆叠）" aria-label="窗口立体预览"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="6" width="10" height="12" rx="2" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="1.3"/><rect x="8" y="3.5" width="10" height="12" rx="2" fill="rgba(156,214,255,.5)" stroke="#fff" stroke-width="1.3"/></svg></button>
+  <button class="cw-tb-icon" id="cwSettings" title="系统设置" aria-label="系统设置"><svg viewBox="0 0 20 20" aria-hidden="true"><g stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M10 3v2.4M10 14.6V17M3 10h2.4M14.6 10H17M5.1 5.1l1.7 1.7M13.2 13.2l1.7 1.7M14.9 5.1l-1.7 1.7M6.8 13.2l-1.7 1.7"/></g><circle cx="10" cy="10" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="10" cy="10" r="1.3" fill="#fff"/></svg></button>
+  <span class="cw-tb-sep"></span>
+  <div class="cw-tb-clock"><div class="cw-tb-time">11:16</div><div class="cw-tb-date">11月6日 星期五</div></div></div>
+
+<!-- Flip 3D 式预览卡堆叠容器（由脚本按需填充） -->
+<div class="cw-peek" id="cwPeek"></div>
+
+<script>(function(){
+"use strict";
+/* 澄窗桌面脚本：扫光仅一次 · 对话框由小放大展开 · Flip 3D 式预览堆叠 · 按下短促下陷（≤250ms 无弹跳） */
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s){return document.querySelector(s)}
+/* 1) 扫光：整页仅开启一次，0.24s 划过后静止 */
+var swept=false;
+window.addEventListener("load",function(){
+  if(swept||reduce)return;swept=true;
+  var s=$("#cwSweep");if(!s)return;
+  window.setTimeout(function(){s.classList.add("run");window.setTimeout(function(){s.classList.remove("run");},420);},520);
+});
+/* 2) 系统设置对话框：由小放大展开（0.22s ease-out）；Esc / 遮罩 / 按钮均可关闭 */
+var dlg=$("#cwDialog");
+function openDlg(){dlg.classList.add("open");var i=dlg.querySelector(".cw-input");window.setTimeout(function(){if(i){try{i.focus({preventScroll:true});}catch(e){i.focus();}}},240);}
+function closeDlg(){dlg.classList.remove("open");}
+$("#cwSettings").addEventListener("click",openDlg);
+$("#cwOk").addEventListener("click",closeDlg);
+$("#cwCancel").addEventListener("click",closeDlg);
+dlg.querySelector(".cw-dlg-close").addEventListener("click",closeDlg);
+dlg.addEventListener("pointerdown",function(e){if(e.target===dlg)closeDlg();});
+/* 3) Flip 3D 式预览卡堆叠：任务栏按钮可选触发，点击空隙收起 */
+var peek=$("#cwPeek"),flip=$("#cwFlip"),built=false;
+var cards=[
+ {t:"季度报告.xlsx",c:"表格 · 4 个工作表 · 2.3 MB"},
+ {t:"发布会海报.png",c:"图片 · 1920 × 1080 · 4.8 MB"},
+ {t:"项目资料",c:"文件夹 · 128 个文件 · 2026/10/12"}
+];
+function buildPeek(){
+  if(built)return;built=true;
+  for(var i=0;i<cards.length;i++){
+    var d=document.createElement("div");
+    d.className="cw-peek-card cw-glass-edge";
+    d.style.right=(30-i*9)+"%";d.style.top=(30+i*5)+"%";d.style.zIndex=String(61+i);
+    d.innerHTML='<div class="cw-highlight-arc"></div>'
+      +'<div class="cw-pk-title"><i class="cw-pk-dot"></i>'+cards[i].t+'</div>'
+      +'<div class="cw-pk-body"><div class="cw-pk-caption">'+cards[i].c+'</div>'
+      +'<div class="cw-pk-line"></div><div class="cw-pk-line"></div><div class="cw-pk-line cw-short"></div></div>';
+    peek.appendChild(d);
+  }
+}
+function openPeek(){buildPeek();peek.classList.add("open");}
+function closePeek(){peek.classList.remove("open");}
+flip.addEventListener("click",function(){if(peek.classList.contains("open")){closePeek();}else{openPeek();}});
+peek.addEventListener("pointerdown",function(e){if(e.target===peek)closePeek();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDlg();closePeek();}});
+/* 4) 按下短促下陷：120ms ease-out，抬起即回，静止安静无弹跳；reduced-motion 直接省略 */
+var sink=".cw-fileitem,.cw-sb-item,.cw-btn,.cw-btn-primary,.cw-tbtn,.cw-tb-icon,.cw-start,.cw-wbtn,.cw-viewseg button,.cw-newbtn";
+document.addEventListener("pointerdown",function(e){
+  if(reduce||!e.target||!e.target.closest)return;
+  var t=e.target.closest(sink);if(!t)return;
+  t.classList.add("cw-pressing");
+  var up=function(){t.classList.remove("cw-pressing");document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);};
+  document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+});
+})();
+</script>
+</body>
+</html>
