@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>贴贴星球 — 表情包贴纸社区 · 桌面版</title>
+<style>
+:root{
+  --pink:#FF5DA2; --cyan:#00E5FF; --yellow:#FFE14D; --purple:#B39DFF; --cream:#FFF6E8; --ink:#111111;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif;overflow-x:hidden;}
+h1,h2,h3,.impact{font-family:Impact,"Arial Black","Haettenschweiler","Microsoft YaHei",sans-serif;font-weight:900;letter-spacing:1px;}
+.hand{font-family:"Segoe Print","Comic Sans MS","KaiTi",cursive;}
+.danmu{font-family:Consolas,"Courier New","Microsoft YaHei",monospace;}
+.sticker{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);}
+.noshadow{border:3px solid var(--ink);}
+button{cursor:pointer;font-family:inherit;}
+img{display:block;}
+
+/* ===== 顶部导航 ===== */
+.topnav{position:sticky;top:0;z-index:90;background:var(--cream);border-bottom:3px solid var(--ink);padding:10px 28px;display:flex;align-items:center;gap:18px;}
+.logo{background:var(--pink);color:#fff;padding:8px 18px;transform:rotate(-3deg);font-size:22px;display:inline-block;}
+.logo small{font-size:11px;display:block;letter-spacing:3px;color:var(--yellow);}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;}
+.navlinks a{color:var(--ink);text-decoration:none;font-weight:700;padding:6px 12px;border:3px solid transparent;}
+.navlinks a:nth-child(odd){transform:rotate(-1deg);}
+.navlinks a:nth-child(3){background:var(--cyan);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(2deg);}
+.navlinks a:hover{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);background:#fff;}
+.search{margin-left:auto;display:flex;}
+.search input{width:220px;border:3px solid var(--ink);padding:8px 12px;font-size:14px;background:#fff;outline:none;font-family:inherit;}
+.search button{border:3px solid var(--ink);border-left:none;background:var(--yellow);padding:8px 12px;display:flex;align-items:center;}
+.pubbtn{background:var(--purple);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px 20px;font-weight:900;font-size:16px;transform:rotate(2deg);transition:transform .3s;}
+.pubbtn:hover{transform:rotate(0deg) scale(1.08) translateY(-3px);}
+
+/* ===== 弹幕层 ===== */
+.danmu-wrap{border-bottom:3px solid var(--ink);background:#fff;overflow:hidden;position:relative;height:44px;}
+.danmu-line{position:absolute;white-space:nowrap;display:flex;gap:34px;align-items:center;height:44px;animation:driftX 26s linear infinite;}
+.danmu-line.l2{animation-duration:38s;animation-direction:reverse;top:0;left:0;opacity:.85;}
+.danmu-line span{font-size:14px;font-weight:700;}
+.danmu-line b{color:var(--pink);}
+@keyframes driftX{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ===== 散点贴纸层（视差） ===== */
+.scatter{position:absolute;inset:0;pointer-events:none;z-index:1;}
+.scatter .s{position:absolute;transition:transform .3s;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg));}50%{transform:translateY(-9px) rotate(var(--r,0deg));}}
+
+/* ===== 主体 ===== */
+.stage{position:relative;max-width:1440px;margin:0 auto;padding:34px 28px 90px;z-index:2;}
+.stage-head{position:relative;margin-bottom:26px;}
+.hero-tilt{display:inline-block;background:var(--yellow);padding:10px 26px;font-size:44px;transform:rotate(-2deg);}
+.hero-tilt em{font-style:normal;color:var(--pink);-webkit-text-stroke:2px var(--ink);}
+.hero-sub{display:inline-block;background:#fff;margin-left:14px;padding:8px 16px;font-size:15px;transform:rotate(1.5deg);vertical-align:22px;}
+.online-chip{position:absolute;right:40px;top:8px;background:var(--cyan);padding:8px 14px;font-weight:700;font-size:14px;transform:rotate(3deg);display:flex;gap:8px;align-items:center;}
+.dot{width:10px;height:10px;background:var(--pink);border:2px solid var(--ink);display:inline-block;}
+
+.cols{display:flex;gap:26px;align-items:flex-start;position:relative;}
+.feed{flex:1.65;display:flex;flex-direction:column;gap:30px;min-width:0;}
+.side{flex:1;display:flex;flex-direction:column;gap:28px;min-width:320px;}
+
+/* ===== 帖子卡（可读区干净） ===== */
+.post{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);position:relative;}
+.post:nth-child(odd){transform:rotate(-.5deg);}
+.post:nth-child(even){transform:rotate(.6deg);}
+.post-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:3px solid var(--ink);background:var(--cream);}
+.avatar{width:44px;height:44px;border:3px solid var(--ink);flex:none;}
+.post-head .who b{font-size:16px;}
+.post-head .who p{font-size:12px;color:#555;}
+.tagchip{margin-left:auto;background:var(--yellow);border:3px solid var(--ink);padding:4px 10px;font-weight:900;font-size:13px;transform:rotate(3deg);}
+.post-body{padding:16px 18px;font-size:15px;line-height:1.7;}
+.post-body .big{font-size:24px;font-weight:900;display:block;margin-bottom:6px;}
+.shot{margin:14px 0;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:#e8edf0;position:relative;}
+.shot .bar{background:#cfd8dc;border-bottom:3px solid var(--ink);padding:5px 10px;font-size:11px;display:flex;gap:6px;align-items:center;}
+.shot .bar i{width:8px;height:8px;border:2px solid var(--ink);display:inline-block;}
+.shot .bar i:nth-child(1){background:var(--pink);} .shot .bar i:nth-child(2){background:var(--yellow);} .shot .bar i:nth-child(3){background:var(--cyan);}
+.shot .inner{padding:18px;display:flex;gap:14px;align-items:center;}
+.shot .inner .bubble{background:#fff;border:3px solid var(--ink);padding:10px 14px;font-size:13px;position:relative;}
+.shot .inner .bubble.r{background:var(--purple);}
+.shot .grain{position:absolute;inset:0;background:repeating-conic-gradient(rgba(0,0,0,.05) 0% 25%, transparent 0% 50%);background-size:4px 4px;pointer-events:none;}
+.post-foot{display:flex;border-top:3px solid var(--ink);}
+.post-foot button{flex:1;background:#fff;border:none;border-right:3px solid var(--ink);padding:11px 0;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;justify-content:center;transition:transform .3s,background .3s;}
+.post-foot button:last-child{border-right:none;}
+.post-foot button:hover{background:var(--yellow);transform:translateY(-2px);}
+.post-foot button.on{background:var(--pink);color:#fff;}
+.picfrag{width:86px;height:86px;border:3px solid var(--ink);object-fit:cover;flex:none;background:#ddd;}
+
+/* ===== 贴纸叠加件 ===== */
+.stick{position:absolute;z-index:5;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:6px 12px;font-weight:900;font-size:14px;pointer-events:auto;transition:transform .3s;}
+.stick:hover{transform:scale(1.12) rotate(0deg)!important;}
+.excl{background:var(--pink);color:#fff;font-size:20px;transform:rotate(12deg);}
+.gif-frame{background:var(--cyan);transform:rotate(-8deg);}
+.gif-frame span{font-size:12px;display:block;}
+.star-stick{background:var(--yellow);transform:rotate(-14deg);display:flex;align-items:center;gap:6px;}
+
+/* ===== 右栏模块 ===== */
+.panel{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);position:relative;}
+.panel h3{background:var(--purple);border-bottom:3px solid var(--ink);padding:10px 16px;font-size:19px;display:flex;align-items:center;gap:8px;}
+.panel h3.cyan{background:var(--cyan);}
+.panel h3.pink{background:var(--pink);color:#fff;}
+.hotlist{list-style:none;padding:8px 0;}
+.hotlist li{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:14px;border-bottom:2px dashed rgba(17,17,17,.18);}
+.hotlist li:last-child{border-bottom:none;}
+.hotlist .no{font-family:Impact,"Arial Black",sans-serif;font-size:20px;width:30px;flex:none;color:var(--pink);-webkit-text-stroke:1px var(--ink);}
+.hotlist .num{margin-left:auto;font-size:12px;color:#666;flex:none;}
+.hotlist li:hover{background:var(--cream);}
+.seckill{padding:14px 16px;}
+.seckill .time{display:flex;gap:6px;margin:10px 0 12px;}
+.seckill .time b{background:var(--ink);color:var(--yellow);font-family:Impact,"Arial Black",sans-serif;font-size:22px;padding:4px 8px;min-width:44px;text-align:center;}
+.seckill .time i{font-style:normal;font-weight:900;align-self:center;}
+.goods{display:flex;gap:12px;align-items:center;border:3px solid var(--ink);padding:8px;background:var(--cream);box-shadow:4px 4px 0 var(--ink);}
+.goods + .goods{margin-top:12px;}
+.goods img{width:64px;height:64px;border:3px solid var(--ink);object-fit:cover;background:#ddd;}
+.goods .nm{font-size:14px;font-weight:700;}
+.goods .pr{font-size:12px;color:#777;text-decoration:line-through;}
+.goods .now{color:var(--pink);font-size:20px;font-family:Impact,"Arial Black",sans-serif;}
+.goods button{margin-left:auto;background:var(--pink);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:7px 12px;font-weight:900;font-size:13px;transition:transform .3s;}
+.goods button:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);}
+.moodboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px;}
+.moodboard .m{border:3px solid var(--ink);padding:8px;font-size:12px;font-weight:700;text-align:center;box-shadow:3px 3px 0 var(--ink);transition:transform .3s;}
+.moodboard .m:hover{transform:rotate(0deg) scale(1.06);}
+.moodboard .m:nth-child(1){background:var(--pink);color:#fff;transform:rotate(-3deg);}
+.moodboard .m:nth-child(2){background:var(--cyan);transform:rotate(2deg);}
+.moodboard .m:nth-child(3){background:var(--yellow);transform:rotate(3deg);}
+.moodboard .m:nth-child(4){background:var(--purple);transform:rotate(-2deg);}
+
+/* ===== 底部 ===== */
+footer{border-top:3px solid var(--ink);background:#fff;position:relative;padding:26px 28px 60px;}
+footer .fwrap{max-width:1440px;margin:0 auto;display:flex;gap:26px;align-items:center;flex-wrap:wrap;position:relative;z-index:2;}
+footer .fl{font-size:13px;color:#444;line-height:1.8;}
+footer .fl b{font-size:16px;}
+.foot-stick{background:var(--yellow);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 14px;font-weight:900;transform:rotate(-3deg);font-size:14px;}
+.foot-stick.c{background:var(--cyan);transform:rotate(2deg);margin-left:auto;}
+@media (max-width:1100px){.side{min-width:260px;}.hero-tilt{font-size:34px;}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="logo sticker impact">贴贴星球<small>TIE TIE STAR</small></div>
+  <div class="navlinks">
+    <a href="#">首页</a><a href="#">表情包大战</a><a href="#">贴纸商店</a><a href="#">潮玩秒杀</a><a href="#">涂鸦墙</a>
+  </div>
+  <div class="search">
+    <input type="text" placeholder="搜贴纸 / 表情包 / 悬人">
+    <button aria-label="搜索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+  </div>
+  <button class="pubbtn">+ 发贴纸</button>
+</nav>
+
+<div class="danmu-wrap" aria-hidden="true">
+  <div class="danmu-line l2 danmu"><span>这组表情包直接抄走</span><span style="color:#B39DFF">谁还没有小紫薯啊</span><span>秒杀价离谱<b>!!</b></span><span>蹲一个链接</span><span>涂鸦墙卷疯了</span><span>楼主是天才<b>!!</b></span><span>已三连</span><span>这组表情包直接抄走</span><span style="color:#B39DFF">谁还没有小紫薯啊</span><span>秒杀价离谱<b>!!</b></span><span>蹲一个链接</span><span>涂鸦墙卷疯了</span><span>楼主是天才<b>!!</b></span><span>已三连</span></div>
+  <div class="danmu-line danmu" style="animation-delay:-9s"><span style="color:#FF5DA2">今日热帖 +233</span><span>画师大大收下我的膝盖</span><span>电光青永远的神</span><span>0.01 秒杀拼到手速</span><span>表情包 battle 我押 3 号</span><span>哈哈哈哈哈哈</span><span style="color:#FF5DA2">今日热帖 +233</span><span>画师大大收下我的膝盖</span><span>电光青永远的神</span><span>0.01 秒杀拼到手速</span><span>表情包 battle 我押 3 号</span><span>哈哈哈哈哈哈</span></div>
+</div>
+
+<div class="stage">
+  <div class="scatter" id="scatter" aria-hidden="true">
+    <span class="s sticker" style="--r:-10deg;background:#00E5FF;top:-6px;left:46%;padding:5px 12px;font-weight:900;font-size:13px;animation:bob 5s ease-in-out infinite;">NEW</span>
+    <span class="s sticker" style="--r:14deg;background:#FFE14D;top:120px;right:8px;padding:5px 10px;font-weight:900;animation:bob 6s ease-in-out infinite;">顶!</span>
+    <span class="s sticker" style="--r:-16deg;background:#B39DFF;bottom:180px;left:-6px;padding:5px 10px;font-weight:900;animation:bob 7s ease-in-out infinite;">冲</span>
+    <svg class="s" data-para="0.5" style="top:340px;right:60px;" width="42" height="42" viewBox="0 0 42 42"><path d="M21 2 26 15 40 15 29 24 33 38 21 30 9 38 13 24 2 15 16 15Z" fill="#FFE14D" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="stage-head">
+    <h1 class="hero-tilt sticker">今晚的信息流<em>全来了</em></h1>
+    <span class="hero-sub noshadow hand">贴贴星球 · 03:00 前不许睡 — 表情包大战第 47 期开撕</span>
+    <span class="online-chip sticker"><span class="dot"></span>在线 8,842 悬人</span>
+  </div>
+
+  <div class="cols">
+    <div class="feed">
+      <article class="post">
+        <span class="stick excl">爆!!</span>
+        <div class="post-head">
+          <svg class="avatar" viewBox="0 0 44 44"><rect width="44" height="44" fill="#FF5DA2"/><circle cx="15" cy="18" r="4" fill="#111"/><circle cx="29" cy="18" r="4" fill="#111"/><path d="M13 29q9 8 18 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
+          <div class="who"><b>泡泡枪手·琪</b><p>2 分钟前 · 表情包大战第 47 期</p></div>
+          <span class="tagchip">HOT · 3.2k 撕</span>
+        </div>
+        <div class="post-body">
+          <span class="big impact">本周擂台：小紫薯 VS 电电蛙，投票定生死</span>
+          我把上周聊天记录截图当证据交上来了，谁反对？评论区直接开撕，别客气。
+          <div class="shot">
+            <div class="bar danmu"><i></i><i></i><i></i>聊天记录_最终版.png — 23:47</div>
+            <div class="inner">
+              <span class="bubble hand">在吗？给我发那个蛙</span>
+              <span class="bubble r">自己翻记录，发过了 800 次</span>
+              <img class="picfrag" src="https://picsum.photos/seed/tie1/172/172" alt="照片碎片">
+              <div class="grain"></div>
+            </div>
+          </div>
+        </div>
+        <div class="post-foot">
+          <button class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5.2 4 7.8 4c1.7 0 3.2.9 4.2 2.3C13 4.9 14.5 4 16.2 4 18.8 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2Z"/></svg>顶 3,204</button>
+          <button><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>开撕 892</button>
+          <button><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7h16v-7M12 3v11M7 8l5-5 5 5"/></svg>抄走 1,037</button>
+        </div>
+      </article>
+
+      <article class="post">
+        <span class="stick gif-frame" style="left:auto;right:-14px;top:-16px;"><span class="impact">GIF</span>循环中</span>
+        <div class="post-head">
+          <svg class="avatar" viewBox="0 0 44 44"><rect width="44" height="44" fill="#00E5FF"/><rect x="10" y="12" width="24" height="20" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="18" cy="21" r="3" fill="#111"/><circle cx="26" cy="21" r="3" fill="#111"/><path d="M17 27h10" stroke="#111" stroke-width="3"/></svg>
+          <div class="who"><b>像素星贩子</b><p>18 分钟前 · 贴纸商店上新</p></div>
+          <span class="tagchip" style="background:#00E5FF;">上新 12 款</span>
+        </div>
+        <div class="post-body">
+          <span class="big impact">「混乱星球」系列贴纸包上线，前 500 名半价</span>
+          全部粗黑描边手工剪口处理，贴满你的聊天框只需 9.9 星币。已抢：376 / 500。
+          <div class="shot">
+            <div class="bar danmu"><i></i><i></i><i></i>商店预览_录屏.gif — 循环播放</div>
+            <div class="inner">
+              <img class="picfrag" src="https://picsum.photos/seed/tie2/172/172" alt="照片碎片">
+              <span class="bubble">已加入购物车 x3<br>神了，描边比我命还粗</span>
+              <span class="bubble r hand">半价手慢无!!</span>
+              <div class="grain"></div>
+            </div>
+          </div>
+        </div>
+        <div class="post-foot">
+          <button><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5.2 4 7.8 4c1.7 0 3.2.9 4.2 2.3C13 4.9 14.5 4 16.2 4 18.8 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2Z"/></svg>顶 1,866</button>
+          <button><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>评论 402</button>
+          <button><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7h16v-7M12 3v11M7 8l5-5 5 5"/></svg>抄走 615</button>
+        </div>
+      </article>
+    </div>
+
+    <aside class="side">
+      <section class="panel">
+        <h3 class="impact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M12 2c1 4-2 5-2 8a4 4 0 0 0 8 0c0-2-1-3-1-3s3 2 3 6a8 8 0 1 1-16 0c0-5 5-7 8-11Z"/></svg>热撕榜 · 实时</h3>
+        <ul class="hotlist">
+          <li><span class="no">1</span>小紫薯 VS 电电蛙 擂台赛<span class="num">3.2k</span></li>
+          <li><span class="no">2</span>我把班主任做成了贴纸<span class="num">2.8k</span></li>
+          <li><span class="no">3</span>混乱星球贴纸包半价疯了<span class="num">2.1k</span></li>
+          <li><span class="no">4</span>涂鸦墙深夜爆改挑战<span class="num">1.7k</span></li>
+          <li><span class="no">5</span>谁的电光青掉在了 3 号线<span class="num">999</span></li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h3 class="pink impact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>潮玩秒杀 · 手速场</h3>
+        <div class="seckill">
+          <b class="impact" style="font-size:15px;">0.01 折 · 每 10 分钟放一波</b>
+          <div class="time"><b id="hh">00</b><i>:</i><b id="mm">09</b><i>:</i><b id="ss">41</b></div>
+          <div class="goods">
+            <img src="https://picsum.photos/seed/tie3/128/128" alt="潮玩图">
+            <div><p class="nm">噪点小紫薯 · 盲盒</p><p class="pr">原价 ¥299</p><p class="now">¥3</p></div>
+            <button>抢</button>
+          </div>
+          <div class="goods">
+            <img src="https://picsum.photos/seed/tie4/128/128" alt="潮玩图">
+            <div><p class="nm">电电蛙发光挂件</p><p class="pr">原价 ¥89</p><p class="now">¥0.9</p></div>
+            <button>抢</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3 class="cyan impact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.9 1.2 5.6-5-3-5 3 1.2-5.6L4 8.8l5.6-.6L12 3Z"/></svg>今日贴纸心情</h3>
+        <div class="moodboard">
+          <span class="m">乱但快乐</span><span class="m">电光青脑袋</span><span class="m">贴满不许停</span><span class="m">03:00 睡什么睡</span>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="fwrap">
+    <div class="fl"><b class="impact">贴贴星球 TIE TIE STAR</b><br>一个乱得欢天喜地的表情包贴纸社区 · 虚构演示品牌 · 数据均为演示假数据</div>
+    <span class="foot-stick">今夜目标：贴满 100 个聊天框</span>
+    <span class="foot-stick c danmu">本页由混乱美学驱动 · 乱在表层 序在信息</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 秒杀倒计时（自洽递减，循环）
+  var h=0,m=9,s=41;
+  var hh=document.getElementById('hh'),mm=document.getElementById('mm'),ss=document.getElementById('ss');
+  function pad(n){return (n<10?'0':'')+n;}
+  setInterval(function(){
+    s--; if(s<0){s=59;m--;} if(m<0){m=59;h=(h+23)%24;}
+    hh.textContent=pad(h);mm.textContent=pad(m);ss.textContent=pad(s);
+  },1000);
+  // 贴纸低频漂移 + 滚动视差（只动 transform，性能预算：元素 < 12）
+  var els=document.querySelectorAll('#scatter .s');
+  els.forEach(function(el,i){
+    var base=el.getAttribute('style')||'';
+    setInterval(function(){
+      var dx=(Math.random()*8-4).toFixed(1), dy=(Math.random()*8-4).toFixed(1);
+      el.style.marginLeft=dx+'px'; el.style.marginTop=dy+'px';
+    },3200+i*700);
+  });
+  var para=document.querySelectorAll('[data-para]');
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    para.forEach(function(el){
+      el.style.transform='translateY('+(y*parseFloat(el.dataset.para)*-0.4).toFixed(1)+'px)';
+    });
+  },{passive:true});
+  // 点赞/抢 弹跳反馈
+  document.querySelectorAll('.post-foot button, .goods button').forEach(function(b){
+    b.addEventListener('click',function(){
+      b.style.transform='scale(1.18)';
+      setTimeout(function(){b.style.transform='';},280);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLTCORE 矩石电声 · 机阵掌上监控</title>
+<style>
+  :root{
+    --alu:#9AA1AA; --alu-hi:#B7BDC5; --alu-lo:#7E858E;
+    --screen:#1A1D22; --amber:#FF9E3D; --teal:#7FE3D4;
+    --ink:#22262B; --ink-soft:#4A505A; --silk:#3A4048;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:#5E646C;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    color:var(--ink); font-size:14px;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  .mono{font-family:ui-monospace,"Consolas","Courier New",monospace;}
+  /* ---------- 拉丝铝面板 ---------- */
+  .panel{
+    background:
+      repeating-linear-gradient(90deg,
+        rgba(255,255,255,.055) 0 1px, rgba(0,0,0,.045) 1px 2px, transparent 2px 3px),
+      linear-gradient(180deg, var(--alu-hi) 0%, var(--alu) 38%, var(--alu-lo) 100%);
+    border-radius:3px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 -1px 0 rgba(0,0,0,.25) inset, 0 2px 5px rgba(0,0,0,.35);
+    position:relative;
+  }
+  /* ---------- 凹槽屏窗 ---------- */
+  .window{
+    background:linear-gradient(180deg,#14171B 0%, var(--screen) 30%, #20242B 100%);
+    border-radius:2px;
+    box-shadow:
+      0 2px 6px rgba(0,0,0,.7) inset,
+      0 -1px 0 rgba(255,255,255,.35),
+      0 1px 0 rgba(0,0,0,.5);
+    position:relative; overflow:hidden;
+  }
+  /* ---------- 沉头螺丝 ---------- */
+  .screw{
+    width:10px;height:10px;border-radius:50%;
+    background:linear-gradient(135deg, var(--alu-hi) 0%, var(--alu-lo) 60%, #5E646C 100%);
+    box-shadow:0 1px 2px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.4) inset;
+    position:absolute;
+  }
+  .screw::before{
+    content:"";position:absolute;left:2px;right:2px;top:4px;height:2px;
+    background:#4A505A;transform:rotate(45deg);border-radius:1px;
+  }
+  .screw.tl{top:6px;left:6px;} .screw.tr{top:6px;right:6px;}
+  .screw.bl{bottom:6px;left:6px;} .screw.br{bottom:6px;right:6px;}
+  /* ---------- 丝印铭牌 ---------- */
+  .nameplate{
+    font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--silk);font-weight:700;
+    border-top:1px solid rgba(0,0,0,.3);border-bottom:1px solid rgba(255,255,255,.4);
+    padding:2px 6px;display:inline-block;
+  }
+  .nameplate small{font-weight:400;letter-spacing:.1em;color:#565D66;}
+  /* ---------- LED ---------- */
+  .led{
+    width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;
+    box-shadow:0 0 0 1.5px rgba(0,0,0,.4) inset;
+  }
+  .led.amber{background:var(--amber);box-shadow:0 0 6px rgba(255,158,61,.8), 0 0 0 1.5px rgba(0,0,0,.4) inset;}
+  .led.teal{background:var(--teal);box-shadow:0 0 6px rgba(127,227,212,.8), 0 0 0 1.5px rgba(0,0,0,.4) inset;}
+  .led.off{background:#3A4048;box-shadow:0 1px 1px rgba(255,255,255,.3) inset;}
+  @keyframes breathe{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .breathe{animation:breathe 2.2s ease-in-out infinite;}
+  @keyframes fault{0%,92%,100%{opacity:1;}96%{opacity:.15;}}
+  .fault{animation:fault 3.6s steps(1) infinite;}
+  /* ---------- 电平条 ---------- */
+  .meter{display:flex;gap:2px;align-items:flex-end;height:26px;width:100%;}
+  .meter i{
+    flex:1;max-width:8px;background:#2A2E35;display:block;border-radius:1px;
+    box-shadow:0 1px 0 rgba(255,255,255,.15) inset;
+    transition:height .22s steps(4);
+  }
+  .meter i.on{background:var(--amber);}
+  .meter i.on.top{opacity:.55;}
+  /* ---------- 读数 ---------- */
+  .readout{
+    font-family:ui-monospace,"Consolas","Courier New",monospace;
+    color:var(--teal);font-weight:700;
+    text-shadow:0 0 6px rgba(127,227,212,.45);
+    letter-spacing:.06em;
+  }
+  .readout.amber{color:var(--amber);text-shadow:0 0 6px rgba(255,158,61,.45);}
+  .readout .dim{color:#4E5A62;text-shadow:none;}
+  /* ---------- 页面骨架：紧凑顶栏 + 滚动主体 + 底部操作条 ---------- */
+  .app{width:100%;max-width:520px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  /* 顶栏 */
+  .topbar{padding:12px 14px 10px;display:flex;flex-direction:column;gap:8px;}
+  .tb-row1{display:flex;align-items:center;gap:10px;}
+  .brand svg{display:block;flex:none;}
+  .brand-name{font-size:15px;font-weight:800;letter-spacing:.1em;color:var(--ink);line-height:1.2;}
+  .brand-sub{font-size:8px;letter-spacing:.26em;color:#565D66;text-transform:uppercase;}
+  .tb-clock{margin-left:auto;display:flex;align-items:center;gap:8px;}
+  .tb-row2{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-bottom:2px;}
+  .tab-chip{
+    flex:none;font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--ink-soft);
+    padding:6px 12px;border-radius:2px;display:flex;align-items:center;gap:6px;
+    background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.04));
+    box-shadow:0 1px 2px rgba(0,0,0,.25) inset, 0 1px 0 rgba(255,255,255,.4);
+  }
+  .tab-chip.act{color:var(--ink);background:linear-gradient(180deg,rgba(0,0,0,.16),rgba(0,0,0,.07));}
+  /* 总览窗 */
+  .overview{padding:14px;}
+  .ov-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .mod-title{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--ink);}
+  .mod-title::before{content:"◤ ";color:#565D66;font-size:8px;}
+  .ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .ov-cell{padding:9px 6px;text-align:center;}
+  .ov-cell .win-label{display:block;}
+  .ov-cell .readout{font-size:16px;display:block;margin-top:3px;}
+  .win-label{font-size:8px;letter-spacing:.2em;color:#5A6770;text-transform:uppercase;}
+  .ov-meter-row{margin-top:10px;display:flex;flex-direction:column;gap:4px;}
+  .ov-meter-row .win-label{display:flex;justify-content:space-between;}
+  /* 单元卡 */
+  .unit{padding:12px;}
+  .unit-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .unit-id{display:flex;flex-direction:column;}
+  .unit-name{font-size:12px;font-weight:800;color:var(--ink);letter-spacing:.05em;}
+  .unit-code{font-size:9px;color:#565D66;letter-spacing:.14em;}
+  .u-window{padding:10px 12px;display:flex;flex-direction:column;gap:8px;}
+  .win-line{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .win-val{font-size:14px;text-align:right;white-space:nowrap;}
+  .win-val.big{font-size:20px;}
+  .unit-foot{display:flex;gap:8px;margin-top:10px;}
+  /* 嵌入按钮 */
+  .btn{
+    flex:1;font-size:11px;letter-spacing:.1em;font-weight:700;color:var(--ink-soft);
+    background:linear-gradient(180deg,var(--alu) 0%, var(--alu-lo) 100%);
+    border:none;border-radius:2px;padding:8px 6px;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 1px 2px rgba(0,0,0,.35);
+    font-family:inherit;
+  }
+  .btn.pressed{
+    background:linear-gradient(180deg,var(--alu-lo),var(--alu));
+    box-shadow:0 2px 3px rgba(0,0,0,.4) inset;color:var(--ink);
+  }
+  /* 事件日志 */
+  .logcard{padding:12px;}
+  .log-row{
+    display:flex;align-items:center;gap:8px;padding:7px 4px;font-size:11px;color:var(--ink-soft);
+    border-bottom:1px solid rgba(0,0,0,.15);box-shadow:0 1px 0 rgba(255,255,255,.3);
+  }
+  .log-row:last-child{border-bottom:none;box-shadow:none;}
+  .log-row time{font-size:9px;color:#565D66;flex:none;}
+  /* 底部操作条 */
+  .tabbar{
+    position:sticky;bottom:0;margin-top:auto;
+    padding:10px 14px 12px;display:flex;justify-content:space-around;gap:4px;
+  }
+  .tab{
+    display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;
+    font-size:9px;letter-spacing:.14em;font-weight:700;color:#565D66;
+    padding:4px 0;border:none;background:none;font-family:inherit;
+  }
+  .tab .led{width:7px;height:7px;}
+  .tab.act{color:var(--ink);}
+  .foot-note{padding:2px 6px 6px;text-align:center;font-size:9px;color:#4E545C;letter-spacing:.12em;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 顶栏 -->
+  <header class="panel topbar">
+    <span class="screw tl"></span><span class="screw tr"></span>
+    <div class="tb-row1">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 30 30" fill="none" stroke="#22262B" stroke-width="2">
+          <rect x="3" y="3" width="24" height="24" rx="1"/>
+          <path d="M8 19 V11 M13 19 V8 M18 19 V13 M23 19 V10" stroke="#FF9E3D"/>
+          <path d="M8 21 H23"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">VOLTCORE 矩石电声</div>
+        <div class="brand-sub">Rack Monitor · MK-IV</div>
+      </div>
+      <div class="tb-clock">
+        <span class="led amber breathe"></span>
+        <span class="readout mono" id="clock" style="font-size:15px;">00:00:00</span>
+      </div>
+    </div>
+    <div class="tb-row2">
+      <span class="tab-chip act"><span class="led teal"></span>总览</span>
+      <span class="tab-chip"><span class="led off"></span>通道</span>
+      <span class="tab-chip"><span class="led off"></span>路由</span>
+      <span class="tab-chip"><span class="led off"></span>热管理</span>
+      <span class="tab-chip"><span class="led off"></span>维护</span>
+    </div>
+  </header>
+
+  <!-- 总览窗 -->
+  <section class="panel overview">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <div class="ov-head">
+      <span class="mod-title">机阵总览</span>
+      <span class="nameplate">A 柜 · <small>42U</small></span>
+    </div>
+    <div class="window" style="padding:12px;display:flex;flex-direction:column;gap:10px;">
+      <div class="ov-grid">
+        <div class="ov-cell"><span class="win-label">总输出</span><span class="readout mono" id="ov-out">812<span class="dim">W</span></span></div>
+        <div class="ov-cell"><span class="win-label">DSP</span><span class="readout mono" id="ov-dsp">87<span class="dim">%</span></span></div>
+        <div class="ov-cell"><span class="win-label">母线</span><span class="readout mono amber" id="ov-bus">48.2<span class="dim">V</span></span></div>
+        <div class="ov-cell"><span class="win-label">柜温</span><span class="readout mono" id="ov-t">33.6<span class="dim">°C</span></span></div>
+        <div class="ov-cell"><span class="win-label">风扇</span><span class="readout mono">2160<span class="dim">rpm</span></span></div>
+        <div class="ov-cell"><span class="win-label">在线</span><span class="readout mono">42<span class="dim">/42</span></span></div>
+      </div>
+      <div class="ov-meter-row">
+        <span class="win-label"><span>母线负载电平</span><span class="mono">64%</span></span>
+        <span class="meter" data-n="20" data-base="60"></span>
+      </div>
+    </div>
+    <div class="unit-foot">
+      <button class="btn pressed"><span class="led amber"></span>全部在役</button>
+      <button class="btn"><span class="led off"></span>一键静音</button>
+    </div>
+  </section>
+
+  <!-- 单元卡 -->
+  <section style="display:flex;flex-direction:column;gap:12px;">
+
+    <article class="panel unit">
+      <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+      <div class="unit-head">
+        <div class="unit-id"><span class="unit-name">主功放阵列 A</span><span class="unit-code">PA-4400 / U1</span></div>
+        <span class="led teal breathe"></span>
+      </div>
+      <div class="window u-window">
+        <span class="meter" data-n="14" data-base="58"></span>
+        <div class="win-line">
+          <span class="win-label">输出电平</span>
+          <span class="readout win-val mono">812<span class="dim">W</span></span>
+        </div>
+        <div class="win-line">
+          <span class="win-label">温升</span>
+          <span class="readout win-val mono">41<span class="dim">°C</span></span>
+        </div>
+      </div>
+      <div class="unit-foot">
+        <button class="btn pressed"><span class="led amber"></span>在役</button>
+        <button class="btn"><span class="led off"></span>详情</button>
+      </div>
+    </article>
+
+    <article class="panel unit">
+      <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+      <div class="unit-head">
+        <div class="unit-id"><span class="unit-name">DSP 处理器</span><span class="unit-code">DX-260 / U2</span></div>
+        <span class="led teal"></span>
+      </div>
+      <div class="window u-window">
+        <div class="win-line">
+          <span class="win-label">占用</span>
+          <span class="readout win-val big mono">87<span class="dim">%</span></span>
+        </div>
+        <span class="meter" data-n="14" data-base="80"></span>
+        <div class="win-line">
+          <span class="win-label">延迟</span>
+          <span class="readout win-val mono">0.9<span class="dim">ms</span></span>
+        </div>
+      </div>
+      <div class="unit-foot">
+        <button class="btn pressed"><span class="led teal"></span>同步</button>
+        <button class="btn"><span class="led off"></span>详情</button>
+      </div>
+    </article>
+
+    <article class="panel unit">
+      <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+      <div class="unit-head">
+        <div class="unit-id"><span class="unit-name">供电模块</span><span class="unit-code">PS-2200 / U3</span></div>
+        <span class="led amber fault"></span>
+      </div>
+      <div class="window u-window">
+        <div class="win-line">
+          <span class="win-label">母线电压</span>
+          <span class="readout win-val big mono amber">+48.2<span class="dim">V</span></span>
+        </div>
+        <div class="win-line">
+          <span class="win-label">市电</span>
+          <span class="readout win-val mono">220.1<span class="dim">V</span> · 50.0<span class="dim">Hz</span></span>
+        </div>
+        <div class="win-line">
+          <span class="win-label">纹波</span>
+          <span class="readout win-val mono">12<span class="dim">mV</span></span>
+        </div>
+      </div>
+      <div class="unit-foot">
+        <button class="btn pressed"><span class="led amber"></span>双路冗余</button>
+        <button class="btn"><span class="led off"></span>详情</button>
+      </div>
+    </article>
+
+    <article class="panel unit">
+      <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+      <div class="unit-head">
+        <div class="unit-id"><span class="unit-name">监听矩阵</span><span class="unit-code">MX-820 / U4</span></div>
+        <span class="led teal breathe"></span>
+      </div>
+      <div class="window u-window">
+        <span class="meter" data-n="14" data-base="50"></span>
+        <div class="win-line">
+          <span class="win-label">监听总线</span>
+          <span class="readout win-val mono">AUX-3</span>
+        </div>
+        <div class="win-line">
+          <span class="win-label">串扰</span>
+          <span class="readout win-val mono">-98<span class="dim">dB</span></span>
+        </div>
+      </div>
+      <div class="unit-foot">
+        <button class="btn pressed"><span class="led teal"></span>独奏监听</button>
+        <button class="btn"><span class="led off"></span>详情</button>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- 事件日志 -->
+  <section class="panel logcard">
+    <span class="screw tl"></span><span class="screw tr"></span>
+    <div class="ov-head">
+      <span class="mod-title">事件日志</span>
+      <span class="led amber breathe"></span>
+    </div>
+    <div class="log-row"><span class="led amber"></span><time class="mono">21:44:07</time>U3 冗余切换演练完成</div>
+    <div class="log-row"><span class="led teal"></span><time class="mono">21:31:52</time>U2 预设 B-07 已同步至备机</div>
+    <div class="log-row"><span class="led teal"></span><time class="mono">21:12:30</time>U1 风扇转速自适应下调</div>
+    <div class="log-row"><span class="led off"></span><time class="mono">20:58:11</time>固件 4.2.1 校验通过</div>
+  </section>
+
+  <!-- 底部操作条 -->
+  <nav class="panel tabbar">
+    <span class="screw tl"></span><span class="screw tr"></span>
+    <button class="tab act"><span class="led teal"></span>总览</button>
+    <button class="tab"><span class="led off"></span>通道</button>
+    <button class="tab"><span class="led off"></span>路由</button>
+    <button class="tab"><span class="led off"></span>热管理</button>
+    <button class="tab"><span class="led off"></span>我的</button>
+  </nav>
+  <div class="foot-note mono">VOLTCORE INDUSTRIAL AUDIO · FW 4.2.1</div>
+
+</div>
+
+<script>
+(function(){
+  var clock = document.getElementById('clock');
+  function tick(){
+    var d = new Date();
+    function p(n){ return (n<10?'0':'')+n; }
+    clock.textContent = p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  }
+  tick(); setInterval(tick,1000);
+
+  function buildMeter(el){
+    var n = +el.getAttribute('data-n') || 12;
+    var base = +el.getAttribute('data-base') || 50;
+    var bars = [];
+    el.innerHTML = '';
+    for(var i=0;i<n;i++){
+      var b = document.createElement('i');
+      el.appendChild(b); bars.push(b);
+    }
+    function paint(){
+      var level = base + (Math.random()*36 - 18);
+      var lit = Math.round(level/100*n);
+      for(var j=0;j<n;j++){
+        bars[j].style.height = (18 + Math.round(level*0.8*Math.random())) + '%';
+        bars[j].className = j < lit ? (j >= n-2 ? 'on top' : 'on') : '';
+      }
+    }
+    paint();
+    return paint;
+  }
+  var painters = [];
+  document.querySelectorAll('.meter').forEach(function(el){
+    painters.push({paint:buildMeter(el)});
+  });
+  setInterval(function(){
+    painters.forEach(function(p){
+      if(Math.random() < 0.9) p.paint();
+    });
+  }, 480);
+
+  function jitter(el, base, amp, fixed, unit){
+    el.innerHTML = (base + (Math.random()*2-1)*amp).toFixed(fixed) + '<span class="dim">'+unit+'</span>';
+  }
+  setInterval(function(){
+    jitter(document.getElementById('ov-out'), 815, 22, 0, 'W');
+    jitter(document.getElementById('ov-dsp'), 87, 4, 0, '%');
+    jitter(document.getElementById('ov-bus'), 48.2, 0.3, 1, 'V');
+    jitter(document.getElementById('ov-t'), 33.6, 0.5, 1, '°C');
+  }, 1600);
+})();
+</script>
+</body>
+</html>
