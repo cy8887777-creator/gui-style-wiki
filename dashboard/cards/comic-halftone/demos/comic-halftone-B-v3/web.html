@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>格子漫画 GAIZI — 每一格都自带音效</title>
+<style>
+:root{
+  --ink:#141414;
+  --yellow:#F5C542;
+  --red:#E8402A;
+  --paper:#FFFFFF;
+  --cyan:#3A7BD5;
+  /* Ben-Day 网点：稀=亮 */
+  --dots-y:radial-gradient(circle,rgba(20,20,20,.55) 1.6px,transparent 1.7px);
+  --dots-r:radial-gradient(circle,rgba(232,64,42,.8) 1.6px,transparent 1.7px);
+  --dots-w:radial-gradient(circle,#FFFFFF 1.6px,transparent 1.7px);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{background:#EFE9DA;}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  color:var(--ink);background:#EFE9DA;
+  background-image:var(--dots-y);background-size:14px 14px;
+  line-height:1.6;
+}
+.display{
+  font-family:Impact,"Arial Black","Microsoft YaHei",sans-serif;
+  font-weight:900;font-style:italic;text-transform:uppercase;
+  letter-spacing:.02em;line-height:1.15;
+}
+.stroke-y{color:var(--yellow);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;}
+.stroke-r{color:var(--red);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;}
+.stroke-w{color:#fff;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px;}
+
+/* ===== 顶栏：一条分镜格 ===== */
+.topbar{
+  background:var(--paper);border-bottom:4px solid var(--ink);
+  position:sticky;top:0;z-index:50;
+}
+.topbar .wrap{display:flex;align-items:center;gap:24px;height:76px;}
+.logo{display:flex;align-items:center;gap:12px;flex:none;}
+.logo-box{
+  width:46px;height:46px;background:var(--red);border:3px solid var(--ink);
+  display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink);
+}
+.logo-box svg{width:26px;height:26px;display:block;}
+.logo-name{font-size:22px;}
+.logo-name b{font-size:12px;font-style:normal;display:block;letter-spacing:.3em;color:#8a8a8a;}
+.nav{display:flex;gap:6px;flex:1;}
+.nav a{
+  text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;
+  padding:8px 16px;border:3px solid transparent;
+}
+.nav a:hover{border-color:var(--ink);background:var(--yellow);}
+.nav a.on{background:var(--yellow);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);}
+.search{
+  display:flex;align-items:center;gap:8px;background:var(--paper);
+  border:3px solid var(--ink);padding:8px 14px;width:220px;flex:none;
+  box-shadow:inset 3px 3px 0 #eee;
+}
+.search svg{width:18px;height:18px;flex:none;}
+.search input{border:0;outline:0;font-size:14px;width:100%;background:transparent;font-family:inherit;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;font-weight:900;font-size:16px;cursor:pointer;
+  border:3px solid var(--ink);padding:12px 26px;background:var(--paper);color:var(--ink);
+  box-shadow:5px 5px 0 var(--ink);text-decoration:none;
+  transition:transform .15s steps(2,end),box-shadow .15s steps(2,end);
+}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink);}
+.btn.red{background:var(--red);color:#fff;}
+.btn.yellow{background:var(--yellow);}
+.btn.sm{padding:8px 16px;font-size:13px;box-shadow:4px 4px 0 var(--ink);}
+
+/* ===== 英雄区：大分镜 ===== */
+.hero{padding:36px 0 48px;}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;}
+.panel{
+  background:var(--paper);border:4px solid var(--ink);
+  box-shadow:8px 8px 0 var(--ink);position:relative;
+}
+.hero-main{overflow:hidden;background:var(--yellow);}
+.hero-sky{
+  position:absolute;inset:0;
+  background-image:var(--dots-y);background-size:12px 12px;opacity:.5;
+}
+/* 集中线：从中心射向边缘 */
+.burst{
+  position:absolute;inset:-40%;
+  background:repeating-conic-gradient(var(--red) 0deg 9deg,transparent 9deg 24deg);
+  opacity:.16;
+}
+@keyframes spinFlash{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.hero-main:hover .burst{animation:spinFlash 6s linear infinite;}
+.hero-inner{position:relative;padding:56px 48px 48px;min-height:430px;display:flex;flex-direction:column;}
+.hero-kicker{
+  display:inline-block;background:var(--ink);color:var(--yellow);
+  font-weight:900;font-size:13px;letter-spacing:.25em;padding:6px 14px;
+  align-self:flex-start;
+}
+.hero-title{font-size:64px;margin:20px 0 8px;max-width:560px;}
+.hero-sub{font-size:17px;font-weight:700;max-width:480px;background:#fff;border:3px solid var(--ink);padding:12px 16px;box-shadow:4px 4px 0 var(--ink);}
+.hero-cta{margin-top:auto;display:flex;gap:16px;padding-top:28px;}
+/* 拟声词星爆 */
+.pow{
+  position:absolute;top:36px;right:40px;width:170px;height:170px;
+  display:grid;place-items:center;pointer-events:none;
+}
+.pow svg{position:absolute;inset:0;width:100%;height:100%;}
+.pow span{
+  position:relative;font-size:38px;transform:rotate(-12deg);
+}
+@keyframes popHard{0%{transform:scale(0);}60%{transform:scale(1.08);}100%{transform:scale(1);}}
+.pow{animation:popHard .3s steps(3,end) .45s both;}
+
+/* 右侧：连载快报小分镜 */
+.side-stack{display:flex;flex-direction:column;gap:20px;}
+.mini{padding:22px 22px 18px;background:var(--paper);}
+.mini h3{font-size:18px;font-weight:900;border-bottom:4px solid var(--ink);padding-bottom:8px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.mini h3 svg{width:20px;height:20px;}
+.mini ul{list-style:none;}
+.mini li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dashed rgba(20,20,20,.25);font-size:14px;}
+.mini li:last-child{border-bottom:0;}
+.mini .no{
+  flex:none;width:26px;height:26px;background:var(--red);color:#fff;font-weight:900;
+  display:grid;place-items:center;border:2px solid var(--ink);font-size:13px;
+}
+.mini li.hot .no{background:var(--yellow);color:var(--ink);}
+.mini .t{font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mini .up{font-size:12px;color:#8a8a8a;flex:none;}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.stat{border:3px solid var(--ink);padding:10px 12px;background:var(--paper);box-shadow:4px 4px 0 var(--yellow);}
+.stat b{font-size:22px;display:block;}
+.stat span{font-size:12px;font-weight:700;color:#666;}
+
+/* ===== 分节标题 ===== */
+.section{padding:36px 0;}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;}
+.sec-title{font-size:34px;}
+.sec-title small{display:block;font-size:13px;font-style:normal;font-weight:700;letter-spacing:.2em;color:#8a8a8a;-webkit-text-stroke:0;margin-top:4px;}
+.sec-note{font-size:13px;font-weight:700;background:var(--paper);border:3px solid var(--ink);padding:8px 14px;box-shadow:4px 4px 0 var(--red);}
+
+/* ===== 本周更新：分镜格卡片 ===== */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.book{background:var(--paper);border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);display:flex;flex-direction:column;overflow:hidden;transition:transform .15s steps(2,end),box-shadow .15s steps(2,end);}
+.book:hover{transform:translate(3px,3px);box-shadow:4px 4px 0 var(--ink);}
+.cover{height:190px;border-bottom:4px solid var(--ink);position:relative;overflow:hidden;}
+.cover .sky{position:absolute;inset:0;background-size:10px 10px;}
+.cover .sun{
+  position:absolute;border-radius:50%;border:3px solid var(--ink);
+}
+.cover .hill{
+  position:absolute;left:-10%;right:-10%;bottom:-40%;height:80%;border:3px solid var(--ink);
+  transform:rotate(-4deg);
+}
+.cover .tag-no{
+  position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;
+  font-weight:900;font-size:12px;padding:4px 10px;
+}
+.cover .hit{
+  position:absolute;top:12px;right:12px;background:var(--red);color:#fff;
+  font-weight:900;font-size:12px;padding:4px 10px;border:2px solid var(--ink);
+}
+.book-body{padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.book-body h4{font-size:17px;font-weight:900;}
+.book-meta{font-size:12px;font-weight:700;color:#777;}
+.book-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.book-tags i{font-style:normal;font-size:11px;font-weight:700;border:2px solid var(--ink);padding:2px 8px;background:var(--yellow);}
+.book-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);padding-top:10px;}
+.book-foot .eps{font-size:12px;font-weight:900;}
+.read-link{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:900;color:var(--red);text-decoration:none;}
+.read-link svg{width:15px;height:15px;}
+/* 四种封面配色（纯平涂+网点） */
+.c1{background:var(--yellow);} .c1 .sky{background-image:var(--dots-w);}
+.c2{background:#fff;} .c2 .sky{background-image:var(--dots-r);}
+.c3{background:var(--red);} .c3 .sky{background-image:var(--dots-w);}
+.c4{background:#fff;} .c4 .sky{background-image:var(--dots-y);}
+.c1 .sun{background:var(--red);width:110px;height:110px;top:30px;right:24px;}
+.c1 .hill{background:var(--ink);}
+.c2 .sun{background:var(--yellow);width:130px;height:130px;top:-30px;left:-30px;}
+.c2 .hill{background:var(--yellow);}
+.c3 .sun{background:var(--yellow);width:100px;height:100px;top:24px;left:24px;}
+.c3 .hill{background:var(--ink);}
+.c4 .sun{background:var(--red);width:120px;height:120px;bottom:20px;right:-34px;top:auto;}
+.c4 .hill{background:var(--red);transform:rotate(3deg);}
+
+/* ===== 排行 + 对白区 ===== */
+.duo{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;}
+.rank{padding:24px;}
+.rank h3{font-size:22px;border-bottom:4px solid var(--ink);padding-bottom:10px;margin-bottom:6px;}
+.rank ol{list-style:none;counter-reset:r;}
+.rank li{
+  display:grid;grid-template-columns:44px 1fr auto auto;gap:14px;align-items:center;
+  padding:13px 6px;border-bottom:2px dashed rgba(20,20,20,.25);counter-increment:r;
+}
+.rank li::before{
+  content:counter(r);width:38px;height:38px;display:grid;place-items:center;
+  background:var(--yellow);border:3px solid var(--ink);font-weight:900;font-size:17px;
+}
+.rank li:nth-child(-n+3)::before{background:var(--red);color:#fff;}
+.rank .rt{font-weight:900;font-size:16px;}
+.rank .ra{font-size:12px;color:#777;font-weight:700;}
+.rank .heat{font-size:12px;font-weight:900;background:var(--ink);color:var(--yellow);padding:4px 10px;}
+.rank .delta{font-size:12px;font-weight:900;width:44px;text-align:center;}
+.delta.up{color:var(--red);} .delta.keep{color:#999;}
+.bubbles{padding:24px;background:var(--yellow);}
+.bubbles h3{font-size:22px;border-bottom:4px solid var(--ink);padding-bottom:10px;margin-bottom:18px;}
+.bubble{
+  background:#fff;border:3px solid var(--ink);border-radius:22px;
+  padding:14px 18px;margin-bottom:20px;position:relative;max-width:92%;
+  box-shadow:4px 4px 0 rgba(20,20,20,.9);
+}
+.bubble::after{
+  content:"";position:absolute;left:26px;bottom:-16px;width:0;height:0;
+  border:10px solid transparent;border-top:16px solid var(--ink);
+}
+.bubble::before{
+  content:"";position:absolute;left:29px;bottom:-10px;width:0;height:0;z-index:1;
+  border:8px solid transparent;border-top:13px solid #fff;
+}
+.bubble.right{margin-left:auto;}
+.bubble.right::after{left:auto;right:26px;}
+.bubble.right::before{left:auto;right:29px;}
+.bubble p{font-size:14px;font-weight:700;}
+.bubble .who{font-size:12px;color:#777;margin-top:6px;font-weight:900;}
+/* 漫画招牌字版 */
+.marquee{
+  margin:8px 0 0;background:var(--ink);color:var(--yellow);
+  border:4px solid var(--ink);box-shadow:8px 8px 0 var(--red);
+  padding:14px 20px;font-size:18px;display:flex;align-items:center;gap:14px;overflow:hidden;
+}
+.marquee .m-in{white-space:nowrap;font-weight:900;letter-spacing:.15em;animation:slide 22s linear infinite;}
+@keyframes slide{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ===== 页脚 ===== */
+footer{margin-top:48px;border-top:4px solid var(--ink);background:var(--paper);}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;padding:26px 24px;gap:24px;flex-wrap:wrap;}
+footer p{font-size:13px;font-weight:700;color:#777;}
+footer .f-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;}
+
+/* ===== 按格序闪现 ===== */
+@keyframes panelIn{from{visibility:hidden;}to{visibility:visible;}}
+.panel,.book,.rank,.bubbles{animation:panelIn .001s steps(1,end) both;}
+.hero-main{animation-delay:.05s;}
+.side-stack .mini:nth-child(1){animation-delay:.2s;}
+.side-stack .mini:nth-child(2){animation-delay:.35s;}
+.book:nth-child(1){animation-delay:.15s;} .book:nth-child(2){animation-delay:.3s;}
+.book:nth-child(3){animation-delay:.45s;} .book:nth-child(4){animation-delay:.6s;}
+.duo .rank{animation-delay:.2s;} .duo .bubbles{animation-delay:.35s;}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="logo">
+      <div class="logo-box">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 3h18v18H3z" stroke="#fff" stroke-width="2.5"/><path d="M3 12h18M12 3v18" stroke="#fff" stroke-width="2.5"/></svg>
+      </div>
+      <div class="logo-name display">格子漫画<b>GAIZI COMICS</b></div>
+    </div>
+    <nav class="nav">
+      <a class="on" href="#">首页</a>
+      <a href="#">连载大厅</a>
+      <a href="#">排行榜</a>
+      <a href="#">完结精选</a>
+      <a href="#">作者入驻</a>
+    </nav>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="#141414" stroke-width="2.5"/><path d="M15.5 15.5L21 21" stroke="#141414" stroke-width="3" stroke-linecap="square"/></svg>
+      <input type="text" placeholder="搜作品 / 作者">
+    </label>
+    <a class="btn red sm" href="#">登录</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 英雄大分镜 -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="panel hero-main">
+        <div class="hero-sky"></div>
+        <div class="burst"></div>
+        <div class="hero-inner">
+          <span class="hero-kicker">本周强档 · 第 42 期</span>
+          <h1 class="display stroke-r hero-title">每一格都自带音效！</h1>
+          <p class="hero-sub">《_dot 商铺奇谭》第 108 话爆更中 —— 3.2 万读者正在追格，错过等一周。</p>
+          <div class="hero-cta">
+            <a class="btn red" href="#">立即开读</a>
+            <a class="btn" href="#">查看全部连载</a>
+          </div>
+        </div>
+        <div class="pow">
+          <svg viewBox="0 0 170 170"><polygon points="85,2 100,58 152,30 118,78 168,96 112,104 132,162 92,116 62,168 72,108 8,120 56,86 12,52 70,60" fill="#fff" stroke="#141414" stroke-width="5" stroke-linejoin="miter"/></svg>
+          <span class="display stroke-r">BAM!</span>
+        </div>
+      </div>
+      <div class="side-stack">
+        <div class="panel mini">
+          <h3><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="#E8402A" stroke="#141414" stroke-width="2"/></svg>今日快报</h3>
+          <ul>
+            <li><span class="no">1</span><span class="t">《网点骑士》宣布月更改周更</span><span class="up">09:12</span></li>
+            <li class="hot"><span class="no">2</span><span class="t">新人奖揭晓：12 部作品入围</span><span class="up">11:40</span></li>
+            <li><span class="no">3</span><span class="t">《错位影》动画化决定！</span><span class="up">14:05</span></li>
+          </ul>
+        </div>
+        <div class="panel mini">
+          <h3><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-6 8 6v11h-6v-6h-4v6z" fill="#F5C542" stroke="#141414" stroke-width="2"/></svg>平台战报</h3>
+          <div class="mini-stats">
+            <div class="stat"><b>1,284</b><span>在架连载</span></div>
+            <div class="stat"><b>36 万</b><span>本周追格</span></div>
+            <div class="stat"><b>9,412</b><span>签约作者</span></div>
+            <div class="stat"><b>487</b><span>今日更新话</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 本周更新 -->
+  <section class="section">
+    <div class="sec-head">
+      <h2 class="display stroke-w sec-title">本周更新<small>WEEKLY HITS · 按更新时间排序</small></h2>
+      <span class="sec-note">共 487 话今日上架</span>
+    </div>
+    <div class="grid-4">
+      <article class="book">
+        <div class="cover c1"><div class="sky"></div><div class="sun"></div><div class="hill"></div><span class="tag-no">NO.108</span><span class="hit">爆更</span></div>
+        <div class="book-body">
+          <h4>_dot 商铺奇谭</h4>
+          <p class="book-meta">霓虹酱 · 冒险 / 喜剧</p>
+          <div class="book-tags"><i>周更</i><i>全彩</i></div>
+          <div class="book-foot"><span class="eps">已更 108 话</span><a class="read-link" href="#">续读 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 5l7 7-7 7" stroke="#E8402A" stroke-width="3" stroke-linecap="square"/></svg></a></div>
+        </div>
+      </article>
+      <article class="book">
+        <div class="cover c2"><div class="sky"></div><div class="sun"></div><div class="hill"></div><span class="tag-no">NO.76</span><span class="hit">新作</span></div>
+        <div class="book-body">
+          <h4>错位影</h4>
+          <p class="book-meta">老墨 · 悬疑 / 推理</p>
+          <div class="book-tags"><i>周更</i><i>黑白</i></div>
+          <div class="book-foot"><span class="eps">已更 76 话</span><a class="read-link" href="#">续读 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 5l7 7-7 7" stroke="#E8402A" stroke-width="3" stroke-linecap="square"/></svg></a></div>
+        </div>
+      </article>
+      <article class="book">
+        <div class="cover c3"><div class="sky"></div><div class="sun"></div><div class="hill"></div><span class="tag-no">NO.201</span><span class="hit">人气</span></div>
+        <div class="book-body">
+          <h4>网点骑士</h4>
+          <p class="book-meta">阿四色 · 热血 / 战斗</p>
+          <div class="book-tags"><i>周更</i><i>全彩</i></div>
+          <div class="book-foot"><span class="eps">已更 201 话</span><a class="read-link" href="#">续读 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 5l7 7-7 7" stroke="#E8402A" stroke-width="3" stroke-linecap="square"/></svg></a></div>
+        </div>
+      </article>
+      <article class="book">
+        <div class="cover c4"><div class="sky"></div><div class="sun"></div><div class="hill"></div><span class="tag-no">NO.33</span><span class="hit">推荐</span></div>
+        <div class="book-body">
+          <h4>四色印刷社</h4>
+          <p class="book-meta">小格 · 日常 / 搞笑</p>
+          <div class="book-tags"><i>双周更</i><i>全彩</i></div>
+          <div class="book-foot"><span class="eps">已更 33 话</span><a class="read-link" href="#">续读 <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h13M13 5l7 7-7 7" stroke="#E8402A" stroke-width="3" stroke-linecap="square"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 排行 + 对白 -->
+  <section class="section">
+    <div class="duo">
+      <div class="panel rank">
+        <h3 class="display stroke-r">人气王 TOP 5</h3>
+        <ol>
+          <li><div><p class="rt">网点骑士</p><p class="ra">阿四色 · 热血</p></div><span class="delta up">↑2</span><span class="heat">热度 98.6</span></li>
+          <li><div><p class="rt">_dot 商铺奇谭</p><p class="ra">霓虹酱 · 喜剧</p></div><span class="delta up">↑1</span><span class="heat">热度 95.2</span></li>
+          <li><div><p class="rt">错位影</p><p class="ra">老墨 · 悬疑</p></div><span class="delta keep">—</span><span class="heat">热度 91.8</span></li>
+          <li><div><p class="rt">四色印刷社</p><p class="ra">小格 · 日常</p></div><span class="delta up">↑3</span><span class="heat">热度 87.4</span></li>
+          <li><div><p class="rt">月台便当店</p><p class="ra">半调子 · 治愈</p></div><span class="delta keep">—</span><span class="heat">热度 84.1</span></li>
+        </ol>
+      </div>
+      <div class="panel bubbles">
+        <h3 class="display stroke-r">读者说</h3>
+        <div class="bubble"><p>第 108 话那个集中线翻页，我鸡皮疙瘩直接起来了！</p><p class="who">追格少年 · 2 小时前</p></div>
+        <div class="bubble right"><p>网点骑士改周更，爷青回！起立鼓掌！</p><p class="who">四色控 · 40 分钟前</p></div>
+        <div class="bubble"><p>错位影的套印错位阴影看得我头皮发麻，太帅了。</p><p class="who">墨线爱好者 · 昨天</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="m-in display">POW! 本周 487 话上新 &nbsp;·&nbsp; WOW! 新人奖投票开启 &nbsp;·&nbsp; ZAP! 《错位影》动画化 &nbsp;·&nbsp; POW! 本周 487 话上新 &nbsp;·&nbsp; WOW! 新人奖投票开启 &nbsp;·&nbsp; ZAP! 《错位影》动画化 &nbsp;·&nbsp;</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-logo">
+      <div class="logo-box" style="box-shadow:3px 3px 0 var(--ink);">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 3h18v18H3z" stroke="#fff" stroke-width="2.5"/><path d="M3 12h18M12 3v18" stroke="#fff" stroke-width="2.5"/></svg>
+      </div>
+      格子漫画 GAIZI
+    </div>
+    <p>本页为风格演示 · 虚构品牌与虚构数据 · 每一格都自带音效</p>
+    <p>© 2026 GAIZI COMICS DEMO</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孢衡 SporaBalance · 菌丝健康观测台</title>
+<style>
+  :root{
+    --bg:#0E1F16;            /* 培育夜绿 */
+    --glow:#5EE6A8;          /* 菌丝荧光绿 */
+    --spore:#A7F3D0;         /* 孢子薄荷 */
+    --tissue:rgba(94,230,168,0.07);   /* 半透明生物组织 */
+    --tissue-edge:rgba(94,230,168,0.22);
+    --ink:#D9F2E6;
+    --ink-dim:rgba(217,242,230,0.55);
+    --mono:'Courier New',ui-monospace,monospace;
+    --sans:'PingFang SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);}
+  body{min-height:100vh;overflow-x:hidden;}
+  /* ── 噪声场底层纹理 ── */
+  .field{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 15%, rgba(94,230,168,0.10), transparent 70%),
+      radial-gradient(ellipse 45% 40% at 85% 75%, rgba(167,243,208,0.06), transparent 70%),
+      radial-gradient(ellipse 50% 45% at 60% 45%, rgba(94,230,168,0.05), transparent 75%);
+    filter:blur(2px);
+    animation:fieldBreath 11s ease-in-out infinite;
+  }
+  @keyframes fieldBreath{0%,100%{opacity:.85;transform:scale(1);}50%{opacity:1;transform:scale(1.03);}}
+
+  .wrap{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:28px 48px 64px;}
+
+  /* ── 顶部导航：胶囊形 ── */
+  nav{display:flex;align-items:center;gap:28px;padding:14px 30px;border-radius:999px;
+    background:var(--tissue);border:1px solid var(--tissue-edge);
+    box-shadow:0 0 24px rgba(94,230,168,0.10), inset 0 0 18px rgba(94,230,168,0.05);
+    animation:tissueBreath 10s ease-in-out infinite;}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:1px;font-size:17px;color:var(--spore);}
+  .brand .mark{width:34px;height:34px;border-radius:52% 48% 55% 45%/50% 55% 45% 50%;
+    background:radial-gradient(circle at 35% 30%, var(--spore), var(--glow) 70%);
+    box-shadow:0 0 16px rgba(94,230,168,0.55);animation:blobBreath 9s ease-in-out infinite;}
+  nav .links{display:flex;gap:24px;margin-left:16px;font-size:14px;color:var(--ink-dim);}
+  nav .links a{color:inherit;text-decoration:none;padding:6px 14px;border-radius:999px;transition:color .3s,background .3s;}
+  nav .links a.on{color:var(--glow);background:rgba(94,230,168,0.10);}
+  nav .links a:hover{color:var(--spore);}
+  nav .live{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--glow);display:flex;align-items:center;gap:8px;}
+  .pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow);animation:sporeFloat 7s ease-in-out infinite;}
+
+  /* ── 主区：一屏一个视觉生命主体 ── */
+  .stage{display:grid;grid-template-columns:1.35fr .9fr;gap:36px;margin-top:44px;align-items:stretch;}
+
+  .hero{position:relative;border-radius:48% 52% 46% 54%/44% 50% 50% 56%;overflow:hidden;
+    background:radial-gradient(circle at 30% 25%, rgba(94,230,168,0.16), rgba(14,31,22,0.2) 60%, transparent);
+    border:1px solid var(--tissue-edge);
+    box-shadow:0 0 60px rgba(94,230,168,0.14), inset 0 0 40px rgba(94,230,168,0.08);
+    min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:52px;
+    animation:blobBreath 12s ease-in-out infinite;}
+  .hero svg.veins{position:absolute;inset:0;width:100%;height:100%;}
+  .hero .vein{fill:none;stroke:var(--glow);stroke-linecap:round;
+    filter:drop-shadow(0 0 6px rgba(94,230,168,0.8));}
+  .hero .vein.thin{opacity:.45;}
+  .hero h1{position:relative;font-size:34px;font-weight:600;color:#EFFCF5;line-height:1.35;letter-spacing:1px;}
+  .hero h1 em{font-style:normal;color:var(--glow);text-shadow:0 0 14px rgba(94,230,168,0.6);}
+  .hero p{position:relative;margin-top:14px;max-width:520px;color:var(--ink-dim);font-size:15px;line-height:1.8;}
+  .hero .metrics{position:relative;display:flex;gap:36px;margin-top:30px;flex-wrap:wrap;}
+  .hero .metrics .m .v{font-family:var(--mono);font-size:26px;color:var(--spore);text-shadow:0 0 10px rgba(167,243,208,0.4);}
+  .hero .metrics .m .k{font-size:12px;color:var(--ink-dim);margin-top:4px;letter-spacing:2px;}
+
+  /* 细胞环阵列 */
+  .cells{display:flex;flex-direction:column;gap:22px;}
+  .cell{border-radius:60px;padding:26px 30px;background:var(--tissue);border:1px solid var(--tissue-edge);
+    box-shadow:0 0 30px rgba(94,230,168,0.08), inset 0 0 22px rgba(94,230,168,0.05);
+    animation:tissueBreath 10.5s ease-in-out infinite;}
+  .cell h3{font-size:14px;font-weight:600;color:var(--spore);letter-spacing:3px;display:flex;align-items:center;gap:10px;}
+  .cell h3 svg{flex:none;}
+  .ringrow{display:flex;gap:22px;margin-top:18px;justify-content:space-between;}
+  .ring{display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .ring svg{animation:ringBreath 9s ease-in-out infinite;}
+  .ring .lab{font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:1px;}
+  .ring .val{font-family:var(--mono);font-size:15px;color:var(--glow);}
+
+  /* 观测记录（等宽） */
+  .record{margin-top:36px;border-radius:60px;padding:30px 38px;background:var(--tissue);
+    border:1px solid var(--tissue-edge);box-shadow:inset 0 0 22px rgba(94,230,168,0.05);}
+  .record h3{font-size:14px;color:var(--spore);letter-spacing:3px;font-weight:600;}
+  .record table{width:100%;border-collapse:collapse;margin-top:16px;font-family:var(--mono);font-size:12.5px;}
+  .record td{padding:9px 6px;color:var(--ink-dim);}
+  .record td.t{color:var(--glow);width:110px;}
+  .record td.ok{color:var(--spore);}
+  .record tr{transition:background .3s;}
+  .record tr:hover td{color:var(--ink);}
+
+  /* 底部：生长时间线 + 孢子列表 */
+  .lower{display:grid;grid-template-columns:1.35fr .9fr;gap:36px;margin-top:36px;}
+  .growth{border-radius:60px 60px 60px 60px/80px 60px 80px 60px;padding:30px 38px;
+    background:var(--tissue);border:1px solid var(--tissue-edge);animation:tissueBreath 11.5s ease-in-out infinite;}
+  .growth h3{font-size:14px;color:var(--spore);letter-spacing:3px;font-weight:600;}
+  .growth svg{width:100%;height:190px;margin-top:18px;}
+  .growth .axis{font-family:var(--mono);font-size:11px;color:var(--ink-dim);display:flex;justify-content:space-between;margin-top:8px;}
+  .spores{border-radius:60px 60px 90px 60px/60px 80px 60px 60px;padding:30px 34px;
+    background:var(--tissue);border:1px solid var(--tissue-edge);}
+  .spores h3{font-size:14px;color:var(--spore);letter-spacing:3px;font-weight:600;}
+  .spore-list{margin-top:16px;display:flex;flex-direction:column;gap:12px;}
+  .spore-item{display:flex;align-items:center;gap:14px;padding:11px 18px;border-radius:999px;
+    background:rgba(94,230,168,0.06);border:1px solid rgba(94,230,168,0.14);transition:box-shadow .3s;}
+  .spore-item:hover{box-shadow:0 0 18px rgba(94,230,168,0.25);}
+  .spore-item .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--glow);box-shadow:0 0 8px rgba(94,230,168,.7);}
+  .spore-item .dot.mint{background:var(--spore);box-shadow:0 0 8px rgba(167,243,208,.7);}
+  .spore-item .nm{font-size:13.5px;color:var(--ink);}
+  .spore-item .st{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);}
+  .spore-item .st.glow{color:var(--glow);}
+
+  footer{margin-top:48px;text-align:center;font-family:var(--mono);font-size:11px;color:rgba(217,242,230,0.35);letter-spacing:2px;}
+
+  /* ── 呼吸动效（8-12s 正弦缓入缓出）── */
+  @keyframes blobBreath{0%,100%{border-radius:48% 52% 46% 54%/44% 50% 50% 56%;transform:scale(1);}
+    50%{border-radius:52% 48% 55% 45%/50% 44% 56% 50%;transform:scale(1.015);}}
+  @keyframes tissueBreath{0%,100%{transform:scale(1);box-shadow:0 0 30px rgba(94,230,168,0.08), inset 0 0 22px rgba(94,230,168,0.05);}
+    50%{transform:scale(1.008);box-shadow:0 0 44px rgba(94,230,168,0.16), inset 0 0 30px rgba(94,230,168,0.09);}}
+  @keyframes ringBreath{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+  @keyframes sporeFloat{0%,100%{transform:translateY(0);opacity:.9;}50%{transform:translateY(-6px);opacity:1;}}
+  @keyframes veinGrow{0%{stroke-dashoffset:420;}100%{stroke-dashoffset:0;}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="field"></div>
+<div class="wrap">
+
+  <nav>
+    <div class="brand"><span class="mark"></span>孢衡 <span style="font-family:var(--mono);font-size:12px;color:var(--ink-dim);letter-spacing:2px;">SPORABALANCE</span></div>
+    <div class="links">
+      <a class="on" href="#">观测舱</a>
+      <a href="#">培养批次</a>
+      <a href="#">菌丝图谱</a>
+      <a href="#">代谢报告</a>
+    </div>
+    <div class="live"><span class="pulse-dot"></span>LIVE · 培育舱 A-03</div>
+  </nav>
+
+  <div class="stage">
+    <!-- 视觉生命主体：噪声 blob + 菌丝脉络 -->
+    <section class="hero">
+      <svg class="veins" viewBox="0 0 760 520" preserveAspectRatio="none" aria-hidden="true">
+        <path class="vein" d="M-20 380 C 140 340, 220 420, 360 380 S 620 300, 800 360" stroke-width="2" stroke-dasharray="420" style="animation:veinGrow 14s ease-in-out infinite;"/>
+        <path class="vein thin" d="M-20 300 C 180 260, 300 330, 470 280 S 660 210, 800 260" stroke-width="1.4" stroke-dasharray="420" style="animation:veinGrow 18s ease-in-out infinite reverse;"/>
+        <path class="vein thin" d="M60 520 C 120 430, 240 470, 330 430 M330 430 C 420 400, 500 460, 590 430" stroke-width="1.2" opacity=".3"/>
+        <circle cx="360" cy="380" r="4" fill="#A7F3D0" opacity=".8"><animate attributeName="opacity" values=".4;1;.4" dur="9s" repeatCount="indefinite"/></circle>
+        <circle cx="470" cy="280" r="3" fill="#5EE6A8" opacity=".6"><animate attributeName="opacity" values=".3;.9;.3" dur="11s" repeatCount="indefinite"/></circle>
+        <circle cx="590" cy="430" r="3" fill="#A7F3D0" opacity=".5"><animate attributeName="opacity" values=".2;.8;.2" dur="12s" repeatCount="indefinite"/></circle>
+      </svg>
+      <h1>培养舱 A-03 的菌丝网络<br>正在<em>第 7 代增殖</em></h1>
+      <p>生物发光强度处于健康区间，脉络生长速率连续 6 小时稳定。代谢废弃物已由分解菌群完成转化，本批次预计 42 小时后进入采收窗口。</p>
+      <div class="metrics">
+        <div class="m"><div class="v">96.4%</div><div class="k">网络活性</div></div>
+        <div class="m"><div class="v">1.82 mm/h</div><div class="k">脉络生长</div></div>
+        <div class="m"><div class="v">6.7 pH</div><div class="k">基质酸碱</div></div>
+        <div class="m"><div class="v">24.6 ℃</div><div class="k">舱内温度</div></div>
+      </div>
+    </section>
+
+    <!-- 细胞圆环阵列 -->
+    <aside class="cells">
+      <div class="cell">
+        <h3><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#A7F3D0" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.6" fill="#A7F3D0" stroke="none"/></svg>核心生命环</h3>
+        <div class="ringrow">
+          <div class="ring">
+            <svg width="86" height="86" viewBox="0 0 86 86" fill="none">
+              <circle cx="43" cy="43" r="34" stroke="rgba(94,230,168,0.18)" stroke-width="8"/>
+              <circle cx="43" cy="43" r="34" stroke="#5EE6A8" stroke-width="8" stroke-linecap="round" stroke-dasharray="163 214" transform="rotate(-90 43 43)"/>
+              <circle cx="43" cy="43" r="18" fill="rgba(94,230,168,0.12)"/>
+            </svg>
+            <div class="val">76%</div><div class="lab">湿度饱和</div>
+          </div>
+          <div class="ring">
+            <svg width="86" height="86" viewBox="0 0 86 86" fill="none">
+              <circle cx="43" cy="43" r="34" stroke="rgba(94,230,168,0.18)" stroke-width="8"/>
+              <circle cx="43" cy="43" r="34" stroke="#A7F3D0" stroke-width="8" stroke-linecap="round" stroke-dasharray="129 214" transform="rotate(-90 43 43)"/>
+              <circle cx="43" cy="43" r="18" fill="rgba(167,243,208,0.12)"/>
+            </svg>
+            <div class="val">60%</div><div class="lab">氧交换率</div>
+          </div>
+          <div class="ring">
+            <svg width="86" height="86" viewBox="0 0 86 86" fill="none">
+              <circle cx="43" cy="43" r="34" stroke="rgba(94,230,168,0.18)" stroke-width="8"/>
+              <circle cx="43" cy="43" r="34" stroke="#5EE6A8" stroke-width="8" stroke-linecap="round" stroke-dasharray="185 214" transform="rotate(-90 43 43)"/>
+              <circle cx="43" cy="43" r="18" fill="rgba(94,230,168,0.12)"/>
+            </svg>
+            <div class="val">86%</div><div class="lab">养分余量</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cell">
+        <h3><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#A7F3D0" stroke-width="1.6" stroke-linecap="round"><path d="M3 12 C 6 12, 7 5, 10 5 C 12 5, 13 8, 14 8"/><circle cx="3" cy="12" r="1.4" fill="#A7F3D0" stroke="none"/></svg>孢子漂浮监测</h3>
+        <div class="ringrow" style="justify-content:flex-start;gap:30px;margin-top:20px;">
+          <div class="ring">
+            <svg width="70" height="70" viewBox="0 0 70 70" fill="none">
+              <circle cx="35" cy="35" r="26" stroke="#5EE6A8" stroke-width="2" stroke-dasharray="4 9" stroke-linecap="round"/>
+              <circle cx="35" cy="35" r="9" fill="rgba(94,230,168,0.25)"/>
+            </svg>
+            <div class="val">2,314</div><div class="lab">活孢子浓度 /L</div>
+          </div>
+          <div class="ring">
+            <svg width="70" height="70" viewBox="0 0 70 70" fill="none">
+              <circle cx="35" cy="35" r="26" stroke="#A7F3D0" stroke-width="2" stroke-dasharray="4 9" stroke-linecap="round"/>
+              <circle cx="35" cy="35" r="9" fill="rgba(167,243,208,0.25)"/>
+            </svg>
+            <div class="val">0.3%</div><div class="lab">异常孢子占比</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 观测记录 -->
+  <section class="record">
+    <h3><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#A7F3D0" stroke-width="1.6" stroke-linecap="round" style="vertical-align:-2px;margin-right:8px;"><path d="M4 2.5 h6.5 a1.5 1.5 0 0 1 1.5 1.5 v9 a1.5 1.5 0 0 1 -1.5 1.5 h-6.5 a1.5 1.5 0 0 1 -1.5 -1.5 v-9 a1.5 1.5 0 0 1 1.5 -1.5 z"/><path d="M5.5 6 h5 M5.5 9 h5 M5.5 12 h3"/></svg>观测记录 · OBSERVATION LOG</h3>
+    <table>
+      <tr><td class="t">08:12:40</td><td>培养舱 A-03 · 菌丝前端抵达西侧观测窗第 3 刻度</td><td class="ok">正常</td></tr>
+      <tr><td class="t">07:58:03</td><td>喷雾周期 #142 完成 · 基质湿度回升至 76%</td><td class="ok">正常</td></tr>
+      <tr><td class="t">07:31:55</td><td>东南象限检测到轻微发光衰减 · 已自动补光 12 min</td><td class="ok">已缓解</td></tr>
+      <tr><td class="t">06:47:19</td><td>分解菌群转化效率 94.2% · 高于世代均值 1.8 个百分点</td><td class="ok">优良</td></tr>
+      <tr><td class="t">05:20:36</td><td>第 7 代孢子释放开始 · 预计持续 3.5 小时</td><td class="ok">正常</td></tr>
+    </table>
+  </section>
+
+  <div class="lower">
+    <!-- 生长曲线（曲线/弧线，无直线框架） -->
+    <section class="growth">
+      <h3><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#A7F3D0" stroke-width="1.6" stroke-linecap="round" style="vertical-align:-2px;margin-right:8px;"><path d="M2 13 C 5 13, 6 6, 9 6 C 11.5 6, 12 9, 14.5 4"/></svg>72 小时生物发光强度</h3>
+      <svg viewBox="0 0 640 190" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 150 C 60 148, 90 130, 140 128 S 230 140, 280 118 S 380 70, 430 62 S 560 40, 640 26"
+          fill="none" stroke="#5EE6A8" stroke-width="2.5" stroke-linecap="round"
+          style="filter:drop-shadow(0 0 6px rgba(94,230,168,0.7));"/>
+        <path d="M0 150 C 60 148, 90 130, 140 128 S 230 140, 280 118 S 380 70, 430 62 S 560 40, 640 26 L 640 190 L 0 190 Z"
+          fill="rgba(94,230,168,0.10)"/>
+        <circle cx="430" cy="62" r="4" fill="#A7F3D0"><animate attributeName="r" values="3.5;5;3.5" dur="8s" repeatCount="indefinite"/></circle>
+        <circle cx="280" cy="118" r="3" fill="#5EE6A8" opacity=".7"><animate attributeName="opacity" values=".4;.9;.4" dur="10s" repeatCount="indefinite"/></circle>
+      </svg>
+      <div class="axis"><span>-72h</span><span>-48h</span><span>-24h</span><span>现在</span></div>
+    </section>
+
+    <!-- 孢子列表 -->
+    <aside class="spores">
+      <h3><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#A7F3D0" stroke-width="1.6" stroke-linecap="round" style="vertical-align:-2px;margin-right:8px;"><circle cx="8" cy="5" r="2.2"/><circle cx="4.5" cy="11" r="1.6"/><circle cx="11.5" cy="11" r="1.6"/></svg>培养批次 · 孢子排布</h3>
+      <div class="spore-list">
+        <div class="spore-item"><span class="dot"></span><span class="nm">A-03 · 云芝 7 号株</span><span class="st glow">增殖中 G7</span></div>
+        <div class="spore-item"><span class="dot mint"></span><span class="nm">B-01 · 灵芝稳培株</span><span class="st">养护期</span></div>
+        <div class="spore-item"><span class="dot"></span><span class="nm">C-04 · 猴头菇实验组</span><span class="st glow">出菇窗口</span></div>
+        <div class="spore-item"><span class="dot mint"></span><span class="nm">D-02 · 硫磺菌对照株</span><span class="st">休眠</span></div>
+        <div class="spore-item"><span class="dot"></span><span class="nm">E-05 · 竹生菌新批次</span><span class="st">接种 18h</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>SPORABALANCE MYCELIUM OBSERVATORY · 记录即生命</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>港灯唱片 · 午夜巡航电台（移动版）</title>
+<style>
+  :root{
+    --sun-orange:#FF9A5A;
+    --rose:#E85D9E;
+    --night:#2B1B4D;
+    --cream:#FFE082;
+    --sodium:#FFB65C;
+    --neon-pink:#F07AB0;
+    --warm-paper:#FFF4E4;
+    --ink:#33214F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:var(--night);
+    padding-bottom:76px; /* 给迷你播放条留位 */
+  }
+  .serif{font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;}
+  .hand{font-family:"Segoe Script","Brush Script MT",cursive;font-style:italic;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;}
+
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.6'/></svg>");
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- 顶栏 + 抽屉 ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:80;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px;
+    background:rgba(43,27,77,.6);backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,224,130,.22);
+  }
+  .brand{display:flex;align-items:center;gap:10px;color:var(--warm-paper);}
+  .brand .vinyl-ico{width:28px;height:28px;}
+  .brand-name{font-size:17px;letter-spacing:4px;color:var(--cream);}
+  .menu-btn{
+    width:40px;height:40px;border:none;background:transparent;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .menu-btn svg{width:22px;height:22px;}
+  .drawer-mask{
+    position:fixed;inset:0;background:rgba(30,17,56,.6);z-index:95;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .drawer{
+    position:fixed;top:0;right:0;bottom:0;width:min(78vw,320px);z-index:96;
+    background:linear-gradient(180deg,#33215A,#241544);
+    border-left:1px solid rgba(255,224,130,.25);
+    padding:28px 26px;transform:translateX(100%);
+    transition:transform .3s ease;
+    display:flex;flex-direction:column;
+  }
+  body.drawer-open .drawer{transform:translateX(0);}
+  body.drawer-open .drawer-mask{opacity:1;pointer-events:auto;}
+  .drawer .close-row{display:flex;justify-content:flex-end;}
+  .drawer-close{width:38px;height:38px;border:none;background:transparent;cursor:pointer;color:var(--warm-paper);}
+  .drawer-nav{margin-top:22px;display:flex;flex-direction:column;}
+  .drawer-nav a{
+    padding:18px 4px;color:var(--warm-paper);font-size:17px;letter-spacing:4px;
+    border-bottom:1px solid rgba(255,224,130,.14);
+    display:flex;justify-content:space-between;align-items:center;
+    transition:color .3s ease;
+  }
+  .drawer-nav a:hover{color:var(--cream);}
+  .drawer-nav .en{font-size:12px;color:var(--neon-pink);}
+  .drawer-foot{margin-top:auto;font-size:11px;color:rgba(255,244,228,.5);letter-spacing:2px;line-height:2;}
+
+  /* ---------- HERO（竖构图 · 落日压顶） ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:110px 22px 0;
+    background:linear-gradient(180deg,#FF9A5A 0%,#F57B85 34%,#E85D9E 56%,#7B3E86 76%,#2B1B4D 100%);
+  }
+  .sun{
+    position:absolute;left:50%;top:88px;transform:translateX(-50%);
+    width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle at 50% 42%,#FFE9A8 0%,#FFE082 45%,#FFCE6B 100%);
+    box-shadow:0 0 60px 24px rgba(255,224,130,.45),0 0 130px 70px rgba(232,93,158,.35);
+    animation:sunBreath 9s ease-in-out infinite;
+  }
+  .sun .stripe{position:absolute;left:0;width:100%;background:rgba(232,93,158,.55);}
+  @keyframes sunBreath{0%,100%{box-shadow:0 0 60px 24px rgba(255,224,130,.45),0 0 130px 70px rgba(232,93,158,.35);}50%{box-shadow:0 0 76px 32px rgba(255,224,130,.6),0 0 150px 84px rgba(232,93,158,.45);}}
+  .skyline{position:absolute;left:-6%;width:112%;bottom:0;}
+  .skyline svg{width:100%;height:auto;display:block;}
+  .hero-copy{position:relative;z-index:5;text-align:center;color:var(--warm-paper);padding-top:270px;}
+  .hero-kicker{font-size:12px;letter-spacing:6px;color:var(--cream);}
+  .hero-title{margin-top:14px;font-size:46px;line-height:1.3;letter-spacing:8px;color:#FFF6E8;
+    text-shadow:0 4px 24px rgba(43,27,77,.5);}
+  .hero-en{margin-top:10px;font-size:18px;color:var(--cream);}
+  .hero-sub{margin-top:16px;font-size:13px;line-height:2;letter-spacing:1px;color:rgba(255,244,228,.85);}
+  .hero-actions{margin-top:24px;display:flex;flex-direction:column;gap:12px;padding-bottom:34px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 24px;border-radius:999px;font-size:14px;letter-spacing:3px;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .3s ease,box-shadow .3s ease,background .3s ease;
+  }
+  .btn-primary{background:var(--cream);color:var(--night);font-weight:600;box-shadow:0 6px 20px rgba(255,224,130,.4);}
+  .btn-primary:active{transform:scale(.97);}
+  .btn-ghost{border-color:rgba(255,244,228,.6);color:var(--warm-paper);background:rgba(43,27,77,.28);}
+  .btn-ghost:active{transform:scale(.97);}
+
+  /* ---------- 区块通用 ---------- */
+  section{padding:64px 22px;}
+  .sec-head{margin-bottom:28px;}
+  .sec-title{font-size:28px;letter-spacing:5px;color:var(--warm-paper);}
+  .sec-title .num{color:var(--cream);font-size:14px;margin-right:10px;}
+  .sec-en{display:block;margin-top:6px;font-size:13px;color:var(--neon-pink);}
+  .sec-note{margin-top:8px;font-size:12px;color:rgba(255,244,228,.6);letter-spacing:1px;line-height:1.8;}
+
+  /* ---------- 唱片橱窗（横向滑动卡） ---------- */
+  .shelf{background:linear-gradient(180deg,#33215A,#2B1B4D);}
+  .shelf-scroll{
+    display:flex;gap:16px;overflow-x:auto;padding:4px 2px 18px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  }
+  .shelf-scroll::-webkit-scrollbar{height:0;}
+  .album{
+    flex:0 0 72%;max-width:300px;scroll-snap-align:start;
+    background:#3A2763;border-radius:14px;overflow:hidden;
+    border:1px solid rgba(255,224,130,.18);
+  }
+  .album-cover{position:relative;height:210px;overflow:hidden;}
+  .album-cover img{width:100%;height:100%;object-fit:cover;display:block;
+    filter:saturate(1.05) sepia(.15) brightness(.92);}
+  .album-cover::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(200deg,rgba(255,154,90,.2) 0%,rgba(232,93,158,.2) 45%,rgba(43,27,77,.42) 100%);
+  }
+  .album-tag{position:absolute;top:12px;left:12px;z-index:2;
+    font-size:10px;letter-spacing:2px;color:var(--night);
+    background:var(--cream);padding:4px 10px;border-radius:999px;}
+  .album-info{padding:16px;color:var(--warm-paper);}
+  .album-title{font-size:17px;letter-spacing:2px;}
+  .album-artist{font-size:12px;color:var(--neon-pink);margin-top:6px;}
+  .album-meta{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:rgba(255,244,228,.6);}
+  .album-meta .price{color:var(--cream);font-size:14px;}
+  .shelf-hint{font-size:11px;color:rgba(255,244,228,.45);letter-spacing:2px;text-align:center;}
+
+  /* ---------- 今夜节目单 ---------- */
+  .radio{background:linear-gradient(180deg,#2B1B4D,#241544);}
+  .onair-card{
+    background:linear-gradient(160deg,#41286B,#33215A);
+    border:1px solid rgba(240,122,176,.35);border-radius:16px;
+    padding:24px;color:var(--warm-paper);position:relative;overflow:hidden;
+  }
+  .onair-card::before{
+    content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,224,130,.3) 0%,rgba(255,154,90,.12) 55%,transparent 75%);
+    animation:sunBreath 8s ease-in-out infinite;
+  }
+  .onair-badge{display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:2px;color:var(--neon-pink);
+    border:1px solid rgba(240,122,176,.5);padding:5px 14px;border-radius:999px;}
+  .onair-dot{width:8px;height:8px;border-radius:50%;background:var(--neon-pink);
+    box-shadow:0 0 10px 3px rgba(240,122,176,.6);animation:lampBlink 4s ease-in-out infinite;}
+  @keyframes lampBlink{0%,92%,100%{opacity:1;}96%{opacity:.55;}}
+  .onair-title{margin-top:18px;font-size:23px;letter-spacing:3px;color:var(--cream);}
+  .onair-dj{margin-top:8px;font-size:12px;color:rgba(255,244,228,.7);letter-spacing:1px;}
+  .now-playing{margin-top:20px;padding:16px;background:rgba(43,27,77,.5);border-radius:12px;}
+  .np-label{font-size:10px;letter-spacing:3px;color:var(--neon-pink);}
+  .np-track{margin-top:6px;font-size:15px;}
+  .np-time{margin-top:4px;font-size:11px;color:rgba(255,244,228,.55);font-variant-numeric:tabular-nums;}
+  .np-bar{margin-top:12px;height:4px;border-radius:2px;background:rgba(255,244,228,.15);position:relative;}
+  .np-bar i{position:absolute;left:0;top:0;bottom:0;width:42%;border-radius:2px;
+    background:linear-gradient(90deg,var(--sun-orange),var(--neon-pink));}
+  .sched-list{margin-top:26px;border-top:1px solid rgba(255,224,130,.15);}
+  .sched-item{
+    display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:baseline;
+    padding:16px 4px;border-bottom:1px solid rgba(255,224,130,.12);
+  }
+  .sched-time{font-size:14px;color:var(--cream);font-variant-numeric:tabular-nums;}
+  .sched-name{font-size:14px;letter-spacing:1px;color:var(--warm-paper);}
+  .sched-name small{display:block;margin-top:4px;font-size:11px;color:rgba(255,244,228,.55);font-weight:400;}
+  .sched-dur{display:inline-block;margin-top:6px;font-size:11px;color:rgba(255,244,228,.6);}
+  .sched-dur.live{color:var(--neon-pink);}
+
+  /* ---------- 厂牌故事 ---------- */
+  .story{background:linear-gradient(180deg,#241544,#2B1B4D);}
+  .story h2{font-size:24px;letter-spacing:4px;color:var(--warm-paper);line-height:1.6;}
+  .story p{margin-top:16px;font-size:13px;line-height:2.1;color:rgba(255,244,228,.75);letter-spacing:.5px;}
+  .story-facts{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .fact{background:rgba(255,224,130,.07);border:1px solid rgba(255,224,130,.2);
+    border-radius:12px;padding:16px;}
+  .fact b{display:block;font-size:22px;color:var(--cream);font-variant-numeric:tabular-nums;}
+  .fact span{display:block;margin-top:4px;font-size:11px;color:rgba(255,244,228,.6);letter-spacing:1px;}
+  .story-visual{margin-top:24px;border-radius:14px;overflow:hidden;position:relative;
+    border:1px solid rgba(255,224,130,.2);height:200px;}
+  .story-visual img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) saturate(1.1) brightness(.85);}
+  .story-visual::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(255,154,90,.18),rgba(232,93,158,.18) 50%,rgba(43,27,77,.45));}
+  .story-visual .cap{position:absolute;left:14px;bottom:12px;z-index:2;color:var(--warm-paper);
+    font-size:11px;letter-spacing:2px;text-shadow:0 2px 8px rgba(43,27,77,.7);}
+
+  /* ---------- 底部迷你播放条（移动端形态） ---------- */
+  .mini-player{
+    position:fixed;left:0;right:0;bottom:0;z-index:85;
+    display:flex;align-items:center;gap:12px;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));
+    background:rgba(30,17,56,.92);backdrop-filter:blur(8px);
+    border-top:1px solid rgba(255,224,130,.25);
+    color:var(--warm-paper);
+  }
+  .mini-disc{width:42px;height:42px;border-radius:50%;flex-shrink:0;
+    border:2px solid var(--cream);position:relative;
+    background:radial-gradient(circle,#33215A 0%,#241544 70%);}
+  .mini-disc::before{content:"";position:absolute;inset:9px;border-radius:50%;
+    border:1px dashed rgba(240,122,176,.6);}
+  .mini-disc::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;
+    transform:translate(-50%,-50%);border-radius:50%;background:var(--cream);}
+  body.playing .mini-disc{animation:spin 5s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .mini-info{flex:1;min-width:0;}
+  .mini-track{font-size:13px;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mini-sub{font-size:10px;color:var(--neon-pink);letter-spacing:1px;margin-top:2px;}
+  .mini-btn{
+    width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;flex-shrink:0;
+    background:var(--cream);color:var(--night);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(255,224,130,.4);
+    transition:transform .3s ease;
+  }
+  .mini-btn:active{transform:scale(.94);}
+
+  /* ---------- 页脚 ---------- */
+  footer{background:#1E1138;padding:52px 22px 30px;color:rgba(255,244,228,.7);position:relative;overflow:hidden;}
+  .foot-sky{position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,#FF9A5A,#E85D9E,#2B1B4D);}
+  .foot-brand .brand-name{color:var(--cream);}
+  .foot-brand p{margin-top:12px;font-size:12px;line-height:2;letter-spacing:1px;}
+  .foot-col{margin-top:28px;}
+  .foot-col h4{font-size:12px;letter-spacing:3px;color:var(--cream);margin-bottom:12px;}
+  .foot-col a{display:block;font-size:13px;margin-bottom:9px;}
+  .foot-base{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,224,130,.12);
+    font-size:11px;letter-spacing:1px;line-height:2;}
+  .foot-base .hand{color:var(--neon-pink);}
+  .foot-lights{margin-top:16px;height:20px;position:relative;}
+  .foot-lights i{position:absolute;bottom:10px;width:5px;height:5px;border-radius:50%;
+    background:var(--sodium);box-shadow:0 0 10px 4px rgba(255,182,92,.5);}
+  .foot-lights i:nth-child(even){background:var(--neon-pink);box-shadow:0 0 10px 4px rgba(240,122,176,.5);}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <svg class="vinyl-ico" viewBox="0 0 34 34" aria-hidden="true">
+      <circle cx="17" cy="17" r="16" fill="none" stroke="#FFE082" stroke-width="1.6"/>
+      <circle cx="17" cy="17" r="10" fill="none" stroke="#F07AB0" stroke-width="1.2" opacity=".7"/>
+      <circle cx="17" cy="17" r="4.5" fill="#FFE082"/>
+    </svg>
+    <span class="brand-name serif">港灯唱片</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="打开菜单">
+    <svg viewBox="0 0 22 22" aria-hidden="true">
+      <path d="M3 6 H19 M3 11 H19 M3 16 H19" stroke="#FFE082" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+</header>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer">
+  <div class="close-row">
+    <button class="drawer-close" id="drawerClose" aria-label="关闭菜单">
+      <svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 4 L16 16 M16 4 L4 16" stroke="#FFF4E4" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#shelf">唱片橱窗<span class="en hand">Records</span></a>
+    <a href="#radio">深夜电台<span class="en hand">Radio</span></a>
+    <a href="#story">厂牌故事<span class="en hand">Story</span></a>
+  </nav>
+  <p class="drawer-foot">湾岸市灯语区防波堤路 46 号<br>FM 84.6 · 每晚 20:00 上线</p>
+</aside>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding-bottom:0;">
+    <div class="sun" aria-hidden="true">
+      <div class="stripe" style="top:38%;"></div>
+      <div class="stripe" style="top:52%;height:7px;"></div>
+      <div class="stripe" style="top:64%;height:11px;"></div>
+    </div>
+    <div class="skyline" aria-hidden="true">
+      <svg viewBox="0 0 390 120" preserveAspectRatio="none">
+        <path d="M0 120 L0 78 L26 78 L26 58 L46 58 L46 78 L70 78 L70 48 L84 48 L84 32 L100 32 L100 48 L118 48 L118 74 L156 74 L156 60 L178 60 L178 74 L210 74 L210 42 L224 42 L224 26 L242 26 L242 42 L258 42 L258 70 L296 70 L296 54 L318 54 L318 70 L348 70 L348 46 L362 46 L362 78 L390 78 L390 120 Z" fill="#2B1B4D"/>
+        <g fill="#FFB65C">
+          <rect x="86" y="52" width="4" height="6"/><rect x="228" y="48" width="4" height="6"/>
+          <rect x="120" y="84" width="4" height="6"/><rect x="290" y="80" width="4" height="6"/>
+        </g>
+        <g fill="#F07AB0">
+          <rect x="48" y="88" width="4" height="6"/><rect x="182" y="84" width="4" height="6"/>
+          <rect x="352" y="66" width="4" height="6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-copy">
+      <p class="hero-kicker serif">泡沫年代的浪漫</p>
+      <h1 class="hero-title serif">午夜巡航电台</h1>
+      <p class="hero-en hand">Midnight Cruise FM 84.6</p>
+      <p class="hero-sub">港灯唱片旗下深夜电台，专播七十至八十年代的都市慢拍——海风、钠灯与湿漉漉的滨海大道。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="tuneIn">
+          <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12 7 L3 12.5 Z" fill="currentColor"/></svg>
+          收听直播
+        </button>
+        <a class="btn btn-ghost" href="#shelf">浏览唱片橱窗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 唱片橱窗 -->
+  <section class="shelf" id="shelf">
+    <div class="sec-head">
+      <h2 class="sec-title serif"><span class="num">壹</span>本月橱窗</h2>
+      <span class="sec-en hand">This Month's Window</span>
+      <p class="sec-note">黑胶 33⅓ 转 · 复刻盘随盘附夜航明信片一张</p>
+    </div>
+    <div class="shelf-scroll">
+      <article class="album">
+        <div class="album-cover">
+          <span class="album-tag">新到复刻</span>
+          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=600&q=70" alt="夜街霓虹" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="album-info">
+          <h3 class="album-title serif">《环线夜行》</h3>
+          <p class="album-artist">晚风旅行社 · 1984 / 复刻 2024</p>
+          <div class="album-meta"><span>City Pop · 9 首</span><span class="price">¥ 218</span></div>
+        </div>
+      </article>
+      <article class="album">
+        <div class="album-cover">
+          <span class="album-tag" style="background:#F07AB0;color:#FFF6E8;">电台推荐</span>
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=70" alt="海滩落日" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="album-info">
+          <h3 class="album-title serif">《湾岸八点档》</h3>
+          <p class="album-artist">港灯沙龙乐队 · 1982 / 复刻 2023</p>
+          <div class="album-meta"><span>Marine Sco... · 8 首</span><span class="price">¥ 196</span></div>
+        </div>
+      </article>
+      <article class="album">
+        <div class="album-cover">
+          <span class="album-tag">仅剩 12 张</span>
+          <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=70" alt="录音室设备" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="album-info">
+          <h3 class="album-title serif">《湿气与高光》</h3>
+          <p class="album-artist">氧气罐头五重奏 · 1986 / 复刻 2025</p>
+          <div class="album-meta"><span>Fusion · 7 首</span><span class="price">¥ 240</span></div>
+        </div>
+      </article>
+      <article class="album">
+        <div class="album-cover">
+          <span class="album-tag">店长私藏</span>
+          <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=70" alt="舞台灯光" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="album-info">
+          <h3 class="album-title serif">《最后一班轮渡》</h3>
+          <p class="album-artist">灯塔看守人 · 1980 / 复刻 2022</p>
+          <div class="album-meta"><span>Ballad · 10 首</span><span class="price">¥ 188</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="shelf-hint">← 左右滑动看更多 →</p>
+  </section>
+
+  <!-- 今夜节目单 -->
+  <section class="radio" id="radio">
+    <div class="sec-head">
+      <h2 class="sec-title serif"><span class="num">贰</span>今夜节目单</h2>
+      <span class="sec-en hand">Tonight on Air</span>
+      <p class="sec-note">直播时段 20:00 – 02:00 · 湾岸发射塔每晚准时点亮</p>
+    </div>
+    <div class="onair-card">
+      <span class="onair-badge"><span class="onair-dot"></span>正在直播 ON AIR</span>
+      <h3 class="onair-title serif">午夜巡航 · 第 426 夜</h3>
+      <p class="onair-dj">主持：DJ 盐田</p>
+      <div class="now-playing">
+        <p class="np-label">NOW PLAYING</p>
+        <p class="np-track serif">《环线夜行》— 晚风旅行社</p>
+        <p class="np-time">05:12 / 07:48</p>
+        <div class="np-bar"><i></i></div>
+      </div>
+    </div>
+    <div class="sched-list">
+      <div class="sched-item">
+        <span class="sched-time">20:00</span>
+        <span class="sched-name">湾岸八点档：落日点唱机<small>听众来信点播 · 慢拍专场</small><span class="sched-dur">60 分钟</span></span>
+      </div>
+      <div class="sched-item">
+        <span class="sched-time">21:00</span>
+        <span class="sched-name">橱窗背后：复刻盘试听会<small>本期试听《湿气与高光》全碟</small><span class="sched-dur">45 分钟</span></span>
+      </div>
+      <div class="sched-item">
+        <span class="sched-time">22:00</span>
+        <span class="sched-name">环线夜行：电窗外的城市<small>纯音乐 · 适合末班车收听</small><span class="sched-dur">90 分钟</span></span>
+      </div>
+      <div class="sched-item">
+        <span class="sched-time">23:30</span>
+        <span class="sched-name">凌晨前的慢歌<small>盐田读信 · 航海天气预报</small><span class="sched-dur live">LIVE 进行中</span></span>
+      </div>
+      <div class="sched-item">
+        <span class="sched-time">01:00</span>
+        <span class="sched-name">熄灯曲：港灯晚安谣<small>每晚同一首 · 听完就睡</small><span class="sched-dur">60 分钟</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 厂牌故事 -->
+  <section class="story" id="story">
+    <div class="sec-head">
+      <h2 class="sec-title serif"><span class="num">叁</span>厂牌故事</h2>
+      <span class="sec-en hand">Since 1979</span>
+    </div>
+    <h2 class="serif" style="letter-spacing:3px;">把傍晚六点半，<br>灌进一张黑胶里</h2>
+    <p>港灯唱片成立于 1979 年，专事收藏与复刻七十至八十年代的都市流行录音。选盘标准只有一条：闭上眼，要能闻到海雾里的汽油味与烧烤摊的甜酱香。四十六年来档案室存盘 1,200 余张，复刻发行 96 张，每一张都保留原始的磁底噪。</p>
+    <div class="story-facts">
+      <div class="fact"><b>1,204</b><span>档案室藏盘（张）</span></div>
+      <div class="fact"><b>96</b><span>已复刻发行（张）</span></div>
+      <div class="fact"><b>426</b><span>连续直播（夜）</span></div>
+      <div class="fact"><b>33⅓</b><span>转速（转/分）</span></div>
+    </div>
+    <figure class="story-visual">
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=900&q=70" alt="滨海夜色" loading="lazy" onerror="this.style.display='none'">
+      <figcaption class="cap">档案照片 · 湾岸大道 1983 年夏</figcaption>
+    </figure>
+  </section>
+</main>
+
+<!-- 底部迷你播放条 -->
+<div class="mini-player" id="miniPlayer">
+  <div class="mini-disc" aria-hidden="true"></div>
+  <div class="mini-info">
+    <p class="mini-track serif">《环线夜行》— 晚风旅行社</p>
+    <p class="mini-sub">FM 84.6 · 2,847 人同乘</p>
+  </div>
+  <button class="mini-btn" id="miniToggle" aria-label="播放或暂停">
+    <svg id="miniIconPlay" width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12 7 L3 12.5 Z" fill="currentColor"/></svg>
+    <svg id="miniIconPause" width="16" height="16" viewBox="0 0 18 18" aria-hidden="true" style="display:none;"><rect x="4" y="3" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="10.4" y="3" width="3.6" height="12" rx="1" fill="currentColor"/></svg>
+  </button>
+</div>
+
+<footer>
+  <div class="foot-sky" aria-hidden="true"></div>
+  <div class="foot-brand">
+    <span class="brand-name serif" style="font-size:20px;">港灯唱片</span>
+    <p>湾岸市灯语区防波堤路 46 号<br>营业时间 14:00 – 23:00 · 周一盘库休息</p>
+  </div>
+  <div class="foot-col">
+    <h4>逛逛</h4>
+    <a href="#shelf">唱片橱窗</a>
+    <a href="#radio">深夜电台</a>
+    <a href="#story">厂牌故事</a>
+  </div>
+  <div class="foot-col">
+    <h4>联络</h4>
+    <a href="#top">nightcruise@harborlight.example</a>
+    <a href="#top">电台热线 4600-846</a>
+  </div>
+  <div class="foot-base">
+    © 2026 港灯唱片 · 虚构演示品牌<br>
+    <span class="hand">See you after sunset.</span>
+  </div>
+  <div class="foot-lights" aria-hidden="true">
+    <i style="left:8%;"></i><i style="left:22%;"></i><i style="left:38%;"></i>
+    <i style="left:54%;"></i><i style="left:70%;"></i><i style="left:86%;"></i>
+  </div>
+</footer>
+
+<script>
+  // 抽屉导航
+  var menuBtn = document.getElementById('menuBtn');
+  var drawerClose = document.getElementById('drawerClose');
+  var drawerMask = document.getElementById('drawerMask');
+  function setDrawer(open){ document.body.classList.toggle('drawer-open', open); }
+  menuBtn.addEventListener('click', function(){ setDrawer(true); });
+  drawerClose.addEventListener('click', function(){ setDrawer(false); });
+  drawerMask.addEventListener('click', function(){ setDrawer(false); });
+  document.querySelectorAll('.drawer-nav a').forEach(function(a){
+    a.addEventListener('click', function(){ setDrawer(false); });
+  });
+
+  // 收听直播
+  var tuneBtn = document.getElementById('tuneIn');
+  tuneBtn.addEventListener('click', function(){
+    document.body.classList.add('playing');
+    tuneBtn.innerHTML = '已接通 FM 84.6';
+    tuneBtn.style.background = '#F07AB0';
+    tuneBtn.style.color = '#FFF6E8';
+    setTimeout(function(){
+      tuneBtn.innerHTML = '收听直播';
+      tuneBtn.style.background = '';
+      tuneBtn.style.color = '';
+    }, 2200);
+  });
+
+  // 迷你播放条
+  var miniToggle = document.getElementById('miniToggle');
+  var iconPlay = document.getElementById('miniIconPlay');
+  var iconPause = document.getElementById('miniIconPause');
+  miniToggle.addEventListener('click', function(){
+    var playing = document.body.classList.toggle('playing');
+    iconPlay.style.display = playing ? 'none' : '';
+    iconPause.style.display = playing ? '' : 'none';
+  });
+</script>
+</body>
+</html>
