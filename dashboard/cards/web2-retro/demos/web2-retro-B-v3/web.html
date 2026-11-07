@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>星尘相册 StardustPix — 记录每一颗闪光的瞬间 (Beta)</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #EAF2FB;
+  background-image: radial-gradient(circle at 12% 8%, rgba(255,255,255,0.9) 0px, rgba(255,255,255,0) 220px),
+                    radial-gradient(circle at 88% 90%, rgba(255,255,255,0.7) 0px, rgba(255,255,255,0) 260px);
+  font-family: Verdana, "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.7;
+  padding: 28px 0 48px 0;
+}
+a { color: #2B6CB0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.page { width: 980px; margin: 0 auto; }
+
+/* ===== 果冻控件语法 ===== */
+.jbtn {
+  display: inline-block;
+  padding: 7px 22px;
+  border: 1px solid #1F4E86;
+  border-radius: 24px;
+  background-image: linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.10) 40%, rgba(255,255,255,0) 41%),
+                    linear-gradient(#6FB0EA, #5A9BE0 45%, #2B6CB0);
+  color: #FFFFFF;
+  font-family: Tahoma, "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 0 1px 1px rgba(21,64,115,0.7);
+  cursor: pointer;
+  box-shadow: 0 2px 3px rgba(43,108,176,0.35);
+}
+.jbtn:hover { background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.12) 40%, rgba(255,255,255,0) 41%),
+              linear-gradient(#7FBBF0, #66A5E6 45%, #3377C2); }
+.jbtn:active { padding-top: 9px; padding-bottom: 5px; box-shadow: 0 1px 1px rgba(43,108,176,0.4); background-image: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0) 41%),
+              linear-gradient(#5A9BE0, #4A86CD 45%, #2B6CB0); }
+.jbtn.gold {
+  border-color: #B8901A;
+  background-image: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.1) 40%, rgba(255,255,255,0) 41%),
+                    linear-gradient(#FFE38A, #FFD23F 45%, #E0A900);
+  color: #5A4200;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.55);
+}
+
+/* 星光贴纸 */
+.spark { vertical-align: -2px; }
+@keyframes twinkle { 0%, 88%, 100% { opacity: 1; } 92% { opacity: 0.15; } 96% { opacity: 1; } 98% { opacity: 0.3; } }
+.twinkle { animation: twinkle 4s steps(1, end) infinite; }
+.twinkle.d1 { animation-delay: 1.3s; }
+.twinkle.d2 { animation-delay: 2.6s; }
+
+/* ===== 主卡容器 ===== */
+.card {
+  background: #FFFFFF;
+  border: 1px solid #C4D6EC;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px rgba(90,155,224,0.28);
+  overflow: hidden;
+}
+.masthead {
+  background-image: linear-gradient(rgba(255,255,255,0.30), rgba(255,255,255,0.08) 40%, rgba(255,255,255,0) 41%),
+                    linear-gradient(#6FB0EA, #5A9BE0 40%, #2B6CB0);
+  padding: 22px 28px 16px 28px;
+  position: relative;
+}
+.logo-wrap { display: inline-block; position: relative; }
+.logo-text {
+  font-family: Verdana, "Microsoft YaHei", sans-serif;
+  font-size: 30px;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-shadow: 0 2px 2px rgba(21,64,115,0.8);
+  letter-spacing: 1px;
+}
+.logo-text .cn { color: #FFD23F; text-shadow: 0 2px 2px rgba(120,84,0,0.55); }
+.logo-sub { font-size: 11px; color: rgba(255,255,255,0.85); text-shadow: 0 1px 1px rgba(21,64,115,0.7); margin-top: 2px; }
+.logo-mirror {
+  transform: scaleY(-1);
+  opacity: 0.28;
+  margin-top: 1px;
+  background-image: linear-gradient(#FFFFFF, transparent 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  height: 22px;
+  overflow: hidden;
+}
+.beta-badge {
+  position: absolute;
+  top: -6px;
+  right: -52px;
+  transform: rotate(12deg);
+  font-family: Tahoma, sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  color: #5A4200;
+  background-image: linear-gradient(rgba(255,255,255,0.65), rgba(255,255,255,0.15) 45%, rgba(255,255,255,0) 46%),
+                    linear-gradient(#FFE38A, #FFD23F);
+  border: 1px solid #B8901A;
+  border-radius: 8px;
+  padding: 1px 8px;
+  box-shadow: 0 1px 2px rgba(43,108,176,0.4);
+}
+.slogan { color: #FFFFFF; font-size: 11px; margin-top: 8px; text-shadow: 0 1px 1px rgba(21,64,115,0.7); }
+.mast-actions { position: absolute; right: 28px; top: 26px; }
+.mast-actions .jbtn { margin-left: 10px; }
+
+/* 导航按钮排 */
+.navbar {
+  padding: 12px 28px;
+  background: #F5F9FE;
+  border-bottom: 1px solid #DCE8F5;
+  text-align: center;
+}
+.navbar .jbtn { margin: 0 5px; }
+.navbar .jbtn.cur {
+  background-image: linear-gradient(rgba(255,255,255,0.25), rgba(255,255,255,0) 41%),
+                    linear-gradient(#3F80C8, #2B6CB0 50%, #1F4E86);
+  border-color: #173F6F;
+}
+
+/* 主体三区 */
+.main { display: table; width: 100%; table-layout: fixed; }
+.col-side { display: table-cell; width: 224px; vertical-align: top; background: #F7FBFF; border-right: 1px solid #E2EDF9; }
+.col-feed { display: table-cell; vertical-align: top; padding: 20px 24px; }
+
+/* 侧栏盒子 */
+.panel {
+  margin: 14px;
+  background: #FFFFFF;
+  border: 1px solid #D4E3F4;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.panel-hd {
+  background-image: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.1) 42%, rgba(255,255,255,0) 43%),
+                    linear-gradient(#8BBAE8, #5A9BE0 50%, #4A86CD);
+  font-family: Tahoma, "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-shadow: 0 1px 1px rgba(21,64,115,0.7);
+  padding: 6px 12px;
+}
+.panel-bd { padding: 10px 12px; }
+.panel-bd ul { list-style: none; }
+.panel-bd li { padding: 3px 0; border-bottom: 1px dotted #DCE8F5; font-size: 11px; }
+.panel-bd li:last-child { border-bottom: none; }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 3px; background: #5A9BE0; margin-right: 6px; vertical-align: 1px; }
+
+/* 星级评分 */
+.starrow { color: #E0A900; font-size: 12px; letter-spacing: 2px; }
+
+/* 相框照片 */
+.frame {
+  display: inline-block;
+  background: #FFFFFF;
+  border: 1px solid #D4E3F4;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 2px 5px rgba(90,155,224,0.25);
+}
+.frame img { border-radius: 8px; border: 1px solid #EAF0F8; display: block; }
+.frame .cap { font-size: 11px; color: #666666; padding: 5px 2px 1px 2px; font-family: Tahoma, "Microsoft YaHei", sans-serif; }
+
+/* 照片网格 */
+.hot-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #2B6CB0;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #DCE8F5;
+}
+.photo-grid { display: table; width: 100%; table-layout: fixed; border-spacing: 0; }
+.photo-grid .cell { display: table-cell; text-align: center; padding: 0 6px; }
+.cell .frame { width: 100%; }
+.cell .frame img { width: 100%; height: 118px; object-fit: cover; }
+.cell-meta { margin-top: 5px; font-size: 11px; color: #888888; }
+.cell-meta b { color: #2B6CB0; }
+
+/* 精选横幅 */
+.feature {
+  margin-bottom: 20px;
+  background: #F7FBFF;
+  border: 1px solid #D4E3F4;
+  border-radius: 12px;
+  padding: 14px;
+}
+.feature table { width: 100%; }
+.feature .fimg { width: 210px; padding-right: 16px; vertical-align: top; }
+.feature .finfo { vertical-align: top; }
+.feature h3 { font-size: 14px; color: #333333; margin-bottom: 4px; }
+.feature p { font-size: 11px; color: #777777; margin-bottom: 8px; }
+.tagchip {
+  display: inline-block;
+  background: #EAF2FB;
+  border: 1px solid #C4D6EC;
+  border-radius: 10px;
+  padding: 1px 9px;
+  font-size: 10px;
+  color: #2B6CB0;
+  margin: 0 4px 4px 0;
+}
+
+/* 计数器 */
+.counter { text-align: center; padding: 4px 0; }
+.counter span {
+  display: inline-block;
+  width: 16px;
+  background-image: linear-gradient(#3A3A3A, #101010);
+  color: #7CFC9A;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 3px;
+  border: 1px solid #000000;
+  margin: 0 1px;
+  padding: 1px 0;
+}
+
+/* 页脚 */
+.foot {
+  background: #F5F9FE;
+  border-top: 1px solid #DCE8F5;
+  text-align: center;
+  padding: 14px 20px 18px 20px;
+  font-size: 11px;
+  color: #8899AA;
+  font-family: Tahoma, "Microsoft YaHei", sans-serif;
+}
+.foot a { color: #5A9BE0; }
+.foot .badges { margin-top: 8px; }
+.foot .badges .jbtn { font-size: 10px; padding: 3px 12px; margin: 0 4px; }
+.divider { height: 0; border-top: 1px dotted #C4D6EC; margin: 16px 0; }
+.statline { font-size: 11px; color: #999999; margin-top: 4px; }
+.statline b { color: #2B6CB0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="card">
+
+    <!-- 渐变标题条 -->
+    <div class="masthead">
+      <div class="logo-wrap">
+        <span class="logo-text"><span class="cn">星尘</span>相册 StardustPix</span>
+        <span class="beta-badge">BETA</span>
+        <div class="logo-mirror" aria-hidden="true">星尘相册 StardustPix</div>
+      </div>
+      <div class="slogan">记录每一颗闪光的瞬间 · 已有 <b>128,406</b> 位星友在此安家</div>
+      <div class="mast-actions">
+        <a class="jbtn gold" href="#login">登 录</a>
+        <a class="jbtn" href="#join">免费注册</a>
+      </div>
+    </div>
+
+    <!-- 果冻按钮导航排 -->
+    <div class="navbar">
+      <a class="jbtn cur" href="#home">首页</a>
+      <a class="jbtn" href="#album">热门相册</a>
+      <a class="jbtn" href="#star">星友</a>
+      <a class="jbtn" href="#topic">星光话题</a>
+      <a class="jbtn" href="#rank">本周排行</a>
+      <a class="jbtn" href="#tools">小工具</a>
+    </div>
+
+    <!-- 主体 -->
+    <div class="main">
+      <!-- 侧栏 -->
+      <div class="col-side">
+        <div class="panel">
+          <div class="panel-hd">会员登录</div>
+          <div class="panel-bd">
+            <p style="font-size:11px; color:#777777; margin-bottom:8px;">邮箱：<input type="text" style="width:170px; border:1px solid #C4D6EC; border-radius:8px; padding:3px 6px; background:#F7FBFF; font-family:Tahoma; font-size:11px;"></p>
+            <p style="font-size:11px; color:#777777; margin-bottom:8px;">密码：<input type="password" style="width:167px; border:1px solid #C4D6EC; border-radius:8px; padding:3px 6px; background:#F7FBFF; font-family:Tahoma; font-size:11px;"></p>
+            <a class="jbtn" href="#login" style="font-size:11px; padding:4px 16px;">登录星尘</a>
+            <p style="font-size:10px; margin-top:6px;"><a href="#forgot">忘记密码？</a></p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd">今日之星</div>
+          <div class="panel-bd" style="text-align:center;">
+            <span class="spark twinkle"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" fill="#FFD23F" stroke="#E0A900" stroke-width="0.8"/></svg></span>
+            <div class="frame" style="margin:6px 0;">
+              <img src="https://picsum.photos/seed/stardust-avatar/120/120" width="106" height="106" alt="今日之星头像">
+              <div class="cap">星友：晚风收藏家</div>
+            </div>
+            <div class="starrow"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 1.5 L14.7 9.3 L23 9.8 L16.5 14.9 L18.7 22.5 L12 18 L5.3 22.5 L7.5 14.9 L1 9.8 L9.3 9.3 Z" fill="#FFD23F" stroke="#E0A900" stroke-width="1"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 1.5 L14.7 9.3 L23 9.8 L16.5 14.9 L18.7 22.5 L12 18 L5.3 22.5 L7.5 14.9 L1 9.8 L9.3 9.3 Z" fill="#FFD23F" stroke="#E0A900" stroke-width="1"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 1.5 L14.7 9.3 L23 9.8 L16.5 14.9 L18.7 22.5 L12 18 L5.3 22.5 L7.5 14.9 L1 9.8 L9.3 9.3 Z" fill="#FFD23F" stroke="#E0A900" stroke-width="1"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 1.5 L14.7 9.3 L23 9.8 L16.5 14.9 L18.7 22.5 L12 18 L5.3 22.5 L7.5 14.9 L1 9.8 L9.3 9.3 Z" fill="#FFD23F" stroke="#E0A900" stroke-width="1"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 1.5 L14.7 9.3 L23 9.8 L16.5 14.9 L18.7 22.5 L12 18 L5.3 22.5 L7.5 14.9 L1 9.8 L9.3 9.3 Z" fill="#FFD23F" stroke="#E0A900" stroke-width="1"/></svg></div>
+            <p style="font-size:10px; color:#999999;">本周获星 <b style="color:#2B6CB0;">1,208</b> 颗</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd">热门话题</div>
+          <div class="panel-bd">
+            <ul>
+              <li><span class="dot"></span><a href="#t1">#城市霓虹夜#</a> <span style="color:#AAAAAA;">2,314 张</span></li>
+              <li><span class="dot"></span><a href="#t2">#外婆的厨房#</a> <span style="color:#AAAAAA;">1,876 张</span></li>
+              <li><span class="dot"></span><a href="#t3">#旧胶片日记#</a> <span style="color:#AAAAAA;">1,542 张</span></li>
+              <li><span class="dot"></span><a href="#t4">#夏天的最后一站#</a> <span style="color:#AAAAAA;">987 张</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd">订阅与分享</div>
+          <div class="panel-bd" style="text-align:center;">
+            <a class="jbtn" href="#rss" style="font-size:11px; padding:4px 14px; margin-bottom:6px;">
+              <svg class="spark" width="12" height="12" viewBox="0 0 24 24" style="vertical-align:-1px;"><path d="M4 4 C4 4 5 14 10 19 C15 24 20 20 20 20 L17 16 C17 16 13 18 11 14 C9 10 8 7 8 7 Z M4 4 L8 7 L13 4 L5 2 Z" fill="#FFD23F" stroke="#B8901A" stroke-width="1"/><circle cx="5" cy="19" r="2.4" fill="#FFD23F" stroke="#B8901A" stroke-width="1"/></svg>
+              RSS 订阅
+            </a>
+            <p style="font-size:10px; color:#999999;">已有 32,917 位星友订阅</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd">访客计数器</div>
+          <div class="panel-bd counter">
+            <span>0</span><span>1</span><span>2</span><span>8</span><span>4</span><span>0</span><span>6</span>
+            <p style="font-size:10px; color:#AAAAAA; margin-top:4px;">自 2006 年 4 月起</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 内容区 -->
+      <div class="col-feed">
+        <div class="hot-title">
+          <span class="spark twinkle d1"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" fill="#FFD23F" stroke="#E0A900" stroke-width="0.8"/></svg></span>
+          本周精选相册
+        </div>
+
+        <div class="feature">
+          <table>
+            <tr>
+              <td class="fimg">
+                <span class="frame"><img src="https://picsum.photos/seed/stardust-feat/210/150" width="196" height="140" alt="精选相册封面"></span>
+              </td>
+              <td class="finfo">
+                <h3>《海边的第七个夏天》</h3>
+                <p>作者：<a href="#u1">晚风收藏家</a> · 42 张照片 · 上传于 3 天前</p>
+                <p>从鼓浪屿到青岛，用一台 2005 年的卡片机记录海边每一个发亮的黄昏。这组照片被 3,206 位星友收藏。</p>
+                <p>
+                  <span class="tagchip">胶片感</span><span class="tagchip">海</span><span class="tagchip">黄昏</span><span class="tagchip">旅行</span>
+                </p>
+                <p style="margin-top:8px;">
+                  <a class="jbtn" href="#view" style="font-size:11px; padding:4px 16px;">浏览相册</a>
+                  <a class="jbtn gold" href="#star-it" style="font-size:11px; padding:4px 16px;">送一颗星</a>
+                </p>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="hot-title">最新上传</div>
+        <div class="photo-grid">
+          <div class="cell">
+            <span class="frame"><img src="https://picsum.photos/seed/stardust-p1/200/140" alt="最新照片1"></span>
+            <div class="cell-meta"><b>青柑与猫</b> · 23 星</div>
+          </div>
+          <div class="cell">
+            <span class="frame"><img src="https://picsum.photos/seed/stardust-p2/200/140" alt="最新照片2"></span>
+            <div class="cell-meta"><b>老站台</b> · 41 星</div>
+          </div>
+          <div class="cell">
+            <span class="frame"><img src="https://picsum.photos/seed/stardust-p3/200/140" alt="最新照片3"></span>
+            <div class="cell-meta"><b>雨后操场</b> · 17 星</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="photo-grid">
+          <div class="cell">
+            <span class="frame"><img src="https://picsum.photos/seed/stardust-p4/200/140" alt="最新照片4"></span>
+            <div class="cell-meta"><b>外婆的搪瓷杯</b> · 66 星</div>
+          </div>
+          <div class="cell">
+            <span class="frame"><img src="https://picsum.photos/seed/stardust-p5/200/140" alt="最新照片5"></span>
+            <div class="cell-meta"><b>天文馆之夜</b> · 52 星</div>
+          </div>
+          <div class="cell">
+            <span class="frame"><img src="https://picsum.photos/seed/stardust-p6/200/140" alt="最新照片6"></span>
+            <div class="cell-meta"><b>巷口的修车铺</b> · 38 星</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div style="text-align:center;">
+          <a class="jbtn" href="#more">加载更多照片</a>
+          <p class="statline">今日新增 <b>842</b> 张 · 本周新增 <b>5,917</b> 张 · 相册总数 <b>96,334</b> 本</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="foot">
+      <p>
+        <a href="#about">关于星尘</a> · <a href="#help">帮助中心</a> · <a href="#rules">社区守则</a> · <a href="#links">友情链接</a> · <a href="#contact">联系我们</a>
+      </p>
+      <p style="margin-top:4px;">星尘相册 StardustPix © 2006-2009 · 仿佛回到用 IE6 冲浪的下午 · 最佳浏览体验 1024×768</p>
+      <div class="badges">
+        <a class="jbtn" href="#valid">符合规范</a>
+        <a class="jbtn gold" href="#award">2008 星光站点评选</a>
+        <a class="jbtn" href="#power">Powered by Stardust</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

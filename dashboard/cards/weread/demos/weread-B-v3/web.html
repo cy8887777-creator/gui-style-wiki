@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾页阅读 · 书城</title>
+<style>
+:root{
+  --blue:#2E7CF6; --gold:#A8823C; --gold-deep:#8A6A2B; --ink:#1A1A1A;
+  --grey:#999999; --grey-lt:#EDEDED; --paper:#FFFFFF; --paper-2:#F7F4EC;
+  --charcoal:#2B2B2B; --hl-yellow:#F5E6A8; --hl-blue:#CFE3F7; --heat:#E06A3B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper-2);color:var(--ink);font-size:14px;line-height:1.7}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.serif{font-family:Georgia,"Songti SC","SimSun",serif}
+.wrap{max-width:1440px;margin:0 auto}
+
+/* ---------- 顶栏 ---------- */
+.topbar{background:var(--paper);border-bottom:1px solid #F0EDE6;height:60px;display:flex;align-items:center;padding:0 48px;gap:36px;position:sticky;top:0;z-index:20}
+.brand{font-size:20px;letter-spacing:2px;color:var(--gold-deep)}
+.brand .laurel{vertical-align:-3px;margin-right:6px}
+.nav{display:flex;gap:8px;flex:1}
+.nav button{font-size:15px;color:#666;padding:6px 16px;border-radius:18px}
+.nav button.on{color:var(--blue);font-weight:600;background:#F0F5FE}
+.searchpill{width:280px;height:34px;border-radius:17px;background:#F4F2EC;display:flex;align-items:center;padding:0 14px;color:var(--grey);font-size:13px;gap:8px}
+.me-chip{display:flex;align-items:center;gap:8px;font-size:13px;color:#666}
+.avatar{width:28px;height:28px;border-radius:50%;background:#D8D3C6;display:flex;align-items:center;justify-content:center;color:#8A8375;font-size:12px}
+.views{display:none}
+.views.on{display:block}
+
+/* ---------- 橱窗头图（书城层：暗色+雾面+金衬线） ---------- */
+.hero{background:linear-gradient(135deg,#14171C 0%,#23262E 55%,#2E2B26 100%);color:#EDEAE2;padding:64px 72px;display:flex;align-items:center;gap:72px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 30%,rgba(238,225,190,.10),transparent 55%);pointer-events:none}
+.hero-copy{flex:1;position:relative;z-index:1}
+.hero-kicker{font-size:13px;letter-spacing:6px;color:#C9B079;margin-bottom:14px}
+.hero h1{font-size:40px;font-weight:600;letter-spacing:2px;line-height:1.35;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:#D9BE82}
+.hero p{font-size:14px;color:#A7A29A;max-width:420px}
+.hero-cta{margin-top:24px;display:inline-flex;align-items:center;gap:8px;border:1px solid #C9B079;color:#E4CF9C;font-size:13px;padding:9px 22px;border-radius:20px}
+.hero-books{display:flex;gap:36px;align-items:flex-end;position:relative;z-index:1}
+.book3d{position:relative;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.b3{width:150px;height:206px;border-radius:3px 8px 8px 3px;position:relative;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.b3::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:4px;background:rgba(255,255,255,.22)}
+.b3 .t{font-size:17px;letter-spacing:1px;line-height:1.5}
+.b3 .a{font-size:11px;opacity:.75}
+.b3.lg{width:172px;height:238px}
+.cov-a{background:linear-gradient(160deg,#2F5D8A,#1E3D5E);color:#F2EFE6}
+.cov-b{background:linear-gradient(160deg,#B08A4A,#8A6630);color:#FBF7EE}
+.cov-c{background:linear-gradient(160deg,#4E6B4A,#324A30);color:#F0F2E8}
+.cov-d{background:linear-gradient(160deg,#8A4A4E,#5E2E32);color:#F7EDEA}
+.hero-badge{position:absolute;top:-16px;right:-12px}
+
+/* ---------- 桂冠徽章 ---------- */
+.laurel-badge{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--gold);font-size:10px}
+.laurel-badge svg{display:block}
+
+/* ---------- 书城主体 ---------- */
+.store{padding:36px 48px 64px;display:grid;grid-template-columns:1fr 340px;gap:36px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:8px 0 18px}
+.sec-head h2{font-size:18px;font-weight:600}
+.sec-head span{font-size:12px;color:var(--grey)}
+.chips{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.chip{font-size:13px;color:#666;background:var(--paper);border-radius:16px;padding:6px 16px;border:1px solid #F0EDE6}
+.chip.on{color:var(--blue);border-color:#C7DCF9;background:#F4F8FE}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.bookcard{background:var(--paper);border-radius:12px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.04);cursor:pointer}
+.bookcard .cov{width:100%;height:196px;border-radius:4px;padding:20px 16px;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:14px}
+.bookcard .cov .t{font-size:18px;line-height:1.5;letter-spacing:1px}
+.bookcard .cov .a{font-size:12px;opacity:.75}
+.bookcard h3{font-size:15px;font-weight:600;margin-bottom:2px}
+.bookcard .soc{font-size:12px;color:var(--grey)}
+.bookcard .soc b{font-weight:400;color:var(--grey)}
+.badge-row{display:flex;gap:8px;margin-top:8px;align-items:center}
+.tag-l{font-size:10px;color:var(--gold);border:1px solid #E3D2AC;border-radius:3px;padding:1px 6px}
+
+/* ---------- 详情侧栏：白卡四列统计 ---------- */
+.detail{align-self:start;position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+.d-card{background:var(--paper);border-radius:12px;padding:22px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.d-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.d-head .cov{width:56px;height:78px;border-radius:3px;padding:8px 6px;color:#F2EFE6;display:flex;flex-direction:column;justify-content:space-between}
+.d-head .cov .t{font-size:9px;line-height:1.4}
+.d-head h3{font-size:16px;font-weight:600}
+.d-head .soc{font-size:12px;color:var(--grey)}
+.stat4{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #F4F1EA;padding-top:14px;text-align:center}
+.stat4 .n{font-size:16px;font-weight:600}
+.stat4 .l{font-size:11px;color:var(--grey)}
+.rec-row{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.rec-row .pct{font-size:22px;font-weight:600;color:var(--gold)}
+.rec-bar{height:4px;background:#F2EEE4;border-radius:2px;overflow:hidden;margin-bottom:14px}
+.rec-bar i{display:block;height:100%;width:92%;background:linear-gradient(90deg,#C9A55C,#A8823C);border-radius:2px}
+.seg{display:flex;gap:6px}
+.seg span{flex:1;text-align:center;font-size:10px;color:#8B8375;background:#F7F4EC;border-radius:3px;padding:4px 0}
+.d-actions{display:flex;gap:10px;margin-top:14px}
+.btn-read{flex:1;background:var(--blue);color:#fff;border-radius:20px;font-size:14px;padding:9px 0;text-align:center}
+.btn-cart{width:42px;height:38px;border:1px solid #E5E1D8;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#666}
+.d-soc{font-size:12px;color:var(--grey);line-height:1.9}
+.d-soc .dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#C9C2B2;vertical-align:-3px;margin-right:6px}
+
+/* ---------- 阅读页（横屏双栏素轨） ---------- */
+.reader{background:#FBFAF6;min-height:calc(100vh - 60px)}
+.r-top{display:flex;align-items:center;gap:16px;padding:12px 48px;border-bottom:1px solid #F0EDE6;background:rgba(251,250,246,.9);position:sticky;top:60px;z-index:10}
+.r-top .bk{font-size:14px;color:#444}
+.r-top .ch{font-size:12px;color:var(--grey)}
+.r-top .sp{flex:1}
+.icon-btn{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#777}
+.icon-btn:hover{background:#F0EDE6}
+.r-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1120px;margin:0 auto;padding:40px 56px 80px}
+.r-col{padding:0 44px}
+.r-col+.r-col{border-left:1px solid #EFECE4}
+.r-chapter{text-align:center;margin-bottom:34px}
+.r-chapter .no{font-size:11px;color:#B9B3A4;letter-spacing:3px}
+.r-chapter h2{font-size:22px;font-weight:600;letter-spacing:2px;margin-top:6px}
+.r-body p{font-size:18px;line-height:1.9;text-indent:2em;margin-bottom:26px;color:#262626}
+.r-body p.hit{background:linear-gradient(transparent 55%,var(--hl-yellow) 45%)}
+.r-body p.hit2{background:linear-gradient(transparent 55%,var(--hl-blue) 45%)}
+.margin-note{font-size:11px;color:#B9B3A4;text-align:right;text-indent:0;margin-top:28px}
+.r-bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid #F0EDE6;border-radius:26px;padding:8px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06);z-index:15}
+.r-bottom .quill-slot{display:flex;align-items:center;gap:6px;font-size:12px;color:#777;padding-right:12px;border-right:1px solid #F0EDE6}
+.r-bottom button.k{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#8B8375;gap:2px;padding:2px 10px}
+.r-bottom button.k.on{color:var(--blue)}
+/* 黑纱 + 阅读设置面板 */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:18}
+.veil.on{display:block}
+.r-panel{position:fixed;right:0;left:0;bottom:0;background:var(--paper);display:none;z-index:19;padding:22px 56px 30px;border-top:1px solid #F0EDE6}
+.r-panel.on{display:block}
+.p-row{display:flex;align-items:center;gap:18px;padding:12px 0}
+.p-row .lb{font-size:13px;color:#666;width:56px}
+.slider{flex:1;height:3px;background:#E8E4DA;border-radius:2px;position:relative}
+.slider i{position:absolute;left:0;top:0;height:100%;width:58%;background:#CFC9BB;border-radius:2px}
+.slider b{position:absolute;left:58%;top:-6px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:1px solid #D8D2C4}
+.bg4{display:flex;gap:12px}
+.bg4 button{width:30px;height:30px;border-radius:50%;border:1px solid #E0DCD2;position:relative}
+.bg4 button.on::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--blue)}
+.b1{background:#FFFFFF}.b2{background:#F5EFDE}.b3{background:#EAF2E6}.b4{background:#1C1C1C}
+/* 夜间态 */
+body.night .reader{background:#1C1C1C}
+body.night .r-top,body.night .r-col+.r-col,body.night .r-panel{border-color:#2A2A2A;background:#1C1C1C}
+body.night .r-body p{color:#C4C4C0}
+body.night .r-chapter h2{color:#D8D8D4}
+body.night .r-panel,body.night .r-bottom{background:#262626;border-color:#333}
+body.night .r-bottom button.k{color:#8A8A86}
+body.night .icon-btn{color:#9A9A96}
+/* 选词浮条（深炭墨块） */
+.selbar{position:absolute;display:none;z-index:30;background:var(--charcoal);color:#E8E8E4;border-radius:10px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.selbar.on{display:block}
+.selbar .row{display:flex;align-items:center;gap:14px;font-size:12px}
+.selbar .act{cursor:pointer}
+.selbar .divider{width:1px;height:14px;background:#4A4A4A}
+.hldots{display:flex;gap:8px;align-items:center}
+.hldots i{width:16px;height:16px;border-radius:50%;cursor:pointer}
+.hd-y{background:#F0D96C}.hd-b{background:#7FB3E8}.hd-g{background:#8BC48B}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ 书城（橱窗轨） ============ -->
+<div class="views on" id="viewStore">
+  <header class="topbar">
+    <div class="brand serif"><svg class="laurel" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823C" stroke-width="1.5"><path d="M5 4c-1 5 0 10 4 13M8 3c0 5 1 10 5 14M19 4c1 5 0 10-4 13M16 3c0 5-1 10-5 14"/></svg>拾页</div>
+    <nav class="nav">
+      <button class="on">书城</button><button onclick="gotoReader()">书架</button><button>想法</button><button>发现</button>
+    </nav>
+    <div class="searchpill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>搜索书名、作者、想法</div>
+    <div class="me-chip"><span class="avatar">拾</span>我的</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-kicker serif">本月主题 · 长夜的回声</div>
+      <h1 class="serif">在纸页尽头，<em>与时间对坐</em></h1>
+      <p>十二位写作者，用一整个冬天回答同一个问题：当世界安静下来，人靠什么存活。全本连载，阅读时长计入本周。</p>
+      <button class="hero-cta">进入主题书单</button>
+    </div>
+    <div class="hero-books">
+      <div class="book3d"><div class="b3 cov-c lg"><div class="t serif">平原上的灯</div><div class="a">陈拾雨 著</div><div style="font-size:10px;opacity:.6">拾页文库</div></div><span class="hero-badge laurel-badge"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D9BE82" stroke-width="1.5"><path d="M5 4c-1 5 0 10 4 13M8 3c0 5 1 10 5 14M19 4c1 5 0 10-4 13M16 3c0 5-1 10-5 14"/></svg>神作</span></div>
+      <div class="book3d"><div class="b3 cov-a"><div class="t serif">雾中灯塔</div><div class="a">林晚照 著</div></div></div>
+      <div class="book3d"><div class="b3 cov-b"><div class="t serif">冬蝉记</div><div class="a">顾行舟 著</div></div></div>
+    </div>
+  </section>
+
+  <main class="store">
+    <div>
+      <div class="chips">
+        <button class="chip on">出版精选</button><button class="chip">小说</button><button class="chip">历史</button>
+        <button class="chip">哲学</button><button class="chip">散文</button><button class="chip">科幻</button><button class="chip">漫画</button>
+      </div>
+      <div class="sec-head"><h2>本周读者在追</h2><span>每周四 10:00 更新</span></div>
+      <div class="grid3">
+        <div class="bookcard" onclick="gotoReader()">
+          <div class="cov cov-a"><div class="t serif">雾中灯塔</div><div class="a">林晚照 著</div></div>
+          <h3>雾中灯塔</h3><div class="soc"><b>8,412</b> 人在读 · 好友<b>周叙</b>刚读完第 9 章</div>
+          <div class="badge-row"><span class="tag-l">神作</span><span class="tag-l">口碑佳作</span></div>
+        </div>
+        <div class="bookcard" onclick="gotoReader()">
+          <div class="cov cov-c"><div class="t serif">平原上的灯</div><div class="a">陈拾雨 著</div></div>
+          <h3>平原上的灯</h3><div class="soc"><b>12,077</b> 人在读 · <b>3</b> 位好友在读</div>
+          <div class="badge-row"><span class="tag-l">神作</span></div>
+        </div>
+        <div class="bookcard" onclick="gotoReader()">
+          <div class="cov cov-d"><div class="t serif">晚风信箱</div><div class="a">苏合 著</div></div>
+          <h3>晚风信箱</h3><div class="soc"><b>5,236</b> 人在读 · 好友<b>阿沉</b>写了 2 条想法</div>
+          <div class="badge-row"><span class="tag-l">潜力之作</span></div>
+        </div>
+        <div class="bookcard" onclick="gotoReader()">
+          <div class="cov cov-b"><div class="t serif">冬蝉记</div><div class="a">顾行舟 著</div></div>
+          <h3>冬蝉记</h3><div class="soc"><b>3,988</b> 人在读</div>
+          <div class="badge-row"><span class="tag-l">好评如潮</span></div>
+        </div>
+        <div class="bookcard" onclick="gotoReader()">
+          <div class="cov cov-a" style="background:linear-gradient(160deg,#5A5E6E,#3A3E4A)"><div class="t serif">失语者手记</div><div class="a">何迟 著</div></div>
+          <h3>失语者手记</h3><div class="soc"><b>2,105</b> 人在读</div>
+          <div class="badge-row"><span class="tag-l">潜力之作</span></div>
+        </div>
+        <div class="bookcard" onclick="gotoReader()">
+          <div class="cov cov-c" style="background:linear-gradient(160deg,#7A6A9A,#54466E)"><div class="t serif">群星低语</div><div class="a">白樨 著</div></div>
+          <h3>群星低语</h3><div class="soc"><b>9,630</b> 人在读 · <b>1</b> 位好友在读</div>
+          <div class="badge-row"><span class="tag-l">神作</span><span class="tag-l">口碑佳作</span></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="detail">
+      <div class="d-card">
+        <div class="d-head">
+          <div class="cov cov-a"><div class="t serif">雾中灯塔</div></div>
+          <div><h3>雾中灯塔</h3><div class="soc">林晚照 著 · 拾页文库</div></div>
+        </div>
+        <div class="stat4">
+          <div><div class="n">31.2万</div><div class="l">阅读人数</div></div>
+          <div><div class="n">8时辰</div><div class="l">我的阅读</div></div>
+          <div><div class="n">24.6万</div><div class="l">字数</div></div>
+          <div><div class="n">完结</div><div class="l">版权</div></div>
+        </div>
+        <div class="rec-row"><span style="font-size:12px;color:#666">推荐值</span><span class="pct">92%</span></div>
+        <div class="rec-bar"><i></i></div>
+        <div class="seg"><span>神作 41%</span><span>好评 38%</span><span>一般 16%</span><span>较差 5%</span></div>
+        <div class="d-actions">
+          <button class="btn-read" onclick="gotoReader()">继续阅读 · 第 10 章</button>
+          <button class="btn-cart" title="加入书架"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h2l2.4 10.2A2 2 0 0 0 10.3 17h7.4a2 2 0 0 0 2-1.6L21 8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></button>
+        </div>
+      </div>
+      <div class="d-card d-soc">
+        <div><span class="dot"></span>周叙 在读 · 划线 47 处</div>
+        <div><span class="dot"></span>阿沉 在读 · 写了 6 条想法</div>
+        <div><span class="dot"></span>31 位好友读过此书</div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- ============ 阅读页（素轨：横屏双栏） ============ -->
+<div class="views" id="viewReader">
+  <header class="topbar">
+    <button class="icon-btn" onclick="gotoStore()" title="返回书城"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="reader-only brand serif" style="font-size:16px">雾中灯塔</div>
+    <span class="r-top-hide"></span>
+    <div class="sp" style="flex:1"></div>
+    <span class="ch">第 10 章 · 灯亮之前 &nbsp;已读 62%</span>
+    <button class="icon-btn" onclick="toggleNight()" title="夜间" id="nightBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14A8.5 8.5 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg></button>
+    <button class="icon-btn" title="听书"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg></button>
+  </header>
+
+  <div class="reader" id="readerBody" style="position:relative">
+    <div class="r-cols">
+      <div class="r-col">
+        <div class="r-chapter"><div class="no">第十章</div><h2>灯亮之前</h2></div>
+        <div class="r-body">
+          <p>灯塔在暮色里沉默了很久。守灯人把钥匙放进大衣口袋，沿着旋梯一层层往下走，脚步声被海风接走，像一封没有署名的信。</p>
+          <p class="hit">他忽然想起三十年前的那个夜晚——也是这样的风，也是这样迟迟不肯暗下去的天。那时他还相信，只要灯足够亮，雾就永远赢不了。</p>
+          <p>可雾并不需要一个对手。它只是来，只是漫过堤岸、漫过窗棂、漫过一个人独自守着的一生。守灯人在楼梯拐角停下来，听见远处传来汽笛，于是他知道，今夜又会有船经过。</p>
+          <p class="hit2">年轻时的他曾经计数：一年三百六十五夜，灯亮三千夜。后来他不再数了，不是忘记，而是终于明白，被记住的从来不是数字，而是某一个具体的、灯芯爆响的瞬间。</p>
+          <p>他推开底层的门。海涌上来，带着咸腥与凉意，把他整个人按进这个夜晚。他站了一会儿，重新锁好门，回到旋梯上。</p>
+          <div class="margin-note">雾中灯塔 · 第 10 章 · 本章约 6 分钟 · 62%</div>
+        </div>
+      </div>
+      <div class="r-col">
+        <div class="r-body" style="padding-top:64px">
+          <p>灯亮之前，总有一段黑得最彻底的时间。老水手们管它叫「换班的黑」，意思是连星星都在打盹，只有灯还醒着。</p>
+          <p>守灯人回到顶层，用绒布把灯罩擦了一遍。这是他每晚的仪式，像农夫检查犁头，像修士抚过经页。灯罩上有一道极浅的划痕，是许多年前留下的，他从未想过把它磨掉。</p>
+          <p class="hit">「伤痕也是灯的一部分。」他对自己说。这句话他重复了三十年，每一年的分量都不同。</p>
+          <p>远处的雾开始合拢。他拧动开关，电流穿过灯丝的一瞬，整个塔身轻轻震了一下，仿佛一头老兽终于站起身来。光柱推开雾，雾退后一步，又在更远处围拢。</p>
+          <p>他坐在灯下，翻开那本读了半辈子的书。海风从气窗挤进来，替他翻过一页。</p>
+          <div class="margin-note">本页完 · 下一章「灯与雾的协议」</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 选词浮条（墨块） -->
+    <div class="selbar" id="selbar" style="top:340px;left:180px">
+      <div class="row">
+        <span class="act">复制</span><span class="act" onclick="addHl('hit')">划线</span><span class="act">写想法</span><span class="act">问书</span>
+        <span class="divider"></span>
+        <span style="color:#B9B9B4">A a</span>
+        <span class="divider"></span>
+        <span class="hldots"><i class="hd-y" onclick="addHl('hit')"></i><i class="hd-b" onclick="addHl('hit2')"></i><i class="hd-g"></i></span>
+      </div>
+    </div>
+
+    <div class="veil" id="veil" onclick="hideTools()"></div>
+
+    <!-- 阅读设置面板（贴边白平底） -->
+    <div class="r-panel" id="rPanel">
+      <div class="p-row"><span class="lb">亮度</span><div class="slider"><i></i><b></b></div><span style="font-size:12px;color:#B9B3A4">62%</span></div>
+      <div class="p-row"><span class="lb">字号</span><div class="slider"><i style="width:48%"></i><b style="left:48%"></b></div><span style="font-size:12px;color:#666">A —</span><span style="font-size:14px;color:#666">A +</span></div>
+      <div class="p-row"><span class="lb">背景</span><div class="bg4"><button class="b1 on" onclick="setBg(this,'day')"></button><button class="b2" onclick="setBg(this,'day')"></button><button class="b3" onclick="setBg(this,'day')"></button><button class="b4" onclick="setBg(this,'night')"></button></div></div>
+    </div>
+
+    <!-- 底部工具：目录/进度/背景/字体 + 羽笔段评位 -->
+    <div class="r-bottom" id="rBottom">
+      <span class="quill-slot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8B8375" stroke-width="1.5"><path d="M20 4c-6 1-11 5-13 12l-2 4 4-2c7-2 11-8 11-14z"/><path d="M8 16l6-8"/></svg>12 条段评</span>
+      <button class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>目录</button>
+      <button class="k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>进度</button>
+      <button class="k" onclick="showTools()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/></svg>背景</button>
+      <button class="k" onclick="showTools()"><span style="font-size:13px;font-weight:600">Aa</span>字体</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function gotoReader(){document.getElementById('viewStore').classList.remove('on');document.getElementById('viewReader').classList.add('on');window.scrollTo(0,0)}
+function gotoStore(){document.getElementById('viewReader').classList.remove('on');document.getElementById('viewStore').classList.add('on');hideTools();window.scrollTo(0,0)}
+function showTools(){document.getElementById('veil').classList.add('on');document.getElementById('rPanel').classList.add('on')}
+function hideTools(){document.getElementById('veil').classList.remove('on');document.getElementById('rPanel').classList.remove('on')}
+function setBg(btn,mode){document.querySelectorAll('.bg4 button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');document.body.classList.toggle('night',mode==='night')}
+function toggleNight(){document.body.classList.toggle('night')}
+function addHl(cls){var ps=document.querySelectorAll('.r-body p');var t=ps[1];t.classList.add(cls);document.getElementById('selbar').classList.remove('on')}
+</script>
+</body>
+</html>

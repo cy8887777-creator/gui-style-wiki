@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>城信服务 · 预约与办事</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif; font-size:17px; font-weight:400; line-height:1.4; color:rgba(0,0,0,.9); background:#EDEDED; }
+a { color:#576B95; text-decoration:none; }
+button { font-family:inherit; font-size:17px; border:none; background:none; cursor:pointer; color:inherit; }
+.page { max-width:640px; margin:0 auto; min-height:100vh; position:relative; background:#EDEDED; padding-bottom:76px; }
+
+/* 顶部导航 */
+.nav { position:sticky; top:0; z-index:50; height:56px; display:flex; align-items:center; padding:0 16px; background:rgba(247,247,247,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+.nav-back { width:24px; height:24px; display:flex; align-items:center; }
+.nav-title { flex:1; text-align:center; font-size:17px; font-weight:500; color:rgba(0,0,0,.9); margin-right:44px; }
+.nav-title.no-back { margin-left:24px; }
+.capsule { width:87px; height:32px; border-radius:16px; border:0.5px solid rgba(0,0,0,.1); background:rgba(255,255,255,.6); display:flex; align-items:center; position:absolute; right:12px; top:12px; }
+.capsule span { flex:1; display:flex; align-items:center; justify-content:center; height:100%; }
+.capsule span:first-child { border-right:0.5px solid rgba(0,0,0,.1); }
+
+/* 分组 cells */
+.group { margin:8px 16px; background:#FFFFFF; border-radius:8px; }
+.group-title { font-size:14px; color:rgba(0,0,0,.3); padding:16px 16px 8px; }
+.group-title.first { padding-top:20px; }
+.group-foot { font-size:12px; color:rgba(0,0,0,.3); padding:8px 16px 4px; }
+.cell { position:relative; display:flex; align-items:center; min-height:56px; padding:0 16px; background:#fff; }
+.cell:active { background:rgba(0,0,0,.05); }
+.cell + .cell::before { content:""; position:absolute; top:0; left:16px; right:0; height:0.5px; background:rgba(0,0,0,.1); transform:scaleY(.5); transform-origin:top; }
+.cell-bd { flex:1; min-width:0; font-size:17px; color:rgba(0,0,0,.9); }
+.cell-bd .sub { font-size:12px; color:rgba(0,0,0,.3); margin-top:2px; }
+.cell-ft { font-size:14px; color:rgba(0,0,0,.55); display:flex; align-items:center; gap:8px; }
+.cell-ft .arrow { width:8px; height:8px; border-top:1.5px solid rgba(0,0,0,.3); border-right:1.5px solid rgba(0,0,0,.3); transform:rotate(45deg); margin-left:4px; }
+.cell-ft .link { font-size:14px; color:#576B95; }
+.cell-ft .val { font-size:14px; color:rgba(0,0,0,.9); }
+.badge { font-size:12px; padding:1px 6px; border-radius:4px; }
+.badge.b-green { color:#07C160; background:rgba(7,193,96,.1); }
+.badge.b-blue { color:#576B95; background:rgba(87,107,149,.1); }
+.badge.b-orange { color:#FA9D3B; background:rgba(250,157,59,.1); }
+.badge.b-red { color:#FA5151; background:rgba(250,81,81,.1); }
+
+/* 图标 */
+.ic { width:24px; height:24px; flex:none; margin-right:12px; display:flex; align-items:center; justify-content:center; }
+.ic svg { width:22px; height:22px; }
+
+/* 按钮 */
+.btn-area { margin:48px 16px 0; display:flex; gap:16px; }
+.btn { flex:1; height:48px; border-radius:8px; font-size:17px; font-weight:500; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.btn:active::after { content:""; position:absolute; inset:0; background:rgba(0,0,0,.2); }
+.btn-primary { background:#07C160; color:#FFFFFF; }
+.btn-primary:active { background:#06AE56; }
+.btn-default { background:#FFFFFF; color:rgba(0,0,0,.9); border:0.5px solid rgba(0,0,0,.2); }
+.btn-warn { background:#FFFFFF; color:#FA5151; border:0.5px solid rgba(250,81,81,.4); }
+.btn-mini { flex:none; height:32px; padding:0 14px; font-size:14px; font-weight:400; border-radius:4px; }
+
+/* 表单 */
+.form-cell { display:flex; align-items:center; min-height:56px; padding:0 16px; position:relative; background:#fff; }
+.form-cell + .form-cell::before { content:""; position:absolute; top:0; left:16px; right:0; height:0.5px; background:rgba(0,0,0,.1); transform:scaleY(.5); }
+.form-label { width:88px; font-size:17px; color:rgba(0,0,0,.9); flex:none; }
+.form-input { flex:1; font-size:17px; color:rgba(0,0,0,.9); border:none; outline:none; background:transparent; caret-color:#07C160; text-align:right; }
+.form-input::placeholder { color:rgba(0,0,0,.3); }
+.form-cell .arrow { width:8px; height:8px; border-top:1.5px solid rgba(0,0,0,.3); border-right:1.5px solid rgba(0,0,0,.3); transform:rotate(45deg); margin-left:8px; }
+.form-cell .pick { flex:1; font-size:17px; color:rgba(0,0,0,.9); text-align:right; }
+.form-cell .pick.placeholder { color:rgba(0,0,0,.3); }
+.switch { position:relative; width:51px; height:31px; flex:none; background:#E5E5E5; border-radius:15.5px; transition:background .3s; cursor:pointer; }
+.switch::after { content:""; position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,.15); transition:left .3s; }
+.switch.on { background:#07C160; }
+.switch.on::after { left:22px; }
+.check { width:20px; height:20px; flex:none; border-radius:50%; border:1.5px solid rgba(0,0,0,.3); cursor:pointer; position:relative; transition:all .3s; }
+.check.on { border-color:#07C160; background:#07C160; }
+.check.on::after { content:""; position:absolute; left:6px; top:2.5px; width:5px; height:10px; border-right:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(45deg); }
+
+/* TabBar */
+.tabbar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:640px; height:60px; background:rgba(247,247,247,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:0.5px solid rgba(0,0,0,.1); display:flex; z-index:50; }
+.tab { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:rgba(0,0,0,.55); }
+.tab svg { width:26px; height:26px; }
+.tab .t { font-size:12px; }
+.tab.active { color:#07C160; }
+
+/* 弹层 */
+.mask { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:100; opacity:0; visibility:hidden; transition:opacity .3s,visibility .3s; }
+.mask.show { opacity:1; visibility:visible; }
+.sheet { position:fixed; bottom:0; left:50%; transform:translate(-50%,100%); width:100%; max-width:640px; background:#fff; border-radius:12px 12px 0 0; z-index:101; transition:transform .3s ease-out; max-height:75%; display:flex; flex-direction:column; }
+.sheet.show { transform:translate(-50%,0); }
+.grabber { flex:none; align-self:center; width:40px; height:4px; border-radius:2px; background:rgba(0,0,0,.2); margin:10px 0 4px; }
+.sheet-title { text-align:center; font-size:15px; color:rgba(0,0,0,.55); padding:8px 16px 12px; }
+.sheet-body { overflow-y:auto; padding:0 16px 24px; }
+.slot { display:flex; align-items:center; justify-content:space-between; min-height:52px; padding:0 4px; }
+.slot + .slot { border-top:0.5px solid rgba(0,0,0,.1); }
+.slot .s1 { font-size:17px; color:rgba(0,0,0,.9); }
+.slot .s2 { font-size:12px; color:rgba(0,0,0,.55); }
+.slot.full .s1, .slot.full .s2 { color:rgba(0,0,0,.3); }
+.actionsheet { position:fixed; bottom:0; left:50%; transform:translate(-50%,100%); width:100%; max-width:640px; background:#EDEDED; padding:8px; z-index:101; transition:transform .3s ease-out; }
+.actionsheet.show { transform:translate(-50%,0); }
+.act { background:#fff; text-align:center; font-size:17px; padding:15px 0; display:block; }
+.act:first-child { border-radius:8px 8px 0 0; }
+.act + .act { border-top:0.5px solid rgba(0,0,0,.1); }
+.act.cancel { margin-top:8px; border-radius:8px; color:rgba(0,0,0,.9); font-weight:500; }
+.act.danger { color:#FA5151; }
+.dialog-mask { position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:110; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:opacity .3s,visibility .3s; }
+.dialog-mask.show { opacity:1; visibility:visible; }
+.dialog { width:320px; background:#fff; border-radius:12px; overflow:hidden; transform:scale(.9); transition:transform .3s; }
+.dialog-mask.show .dialog { transform:scale(1); }
+.dialog-bd { padding:32px 24px 24px; text-align:center; }
+.dialog-title { font-size:17px; font-weight:500; color:rgba(0,0,0,.9); }
+.dialog-text { font-size:14px; color:rgba(0,0,0,.55); margin-top:8px; }
+.dialog-ft { display:flex; border-top:0.5px solid rgba(0,0,0,.1); }
+.dialog-ft button { flex:1; height:48px; font-size:17px; }
+.dialog-ft button + button { border-left:0.5px solid rgba(0,0,0,.1); }
+.dialog-ft .d-cancel { color:#576B95; }
+.dialog-ft .d-ok { color:#07C160; font-weight:500; }
+
+/* toast */
+.toast { position:fixed; top:40%; left:50%; transform:translate(-50%,-50%); background:rgba(17,17,17,.9); color:#fff; border-radius:8px; padding:14px 20px; font-size:14px; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:200; opacity:0; visibility:hidden; transition:opacity .3s,visibility .3s; }
+.toast.show { opacity:1; visibility:visible; }
+.toast .ring { width:28px; height:28px; border-radius:50%; border:2.5px solid rgba(255,255,255,.25); border-top-color:#07C160; animation:spin 1s linear infinite; }
+.toast .tick { width:30px; height:30px; border-radius:50%; background:#07C160; display:flex; align-items:center; justify-content:center; }
+.toast .tick::after { content:""; width:8px; height:14px; border-right:2.5px solid #fff; border-bottom:2.5px solid #fff; transform:rotate(45deg) translate(-1px,-1px); }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* 结果页 */
+.result { text-align:center; padding:64px 32px 32px; }
+.result .big { width:96px; height:96px; margin:0 auto 24px; border-radius:50%; background:#07C160; display:flex; align-items:center; justify-content:center; }
+.result .big::after { content:""; width:26px; height:48px; border-right:6px solid #fff; border-bottom:6px solid #fff; transform:rotate(45deg) translate(-4px,-6px); }
+.result.fail .big { background:#FA5151; }
+.result.fail .big::after { content:""; width:44px; height:6px; background:#fff; border-radius:3px; transform:rotate(45deg); box-shadow:18px -18px 0 0 #fff; }
+.result h2 { font-size:22px; font-weight:500; color:rgba(0,0,0,.9); }
+.result p { font-size:14px; color:rgba(0,0,0,.55); margin-top:8px; }
+
+/* 视图切换 */
+.view { display:none; }
+.view.active { display:block; animation:fadein .2s ease-out; }
+@keyframes fadein { from { opacity:0; } to { opacity:1; } }
+
+/* 用户卡 */
+.me-card { display:flex; align-items:center; padding:24px 16px; background:#fff; margin:8px 16px; border-radius:8px; }
+.avatar { width:60px; height:60px; border-radius:8px; background:rgba(87,107,149,.15); display:flex; align-items:center; justify-content:center; margin-right:16px; flex:none; }
+.me-name { font-size:22px; font-weight:500; color:rgba(0,0,0,.9); }
+.me-sub { font-size:14px; color:rgba(0,0,0,.55); margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶部导航 -->
+  <div class="nav">
+    <span class="nav-back" id="navBack" style="visibility:hidden">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="rgba(0,0,0,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 L7 12 L15 20"/></svg>
+    </span>
+    <span class="nav-title no-back" id="navTitle">城信服务</span>
+    <span class="capsule">
+      <span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="4" cy="9" r="1.6" fill="rgba(0,0,0,.55)"/><circle cx="9" cy="9" r="1.6" fill="rgba(0,0,0,.55)"/><circle cx="14" cy="9" r="1.6" fill="rgba(0,0,0,.55)"/></svg></span>
+      <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="2.2"/></svg></span>
+    </span>
+  </div>
+
+  <!-- ============ 首页 ============ -->
+  <div class="view active" id="view-home">
+    <div class="group-title first">常用服务</div>
+    <div class="group">
+      <div class="cell" onclick="toast('loading')">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#07C160" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span>
+        <span class="cell-bd">预约取号<span class="sub">到厅办事免排队</span></span>
+        <span class="cell-ft"><span class="arrow"></span></span>
+      </div>
+      <div class="cell" onclick="openSheet()">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+        <span class="cell-bd">办事进度查询</span>
+        <span class="cell-ft"><span class="val">3 项进行中</span><span class="arrow"></span></span>
+      </div>
+      <div class="cell" onclick="toast('loading')">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span>
+        <span class="cell-bd">生活缴费</span>
+        <span class="cell-ft"><span class="link" onclick="event.stopPropagation();toast('loading')">缴纳水费</span></span>
+      </div>
+    </div>
+
+    <div class="group-title">政务服务</div>
+    <div class="group">
+      <div class="cell" onclick="go('form')">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M15 16l2 2 3-4" stroke-width="1.5"/></svg></span>
+        <span class="cell-bd">居住证办理预约</span>
+        <span class="cell-ft"><span class="badge b-green">可预约</span><span class="arrow"></span></span>
+      </div>
+      <div class="cell" onclick="go('form')">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+        <span class="cell-bd">社保业务预约</span>
+        <span class="cell-ft"><span class="badge b-green">可预约</span><span class="arrow"></span></span>
+      </div>
+      <div class="cell" onclick="toast('loading')">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span class="cell-bd">电子证照</span>
+        <span class="cell-ft"><span class="val">4 本</span><span class="arrow"></span></span>
+      </div>
+    </div>
+
+    <div class="group-title">最近办理</div>
+    <div class="group">
+      <div class="cell" onclick="go('result')">
+        <span class="cell-bd">不动产登记资料查询<span class="sub">2026-10-28 已办结</span></span>
+        <span class="cell-ft"><span class="badge b-blue">已完成</span></span>
+      </div>
+      <div class="cell" onclick="go('progress')">
+        <span class="cell-bd">公积金提取申请<span class="sub">2026-11-02 受理</span></span>
+        <span class="cell-ft"><span class="badge b-orange">审核中</span></span>
+      </div>
+    </div>
+    <div class="group-foot">服务时间：工作日 9:00–17:00 · 咨询电话 0571-8812-3456</div>
+  </div>
+
+  <!-- ============ 预约表单 ============ -->
+  <div class="view" id="view-form">
+    <div class="group-title first">预约信息</div>
+    <div class="group">
+      <div class="form-cell">
+        <span class="form-label">办理大厅</span>
+        <span class="pick" onclick="openSheet()">城东市民中心</span>
+        <span class="arrow"></span>
+      </div>
+      <div class="form-cell">
+        <span class="form-label">业务类型</span>
+        <span class="pick" onclick="openAction()">居住证办理</span>
+        <span class="arrow"></span>
+      </div>
+      <div class="form-cell">
+        <span class="form-label">预约日期</span>
+        <span class="pick" onclick="openSheet()">2026-11-10（周二）</span>
+        <span class="arrow"></span>
+      </div>
+      <div class="form-cell">
+        <span class="form-label">时段</span>
+        <span class="pick placeholder" id="slotPick" onclick="openSheet()">请选择到场时段</span>
+        <span class="arrow"></span>
+      </div>
+    </div>
+
+    <div class="group-title">申请人信息</div>
+    <div class="group">
+      <div class="form-cell">
+        <span class="form-label">姓名</span>
+        <input class="form-input" type="text" placeholder="与身份证一致">
+      </div>
+      <div class="form-cell">
+        <span class="form-label">身份证号</span>
+        <input class="form-input" type="text" placeholder="18 位号码">
+      </div>
+      <div class="form-cell">
+        <span class="form-label">手机号</span>
+        <input class="form-input" type="tel" placeholder="用于接收取号短信">
+      </div>
+      <div class="form-cell">
+        <span class="form-label">短信提醒</span>
+        <span style="flex:1"></span>
+        <span class="switch on" onclick="this.classList.toggle('on')"></span>
+      </div>
+    </div>
+    <div class="group-foot">请提前 10 分钟到场，凭预约码在取号机扫码取号。</div>
+
+    <div class="group">
+      <div class="form-cell">
+        <span class="check" onclick="this.classList.toggle('on')"></span>
+        <span class="cell-bd" style="font-size:14px;color:rgba(0,0,0,.55)">我已阅读并同意 <a href="javascript:void(0)" onclick="toast('loading')">《预约服务协议》</a></span>
+      </div>
+    </div>
+
+    <div class="btn-area">
+      <button class="btn btn-primary" onclick="submitForm()">提交预约</button>
+    </div>
+    <div class="btn-area" style="margin-top:16px">
+      <button class="btn btn-default" onclick="go('home')">返回首页</button>
+    </div>
+    <div style="height:32px"></div>
+  </div>
+
+  <!-- ============ 办事进度 ============ -->
+  <div class="view" id="view-progress">
+    <div class="group-title first">进行中事项（3）</div>
+    <div class="group">
+      <div class="cell" onclick="go('detail')">
+        <span class="cell-bd">公积金提取申请<span class="sub">受理号 GT-20261102-0087 · 2026-11-02</span></span>
+        <span class="cell-ft"><span class="badge b-orange">审核中</span><span class="arrow"></span></span>
+      </div>
+      <div class="cell" onclick="go('detail')">
+        <span class="cell-bd">新生儿落户联办<span class="sub">受理号 HC-20261030-0212 · 2026-10-30</span></span>
+        <span class="cell-ft"><span class="badge b-orange">审核中</span><span class="arrow"></span></span>
+      </div>
+      <div class="cell" onclick="go('detail')">
+        <span class="cell-bd">老年优待证补办<span class="sub">受理号 YD-20261105-0133 · 2026-11-05</span></span>
+        <span class="cell-ft"><span class="badge b-blue">待取件</span><span class="arrow"></span></span>
+      </div>
+    </div>
+    <div class="group-title">已办结（2）</div>
+    <div class="group">
+      <div class="cell" onclick="go('result')">
+        <span class="cell-bd">不动产登记资料查询<span class="sub">2026-10-28 办结 · 结果已归档</span></span>
+        <span class="cell-ft"><span class="badge b-green">已办结</span><span class="arrow"></span></span>
+      </div>
+      <div class="cell" onclick="go('result')">
+        <span class="cell-bd">社保参保证明打印<span class="sub">2026-10-15 办结 · 已领取</span></span>
+        <span class="cell-ft"><span class="badge b-green">已办结</span><span class="arrow"></span></span>
+      </div>
+    </div>
+    <div class="group-foot">审核时限一般为 5 个工作日，办结后将短信通知。</div>
+  </div>
+
+  <!-- ============ 事项详情 ============ -->
+  <div class="view" id="view-detail">
+    <div class="group-title first">公积金提取申请</div>
+    <div class="group">
+      <div class="cell"><span class="cell-bd" style="color:rgba(0,0,0,.55)">受理号</span><span class="cell-ft"><span class="val">GT-20261102-0087</span></span></div>
+      <div class="cell"><span class="cell-bd" style="color:rgba(0,0,0,.55)">申请金额</span><span class="cell-ft"><span class="val">￥24,000.00</span></span></div>
+      <div class="cell"><span class="cell-bd" style="color:rgba(0,0,0,.55)">受理时间</span><span class="cell-ft"><span class="val">2026-11-02 10:26</span></span></div>
+      <div class="cell"><span class="cell-bd" style="color:rgba(0,0,0,.55)">办理大厅</span><span class="cell-ft"><span class="val">城东市民中心</span></span></div>
+    </div>
+    <div class="group-title">办理进度</div>
+    <div class="group">
+      <div class="cell"><span class="cell-bd">申请已提交<span class="sub">2026-11-02 10:26</span></span><span class="ic" style="margin-right:0"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#07C160" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></span></div>
+      <div class="cell"><span class="cell-bd">材料初审通过<span class="sub">2026-11-03 14:05</span></span><span class="ic" style="margin-right:0"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#07C160" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg></span></div>
+      <div class="cell"><span class="cell-bd" style="color:rgba(0,0,0,.3)">复核审批中<span class="sub">预计 2026-11-09 前完成</span></span></div>
+      <div class="cell"><span class="cell-bd" style="color:rgba(0,0,0,.3)">款项拨付</span></div>
+    </div>
+    <div class="btn-area">
+      <button class="btn btn-default" onclick="showDialog()">取消申请</button>
+      <button class="btn btn-primary" onclick="toast('loading')">拨打电话咨询</button>
+    </div>
+    <div style="height:32px"></div>
+  </div>
+
+  <!-- ============ 我的 ============ -->
+  <div class="view" id="view-me">
+    <div class="me-card" style="margin-top:16px">
+      <span class="avatar">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#576B95" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+      </span>
+      <span>
+        <div class="me-name">林晓岚</div>
+        <div class="me-sub">实名认证 · 普通用户</div>
+      </span>
+    </div>
+    <div class="group-title">我的证照</div>
+    <div class="group">
+      <div class="cell" onclick="toast('loading')"><span class="cell-bd">电子居民身份证</span><span class="cell-ft"><span class="badge b-blue">已领取</span><span class="arrow"></span></span></div>
+      <div class="cell" onclick="toast('loading')"><span class="cell-bd">电子社保卡</span><span class="cell-ft"><span class="badge b-blue">已领取</span><span class="arrow"></span></span></div>
+      <div class="cell" onclick="toast('loading')"><span class="cell-bd">电子行驶证</span><span class="cell-ft"><span class="badge b-green">去领取</span><span class="arrow"></span></span></div>
+    </div>
+    <div class="group-title">设置</div>
+    <div class="group">
+      <div class="cell"><span class="cell-bd">消息通知</span><span style="flex:1"></span><span class="switch on" onclick="this.classList.toggle('on')"></span></div>
+      <div class="cell" onclick="showDialog()"><span class="cell-bd">清除缓存</span><span class="cell-ft"><span class="val">12.6 MB</span><span class="arrow"></span></span></div>
+      <div class="cell" onclick="toast('loading')"><span class="cell-bd">关于城信服务</span><span class="cell-ft"><span class="val">v2.6.1</span><span class="arrow"></span></span></div>
+    </div>
+    <div class="group-foot">城信服务 · 数字政务便民平台（虚构演示数据）</div>
+  </div>
+
+  <!-- ============ 结果页 ============ -->
+  <div class="view" id="view-result">
+    <div class="result">
+      <div class="big"></div>
+      <h2>预约提交成功</h2>
+      <p>请于 2026-11-10 09:30 前到达城东市民中心 2 层 B 区取号</p>
+    </div>
+    <div class="group">
+      <div class="cell"><span class="cell-bd" style="color:rgba(0,0,0,.55)">预约号</span><span class="cell-ft"><span class="val">YY-20261107-5108</span></span></div>
+      <div class="cell"><span class="cell-bd" style="color:rgba(0,0,0,.55)">业务类型</span><span class="cell-ft"><span class="val">居住证办理</span></span></div>
+      <div class="cell"><span class="cell-bd" style="color:rgba(0,0,0,.55)">取号方式</span><span class="cell-ft"><span class="val">到场扫码取号</span></span></div>
+    </div>
+    <div class="btn-area">
+      <button class="btn btn-default" onclick="go('home')">返回首页</button>
+      <button class="btn btn-primary" onclick="toast('success')">添加日历提醒</button>
+    </div>
+    <div style="height:32px"></div>
+  </div>
+
+  <!-- TabBar -->
+  <div class="tabbar">
+    <button class="tab active" data-tab="home" onclick="go('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+      <span class="t">首页</span>
+    </button>
+    <button class="tab" data-tab="form" onclick="go('form')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+      <span class="t">预约</span>
+    </button>
+    <button class="tab" data-tab="progress" onclick="go('progress')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span class="t">进度</span>
+    </button>
+    <button class="tab" data-tab="me" onclick="go('me')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="9" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+      <span class="t">我的</span>
+    </button>
+  </div>
+
+  <!-- 半屏弹层：预约时段 -->
+  <div class="mask" id="mask" onclick="closeOverlays()"></div>
+  <div class="sheet" id="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-title">选择到场时段 · 2026-11-10（周二）</div>
+    <div class="sheet-body">
+      <div class="slot full"><span class="s1">09:30 – 10:30</span><span class="s2">约满</span></div>
+      <div class="slot" onclick="pickSlot(this)"><span class="s1">10:30 – 11:30</span><span class="s2">余 6</span></div>
+      <div class="slot" onclick="pickSlot(this)"><span class="s1">11:30 – 12:30</span><span class="s2">余 12</span></div>
+      <div class="slot" onclick="pickSlot(this)"><span class="s1">14:00 – 15:00</span><span class="s2">余 9</span></div>
+      <div class="slot" onclick="pickSlot(this)"><span class="s1">15:00 – 16:00</span><span class="s2">余 3</span></div>
+    </div>
+  </div>
+
+  <!-- 动作面板：业务类型 -->
+  <div class="actionsheet" id="actionSheet">
+    <button class="act">居住证办理</button>
+    <button class="act">社保业务</button>
+    <button class="act">公积金业务</button>
+    <button class="act danger" onclick="pickAction(this)">不动产登记</button>
+    <button class="act cancel" onclick="closeOverlays()">取消</button>
+  </div>
+
+  <!-- 对话框 -->
+  <div class="dialog-mask" id="dialog">
+    <div class="dialog">
+      <div class="dialog-bd">
+        <div class="dialog-title">取消申请</div>
+        <div class="dialog-text">取消后本受理号作废，已提交的材料将退回，确认取消吗？</div>
+      </div>
+      <div class="dialog-ft">
+        <button class="d-cancel" onclick="closeDialog()">取消</button>
+        <button class="d-ok" onclick="closeDialog();toast('success')">确认取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div class="toast" id="toast">
+    <span id="toastIcon"></span>
+    <span id="toastText">加载中</span>
+  </div>
+
+</div>
+
+<script>
+var current = 'home';
+function go(v) {
+  current = v;
+  document.querySelectorAll('.view').forEach(function(el){ el.classList.remove('active'); });
+  document.getElementById('view-' + v).classList.add('active');
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.classList.toggle('active', t.getAttribute('data-tab') === v);
+  });
+  var titleMap = { home:'城信服务', form:'预约取号', progress:'办事进度', detail:'事项详情', me:'我的', result:'预约结果' };
+  document.getElementById('navTitle').textContent = titleMap[v] || '城信服务';
+  var showBack = (v === 'detail' || v === 'result');
+  document.getElementById('navBack').style.visibility = showBack ? 'visible' : 'hidden';
+  document.getElementById('navTitle').classList.toggle('no-back', !showBack);
+  window.scrollTo(0,0);
+}
+document.getElementById('navBack').onclick = function(){ go(current === 'detail' ? 'progress' : 'form'); };
+
+function openSheet(){ document.getElementById('mask').classList.add('show'); document.getElementById('sheet').classList.add('show'); }
+function openAction(){ document.getElementById('mask').classList.add('show'); document.getElementById('actionSheet').classList.add('show'); }
+function closeOverlays(){
+  document.getElementById('mask').classList.remove('show');
+  document.getElementById('sheet').classList.remove('show');
+  document.getElementById('actionSheet').classList.remove('show');
+}
+function pickSlot(el){
+  var t = el.querySelector('.s1').textContent;
+  var p = document.getElementById('slotPick');
+  p.textContent = t; p.classList.remove('placeholder');
+  closeOverlays();
+}
+function pickAction(el){
+  var p = document.querySelector('#view-form .pick[onclick="openAction()"]');
+  if (p) p.textContent = el.textContent;
+  closeOverlays();
+}
+function showDialog(){ document.getElementById('dialog').classList.add('show'); }
+function closeDialog(){ document.getElementById('dialog').classList.remove('show'); }
+
+var toastTimer = null;
+function toast(type){
+  var box = document.getElementById('toast');
+  var icon = document.getElementById('toastIcon');
+  var text = document.getElementById('toastText');
+  clearTimeout(toastTimer);
+  if (type === 'success') {
+    icon.innerHTML = '<span class="tick"></span>';
+    text.textContent = '操作成功';
+    box.classList.add('show');
+    toastTimer = setTimeout(function(){ box.classList.remove('show'); }, 1500);
+  } else {
+    icon.innerHTML = '<span class="ring"></span>';
+    text.textContent = '加载中';
+    box.classList.add('show');
+    toastTimer = setTimeout(function(){ box.classList.remove('show'); }, 1500);
+  }
+}
+function submitForm(){
+  var p = document.getElementById('slotPick');
+  if (p.classList.contains('placeholder')) {
+    openSheet();
+    return;
+  }
+  toast('loading');
+  setTimeout(function(){ go('result'); }, 900);
+}
+</script>
+</body>
+</html>
