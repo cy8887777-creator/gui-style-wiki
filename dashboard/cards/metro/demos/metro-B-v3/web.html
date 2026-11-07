@@ -33,7 +33,9 @@
   .t2x1 { grid-column:span 2; }
   .tile { position:relative; color:#FFFFFF; padding:14px 16px; overflow:hidden;
           display:flex; flex-direction:column; cursor:pointer;
-          transition:transform 0.3s cubic-bezier(0.1,0.9,0.2,1); }
+          transition:transform 0.15s cubic-bezier(.4,0,.2,1),opacity 0.3s cubic-bezier(.4,0,.2,1);
+          opacity:0; }
+  body.loaded .tile { opacity:1; }
   .tile:hover { outline:4px solid rgba(51,51,51,0.25); outline-offset:-4px; }
   .tile:active { transform:scale(0.97); }
   .tile .t-label { font-size:13px; opacity:0.9; }
@@ -60,7 +62,7 @@
   .list-group .rows { width:600px; }
   .lrow { display:grid; grid-template-columns:120px 1fr 110px 110px; column-gap:40px;
           align-items:center; padding:14px 0; border-bottom:1px solid #DDDDDD; cursor:pointer;
-          transition:color 0.3s; }
+          transition:color 0.08s cubic-bezier(.4,0,.2,1); }
   .lrow:hover .ln { color:#0063B1; }
   .lrow .ln { font-size:20px; font-weight:300; color:#0063B1; }
   .lrow .ld { font-size:11px; color:#333333; }
@@ -76,7 +78,7 @@
   .appbar { position:fixed; right:0; top:0; bottom:0; width:72px; background:#1D1D1D; color:#FFFFFF;
             display:flex; flex-direction:column; align-items:center; padding-top:100px; gap:28px; }
   .appbar .cmd { display:flex; flex-direction:column; align-items:center; gap:4px; color:#FFFFFF;
-                 font-size:9px; opacity:0.9; transition:opacity 0.3s; }
+                 font-size:9px; opacity:0.9; transition:opacity 0.08s cubic-bezier(.4,0,.2,1); }
   .appbar .cmd:hover { opacity:1; }
   .appbar .cmd svg { width:24px; height:24px; stroke:#FFFFFF; }
   .appbar .hint { writing-mode:vertical-rl; font-size:9px; color:#8A8A8A; margin-top:auto; margin-bottom:16px; }
@@ -88,6 +90,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .tile, .flip-inner, .lrow, .appbar .cmd { transition:none !important; }
+    .tile { opacity:1 !important; }
   }
 </style>
 </head>
@@ -218,7 +221,17 @@
 <script>
   // 瓦片翻转 peek：松手即停，无回弹；尊重系统减动效
   var flip = document.getElementById('flipTile');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 首屏进场：瓦片一次淡入，总 stagger <400ms
+  var tiles = document.querySelectorAll('.tile');
+  if (!reduceMotion) {
+    tiles.forEach(function(t,i){ t.style.transitionDelay = Math.min(i*40,360)+'ms'; });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('loaded'); }); });
+    setTimeout(function(){ tiles.forEach(function(t){ t.style.transitionDelay=''; }); }, 900);
+  } else {
+    document.body.classList.add('loaded');
+  }
+  if (!reduceMotion) {
     setInterval(function(){ flip.classList.toggle('show-back'); }, 5000);
   }
   // 视差横滑：内容区随滚轮横向延伸

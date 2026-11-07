@@ -28,7 +28,9 @@
   .t-wide { grid-column:span 2; }
   .tile { position:relative; color:#FFFFFF; padding:14px 16px; overflow:hidden;
           display:flex; flex-direction:column; min-height:150px; cursor:pointer;
-          transition:transform 0.3s cubic-bezier(0.1,0.9,0.2,1); }
+          transition:transform 0.15s cubic-bezier(.4,0,.2,1),opacity 0.3s cubic-bezier(.4,0,.2,1);
+          opacity:0; }
+  body.loaded .tile { opacity:1; }
   .tile:active { transform:scale(0.97); }
   .tile .t-label { font-size:12px; opacity:0.9; }
   .tile .t-big { font-size:40px; font-weight:300; line-height:1.05; margin-top:auto; }
@@ -74,6 +76,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .tile, .flip-inner { transition:none !important; }
+    .tile { opacity:1 !important; }
   }
 </style>
 </head>
@@ -178,6 +181,15 @@
   // 瓦片翻转 peek：松手即停，无回弹；尊重系统减动效
   var flip = document.getElementById('flipTile');
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 首屏进场：瓦片一次淡入，总 stagger <400ms
+  var tiles = document.querySelectorAll('.tile');
+  if (!rm) {
+    tiles.forEach(function(t,i){ t.style.transitionDelay = Math.min(i*40,360)+'ms'; });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('loaded'); }); });
+    setTimeout(function(){ tiles.forEach(function(t){ t.style.transitionDelay=''; }); }, 900);
+  } else {
+    document.body.classList.add('loaded');
+  }
   if (!rm) {
     setInterval(function(){ flip.classList.toggle('show-back'); }, 5000);
   }
