@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>潮城出行 · 运行总控</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; border-radius:0 !important; }
+  html,body { background:#FFFFFF; color:#333333; font-family:"Segoe UI","Microsoft YaHei","微软雅黑",sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  button { font-family:inherit; border:0; background:none; cursor:pointer; }
+
+  /* ---------- 页头：基线距顶 100px，左边距 120px ---------- */
+  .page-head { padding:100px 0 0 120px; }
+  .page-head .kicker { font-size:15px; color:#0063B1; letter-spacing:2px; font-weight:600; }
+  .page-head h1 { font-size:56px; font-weight:300; line-height:1.1; margin-top:8px; }
+  .page-head h1 .lite { color:#333333; }
+  .page-head .sub { font-size:13px; color:#767676; margin-top:6px; }
+
+  /* ---------- 内容区：顶距 140px（含页头），横向延伸 ---------- */
+  .canvas { position:relative; padding:36px 0 120px 120px; overflow:hidden; }
+  .hflow { display:flex; gap:80px; overflow-x:auto; overflow-y:hidden; padding-bottom:24px;
+           scrollbar-width:none; }
+  .hflow::-webkit-scrollbar { display:none; }
+  .group { flex:0 0 auto; }
+  .group-title { font-size:22px; font-weight:300; margin-bottom:18px; }
+  .group-title a.more { font-size:11px; color:#0063B1; margin-left:16px; }
+  .group-title a.more:hover { color:#E81123; }
+
+  /* ---------- 瓦片网格：缝宽统一 10px ---------- */
+  .mosaic { display:grid; grid-template-columns:repeat(4,170px); grid-auto-rows:170px; gap:10px; }
+  .t2x2 { grid-column:span 2; grid-row:span 2; }
+  .t2x1 { grid-column:span 2; }
+  .tile { position:relative; color:#FFFFFF; padding:14px 16px; overflow:hidden;
+          display:flex; flex-direction:column; cursor:pointer;
+          transition:transform 0.3s cubic-bezier(0.1,0.9,0.2,1); }
+  .tile:hover { outline:4px solid rgba(51,51,51,0.25); outline-offset:-4px; }
+  .tile:active { transform:scale(0.97); }
+  .tile .t-label { font-size:13px; opacity:0.9; }
+  .tile .t-big { font-size:48px; font-weight:300; line-height:1.05; margin-top:auto; }
+  .tile .t-unit { font-size:11px; opacity:0.85; margin-top:2px; }
+  .tile .t-glyph { position:absolute; right:14px; top:14px; opacity:0.95; }
+  .tile.photo { padding:0; }
+  .tile.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+  .tile.photo .t-cap { position:absolute; left:0; bottom:0; right:0; padding:8px 14px;
+                       background:#0063B1; color:#FFFFFF; font-size:11px; }
+
+  /* 瓦片翻转（签名动效：peek） */
+  .flip { perspective:1200px; }
+  .flip-inner { position:relative; width:100%; height:100%; transition:transform 0.6s cubic-bezier(0.1,0.9,0.2,1);
+                transform-style:preserve-3d; }
+  .flip.show-back .flip-inner { transform:rotateY(180deg); }
+  .flip-face { position:absolute; inset:0; backface-visibility:hidden; padding:14px 16px;
+               display:flex; flex-direction:column; }
+  .flip-face.back { transform:rotateY(180deg); }
+  .back .b-row { display:flex; justify-content:space-between; font-size:12px; padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.25); }
+  .back .b-row:first-child { margin-top:6px; }
+
+  /* ---------- 列表组：列距 40px ---------- */
+  .list-group .rows { width:600px; }
+  .lrow { display:grid; grid-template-columns:120px 1fr 110px 110px; column-gap:40px;
+          align-items:center; padding:14px 0; border-bottom:1px solid #DDDDDD; cursor:pointer;
+          transition:color 0.3s; }
+  .lrow:hover .ln { color:#0063B1; }
+  .lrow .ln { font-size:20px; font-weight:300; color:#0063B1; }
+  .lrow .ld { font-size:11px; color:#333333; }
+  .lrow .ls { font-size:11px; padding:3px 8px; justify-self:start; color:#FFFFFF; }
+  .lrow .lt { font-size:11px; color:#767676; justify-self:end; }
+
+  /* ---------- 文本链按钮 ---------- */
+  .textlinks { margin-top:16px; }
+  .textlinks a { font-size:13px; color:#0063B1; margin-right:32px; }
+  .textlinks a:hover { color:#E81123; }
+
+  /* ---------- 边缘应用栏：命令按需出现 ---------- */
+  .appbar { position:fixed; right:0; top:0; bottom:0; width:72px; background:#1D1D1D; color:#FFFFFF;
+            display:flex; flex-direction:column; align-items:center; padding-top:100px; gap:28px; }
+  .appbar .cmd { display:flex; flex-direction:column; align-items:center; gap:4px; color:#FFFFFF;
+                 font-size:9px; opacity:0.9; transition:opacity 0.3s; }
+  .appbar .cmd:hover { opacity:1; }
+  .appbar .cmd svg { width:24px; height:24px; stroke:#FFFFFF; }
+  .appbar .hint { writing-mode:vertical-rl; font-size:9px; color:#8A8A8A; margin-top:auto; margin-bottom:16px; }
+
+  /* 横滑提示 */
+  .slide-hint { position:absolute; right:96px; top:50%; transform:translateY(-50%);
+                display:flex; align-items:center; gap:6px; color:#B0B0B0; font-size:9px; }
+  .slide-hint svg { width:20px; height:20px; stroke:#B0B0B0; }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="kicker">潮城出行 · 快速轨道运营中心</div>
+  <h1><span class="lite">运行总控</span></h1>
+  <div class="sub">2026年11月7日 星期六 · 调度班次 D-114 · 数据更新于 09:45</div>
+</header>
+
+<main class="canvas">
+  <div class="hflow" id="hflow">
+
+    <!-- 组一：实时概览 -->
+    <section class="group">
+      <h2 class="group-title">实时概览<a class="more" href="#">全部指标</a></h2>
+      <div class="mosaic">
+        <div class="tile t2x2 flip" id="flipTile" style="background:#0063B1;">
+          <div class="flip-inner">
+            <div class="flip-face front">
+              <span class="t-label">在运列车</span>
+              <span class="t-glyph"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#FFFFFF" stroke-width="1.5"><rect x="5" y="3" width="14" height="14"/><path d="M5 11h14M8 3v8M16 3v8"/><circle cx="8.5" cy="14" r="1" fill="#FFFFFF"/><circle cx="15.5" cy="14" r="1" fill="#FFFFFF"/><path d="M8 20l2-3M16 20l-2-3"/></svg></span>
+              <span class="t-big">128</span>
+              <span class="t-unit">列 · 线网合计</span>
+            </div>
+            <div class="flip-face back" style="background:#0063B1;">
+              <span class="t-label">分线在运</span>
+              <div class="b-row"><span>1 号线</span><span>32 列</span></div>
+              <div class="b-row"><span>2 号线</span><span>28 列</span></div>
+              <div class="b-row"><span>4 号线</span><span>26 列</span></div>
+              <div class="b-row"><span>7 号线</span><span>24 列</span></div>
+              <div class="b-row"><span>机场线</span><span>18 列</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tile" style="background:#E81123;">
+          <span class="t-label">当前延误</span>
+          <span class="t-big">3</span>
+          <span class="t-unit">起 · 最长 6 分钟</span>
+        </div>
+        <div class="tile" style="background:#10893E;">
+          <span class="t-label">准点率</span>
+          <span class="t-big">96.4%</span>
+          <span class="t-unit">较昨日 +0.7</span>
+        </div>
+        <div class="tile" style="background:#FA6800;">
+          <span class="t-label">实时客流</span>
+          <span class="t-big">4.2万</span>
+          <span class="t-unit">人次 / 小时</span>
+        </div>
+        <div class="tile" style="background:#5C2D91;">
+          <span class="t-label">检修库内</span>
+          <span class="t-big">9</span>
+          <span class="t-unit">列 · 2 项计划中</span>
+        </div>
+        <div class="tile photo">
+          <img src="https://picsum.photos/seed/chaicheng-station/350/350" alt="站台实景">
+          <span class="t-cap">枢纽站 · 站台监控 · 12 处在线</span>
+        </div>
+        <div class="tile" style="background:#333333;">
+          <span class="t-label">今日开行</span>
+          <span class="t-big">1,842</span>
+          <span class="t-unit">列次 · 完成 61%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 组二：线路状态列表 -->
+    <section class="group list-group">
+      <h2 class="group-title">线路状态<a class="more" href="#">全部 9 条</a></h2>
+      <div class="rows">
+        <div class="lrow"><span class="ln">1 号线</span><span class="ld">机场东 — 柳湾 · 全长 32.6 公里 · 24 站</span><span class="ls" style="background:#10893E;">正常运行</span><span class="lt">间隔 4′30″</span></div>
+        <div class="lrow"><span class="ln">2 号线</span><span class="ld">潮心 — 港北 · 全长 28.1 公里 · 21 站</span><span class="ls" style="background:#E81123;">延误 6 分钟</span><span class="lt">间隔 6′00″</span></div>
+        <div class="lrow"><span class="ln">4 号线</span><span class="ld">科创园 — 老城 · 全长 19.4 公里 · 15 站</span><span class="ls" style="background:#10893E;">正常运行</span><span class="lt">间隔 5′00″</span></div>
+        <div class="lrow"><span class="ln">7 号线</span><span class="ld">湖畔 — 会展中心 · 全长 24.8 公里 · 18 站</span><span class="ls" style="background:#FA6800;">限速运行</span><span class="lt">间隔 7′30″</span></div>
+        <div class="lrow"><span class="ln">机场线</span><span class="ld">主枢纽 — T2 航站楼 · 全长 41.2 公里 · 8 站</span><span class="ls" style="background:#10893E;">正常运行</span><span class="lt">间隔 8′00″</span></div>
+      </div>
+      <div class="textlinks">
+        <a href="#">调整运行图</a><a href="#">发布乘客公告</a><a href="#">导出班次报表</a>
+      </div>
+    </section>
+
+    <!-- 组三：调度事项 -->
+    <section class="group">
+      <h2 class="group-title">调度事项<a class="more" href="#">事项池</a></h2>
+      <div class="mosaic" style="grid-template-columns:repeat(2,170px);">
+        <div class="tile t2x1" style="background:#008272;">
+          <span class="t-label">待处置 · 大客流预警</span>
+          <span class="t-big" style="font-size:30px;">体育中心站</span>
+          <span class="t-unit">14:00 演唱会散场 · 建议 +2 备车</span>
+        </div>
+        <div class="tile" style="background:#333333;">
+          <span class="t-label">施工窗口</span>
+          <span class="t-big">02:00</span>
+          <span class="t-unit">4 号线接触网检修</span>
+        </div>
+        <div class="tile" style="background:#5C2D91;">
+          <span class="t-label">司机待班</span>
+          <span class="t-big">46</span>
+          <span class="t-unit">人 · 覆盖 6 个折返点</span>
+        </div>
+        <div class="tile" style="background:#10893E;">
+          <span class="t-label">公告审核</span>
+          <span class="t-big">2</span>
+          <span class="t-unit">条待发 · 全渠道</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="slide-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 4l8 8-8 8M14 4l8 8-8 8" stroke="#B0B0B0"/></svg>
+    向右滑动查看更多
+  </div>
+</main>
+
+<!-- 边缘应用栏 -->
+<nav class="appbar">
+  <a class="cmd" href="#"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10"/></svg>命令</a>
+  <a class="cmd" href="#"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16"/></svg>新建</a>
+  <a class="cmd" href="#"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>检索</a>
+  <a class="cmd" href="#"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5l3 3"/><circle cx="12" cy="12" r="8"/></svg>历史</a>
+  <span class="hint">按需出现 · 用完即隐</span>
+</nav>
+
+<script>
+  // 瓦片翻转 peek：松手即停，无回弹
+  var flip = document.getElementById('flipTile');
+  setInterval(function(){ flip.classList.toggle('show-back'); }, 5000);
+  // 视差横滑：内容区随滚轮横向延伸
+  var flow = document.getElementById('hflow');
+  document.querySelector('.canvas').addEventListener('wheel', function(e){
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { flow.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, { passive:false });
+</script>
+</body>
+</html>

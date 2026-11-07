@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凌霄航天 · 移动巡检 LX-07 烛龙</title>
+<style>
+  :root{
+    --body:#F4F4F0;
+    --ink:#141414;
+    --red:#DA291C;
+    --blue:#2B5F9E;
+    --grid:#3A3A3A;
+    --phos:#EDEDE6;
+    --mono:"Consolas","Courier New","Courier",monospace;
+    --sans:"Helvetica Neue",Helvetica,Arial,"SimHei","Microsoft YaHei",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:16px;}
+  body{background:#D8D8D2;font-family:var(--sans);color:var(--ink);}
+  .app{max-width:480px;margin:0 auto;background:var(--body);min-height:100vh;
+    border-left:1px solid #B9B9B2;border-right:1px solid #B9B9B2;
+    padding-bottom:64px;}
+  /* 顶部涂装 */
+  .mast{position:relative;overflow:hidden;border-bottom:3px solid var(--ink);}
+  .mast .worm{position:absolute;top:0;right:0;width:120px;height:100%;
+    background:var(--red);transform:skewX(-18deg);transform-origin:top right;}
+  .mast .worm2{position:absolute;top:0;right:74px;width:18px;height:100%;
+    background:var(--blue);transform:skewX(-18deg);transform-origin:top right;}
+  .mast .in{position:relative;padding:14px 16px 12px;}
+  .idtag{display:inline-block;background:var(--ink);color:var(--body);
+    font-size:13px;letter-spacing:.14em;padding:5px 10px;font-weight:700;}
+  .mission{margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;}
+  .met{margin-top:6px;font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:.04em;}
+  .met .lab{display:block;font-size:9px;letter-spacing:.2em;font-weight:400;color:#555;}
+  .lamp-strip{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;}
+  .lamp{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;}
+  .lamp i{width:10px;height:10px;border-radius:2px;border:1px solid var(--ink);}
+  .lamp.ok i{background:#2E8B2E;animation:blink 2.6s steps(1) infinite;}
+  .lamp.warn i{background:var(--red);animation:blink 3.4s steps(1) infinite;}
+  .lamp.idle i{background:#B9B9B2;}
+  @keyframes blink{0%,86%{opacity:1}87%,100%{opacity:.25}}
+  .stripe{height:9px;display:flex;}
+  .stripe .b{flex:1;background:var(--blue);}
+  .stripe .r{width:64px;background:var(--red);}
+  .stripe .k{width:28px;background:var(--ink);}
+  /* 警报 */
+  .alert{background:var(--red);color:#fff;font-family:var(--mono);font-size:11px;
+    letter-spacing:.1em;padding:8px 14px;border-bottom:3px solid var(--ink);line-height:1.6;}
+  /* 模块 */
+  .module{padding:14px 16px;border-bottom:3px solid var(--ink);}
+  .mtag{display:inline-block;background:var(--ink);color:var(--body);
+    font-size:10px;letter-spacing:.16em;padding:4px 9px;margin-bottom:10px;}
+  .mtag b{color:#FFD9D4;margin-right:6px;}
+  .rivets{display:flex;justify-content:space-between;margin-bottom:6px;}
+  .rivets i{width:6px;height:6px;border-radius:50%;background:#C9C9C0;border:1px solid #8F8F87;}
+  /* 关键读数块 */
+  .vitals{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .vital{border:2px solid var(--ink);border-radius:2px;padding:8px 10px;background:var(--body);}
+  .vital .vk{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#555;}
+  .vital .vv{font-family:var(--mono);font-size:19px;font-weight:700;margin-top:2px;}
+  .vital .vs{display:inline-block;width:8px;height:8px;background:#2E8B2E;border:1px solid var(--ink);margin-right:5px;}
+  .vital .vs.w{background:var(--red);}
+  .vital .vst{font-family:var(--mono);font-size:9px;letter-spacing:.1em;margin-top:4px;}
+  /* 条形读数 */
+  .bar-row{display:grid;grid-template-columns:86px 1fr 58px;align-items:center;gap:8px;margin-bottom:9px;}
+  .bar-row .bl{font-family:var(--mono);font-size:10px;letter-spacing:.04em;}
+  .bar-row .bv{font-family:var(--mono);font-size:10px;text-align:right;font-weight:700;}
+  .bar{height:13px;border:2px solid var(--ink);position:relative;background:repeating-linear-gradient(90deg,var(--body) 0 16px,#DDD9CF 16px 18px);}
+  .bar i{position:absolute;top:0;bottom:0;background:var(--ink);}
+  .bar i.hot{background:var(--red);}
+  /* 迷你姿态表盘 */
+  .att{display:flex;align-items:center;gap:14px;}
+  .att svg{flex:none;}
+  .att .attv{font-family:var(--mono);font-size:13px;line-height:1.9;}
+  .att .attv em{font-style:normal;color:#777772;font-size:10px;display:block;letter-spacing:.12em;}
+  /* CRT 简报 */
+  .crt{background:#101210;border:3px solid var(--ink);position:relative;
+    box-shadow:inset 0 0 18px rgba(210,225,210,.10);}
+  .crt::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);}
+  .crt .chead{padding:6px 10px;border-bottom:1px solid var(--grid);
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#9FA89F;}
+  .crt .trows{font-family:var(--mono);font-size:10px;color:var(--phos);
+    padding:8px 10px 10px;line-height:1.9;letter-spacing:.02em;}
+  .crt .trows em{font-style:normal;color:#8FB08F;}
+  /* 遥测表 */
+  .tele{width:100%;border-collapse:collapse;font-family:var(--mono);}
+  .tele th{font-size:9px;letter-spacing:.1em;text-align:left;color:#555;
+    border-bottom:2px solid var(--ink);padding:3px 4px;font-weight:700;}
+  .tele td{font-size:11px;padding:5px 4px;border-bottom:1px solid #C9C9C0;}
+  .tele td.n{text-align:right;font-weight:700;}
+  .tele td .st{display:inline-block;width:7px;height:7px;margin-right:4px;background:#2E8B2E;border:1px solid var(--ink);}
+  .tele td .st.w{background:var(--red);}
+  /* 事件日志 */
+  .log{font-family:var(--mono);font-size:10px;line-height:2.0;}
+  .log .t{color:#777772;margin-right:6px;}
+  .log .lv{display:inline-block;width:30px;margin-right:4px;font-weight:700;}
+  .log .lv.i{color:var(--blue);} .log .lv.w{color:var(--red);} .log .lv.n{color:#2E6B2E;}
+  /* 开关 */
+  .sw{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);
+    border-radius:2px;padding:8px 10px;background:var(--body);margin-bottom:8px;cursor:pointer;}
+  .sw .slot{width:13px;height:30px;border:2px solid var(--ink);position:relative;background:#DDD9CF;flex:none;}
+  .sw .slot i{position:absolute;left:1px;right:1px;height:10px;background:var(--ink);}
+  .sw.off .slot i{top:1px;}
+  .sw.on .slot i{bottom:1px;background:var(--red);}
+  .sw .sl{font-family:var(--mono);font-size:9px;letter-spacing:.08em;line-height:1.5;}
+  .sw .sl b{display:block;font-size:10px;}
+  .hbtn{width:100%;border:2px solid var(--ink);border-radius:2px;background:var(--body);
+    box-shadow:inset 0 -4px 0 rgba(20,20,20,.14);font-family:var(--mono);font-size:12px;
+    letter-spacing:.16em;padding:12px;cursor:pointer;margin-top:6px;}
+  .hbtn:active{box-shadow:inset 0 2px 0 rgba(20,20,20,.2);}
+  .hbtn.red{background:var(--red);color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);}
+  /* 底部 Tab */
+  .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+    width:100%;max-width:480px;background:var(--ink);display:flex;z-index:5;
+    border-top:3px solid var(--ink);}
+  .tab{flex:1;text-align:center;padding:9px 0 8px;font-family:var(--mono);
+    font-size:9px;letter-spacing:.12em;color:#9A9A94;text-decoration:none;
+    border-right:1px solid #3A3A3A;cursor:pointer;}
+  .tab:last-child{border-right:none;}
+  .tab .dot{display:block;width:8px;height:8px;margin:0 auto 4px;border-radius:2px;
+    border:1px solid #9A9A94;background:transparent;}
+  .tab.act{color:var(--body);}
+  .tab.act .dot{background:var(--red);border-color:var(--body);}
+  /* 铭牌 */
+  .plate{padding:10px 16px 14px;font-family:var(--mono);font-size:9px;
+    letter-spacing:.14em;color:#555;line-height:1.9;display:flex;justify-content:space-between;align-items:center;}
+  .plate .wormtail{width:64px;height:7px;background:var(--red);transform:skewX(-30deg);flex:none;margin-left:10px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="mast">
+    <div class="worm"></div><div class="worm2"></div>
+    <div class="in">
+      <span class="idtag">凌霄航天 LINGXIAO · 巡检端</span>
+      <div class="mission">深空探测任务 LX-07「烛龙」ZHULONG<br>GROUND SEGMENT LC-04 · PASS-2417</div>
+      <div class="met"><span class="lab">MISSION ELAPSED TIME UTC</span><span id="met">T+ 214:07:52:31</span></div>
+      <div class="lamp-strip">
+        <span class="lamp ok"><i></i>SYS OK</span>
+        <span class="lamp ok"><i></i>DISH LOCK</span>
+        <span class="lamp warn"><i></i>CPA-3</span>
+        <span class="lamp idle"><i></i>STBY</span>
+      </div>
+    </div>
+  </div>
+  <div class="stripe"><div class="k"></div><div class="b"></div><div class="r"></div><div class="k"></div></div>
+  <div class="alert" id="alertBanner" style="display:none">[WRN] CPA-3 陀螺 B 路冗余降级 · 已切 A 路 · 待值班确认</div>
+
+  <!-- 巡检页 -->
+  <section id="view-main">
+    <div class="module">
+      <div class="rivets"><i></i><i></i><i></i><i></i></div>
+      <div class="mtag"><b>M-01</b>关键读数 VITALS</div>
+      <div class="vitals">
+        <div class="vital">
+          <div class="vk">母线电压 BUS</div>
+          <div class="vv" id="vBus">28.41 V</div>
+          <div class="vst"><span class="st"></span>NOM</div>
+        </div>
+        <div class="vital">
+          <div class="vk">接收电平 RX</div>
+          <div class="vv" id="vRx">−139.6 dBm</div>
+          <div class="vst"><span class="st"></span>NOM</div>
+        </div>
+        <div class="vital">
+          <div class="vk">陀螺漂移 GYRO-B</div>
+          <div class="vv">0.84 °/H</div>
+          <div class="vst"><span class="st w"></span>DEG</div>
+        </div>
+        <div class="vital">
+          <div class="vk">推进剂 PROP</div>
+          <div class="vv">57.0 %</div>
+          <div class="vst"><span class="st"></span>NOM</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="mtag"><b>M-02</b>姿态速览 ATTITUDE</div>
+      <div class="att">
+        <svg width="92" height="92" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" fill="#F4F4F0" stroke="#141414" stroke-width="3"/>
+          <g stroke="#141414" stroke-width="2">
+            <line x1="60" y1="8" x2="60" y2="18"/><line x1="60" y1="102" x2="60" y2="112"/>
+            <line x1="8" y1="60" x2="18" y2="60"/><line x1="102" y1="60" x2="112" y2="60"/>
+          </g>
+          <g stroke="#141414" stroke-width="1">
+            <line x1="35" y1="13" x2="37" y2="21"/><line x1="85" y1="13" x2="83" y2="21"/>
+            <line x1="35" y1="107" x2="37" y2="99"/><line x1="85" y1="107" x2="83" y2="99"/>
+          </g>
+          <line x1="60" y1="60" x2="88" y2="38" stroke="#DA291C" stroke-width="3"/>
+          <line x1="60" y1="60" x2="34" y2="42" stroke="#2B5F9E" stroke-width="3"/>
+          <circle cx="60" cy="60" r="5" fill="#141414"/>
+        </svg>
+        <div class="attv">
+          <em>PITCH 俯仰</em>+12.6°
+          <em>YAW 偏航</em>−41.2°
+          <em>推进剂 PROP</em>57 %
+        </div>
+      </div>
+      <div class="bar-row" style="margin-top:10px"><span class="bl">太阳翼 S/A</span><div class="bar"><i style="width:64%"></i></div><span class="bv">412 W</span></div>
+      <div class="bar-row"><span class="bl">链路余量</span><div class="bar"><i style="width:68%"></i></div><span class="bv">3.4 dB</span></div>
+    </div>
+
+    <div class="module">
+      <div class="mtag"><b>M-03</b>遥测简报 CRT-02</div>
+      <div class="crt">
+        <div class="chead">TELEMETRY BRIEF · XG-2 · 2.0 KBPS</div>
+        <div class="trows" id="teleStream">
+          <div><em>TC-0141</em> RNG 1.4231 AU · RTT 23:38 MIN</div>
+          <div><em>TC-0142</em> HGA 偏差 0.03 DEG · LOCK 保持</div>
+          <div><em>TC-0143</em> GYRO-B 降级 · A 路 NOMINAL</div>
+          <div><em>TC-0144</em> ETA 目标 T+412 D · V 17.86 KM/S</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="mtag"><b>M-04</b>事件日志 EVENT LOG</div>
+      <div class="log" id="eventLog">
+        <div><span class="t">07:55:47</span><span class="lv n">INF</span>轨道测定收敛 · 残差 0.6 MAS</div>
+        <div><span class="t">07:54:12</span><span class="lv i">OPS</span>姿态切换 GYRO-A 路</div>
+        <div><span class="t">07:54:10</span><span class="lv w">WRN</span>GYRO-B 漂移 0.84°/H</div>
+        <div><span class="t">07:52:31</span><span class="lv n">INF</span>遥测下行建立 · 2.0 KBPS</div>
+        <div><span class="t">07:52:04</span><span class="lv n">INF</span>XG-2 天线锁定 PASS-2417</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 遥测页 -->
+  <section id="view-tele" style="display:none">
+    <div class="module">
+      <div class="mtag"><b>M-05</b>分系统遥测 SUBSYSTEM</div>
+      <table class="tele">
+        <tr><th>通道 CH</th><th>分系统</th><th style="text-align:right">读数</th><th style="text-align:right">ST</th></tr>
+        <tr><td>TM-101</td><td>母线电压 BUS</td><td class="n">28.41 V</td><td class="n"><span class="st"></span></td></tr>
+        <tr><td>TM-102</td><td>接收电平 RX</td><td class="n">−139.6 dBm</td><td class="n"><span class="st"></span></td></tr>
+        <tr><td>TM-118</td><td>陀螺 B 路漂移</td><td class="n">0.84 °/H</td><td class="n"><span class="st w"></span></td></tr>
+        <tr><td>TM-127</td><td>电池 A 温度</td><td class="n">+14.2 °C</td><td class="n"><span class="st"></span></td></tr>
+        <tr><td>TM-133</td><td>太阳翼输出 S/A</td><td class="n">412 W</td><td class="n"><span class="st"></span></td></tr>
+        <tr><td>TM-140</td><td>推进剂余量 PROP</td><td class="n">57.0 %</td><td class="n"><span class="st"></span></td></tr>
+        <tr><td>TM-151</td><td>舱内温度 TEMP</td><td class="n">+21.3 °C</td><td class="n"><span class="st"></span></td></tr>
+        <tr><td>TM-160</td><td>散热器 RAD</td><td class="n">−58.0 °C</td><td class="n"><span class="st"></span></td></tr>
+      </table>
+    </div>
+    <div class="module">
+      <div class="mtag"><b>M-06</b>轨道参数 ORBITAL</div>
+      <table class="tele">
+        <tr><td>半长轴 SEMI-MAJOR</td><td class="n">1.4231 AU</td></tr>
+        <tr><td>偏心率 ECC</td><td class="n">0.2184</td></tr>
+        <tr><td>倾角 INCL</td><td class="n">2.31°</td></tr>
+        <tr><td>速度 VELOCITY</td><td class="n">17.86 KM/S</td></tr>
+        <tr><td>近日点 PERIHELION</td><td class="n">0.98 AU</td></tr>
+        <tr><td>抵达 ETA</td><td class="n">T+412 D</td></tr>
+      </table>
+      <div class="rivets" style="margin-top:10px"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 控制页 -->
+  <section id="view-ctl" style="display:none">
+    <div class="module">
+      <div class="mtag"><b>M-07</b>开关面板 SWITCH PANEL</div>
+      <div class="sw on" data-sw><span class="slot"><i></i></span><span class="sl"><b>遥测下行 TM DN</b>S-BAND · 2296.5 MHZ</span></div>
+      <div class="sw on" data-sw><span class="slot"><i></i></span><span class="sl"><b>信标 BEACON</b>X-BAND · 8.4 GHZ</span></div>
+      <div class="sw off" data-sw><span class="slot"><i></i></span><span class="sl"><b>科学载荷 SCI PKL</b>待机 STANDBY</span></div>
+      <div class="sw off" data-sw><span class="slot"><i></i></span><span class="sl"><b>轨道修正 TCM</b>禁用 ARMED-OFF</span></div>
+      <button class="hbtn" id="btnAck">确认 CPA-3 ACK</button>
+      <button class="hbtn red" id="btnHold">进入安全模式 SAFE</button>
+      <p style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#555;margin-top:8px;line-height:1.8">
+        注：移动巡检端仅开放低风险指令；SAFE 级指令需 FLIGHT+CAPCOM 双签后于 LC-04 主控台执行。MLX-07-OPS-2 §4.3
+      </p>
+    </div>
+  </section>
+
+  <div class="plate">
+    <span>凌霄航天 LINGXIAO AEROSPACE<br>移动巡检端 REV-D · GCS-1972-004</span>
+    <span class="wormtail"></span>
+  </div>
+
+  <div class="tabbar">
+    <span class="tab act" data-view="view-main"><span class="dot"></span>巡检</span>
+    <span class="tab" data-view="view-tele"><span class="dot"></span>遥测</span>
+    <span class="tab" data-view="view-ctl"><span class="dot"></span>控制</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var pad=function(n){return (n<10?'0':'')+n;};
+  /* MET 计时 */
+  var metEl=document.getElementById('met');
+  var base=214*86400+7*3600+52*60+31;
+  setInterval(function(){
+    base++;
+    var d=Math.floor(base/86400), h=Math.floor(base%86400/3600),
+        m=Math.floor(base%3600/60), s=base%60;
+    metEl.textContent='T+ '+d+':'+pad(h)+':'+pad(m)+':'+pad(s);
+  },1000);
+
+  /* 关键读数翻动 */
+  var bus=['28.41 V','28.38 V','28.43 V'], rx=['−139.6 dBm','−139.8 dBm','−139.5 dBm'];
+  var vi=0;
+  setInterval(function(){
+    vi=(vi+1)%3;
+    document.getElementById('vBus').textContent=bus[vi];
+    document.getElementById('vRx').textContent=rx[vi];
+  },4000);
+
+  /* Tab 切换 */
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('act');});
+      t.classList.add('act');
+      ['view-main','view-tele','view-ctl'].forEach(function(id){
+        document.getElementById(id).style.display=(id===t.getAttribute('data-view'))?'':'none';
+      });
+      window.scrollTo(0,0);
+    });
+  });
+
+  /* 拨杆 */
+  document.querySelectorAll('[data-sw]').forEach(function(sw){
+    sw.addEventListener('click',function(){
+      sw.classList.toggle('on');sw.classList.toggle('off');
+      var sl=sw.querySelector('.sl b'), on=sw.classList.contains('on');
+      if(sl.textContent.indexOf('科学载荷')===0){sl.textContent='科学载荷 SCI PKL · '+(on?'加电 POWERED':'待机 STANDBY');}
+      if(sl.textContent.indexOf('轨道修正')===0){sl.textContent='轨道修正 TCM · '+(on?'使能 ARMED':'禁用 ARMED-OFF');}
+    });
+  });
+
+  /* 日志与警报 */
+  var logEl=document.getElementById('eventLog');
+  function addLog(level,txt){
+    var d=new Date();
+    var t=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    var div=document.createElement('div');
+    div.innerHTML='<span class="t">'+t+'</span><span class="lv '+level+'">'+(level==='w'?'WRN':level==='i'?'OPS':'INF')+'</span>'+txt;
+    logEl.insertBefore(div,logEl.firstChild);
+  }
+  document.getElementById('btnAck').addEventListener('click',function(){
+    document.getElementById('alertBanner').style.display='';
+    addLog('i','CPA-3 已由移动端值班确认 · 单号 OPS-4417');
+  });
+  document.getElementById('btnHold').addEventListener('click',function(){
+    addLog('w','SAFE 指令被拒 · 需 FLIGHT+CAPCOM 双签');
+  });
+})();
+</script>
+</body>
+</html>

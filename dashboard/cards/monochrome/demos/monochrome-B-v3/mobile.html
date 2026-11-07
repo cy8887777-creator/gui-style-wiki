@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>显影 DEVELOP · 黑白摄影年刊（移动版）</title>
+<style>
+:root{
+  --ink:#141414;
+  --deep:#595957;
+  --mid:#9A9A9A;
+  --soft:#C9C9C5;
+  --paper:#F2F2F0;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;padding-bottom:64px;}
+img{display:block;width:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);}
+a{color:inherit;text-decoration:none;}
+button{font-family:var(--sans);}
+
+/* ---- 顶栏 + 抽屉 ---- */
+.top{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:1px solid var(--soft);}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-mark{width:22px;height:22px;background:var(--ink);position:relative;display:inline-block;}
+.brand-mark::after{content:"";position:absolute;inset:5px;background:var(--paper);border-radius:50%;}
+.brand-cn{font-size:17px;font-weight:700;letter-spacing:4px;}
+.menu-btn{width:44px;height:44px;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);}
+.drawer{position:fixed;inset:0;z-index:70;visibility:hidden;}
+.drawer.open{visibility:visible;}
+.mask{position:absolute;inset:0;background:rgba(20,20,20,.45);}
+.sheet{position:absolute;top:0;right:0;bottom:0;width:78%;max-width:320px;background:var(--paper);border-left:1px solid var(--ink);padding:24px 24px 32px;transform:translateX(100%);transition:transform .18s ease-out;}
+.drawer.open .sheet{transform:translateX(0);}
+.sheet-close{background:none;border:1px solid var(--ink);width:40px;height:40px;font-size:18px;cursor:pointer;color:var(--ink);}
+.sheet nav{margin-top:32px;display:flex;flex-direction:column;}
+.sheet nav a{padding:16px 4px;border-bottom:1px solid var(--soft);font-size:16px;letter-spacing:3px;display:flex;justify-content:space-between;align-items:center;}
+.sheet nav a:active{background:var(--ink);color:var(--paper);}
+.sheet .btn-solid{margin-top:32px;width:100%;padding:14px;font-size:15px;letter-spacing:4px;}
+.btn-solid{background:var(--ink);color:var(--paper);border:1px solid var(--ink);cursor:pointer;}
+.btn-solid:active{background:var(--paper);color:var(--ink);}
+
+/* ---- hero ---- */
+.hero{padding:40px 20px 0;}
+.hero-kicker{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:3px;color:var(--deep);margin-bottom:18px;}
+.hero-kicker::before{content:"";width:32px;height:1px;background:var(--ink);}
+.hero h1{font-family:var(--serif);font-size:52px;line-height:1.22;font-weight:700;letter-spacing:1px;}
+.hero-sub{margin-top:20px;font-size:14px;color:var(--deep);}
+.hero-issue{margin-top:16px;font-family:var(--serif);font-size:16px;letter-spacing:1px;}
+.hero-fig{margin:32px -20px 0;position:relative;background:var(--ink);}
+.hero-fig img{height:300px;}
+.hero-fig figcaption{position:absolute;left:16px;bottom:12px;color:var(--paper);font-size:11px;letter-spacing:2px;background:var(--ink);padding:4px 10px;}
+
+/* ---- section frame ---- */
+section{padding:64px 20px 0;}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:28px;}
+.sec-no{font-family:var(--serif);font-size:36px;font-weight:700;line-height:1;}
+.sec-title{font-size:16px;letter-spacing:4px;font-weight:700;}
+.sec-note{margin-left:auto;font-size:11px;color:var(--deep);letter-spacing:1px;}
+
+/* ---- 专题卡 ---- */
+.feat-card{border-top:1px solid var(--ink);padding-top:16px;margin-bottom:36px;display:flex;flex-direction:column;gap:12px;}
+.feat-fig{height:240px;background:var(--soft);overflow:hidden;}
+.feat-fig img{height:100%;}
+.feat-meta{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:2px;color:var(--deep);}
+.feat-meta .tag{border:1px solid var(--deep);padding:1px 8px;}
+.feat-card h3{font-family:var(--serif);font-size:21px;line-height:1.45;}
+.feat-card p{font-size:13px;color:var(--deep);}
+.feat-card .more{font-size:12px;letter-spacing:2px;display:inline-flex;align-items:center;gap:8px;padding:2px 0;}
+
+/* ---- 目录列表 ---- */
+.idx-row{display:grid;grid-template-columns:56px 1fr auto;grid-template-areas:"no t pg" "no a a";align-items:baseline;column-gap:14px;padding:16px 4px;border-bottom:1px solid var(--soft);}
+.idx-row .no{grid-area:no;font-family:var(--serif);font-size:16px;}
+.idx-row .t{grid-area:t;font-size:15px;font-weight:600;line-height:1.5;}
+.idx-row .a{grid-area:a;font-size:12px;color:var(--deep);letter-spacing:1px;}
+.idx-row .pg{grid-area:pg;font-family:var(--serif);font-size:14px;}
+.idx-row:active{background:var(--ink);color:var(--paper);}
+.idx-row:active .a{color:var(--soft);}
+
+/* ---- 1-bit 条带 ---- */
+.stripes{margin:56px -20px 0;height:48px;background:repeating-linear-gradient(135deg,var(--ink) 0,var(--ink) 10px,var(--paper) 10px,var(--paper) 20px);}
+
+/* ---- 摄影师 ---- */
+.portrait{height:380px;background:var(--soft);overflow:hidden;}
+.quote{margin-top:28px;font-family:var(--serif);font-size:24px;line-height:1.6;}
+.quote em{font-style:normal;border-bottom:3px solid var(--ink);}
+.q-by{margin-top:14px;font-size:12px;letter-spacing:2px;color:var(--deep);}
+.q-body{margin-top:18px;font-size:14px;color:var(--deep);}
+.q-stats{display:flex;gap:32px;margin-top:28px;border-top:1px solid var(--soft);padding-top:20px;}
+.q-stats .num{font-family:var(--serif);font-size:30px;line-height:1.3;}
+.q-stats .lab{font-size:11px;letter-spacing:2px;color:var(--deep);}
+
+/* ---- 订阅 ---- */
+.band{margin:64px -20px 0;background:var(--ink);color:var(--paper);padding:48px 20px;}
+.band h2{font-family:var(--serif);font-size:30px;line-height:1.4;}
+.band p{margin-top:14px;color:var(--soft);font-size:13px;}
+.sub-form{margin-top:28px;display:flex;flex-direction:column;gap:12px;}
+.sub-form input{background:var(--paper);border:none;padding:14px 16px;font-size:15px;color:var(--ink);font-family:var(--sans);outline:none;}
+.sub-form input:focus{outline:2px solid var(--paper);outline-offset:-4px;}
+.sub-form button{padding:14px;font-size:15px;letter-spacing:4px;background:var(--paper);color:var(--ink);border:none;cursor:pointer;}
+.sub-form button:active{background:var(--soft);}
+.band-note{margin-top:14px;font-size:11px;color:var(--mid);letter-spacing:1px;}
+
+/* ---- footer ---- */
+footer{padding:48px 20px 24px;font-size:13px;}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.foot-grid h4{font-size:11px;letter-spacing:3px;color:var(--deep);margin-bottom:10px;}
+.foot-grid a{display:block;padding:4px 0;}
+.foot-base{margin-top:32px;border-top:1px solid var(--soft);padding-top:16px;font-size:11px;color:var(--deep);letter-spacing:1px;}
+
+/* ---- 底部固定订购栏 ---- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--paper);border-top:1px solid var(--ink);padding:10px 20px;display:flex;align-items:center;gap:14px;}
+.dock .info{flex:1;min-width:0;}
+.dock .info b{display:block;font-size:13px;letter-spacing:1px;}
+.dock .info span{font-size:11px;color:var(--deep);}
+.dock .btn-solid{padding:10px 20px;font-size:13px;letter-spacing:2px;white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<!-- 顶栏 -->
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-cn">显影</span>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h18M2 11h18M2 17h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- 抽屉 -->
+<div class="drawer" id="drawer">
+  <div class="mask" id="mask"></div>
+  <div class="sheet">
+    <button class="sheet-close" id="closeBtn" aria-label="关闭菜单"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <nav>
+      <a href="#feature">本期专题 <span>01</span></a>
+      <a href="#index">年刊目录 <span>02</span></a>
+      <a href="#column">摄影师专栏 <span>03</span></a>
+      <a href="#subscribe">订阅 <span>04</span></a>
+    </nav>
+    <button class="btn-solid" onclick="location.href='#subscribe'">订购年刊</button>
+  </div>
+</div>
+
+<!-- 首屏 -->
+<div class="hero">
+  <div class="hero-kicker">第九卷 · 二〇二六年 · 仅限黑与白</div>
+  <h1>黑与白，<br>是唯一的论据。</h1>
+  <p class="hero-sub">《显影》是一本只收黑白摄影的年刊。没有色彩的年代索引，只有银盐颗粒、明度层级与未被裁掉的留白。</p>
+  <p class="hero-issue">Vol.09 / 264 页 / 布面精装</p>
+  <figure class="hero-fig">
+    <img src="https://picsum.photos/id/1040/900/560?grayscale" alt="封面作品：山上的方形建筑">
+    <figcaption>封面 · 《方塔，冬季》 · 林一白 摄</figcaption>
+  </figure>
+</div>
+
+<!-- 本期专题 -->
+<section id="feature">
+  <div class="sec-head">
+    <span class="sec-no">01</span>
+    <span class="sec-title">本期专题</span>
+    <span class="sec-note">全部银盐拍摄</span>
+  </div>
+  <article class="feat-card">
+    <div class="feat-fig"><img src="https://picsum.photos/id/1005/800/500?grayscale" alt="人像作品"></div>
+    <div class="feat-meta"><span class="tag">人像</span><span>P.014–031</span></div>
+    <h3>《无名者》系列 · 十二张面孔</h3>
+    <p>林一白连续七年在同一条街上拍摄陌生人，只允许自然光，只允许一个姿势。</p>
+    <a class="more" href="#feature">阅读专题
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+    </a>
+  </article>
+  <article class="feat-card">
+    <div class="feat-fig"><img src="https://picsum.photos/id/1011/800/500?grayscale" alt="风景作品"></div>
+    <div class="feat-meta"><span class="tag">风景</span><span>P.032–058</span></div>
+    <h3>《湖岸线》 · 长曝光手记</h3>
+    <p>陈叙用一台一九六二年的双反相机，在同一片湖岸拍了整整四年。</p>
+    <a class="more" href="#feature">阅读专题
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+    </a>
+  </article>
+  <article class="feat-card">
+    <div class="feat-fig"><img src="https://picsum.photos/id/1080/800/500?grayscale" alt="静物作品"></div>
+    <div class="feat-meta"><span class="tag">静物</span><span>P.059–076</span></div>
+    <h3>《桌面考》 · 关于物件的秩序</h3>
+    <p>把每天用旧的东西摆成一格一格：明度排好了，物就开始说话。</p>
+    <a class="more" href="#feature">阅读专题
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+    </a>
+  </article>
+</section>
+
+<!-- 年刊目录 -->
+<section id="index">
+  <div class="sec-head">
+    <span class="sec-no">02</span>
+    <span class="sec-title">年刊目录</span>
+    <span class="sec-note">摘录 6 条</span>
+  </div>
+  <div class="idx-row"><span class="no">01</span><span class="t">卷首 · 为什么仍然拍黑白</span><span class="a">编辑部 · 卷首语</span><span class="pg">007</span></div>
+  <div class="idx-row"><span class="no">02</span><span class="t">《无名者》系列 · 十二张面孔</span><span class="a">林一白 · 人像专题</span><span class="pg">014</span></div>
+  <div class="idx-row"><span class="no">03</span><span class="t">《湖岸线》 · 长曝光手记</span><span class="a">陈叙 · 风景专题</span><span class="pg">032</span></div>
+  <div class="idx-row"><span class="no">04</span><span class="t">《桌面考》 · 关于物件的秩序</span><span class="a">苏合 · 静物专题</span><span class="pg">059</span></div>
+  <div class="idx-row"><span class="no">05</span><span class="t">暗房专栏 · 放大机的十二种死法</span><span class="a">老周 · 技术</span><span class="pg">112</span></div>
+  <div class="idx-row"><span class="no">06</span><span class="t">投稿精选 · 读者底片袋</span><span class="a">公开征集 · 社区</span><span class="pg">201</span></div>
+  <div class="stripes" role="presentation"></div>
+</section>
+
+<!-- 摄影师专栏 -->
+<section id="column">
+  <div class="sec-head">
+    <span class="sec-no">03</span>
+    <span class="sec-title">摄影师专栏</span>
+    <span class="sec-note">本卷封面作者</span>
+  </div>
+  <figure class="portrait"><img src="https://picsum.photos/id/64/780/760?grayscale" alt="摄影师林一白黑白肖像"></figure>
+  <p class="quote">「彩色告诉你东西<em>是什么颜色</em>，黑白告诉你东西<em>有多重</em>。」</p>
+  <p class="q-by">林一白 · 《无名者》作者 · 卷九封面摄影师</p>
+  <p class="q-body">生于一九八九年，做过报社图片编辑，二〇一八年起只拍黑白。他的暗房在一间没有窗的地下室里，墙上只贴一张放大过的灰阶卡。本次专访谈街头、谈拒绝彩色，也谈他坚持手放的每一张十二寸照片。</p>
+  <div class="q-stats">
+    <div><div class="num">7年</div><div class="lab">同一拍摄地点</div></div>
+    <div><div class="num">1,204</div><div class="lab">累计底片编号</div></div>
+    <div><div class="num">48</div><div class="lab">本卷刊出作品</div></div>
+  </div>
+</section>
+
+<!-- 订阅 -->
+<section class="band" id="subscribe">
+  <h2>一年只出一次的书，<br>值得留一个邮箱的时间。</h2>
+  <p>留下邮箱，开印前你会收到样张 PDF 与定价通知。一年最多三封信。</p>
+  <form class="sub-form" onsubmit="return false;">
+    <input type="email" placeholder="you@example.com" aria-label="邮箱地址">
+    <button type="submit">订阅通知</button>
+  </form>
+  <p class="band-note">第九卷印量 1,500 册 · 预计二〇二六年三月开印</p>
+</section>
+
+<!-- 页脚 -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>出版物</h4>
+      <a href="#feature">第九卷 · 二〇二六</a>
+      <a href="#index">存档目录</a>
+    </div>
+    <div>
+      <h4>参与</h4>
+      <a href="#subscribe">投稿须知</a>
+      <a href="#subscribe">读者底片袋</a>
+    </div>
+    <div>
+      <h4>关于</h4>
+      <a href="#column">编辑部</a>
+      <a href="#feature">印刷与纸张</a>
+    </div>
+    <div>
+      <h4>联络</h4>
+      <a href="#subscribe">hello@xianying.example</a>
+      <a href="#subscribe">工作日 10:00–18:00</a>
+    </div>
+  </div>
+  <div class="foot-base">© 2026 显影年刊编辑部 · VOL.09 — MONOCHROME ONLY</div>
+</footer>
+
+<!-- 底部固定订购栏 -->
+<div class="dock">
+  <div class="info">
+    <b>第九卷 · 布面精装</b>
+    <span>印量 1,500 册 · 264 页</span>
+  </div>
+  <button class="btn-solid" onclick="location.href='#subscribe'">订购年刊</button>
+</div>
+
+<script>
+(function(){
+  var d=document.getElementById('drawer');
+  document.getElementById('menuBtn').addEventListener('click',function(){d.classList.add('open');});
+  document.getElementById('closeBtn').addEventListener('click',function(){d.classList.remove('open');});
+  document.getElementById('mask').addEventListener('click',function(){d.classList.remove('open');});
+  d.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){d.classList.remove('open');});});
+})();
+</script>
+</body>
+</html>

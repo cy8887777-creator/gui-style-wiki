@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>潮城出行 · 运行总控（移动端）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; border-radius:0 !important; }
+  html,body { background:#FFFFFF; color:#333333; font-family:"Segoe UI","Microsoft YaHei","微软雅黑",sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  button { font-family:inherit; border:0; background:none; cursor:pointer; }
+
+  body { max-width:520px; margin:0 auto; }
+  /* ---------- 页头（同网格单列重排：页头基线 60px、边距 20px 网格） ---------- */
+  .page-head { padding:60px 20px 0 20px; }
+  .page-head .kicker { font-size:12px; color:#0063B1; letter-spacing:1.5px; font-weight:600; }
+  .page-head h1 { font-size:42px; font-weight:300; line-height:1.1; margin-top:6px; }
+  .page-head .sub { font-size:11px; color:#767676; margin-top:6px; }
+
+  /* ---------- 内容区：顶距 140px 网格比例，单列流式 ---------- */
+  .canvas { padding:28px 20px 90px 20px; }
+  .group-title { font-size:20px; font-weight:300; margin:32px 0 14px 0; }
+  .group-title:first-child { margin-top:0; }
+  .group-title a.more { font-size:11px; color:#0063B1; margin-left:14px; }
+
+  /* 瓦片：缝宽 10px，小瓦 2 列，大瓦整行 */
+  .mosaic { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .t-wide { grid-column:span 2; }
+  .tile { position:relative; color:#FFFFFF; padding:14px 16px; overflow:hidden;
+          display:flex; flex-direction:column; min-height:150px; cursor:pointer;
+          transition:transform 0.3s cubic-bezier(0.1,0.9,0.2,1); }
+  .tile:active { transform:scale(0.97); }
+  .tile .t-label { font-size:12px; opacity:0.9; }
+  .tile .t-big { font-size:40px; font-weight:300; line-height:1.05; margin-top:auto; }
+  .tile .t-unit { font-size:10px; opacity:0.85; margin-top:2px; }
+  .tile .t-glyph { position:absolute; right:14px; top:14px; }
+  .tile.photo { padding:0; min-height:190px; }
+  .tile.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+  .tile.photo .t-cap { position:absolute; left:0; right:0; bottom:0; padding:8px 14px;
+                       background:#0063B1; color:#FFFFFF; font-size:10px; }
+
+  /* 翻转 peek 签名 */
+  .flip { perspective:1000px; }
+  .flip-inner { position:relative; width:100%; height:100%; min-height:150px;
+                transition:transform 0.6s cubic-bezier(0.1,0.9,0.2,1); transform-style:preserve-3d; }
+  .flip.show-back .flip-inner { transform:rotateY(180deg); }
+  .flip-face { position:absolute; inset:0; backface-visibility:hidden; padding:14px 16px;
+               display:flex; flex-direction:column; }
+  .flip-face.front > .t-big { margin-top:auto; }
+  .flip-face.back { transform:rotateY(180deg); }
+  .back .b-row { display:flex; justify-content:space-between; font-size:11px; padding:6px 0;
+                 border-bottom:1px solid rgba(255,255,255,0.25); }
+  .back .b-row:first-of-type { margin-top:6px; }
+
+  /* 列表（列距 40px 缩为适配，按 5px 子单位收紧为 12px） */
+  .lrow { display:flex; align-items:center; gap:12px; padding:14px 0;
+          border-bottom:1px solid #DDDDDD; cursor:pointer; }
+  .lrow .ln { font-size:20px; font-weight:300; color:#0063B1; flex:0 0 70px; }
+  .lrow .lmain { flex:1; min-width:0; }
+  .lrow .ld { font-size:11px; color:#333333; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lrow .lt { font-size:10px; color:#767676; margin-top:2px; }
+  .lrow .ls { font-size:10px; padding:3px 8px; color:#FFFFFF; flex:0 0 auto; }
+  .textlinks { margin-top:16px; }
+  .textlinks a { font-size:13px; color:#0063B1; display:inline-block; margin:0 28px 10px 0; }
+  .textlinks a:hover { color:#E81123; }
+
+  /* ---------- 底部导航栏（桌面边缘应用栏的移动形态） ---------- */
+  .navbar { position:fixed; left:0; right:0; bottom:0; background:#1D1D1D; color:#FFFFFF;
+            display:flex; justify-content:space-around; padding:10px 0 max(10px, env(safe-area-inset-bottom)); }
+  .navbar .cmd { display:flex; flex-direction:column; align-items:center; gap:3px;
+                 color:#FFFFFF; font-size:9px; opacity:0.9; }
+  .navbar .cmd.on { color:#FFFFFF; opacity:1; }
+  .navbar .cmd svg { width:24px; height:24px; stroke:#FFFFFF; }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="kicker">潮城出行 · 快速轨道运营中心</div>
+  <h1>运行总控</h1>
+  <div class="sub">2026年11月7日 星期六 · 班次 D-114 · 更新于 09:45</div>
+</header>
+
+<main class="canvas">
+
+  <h2 class="group-title">实时概览</h2>
+  <div class="mosaic">
+    <div class="tile t-wide flip" id="flipTile" style="background:#0063B1; min-height:190px;">
+      <div class="flip-inner">
+        <div class="flip-face front">
+          <span class="t-label">在运列车</span>
+          <span class="t-glyph"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#FFFFFF" stroke-width="1.5"><rect x="5" y="3" width="14" height="14"/><path d="M5 11h14M8 3v8M16 3v8"/><circle cx="8.5" cy="14" r="1" fill="#FFFFFF"/><circle cx="15.5" cy="14" r="1" fill="#FFFFFF"/><path d="M8 20l2-3M16 20l-2-3"/></svg></span>
+          <span class="t-big">128</span>
+          <span class="t-unit">列 · 线网合计</span>
+        </div>
+        <div class="flip-face back" style="background:#0063B1;">
+          <span class="t-label">分线在运</span>
+          <div class="b-row"><span>1 号线</span><span>32 列</span></div>
+          <div class="b-row"><span>2 号线</span><span>28 列</span></div>
+          <div class="b-row"><span>4 号线</span><span>26 列</span></div>
+          <div class="b-row"><span>机场线</span><span>18 列</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tile" style="background:#E81123;">
+      <span class="t-label">当前延误</span>
+      <span class="t-big">3</span>
+      <span class="t-unit">起 · 最长 6 分钟</span>
+    </div>
+    <div class="tile" style="background:#10893E;">
+      <span class="t-label">准点率</span>
+      <span class="t-big">96.4%</span>
+      <span class="t-unit">较昨日 +0.7</span>
+    </div>
+    <div class="tile" style="background:#FA6800;">
+      <span class="t-label">实时客流</span>
+      <span class="t-big">4.2万</span>
+      <span class="t-unit">人次 / 小时</span>
+    </div>
+    <div class="tile" style="background:#5C2D91;">
+      <span class="t-label">检修库内</span>
+      <span class="t-big">9</span>
+      <span class="t-unit">列 · 2 项计划中</span>
+    </div>
+    <div class="tile photo t-wide">
+      <img src="https://picsum.photos/seed/chaicheng-station/350/350" alt="站台实景">
+      <span class="t-cap">枢纽站 · 站台监控 · 12 处在线</span>
+    </div>
+    <div class="tile t-wide" style="background:#333333; min-height:110px;">
+      <span class="t-label">今日开行</span>
+      <span class="t-big">1,842</span>
+      <span class="t-unit">列次 · 完成 61%</span>
+    </div>
+  </div>
+
+  <h2 class="group-title">线路状态<a class="more" href="#">全部 9 条</a></h2>
+  <div class="lrow"><span class="ln">1 号线</span><span class="lmain"><span class="ld">机场东 — 柳湾 · 24 站</span><span class="lt">间隔 4′30″</span></span><span class="ls" style="background:#10893E;">正常</span></div>
+  <div class="lrow"><span class="ln">2 号线</span><span class="lmain"><span class="ld">潮心 — 港北 · 21 站</span><span class="lt">间隔 6′00″</span></span><span class="ls" style="background:#E81123;">延误 6 分</span></div>
+  <div class="lrow"><span class="ln">4 号线</span><span class="lmain"><span class="ld">科创园 — 老城 · 15 站</span><span class="lt">间隔 5′00″</span></span><span class="ls" style="background:#10893E;">正常</span></div>
+  <div class="lrow"><span class="ln">7 号线</span><span class="lmain"><span class="ld">湖畔 — 会展中心 · 18 站</span><span class="lt">间隔 7′30″</span></span><span class="ls" style="background:#FA6800;">限速</span></div>
+  <div class="textlinks">
+    <a href="#">调整运行图</a><a href="#">发布乘客公告</a><a href="#">导出报表</a>
+  </div>
+
+  <h2 class="group-title">调度事项<a class="more" href="#">事项池</a></h2>
+  <div class="mosaic">
+    <div class="tile t-wide" style="background:#008272; min-height:110px;">
+      <span class="t-label">待处置 · 大客流预警</span>
+      <span class="t-big" style="font-size:28px;">体育中心站</span>
+      <span class="t-unit">14:00 散场 · 建议 +2 备车</span>
+    </div>
+    <div class="tile" style="background:#333333;">
+      <span class="t-label">施工窗口</span>
+      <span class="t-big">02:00</span>
+      <span class="t-unit">4 号线检修</span>
+    </div>
+    <div class="tile" style="background:#5C2D91;">
+      <span class="t-label">司机待班</span>
+      <span class="t-big">46</span>
+      <span class="t-unit">人 · 6 折返点</span>
+    </div>
+  </div>
+
+</main>
+
+<nav class="navbar">
+  <a class="cmd on" href="#"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10"/></svg>总览</a>
+  <a class="cmd" href="#"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16"/></svg>新建</a>
+  <a class="cmd" href="#"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>检索</a>
+  <a class="cmd" href="#"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5l3 3"/><circle cx="12" cy="12" r="8"/></svg>历史</a>
+</nav>
+
+<script>
+  // 瓦片翻转 peek：松手即停，无回弹
+  var flip = document.getElementById('flipTile');
+  setInterval(function(){ flip.classList.toggle('show-back'); }, 5000);
+  // 点按翻转替代 hover（触屏反馈：按下即反馈、抬起才提交）
+  flip.addEventListener('click', function(){ flip.classList.toggle('show-back'); });
+</script>
+</body>
+</html>

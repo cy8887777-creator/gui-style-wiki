@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>棱途 RIDGEWALK · 长线徒步路线规划工作台</title>
+<style>
+:root{
+  --ice:#DDEBF5; --ice-2:#C9DFEF; --ice-3:#B4CFE3;
+  --mtn:#4A7BA6; --mtn-d:#3A6285; --mtn-l:#5D8FB8; --mtn-xl:#7AA6C8;
+  --sun:#E8734A; --sun-l:#F0926E; --sun-d:#C95D38;
+  --grd:#8FBC5A; --grd-d:#7AA84D; --grd-l:#A3CB71;
+  --ink:#22384C; --ink-2:#5B7288; --line:#D8E4EE; --card:#FFFFFF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--ice)}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Montserrat,sans-serif;color:var(--ink);font-size:14px;line-height:1.7}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+/* ---------- 侧栏 ---------- */
+.side{background:#22384C;color:#CFE0EE;padding:20px 0;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:10px;padding:0 20px 18px;border-bottom:1px solid #33485E}
+.logo svg{flex:none}
+.logo b{color:#fff;font-size:17px;letter-spacing:1px}
+.logo span{display:block;font-size:10px;color:#8AA6BF;letter-spacing:3px}
+.nav{padding:14px 10px;flex:1}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#B9CCDD;text-decoration:none;margin-bottom:2px;transition:background .3s,color .3s}
+.nav a svg{width:16px;height:16px;flex:none}
+.nav a:hover{background:#2E465E;color:#fff}
+.nav a.on{background:var(--mtn);color:#fff}
+.side-foot{padding:14px 20px;border-top:1px solid #33485E;font-size:12px;color:#8AA6BF}
+/* ---------- 主区 ---------- */
+.main{display:flex;flex-direction:column;min-width:0}
+.topbar{display:flex;align-items:center;gap:16px;background:var(--card);border-bottom:1px solid var(--line);padding:12px 28px}
+.topbar h1{font-size:16px;font-weight:600}
+.crumb{color:var(--ink-2);font-size:12px}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:#F1F6FA;border:1px solid var(--line);border-radius:8px;padding:7px 12px;width:280px;color:var(--ink-2);font-size:13px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--mtn);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.content{padding:24px 28px;flex:1}
+/* ---------- Hero 场景 ---------- */
+.hero{position:relative;border-radius:16px;overflow:hidden;background:var(--ice);margin-bottom:22px}
+.hero svg{display:block;width:100%;height:auto}
+.hero-cap{position:absolute;left:32px;top:34px;max-width:430px}
+.hero-cap .tag{display:inline-block;background:rgba(255,255,255,.85);color:var(--mtn-d);font-size:12px;letter-spacing:2px;padding:3px 12px;border-radius:999px;margin-bottom:14px}
+.hero-cap h2{font-size:36px;line-height:1.25;font-weight:700;color:var(--ink);letter-spacing:1px}
+.hero-cap p{margin-top:10px;color:var(--ink-2);font-size:14px}
+.hero-cap .btns{margin-top:20px;display:flex;gap:12px}
+.btn{border:none;border-radius:9px;padding:10px 22px;font-size:14px;cursor:pointer;transition:transform .3s,background .3s}
+.btn-pri{background:var(--sun);color:#fff}
+.btn-pri:hover{background:var(--sun-d)}
+.btn-gho{background:rgba(255,255,255,.85);color:var(--mtn-d)}
+.btn-gho:hover{background:#fff}
+/* 拼合入场 */
+.pt{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.loaded .pt{opacity:1;transform:none}
+/* 面差即影：光照切换（场景控制条） */
+.lightbar{position:absolute;right:24px;bottom:20px;display:flex;gap:6px;background:rgba(255,255,255,.85);border-radius:10px;padding:6px}
+.lightbar button{border:none;background:transparent;cursor:pointer;padding:5px 10px;border-radius:7px;font-size:12px;color:var(--ink-2);transition:background .3s,color .3s}
+.lightbar button.on{background:var(--mtn);color:#fff}
+.hero.facet-a .fa1{fill:var(--mtn-l)} .hero.facet-a .fd1{fill:var(--mtn)}
+.hero.facet-b .fa1{fill:var(--mtn)} .hero.facet-b .fd1{fill:var(--mtn-d)}
+.hero.facet-a .sa{fill:var(--sun-l)} .hero.facet-a .sb{fill:var(--sun)}
+.hero.facet-b .sa{fill:var(--sun)} .hero.facet-b .sb{fill:var(--sun-d)}
+.hero polygon{transition:fill .6s}
+/* ---------- 统计条 ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px}
+.stat .ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.stat b{font-size:22px;display:block;line-height:1.2}
+.stat span{font-size:12px;color:var(--ink-2)}
+/* ---------- 三栏工作区 ---------- */
+.board{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-width:0}
+.panel-h{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.panel-h b{font-size:14px}
+.panel-h .more{margin-left:auto;font-size:12px;color:var(--mtn);text-decoration:none}
+.panel-b{padding:10px 12px;flex:1}
+/* 路线行 */
+.route{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:9px;transition:background .3s}
+.route:hover{background:#F1F7FB}
+.route .tri{width:34px;height:30px;flex:none}
+.route .rinfo{min-width:0;flex:1}
+.route .rinfo b{font-size:14px;display:block}
+.route .rinfo span{font-size:12px;color:var(--ink-2)}
+.route .dist{text-align:right;flex:none}
+.route .dist b{font-size:14px}
+.route .dist span{display:block;font-size:11px;color:var(--ink-2)}
+.pill{font-size:11px;padding:2px 9px;border-radius:999px}
+.pill.go{background:#E7F2DF;color:#4E7A2C}
+.pill.plan{background:#EAF1F8;color:var(--mtn-d)}
+.pill.done{background:#FBEEE7;color:var(--sun-d)}
+/* 海拔阶梯（三角母题图表） */
+.elev{padding:16px 18px}
+.elev svg{display:block;width:100%;height:auto}
+.elev-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:8px}
+.elev-row b{color:var(--ink)}
+/* 装备清单 */
+.ck{display:flex;align-items:flex-start;gap:10px;padding:9px 8px;border-radius:8px}
+.ck input{margin-top:5px;accent-color:var(--mtn)}
+.ck label{font-size:13px}
+.ck small{display:block;color:var(--ink-2);font-size:11px}
+.ck.done label{color:var(--ink-2);text-decoration:line-through}
+.panel-f{padding:12px 18px;border-top:1px solid var(--line)}
+.progress{height:8px;border-radius:999px;background:#EDF3F8;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--grd);border-radius:999px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.pt{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo">
+      <svg width="34" height="30" viewBox="0 0 34 30"><polygon points="13,3 24,27 2,27" fill="#E8734A"/><polygon points="13,3 24,27 17,27" fill="#C95D38"/><polygon points="23,9 33,27 14,27" fill="#5D8FB8"/><polygon points="23,9 27,19 14,27" fill="#4A7BA6"/></svg>
+      <div><b>棱途</b><span>RIDGEWALK</span></div>
+    </div>
+    <nav class="nav">
+      <a class="on" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="8,2 15,13 1,13"/></svg>路线规划</a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M2 8h12M8 3v10"/></svg>地图底图</a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/><polygon points="8,2 11,5 5,5"/></svg>海拔剖面</a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="3.5"/><path d="M9 9l4.5 4.5"/></svg>队伍管理</a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="10" height="12" rx="1"/><path d="M6 5h4M6 8h4M6 11h2"/></svg>装备库</a>
+      <a href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="2,13 6,6 9,10 12,4 14,13"/></svg>足迹报告</a>
+    </nav>
+    <div class="side-foot">棱途 RIDGEWALK v3.2<br>低模引擎 · 离线可用</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <h1>路线规划</h1><span class="crumb">工作台 / 冬季批次</span>
+      <div class="search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4"/><path d="M10 10l4 4"/></svg>搜索路线、营地、队员…</div>
+      <div class="avatar">陈</div>
+    </div>
+
+    <div class="content" id="page">
+      <!-- 低模场景主视觉：三角棱面，面差即影 -->
+      <section class="hero facet-a" id="hero">
+        <svg viewBox="0 0 1152 340" role="img" aria-label="低多边形雪山环线场景">
+          <!-- 天空棱面（同底色分档） -->
+          <polygon class="pt" points="0,0 288,0 144,90" fill="#DDEBF5"/>
+          <polygon class="pt" points="288,0 576,0 432,80" fill="#D3E4F1"/>
+          <polygon class="pt" points="576,0 864,0 720,92" fill="#DDEBF5"/>
+          <polygon class="pt" points="864,0 1152,0 1008,84" fill="#C9DFEF"/>
+          <polygon class="pt" points="0,0 144,90 0,180" fill="#C9DFEF"/>
+          <polygon class="pt" points="1152,0 1008,84 1152,168" fill="#D3E4F1"/>
+          <!-- 主峰群 -->
+          <polygon class="pt fd1" points="330,52 520,250 140,250" fill="#4A7BA6"/>
+          <polygon class="pt fa1" points="330,52 520,250 330,250" fill="#5D8FB8"/>
+          <polygon class="pt" points="330,52 392,120 330,148" fill="#E8734A"/>
+          <polygon class="pt sb" points="300,80 330,52 330,148" fill="#E8734A"/>
+          <polygon class="pt" points="300,80 330,148 262,142" fill="#F0926E"/>
+          <polygon class="pt" points="540,110 700,250 380,250" fill="#3A6285"/>
+          <polygon class="pt" points="540,110 620,180 540,210" fill="#E8734A"/>
+          <polygon class="pt" points="540,110 700,250 620,180" fill="#5D8FB8"/>
+          <polygon class="pt" points="760,70 940,250 580,250" fill="#4A7BA6"/>
+          <polygon class="pt fa1" points="760,70 850,160 760,200" fill="#5D8FB8"/>
+          <polygon class="pt" points="760,70 940,250 850,160" fill="#3A6285"/>
+          <polygon class="pt" points="742,96 760,70 760,140" fill="#F0926E"/>
+          <polygon class="pt" points="880,130 1010,250 750,250" fill="#5D8FB8"/>
+          <polygon class="pt" points="880,130 950,190 880,220" fill="#E8734A"/>
+          <polygon class="pt" points="880,130 1010,250 950,190" fill="#7AA6C8"/>
+          <!-- 地面棱面 -->
+          <polygon class="pt" points="0,250 160,232 320,250" fill="#8FBC5A"/>
+          <polygon class="pt" points="160,232 320,250 240,268" fill="#A3CB71"/>
+          <polygon class="pt" points="320,250 480,238 640,250" fill="#7AA84D"/>
+          <polygon class="pt" points="480,238 640,250 560,266" fill="#8FBC5A"/>
+          <polygon class="pt" points="640,250 800,240 960,250" fill="#8FBC5A"/>
+          <polygon class="pt" points="800,240 960,250 880,264" fill="#A3CB71"/>
+          <polygon class="pt" points="960,250 1080,238 1152,250" fill="#7AA84D"/>
+          <polygon class="pt" points="0,250 320,250 160,300 0,300" fill="#7AA84D"/>
+          <polygon class="pt" points="320,250 640,250 480,302 320,300" fill="#8FBC5A"/>
+          <polygon class="pt" points="640,250 960,250 800,300 640,300" fill="#7AA84D"/>
+          <polygon class="pt" points="960,250 1152,250 1152,300 800,300" fill="#8FBC5A"/>
+          <polygon class="pt" points="0,300 1152,300 1152,340 0,340" fill="#6E9A44"/>
+          <!-- 路径三角标记 -->
+          <polygon class="pt" points="250,268 264,268 257,278" fill="#E8734A"/>
+          <polygon class="pt" points="500,276 514,276 507,286" fill="#E8734A"/>
+          <polygon class="pt" points="760,270 774,270 767,280" fill="#E8734A"/>
+          <polygon class="pt" points="960,282 974,282 967,292" fill="#E8734A"/>
+          <!-- 小型棱面树 -->
+          <polygon class="pt" points="120,250 132,224 144,250" fill="#4E7A2C"/>
+          <polygon class="pt" points="132,224 144,250 132,250" fill="#3D6522"/>
+          <polygon class="pt" points="1030,250 1042,226 1054,250" fill="#4E7A2C"/>
+          <polygon class="pt" points="1042,226 1054,250 1042,250" fill="#3D6522"/>
+        </svg>
+        <div class="hero-cap">
+          <span class="tag">冬季批次 · 雪棱环线</span>
+          <h2>雪棱环线 · 7 日<br>逆时针重装穿越</h2>
+          <p>海拔 2,840–4,510 m · 全程 68.5 km · 6 座营地 · 3 月 14 日出发</p>
+          <div class="btns">
+            <button class="btn btn-pri">进入推演</button>
+            <button class="btn btn-gho">导出路线包</button>
+          </div>
+        </div>
+        <div class="lightbar" id="lightbar">
+          <button class="on" data-facet="facet-a">晨光</button>
+          <button data-facet="facet-b">午照</button>
+        </div>
+      </section>
+
+      <!-- 统计 -->
+      <section class="stats">
+        <div class="stat"><div class="ic" style="background:#EAF1F8"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4A7BA6" stroke-width="1.5"><polygon points="10,3 18,16 2,16"/></svg></div><div><b>68.5 km</b><span>规划总里程</span></div></div>
+        <div class="stat"><div class="ic" style="background:#FBEEE7"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#E8734A" stroke-width="1.5"><path d="M2 16l5-9 3 5 4-8 4 12"/><path d="M2 16h16"/></svg></div><div><b>4,510 m</b><span>最高营点海拔</span></div></div>
+        <div class="stat"><div class="ic" style="background:#E7F2DF"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#7AA84D" stroke-width="1.5"><circle cx="7" cy="7" r="3"/><circle cx="14" cy="9" r="2.5"/><path d="M2 17c1-3 3-4 5-4s4 1 5 4M11 15c1-2 2-3 3.5-3s3 1 3.5 3"/></svg></div><div><b>8 / 10 人</b><span>已确认队员</span></div></div>
+        <div class="stat"><div class="ic" style="background:#EAF1F8"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4A7BA6" stroke-width="1.5"><rect x="4" y="6" width="12" height="11" rx="1"/><path d="M4 10h12M8 6V4h4v2"/></svg></div><div><b>86%</b><span>装备齐备度</span></div></div>
+      </section>
+
+      <!-- 三栏工作区 -->
+      <section class="board">
+        <div class="panel">
+          <div class="panel-h"><b>阶段路线</b><a class="more" href="#">编辑节点</a></div>
+          <div class="panel-b">
+            <div class="route"><svg class="tri" viewBox="0 0 34 30"><polygon points="10,4 22,26 2,26" fill="#4A7BA6"/><polygon points="10,4 22,26 14,26" fill="#5D8FB8"/><polygon points="10,4 13,10 10,14" fill="#E8734A"/></svg><div class="rinfo"><b>D1 雪棱垭口 → 苔原营地</b><span>12.4 km · 累升 860 m · 水源 2 处</span></div><div class="dist"><span class="pill plan">待确认</span><div style="height:4px"></div><b>12.4</b><span>km</span></div></div>
+            <div class="route"><svg class="tri" viewBox="0 0 34 30"><polygon points="10,4 22,26 2,26" fill="#3A6285"/><polygon points="10,4 22,26 14,26" fill="#4A7BA6"/><polygon points="10,4 13,10 10,14" fill="#E8734A"/></svg><div class="rinfo"><b>D2 苔原营地 → 冰川观景台</b><span>9.8 km · 累升 640 m · 冰裂缝区</span></div><div class="dist"><span class="pill go">已确认</span><div style="height:4px"></div><b>9.8</b><span>km</span></div></div>
+            <div class="route"><svg class="tri" viewBox="0 0 34 30"><polygon points="10,4 22,26 2,26" fill="#5D8FB8"/><polygon points="10,4 22,26 14,26" fill="#7AA6C8"/><polygon points="10,4 13,10 10,14" fill="#E8734A"/></svg><div class="rinfo"><b>D3 冰川观景台 → 石海营地</b><span>11.2 km · 累升 510 m · 乱石坡</span></div><div class="dist"><span class="pill go">已确认</span><div style="height:4px"></div><b>11.2</b><span>km</span></div></div>
+            <div class="route"><svg class="tri" viewBox="0 0 34 30"><polygon points="10,4 22,26 2,26" fill="#4A7BA6"/><polygon points="10,4 22,26 14,26" fill="#3A6285"/><polygon points="10,4 13,10 10,14" fill="#E8734A"/></svg><div class="rinfo"><b>D4 石海营地 → 垭口备用线</b><span>8.6 km · 累升 420 m · 天气备选</span></div><div class="dist"><span class="pill plan">待确认</span><div style="height:4px"></div><b>8.6</b><span>km</span></div></div>
+            <div class="route"><svg class="tri" viewBox="0 0 34 30"><polygon points="10,4 22,26 2,26" fill="#7AA84D"/><polygon points="10,4 22,26 14,26" fill="#8FBC5A"/><polygon points="10,4 13,10 10,14" fill="#E8734A"/></svg><div class="rinfo"><b>D5–D7 河谷下撤段</b><span>26.5 km · 累降 1,430 m · 出收点</span></div><div class="dist"><span class="pill done">已走完</span><div style="height:4px"></div><b>26.5</b><span>km</span></div></div>
+          </div>
+          <div class="panel-f"><span style="font-size:12px;color:var(--ink-2)">六阶段共 68.5 km，节点口径与海拔剖面一致</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h"><b>海拔剖面</b><a class="more" href="#">切换坐标</a></div>
+          <div class="elev">
+            <svg viewBox="0 0 300 170" role="img" aria-label="七日海拔剖面三角图">
+              <polygon points="0,150 40,96 60,150" fill="#4A7BA6"/><polygon points="40,96 60,150 50,150" fill="#5D8FB8"/>
+              <polygon points="60,150 96,60 122,150" fill="#3A6285"/><polygon points="96,60 122,150 108,150" fill="#4A7BA6"/>
+              <polygon points="96,60 108,74 96,88" fill="#E8734A"/>
+              <polygon points="122,150 168,40 200,150" fill="#4A7BA6"/><polygon points="168,40 200,150 184,150" fill="#5D8FB8"/>
+              <polygon points="168,40 176,54 168,66" fill="#E8734A"/><polygon points="152,52 168,40 168,66" fill="#F0926E"/>
+              <polygon points="200,150 240,74 268,150" fill="#3A6285"/><polygon points="240,74 268,150 254,150" fill="#4A7BA6"/>
+              <polygon points="268,150 300,118 300,150" fill="#7AA84D"/>
+              <polygon points="0,150 300,150 300,170 0,170" fill="#8FBC5A"/>
+              <polygon points="0,150 300,150 150,170 0,170" fill="#7AA84D"/>
+            </svg>
+            <div class="elev-row"><span>D1 · 2,840 m</span><b>峰值 D4 · 4,510 m</b><span>D7 · 1,960 m</span></div>
+          </div>
+          <div class="panel-b" style="padding-top:0">
+            <div class="ck done"><input type="checkbox" checked disabled><div><label>垭口天气窗口复核（3 次数值预报一致）</label><small>气象组 · 3 月 9 日</small></div></div>
+            <div class="ck"><input type="checkbox"><div><label>冰川段结组装备点验（2×30 m 动力绳）</label><small>安全组 · 出发前 48 h</small></div></div>
+            <div class="ck"><input type="checkbox"><div><label>备用下撤线通讯测试（石海营地信号 2 格）</label><small>后勤组 · D3 晚</small></div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h"><b>装备齐备度</b><a class="more" href="#">查看全部 42 项</a></div>
+          <div class="panel-b">
+            <div class="ck done"><input type="checkbox" checked><div><label>四季高山帐 ×3（每帐 3 人）</label><small>重 9.6 kg · 已入库</small></div></div>
+            <div class="ck done"><input type="checkbox" checked><div><label>-15℃ 羽绒睡袋 ×8</label><small>压缩后 6.2 L · 已入库</small></div></div>
+            <div class="ck done"><input type="checkbox" checked><div><label>雪镜 / 冰爪 / 踏雪板</label><small>按队员尺码分配完毕</small></div></div>
+            <div class="ck"><input type="checkbox"><div><label>7 日高山口粮 ×8 套</label><small>缺 2 套 · 3 月 12 日补齐</small></div></div>
+            <div class="ck"><input type="checkbox"><div><label>卫星通讯终端 ×2</label><small>1 台返修中 · 备用已调</small></div></div>
+          </div>
+          <div class="panel-f">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2)"><span>齐备进度</span><b>36 / 42 项</b></div>
+            <div class="progress"><i style="width:86%"></i></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<script>
+// 三角形依次拼合入场（场景动效母题，克制短过渡）
+(function(){
+  var pts=document.querySelectorAll('.pt');
+  pts.forEach(function(p,i){p.style.transitionDelay=Math.min(i*28,1200)+'ms'});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){document.getElementById('hero').classList.add('loaded')})});
+  // 棱面随光照角度切换明度（面差即影）
+  var hero=document.getElementById('hero');
+  document.getElementById('lightbar').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    hero.classList.remove('facet-a','facet-b');
+    hero.classList.add(b.dataset.facet);
+  });
+})();
+</script>
+</body>
+</html>
