@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纸研所 PLYFOLD — 折纸图纸与工坊课程</title>
+<style>
+:root{
+  --paper:#F2F4F8;      /* 纸灰白打底 */
+  --blue:#4A6FA5;       /* 折纸蓝主面 */
+  --blue-hi:#6F8FB9;    /* 蓝受光面 */
+  --blue-lo:#3A5580;    /* 蓝背光面 */
+  --orange:#E8A87C;     /* 暖橘受光面 */
+  --orange-lo:#C9855A;  /* 橘侧光面 */
+  --yellow:#F2B705;     /* 明黄点缀面 */
+  --ink:#26303E;
+  --ink-soft:#5A6472;
+  --line:#D8DDE6;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:500;
+  line-height:1.7;
+}
+h1,h2,h3{font-weight:700;line-height:1.25;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1160px;margin:0 auto;padding:0 48px;}
+/* —— 折面容器：直角、单色面、明度差分层、无投影 —— */
+.face{border-radius:0;}
+.btn{
+  display:inline-block;border:none;cursor:pointer;
+  font-family:inherit;font-weight:700;font-size:15px;
+  padding:14px 32px;border-radius:0;letter-spacing:0.04em;
+  transition:transform 0.3s ease, filter 0.3s ease;
+}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--blue);color:#FFFFFF;}
+.btn-primary:hover{filter:brightness(1.12);}
+.btn-ghost{background:transparent;color:var(--blue);padding:13px 31px;outline:1px solid var(--blue);}
+.btn-ghost:hover{background:rgba(74,111,165,0.08);}
+.eyebrow{
+  display:inline-block;font-size:12px;font-weight:700;letter-spacing:0.28em;
+  color:var(--blue);text-transform:uppercase;margin-bottom:16px;
+}
+.sec{padding:96px 0;}
+.sec-head{max-width:520px;margin-bottom:56px;}
+.sec-head h2{font-size:34px;margin-bottom:12px;}
+.sec-head p{color:var(--ink-soft);font-size:15px;}
+/* ——— 顶部导航 ——— */
+header{
+  position:sticky;top:0;z-index:50;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;height:72px;gap:40px;}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:0.06em;}
+.logo svg{display:block;}
+.nav-links{display:flex;gap:32px;margin-left:24px;font-size:14px;color:var(--ink-soft);}
+.nav-links a{position:relative;padding:4px 0;transition:color 0.3s ease;}
+.nav-links a:hover{color:var(--blue);}
+.nav-links a.on{color:var(--blue);font-weight:700;}
+.nav-links a.on::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:0;
+  border-left:6px solid transparent;border-right:6px solid transparent;
+  border-bottom:5px solid var(--yellow);
+}
+.nav .btn{margin-left:auto;padding:10px 24px;font-size:14px;}
+/* ——— 折痕虚线（山折/谷折辅助语言）——— */
+.dash{stroke:var(--blue);stroke-width:1.5;stroke-dasharray:7 6;fill:none;opacity:0.5;}
+.dash-valley{stroke:var(--orange-lo);stroke-dasharray:3 6;}
+/* ——— Hero ——— */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;padding:104px 0 96px;}
+.hero h1{font-size:52px;letter-spacing:0.02em;margin-bottom:20px;}
+.hero h1 .accent{color:var(--blue);}
+.hero p{color:var(--ink-soft);font-size:16px;max-width:440px;margin-bottom:36px;}
+.hero-cta{display:flex;gap:16px;align-items:center;}
+.hero-meta{margin-top:44px;display:flex;gap:36px;font-size:13px;color:var(--ink-soft);}
+.hero-meta b{display:block;font-size:22px;color:var(--ink);font-weight:700;}
+.hero-art{position:relative;}
+.crane{width:100%;height:auto;display:block;}
+/* ——— 数据折带 ——— */
+.statband{background:var(--blue);}
+.statband-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+.stat{
+  padding:36px 32px;color:#FFFFFF;
+  border-left:1px solid rgba(255,255,255,0.18);
+}
+.stat:first-child{border-left:none;}
+.stat .num{font-size:32px;font-weight:700;line-height:1.2;}
+.stat .num i{font-style:normal;color:var(--yellow);}
+.stat .lab{font-size:13px;color:rgba(255,255,255,0.75);margin-top:6px;}
+.stat:nth-child(2){background:var(--blue-lo);}
+.stat:nth-child(3){background:var(--blue);}
+.stat:nth-child(4){background:var(--blue-hi);color:var(--ink);}
+.stat:nth-child(4) .lab{color:rgba(38,48,62,0.7);}
+/* ——— 图纸商店 ——— */
+.shop-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;}
+.shop-head .sec-head{margin-bottom:0;}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.pcard{background:#FFFFFF;transition:filter 0.3s ease;}
+.pcard:hover{filter:brightness(1.03);}
+.pcard:hover .pthumb .fold-top{transform:translateY(-4px);}
+.pthumb{position:relative;height:170px;overflow:hidden;}
+.pthumb svg{width:100%;height:100%;display:block;}
+.fold-top{transition:transform 0.3s ease;}
+.pbody{padding:22px 24px 24px;border-top:1px solid var(--line);}
+.pbody h3{font-size:17px;margin-bottom:6px;}
+.pbody .desc{font-size:13px;color:var(--ink-soft);margin-bottom:16px;}
+.prow{display:flex;align-items:center;justify-content:space-between;}
+.price{font-size:18px;font-weight:700;color:var(--blue);}
+.price small{font-size:12px;color:var(--ink-soft);font-weight:500;}
+.ptag{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.08em;
+  padding:3px 10px;margin-bottom:12px;
+}
+.tag-blue{background:rgba(74,111,165,0.12);color:var(--blue);}
+.tag-orange{background:rgba(232,168,124,0.22);color:var(--orange-lo);}
+.tag-yellow{background:rgba(242,183,5,0.18);color:#9A7703;}
+.dl{
+  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);
+}
+.dl svg{flex:none;}
+/* ——— 课程工坊：折序时间线 ——— */
+.workshop{background:#E9EDF3;}
+.seq{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.seq::before{
+  content:"";position:absolute;top:34px;left:4%;right:4%;
+  border-top:2px dashed var(--blue);opacity:0.45;
+}
+.step{position:relative;padding-top:0;}
+.step .knot{
+  width:68px;height:68px;position:relative;margin-bottom:28px;z-index:1;
+}
+.step .knot svg{width:100%;height:100%;display:block;}
+.step h3{font-size:18px;margin-bottom:10px;}
+.step h3 em{font-style:normal;color:var(--blue);margin-right:8px;}
+.step p{font-size:14px;color:var(--ink-soft);}
+.course{
+  margin-top:56px;background:var(--blue);color:#FFFFFF;
+  display:grid;grid-template-columns:1fr 1.2fr auto;align-items:center;
+}
+.course-info{padding:40px 44px;}
+.course-info .ptag{background:rgba(242,183,5,0.9);color:var(--ink);}
+.course-info h3{font-size:22px;margin:10px 0 12px;}
+.course-info p{font-size:14px;color:rgba(255,255,255,0.82);}
+.course-facts{padding:40px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;font-size:13px;}
+.course-facts b{display:block;font-size:18px;font-weight:700;margin-bottom:2px;}
+.course-facts span{color:rgba(255,255,255,0.7);}
+.course-act{padding:40px 44px;}
+.course-act .btn{background:var(--yellow);color:var(--ink);}
+.course-act .btn:hover{filter:brightness(1.08);}
+/* ——— 理念 ——— */
+.creed{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.creed-list{list-style:none;}
+.creed-list li{
+  padding:22px 0;border-top:1px solid var(--line);
+  display:flex;gap:18px;align-items:flex-start;
+}
+.creed-list li:last-child{border-bottom:1px solid var(--line);}
+.creed-mark{flex:none;width:34px;height:34px;margin-top:3px;}
+.creed-mark svg{width:100%;height:100%;display:block;}
+.creed-list b{display:block;font-size:16px;margin-bottom:4px;}
+.creed-list p{font-size:13.5px;color:var(--ink-soft);}
+/* ——— 页脚 ——— */
+footer{background:var(--blue-lo);color:rgba(255,255,255,0.75);margin-top:0;}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding:64px 0 0;}
+.foot h4{color:#FFFFFF;font-size:14px;margin-bottom:16px;letter-spacing:0.1em;}
+.foot a{display:block;font-size:13px;padding:4px 0;transition:color 0.3s ease;}
+.foot a:hover{color:var(--yellow);}
+.foot-brand p{font-size:13px;margin-top:14px;max-width:300px;}
+.foot-bottom{
+  margin-top:56px;border-top:1px solid rgba(255,255,255,0.15);
+  padding:20px 0;font-size:12px;display:flex;justify-content:space-between;
+}
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;}
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .seq{grid-template-columns:1fr;gap:40px;}
+  .seq::before{display:none;}
+  .course{grid-template-columns:1fr;}
+  .course-facts{padding:0 44px 40px;}
+  .creed{grid-template-columns:1fr;}
+  .foot{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true">
+        <polygon points="2,24 10,4 16,14 15,24" fill="#4A6FA5"/>
+        <polygon points="15,24 16,14 24,8 28,24" fill="#6F8FB9"/>
+        <polygon points="10,4 16,14 12,12" fill="#E8A87C"/>
+        <polygon points="24,8 28,24 25,17" fill="#F2B705"/>
+      </svg>
+      纸研所 PLYFOLD
+    </a>
+    <nav class="nav-links">
+      <a class="on" href="#">首页</a>
+      <a href="#shop">图纸商店</a>
+      <a href="#workshop">工坊课程</a>
+      <a href="#creed">折纸理念</a>
+    </nav>
+    <a class="btn btn-primary" href="#shop">浏览图纸</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">PAPER · FOLD · FORM</span>
+      <h1>一纸不剪，<br>千折<span class="accent">成鹤</span></h1>
+      <p>纸研所收录 320 余套原创折纸图纸与线稿，配套 48 城线下工坊。每张图纸只用折，不用剪——山折与谷折之间，一张纸自己长出形体。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#shop">领取入门图纸包</a>
+        <a class="btn btn-ghost" href="#workshop">预约工坊</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>320+</b>原创图纸</div>
+        <div><b>12,600</b>付费学员</div>
+        <div><b>48 城</b>工坊覆盖</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg class="crane" viewBox="0 0 480 380" aria-label="折纸千鹤主视觉">
+        <!-- 折痕辅助虚线：山折（蓝）/ 谷折（橘） -->
+        <polyline class="dash" points="60,90 150,130"/>
+        <polyline class="dash dash-valley" points="70,300 150,258"/>
+        <polyline class="dash" points="410,330 372,282"/>
+        <polyline class="dash dash-valley" points="330,40 302,66"/>
+        <polygon points="330,40 344,52 328,58" fill="#F2B705"/>
+        <!-- 千鹤：颈与头 -->
+        <polygon points="96,262 128,128 156,138 138,266" fill="#6F8FB9"/>
+        <polygon points="128,128 172,108 154,144" fill="#4A6FA5"/>
+        <polygon points="172,108 196,118 168,138" fill="#3A5580"/>
+        <polygon points="180,116 204,110 190,126" fill="#E8A87C"/>
+        <!-- 左翼：远面（背光） -->
+        <polygon points="168,246 268,64 226,240" fill="#3A5580"/>
+        <!-- 左翼：近面（受光） -->
+        <polygon points="160,248 268,64 196,252" fill="#4A6FA5"/>
+        <!-- 翼尖点缀黄面 -->
+        <polygon points="268,64 284,86 258,84" fill="#F2B705"/>
+        <!-- 右翼 -->
+        <polygon points="262,248 344,96 352,244" fill="#6F8FB9"/>
+        <polygon points="262,248 352,244 322,254" fill="#4A6FA5"/>
+        <!-- 身体：橘受光背 + 侧光腹 -->
+        <polygon points="138,252 336,246 306,300 168,306" fill="#E8A87C"/>
+        <polygon points="168,306 306,300 318,322 182,326" fill="#C9855A"/>
+        <!-- 尾 -->
+        <polygon points="336,246 424,196 404,258" fill="#6F8FB9"/>
+        <polygon points="336,246 404,258 380,268" fill="#3A5580"/>
+        <!-- 折线棱线 -->
+        <polyline points="268,64 196,252" stroke="#F2F4F8" stroke-width="2" fill="none" opacity="0.6"/>
+        <polyline points="268,64 226,240" stroke="#F2F4F8" stroke-width="2" fill="none" opacity="0.45"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="statband">
+  <div class="statband-grid">
+    <div class="stat"><div class="num">320<i>+</i></div><div class="lab">原创图纸持续上新</div></div>
+    <div class="stat"><div class="num">12,600</div><div class="lab">付费学员共同折叠</div></div>
+    <div class="stat"><div class="num">48<i> 城</i></div><div class="lab">线下工坊覆盖城市</div></div>
+    <div class="stat"><div class="num">96<i>%</i></div><div class="lab">图纸一次折成率</div></div>
+  </div>
+</section>
+
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="shop-head">
+      <div class="sec-head">
+        <span class="eyebrow">SHOP</span>
+        <h2>图纸商店</h2>
+        <p>按难度分级：从一张正方形纸开始，每一套图纸标注山折谷折步数与建议纸幅。</p>
+      </div>
+      <a class="btn btn-ghost" href="#">全部 320 套</a>
+    </div>
+    <div class="grid">
+      <article class="pcard">
+        <div class="pthumb"><svg viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="320" height="170" fill="#E9EDF3"/>
+          <g class="fold-top">
+            <polygon points="120,140 160,50 200,140" fill="#4A6FA5"/>
+            <polygon points="160,50 200,140 232,140" fill="#6F8FB9"/>
+            <polygon points="120,140 160,140 160,120" fill="#E8A87C"/>
+            <polyline class="dash" points="70,60 118,84"/>
+          </g>
+        </svg></div>
+        <div class="pbody">
+          <span class="ptag tag-blue">入门 · 12 折</span>
+          <h3>千纸鹤 · 经典款图纸</h3>
+          <div class="desc">一张 15cm 方纸，12 步山折谷折，附慢速步骤卡。</div>
+          <div class="prow">
+            <div class="price">¥9<small> / 套</small></div>
+            <div class="dl"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v7M4 6l3 3 3-3M2 12h10" stroke="#5A6472" stroke-width="1.6" fill="none"/></svg>已售 4,812</div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="pthumb"><svg viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="320" height="170" fill="#E9EDF3"/>
+          <g class="fold-top">
+            <polygon points="96,130 150,44 176,88" fill="#E8A87C"/>
+            <polygon points="176,88 150,44 236,64" fill="#C9855A"/>
+            <polygon points="176,88 236,64 210,130" fill="#4A6FA5"/>
+            <polygon points="210,130 236,64 244,130" fill="#3A5580"/>
+            <polyline class="dash dash-valley" points="250,36 238,60"/>
+          </g>
+        </svg></div>
+        <div class="pbody">
+          <span class="ptag tag-orange">进阶 · 28 折</span>
+          <h3>棱面狐 · 立体坐姿图纸</h3>
+          <div class="desc">双色手工纸对折成面，尾面明黄点缀，28 步含两次回折。</div>
+          <div class="prow">
+            <div class="price">¥18<small> / 套</small></div>
+            <div class="dl"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v7M4 6l3 3 3-3M2 12h10" stroke="#5A6472" stroke-width="1.6" fill="none"/></svg>已售 2,306</div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="pthumb"><svg viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="320" height="170" fill="#E9EDF3"/>
+          <g class="fold-top">
+            <polygon points="104,132 130,58 160,132" fill="#6F8FB9"/>
+            <polygon points="160,132 130,58 186,84" fill="#4A6FA5"/>
+            <polygon points="186,84 186,132 226,132" fill="#3A5580"/>
+            <polygon points="186,84 226,132 206,98" fill="#F2B705"/>
+            <polyline class="dash" points="66,44 106,64"/>
+          </g>
+        </svg></div>
+        <div class="pbody">
+          <span class="ptag tag-blue">入门 · 8 折</span>
+          <h3>折纸舟 · 桌面摆件图纸</h3>
+          <div class="desc">8 步成舟，双面纸折出双层船舷，适合亲子首折。</div>
+          <div class="prow">
+            <div class="price">¥6<small> / 套</small></div>
+            <div class="dl"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v7M4 6l3 3 3-3M2 12h10" stroke="#5A6472" stroke-width="1.6" fill="none"/></svg>已售 7,940</div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="pthumb"><svg viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="320" height="170" fill="#E9EDF3"/>
+          <g class="fold-top">
+            <polygon points="112,138 148,40 164,138" fill="#4A6FA5"/>
+            <polygon points="164,138 148,40 214,110" fill="#6F8FB9"/>
+            <polygon points="214,110 164,138 226,138" fill="#3A5580"/>
+            <polygon points="148,40 170,34 156,58" fill="#E8A87C"/>
+            <polyline class="dash dash-valley" points="244,44 224,72"/>
+          </g>
+        </svg></div>
+        <div class="pbody">
+          <span class="ptag tag-orange">高阶 · 46 折</span>
+          <h3>展翼鹤 · 悬挂装置图纸</h3>
+          <div class="desc">1 米大幅纸折叠，翼展 60cm，含挂点配重说明。</div>
+          <div class="prow">
+            <div class="price">¥32<small> / 套</small></div>
+            <div class="dl"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v7M4 6l3 3 3-3M2 12h10" stroke="#5A6472" stroke-width="1.6" fill="none"/></svg>已售 1,027</div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="pthumb"><svg viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="320" height="170" fill="#E9EDF3"/>
+          <g class="fold-top">
+            <polygon points="98,134 128,70 158,134" fill="#E8A87C"/>
+            <polygon points="158,134 128,70 172,96" fill="#C9855A"/>
+            <polygon points="172,96 158,134 216,134" fill="#4A6FA5"/>
+            <polygon points="172,96 216,134 228,102" fill="#6F8FB9"/>
+            <polyline class="dash" points="240,60 232,92"/>
+          </g>
+        </svg></div>
+        <div class="pbody">
+          <span class="ptag tag-yellow">套装 · 6 合 1</span>
+          <h3>桌面棱面动物园套装</h3>
+          <div class="desc">狐、鹤、舟、兔、山、灯塔六套合辑，统一 12cm 纸幅。</div>
+          <div class="prow">
+            <div class="price">¥68<small> / 套</small></div>
+            <div class="dl"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v7M4 6l3 3 3-3M2 12h10" stroke="#5A6472" stroke-width="1.6" fill="none"/></svg>已售 3,158</div>
+          </div>
+        </div>
+      </article>
+      <article class="pcard">
+        <div class="pthumb"><svg viewBox="0 0 320 170" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="320" height="170" fill="#E9EDF3"/>
+          <g class="fold-top">
+            <polygon points="120,136 152,52 184,136" fill="#6F8FB9"/>
+            <polygon points="152,52 184,136 216,88" fill="#4A6FA5"/>
+            <polygon points="216,88 184,136 236,136" fill="#3A5580"/>
+            <polygon points="216,88 236,136 240,104" fill="#F2B705"/>
+            <polyline class="dash dash-valley" points="80,60 112,78"/>
+          </g>
+        </svg></div>
+        <div class="pbody">
+          <span class="ptag tag-blue">入门 · 10 折</span>
+          <h3>棱面信笺 · 折叠信纸图纸</h3>
+          <div class="desc">A4 信纸三折成封，棱面朝外，折线即封口线。</div>
+          <div class="prow">
+            <div class="price">¥8<small> / 套</small></div>
+            <div class="dl"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v7M4 6l3 3 3-3M2 12h10" stroke="#5A6472" stroke-width="1.6" fill="none"/></svg>已售 5,673</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec workshop" id="workshop">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">WORKSHOP</span>
+      <h2>工坊课程 · 按折序展开</h2>
+      <p>每一期工坊都按折序推进：从压出第一条折痕，到千鹤自平面折起。三个阶段，一张纸走完。</p>
+    </div>
+    <div class="seq">
+      <div class="step">
+        <div class="knot"><svg viewBox="0 0 68 68" aria-hidden="true">
+          <polygon points="8,58 34,10 60,58" fill="#4A6FA5"/>
+          <polygon points="34,10 60,58 34,58" fill="#6F8FB9"/>
+          <polyline class="dash" points="34,10 34,58" style="stroke:#F2F4F8"/>
+        </svg></div>
+        <h3><em>阶段一</em>认折痕</h3>
+        <p>山折线与谷折线的读图方法；在 15cm 方纸上压出基准十字折痕，学会让纸「听话」。</p>
+      </div>
+      <div class="step">
+        <div class="knot"><svg viewBox="0 0 68 68" aria-hidden="true">
+          <polygon points="8,58 26,22 42,58" fill="#E8A87C"/>
+          <polygon points="26,22 42,58 26,58" fill="#C9855A"/>
+          <polygon points="42,58 26,22 52,34" fill="#4A6FA5"/>
+          <polygon points="52,34 42,58 60,58" fill="#3A5580"/>
+        </svg></div>
+        <h3><em>阶段二</em>折基础形</h3>
+        <p>折出鸟基、方基两类基础形；理解「面块明度差就是光影」，为棱面造型打底。</p>
+      </div>
+      <div class="step">
+        <div class="knot"><svg viewBox="0 0 68 68" aria-hidden="true">
+          <polygon points="6,50 20,20 30,48" fill="#6F8FB9"/>
+          <polygon points="20,20 30,48 6,50" fill="#3A5580"/>
+          <polygon points="30,48 20,20 44,14" fill="#4A6FA5"/>
+          <polygon points="44,14 30,48 50,44" fill="#6F8FB9"/>
+          <polygon points="44,14 50,44 62,52" fill="#3A5580"/>
+          <polygon points="44,14 50,22 40,24" fill="#F2B705"/>
+        </svg></div>
+        <h3><em>阶段三</em>成鹤展开</h3>
+        <p>从基础形按序列展开成千鹤，调整翼面角度与受光朝向，完成属于自己的展翼姿态。</p>
+      </div>
+    </div>
+    <div class="course">
+      <div class="course-info">
+        <span class="ptag">下一期 · 12 月 14 日</span>
+        <h3>千鹤工坊 · 冬季场</h3>
+        <p>由纸研所签约折师带领，4 小时从一张方纸到展翼千鹤，材料包含双色和纸与铜质压痕笔。</p>
+      </div>
+      <div class="course-facts">
+        <div><b>24 人</b><span>每场限额</span></div>
+        <div><b>¥168</b><span>含材料包</span></div>
+        <div><b>14:00–18:00</b><span>周日下午场</span></div>
+        <div><b>31 城</b><span>本月开课城市</span></div>
+      </div>
+      <div class="course-act">
+        <button class="btn" type="button">预约席位</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="creed">
+  <div class="wrap creed">
+    <div>
+      <span class="eyebrow">CREED</span>
+      <h2 style="font-size:34px;margin-bottom:14px;">折纸理念</h2>
+      <p style="color:var(--ink-soft);font-size:15px;max-width:400px;">纸研所只做「不剪的折纸」：立体感全部来自折痕与棱面，每一件作品都要能追溯到自己是一张纸。</p>
+      <svg style="margin-top:36px;width:220px;height:auto;display:block;" viewBox="0 0 220 150" aria-hidden="true">
+        <polyline class="dash" points="10,30 52,48"/>
+        <polyline class="dash dash-valley" points="12,120 50,102"/>
+        <polygon points="60,112 92,40 108,112" fill="#4A6FA5"/>
+        <polygon points="108,112 92,40 132,66" fill="#6F8FB9"/>
+        <polygon points="132,66 108,112 152,112" fill="#3A5580"/>
+        <polygon points="132,66 152,112 158,86" fill="#F2B705"/>
+        <polygon points="92,40 104,34 96,52" fill="#E8A87C"/>
+      </svg>
+    </div>
+    <ul class="creed-list">
+      <li>
+        <span class="creed-mark"><svg viewBox="0 0 34 34"><polygon points="4,30 17,4 30,30" fill="#4A6FA5"/><polygon points="17,4 30,30 17,30" fill="#6F8FB9"/></svg></span>
+        <div><b>一纸不剪</b><p>所有图纸只用折叠完成，不打孔、不裁切；形体由折线唯一决定。</p></div>
+      </li>
+      <li>
+        <span class="creed-mark"><svg viewBox="0 0 34 34"><polygon points="4,26 14,8 20,26" fill="#E8A87C"/><polygon points="14,8 20,26 30,14" fill="#C9855A"/><polygon points="20,26 30,14 30,26" fill="#4A6FA5"/></svg></span>
+        <div><b>明度即光影</b><p>受光面、背光面、侧光面用明度差区分朝向，不加投影、不做渐变。</p></div>
+      </li>
+      <li>
+        <span class="creed-mark"><svg viewBox="0 0 34 34"><polygon points="4,28 17,6 30,28" fill="#6F8FB9"/><polyline points="17,6 17,28" stroke="#F2F4F8" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/></svg></span>
+        <div><b>折痕可追溯</b><p>每一个棱面都能沿着折线还原回一张平整的纸，这是折纸与拼装的分界。</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="logo" href="#" style="color:#FFFFFF;">
+          <svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true">
+            <polygon points="2,24 10,4 16,14 15,24" fill="#6F8FB9"/>
+            <polygon points="15,24 16,14 24,8 28,24" fill="#4A6FA5"/>
+            <polygon points="10,4 16,14 12,12" fill="#E8A87C"/>
+            <polygon points="24,8 28,24 25,17" fill="#F2B705"/>
+          </svg>
+          纸研所 PLYFOLD
+        </a>
+        <p>一张纸不加剪裁，只靠折叠变出形体。纸研所收录原创折纸图纸，运营 48 城线下工坊。</p>
+      </div>
+      <div>
+        <h4>图纸</h4>
+        <a href="#shop">入门系列</a>
+        <a href="#shop">进阶系列</a>
+        <a href="#shop">装置系列</a>
+        <a href="#shop">套装合辑</a>
+      </div>
+      <div>
+        <h4>工坊</h4>
+        <a href="#workshop">课程介绍</a>
+        <a href="#workshop">城市排期</a>
+        <a href="#workshop">签约折师</a>
+        <a href="#creed">折纸理念</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 纸研所 PLYFOLD · 虚构演示品牌</span>
+      <span>折痕编号 ORI-2026-1126</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
