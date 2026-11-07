@@ -8,7 +8,7 @@ M3 官方令牌是一张「角色→调色板档位」的映射表（primary=pri
 
 ## 2
 
-**官方基线代表值（亮色）：primary #6750A4**
+**官方基线代表值存色彩数据层**
 
 数值逐字取自官方令牌文件：primary 即 primary40 #6750A4、primary-container 即 primary90 #EADDFF。「代表值」的说法有意留了口：换源色整套重算，基线值不是唯一答案。
 

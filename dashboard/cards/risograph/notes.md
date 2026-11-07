@@ -2,7 +2,7 @@
 
 ## 1
 
-**荧光粉 #FF48B0、宝蓝 #2B4FD8、米纸底 #FDF8F0**
+**本卡配方是荧光粉与宝蓝两支专色压在米纸底上**
 
 荧光粉即 Riso 官方色筒 Fluorescent Pink，stencil.wiki 色值页为 #FF48B0（Pantone 806 U），与本卡逐字一致；宝蓝是本卡自选（官方 Blue 色筒 #0078BF），提示词按卡值取用。
 

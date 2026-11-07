@@ -8,19 +8,19 @@
 
 ## 2
 
-**primary-5 提亮、active 走 primary-7 压深**
+**hover 沿主色板提亮一档、active 压深一档**
 
 官方 Button token 把实底主按钮的 hover/active 直接指向 primary-5 与 primary-7，不是叠黑透明或加阴影。写明白这点，按下态就只会是同色阶明暗移动，不会被做成滤镜或投影变化。
 
 ## 3
 
-**暗色（body[arco-theme=dark]）**
+**暗色模式是一等公民（arco-theme 切换）**
 
 这是官方发布的暗色入口：在 theme 上设 arco-theme=dark。点出它，实现才会把暗色当成一套语义阶换值，而不是给整页叠 CSS filter；后面的表面色与白字透明度都取自官方 dark token。
 
 ## 4
 
-**图表另走 20 色 data 序列，从 arcoblue 低阶起排**
+**图表另走 20 色 data 序列，从主色低阶起排**
 
 Arco 把可视化色单独定义成 data-1…data-20（arcoblue-5、arcoblue-2、orange-6 等），与界面操作色分离；起点取低阶色而非饱和档，因为图表面积大、要压住浓度。
 

@@ -148,3 +148,10 @@ DM Sans（默认，400-900）、Archivo、Archivo Black（仅 400=特粗黑体�
 1. neobrutalism.dev 同链接入 real_cases[0]（自证）与 references[0]（official）：派工单两处各点名一次，且有库内 neubrutalism 卡 NN/g 同链接双槽先例；如按"一链接一槽"从严，可删 references[0] 保 real_cases。
 2. B 站科普视频（BV1Fk4b6HELk）系阶段 2 新增入 references[3]（design-media）：超出派工单列举的三条 references，但为 origin 时间线唯一权威转述源且实开 200；如需收缩可删。
 3. real_cases 共 2 条（自证+DODONUT 留档）：Gumroad 超时、Figma kit 403 不录（承 ①）；neobrutalism.dev/styling 页（16 色系主题生成器）未入卡，如需加厚 real_cases 可由 Lead 定夺。
+
+
+## 色彩段原版存档（2026-11-07 色号移出提示词前 · 考据底档）
+
+以下为本次「色彩段去色号」改写前的原版内容，色值考据以此为准（card.json colors 为指纹级精选，完整谱系在此）：
+
+三层结构：浅糖果大面+黑白灰托底+饱和原色点缀。底色用高明度浅糖果色大面平涂：奶油黄 #FDF7C4、浅粉 #FCE9F3、薰衣草 #EEE6FE、薄荷 #DEFCE9、浅天蓝 #DCEBFE、浅橙 #FFEDD6 一类，纯白底同样常用。全饱和原色退居点缀：糖果粉 #FC64AB、糖果黄 #FACC00、薄荷绿 #05E17A、香芋紫 #A985FF、天蓝 #0099FF 一类，只给主按钮、标签徽章、小色块和插画重点，不铺大底。黑色是结构色：描边、正文、实心影全用纯黑；灰阶做次级文字与分隔。渐变禁用，一切平涂（色值为组件库实证档，糖果版无官方规范）。

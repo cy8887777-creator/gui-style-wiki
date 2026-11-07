@@ -8,7 +8,7 @@
 
 ## 2
 
-**玻璃色随系统 colorization 与壁纸走，默认水蓝。**
+**玻璃色随系统 colorization 与壁纸走**
 
 Aero 玻璃色不是固定品牌色：DWM 通过 DwmGetColorizationColor 暴露颜色与不透明度，默认水蓝。写成「随系统与壁纸走」比硬编码一种蓝更贴近真实行为；#0A3D62 等 hex 只作示例，不是微软官方色值。
 

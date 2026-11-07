@@ -6,7 +6,7 @@
 Google Material Design 3：界面是一叠有弹性的纸面层级——层级靠海拔与色调表面表达，形体圆润友好，配色由语义角色组成、可随源色动态生成。辨识元素：全圆角药丸按钮、悬浮操作按钮（FAB）、大圆角容器与按压波纹反馈。
 
 色彩
-语义角色制，不是固定色板：primary/secondary/tertiary/error 四组 + surface 系角色构成整套方案。官方基线代表值（亮色）：primary #6750A4、surface #FEF7FF、surface-container #F3EDF7、outline-variant #CAC4D0；暗色下主色变浅、surface 变深。动态取色（Material You）按源色生成整套调色板。先定角色再填色值，不要只换 primary 而硬编码其余颜色。完整角色表见设计系统文档。
+语义角色制，不是固定色板：primary/secondary/tertiary/error 四组 + surface 系角色构成整套方案，同一角色的实底与容器取自同一品牌色相的不同明度档，层级靠 surface 系色调表面分档。强调色交给品牌色作源色，官方基线代表值存色彩数据层；暗色方案主色变浅、surface 变深。动态取色（Material You）按源色生成整套调色板。先定角色再填色值，不要只换 primary 而硬编码其余颜色。完整角色表见设计系统文档。
 
 字体
 Roboto 一族，字重只用 400 与 500；字阶分 Display/Headline/Title/Body/Label 五组——正文 16px、次级 14px、大标题从 32px 起跳，层级靠字号对比而非加粗。完整字阶表见设计系统文档。
@@ -28,10 +28,6 @@ Roboto 一族，字重只用 400 与 500；字阶分 Display/Headline/Title/Body
 
 限定与排除
 适合安卓应用、Google 生态产品与跨端工具；不要做拟物、复古或锐利直角体系。不限定业务结构与具体技术实现。
-
-## 旧版九槽
-
-用 Material Design 3 风格设计：8dp 网格，纸面层级（应用条/卡片/FAB 影深分级），主色 #6750A4 配动态取色语义色板；Roboto/Noto 字体；波纹反馈与共享轴转场，200-300ms 强缓动。影子深浅就是信息轻重。
 
 ## 负面清单
 
