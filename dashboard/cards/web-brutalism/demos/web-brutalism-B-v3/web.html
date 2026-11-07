@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>锈钉 RustNail — 有点糙但绝对能用的构建工具</title>
+<style>
+/* 只留结构需要的样式：巨型标题对比 + 唯一一处红色强调。其余全是浏览器默认样式。 */
+h1.giant { font-size: 72px; margin-bottom: 0; }
+hr.alert { border: none; border-top: 4px solid #FF0000; margin: 0 0 8px 0; }
+p.warn { color: #FF0000; }
+table { border-collapse: collapse; }
+table, th, td { border: 1px solid #000000; }
+pre { overflow: auto; }
+</style>
+</head>
+<body>
+
+<h1 class="giant">锈钉 RustNail</h1>
+<hr class="alert">
+<p><strong>锈钉 RustNail</strong> 是一个命令行构建工具。它不好看，但它快、它稳、它从不假装自己好看。当前稳定版 <code>v3.4.1</code>（2026-10-19 发布），全部功能由 <code>rustnail.toml</code> 一个配置文件驱动。</p>
+
+<p>
+<a href="#install">安装</a> ·
+<a href="#features">特性</a> ·
+<a href="#bench">性能对比</a> ·
+<a href="#faq">常见问题</a> ·
+<a href="#subscribe">订阅更新</a> ·
+<a href="#changelog">更新日志</a>
+</p>
+
+<p class="warn">警示：v3.4.0 的缓存回收存在缺陷（issue #2841），已在本版修复。仍在使用 v3.4.0 的请立即升级。</p>
+
+<h2 id="install">安装</h2>
+<p>一行命令装完。装完就能用，没有图形界面，以后也不会有。</p>
+<pre><code>$ curl -sSL https://get.rustnail.dev | sh
+$ rustnail --version
+rustnail 3.4.1 (aarch64/x86_64, two-stage cache)</code></pre>
+<p>Windows 用户改用 <code>msiexec /i rustnail-3.4.1.msi /qn</code>。离线安装包 11.2 MB，含全部平台二进制。</p>
+
+<h2 id="features">特性</h2>
+<ul>
+  <li><strong>两段式缓存</strong>：内容寻址 + 时间戳二级校验，第二次构建平均提速 38 倍。</li>
+  <li><strong>单文件配置</strong>：全部行为写在一个 <code>rustnail.toml</code> 里，共 41 个配置项，没有隐藏开关。</li>
+  <li><strong>零守护进程</strong>：不常驻内存，跑完就退出，退出码只有 0 和 1。</li>
+  <li><strong>确定性输出</strong>：同一份输入永远产出字节级相同的构建产物。</li>
+  <li><strong>错误信息说人话</strong>：报错带文件名、行号和一句修复建议，不输出十六进制转储。</li>
+</ul>
+
+<h2 id="bench">性能对比</h2>
+<p>测试环境：8 核 / 16 GB / NVMe，同一仓库 1,847 个源文件，冷热缓存各跑 10 次取中位数（2026-09 实测）。</p>
+<table>
+  <tr>
+    <th>工具</th><th>冷构建</th><th>热构建</th><th>配置文件数</th><th>常驻内存</th>
+  </tr>
+  <tr><td>锈钉 RustNail 3.4.1</td><td>41.6 s</td><td>1.1 s</td><td>1</td><td>0 MB</td></tr>
+  <tr><td>某主流工具 A</td><td>96.3 s</td><td>18.7 s</td><td>6</td><td>212 MB</td></tr>
+  <tr><td>某主流工具 B</td><td>73.5 s</td><td>9.4 s</td><td>4</td><td>158 MB</td></tr>
+</table>
+
+<h2 id="faq">常见问题</h2>
+<fieldset>
+  <legend>安装与升级</legend>
+  <p><strong>问：能装在 Windows 7 上吗？</strong></p>
+  <p>答：不能。最低支持 Windows 10 1903 / macOS 12 / Ubuntu 20.04。</p>
+  <p><strong>问：升级会动我的配置文件吗？</strong></p>
+  <p>答：不会。v3 起配置格式已冻结，官方承诺 v4 之前零破坏性变更。</p>
+</fieldset>
+
+<fieldset>
+  <legend>构建行为</legend>
+  <p><strong>问：缓存会不会占满我的硬盘？</strong></p>
+  <p>答：默认上限 5 GB，超出后按最久未命中顺序回收，可在 <code>rustnail.toml</code> 里改成别的数字。</p>
+  <p><strong>问：支持 monorepo 吗？</strong></p>
+  <p>答：支持。用 <code>[workspace]</code> 段声明子包，子包之间按依赖图并行构建，实测 12 子包项目并行度 8.2。</p>
+</fieldset>
+
+<blockquote>
+  <p>「界面丑是它的自我修养。我只关心一件事：按下回车之后，产物是不是昨天那份产物。三年了，都是。」<br>
+  —— 沈工，某自动驾驶公司基础架构组，锈钉付费用户第 731 天</p>
+</blockquote>
+
+<h2 id="subscribe">订阅更新</h2>
+<p>留下邮箱，每个稳定版发布时收到一封纯文本邮件。不发广告，不发周报，一年大概 6 封。</p>
+<form action="#" method="get">
+  <p>
+    <label for="email">邮箱：</label>
+    <input type="text" id="email" name="email" size="32">
+    <button type="submit">订阅</button>
+  </p>
+</form>
+
+<h2 id="changelog">更新日志（最近三条）</h2>
+<table>
+  <tr><th>版本</th><th>日期</th><th>要点</th></tr>
+  <tr><td>v3.4.1</td><td>2026-10-19</td><td>修复缓存回收缺陷（#2841）；错误信息补上行号列号。</td></tr>
+  <tr><td>v3.4.0</td><td>2026-09-02</td><td>新增 <code>[workspace]</code> monorepo 支持；冷构建提速 9%。</td></tr>
+  <tr><td>v3.3.2</td><td>2026-07-14</td><td>修了一个只在闰年 2 月 29 日触发的日期解析 bug。</td></tr>
+</table>
+
+<hr>
+
+<p>
+锈钉 RustNail · 由四人小团队维护 · <a href="#">源码仓库</a> · <a href="#">问题反馈</a> · <a href="#">赞助我们（其实不太需要）</a><br>
+<code>→ 本页最后更新：2026-10-19 · 用手写 HTML 直接发布，没有构建步骤 ←</code>
+</p>
+
+</body>
+</html>

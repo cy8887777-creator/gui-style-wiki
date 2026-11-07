@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晶格工坊 — 移动端</title>
+<style>
+:root{
+  --sky:#BFE3F2;
+  --ink:#1F3440;
+  --ink2:#3D5766;
+  --grass:#5A9E6F;
+  --dirt:#C9784A;
+  --orange:#FF9A3D;
+  --panel:#FFFFFF;
+  --panelhead:#E4F1F8;
+  --line:#9FC3D6;
+  --page:#EAF4F9;
+  --s:34px;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0;}
+html,body{height:100%;}
+body{
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--page);color:var(--ink);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.px{font-family:Consolas,"Courier New",monospace;font-weight:700;letter-spacing:2px;}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer;}
+svg{display:block;}
+
+/* 顶栏 */
+header{
+  height:52px;flex:0 0 52px;background:var(--panel);
+  border-bottom:2px solid var(--ink);
+  display:flex;align-items:center;gap:10px;padding:0 14px;
+}
+.avatar{width:28px;height:28px;background:var(--grass);position:relative;flex:0 0 28px;}
+.avatar i{position:absolute;inset:0;}
+.avatar .lt{background:#7FBF94;clip-path:polygon(50% 0,100% 25%,50% 50%,0 25%);}
+.avatar .ll{background:#46815A;clip-path:polygon(0 25%,50% 50%,50% 100%,0 75%);}
+.avatar .lr{background:#3E7350;clip-path:polygon(50% 50%,100% 25%,100% 75%,50% 100%);}
+.htitle{flex:1;min-width:0;}
+.htitle b{font-size:14px;display:block;}
+.htitle span{font-size:11px;color:var(--ink2);}
+.iconbtn{width:34px;height:34px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;background:var(--panel);flex:0 0 34px;}
+.iconbtn.on{border-color:var(--ink);background:var(--panelhead);}
+
+/* 场景查看器 */
+.viewer{flex:1;position:relative;background:var(--sky);overflow:hidden;min-height:0;}
+.viewer::before{
+  content:"";position:absolute;width:72px;height:12px;background:#FFFFFF;
+  top:40px;left:10%;box-shadow:96px 70px 0 0 #FFFFFF,220px -10px 0 0 #EDF7FB;
+}
+.scenetag{
+  position:absolute;top:12px;left:12px;background:var(--panel);
+  border:2px solid var(--ink);padding:7px 10px;font-size:12px;z-index:5;
+}
+.scenetag b{font-size:13px;}
+.scenetag .v{color:var(--orange);font-weight:700;margin-left:6px;}
+.scenetag .sub{color:var(--ink2);font-size:10px;margin-top:2px;}
+.chips{
+  position:absolute;left:12px;right:12px;bottom:12px;z-index:5;
+  display:flex;gap:8px;
+}
+.chip{
+  flex:1;background:var(--panel);border:2px solid var(--ink);
+  text-align:center;padding:7px 2px 5px;
+}
+.chip b{display:block;font-size:16px;font-family:Consolas,monospace;}
+.chip span{font-size:10px;color:var(--ink2);}
+
+/* 体素世界 */
+.viewport{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.world{
+  position:absolute;left:50%;top:50%;
+  width:272px;height:272px;margin:-136px 0 0 -136px;
+  transform-style:preserve-3d;
+  animation:spin 90s linear infinite;
+}
+@keyframes spin{
+  from{transform:rotateX(60deg) rotateZ(45deg);}
+  to{transform:rotateX(60deg) rotateZ(405deg);}
+}
+.tile{position:absolute;width:var(--s);height:var(--s);background:#D6ECF6;cursor:pointer;}
+.tile i{position:absolute;inset:0;background:#A9CFE0;}
+.tile i{clip-path:polygon(0 0,100% 0,100% 2px,0 2px,0 0,2px 0,2px 100%,0 100%);}
+.tile.hot{background:#FFE9CF;}
+.cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;pointer-events:none;}
+.lift{position:absolute;inset:0;transform-style:preserve-3d;}
+.lift.drop{animation:drop .38s steps(7,end) both;}
+@keyframes drop{from{transform:translateZ(300px);}to{transform:translateZ(0px);}}
+.lift.bob{animation:bob 2.6s steps(4,end) infinite alternate;}
+@keyframes bob{from{transform:translateZ(0);}to{transform:translateZ(22px);}}
+.f{position:absolute;left:0;top:0;width:var(--s);height:var(--s);}
+.ft{transform:translateZ(var(--s));}
+.fy{transform-origin:bottom;transform:rotateX(-90deg);}
+.fx{left:100%;transform-origin:left;transform:rotateY(-90deg);}
+
+/* 建造操作区 */
+.build{flex:0 0 auto;background:var(--panel);border-top:2px solid var(--ink);}
+.matrow{display:flex;gap:12px;padding:12px 14px 8px;overflow-x:auto;}
+.swbtn{flex:0 0 auto;text-align:center;}
+.sw{position:relative;width:34px;height:34px;margin:0 auto;display:block;}
+.sw i{position:absolute;inset:0;}
+.sw .st{clip-path:polygon(50% 0,100% 25%,50% 50%,0 25%);}
+.sw .sl{clip-path:polygon(0 25%,50% 50%,50% 100%,0 75%);}
+.sw .sr{clip-path:polygon(50% 50%,100% 25%,100% 75%,50% 100%);}
+.swbtn.on .sw{outline:2px solid var(--ink);outline-offset:2px;}
+.swbtn .nm{display:block;font-size:10px;color:var(--ink2);margin-top:5px;}
+.actions{display:flex;gap:8px;padding:4px 14px 12px;}
+.act{
+  flex:1;border:2px solid var(--line);padding:9px 0;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13px;color:var(--ink2);
+}
+.act.on{border-color:var(--ink);background:var(--panelhead);color:var(--ink);font-weight:700;}
+.tip{padding:0 14px 10px;font-size:11px;color:var(--ink2);}
+.tip b{color:var(--orange);}
+
+/* 底部 Tab 栏 */
+.tabbar{
+  height:56px;flex:0 0 56px;background:var(--panel);
+  border-top:2px solid var(--ink);
+  display:flex;
+}
+.tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:10px;color:var(--ink2);
+}
+.tab.on{color:var(--ink);font-weight:700;background:var(--panelhead);}
+.tab .sq{width:18px;height:18px;position:relative;}
+.tab .sq i{position:absolute;left:0;width:18px;height:5px;background:var(--ink2);}
+.tab.on .sq i{background:var(--ink);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="avatar"><i class="lt"></i><i class="ll"></i><i class="lr"></i></div>
+  <div class="htitle"><b>曙光群岛 · 主塔 <span class="px" style="color:var(--orange)">v1.4</span></b><span>10:24 自动存档 · 方块匠·阿栗</span></div>
+  <button class="iconbtn" title="分享">
+    <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M2 2h5v2H4v8h8V9h2v5H2V2zm9 0h3v3h-2V4l-4 4-1-1 4-4h-2V2z" fill="#1F3440"/></svg>
+  </button>
+  <button class="iconbtn on" title="旋转视角">
+    <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M8 2a6 6 0 013 .8h-1v2h3v-2h-.4A7 7 0 108 15v-2a5 5 0 110-10v2h2V2H8zM7 6h2v5H7V6z" fill="#1F3440"/></svg>
+  </button>
+</header>
+
+<section class="viewer" id="stage">
+  <div class="scenetag">
+    <div><b>移动预览</b><span class="v px">LIVE</span></div>
+    <div class="sub">与桌面端实时同步</div>
+  </div>
+  <div class="viewport">
+    <div class="world" id="world"></div>
+  </div>
+  <div class="chips">
+    <div class="chip"><b id="stBlocks">0</b><span>方块</span></div>
+    <div class="chip"><b id="stMats">6</b><span>材质</span></div>
+    <div class="chip"><b>8×8</b><span>地格</span></div>
+  </div>
+</section>
+
+<div class="build">
+  <div class="matrow" id="swatches"></div>
+  <div class="actions">
+    <button class="act on" id="btnPlace">
+      <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"><path d="M7 1l4 2.5L7 6 3 3.5 7 1zM3 5l3 1.8V12L3 10.2V5zm8 0v5.2L8 12V6.8L11 5z" fill="#3D5766"/></svg>
+      放置
+    </button>
+    <button class="act" id="btnErase">
+      <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"><path d="M3 3h8v2H5v2h6v4H3V9h6V7H3V3z" fill="#3D5766"/></svg>
+      删除
+    </button>
+    <button class="act" id="btnLayers">
+      <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"><path d="M7 1l5 3-5 3-5-3 5-3zM2 8l5 3 5-3v2l-5 3-5-3V8z" fill="#3D5766"/></svg>
+      图层
+    </button>
+  </div>
+  <div class="tip" id="tip">选中材质后<b>点击地格</b>放置方块 · 长按可连续堆高</div>
+</div>
+
+<nav class="tabbar">
+  <div class="tab on">
+    <div class="sq"><i style="top:2px"></i><i style="top:8px"></i><i style="top:14px"></i></div>场景
+  </div>
+  <div class="tab">
+    <div class="sq"><i style="top:2px;left:2px;width:9px"></i><i style="top:8px;left:8px;width:8px"></i></div>建造
+  </div>
+  <div class="tab">
+    <div class="sq"><i style="top:2px"></i><i style="top:8px;width:12px;left:3px"></i><i style="top:14px;width:8px;left:5px"></i></div>社区
+  </div>
+  <div class="tab">
+    <div class="sq"><i style="top:2px;left:5px;width:8px;height:8px"></i><i style="top:12px;width:18px"></i></div>我的
+  </div>
+</nav>
+
+<script>
+var MATS = {
+  grass:{name:'草方块', top:'#7FBF94', side:'#5A9E6F', dark:'#46815A'},
+  dirt :{name:'土方块', top:'#DA9166', side:'#C9784A', dark:'#A55F37'},
+  stone:{name:'石方块', top:'#B9C2CC', side:'#98A2AE', dark:'#7E8894'},
+  wood :{name:'橘木块', top:'#FFB066', side:'#FF9A3D', dark:'#D97E28'},
+  water:{name:'水方块', top:'#9AD3E8', side:'#7FC0DA', dark:'#63A6C4'},
+  snow :{name:'雪方块', top:'#EDF6F9', side:'#D3E4EC', dark:'#B7D2DE'}
+};
+var S=34, N=8;
+var cols={};
+function setCol(x,y,h,mat){ cols[x+','+y]={h:h,mat:mat}; }
+/* 地形：草原环 + 水塘 + 雪丘 */
+for(var i=0;i<N;i++){ setCol(i,0,1,'grass'); setCol(i,N-1,1,'grass'); setCol(0,i,1,'grass'); setCol(N-1,i,1,'grass'); }
+setCol(1,2,1,'water'); setCol(2,2,1,'water'); setCol(1,3,1,'water');
+setCol(6,1,2,'snow'); setCol(6,2,1,'stone');
+setCol(2,6,2,'grass'); setCol(1,6,1,'dirt');
+/* 主塔：石环 + 高芯 + 木门 */
+[[3,3],[4,3],[3,4]].forEach(function(c){ setCol(c[0],c[1],3,'stone'); });
+setCol(4,4,4,'stone'); setCol(3,4,2,'wood');
+/* 装饰：塔顶灯标 + 浮空灯块 */
+var decor=[{x:4,y:4,z:4,mat:'wood'},{x:6,y:6,z:3,mat:'wood',bob:true}];
+
+var world=document.getElementById('world');
+function faceDiv(cls,color){ var d=document.createElement('i'); d.className='f '+cls; d.style.background=color; return d; }
+function makeCube(x,y,z,mat,extra){
+  var m=MATS[mat];
+  var c=document.createElement('div'); c.className='cube';
+  c.style.transform='translate3d('+(x*S)+'px,'+(y*S)+'px,'+(z*S)+'px)';
+  var lift=document.createElement('div'); lift.className='lift'+(extra?' '+extra:'');
+  lift.appendChild(faceDiv('ft',m.top));
+  lift.appendChild(faceDiv('fy',m.side));
+  lift.appendChild(faceDiv('fx',m.dark));
+  c.appendChild(lift);
+  return c;
+}
+function renderAll(){
+  world.innerHTML='';
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+    var t=document.createElement('div'); t.className='tile';
+    t.style.transform='translate3d('+(x*S)+'px,'+(y*S)+'px,0)';
+    t.dataset.x=x; t.dataset.y=y;
+    t.appendChild(document.createElement('i'));
+    world.appendChild(t);
+  }
+  var k=0;
+  Object.keys(cols).forEach(function(key){
+    var p=key.split(','), x=+p[0], y=+p[1], c=cols[key];
+    for(var z=0;z<c.h;z++){
+      var cu=makeCube(x,y,z,c.mat,'drop');
+      cu.querySelector('.lift').style.animationDelay=Math.min(k*26,1200)+'ms';
+      world.appendChild(cu); k++;
+    }
+  });
+  decor.forEach(function(d,i){
+    var cu=makeCube(d.x,d.y,d.z,d.mat,d.bob?'bob':'drop');
+    if(!d.bob) cu.querySelector('.lift').style.animationDelay=(1200+i*160)+'ms';
+    world.appendChild(cu);
+  });
+  updateStats();
+}
+var curMat='stone', curTool='place';
+function placeAt(x,y){
+  var key=x+','+y, c=cols[key];
+  if(curTool==='erase'){
+    if(!c||c.h===0) return;
+    c.h--; if(c.h===0) delete cols[key];
+  }else{
+    if(c&&c.h>=5) return;
+    if(!c) c=cols[key]={h:0,mat:curMat};
+    c.h++;
+  }
+  renderAll();
+}
+world.addEventListener('click',function(ev){
+  var t=ev.target.closest('.tile'); if(t) placeAt(+t.dataset.x,+t.dataset.y);
+});
+/* 材质横滑色板 */
+var swBox=document.getElementById('swatches');
+Object.keys(MATS).forEach(function(k){
+  var m=MATS[k];
+  var b=document.createElement('button'); b.className='swbtn'+(k===curMat?' on':'');
+  b.innerHTML='<span class="sw"><i class="st" style="background:'+m.top+'"></i><i class="sl" style="background:'+m.side+'"></i><i class="sr" style="background:'+m.dark+'"></i></span><span class="nm">'+m.name+'</span>';
+  b.onclick=function(){ curMat=k;
+    document.querySelectorAll('.swbtn').forEach(function(e){e.classList.remove('on');});
+    b.classList.add('on'); setTool('place'); };
+  swBox.appendChild(b);
+});
+/* 工具 */
+function setTool(t){ curTool=t;
+  document.getElementById('btnPlace').classList.toggle('on',t==='place');
+  document.getElementById('btnErase').classList.toggle('on',t==='erase');
+  document.getElementById('tip').innerHTML = t==='erase'
+    ? '点<b>点击地格</b>移除最上层的方块'
+    : '选中材质后<b>点击地格</b>放置方块 · 长按可连续堆高';
+}
+document.getElementById('btnPlace').onclick=function(){ setTool('place'); };
+document.getElementById('btnErase').onclick=function(){ setTool('erase'); };
+document.getElementById('btnLayers').onclick=function(){ setTool('erase'); };
+/* 统计实算 */
+function updateStats(){
+  var total=0, per={};
+  Object.keys(cols).forEach(function(key){ var c=cols[key]; total+=c.h; per[c.mat]=(per[c.mat]||0)+c.h; });
+  decor.forEach(function(d){ total++; per[d.mat]=(per[d.mat]||0)+1; });
+  document.getElementById('stBlocks').textContent=total;
+  document.getElementById('stMats').textContent=Object.keys(per).length;
+}
+renderAll();
+</script>
+</body>
+</html>

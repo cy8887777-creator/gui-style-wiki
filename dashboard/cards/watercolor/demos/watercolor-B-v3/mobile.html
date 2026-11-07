@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青研画室 · 水彩研习社（移动版）</title>
+<style>
+:root{
+  --paper:#FBF9F4;
+  --ink:#2E3A52;
+  --ink-soft:#5A6478;
+  --pink:#E88AA0;
+  --blue:#4A6FA5;
+  --yellow:#FFD23F;
+  --pink-soft:rgba(232,138,160,0.28);
+  --blue-soft:rgba(74,111,165,0.22);
+  --yellow-soft:rgba(255,210,63,0.24);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Georgia,"Songti SC","Noto Serif SC","SimSun",serif;
+  line-height:1.75;
+  overflow-x:hidden;
+  max-width:640px;
+  margin:0 auto;
+}
+h1,h2,h3{font-weight:400;line-height:1.3}
+a{color:inherit;text-decoration:none}
+.wrap{padding:0 22px;position:relative;z-index:2}
+.wash{position:absolute;border-radius:50%;mix-blend-mode:multiply;pointer-events:none;z-index:0}
+.wash.breath{animation:breathe 11s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.paper-grain{
+  position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+  background-image:radial-gradient(rgba(46,58,82,.028) 1px,transparent 1px);
+  background-size:5px 5px;
+}
+
+/* ===== 顶栏：精简，抽屉 ===== */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;
+  background:rgba(251,249,244,0.88);
+  backdrop-filter:blur(6px);
+  border-bottom:none;
+}
+.topbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-8px;height:12px;border-radius:50%;
+  background:var(--blue-soft);opacity:.6;pointer-events:none;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{display:block}
+.logo-name{font-size:18px;letter-spacing:2px}
+.logo-name i{color:var(--blue);font-style:italic}
+.menu-btn{
+  border:none;background:none;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px;
+}
+.menu-btn span{display:block;width:22px;height:1.5px;background:var(--ink);border-radius:2px}
+.drawer{
+  position:fixed;inset:0;z-index:30;visibility:hidden;
+}
+.drawer.open{visibility:visible}
+.drawer-mask{position:absolute;inset:0;background:rgba(46,58,82,0.22);opacity:0;transition:opacity .3s ease}
+.drawer.open .drawer-mask{opacity:1}
+.drawer-panel{
+  position:absolute;top:0;right:0;bottom:0;width:min(76%,300px);
+  background:var(--paper);padding:32px 30px;
+  transform:translateX(100%);transition:transform .3s ease;
+}
+.drawer.open .drawer-panel{transform:translateX(0)}
+.drawer-panel .d-wash{position:absolute;left:-60px;top:30%;width:200px;height:180px;border-radius:50%;background:var(--pink-soft);mix-blend-mode:multiply;pointer-events:none}
+.drawer-panel nav a{display:block;font-size:17px;padding:16px 0;color:var(--ink);border-bottom:1px dashed rgba(46,58,82,.18)}
+.drawer-panel nav a:active{color:var(--blue)}
+.drawer-close{border:none;background:none;font-size:22px;color:var(--ink-soft);font-family:inherit;cursor:pointer;margin-bottom:18px}
+
+/* ===== 首屏 ===== */
+.hero{position:relative;padding:52px 0 96px;overflow:visible}
+.hero-blobs .w1{width:340px;height:290px;right:-90px;top:-30px;background:var(--blue-soft)}
+.hero-blobs .w2{width:250px;height:220px;right:-30px;top:150px;background:var(--pink-soft)}
+.hero-blobs .w3{width:180px;height:160px;left:-50px;top:260px;background:var(--yellow-soft)}
+.kicker{font-size:12px;letter-spacing:5px;color:var(--ink-soft);display:inline-block;position:relative;padding:0 4px 2px}
+.kicker::after{content:"";position:absolute;left:0;right:-6px;bottom:-2px;height:7px;border-radius:50%;background:var(--yellow-soft)}
+.hero h1{font-size:36px;margin:20px 0 0;letter-spacing:1px}
+.hero h1 .light{font-style:italic;color:var(--blue)}
+.hero-sub{font-size:14px;color:var(--ink-soft);margin-top:16px;max-width:300px}
+.hero-actions{margin-top:32px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.btn-wash{position:relative;font-family:inherit;font-size:15px;color:var(--ink);border:none;background:none;cursor:pointer;padding:10px 24px;letter-spacing:2px}
+.btn-wash::before{
+  content:"";position:absolute;inset:-3px -12px;z-index:-1;border-radius:46% 54% 52% 48%/55% 48% 55% 45%;
+  background:var(--pink-soft);transition:transform .3s ease;
+}
+.btn-wash:active::before{transform:scale(1.06)}
+.btn-ghost{font-size:14px;color:var(--ink-soft);border-bottom:1px dashed var(--blue);padding-bottom:3px}
+.hero-card{position:relative;margin-top:44px;padding:26px 22px 24px}
+.hero-card .c-wash{position:absolute;inset:-14px -8px;z-index:-1;border-radius:60% 40% 55% 45%/48% 58% 42% 52%;background:var(--blue-soft)}
+.hero-card .c-wash2{position:absolute;inset:24px -18px -10px 30px;z-index:-2;border-radius:50%;background:var(--pink-soft);mix-blend-mode:multiply}
+.hero-card h3{font-size:17px;margin-bottom:10px}
+.hero-card p{font-size:13px;color:var(--ink-soft)}
+.hero-card .meta{margin-top:14px;font-size:12px;display:flex;gap:16px;flex-wrap:wrap}
+.hero-card .meta b{font-weight:400;font-style:italic;color:var(--blue);font-size:14px}
+.ink-note{display:block;margin-top:30px;font-size:12px;color:var(--ink-soft);font-style:italic;transform:rotate(-2deg)}
+
+/* ===== 分区 ===== */
+section{position:relative;padding:64px 0}
+.sec-head{margin-bottom:36px}
+.sec-head h2{font-size:25px;letter-spacing:2px;position:relative;display:inline-block;z-index:1}
+.sec-head h2 i{font-style:italic;color:var(--pink)}
+.sec-head .sec-wash{position:absolute;left:-16px;top:-10px;width:90px;height:40px;border-radius:50%;background:var(--yellow-soft);z-index:-1}
+.sec-head p{margin-top:12px;color:var(--ink-soft);font-size:13px}
+
+/* 课程：单列卡片流 */
+.course-list{display:flex;flex-direction:column;gap:34px;position:relative;z-index:1}
+.course-card{position:relative;padding:24px 20px 24px}
+.course-card .cc-wash{position:absolute;inset:-12px -6px;z-index:-1;border-radius:52% 48% 55% 45%/48% 55% 45% 55%}
+.course-card:nth-child(1) .cc-wash{background:var(--blue-soft)}
+.course-card:nth-child(2) .cc-wash{background:var(--pink-soft)}
+.course-card:nth-child(3) .cc-wash{background:var(--yellow-soft)}
+.course-card .tag{font-size:11px;letter-spacing:2px;color:var(--ink-soft)}
+.course-card h3{font-size:18px;margin:8px 0 10px}
+.course-card p{font-size:13px;color:var(--ink-soft)}
+.course-card li{font-size:12px;color:var(--ink-soft);padding:3px 0;display:flex;gap:8px;align-items:center;list-style:none}
+.course-card .row{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;font-size:12px}
+.course-card .row .price{font-style:italic;color:var(--blue);font-size:15px}
+
+/* 作品：两列小画框 */
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gal-item{position:relative;padding:16px 10px 12px;text-align:center}
+.gal-item .g-wash{position:absolute;inset:0;z-index:-1;border-radius:56% 44% 48% 52%/50% 56% 44% 50%}
+.gal-item:nth-child(1) .g-wash{background:var(--pink-soft)}
+.gal-item:nth-child(2) .g-wash{background:var(--blue-soft)}
+.gal-item:nth-child(3) .g-wash{background:var(--yellow-soft)}
+.gal-item:nth-child(4) .g-wash{background:var(--blue-soft);opacity:.7}
+.gal-item svg{display:block;margin:2px auto 10px;width:100%;height:auto}
+.gal-item .g-name{font-size:13px}
+.gal-item .g-by{font-size:11px;color:var(--ink-soft);font-style:italic;margin-top:2px}
+
+/* 报名 */
+.join-form{position:relative;padding:30px 22px 28px;margin-top:28px}
+.join-form .f-wash{position:absolute;inset:-16px -8px;z-index:-1;border-radius:48% 52% 55% 45%/52% 48% 55% 45%;background:var(--blue-soft)}
+.join-form .f-wash2{position:absolute;inset:34% -20px -14px 50%;z-index:-2;border-radius:50%;background:var(--pink-soft);mix-blend-mode:multiply}
+.field{margin-bottom:20px;position:relative}
+.field label{display:block;font-size:12px;letter-spacing:2px;color:var(--ink-soft);margin-bottom:6px}
+.field input,.field select{
+  width:100%;border:none;background:transparent;font-family:inherit;font-size:15px;color:var(--ink);
+  padding:5px 2px 9px;outline:none;border-bottom:1px solid rgba(46,58,82,.25);transition:border-color .3s ease;
+}
+.field input:focus,.field select:focus{border-bottom-color:var(--blue)}
+.field .focus-wash{
+  position:absolute;left:0;right:0;bottom:-5px;height:9px;border-radius:50%;
+  background:var(--pink-soft);opacity:0;transform:scaleX(.3);transition:all .3s ease;pointer-events:none;
+}
+.field input:focus ~ .focus-wash,.field select:focus ~ .focus-wash{opacity:1;transform:scaleX(1)}
+.form-foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.form-foot .hint{font-size:11px;color:var(--ink-soft);font-style:italic}
+.quote{margin-top:24px;font-style:italic;font-size:13px;color:var(--blue);position:relative;padding-left:16px}
+.quote::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:7px;border-radius:50%;background:var(--blue-soft)}
+
+footer{position:relative;padding:44px 0 90px;margin-top:20px}
+.foot-inner{font-size:12px;color:var(--ink-soft)}
+.foot-inner .seal{display:block;margin-top:12px;font-style:italic;color:var(--blue);letter-spacing:2px}
+
+/* 底部快捷条（移动习惯） */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  display:flex;justify-content:space-around;align-items:center;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(251,249,244,0.92);backdrop-filter:blur(6px);
+}
+.tabbar::before{content:"";position:absolute;left:6%;right:6%;top:-6px;height:10px;border-radius:50%;background:var(--blue-soft);opacity:.55}
+.tabbar a,.tabbar button{
+  border:none;background:none;font-family:inherit;font-size:12px;color:var(--ink-soft);
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;letter-spacing:1px;
+}
+.tabbar a.active,.tabbar button.hot{color:var(--ink)}
+.tabbar svg{opacity:.85}
+
+@media (min-width:641px){
+  body{max-width:640px}
+}
+</style>
+</head>
+<body>
+<div class="paper-grain"></div>
+
+<div class="topbar">
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 34 34" fill="none">
+      <path d="M17 4 C24 8 29 14 28 20 C27 26 22 30 17 30 C12 30 7 26 6 20 C5 14 10 8 17 4 Z" stroke="#4A6FA5" stroke-width="1.2" fill="rgba(74,111,165,0.18)"/>
+      <path d="M12 19 C14 15 20 14 22 17" stroke="#E88AA0" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+      <circle cx="15" cy="21" r="1.4" fill="#E88AA0"/>
+    </svg>
+    <span class="logo-name">青研<i>画室</i></span>
+  </div>
+  <button class="menu-btn" aria-label="打开菜单" onclick="openDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-mask" onclick="closeDrawer()"></div>
+  <div class="drawer-panel">
+    <div class="d-wash"></div>
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="关闭"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4 L14 14 M14 4 L4 14" stroke="#5A6478" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+    <nav>
+      <a href="#courses" onclick="closeDrawer()">研习课程</a>
+      <a href="#gallery" onclick="closeDrawer()">学员作品</a>
+      <a href="#join" onclick="closeDrawer()">入社方式</a>
+      <a href="#about" onclick="closeDrawer()">画室记事</a>
+    </nav>
+    <p style="margin-top:26px;font-size:12px;color:#5A6478;font-style:italic">每周六 10:00 开课 · 湿纸常备</p>
+  </div>
+</div>
+
+<!-- 首屏 -->
+<div class="hero">
+  <div class="wash breath hero-blobs w1" style="position:absolute"></div>
+  <div class="wash breath hero-blobs w2" style="position:absolute;animation-delay:-4s"></div>
+  <div class="wash breath hero-blobs w3" style="position:absolute;animation-delay:-8s"></div>
+  <div class="wrap">
+    <span class="kicker">水彩研习社 · 每周六开课</span>
+    <h1>让颜料在<span class="light">湿纸</span>上自己散步</h1>
+    <p class="hero-sub">青研画室只教一件事：控制水，而不是控制笔。霞粉与雾蓝，会在纸上自然相遇。</p>
+    <div class="hero-actions">
+      <button class="btn-wash" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">预约免费试听</button>
+      <a class="btn-ghost" href="#courses">先看看课程</a>
+    </div>
+    <div class="hero-card">
+      <div class="c-wash"></div>
+      <div class="c-wash2"></div>
+      <h3>下一期 · 秋季湿画班</h3>
+      <p>从「一朵晕开的绣球」画起，四周完成一幅 wet-in-wet 全程作品。</p>
+      <div class="meta">
+        <span>开课 <b>11.15</b></span>
+        <span>席位 <b>12/16</b></span>
+        <span>课时 <b>48h</b></span>
+      </div>
+    </div>
+    <span class="ink-note">—— 颜色靠水移动，不靠笔刷涂抹</span>
+  </div>
+</div>
+
+<!-- 课程 -->
+<section id="courses">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="sec-wash"></span>三条研习<i>水路</i></h2>
+      <p>按水的胆量分班，谨慎与奔放之间还有漫长练习。</p>
+    </div>
+    <div class="course-list">
+      <div class="course-card">
+        <div class="cc-wash"></div>
+        <span class="tag">入门 · 干底 wet-on-dry</span>
+        <h3>清晰边缘训练营</h3>
+        <p>在干纸上一层层叠出透明色阶，学会留出纸白。适合完全没碰过水彩的你。</p>
+        <ul>
+          <li><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 12 L12 3" stroke="#4A6FA5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>8 周制 · 每周六 3 小时 · 结课画三层玻璃杯静物</li>
+        </ul>
+        <div class="row"><span>小班 12 人</span><span class="price">¥ 1,280</span></div>
+      </div>
+      <div class="course-card">
+        <div class="cc-wash"></div>
+        <span class="tag">进阶 · 湿底 wet-in-wet</span>
+        <h3>水痕与渗透实验</h3>
+        <p>追逐 backrun 菜花状水痕，让相邻色相在湿区自由渗透。需基础结业或同等练习量。</p>
+        <ul>
+          <li><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 12 L12 3" stroke="#E88AA0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>10 周制 · 每周日 3 小时 · 结课画雨后街景大幅</li>
+        </ul>
+        <div class="row"><span>小班 10 人</span><span class="price">¥ 1,860</span></div>
+      </div>
+      <div class="course-card">
+        <div class="cc-wash"></div>
+        <span class="tag">主题 · 颜料沉淀 granulation</span>
+        <h3>矿物色四季志</h3>
+        <p>用沉淀性矿物颜料画四季天色，看颗粒在纸纹里安家。每期只画一个季节。</p>
+        <ul>
+          <li><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 12 L12 3" stroke="#B8912A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>6 周制 · 周三晚 2.5 小时 · 结课画冬暮云层组画</li>
+        </ul>
+        <div class="row"><span>小班 14 人</span><span class="price">¥ 1,420</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 学员作品 -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="sec-wash" style="background:var(--pink-soft)"></span>本季学员<i>四幅</i></h2>
+      <p>每一幅都留着水自己走过的路，我们不改笔，只装裱。</p>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item">
+        <div class="g-wash"></div>
+        <svg viewBox="0 0 120 110" fill="none">
+          <ellipse cx="60" cy="52" rx="40" ry="34" fill="rgba(232,138,160,0.35)"/>
+          <ellipse cx="46" cy="46" rx="22" ry="18" fill="rgba(74,111,165,0.28)" style="mix-blend-mode:multiply"/>
+          <path d="M28 82 C44 70 78 68 94 78" stroke="#2E3A52" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 5" fill="none"/>
+        </svg>
+        <div class="g-name">窗边的绣球</div>
+        <div class="g-by">学员 · 阿澈</div>
+      </div>
+      <div class="gal-item">
+        <div class="g-wash"></div>
+        <svg viewBox="0 0 120 110" fill="none">
+          <path d="M18 86 C34 60 52 44 66 22 C80 44 98 60 106 86 Z" fill="rgba(74,111,165,0.30)"/>
+          <path d="M40 86 C52 68 60 56 66 42" stroke="rgba(255,210,63,0.45)" stroke-width="10" stroke-linecap="round" fill="none" style="mix-blend-mode:multiply"/>
+          <path d="M30 92 C50 86 74 86 92 92" stroke="#2E3A52" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 5" fill="none"/>
+        </svg>
+        <div class="g-name">山径的雾</div>
+        <div class="g-by">学员 · 之遥</div>
+      </div>
+      <div class="gal-item">
+        <div class="g-wash"></div>
+        <svg viewBox="0 0 120 110" fill="none">
+          <circle cx="60" cy="44" r="30" fill="rgba(255,210,63,0.35)"/>
+          <circle cx="50" cy="38" r="16" fill="rgba(232,138,160,0.30)" style="mix-blend-mode:multiply"/>
+          <path d="M30 84 C48 76 76 76 92 84" stroke="#2E3A52" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 5" fill="none"/>
+        </svg>
+        <div class="g-name">落进杯里的黄昏</div>
+        <div class="g-by">学员 · 麦冬</div>
+      </div>
+      <div class="gal-item">
+        <div class="g-wash"></div>
+        <svg viewBox="0 0 120 110" fill="none">
+          <path d="M20 60 C36 34 50 30 62 44 C76 60 92 58 102 40 L102 84 L20 84 Z" fill="rgba(74,111,165,0.26)"/>
+          <path d="M20 66 C40 56 60 62 78 54" stroke="rgba(232,138,160,0.4)" stroke-width="9" stroke-linecap="round" fill="none" style="mix-blend-mode:multiply"/>
+          <path d="M26 90 C48 84 76 84 96 90" stroke="#2E3A52" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 5" fill="none"/>
+        </svg>
+        <div class="g-name">十一月的水汽</div>
+        <div class="g-by">学员 · 小满</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 报名 -->
+<section id="join">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="sec-wash" style="background:var(--blue-soft)"></span>来画室<i>坐一个下午</i></h2>
+      <p>试听免费，画具全包，只需带来一点对水的耐心。</p>
+    </div>
+    <p class="quote">「我们不改你的画，我们只是把纸打湿。」—— 主理人 沈青研</p>
+    <div class="join-form">
+      <div class="f-wash"></div>
+      <div class="f-wash2"></div>
+      <div class="field">
+        <label>怎么称呼你</label>
+        <input type="text" placeholder="例如：林一水" id="f-name">
+        <span class="focus-wash"></span>
+      </div>
+      <div class="field">
+        <label>联系邮箱</label>
+        <input type="email" placeholder="you@example.com" id="f-mail">
+        <span class="focus-wash"></span>
+      </div>
+      <div class="field">
+        <label>想走哪条水路</label>
+        <select id="f-course">
+          <option>清晰边缘训练营（入门）</option>
+          <option>水痕与渗透实验（进阶）</option>
+          <option>矿物色四季志（主题）</option>
+          <option>还没想好，先试听</option>
+        </select>
+        <span class="focus-wash"></span>
+      </div>
+      <div class="form-foot">
+        <span class="hint">提交后两个工作日内回信</span>
+        <button class="btn-wash" onclick="submitJoin()">提交预约</button>
+      </div>
+      <p id="join-msg" style="display:none;margin-top:12px;font-size:13px;color:#4A6FA5;font-style:italic"></p>
+    </div>
+  </div>
+</section>
+
+<footer id="about">
+  <div class="wrap foot-inner">
+    青研画室 · 水彩研习社<br>每周六 10:00 – 13:00 · 湿纸常备 · 墨线自取
+    <span class="seal">青研 · 画于水到之处</span>
+  </div>
+</footer>
+
+<!-- 底部快捷条 -->
+<div class="tabbar">
+  <a href="#courses" class="active">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 15 C7 9 13 7 17 5" stroke="#4A6FA5" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="9" cy="12" rx="5" ry="4" fill="rgba(232,138,160,0.35)" style="mix-blend-mode:multiply"/></svg>
+    课程
+  </a>
+  <a href="#gallery">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#4A6FA5" stroke-width="1.2"/><path d="M5 13 C8 9 12 8 15 11" stroke="#E88AA0" stroke-width="1.1" stroke-linecap="round"/></svg>
+    作品
+  </a>
+  <button class="hot" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 3 C13 5 15 8 14.5 11 C14 14 12 16 10 16 C8 16 6 14 5.5 11 C5 8 7 5 10 3 Z" stroke="#4A6FA5" stroke-width="1.2" fill="rgba(255,210,63,0.3)"/></svg>
+    试听
+  </button>
+  <button onclick="openDrawer()">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 6 H16 M4 10 H13 M4 14 H16" stroke="#4A6FA5" stroke-width="1.2" stroke-linecap="round"/></svg>
+    更多
+  </button>
+</div>
+
+<script>
+function openDrawer(){document.getElementById('drawer').classList.add('open')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
+function submitJoin(){
+  var name=document.getElementById('f-name').value.trim();
+  var mail=document.getElementById('f-mail').value.trim();
+  var msg=document.getElementById('join-msg');
+  if(!name||!mail||mail.indexOf('@')<0){
+    msg.textContent='请填好称呼与有效邮箱，水才会找到你。';
+    msg.style.display='block';
+    return;
+  }
+  msg.textContent=name+'，已收到你的预约，回信正沿水路赶来。';
+  msg.style.display='block';
+}
+</script>
+</body>
+</html>

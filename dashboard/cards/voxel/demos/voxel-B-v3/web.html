@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>晶格工坊 LATTICA — 体素场景搭建平台</title>
+<style>
+:root{
+  --sky:#BFE3F2;
+  --ink:#1F3440;
+  --ink2:#3D5766;
+  --grass:#5A9E6F;
+  --dirt:#C9784A;
+  --orange:#FF9A3D;
+  --panel:#FFFFFF;
+  --panelhead:#E4F1F8;
+  --line:#9FC3D6;
+  --page:#EAF4F9;
+  --s:40px;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0;}
+html,body{height:100%;}
+body{
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--page);
+  color:var(--ink);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.px{font-family:Consolas,"Courier New",monospace;font-weight:700;letter-spacing:2px;}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer;}
+svg{display:block;}
+
+/* ===== 顶栏 ===== */
+header{
+  height:56px;flex:0 0 56px;background:var(--panel);
+  border-bottom:2px solid var(--ink);
+  display:flex;align-items:center;gap:24px;padding:0 20px;
+}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-cube{width:26px;height:26px;position:relative;}
+.logo-cube i{position:absolute;inset:0;}
+.logo-cube .lt{background:#7FBF94;clip-path:polygon(50% 0,100% 25%,50% 50%,0 25%);}
+.logo-cube .ll{background:var(--grass);clip-path:polygon(0 25%,50% 50%,50% 100%,0 75%);}
+.logo-cube .lr{background:#46815A;clip-path:polygon(50% 50%,100% 25%,100% 75%,50% 100%);}
+.brand{font-size:16px;}
+.brand b{letter-spacing:3px;}
+.brand span{color:var(--ink2);font-size:12px;margin-left:8px;letter-spacing:2px;}
+nav{display:flex;gap:4px;margin-left:16px;}
+nav button{
+  padding:8px 14px;font-size:14px;color:var(--ink2);
+  border:2px solid transparent;
+}
+nav button:hover{color:var(--ink);background:var(--panelhead);}
+nav button.on{color:var(--ink);border-color:var(--ink);background:var(--panelhead);font-weight:700;}
+.hright{margin-left:auto;display:flex;align-items:center;gap:14px;}
+.iconbtn{width:34px;height:34px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;background:var(--panel);}
+.iconbtn:hover{border-color:var(--ink);}
+.userbox{display:flex;align-items:center;gap:8px;font-size:13px;}
+.avatar{width:28px;height:28px;background:var(--grass);position:relative;overflow:hidden;}
+.avatar i{position:absolute;inset:0;}
+.avatar .lt{background:#7FBF94;clip-path:polygon(50% 0,100% 25%,50% 50%,0 25%);}
+.avatar .ll{background:#46815A;clip-path:polygon(0 25%,50% 50%,50% 100%,0 75%);}
+.avatar .lr{background:#3E7350;clip-path:polygon(50% 50%,100% 25%,100% 75%,50% 100%);}
+
+/* ===== 主区三栏 ===== */
+main{flex:1;display:flex;min-height:0;}
+
+/* 左工具栏 */
+.tools{
+  width:216px;flex:0 0 216px;background:var(--panel);
+  border-right:2px solid var(--ink);
+  display:flex;flex-direction:column;overflow-y:auto;
+}
+.sec{padding:14px 14px 16px;border-bottom:2px solid var(--panelhead);}
+.sec h3{font-size:12px;color:var(--ink2);letter-spacing:3px;margin-bottom:10px;}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.tool{
+  border:2px solid var(--line);padding:8px 6px 6px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-size:12px;color:var(--ink2);background:var(--panel);
+}
+.tool:hover{border-color:var(--ink);color:var(--ink);}
+.tool.on{border-color:var(--ink);background:var(--panelhead);color:var(--ink);font-weight:700;}
+.tool .key{font-size:10px;color:var(--ink2);letter-spacing:1px;}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.sw{position:relative;width:36px;height:36px;margin:0 auto;}
+.sw i{position:absolute;inset:0;}
+.sw .st{clip-path:polygon(50% 0,100% 25%,50% 50%,0 25%);}
+.sw .sl{clip-path:polygon(0 25%,50% 50%,50% 100%,0 75%);}
+.sw .sr{clip-path:polygon(50% 50%,100% 25%,100% 75%,50% 100%);}
+.swbtn{background:none;padding:0;border:2px solid transparent;}
+.swbtn.on{border-color:var(--ink);}
+.swbtn .nm{display:block;font-size:10px;color:var(--ink2);margin-top:4px;text-align:center;}
+.keys{font-size:12px;color:var(--ink2);line-height:2;}
+.keys b{color:var(--ink);font-family:Consolas,monospace;background:var(--panelhead);padding:1px 5px;border:1px solid var(--line);}
+
+/* 中央画布 */
+.stage{flex:1;position:relative;background:var(--sky);overflow:hidden;min-width:0;}
+.stage::before{ /* 远处像素云 */
+  content:"";position:absolute;width:96px;height:16px;background:#FFFFFF;
+  top:64px;left:8%;box-shadow:120px 90px 0 0 #FFFFFF,340px -20px 0 0 #EDF7FB,520px 130px 0 -2px #FFFFFF;
+}
+.chip{
+  position:absolute;top:16px;left:16px;background:var(--panel);
+  border:2px solid var(--ink);padding:10px 14px;font-size:13px;z-index:5;
+}
+.chip b{font-size:14px;}
+.chip .v{color:var(--orange);font-weight:700;margin-left:8px;}
+.chip .sub{color:var(--ink2);font-size:12px;margin-top:3px;}
+.zoom{position:absolute;right:16px;bottom:16px;display:flex;gap:8px;z-index:5;}
+.zoom button{width:38px;height:38px;border:2px solid var(--ink);background:var(--panel);font-size:18px;font-family:Consolas,monospace;font-weight:700;}
+.zoom button:hover{background:var(--panelhead);}
+.hint{
+  position:absolute;left:16px;bottom:16px;z-index:5;
+  background:#1F3440CC;color:#FFFFFF;padding:8px 12px;font-size:12px;
+}
+.hint b{color:var(--orange);}
+
+/* 体素世界 */
+.viewport{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:none;}
+.world{
+  position:absolute;left:50%;top:50%;
+  width:480px;height:480px;margin:-240px 0 0 -240px;
+  transform-style:preserve-3d;
+  animation:spin 96s linear infinite;
+}
+@keyframes spin{
+  from{transform:rotateX(60deg) rotateZ(45deg);}
+  to{transform:rotateX(60deg) rotateZ(405deg);}
+}
+.tile{
+  position:absolute;width:var(--s);height:var(--s);
+  background:#D6ECF6;cursor:pointer;
+}
+.tile i{position:absolute;inset:0;background:#A9CFE0;}
+.tile i{clip-path:polygon(0 0,100% 0,100% 2px,0 2px,0 0,2px 0,2px 100%,0 100%);}
+.tile:hover{background:#EDF7FB;}
+.tile.hot{background:#FFE9CF;}
+.cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;pointer-events:none;}
+.lift{position:absolute;inset:0;transform-style:preserve-3d;}
+.lift.drop{animation:drop .38s steps(7,end) both;}
+@keyframes drop{from{transform:translateZ(360px);}to{transform:translateZ(0px);}}
+.lift.bob{animation:bob 2.6s steps(4,end) infinite alternate;}
+@keyframes bob{from{transform:translateZ(0px);}to{transform:translateZ(26px);}}
+.f{position:absolute;left:0;top:0;width:var(--s);height:var(--s);}
+.ft{transform:translateZ(var(--s));}
+.fy{transform-origin:bottom;transform:rotateX(-90deg);}
+.fx{left:100%;transform-origin:left;transform:rotateY(-90deg);}
+
+/* 右面板 */
+.panel{
+  width:300px;flex:0 0 300px;background:var(--panel);
+  border-left:2px solid var(--ink);
+  overflow-y:auto;display:flex;flex-direction:column;
+}
+.psec{padding:14px 16px 16px;border-bottom:2px solid var(--panelhead);}
+.psec h3{font-size:13px;letter-spacing:3px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.psec h3 .more{font-size:11px;color:var(--ink2);letter-spacing:1px;}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;}
+.stat{border:2px solid var(--line);padding:10px 4px;}
+.stat b{display:block;font-size:20px;font-family:Consolas,monospace;}
+.stat span{font-size:11px;color:var(--ink2);}
+.mrow{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;}
+.mrow .tag{width:14px;height:14px;flex:0 0 14px;}
+.mrow .bar{flex:1;height:12px;background:var(--panelhead);position:relative;}
+.mrow .bar i{position:absolute;left:0;top:0;bottom:0;}
+.mrow .n{width:34px;text-align:right;font-family:Consolas,monospace;color:var(--ink2);}
+.layer{display:flex;align-items:center;gap:10px;padding:9px 10px;border:2px solid var(--line);margin-bottom:8px;font-size:13px;cursor:pointer;}
+.layer:hover{border-color:var(--ink);}
+.layer .eye{margin-left:auto;color:var(--ink2);}
+.layer.hid{opacity:.45;}
+.revs{font-size:12px;color:var(--ink2);}
+.rev{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--panelhead);align-items:baseline;}
+.rev b{font-family:Consolas,monospace;color:var(--ink);width:38px;flex:0 0 38px;}
+.rev.cur b{color:var(--orange);}
+.rev .who{margin-left:auto;}
+
+/* 底部状态栏 */
+footer{
+  height:34px;flex:0 0 34px;background:var(--ink);color:#CFE3EC;
+  display:flex;align-items:center;gap:0;font-size:12px;
+}
+footer .cell{padding:0 16px;border-right:1px solid #3D5766;height:100%;display:flex;align-items:center;gap:6px;}
+footer .cell b{color:#FFFFFF;font-family:Consolas,monospace;}
+footer .dot{width:8px;height:8px;background:var(--grass);}
+footer .ok{margin-left:auto;border-right:none;color:#9FD3AF;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-cube"><i class="lt"></i><i class="ll"></i><i class="lr"></i></div>
+    <div class="brand"><b>晶格工坊</b><span class="px">LATTICA VOXEL STUDIO</span></div>
+  </div>
+  <nav>
+    <button>我的场景</button>
+    <button class="on">编辑器</button>
+    <button>材质库</button>
+    <button>社区广场</button>
+    <button>教程</button>
+  </nav>
+  <div class="hright">
+    <button class="iconbtn" title="帮助">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M6 2h6v2H8v2H6V2zM4 6h2v2H4V6zm2 2h2v2H6V8zm2 2h2v2H8v-2zm-2 4h4v2H6v-2z" fill="#1F3440"/></svg>
+    </button>
+    <button class="iconbtn" title="设置">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M2 2h5v2H4v3H2V2zm7 0h5v5h-2V4H9V2zM2 9h2v3h3v2H2V9zm12 0h-2v3H9v2h5V9zM6 6h4v4H6V6z" fill="#1F3440"/></svg>
+    </button>
+    <div class="userbox"><div class="avatar"><i class="lt"></i><i class="ll"></i><i class="lr"></i></div>方块匠·阿栗</div>
+  </div>
+</header>
+
+<main>
+  <!-- 左：工具与材质 -->
+  <aside class="tools">
+    <div class="sec">
+      <h3 class="px">TOOLS 工具</h3>
+      <div class="toolgrid">
+        <button class="tool" data-tool="pick">
+          <svg width="18" height="18" viewBox="0 0 18 18" shape-rendering="crispEdges"><path d="M3 2h4v2h2v2h2v2h2v2h2v2h-2v2h-2v-2h-2v-2H7V10h2V8H7V6H5v2H3V2z" fill="#3D5766"/></svg>
+          选择<span class="key px">V</span>
+        </button>
+        <button class="tool on" data-tool="place">
+          <svg width="18" height="18" viewBox="0 0 18 18" shape-rendering="crispEdges"><path d="M9 2l5 3-5 3-5-3 5-3zM4 7l4 2v4l-4-2V7zm10 0v4l-4 2V9l4-2z" fill="#3D5766"/></svg>
+          放置<span class="key px">B</span>
+        </button>
+        <button class="tool" data-tool="erase">
+          <svg width="18" height="18" viewBox="0 0 18 18" shape-rendering="crispEdges"><path d="M4 4h10v2H6v2h8v6H4v-2h8v-2H4V4z" fill="#3D5766"/></svg>
+          删除<span class="key px">X</span>
+        </button>
+        <button class="tool" data-tool="brush">
+          <svg width="18" height="18" viewBox="0 0 18 18" shape-rendering="crispEdges"><path d="M6 2h6v2H8v4H6V2zM4 8h10v3H4V8zm2 3h6v2H8v3H6v-5z" fill="#3D5766"/></svg>
+          刷子<span class="key px">P</span>
+        </button>
+      </div>
+    </div>
+    <div class="sec">
+      <h3 class="px">PALETTE 材质</h3>
+      <div class="swatches" id="swatches"></div>
+    </div>
+    <div class="sec">
+      <h3 class="px">SHORTCUT 快捷键</h3>
+      <div class="keys">
+        <b>B</b> 放置方块<br>
+        <b>X</b> 删除方块<br>
+        <b>R</b> 旋转视角<br>
+        <b>Ctrl+Z</b> 撤销
+      </div>
+    </div>
+  </aside>
+
+  <!-- 中：体素画布 -->
+  <section class="stage" id="stage">
+    <div class="chip">
+      <div><b>曙光群岛 · 主塔</b><span class="v px">v1.4</span></div>
+      <div class="sub">上次存档：10:24 · 自动保存已开启</div>
+    </div>
+    <div class="viewport">
+      <div class="world" id="world"></div>
+    </div>
+    <div class="hint" id="hint">当前工具：<b id="toolName">放置</b> · 点击地格放置方块，再加一层试试堆塔</div>
+    <div class="zoom">
+      <button title="放大">+</button>
+      <button title="缩小">-</button>
+      <button title="复位视角" class="px">R</button>
+    </div>
+  </section>
+
+  <!-- 右：属性面板 -->
+  <aside class="panel">
+    <div class="psec">
+      <h3 class="px">SCENE 场景属性</h3>
+      <div class="stats">
+        <div class="stat"><b id="stGrid">144</b><span>地格 12×12</span></div>
+        <div class="stat"><b id="stBlocks">0</b><span>方块总数</span></div>
+        <div class="stat"><b id="stMats">6</b><span>使用材质</span></div>
+      </div>
+    </div>
+    <div class="psec">
+      <h3 class="px">MATERIALS 材质统计</h3>
+      <div id="matStats"></div>
+    </div>
+    <div class="psec">
+      <h3 class="px">LAYERS 图层 <span class="more">3 层</span></h3>
+      <div class="layer" data-layer="0">地形层 · 草原与水塘<span class="eye"><svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"><path d="M2 4h10v6H2V4zm2 2h6v2H4V6z" fill="#3D5766"/></svg></span></div>
+      <div class="layer" data-layer="1">主塔层 · 石塔与木门<span class="eye"><svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"><path d="M2 4h10v6H2V4zm2 2h6v2H4V6z" fill="#3D5766"/></svg></span></div>
+      <div class="layer" data-layer="2">装饰层 · 灯标与浮块<span class="eye"><svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges"><path d="M2 4h10v6H2V4zm2 2h6v2H4V6z" fill="#3D5766"/></svg></span></div>
+    </div>
+    <div class="psec">
+      <h3 class="px">HISTORY 版本</h3>
+      <div class="revs">
+        <div class="rev cur"><b>v1.4</b>主塔封顶 + 浮空灯块<span class="who">阿栗</span></div>
+        <div class="rev"><b>v1.3</b>开挖水塘，换木门材质<span class="who">阿栗</span></div>
+        <div class="rev"><b>v1.2</b>塔身改石方块<span class="who">阿栗</span></div>
+        <div class="rev"><b>v1.1</b>围一圈草原地形<span class="who">阿栗</span></div>
+        <div class="rev"><b>v1.0</b>新建场景<span class="who">阿栗</span></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="cell">坐标 <b id="pos">-, -</b></div>
+  <div class="cell">当前材质 <b id="curMat">草方块</b></div>
+  <div class="cell">方块 <b id="ftBlocks">0</b></div>
+  <div class="cell"><span class="dot"></span> 渲染 <b>60 FPS</b></div>
+  <div class="cell ok">已就绪 · 本地存档同步完成</div>
+</footer>
+
+<script>
+/* ===== 材质（同方块三面同色不同明度） ===== */
+var MATS = {
+  grass:{name:'草方块', top:'#7FBF94', side:'#5A9E6F', dark:'#46815A'},
+  dirt :{name:'土方块', top:'#DA9166', side:'#C9784A', dark:'#A55F37'},
+  stone:{name:'石方块', top:'#B9C2CC', side:'#98A2AE', dark:'#7E8894'},
+  wood :{name:'橘木块', top:'#FFB066', side:'#FF9A3D', dark:'#D97E28'},
+  water:{name:'水方块', top:'#9AD3E8', side:'#7FC0DA', dark:'#63A6C4'},
+  snow :{name:'雪方块', top:'#EDF6F9', side:'#D3E4EC', dark:'#B7D2DE'}
+};
+var S = 40, N = 12;
+
+/* ===== 场景模型：列高 + 单块装饰 ===== */
+var cols = {}; /* "x,y" -> {h, mat} */
+function setCol(x,y,h,mat){ cols[x+','+y] = {h:h, mat:mat}; }
+/* 地形层：草原环 + 土坡 + 水塘 + 雪顶小丘 */
+for(var i=0;i<N;i++){
+  setCol(i,0,1,'grass'); setCol(i,N-1,1,'grass');
+  setCol(0,i,1,'grass'); setCol(N-1,i,1,'grass');
+}
+setCol(2,3,2,'grass'); setCol(3,3,1,'dirt'); setCol(2,4,1,'grass');
+setCol(9,9,2,'grass'); setCol(10,9,1,'dirt'); setCol(9,10,1,'grass');
+setCol(9,2,1,'water'); setCol(10,2,1,'water'); setCol(9,3,1,'water'); setCol(10,3,1,'water'); setCol(8,2,1,'sand' in MATS?'grass':'water');
+setCol(2,9,3,'snow'); setCol(3,9,2,'stone'); setCol(2,10,2,'stone');
+/* 主塔层：石塔环 + 高塔芯 + 木质门口 */
+[[5,4],[6,4],[5,7],[6,7],[4,5],[4,6],[7,5],[7,6]].forEach(function(c){ setCol(c[0],c[1],3,'stone'); });
+setCol(5,5,5,'stone'); setCol(6,6,5,'stone');
+setCol(6,5,4,'wood'); setCol(5,6,4,'wood');
+/* 装饰层：塔顶灯标 + 浮空灯块（悬浮跳动母题） */
+var decor = [
+  {x:5,y:5,z:5,mat:'wood'},
+  {x:9,y:6,z:3,mat:'wood',bob:true}
+];
+
+/* ===== 渲染 ===== */
+var world = document.getElementById('world');
+function faceDiv(cls,color){ var d=document.createElement('i'); d.className='f '+cls; d.style.background=color; return d; }
+function makeCube(x,y,z,mat,extra){
+  var m=MATS[mat];
+  var c=document.createElement('div'); c.className='cube';
+  c.style.transform='translate3d('+(x*S)+'px,'+(y*S)+'px,'+(z*S)+'px)';
+  var lift=document.createElement('div'); lift.className='lift'+(extra?' '+extra:'');
+  lift.appendChild(faceDiv('ft',m.top));
+  lift.appendChild(faceDiv('fy',m.side));
+  lift.appendChild(faceDiv('fx',m.dark));
+  c.appendChild(lift);
+  return c;
+}
+function colHeight(x,y){ var c=cols[x+','+y]; return c?c.h:0; }
+function renderAll(){
+  world.innerHTML='';
+  /* 地格 */
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){
+    var t=document.createElement('div'); t.className='tile';
+    t.style.transform='translate3d('+(x*S)+'px,'+(y*S)+'px,0)';
+    t.dataset.x=x; t.dataset.y=y;
+    t.appendChild(document.createElement('i'));
+    world.appendChild(t);
+  }
+  /* 方块列（初始逐块落位，节奏沉稳） */
+  var k=0;
+  Object.keys(cols).forEach(function(key){
+    var p=key.split(','), x=+p[0], y=+p[1], c=cols[key];
+    for(var z=0;z<c.h;z++){
+      var cu=makeCube(x,y,z,c.mat,'drop');
+      cu.querySelector('.lift').style.animationDelay=Math.min(k*22,1400)+'ms';
+      world.appendChild(cu); k++;
+    }
+  });
+  decor.forEach(function(d,i){
+    var cu=makeCube(d.x,d.y,d.z,d.mat,d.bob?'bob':'drop');
+    if(!d.bob) cu.querySelector('.lift').style.animationDelay=(1400+i*160)+'ms';
+    world.appendChild(cu);
+  });
+  updateStats();
+}
+function placeAt(x,y){
+  var key=x+','+y, c=cols[key], cur=curTool==='erase';
+  if(cur){
+    if(!c||c.h===0) return;
+    c.h--; if(c.h===0) delete cols[key];
+  }else{
+    if(c&&c.h>=6) return;
+    if(!c) c=cols[key]={h:0,mat:curMat};
+    c.h++;
+  }
+  renderAll();
+}
+/* ===== 材质色板 ===== */
+var curMat='grass', curTool='place';
+var swBox=document.getElementById('swatches');
+Object.keys(MATS).forEach(function(k){
+  var m=MATS[k];
+  var b=document.createElement('button'); b.className='swbtn'+(k===curMat?' on':''); b.dataset.mat=k;
+  b.innerHTML='<span class="sw"><i class="st" style="background:'+m.top+'"></i><i class="sl" style="background:'+m.side+'"></i><i class="sr" style="background:'+m.dark+'"></i></span><span class="nm">'+m.name+'</span>';
+  b.onclick=function(){ curMat=k; document.getElementById('curMat').textContent=m.name;
+    document.querySelectorAll('.swbtn').forEach(function(e){e.classList.remove('on');}); b.classList.add('on');
+    if(curTool!=='place') setTool('place'); };
+  swBox.appendChild(b);
+});
+/* ===== 工具切换 ===== */
+var toolNames={place:'放置',erase:'删除',pick:'选择',brush:'刷子'};
+function setTool(t){ curTool=t; document.getElementById('toolName').textContent=toolNames[t];
+  document.querySelectorAll('.tool').forEach(function(e){ e.classList.toggle('on',e.dataset.tool===t); }); }
+document.querySelectorAll('.tool').forEach(function(e){ e.onclick=function(){ setTool(e.dataset.tool); }; });
+/* ===== 画布交互 ===== */
+world.addEventListener('click',function(ev){
+  var t=ev.target.closest('.tile'); if(!t) return;
+  placeAt(+t.dataset.x,+t.dataset.y);
+});
+world.addEventListener('mouseover',function(ev){
+  var t=ev.target.closest('.tile');
+  if(t){ document.getElementById('pos').textContent=t.dataset.x+', '+t.dataset.y;
+    document.querySelectorAll('.tile.hot').forEach(function(e){e.classList.remove('hot');});
+    t.classList.add('hot'); }
+});
+/* ===== 统计（假数据自洽：全部由模型实算） ===== */
+function updateStats(){
+  var total=0, per={};
+  Object.keys(cols).forEach(function(key){ var c=cols[key]; total+=c.h; per[c.mat]=(per[c.mat]||0)+c.h; });
+  decor.forEach(function(d){ total++; per[d.mat]=(per[d.mat]||0)+1; });
+  document.getElementById('stBlocks').textContent=total;
+  document.getElementById('ftBlocks').textContent=total;
+  var used=Object.keys(per).length;
+  document.getElementById('stMats').textContent=used;
+  var box=document.getElementById('matStats'); box.innerHTML='';
+  var max=0; Object.keys(per).forEach(function(k){ if(per[k]>max)max=per[k]; });
+  Object.keys(MATS).forEach(function(k){
+    var n=per[k]||0, m=MATS[k];
+    var r=document.createElement('div'); r.className='mrow';
+    r.innerHTML='<span class="tag" style="background:'+m.side+'"></span>'+m.name+
+      '<span class="bar"><i style="width:'+Math.round(n/max*100)+'%;background:'+m.side+'"></i></span>'+
+      '<span class="n">'+n+'</span>';
+    box.appendChild(r);
+  });
+}
+renderAll();
+setTool('place');
+</script>
+</body>
+</html>
