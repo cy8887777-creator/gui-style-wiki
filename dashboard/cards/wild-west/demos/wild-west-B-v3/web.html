@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSVILLE 驿运行 · 押运调度台</title>
+<style>
+  :root{
+    --wood:#8A5A3B;
+    --wood-dark:#5E3A24;
+    --wood-deep:#4A2E1C;
+    --paper:#C9A876;
+    --paper-light:#E8D9B0;
+    --ink:#3E2A1E;
+    --leather:#8A5A3B;
+    --seal:#9E3B2E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 2px, transparent 2px 148px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 7px),
+      linear-gradient(180deg, var(--wood-dark) 0%, var(--wood) 8%, var(--wood-dark) 100%);
+    color:var(--ink);
+    font-family:"Courier New", Courier, monospace;
+    min-height:100vh;
+    padding:0 32px 64px;
+  }
+  /* ===== 木墙顶栏 ===== */
+  header.topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 8px 18px;
+    border-bottom:3px double rgba(232,217,176,.45);
+    margin-bottom:28px;
+  }
+  .brand{display:flex;align-items:center;gap:16px;}
+  .brand .badge{
+    width:52px;height:52px;flex:0 0 auto;
+    background:var(--paper-light);
+    border:3px double var(--ink);
+    transform:rotate(-6deg);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  }
+  .brand .badge svg{width:32px;height:32px;fill:var(--ink);}
+  .brand h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:900;font-size:26px;letter-spacing:5px;
+    color:var(--paper-light);text-transform:uppercase;line-height:1.25;
+  }
+  .brand h1 small{display:block;font-size:12px;letter-spacing:3px;color:var(--paper);font-family:"Courier New",monospace;font-weight:400;}
+  nav{display:flex;gap:6px;}
+  nav a{
+    color:var(--paper-light);text-decoration:none;
+    font-size:13px;letter-spacing:2px;text-transform:uppercase;
+    padding:8px 14px;border:1px solid transparent;
+  }
+  nav a:hover{border-color:var(--paper-light);}
+  nav a.on{background:var(--ink);color:var(--paper-light);}
+  /* ===== 主栅格:左看板 + 右详单 ===== */
+  .board{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;}
+  .col-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:14px;padding-bottom:8px;
+    border-bottom:2px solid rgba(232,217,176,.35);
+  }
+  .col-head h2{
+    font-family:Georgia,serif;font-weight:900;font-size:18px;
+    letter-spacing:4px;color:var(--paper-light);text-transform:uppercase;
+  }
+  .col-head span{font-size:12px;color:var(--paper);letter-spacing:1px;}
+  /* ===== 告示卡 ===== */
+  .notices{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+  .notice{
+    position:relative;
+    background:
+      repeating-linear-gradient(0deg, rgba(62,42,30,.05) 0 1px, transparent 1px 4px),
+      linear-gradient(175deg, var(--paper-light) 0%, var(--paper) 60%, #B99668 100%);
+    padding:34px 26px 26px;
+    transform:rotate(-.6deg);
+    box-shadow:6px 10px 18px rgba(0,0,0,.45);
+    animation:pin-sway 1.2s ease-out 1;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .notice:nth-child(2n){transform:rotate(.8deg);}
+  .notice:nth-child(3n){transform:rotate(-.3deg);}
+  .notice:hover{transform:rotate(0deg) translateY(-4px);box-shadow:8px 16px 26px rgba(0,0,0,.55);}
+  @keyframes pin-sway{
+    0%{transform:rotate(-2.4deg);}
+    55%{transform:rotate(1.4deg);}
+    100%{transform:rotate(-.6deg);}
+  }
+  /* 钉子 */
+  .nail{position:absolute;width:12px;height:12px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #D8CBA8 0 2px, #6B6B6B 3px, #2E2E2E 100%);
+    box-shadow:1px 2px 2px rgba(0,0,0,.5);}
+  .nail.tl{top:10px;left:10px;} .nail.tr{top:10px;right:10px;}
+  .nail.bl{bottom:10px;left:10px;} .nail.br{bottom:10px;right:10px;}
+  /* 双线框:内实外虚 */
+  .frame{
+    border:1px dashed var(--ink);
+    padding:5px;
+  }
+  .frame-inner{border:2px solid var(--ink);padding:18px 16px;text-align:center;position:relative;}
+  .notice h3{
+    font-family:Georgia,serif;font-weight:900;font-size:30px;
+    letter-spacing:9px;text-transform:uppercase;margin-bottom:4px;
+  }
+  .notice .sub{font-size:11px;letter-spacing:3px;margin-bottom:12px;}
+  .portrait{
+    width:132px;height:132px;margin:0 auto 12px;
+    border:3px solid var(--leather);outline:1px solid var(--ink);
+    background:var(--leather);padding:5px;
+  }
+  .portrait img{width:100%;height:100%;object-fit:cover;filter:sepia(.85) contrast(.92) brightness(.92);display:block;}
+  .lines{font-size:12.5px;line-height:1.9;text-align:left;}
+  .lines b{font-family:Georgia,serif;letter-spacing:1px;}
+  .reward{font-size:15px;letter-spacing:2px;border-top:1px solid var(--ink);margin-top:10px;padding-top:8px;}
+  .reward strong{font-family:Georgia,serif;font-size:20px;letter-spacing:1px;}
+  /* 印章 */
+  .stamp{
+    position:absolute;right:10px;bottom:34px;
+    border:3px solid var(--seal);color:var(--seal);
+    font-family:Georgia,serif;font-weight:900;font-size:15px;letter-spacing:3px;
+    padding:5px 12px;transform:rotate(-14deg);text-transform:uppercase;
+    opacity:.85;mix-blend-mode:multiply;
+    pointer-events:none;
+  }
+  .stamp.ok{border-style:double;border-width:4px;}
+  .stamp.small{font-size:11px;letter-spacing:2px;padding:3px 9px;}
+  /* ===== 右栏 ===== */
+  aside .notice{transform:rotate(.4deg);animation:none;}
+  .ledger{list-style:none;font-size:12.5px;line-height:2.1;text-align:left;}
+  .ledger li{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(62,42,30,.4);}
+  .ledger li b{font-family:Georgia,serif;}
+  .total{font-size:14px;margin-top:10px;display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:8px;}
+  .total strong{font-family:Georgia,serif;font-size:20px;}
+  /* 按钮:盖章告示块 */
+  .actions{display:flex;gap:12px;margin-top:16px;}
+  .btn{
+    flex:1;appearance:none;border:none;cursor:pointer;
+    font-family:Georgia,serif;font-weight:900;font-size:14px;
+    letter-spacing:3px;text-transform:uppercase;
+    padding:12px 10px;background:var(--ink);color:var(--paper-light);
+    border:1px solid var(--ink);outline:1px dashed var(--ink);outline-offset:3px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+    transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:4px 7px 0 rgba(0,0,0,.4);}
+  .btn:active{transform:translateY(1px);box-shadow:2px 2px 0 rgba(0,0,0,.35);}
+  .btn.seal{background:var(--seal);color:var(--paper-light);}
+  /* ===== 底部货运动态(桌面宽幅横排) ===== */
+  .manifest{
+    margin-top:30px;background:rgba(62,42,30,.25);
+    border:1px dashed rgba(232,217,176,.5);padding:18px 20px 22px;
+  }
+  .manifest h2{font-family:Georgia,serif;font-weight:900;font-size:15px;letter-spacing:4px;color:var(--paper-light);text-transform:uppercase;margin-bottom:12px;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;color:var(--paper-light);}
+  th{font-family:Georgia,serif;letter-spacing:2px;text-transform:uppercase;font-size:11px;text-align:left;border-bottom:2px solid rgba(232,217,176,.5);padding:6px 10px;}
+  td{padding:8px 10px;border-bottom:1px dashed rgba(232,217,176,.28);}
+  tr:hover td{background:rgba(232,217,176,.08);}
+  .tag{display:inline-block;border:1px solid var(--paper-light);padding:1px 8px;font-size:11px;letter-spacing:1px;}
+  .tag.r{border-color:#D89A8C;color:#E8B4A6;}
+  footer{margin-top:26px;text-align:center;font-size:11px;letter-spacing:2px;color:rgba(232,217,176,.6);}
+  /* 绳索母题(关键节点,仅一处) */
+  .rope{position:fixed;left:18px;top:120px;width:26px;height:220px;pointer-events:none;opacity:.85;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="badge">
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+    </div>
+    <h1>Rosville 驿运行<small>Freight &amp; Escort Co. — est. 1874</small></h1>
+  </div>
+  <nav>
+    <a class="on" href="#">调度看板</a>
+    <a href="#">押运档案</a>
+    <a href="#">赏金台账</a>
+    <a href="#">驿站地图</a>
+  </nav>
+</header>
+
+<svg class="rope" viewBox="0 0 26 220" aria-hidden="true">
+  <path d="M13 0 C 6 30 20 60 13 90 C 6 120 20 150 13 180 C 10 195 13 210 13 220" fill="none" stroke="#5E3A24" stroke-width="6"/>
+  <path d="M13 0 C 6 30 20 60 13 90 C 6 120 20 150 13 180 C 10 195 13 210 13 220" fill="none" stroke="#8A5A3B" stroke-width="3" stroke-dasharray="7 5"/>
+  <circle cx="13" cy="4" r="6" fill="#4A2E1C"/>
+</svg>
+
+<main class="board">
+  <!-- 左:今日悬赏看板 -->
+  <section>
+    <div class="col-head">
+      <h2>今日押运悬赏 · Wanted Jobs</h2>
+      <span>共 4 单待领 · 更新于 09:40</span>
+    </div>
+    <div class="notices">
+
+      <article class="notice">
+        <i class="nail tl"></i><i class="nail tr"></i><i class="nail bl"></i><i class="nail br"></i>
+        <div class="frame"><div class="frame-inner">
+          <h3>Wanted</h3>
+          <p class="sub">NO. 1874-021 · 银锭长途押运</p>
+          <div class="portrait"><img src="https://picsum.photos/seed/rosville-a/264/264" alt="押运目标照片"></div>
+          <div class="lines">
+            <b>路线</b> 罗斯维尔 → 红崖驿站<br>
+            <b>里程</b> 142 里 · 预计 3 日<br>
+            <b>货主</b> 联合铸币行(虚构)<br>
+            <b>风险</b> 中 · 曾有路匪出没
+          </div>
+          <p class="reward">赏金 REWARD <strong>$ 2,400</strong></p>
+        </div></div>
+        <span class="stamp">待领</span>
+      </article>
+
+      <article class="notice">
+        <i class="nail tl"></i><i class="nail tr"></i><i class="nail bl"></i><i class="nail br"></i>
+        <div class="frame"><div class="frame-inner">
+          <h3>Wanted</h3>
+          <p class="sub">NO. 1874-022 · 药材短驳</p>
+          <div class="portrait"><img src="https://picsum.photos/seed/rosville-b/264/264" alt="押运目标照片"></div>
+          <div class="lines">
+            <b>路线</b> 枯河镇 → 罗斯维尔<br>
+            <b>里程</b> 38 里 · 预计 1 日<br>
+            <b>货主</b> 惠济堂药铺(虚构)<br>
+            <b>风险</b> 低 · 官道平坦
+          </div>
+          <p class="reward">赏金 REWARD <strong>$ 650</strong></p>
+        </div></div>
+        <span class="stamp small">加急</span>
+      </article>
+
+      <article class="notice">
+        <i class="nail tl"></i><i class="nail tr"></i><i class="nail bl"></i><i class="nail br"></i>
+        <div class="frame"><div class="frame-inner">
+          <h3>Wanted</h3>
+          <p class="sub">NO. 1874-023 · 机械部件护送</p>
+          <div class="portrait"><img src="https://picsum.photos/seed/rosville-c/264/264" alt="押运目标照片"></div>
+          <div class="lines">
+            <b>路线</b> 铁柳镇 → 风磨坊<br>
+            <b>里程</b> 76 里 · 预计 2 日<br>
+            <b>货主</b> 风磨农机行(虚构)<br>
+            <b>风险</b> 高 · 需武装随行
+          </div>
+          <p class="reward">赏金 REWARD <strong>$ 3,150</strong></p>
+        </div></div>
+        <span class="stamp">待领</span>
+      </article>
+
+      <article class="notice">
+        <i class="nail tl"></i><i class="nail tr"></i><i class="nail bl"></i><i class="nail br"></i>
+        <div class="frame"><div class="frame-inner">
+          <h3>Wanted</h3>
+          <p class="sub">NO. 1874-024 · 邮件邮车</p>
+          <div class="portrait"><img src="https://picsum.photos/seed/rosville-d/264/264" alt="押运目标照片"></div>
+          <div class="lines">
+            <b>路线</b> 罗斯维尔 → 双泉堡<br>
+            <b>里程</b> 54 里 · 预计 1 日<br>
+            <b>货主</b> 边疆邮政所(虚构)<br>
+            <b>风险</b> 低 · 固定班次
+          </div>
+          <p class="reward">赏金 REWARD <strong>$ 480</strong></p>
+        </div></div>
+        <span class="stamp ok">已定</span>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 右:行内总账告示 -->
+  <aside>
+    <div class="col-head">
+      <h2>本月总账 · Ledger</h2>
+      <span>11 月上旬</span>
+    </div>
+    <article class="notice">
+      <i class="nail tl"></i><i class="nail tr"></i><i class="nail bl"></i><i class="nail br"></i>
+      <div class="frame"><div class="frame-inner">
+        <h3 style="font-size:20px;letter-spacing:5px;">账目告示</h3>
+        <p class="sub">Treasurer's Notice · 11 月 1–7 日</p>
+        <ul class="ledger">
+          <li><span>完单趟数</span><b>18 趟</b></li>
+          <li><span>在途趟数</span><b>6 趟</b></li>
+          <li><span>货损赔偿</span><b>$ 120</b></li>
+          <li><span>路匪袭扰</span><b>1 起</b></li>
+          <li><span>押运员在册</span><b>27 人</b></li>
+        </ul>
+        <p class="total"><span>入账合计</span><strong>$ 14,930</strong></p>
+        <div class="actions">
+          <button class="btn">领取任务</button>
+          <button class="btn seal">盖章确认</button>
+        </div>
+      </div></div>
+      <span class="stamp ok" style="right:14px;bottom:auto;top:44px;font-size:12px;">已核</span>
+    </article>
+  </aside>
+</main>
+
+<!-- 宽幅横排:在途货运动态 -->
+<section class="manifest">
+  <h2>在途货运动态 · On the Trail</h2>
+  <table>
+    <thead>
+      <tr><th>单号</th><th>路线</th><th>押运员</th><th>车马</th><th>进度</th><th>状态</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1874-015</td><td>罗斯维尔 → 红崖驿站</td><td>老铁·科尔</td><td>四马货车 ×1</td><td>62%</td><td><span class="tag">在途</span></td></tr>
+      <tr><td>1874-017</td><td>枯河镇 → 罗斯维尔</td><td>薇拉·哈特</td><td>骡车 ×2</td><td>88%</td><td><span class="tag">在途</span></td></tr>
+      <tr><td>1874-018</td><td>铁柳镇 → 风磨坊</td><td>哑巴·卢</td><td>四马货车 ×1 护骑 ×2</td><td>35%</td><td><span class="tag r">护行中</span></td></tr>
+      <tr><td>1874-019</td><td>双泉堡 → 罗斯维尔</td><td>比利·雷</td><td>快马邮车 ×1</td><td>100%</td><td><span class="tag">已到站</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>ROSSVILLE FREIGHT &amp; ESCORT CO. · 边疆第 9 驿段 · 本页数据为演示假数据</footer>
+
+<script>
+  // 印章盖下反馈(主操作)——服从海报实物逻辑,无弹跳回弹
+  document.querySelectorAll('.btn.seal').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.frame-inner');
+      var s = document.createElement('span');
+      s.className = 'stamp ok';
+      s.textContent = '已核';
+      s.style.right = '14px'; s.style.bottom = '44px'; s.style.top = 'auto'; s.style.fontSize = '13px';
+      s.style.transform = 'rotate(-14deg) scale(2.2)';
+      s.style.opacity = '0';
+      card.appendChild(s);
+      requestAnimationFrame(function(){
+        s.style.transition = 'transform .18s ease-out, opacity .18s ease-out';
+        s.style.transform = 'rotate(-14deg) scale(1)';
+        s.style.opacity = '.85';
+      });
+    });
+  });
+</script>
+</body>
+</html>

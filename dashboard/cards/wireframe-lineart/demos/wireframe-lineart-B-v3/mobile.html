@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线析台 WireScope 移动版 — GJ-7 检视</title>
+<style>
+:root{
+  --bg:#0B1220;
+  --line:#6EE7F9;
+  --aux:#F0ABFC;
+  --ink:#DDEFF9;
+  --ink-dim:rgba(110,231,249,.55);
+  --ink-faint:rgba(110,231,249,.28);
+  --hair:rgba(110,231,249,.18);
+  --hair-soft:rgba(110,231,249,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);font-family:"JetBrains Mono","Sarasa Mono SC","Cascadia Mono","Noto Sans SC","Microsoft YaHei",monospace;font-size:13px;line-height:1.7}
+button{background:none;border:none;color:inherit;font:inherit;cursor:pointer}
+svg{display:block}
+.app{max-width:520px;margin:0 auto;min-height:100vh;display:grid;grid-template-rows:52px auto 1fr auto 58px}
+
+/* 顶栏 */
+.topbar{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--hair);padding:0 14px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand b{font-size:12px;color:var(--line);letter-spacing:.12em;white-space:nowrap}
+.brand span{color:var(--ink-faint);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-acts{margin-left:auto;display:flex;gap:2px}
+.icobtn{width:32px;height:32px;display:grid;place-items:center;color:var(--ink-dim)}
+.icobtn svg{width:17px;height:17px}
+.icobtn:active{color:var(--line)}
+
+/* 工程选择条 */
+.projbar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--hair-soft);color:var(--ink-dim);font-size:11px}
+.projbar em{font-style:normal;color:var(--line);letter-spacing:.08em}
+.projbar .rev{margin-left:auto;color:var(--ink-faint);font-size:10px;letter-spacing:.1em}
+
+/* 3D 视图 */
+.viewer{position:relative;border-bottom:1px solid var(--hair)}
+.viewer .tools{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+.viewer .tools .icobtn{border:1px solid var(--hair);background:var(--bg)}
+#view3d{filter:drop-shadow(0 0 2px rgba(110,231,249,.25))}
+.drawing-no{position:absolute;left:12px;bottom:8px;font-size:9px;color:var(--ink-faint);letter-spacing:.14em}
+
+/* SVG 线框样式 */
+.ln{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ln.bk{stroke-width:.8;stroke-opacity:.26}
+.lat{stroke-width:1.6}.mer{stroke-width:1}
+.aux{fill:none;stroke:var(--aux);stroke-width:1;stroke-dasharray:5 5}
+.axl{stroke:var(--aux);stroke-width:1}
+.ann-dot{fill:var(--aux)}
+.ann-lead{stroke:var(--aux);stroke-width:1;fill:none}
+.ann-txt{fill:var(--aux);font-family:inherit;font-size:9px;letter-spacing:.06em}
+.lbl-txt{fill:var(--line);font-family:inherit;font-size:9px;letter-spacing:.06em}
+.vtx{fill:var(--line)}
+.vtx.blink{animation:vblink 2.6s infinite}
+@keyframes vblink{0%,88%,100%{opacity:.85}92%{opacity:.15}95%{opacity:.9}}
+
+/* 数据条带（横向滚动零件卡） */
+.strip{padding:12px 0 4px}
+.strip h2{font-size:10px;letter-spacing:.22em;color:var(--ink-dim);margin:0 14px 8px;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;width:128px;border:1px solid var(--hair);padding:10px}
+.chip.on{border-color:var(--line)}
+.chip svg{width:22px;height:22px;color:var(--line);margin-bottom:6px}
+.chip .nm{font-size:11px;color:var(--ink)}
+.chip .tag{font-size:9px;color:var(--ink-faint);letter-spacing:.1em}
+.chip.on .tag{color:var(--aux)}
+
+/* 测量列表 */
+.meas{padding:6px 14px 16px}
+.meas h2{font-size:10px;letter-spacing:.22em;color:var(--ink-dim);margin:6px 0 4px;font-weight:600}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--hair-soft);padding:7px 0;font-size:12px}
+.mrow .k{color:var(--ink-dim)}
+.mrow .v{color:var(--line)}
+.mrow .u{color:var(--ink-faint);font-size:10px;margin-left:4px}
+.anno-li{display:flex;gap:8px;align-items:baseline;padding:6px 0;font-size:12px;border-bottom:1px dashed var(--hair-soft)}
+.anno-li .pt{width:6px;height:6px;border-radius:50%;background:var(--aux);flex:none;position:relative;top:1px}
+.anno-li .id{color:var(--aux)}
+.anno-li .ds{color:var(--ink-dim);font-size:11px;flex:1}
+
+/* 底部 Tab */
+.tabbar{grid-row:5;border-top:1px solid var(--hair);display:flex}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:9px;color:var(--ink-faint);font-size:9px;letter-spacing:.12em}
+.tab svg{width:18px;height:18px}
+.tab.on{color:var(--line)}
+.tab:active{color:var(--line)}
+
+@media (prefers-reduced-motion:reduce){.vtx.blink{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" class="ln"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 2v20M12 12 21 7M12 12 3 7M12 22 3 17m9 5 9-5" stroke-width="1"/></svg>
+      <b>线析台</b><span>GJ-7 · 析构科技</span>
+    </div>
+    <div class="top-acts">
+      <button class="icobtn" title="检索"><svg viewBox="0 0 24 24" class="ln"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
+      <button class="icobtn" title="导出"><svg viewBox="0 0 24 24" class="ln"><path d="M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></button>
+    </div>
+  </header>
+
+  <div class="projbar">
+    <em>主承力球壳 SK-01</em>
+    <span>装配体 12 件</span>
+    <span class="rev">REV.C · 2026-10</span>
+  </div>
+
+  <section class="viewer">
+    <svg id="view3d" width="100%" viewBox="0 0 390 340" aria-label="GJ-7 主承力球壳线框视图"></svg>
+    <div class="tools">
+      <button class="icobtn" id="spinBtn" title="暂停 / 继续旋转"><svg viewBox="0 0 24 24" class="ln"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="5" height="18" x="14" y="3" rx="1"/><rect width="5" height="18" x="5" y="3" rx="1"/></g></svg></button>
+      <button class="icobtn" id="auxBtn" title="辅助线开关"><svg viewBox="0 0 24 24" class="ln"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
+    <div class="drawing-no">WS-GJ7-114 · 1:1 · ALL EDGES</div>
+  </section>
+
+  <section class="strip">
+    <h2>装配结构</h2>
+    <div class="chips">
+      <button class="chip on"><svg viewBox="0 0 24 24" class="ln"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/></svg><div class="nm">球壳 SK-01</div><div class="tag">FRM · 选中</div></button>
+      <button class="chip"><svg viewBox="0 0 24 24" class="ln"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><div class="nm">旋转环 RT-02</div><div class="tag">ROT</div></button>
+      <button class="chip"><svg viewBox="0 0 24 24" class="ln"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg><div class="nm">支承架 CR-03</div><div class="tag">FRM</div></button>
+      <button class="chip"><svg viewBox="0 0 24 24" class="ln"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/></svg><div class="nm">齿轮对 GB-04</div><div class="tag">DRV</div></button>
+      <button class="chip"><svg viewBox="0 0 24 24" class="ln"><circle cx="12" cy="12" r="8"/><path d="M4 12h16" stroke-dasharray="3 3"/></svg><div class="nm">基准环 OB-06</div><div class="tag">REF</div></button>
+    </div>
+  </section>
+
+  <section class="meas">
+    <h2>测量</h2>
+    <div class="mrow"><span class="k">外径 Ø</span><span class="v">128.40<span class="u">mm</span></span></div>
+    <div class="mrow"><span class="k">经线环数</span><span class="v">12<span class="u">条</span></span></div>
+    <div class="mrow"><span class="k">轴线倾角</span><span class="v">23.50<span class="u">°</span></span></div>
+    <div class="mrow"><span class="k">净重</span><span class="v">2.318<span class="u">kg</span></span></div>
+    <h2>标注点</h2>
+    <div class="anno-li"><span class="pt"></span><span class="id">N-07</span><span class="ds">顶点 · 焊缝起点 · 47.5°</span></div>
+    <div class="anno-li"><span class="pt"></span><span class="id">N-12</span><span class="ds">赤道环 · 与 RT-02 对位孔</span></div>
+    <div class="anno-li"><span class="pt"></span><span class="id">N-19</span><span class="ds">背面极点 · 工艺吊装点</span></div>
+  </section>
+
+  <nav class="tabbar">
+    <button class="tab on"><svg viewBox="0 0 24 24" class="ln"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>检视</button>
+    <button class="tab"><svg viewBox="0 0 24 24" class="ln"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>图层</button>
+    <button class="tab"><svg viewBox="0 0 24 24" class="ln"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Zm-6.8-2.8 2-2m-5-1 2-2m-5-1 2-2m7 11 2-2"/></svg>测量</button>
+    <button class="tab"><svg viewBox="0 0 24 24" class="ln"><path d="M14 17H5m14-10h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>设置</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.getElementById('view3d');
+  var CX=195,CY=172,R=118;
+  var showBack=true,showAux=true,spinOn=true;
+  var groups={back:mk('g'),front:mk('g'),aux:mk('g'),ann:mk('g')};
+  function mk(t){var e=document.createElementNS(NS,t);svg.appendChild(e);return e}
+  function rot(p,a,b){
+    var x=p[0],y=p[1],z=p[2],ca=Math.cos(a),sa=Math.sin(a);
+    var x1=x*ca+z*sa,z1=-x*sa+z*ca;
+    var cb=Math.cos(b),sb=Math.sin(b);
+    return [x1,y*cb-z1*sb,y*sb+z1*cb];
+  }
+  function proj(p){return [CX+p[0],CY-p[1]]}
+  function poly(pts,front,cls){
+    var e=document.createElementNS(NS,'polyline');
+    var d='';
+    for(var i=0;i<pts.length;i++){d+=(i?' ':'')+pts[i][0].toFixed(1)+','+pts[i][1].toFixed(1)}
+    e.setAttribute('points',d);
+    e.setAttribute('class',(front?'ln ':'ln bk ')+(cls||''));
+    (front?groups.front:groups.back).appendChild(e);
+    return e;
+  }
+
+  // 静态辅助层：轨道环 + 轴线 + 标注
+  var orbit=[];
+  for(var i=0;i<=96;i++){
+    var th=i/96*Math.PI*2;
+    var p=rot([R*1.26*Math.cos(th),0,R*1.26*Math.sin(th)],0.41,0);
+    orbit.push(proj(p));
+  }
+  var orbitEl=document.createElementNS(NS,'polyline');
+  orbitEl.setAttribute('points',orbit.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' '));
+  orbitEl.setAttribute('class','aux');groups.aux.appendChild(orbitEl);
+  var a1=proj([0,-R*1.42,0]),a2=proj([0,R*1.42,0]);
+  var axEl=document.createElementNS(NS,'line');
+  axEl.setAttribute('x1',a1[0]);axEl.setAttribute('y1',a1[1]);
+  axEl.setAttribute('x2',a2[0]);axEl.setAttribute('y2',a2[1]);
+  axEl.setAttribute('class','axl');groups.aux.appendChild(axEl);
+
+  function annotate(pos,txt,dx,dy,id){
+    var p=proj(rot(pos,0,0));
+    var dot=document.createElementNS(NS,'circle');
+    dot.setAttribute('cx',p[0]);dot.setAttribute('cy',p[1]);dot.setAttribute('r',2.4);
+    dot.setAttribute('class','ann-dot');groups.ann.appendChild(dot);
+    var lead=document.createElementNS(NS,'polyline');
+    var elbow=[p[0]+dx*0.6,p[1]+dy];
+    lead.setAttribute('points',p[0]+','+p[1]+' '+elbow[0]+','+elbow[1]+' '+(p[0]+dx)+','+(p[1]+dy));
+    lead.setAttribute('class','ann-lead');groups.ann.appendChild(lead);
+    var t=document.createElementNS(NS,'text');
+    t.setAttribute('x',p[0]+dx+(dx>0?5:-5));t.setAttribute('y',p[1]+dy-5);
+    t.setAttribute('text-anchor',dx>0?'start':'end');
+    t.setAttribute('class','ann-txt');
+    t.textContent=id+' '+txt;
+    groups.ann.appendChild(t);
+    var v=document.createElementNS(NS,'circle');
+    v.setAttribute('cx',p[0]);v.setAttribute('cy',p[1]);v.setAttribute('r',1.3);
+    v.setAttribute('class','vtx blink');groups.ann.appendChild(v);
+  }
+  annotate([R*0.71,0,-R*0.71],'47.5° 焊缝',56,-40,'N-07');
+  annotate([R*0.94,-8,0],'Ø128.40',54,42,'N-12');
+  annotate([-R*0.66,-R*0.66,0],'背面吊装点',-52,-34,'N-19');
+  var lt=document.createElementNS(NS,'text');
+  lt.setAttribute('x',10);lt.setAttribute('y',330);
+  lt.setAttribute('class','lbl-txt');
+  lt.textContent='SK-01 · 主承力球壳 · R=64.20';
+  svg.appendChild(lt);
+
+  // 动态球体 + 立方体
+  var s=34,cv=[];
+  [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].forEach(function(v){cv.push([v[0]*s,v[1]*s,v[2]*s])});
+  var cubeLines=[];
+  [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(function(e){cubeLines.push([cv[e[0]],cv[e[1]]])});
+  [cv[0],cv[2],cv[5],cv[7]].forEach(function(v){cubeLines.push([[0,0,0],v])});
+
+  var lats=[-75,-50,-25,0,25,50,75];
+  var bodyEls=[],cubeEls=[];
+  function redraw(a,b){
+    bodyEls.forEach(function(l){l.remove()});cubeEls.forEach(function(l){l.remove()});
+    bodyEls=[];cubeEls=[];
+    lats.forEach(function(deg){
+      var f=deg*Math.PI/180, r=R*Math.cos(f), y=R*Math.sin(f);
+      var segs=[],cur=[],curBack=null;
+      for(var i=0;i<=60;i++){
+        var th=i/60*Math.PI*2;
+        var p=rot([r*Math.cos(th),y,r*Math.sin(th)],a,b);
+        var back=p[2]<0;
+        if(back===curBack||cur.length===0){cur.push(p)}
+        else{segs.push({pts:cur,back:curBack});cur=[p]}
+        curBack=back;
+      }
+      segs.push({pts:cur,back:curBack});
+      segs.forEach(function(s2){
+        if(s2.pts.length<2||(s2.back&&!showBack))return;
+        bodyEls.push(poly(s2.pts.map(proj),!s2.back,'lat'));
+      });
+    });
+    for(var m=0;m<12;m++){
+      var th0=m/12*Math.PI*2,cur=[],curBack=null,first=true;
+      for(var i=0;i<=40;i++){
+        var ph=(-90+i/40*180)*Math.PI/180;
+        var p=rot([R*Math.cos(ph)*Math.cos(th0),R*Math.sin(ph),R*Math.cos(ph)*Math.sin(th0)],a,b);
+        var back=p[2]<0;
+        if(back===curBack||first){cur.push(p);first=false}
+        else{
+          if(!(curBack&&!showBack))bodyEls.push(poly(cur.map(proj),!curBack,'mer'));
+          cur=[p];
+        }
+        curBack=back;
+      }
+      if(cur.length>1&&!(curBack&&!showBack))bodyEls.push(poly(cur.map(proj),!curBack,'mer'));
+    }
+    cubeLines.forEach(function(e){
+      var p1=rot(e[0],a,b),p2=rot(e[1],a,b);
+      var back=(p1[2]+p2[2])/2<0;
+      if(back&&!showBack)return;
+      cubeEls.push(poly([proj(p1),proj(p2)],!back,''));
+    });
+  }
+
+  var a=0.2;
+  function frame(){
+    if(spinOn)a+=0.0016;
+    redraw(a,0.18+Math.sin(a*2.2)*0.06);
+    requestAnimationFrame(frame);
+  }
+
+  document.getElementById('spinBtn').addEventListener('click',function(){spinOn=!spinOn});
+  document.getElementById('auxBtn').addEventListener('click',function(){
+    showAux=!showAux;
+    groups.aux.style.display=showAux?'':'none';
+    groups.ann.style.opacity=showAux?1:0.35;
+  });
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+      c.classList.add('on');
+    });
+  });
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');
+    });
+  });
+  svg.addEventListener('touchstart',function(e){
+    if(e.touches.length===1){drag=true;lastX=e.touches[0].clientX}
+  },{passive:true});
+  svg.addEventListener('touchmove',function(e){
+    if(e.touches.length===1&&drag){a+=(e.touches[0].clientX-lastX)*0.008;lastX=e.touches[0].clientX}
+  },{passive:true});
+  svg.addEventListener('touchend',function(){drag=false});
+  var drag=false,lastX=0;
+
+  // 描边生长入场
+  redraw(0.2,0.18);
+  var all=svg.querySelectorAll('.ln');
+  all.forEach(function(el,i){
+    try{
+      var L=el.getTotalLength();
+      el.style.strokeDasharray=L+' '+L;
+      el.style.strokeDashoffset=L;
+      el.getBoundingClientRect();
+      el.style.transition='stroke-dashoffset .8s ease '+(i*10)+'ms';
+      el.style.strokeDashoffset='0';
+      setTimeout(function(){el.style.strokeDasharray='';el.style.transition=''},900+i*10);
+    }catch(e){}
+  });
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){frame()}else{redraw(a,0.18)}
+})();
+</script>
+</body>
+</html>

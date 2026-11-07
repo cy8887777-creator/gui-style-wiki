@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSVILLE 驿运行 · 押运掌上板</title>
+<style>
+  :root{
+    --wood:#8A5A3B;
+    --wood-dark:#5E3A24;
+    --paper:#C9A876;
+    --paper-light:#E8D9B0;
+    --ink:#3E2A1E;
+    --leather:#8A5A3B;
+    --seal:#9E3B2E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:16px;}
+  body{
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 7px),
+      linear-gradient(180deg, var(--wood-dark) 0%, var(--wood) 6%, var(--wood-dark) 100%);
+    color:var(--ink);
+    font-family:"Courier New", Courier, monospace;
+    min-height:100vh;
+    padding-bottom:74px; /* 给底部 Tab 让位 */
+  }
+  /* ===== 移动精简顶栏 ===== */
+  header.topbar{
+    position:sticky;top:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 16px;
+    background:rgba(94,58,36,.96);
+    border-bottom:3px double rgba(232,217,176,.45);
+    backdrop-filter:blur(3px);
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0;}
+  .brand .badge{
+    width:38px;height:38px;flex:0 0 auto;
+    background:var(--paper-light);
+    border:2px solid var(--ink);
+    transform:rotate(-6deg);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .brand .badge svg{width:22px;height:22px;fill:var(--ink);}
+  .brand h1{
+    font-family:Georgia,serif;font-weight:900;font-size:16px;
+    letter-spacing:2px;color:var(--paper-light);text-transform:uppercase;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .brand h1 small{display:block;font-size:10px;letter-spacing:1px;font-family:"Courier New",monospace;font-weight:400;color:var(--paper);}
+  .hamb{width:34px;height:34px;border:1px solid var(--paper-light);background:none;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;flex:0 0 auto;}
+  .hamb i{display:block;width:18px;height:2px;background:var(--paper-light);}
+  /* ===== 状态行 ===== */
+  .dayline{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:14px 16px 10px;
+  }
+  .dayline h2{font-family:Georgia,serif;font-weight:900;font-size:15px;letter-spacing:3px;color:var(--paper-light);text-transform:uppercase;}
+  .dayline span{font-size:11px;color:var(--paper);letter-spacing:1px;}
+  /* ===== 告示流:单列 ===== */
+  .feed{display:flex;flex-direction:column;gap:22px;padding:0 16px;}
+  .notice{
+    position:relative;
+    background:
+      repeating-linear-gradient(0deg, rgba(62,42,30,.05) 0 1px, transparent 1px 4px),
+      linear-gradient(175deg, var(--paper-light) 0%, var(--paper) 60%, #B99668 100%);
+    padding:30px 18px 20px;
+    transform:rotate(-.5deg);
+    box-shadow:5px 8px 14px rgba(0,0,0,.45);
+    animation:pin-sway 1.2s ease-out 1;
+    transition:transform .2s ease;
+  }
+  .notice:nth-child(2n){transform:rotate(.5deg);}
+  .notice:active{transform:rotate(0deg) scale(.995);}
+  @keyframes pin-sway{
+    0%{transform:rotate(-2deg);}
+    55%{transform:rotate(1.2deg);}
+    100%{transform:rotate(-.5deg);}
+  }
+  .nail{position:absolute;width:11px;height:11px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #D8CBA8 0 2px, #6B6B6B 3px, #2E2E2E 100%);
+    box-shadow:1px 2px 2px rgba(0,0,0,.5);}
+  .nail.tl{top:9px;left:9px;} .nail.tr{top:9px;right:9px;}
+  .frame{border:1px dashed var(--ink);padding:4px;}
+  .frame-inner{border:2px solid var(--ink);padding:16px 14px;text-align:center;position:relative;}
+  .notice h3{
+    font-family:Georgia,serif;font-weight:900;font-size:24px;
+    letter-spacing:7px;text-transform:uppercase;margin-bottom:2px;
+  }
+  .notice .sub{font-size:10px;letter-spacing:2px;margin-bottom:10px;}
+  .portrait{
+    width:min(120px, 44vw);height:min(120px, 44vw);margin:0 auto 10px;
+    border:3px solid var(--leather);outline:1px solid var(--ink);
+    background:var(--leather);padding:4px;
+  }
+  .portrait img{width:100%;height:100%;object-fit:cover;filter:sepia(.85) contrast(.92) brightness(.92);display:block;}
+  .lines{font-size:12px;line-height:1.9;text-align:left;}
+  .lines b{font-family:Georgia,serif;letter-spacing:1px;}
+  .reward{font-size:13px;letter-spacing:1px;border-top:1px solid var(--ink);margin-top:9px;padding-top:7px;display:flex;justify-content:space-between;align-items:baseline;}
+  .reward strong{font-family:Georgia,serif;font-size:18px;}
+  .stamp{
+    position:absolute;right:8px;bottom:38px;
+    border:3px solid var(--seal);color:var(--seal);
+    font-family:Georgia,serif;font-weight:900;font-size:13px;letter-spacing:2px;
+    padding:4px 10px;transform:rotate(-14deg);text-transform:uppercase;
+    opacity:.85;mix-blend-mode:multiply;pointer-events:none;
+  }
+  .stamp.ok{border-style:double;border-width:4px;}
+  .stamp.small{font-size:11px;padding:3px 8px;}
+  .btn{
+    width:100%;appearance:none;border:none;cursor:pointer;margin-top:12px;
+    font-family:Georgia,serif;font-weight:900;font-size:13px;
+    letter-spacing:3px;text-transform:uppercase;
+    padding:12px 10px;background:var(--ink);color:var(--paper-light);
+    outline:1px dashed var(--ink);outline-offset:3px;
+    box-shadow:3px 4px 0 rgba(0,0,0,.35);
+    transition:transform .15s ease, background-color .15s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn.seal{background:var(--seal);}
+  /* ===== 快报木牌 ===== */
+  .telegraph{
+    margin:22px 16px 0;
+    background:rgba(62,42,30,.3);
+    border:1px dashed rgba(232,217,176,.5);
+    padding:14px 16px;
+  }
+  .telegraph h2{font-family:Georgia,serif;font-weight:900;font-size:13px;letter-spacing:3px;color:var(--paper-light);text-transform:uppercase;margin-bottom:10px;}
+  .telegraph ul{list-style:none;font-size:12px;line-height:2;color:var(--paper-light);}
+  .telegraph li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(232,217,176,.25);}
+  .telegraph li b{font-family:Georgia,serif;flex:0 0 auto;}
+  /* ===== 底部 Tab(移动习惯) ===== */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;
+    display:flex;
+    background:rgba(62,42,30,.97);
+    border-top:3px double rgba(232,217,176,.45);
+  }
+  .tabbar a{
+    flex:1;text-align:center;padding:10px 0 12px;
+    color:rgba(232,217,176,.65);text-decoration:none;
+    font-size:10px;letter-spacing:1px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  .tabbar a svg{width:20px;height:20px;fill:currentColor;}
+  .tabbar a.on{color:var(--paper-light);}
+  .tabbar a.on .dot{width:5px;height:5px;background:var(--seal);transform:rotate(45deg);}
+  .dot{width:5px;height:5px;background:transparent;transform:rotate(45deg);}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="badge">
+      <svg viewBox="0 0 24 24"><path d="M12 2l2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+    </div>
+    <h1>驿运行掌上板<small>Freight &amp; Escort · est. 1874</small></h1>
+  </div>
+  <button class="hamb" aria-label="菜单"><i></i><i></i><i></i></button>
+</header>
+
+<div class="dayline">
+  <h2>今日悬赏</h2>
+  <span>4 单待领 · 09:40 更新</span>
+</div>
+
+<section class="feed">
+
+  <article class="notice">
+    <i class="nail tl"></i><i class="nail tr"></i>
+    <div class="frame"><div class="frame-inner">
+      <h3>Wanted</h3>
+      <p class="sub">NO. 1874-021 · 银锭长途押运</p>
+      <div class="portrait"><img src="https://picsum.photos/seed/rosville-a/240/240" alt="押运目标照片"></div>
+      <div class="lines">
+        <b>路线</b> 罗斯维尔 → 红崖驿站<br>
+        <b>里程</b> 142 里 · 3 日<br>
+        <b>风险</b> 中 · 曾有路匪出没
+      </div>
+      <p class="reward"><span>赏金 REWARD</span><strong>$ 2,400</strong></p>
+      <button class="btn">领取任务</button>
+    </div></div>
+    <span class="stamp">待领</span>
+  </article>
+
+  <article class="notice">
+    <i class="nail tl"></i><i class="nail tr"></i>
+    <div class="frame"><div class="frame-inner">
+      <h3>Wanted</h3>
+      <p class="sub">NO. 1874-022 · 药材短驳</p>
+      <div class="portrait"><img src="https://picsum.photos/seed/rosville-b/240/240" alt="押运目标照片"></div>
+      <div class="lines">
+        <b>路线</b> 枯河镇 → 罗斯维尔<br>
+        <b>里程</b> 38 里 · 1 日<br>
+        <b>风险</b> 低 · 官道平坦
+      </div>
+      <p class="reward"><span>赏金 REWARD</span><strong>$ 650</strong></p>
+      <button class="btn">领取任务</button>
+    </div></div>
+    <span class="stamp small">加急</span>
+  </article>
+
+  <article class="notice">
+    <i class="nail tl"></i><i class="nail tr"></i>
+    <div class="frame"><div class="frame-inner">
+      <h3>Wanted</h3>
+      <p class="sub">NO. 1874-023 · 机械部件护送</p>
+      <div class="portrait"><img src="https://picsum.photos/seed/rosville-c/240/240" alt="押运目标照片"></div>
+      <div class="lines">
+        <b>路线</b> 铁柳镇 → 风磨坊<br>
+        <b>里程</b> 76 里 · 2 日<br>
+        <b>风险</b> 高 · 需武装随行
+      </div>
+      <p class="reward"><span>赏金 REWARD</span><strong>$ 3,150</strong></p>
+      <button class="btn seal">武装认领</button>
+    </div></div>
+    <span class="stamp">待领</span>
+  </article>
+
+</section>
+
+<section class="telegraph">
+  <h2>驿站快报 · Telegraph</h2>
+  <ul>
+    <li><span>1874-019 邮车</span><b>已到站</b></li>
+    <li><span>1874-018 铁柳线</span><b>护行中 35%</b></li>
+    <li><span>本月入账</span><b>$ 14,930</b></li>
+  </ul>
+</section>
+
+<nav class="tabbar">
+  <a class="on" href="#">
+    <svg viewBox="0 0 24 24"><path d="M12 2l2.6 5.2 5.7.8-4.1 4 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>
+    悬赏<i class="dot"></i>
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zm0 6h16v4H4zm0 6h16v4H4z"/></svg>
+    台账<i class="dot"></i>
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 017 7c0 3-2 5-2 7H7c0-2-2-4-2-7a7 7 0 017-7zm-3 16h6v2H9z"/></svg>
+    驿站<i class="dot"></i>
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6z"/></svg>
+    我的<i class="dot"></i>
+  </a>
+</nav>
+
+<script>
+  // 印章盖下反馈——服从海报实物逻辑,无弹跳回弹
+  document.querySelectorAll('.btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.frame-inner');
+      var old = card.querySelector('.stamp-live');
+      if(old) old.remove();
+      var s = document.createElement('span');
+      s.className = 'stamp ok stamp-live';
+      s.textContent = '已领';
+      s.style.right = '8px'; s.style.bottom = '58px';
+      s.style.transform = 'rotate(-14deg) scale(2.2)';
+      s.style.opacity = '0';
+      card.appendChild(s);
+      requestAnimationFrame(function(){
+        s.style.transition = 'transform .18s ease-out, opacity .18s ease-out';
+        s.style.transform = 'rotate(-14deg) scale(1)';
+        s.style.opacity = '.85';
+      });
+    });
+  });
+</script>
+</body>
+</html>

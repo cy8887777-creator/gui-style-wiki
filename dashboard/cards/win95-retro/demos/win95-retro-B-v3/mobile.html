@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鹅岭档案台 95 移动版 — 卷宗速查</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; border-radius:0; }
+html,body { min-height:100%; }
+body {
+  background:#008080;
+  font-family:"MS Sans Serif","Microsoft Sans Serif","SimSun","宋体",sans-serif;
+  font-size:11px; color:#000000;
+  -webkit-font-smoothing:none; font-smooth:never;
+  display:flex; flex-direction:column; align-items:center;
+}
+#app { width:100%; max-width:390px; min-height:100vh; background:#C0C0C0; display:flex; flex-direction:column; }
+.raised { border-top:1px solid #FFFFFF; border-left:1px solid #FFFFFF; border-right:1px solid #808080; border-bottom:1px solid #808080; box-shadow:inset -1px -1px 0 #000000, inset 1px 1px 0 #DFDFDF; }
+.sunken { border-top:1px solid #808080; border-left:1px solid #808080; border-right:1px solid #FFFFFF; border-bottom:1px solid #FFFFFF; box-shadow:inset -1px -1px 0 #DFDFDF, inset 1px 1px 0 #000000; }
+.group { border-top:1px solid #808080; border-left:1px solid #808080; border-right:1px solid #FFFFFF; border-bottom:1px solid #FFFFFF; position:relative; padding:14px 10px 10px; margin:12px 8px 0; background:#C0C0C0; }
+.group > .gtitle { position:absolute; top:-8px; left:8px; background:#C0C0C0; padding:0 4px; }
+/* 顶部机内状态条（复古演绎） */
+#mast {
+  height:20px; background:#C0C0C0; border-bottom:2px solid #DFDFDF;
+  display:flex; align-items:center; justify-content:space-between; padding:0 6px; flex:none;
+}
+#mast svg { image-rendering:pixelated; }
+/* 标题条 */
+#titlebar {
+  height:26px; background:linear-gradient(90deg,#000080,#1084D0);
+  display:flex; align-items:center; gap:5px; padding:0 5px; flex:none; user-select:none;
+}
+#titlebar .ttext { color:#FFFFFF; font-weight:bold; flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.tb-btn { width:18px; height:16px; background:#C0C0C0; display:flex; align-items:center; justify-content:center; flex:none; }
+.tb-btn:active { border-top:1px solid #808080; border-left:1px solid #808080; border-right:1px solid #FFFFFF; border-bottom:1px solid #FFFFFF; box-shadow:none; }
+.tb-btn:active .glyph { transform:translate(1px,1px); }
+.glyph { font-size:9px; font-weight:bold; }
+/* 菜单行（触控化） */
+#menubar { display:flex; padding:2px 4px; gap:2px; flex:none; }
+#menubar .mi { padding:3px 8px; flex:1; text-align:center; }
+#menubar .mi:active, #menubar .mi.open { background:#000080; color:#FFFFFF; }
+/* 搜索行 */
+#searchrow { display:flex; gap:4px; padding:6px 8px; flex:none; }
+#searchrow .sfield { flex:1; background:#FFFFFF; padding:3px 4px; }
+#searchrow input { width:100%; border:none; font-family:inherit; font-size:11px; background:transparent; outline:none; }
+.gobtn { min-width:56px; height:23px; font-family:inherit; font-size:11px; background:#C0C0C0; font-weight:bold; }
+.gobtn:active { border-top:1px solid #808080; border-left:1px solid #808080; border-right:1px solid #FFFFFF; border-bottom:1px solid #FFFFFF; box-shadow:none; }
+.gobtn:active span { display:inline-block; transform:translate(1px,1px); }
+/* 卷宗列表 */
+#list { flex:1; background:#FFFFFF; margin:6px 8px; padding:2px; overflow:hidden; }
+.li { display:flex; align-items:center; gap:6px; padding:6px 4px; border-bottom:1px solid #DFDFDF; cursor:default; }
+.li:last-child { border-bottom:none; }
+.li.sel { background:#000080; color:#FFFFFF; }
+.li .nm { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.li .no { color:#808080; font-size:9px; flex:none; }
+.li.sel .no { color:#FFFFFF; }
+.li svg { flex:none; image-rendering:pixelated; }
+/* 底部任务栏（移动演绎） */
+#taskbar {
+  height:44px; background:#C0C0C0; border-top:2px solid #FFFFFF;
+  display:flex; align-items:center; gap:5px; padding:3px 5px; flex:none;
+}
+.startbtn { height:30px; display:flex; align-items:center; gap:4px; padding:0 8px; font-weight:bold; flex:none; }
+.startbtn:active { border-top:1px solid #808080; border-left:1px solid #808080; border-right:1px solid #FFFFFF; border-bottom:1px solid #FFFFFF; box-shadow:none; }
+.startbtn:active span, .startbtn:active svg { transform:translate(1px,1px); }
+.taskbtns { flex:1; display:flex; gap:4px; min-width:0; }
+.taskbtn { height:30px; flex:1; display:flex; align-items:center; justify-content:center; gap:3px; overflow:hidden; white-space:nowrap; }
+.taskbtn span { overflow:hidden; text-overflow:ellipsis; }
+.taskbtn.active { border-top:1px solid #808080; border-left:1px solid #808080; border-right:1px solid #FFFFFF; border-bottom:1px solid #FFFFFF; box-shadow:none; background:#DFDFDF; }
+.tray { height:30px; display:flex; align-items:center; padding:0 6px; flex:none; }
+/* 属性分组 */
+.field { display:flex; margin-bottom:7px; }
+.field .lab { width:78px; flex:none; }
+.field .val { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+/* 进度 */
+.progress { height:16px; background:#C0C0C0; padding:2px; display:flex; gap:2px; }
+.progress i { flex:1; background:#000080; }
+.progress i.off { background:#C0C0C0; }
+.pbnote { margin-bottom:4px; }
+.chk { display:flex; align-items:center; gap:6px; margin:4px 0; }
+.ckbox { width:14px; height:14px; background:#FFFFFF; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+button.w95 { font-family:inherit; font-size:11px; background:#C0C0C0; min-width:75px; height:23px; }
+button.w95:active { border-top:1px solid #808080; border-left:1px solid #808080; border-right:1px solid #FFFFFF; border-bottom:1px solid #FFFFFF; box-shadow:none; }
+button.w95.def { outline:1px solid #000000; outline-offset:-4px; }
+button.w95 span { display:inline-block; }
+button.w95:active span { transform:translate(1px,1px); }
+.btnrow { display:flex; gap:8px; justify-content:center; margin-top:10px; }
+::-webkit-scrollbar { width:12px; }
+::-webkit-scrollbar-thumb { background:#C0C0C0; border-top:1px solid #FFFFFF; border-left:1px solid #FFFFFF; border-right:1px solid #808080; border-bottom:1px solid #808080; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div id="mast">
+    <span>鹅岭通</span>
+    <span style="display:flex;align-items:center;gap:5px">
+      <svg width="14" height="12" viewBox="0 0 14 12" shape-rendering="crispEdges"><rect x="1" y="4" width="2" height="4" fill="#000000"/><rect x="5" y="2" width="2" height="8" fill="#000000"/><rect x="9" y="0" width="2" height="12" fill="#808080"/></svg>
+      <span id="clock">11:05</span>
+    </span>
+  </div>
+
+  <div id="titlebar">
+    <svg width="16" height="14" viewBox="0 0 16 14" shape-rendering="crispEdges"><rect x="1" y="3" width="14" height="9" fill="#C0C0C0" stroke="#000000"/><rect x="1" y="3" width="14" height="3" fill="#000080"/></svg>
+    <div class="ttext">鹅岭档案台 95 — 2026年第三季度</div>
+    <div class="tb-btn raised"><span class="glyph">_</span></div>
+    <div class="tb-btn raised"><span class="glyph">×</span></div>
+  </div>
+
+  <div id="menubar">
+    <div class="mi raised">卷宗</div>
+    <div class="mi raised">检索</div>
+    <div class="mi raised">归档</div>
+    <div class="mi raised">我的</div>
+  </div>
+
+  <div id="searchrow">
+    <div class="sfield sunken"><input type="text" placeholder="输入卷宗号或名称…"></div>
+    <button class="gobtn raised"><span>检索</span></button>
+  </div>
+
+  <div id="list">
+    <div class="li sel">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="14" fill="#FFFFFF" stroke="#000000"/><rect x="5" y="4" width="6" height="1" fill="#000080"/><rect x="5" y="7" width="6" height="1" fill="#000080"/></svg>
+      <span class="nm">第九次所务会议纪要.doc</span><span class="no">Q3-HY-086</span>
+    </div>
+    <div class="li">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="14" fill="#FFFFFF" stroke="#000000"/><rect x="5" y="4" width="6" height="1" fill="#008080"/><rect x="5" y="7" width="6" height="1" fill="#008080"/></svg>
+      <span class="nm">国庆值班安排通知.doc</span><span class="no">Q3-TZ-134</span>
+    </div>
+    <div class="li">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="14" fill="#FFFFFF" stroke="#000000"/><rect x="5" y="4" width="6" height="1" fill="#008080"/><rect x="5" y="7" width="6" height="1" fill="#008080"/></svg>
+      <span class="nm">与沿江印刷厂往来函（三）.doc</span><span class="no">Q3-HJ-192</span>
+    </div>
+    <div class="li">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#C0C0C0" stroke="#000000"/><rect x="4" y="4" width="8" height="2" fill="#000080"/><rect x="4" y="8" width="3" height="4" fill="#008080"/><rect x="9" y="8" width="3" height="4" fill="#008080"/></svg>
+      <span class="nm">人事调动审批表（9月）.xls</span><span class="no">Q3-RS-268</span>
+    </div>
+    <div class="li">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#C0C0C0" stroke="#000000"/><rect x="4" y="4" width="8" height="2" fill="#000080"/><rect x="4" y="8" width="8" height="1" fill="#000000"/><rect x="4" y="11" width="5" height="1" fill="#000000"/></svg>
+      <span class="nm">三季度报销凭证汇总.xls</span><span class="no">Q3-CW-350</span>
+    </div>
+    <div class="li">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="14" fill="#FFFFFF" stroke="#000000"/><rect x="5" y="4" width="6" height="1" fill="#008080"/><rect x="5" y="7" width="6" height="1" fill="#008080"/></svg>
+      <span class="nm">档案库房巡检记录.doc</span><span class="no">Q3-ZH-401</span>
+    </div>
+    <div class="li">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="14" fill="#FFFFFF" stroke="#000000"/><rect x="5" y="4" width="6" height="1" fill="#008080"/><rect x="5" y="7" width="6" height="1" fill="#008080"/></svg>
+      <span class="nm">新员工入职档案移交单.doc</span><span class="no">Q3-RS-272</span>
+    </div>
+  </div>
+
+  <div class="group"><span class="gtitle">选中条目属性</span>
+    <div class="field"><span class="lab">名称：</span><span class="val">第九次所务会议纪要.doc</span></div>
+    <div class="field"><span class="lab">卷宗号：</span><span class="val">Q3-HY-086</span></div>
+    <div class="field"><span class="lab">密级：</span><span class="val">内部</span></div>
+    <div class="field"><span class="lab">保管期限：</span><span class="val">10 年</span></div>
+    <div class="field"><span class="lab">归档人：</span><span class="val">陈砚秋　2026-09-18</span></div>
+    <div class="btnrow">
+      <button class="w95 def"><span>借阅(O)</span></button>
+      <button class="w95"><span>关闭(C)</span></button>
+    </div>
+  </div>
+
+  <div class="group" style="margin-bottom:10px"><span class="gtitle">今日归档进度</span>
+    <div class="pbnote">正在校验 Q3-CW-350 … 6 / 8 卷</div>
+    <div class="progress sunken"><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div>
+    <div style="margin-top:8px"><label class="chk"><span class="ckbox raised" id="ck1"><svg width="9" height="9" viewBox="0 0 9 9" shape-rendering="crispEdges"><path d="M1 4l2 3 5-6" stroke="#000000" stroke-width="2" fill="none"/></svg></span>校验失败时播放提示音</label></div>
+  </div>
+
+  <div id="taskbar">
+    <div class="startbtn raised">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="6" height="5" fill="#008080"/><rect x="9" y="2" width="6" height="5" fill="#000080"/><rect x="1" y="9" width="6" height="5" fill="#1084D0"/><rect x="9" y="9" width="6" height="5" fill="#C0C0C0"/></svg>
+      <span>开始</span>
+    </div>
+    <div class="taskbtns">
+      <div class="taskbtn active raised"><span>卷宗</span></div>
+      <div class="taskbtn raised"><span>进度</span></div>
+    </div>
+    <div class="tray sunken">
+      <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="6" width="3" height="4" fill="#C0C0C0" stroke="#000000"/><rect x="6" y="4" width="3" height="6" fill="#C0C0C0" stroke="#000000"/><rect x="10" y="2" width="3" height="8" fill="#C0C0C0" stroke="#000000"/></svg>
+    </div>
+  </div>
+
+</div>
+<script>
+(function(){
+  function tick(){
+    var d = new Date();
+    var t = (d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();
+    document.getElementById('clock').textContent = t;
+  }
+  tick(); setInterval(tick, 10000);
+  document.getElementById('list').addEventListener('click', function(e){
+    var li = e.target.closest('.li'); if(!li) return;
+    var s = document.querySelector('.li.sel'); if(s) s.classList.remove('sel');
+    li.classList.add('sel');
+  });
+  var ck = document.getElementById('ck1');
+  ck.parentElement.addEventListener('click', function(){ ck.style.display = ck.style.display==='none'?'inline-flex':'none'; });
+  var cells = document.querySelectorAll('.progress i');
+  var idx = 6;
+  setInterval(function(){ if(idx<cells.length){ cells[idx].classList.remove('off'); idx++; } }, 1200);
+})();
+</script>
+</body>
+</html>

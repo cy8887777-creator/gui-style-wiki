@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泡泡节拍 BUBBLEBEAT — 新千年的第一颗音符</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", "VAG Rounded", "Yuanti SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #F2F3F9;
+    color: #1A1A1A;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    padding-bottom: 96px;
+  }
+  .chrome-text {
+    background: linear-gradient(180deg, #F8F8F8 0%, #C0C0C0 28%, #5D6A75 46%, #FFFFFF 52%, #C0C0C0 68%, #9400D3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .pixel {
+    font-family: Verdana, Tahoma, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    image-rendering: pixelated;
+    font-weight: 700;
+  }
+  .spark {
+    clip-path: polygon(50% 0%, 60.52% 24.59%, 85.36% 14.64%, 75.41% 39.48%, 100% 50%, 75.41% 60.52%, 85.36% 85.36%, 60.52% 75.41%, 50% 100%, 39.48% 75.41%, 14.64% 85.36%, 24.59% 60.52%, 0% 50%, 24.59% 39.48%, 14.64% 14.64%, 39.48% 24.59%);
+    position: absolute;
+  }
+  .bubble-sticker {
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 28%, rgba(255,255,255,0.06) 60%);
+    box-shadow: inset 0 2px 6px rgba(255,255,255,0.8), 0 6px 18px rgba(148,0,211,0.10);
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.7);
+  }
+  .bubble-sticker i {
+    position: absolute;
+    top: 18%; left: 22%;
+    width: 22%; height: 16%;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    transform: rotate(-24deg);
+  }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes shine { 0% { transform: translateX(-140%) skewX(-18deg); } 100% { transform: translateX(340%) skewX(-18deg); } }
+  @keyframes twinkle { 0%,100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.18); opacity: 1; } }
+  .float { animation: floaty 6s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .float, .twinkle, .shine-bar { animation: none !important; }
+  }
+  /* ---------- 控件 ---------- */
+  .cap-btn {
+    position: relative;
+    display: inline-block;
+    border: 2px solid #FFFFFF;
+    border-radius: 999px;
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
+    cursor: pointer;
+    overflow: hidden;
+    text-align: center;
+    background: linear-gradient(180deg, #FF8FC6 0%, #FF69B4 55%, #E14E9C 100%);
+    box-shadow: inset 0 3px 4px rgba(255,255,255,0.75), inset 0 -4px 6px rgba(148,0,211,0.25), 0 8px 20px rgba(255,105,180,0.35);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .cap-btn:active { transform: scale(0.94); }
+  .cap-btn .shine-bar {
+    position: absolute;
+    top: 0; left: 0;
+    width: 34%; height: 100%;
+    background: rgba(255,255,255,0.55);
+    animation: shine 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  /* ---------- 顶栏 + 抽屉 ---------- */
+  .topbar {
+    position: sticky;
+    top: 12px;
+    z-index: 60;
+    margin: 12px 14px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.68);
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 3px 5px rgba(255,255,255,0.9), 0 8px 24px rgba(93,106,117,0.18);
+  }
+  .topbar .logo { font-size: 19px; font-weight: 800; font-style: italic; white-space: nowrap; }
+  .menu-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    background: linear-gradient(180deg, #A8F4F4, #17BEBE);
+    box-shadow: inset 0 3px 4px rgba(255,255,255,0.8), 0 6px 14px rgba(23,190,190,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .menu-btn b { width: 16px; height: 2px; border-radius: 2px; background: #FFFFFF; }
+  .drawer-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(234,238,246,0.72);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 80;
+  }
+  .drawer-mask.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed;
+    top: 0; right: 0;
+    width: min(78%, 320px);
+    height: 100%;
+    z-index: 90;
+    padding: 90px 30px 40px;
+    border-radius: 40px 0 0 40px;
+    background: rgba(255,255,255,0.86);
+    border-left: 2px solid #FFFFFF;
+    box-shadow: -14px 0 40px rgba(93,106,117,0.22);
+    transform: translateX(105%);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer a {
+    display: block;
+    padding: 14px 20px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    color: #43505A;
+    font-weight: 700;
+    text-decoration: none;
+    background: rgba(242,243,249,0.9);
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.9);
+  }
+  .drawer a.hot { color: #FFFFFF; background: linear-gradient(180deg, #FF8FC6, #FF69B4); }
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    margin-top: 14px;
+    padding: 56px 22px 70px;
+    text-align: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255,105,180,0.14), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(0,255,255,0.12), transparent 42%),
+      linear-gradient(180deg, #FBFBFF 0%, #EDEEF7 100%);
+    border-radius: 0 0 48px 48px;
+  }
+  .hero .grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(0,255,255,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,255,0.10) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 50% 35%, #000 25%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 25%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero .pixel-tag {
+    display: inline-block;
+    color: #9400D3;
+    font-size: 11px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(0,255,255,0.55);
+    margin-bottom: 18px;
+  }
+  .hero h1 { font-size: 52px; line-height: 1.2; font-style: italic; position: relative; z-index: 2; }
+  .hero h1 .hl { font-size: 34px; display: inline-block; transform: rotate(-3deg); }
+  .hero p.sub { margin: 16px auto 0; font-size: 16px; color: #43505A; position: relative; z-index: 2; }
+  .hero .sticker-launch {
+    display: inline-block;
+    margin-top: 22px;
+    transform: rotate(-6deg);
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: linear-gradient(180deg, #7BE8E8 0%, #00E0E0 60%, #17BEBE 100%);
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 3px 4px rgba(255,255,255,0.8), 0 8px 18px rgba(0,224,224,0.35);
+  }
+  .hero .spark.h1s { width: 48px; height: 48px; top: 8%; left: 8%; background: linear-gradient(180deg,#FFFFFF,#00FFFF); animation: twinkle 3s ease-in-out infinite; }
+  .hero .spark.h2s { width: 30px; height: 30px; top: 16%; right: 10%; background: linear-gradient(180deg,#FFFFFF,#FF69B4); animation: twinkle 2.5s ease-in-out 0.7s infinite; }
+  .hero .spark.h3s { width: 60px; height: 60px; bottom: 10%; right: 6%; background: linear-gradient(180deg,#FFFFFF,#9400D3); animation: twinkle 3.6s ease-in-out 0.3s infinite; }
+  .hero .bub1 { width: 62px; height: 62px; bottom: 26%; left: 4%; }
+  .hero .bub2 { width: 40px; height: 40px; top: 30%; right: 4%; }
+  /* ---------- 设备卡 ---------- */
+  .device-card {
+    margin: 26px 16px 0;
+    padding: 34px 24px 30px;
+    border-radius: 40px;
+    text-align: center;
+    background: rgba(255,255,255,0.66);
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 4px 8px rgba(255,255,255,0.95), 0 14px 36px rgba(93,106,117,0.16);
+    position: relative;
+    overflow: hidden;
+  }
+  .sec-tag { display: block; font-size: 11px; color: #9400D3; margin-bottom: 10px; }
+  .device-card h2 { font-size: 26px; font-style: italic; margin-bottom: 8px; }
+  .device {
+    position: relative;
+    width: 210px; height: 210px;
+    margin: 22px auto 6px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(230,236,242,0.9) 55%, rgba(184,196,212,0.92) 100%);
+    border: 2px solid #FFFFFF;
+    box-shadow:
+      inset 0 10px 16px rgba(255,255,255,0.95),
+      inset 0 -12px 20px rgba(93,106,117,0.22),
+      0 20px 50px rgba(93,106,117,0.28);
+  }
+  .device .ring {
+    position: absolute;
+    inset: 30px;
+    border-radius: 50%;
+    background: conic-gradient(from 210deg, #F8F8F8, #C0C0C0, #5D6A75, #FFFFFF 52%, #C0C0C0, #9400D3, #F8F8F8);
+    box-shadow: inset 0 4px 10px rgba(255,255,255,0.8), 0 0 0 5px rgba(255,255,255,0.55);
+  }
+  .device .screen {
+    position: absolute;
+    inset: 62px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #FFFFFF 0%, #E7F9F9 40%, #9BEFF2 100%);
+    border: 3px solid #FFFFFF;
+    box-shadow: inset 0 6px 14px rgba(93,106,117,0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .device .screen .track { font-size: 13px; font-weight: 800; color: #0E8F94; }
+  .device .screen .time { font-size: 20px; font-weight: 800; color: #1A1A1A; }
+  .device .btn-a {
+    position: absolute;
+    top: 18px; left: 50%;
+    transform: translateX(-50%);
+    width: 40px; height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #FF8FC6, #FF69B4);
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 2px 2px rgba(255,255,255,0.8);
+  }
+  .device .btn-b {
+    position: absolute;
+    bottom: 20px; left: 50px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #FFFFFF, #C0C0C0);
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 2px 3px rgba(255,255,255,0.9), 0 4px 10px rgba(93,106,117,0.3);
+  }
+  .device .btn-c {
+    position: absolute;
+    bottom: 20px; right: 50px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #A8F4F4, #17BEBE);
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 2px 3px rgba(255,255,255,0.9), 0 4px 10px rgba(23,190,190,0.3);
+  }
+  .device-card .spark.g1 { width: 40px; height: 40px; top: 6%; right: 8%; background: linear-gradient(180deg,#FFFFFF,#FF69B4); animation: twinkle 3s ease-in-out infinite; }
+  .device-card .spark.g2 { width: 26px; height: 26px; bottom: 12%; left: 6%; background: linear-gradient(180deg,#FFFFFF,#00FFFF); animation: twinkle 2.4s ease-in-out 1s infinite; }
+  .device-card p.desc { font-size: 16px; color: #43505A; text-align: left; margin-top: 14px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .stat-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 10px;
+    border-radius: 26px;
+    background: rgba(255,255,255,0.8);
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 3px 5px rgba(255,255,255,0.9), 0 8px 18px rgba(93,106,117,0.14);
+  }
+  .stat-pill b { font-size: 20px; color: #FF69B4; }
+  .stat-pill span { font-size: 13px; color: #43505A; }
+  /* ---------- 特性单列 ---------- */
+  .sec-block { margin-top: 44px; padding: 0 16px; }
+  .sec-block .sec-head { text-align: center; margin-bottom: 22px; }
+  .sec-block .sec-head .pixel-k { display: block; font-size: 11px; color: #17BEBE; margin-bottom: 6px; }
+  .sec-block .sec-head h2 { font-size: 28px; font-style: italic; }
+  .feat {
+    border-radius: 34px;
+    padding: 26px 22px;
+    margin-bottom: 16px;
+    border: 2px solid #FFFFFF;
+    background: rgba(255,255,255,0.66);
+    box-shadow: inset 0 4px 8px rgba(255,255,255,0.95), 0 12px 28px rgba(93,106,117,0.14);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .feat .ico {
+    flex: none;
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 3px 5px rgba(255,255,255,0.9), 0 8px 16px rgba(93,106,117,0.16);
+  }
+  .feat:nth-child(1) .ico { background: linear-gradient(180deg,#FFA9D4,#FF69B4); }
+  .feat:nth-child(2) .ico { background: linear-gradient(180deg,#A8F4F4,#17BEBE); }
+  .feat:nth-child(3) .ico { background: linear-gradient(180deg,#E5D1F7,#9400D3); }
+  .feat h3 { font-size: 19px; margin-bottom: 4px; }
+  .feat p { font-size: 15px; color: #43505A; }
+  /* ---------- 配色横向滑动 ---------- */
+  .swatch-row {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 4px 16px 14px;
+    scroll-snap-type: x mandatory;
+  }
+  .swatch {
+    flex: none;
+    width: 160px;
+    scroll-snap-align: start;
+    border-radius: 28px;
+    padding: 20px 16px;
+    text-align: center;
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 4px 7px rgba(255,255,255,0.5), 0 12px 26px rgba(93,106,117,0.2);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .swatch:active { transform: scale(0.95); }
+  .swatch b { display: block; font-size: 16px; }
+  .swatch span { font-size: 11px; opacity: 0.9; letter-spacing: 1px; }
+  .swatch.pink { background: linear-gradient(180deg,#FF8FC6,#FF69B4 60%,#E14E9C); }
+  .swatch.cyan { background: linear-gradient(180deg,#A8F4F4,#17BEBE 60%,#0E8F94); }
+  .swatch.purple { background: linear-gradient(180deg,#B57BE0,#9400D3 60%,#6E00A0); }
+  .swatch.chrome { background: linear-gradient(180deg,#F8F8F8 0%,#5D6A75 46%,#FFFFFF 52%,#949DA6 100%); color: #43505A; }
+  /* ---------- 预订 ---------- */
+  .preorder {
+    margin: 40px 16px 0;
+    padding: 40px 22px 44px;
+    text-align: center;
+    border-radius: 40px;
+    background:
+      radial-gradient(circle at 14% 82%, rgba(255,105,180,0.16), transparent 45%),
+      radial-gradient(circle at 86% 18%, rgba(148,0,211,0.14), transparent 45%),
+      linear-gradient(180deg, #F6F7FC 0%, #E9ECF6 100%);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 16px 40px rgba(93,106,117,0.16);
+  }
+  .preorder .price-box {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.72);
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 3px 6px rgba(255,255,255,0.9), 0 10px 24px rgba(93,106,117,0.18);
+    margin-bottom: 18px;
+  }
+  .preorder .price-box b { font-size: 28px; color: #FF69B4; }
+  .preorder .price-box s { color: #8A94A0; font-size: 14px; }
+  .preorder h2 { font-size: 26px; font-style: italic; margin-bottom: 8px; }
+  .preorder p { font-size: 15px; color: #43505A; margin-bottom: 22px; }
+  /* ---------- 底部固定操作条 ---------- */
+  .dockbar {
+    position: fixed;
+    left: 12px; right: 12px; bottom: 12px;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px 10px 20px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.78);
+    border: 2px solid #FFFFFF;
+    box-shadow: inset 0 3px 5px rgba(255,255,255,0.9), 0 14px 34px rgba(93,106,117,0.26);
+    backdrop-filter: blur(6px);
+  }
+  .dockbar .price { font-size: 20px; font-weight: 800; color: #FF69B4; white-space: nowrap; }
+  .dockbar .cap-btn { flex: 1; padding: 12px 0; font-size: 16px; }
+  /* ---------- 页脚 ---------- */
+  footer {
+    margin-top: 46px;
+    padding: 36px 20px 30px;
+    text-align: center;
+    background: linear-gradient(180deg, #E9ECF6, #DFE4F2);
+  }
+  footer .flogo { font-size: 19px; font-style: italic; font-weight: 800; }
+  footer p { font-size: 13px; color: #6B7684; margin-top: 6px; }
+  footer .pixel { font-size: 10px; color: #17BEBE; margin-top: 8px; display: block; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo chrome-text">泡泡节拍<svg width="12" height="12" viewBox="0 0 24 24" style="vertical-align:middle"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z" fill="#FF69B4"/></svg></div>
+  <button class="menu-btn" id="menuBtn" aria-label="打开菜单"><b></b><b></b><b></b></button>
+</div>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<div class="drawer" id="drawer">
+  <a href="#stage">新品 X1</a>
+  <a href="#features">特性</a>
+  <a href="#colors">配色换壳</a>
+  <a href="#preorder" class="hot">立即预订 ¥999</a>
+</div>
+
+<header class="hero">
+  <div class="grid-lines"></div>
+  <span class="spark h1s"></span><span class="spark h2s"></span><span class="spark h3s"></span>
+  <span class="bubble-sticker float bub1"><i></i></span>
+  <span class="bubble-sticker float bub2" style="animation-delay:1.4s"><i></i></span>
+  <span class="pixel-tag pixel">BUBBLEBEAT / EST. 2001 REBOOT</span>
+  <h1><span class="chrome-text">泡泡节拍</span> <span class="hl chrome-text">X1</span></h1>
+  <p class="sub">新千年的第一颗音符——铬圈、果冻键、透明糖壳，把会发光的年代装进口袋。</p>
+  <div class="sticker-launch float" style="animation-delay:0.8s">首发限定 3000 台</div>
+</header>
+
+<section class="device-card" id="stage">
+  <span class="spark g1"></span><span class="spark g2"></span>
+  <span class="sec-tag pixel">PRODUCT / 01</span>
+  <h2 class="chrome-text">一颗会唱歌的糖果星球</h2>
+  <div class="device float">
+    <span class="btn-a"></span>
+    <span class="ring"></span>
+    <div class="screen">
+      <span class="pixel" style="font-size:9px;color:#17BEBE">NOW PLAYING</span>
+      <span class="track">星球漫游指南</span>
+      <span class="time">03:26</span>
+      <span class="pixel" style="font-size:9px;color:#FF69B4">08 / 24</span>
+    </div>
+    <span class="btn-b"></span><span class="btn-c"></span>
+  </div>
+  <p class="desc">X1 整圈铬合金装饰环搭配半透明糖壳，正面一颗果冻播放键，按下带真实回弹。机身仅 168g，放进牛仔裤口袋刚刚好。</p>
+  <div class="stats">
+    <div class="stat-pill"><b>28h</b><span>超长续航</span></div>
+    <div class="stat-pill"><b>128G</b><span>本地曲库</span></div>
+    <div class="stat-pill"><b>168g</b><span>口袋重量</span></div>
+    <div class="stat-pill"><b>5.3</b><span>蓝牙版本</span></div>
+  </div>
+</section>
+
+<section class="sec-block" id="features">
+  <div class="sec-head">
+    <span class="pixel-k pixel">FEATURES / 02</span>
+    <h2 class="chrome-text">三件小事，让耳朵开心</h2>
+  </div>
+  <div class="feat">
+    <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#FFFFFF" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="#FFFFFF"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div><h3>泡泡音效引擎</h3><p>「泡泡空间」调音曲线，低频圆鼓、高频透亮，像汽水开瓶的第一声。</p></div>
+  </div>
+  <div class="feat">
+    <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 14a8 8 0 0 1 16 0" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><rect x="3" y="14" width="4" height="6" rx="2" fill="#FFFFFF"/><rect x="17" y="14" width="4" height="6" rx="2" fill="#FFFFFF"/></svg></div>
+    <div><h3>透明壳 · 白日梦</h3><p>半透明糖壳看得见内部线圈与电池，千禧年最诚实的浪漫：让科技亮给你看。</p></div>
+  </div>
+  <div class="feat">
+    <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.6L20 9l-4.4 3.6L17 19l-5-3.4L7 19l1.4-6.4L4 9l5.8-.4z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    <div><h3>限定星芒镭花</h3><p>首发 3000 台背面镌刻八点星芒编号，从 0001 到 3000，每台都是自己的小行星。</p></div>
+  </div>
+</section>
+
+<section class="sec-block" id="colors">
+  <div class="sec-head">
+    <span class="pixel-k pixel">COLORWAYS / 03</span>
+    <h2 class="chrome-text">糖果四色，随心换壳</h2>
+  </div>
+</section>
+<div class="swatch-row">
+  <div class="swatch pink"><b>泡泡粉</b><span>#FF69B4</span></div>
+  <div class="swatch cyan"><b>电子青</b><span>#17BEBE</span></div>
+  <div class="swatch purple"><b>深紫梦</b><span>#9400D3</span></div>
+  <div class="swatch chrome"><b>铬银亮</b><span>CHROME</span></div>
+</div>
+
+<section class="preorder" id="preorder">
+  <div class="price-box"><b>¥999</b><s>首发价 ¥1099</s></div>
+  <h2 class="chrome-text">12 月 24 日，一起回到未来</h2>
+  <p>预订即赠透明果冻保护壳 + 星芒贴纸包；前 3000 台附镭花限定编号。</p>
+  <a class="cap-btn" href="javascript:void(0)" style="width:100%"><span class="shine-bar"></span>锁定我的 X1</a>
+</section>
+
+<footer>
+  <div class="flogo chrome-text">泡泡节拍 BUBBLEBEAT</div>
+  <p>本页面为虚构品牌演示，数据均为演示用假数据。</p>
+  <span class="pixel">© 2026 BUBBLEBEAT LABS · MAKE THE FUTURE SHINE</span>
+</footer>
+
+<div class="dockbar">
+  <span class="price">¥999</span>
+  <a class="cap-btn" href="#preorder"><span class="shine-bar"></span>立即预订</a>
+</div>
+
+<script>
+  var drawer = document.getElementById("drawer");
+  var mask = document.getElementById("drawerMask");
+  document.getElementById("menuBtn").addEventListener("click", function () {
+    drawer.classList.add("open");
+    mask.classList.add("open");
+  });
+  mask.addEventListener("click", closeDrawer);
+  drawer.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeDrawer); });
+  function closeDrawer() {
+    drawer.classList.remove("open");
+    mask.classList.remove("open");
+  }
+</script>
+</body>
+</html>
