@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衡川物流 · 调度控制塔 — 重点运单监控</title>
+<style>
+:root{
+  --g0:#FFFFFF;--g10:#F4F4F4;--g20:#E0E0E0;--g30:#C6C6C6;--g50:#8D8D8D;--g60:#6F6F6F;--g70:#525252;--g80:#393939;--g90:#262626;--g100:#161616;
+  --blue:#0F62FE;--blue-h:#0353E9;--blue-a:#0043CE;--blue10:#EDF5FF;
+  --ok:#42BE65;--ok-d:#198038;--warn:#F1C21B;--err:#DA1E28;--err-h:#B0251F;
+  --d1:70ms;--d2:110ms;--d3:150ms;--d4:240ms;--d5:400ms;--d6:700ms;
+  --ez:cubic-bezier(.2,0,.38,.9);--ezx:cubic-bezier(.4,.14,.3,.75);
+  --f:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --fm:"Cascadia Mono","SF Mono",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html,body{height:100%}
+body{font:400 14px/1.5 var(--f);background:var(--g10);color:var(--g100);-webkit-font-smoothing:antialiased}
+.mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:var(--f)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.topbar :focus-visible,.sidenav :focus-visible{outline-color:var(--g10)}
+svg.ic{width:16px;height:16px;flex:none;display:block}
+
+/* ============ 顶栏 ============ */
+.topbar{position:sticky;top:0;z-index:40;height:48px;display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--g100);color:var(--g10)}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand .mark{width:24px;height:24px;color:var(--g0)}
+.brand b{font-size:14px;font-weight:600;letter-spacing:0}
+.brand .vline{width:1px;height:24px;background:var(--g80)}
+.brand .prod{font-size:12px;color:var(--g50)}
+.gsearch{position:relative;flex:0 1 360px;height:32px;background:var(--g80)}
+.gsearch svg{position:absolute;left:12px;top:8px;color:var(--g50)}
+.gsearch input{width:100%;height:100%;background:transparent;border:1px solid transparent;color:var(--g0);padding:0 12px 0 40px;font-size:14px;font-family:var(--f);transition:border-color var(--d2) var(--ez)}
+.gsearch input::placeholder{color:var(--g50)}
+.gsearch input:focus{outline:none;border-color:var(--blue)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:none;border:none;color:inherit;cursor:pointer;transition:background-color var(--d2) var(--ez),color var(--d2) var(--ez)}
+.icon-btn:hover{background:var(--g20);color:var(--g100)}
+.icon-btn.sm{width:32px;height:32px}
+.icon-btn.xs{width:32px;height:32px;color:var(--g60)}
+.icon-btn.xs:hover{background:var(--g20);color:var(--g100)}
+.topbar .icon-btn:hover{background:var(--g80);color:var(--g0)}
+.bell{position:relative}
+.bell i{position:absolute;top:8px;right:8px;width:6px;height:6px;background:var(--err)}
+.topbar .vline{width:1px;height:24px;background:var(--g80)}
+.who{display:flex;align-items:center;gap:12px;padding:4px 8px 4px 4px;background:none;border:none;color:var(--g10);cursor:pointer;transition:background-color var(--d2) var(--ez)}
+.who:hover{background:var(--g80)}
+.avatar{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:var(--g80);border:1px solid var(--g70);font-size:12px;font-weight:600;color:var(--g10)}
+.who span{font-size:12px}
+.who svg{color:var(--g50)}
+
+/* ============ 壳与导航 ============ */
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:calc(100vh - 48px)}
+.sidenav{position:sticky;top:48px;height:calc(100vh - 48px);display:flex;flex-direction:column;background:var(--g100);padding:8px 0 0;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 16px;color:var(--g50);font-size:14px;cursor:pointer;border:none;background:none;text-align:left;transition:background-color var(--d2) var(--ez),color var(--d2) var(--ez)}
+.nav-item svg{color:inherit}
+.nav-item:hover{background:var(--g80);color:var(--g10)}
+.nav-item.on{background:var(--g0);color:var(--g100)}
+.nav-sep{height:1px;background:var(--g80);margin:8px 16px}
+.nav-badge{margin-left:auto;background:var(--err);color:var(--g0);font-size:12px;font-weight:600;line-height:1;padding:3px 4px}
+.nav-foot{margin-top:auto;padding:16px;border-top:1px solid var(--g80);font:400 12px var(--fm);color:var(--g60)}
+
+/* ============ 主区 ============ */
+.main{display:flex;flex-direction:column;gap:24px;padding:24px;min-width:0}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--g60)}
+.crumbs svg{color:var(--g50)}
+.crumbs .d{margin-left:auto;font-family:var(--fm);color:var(--g60)}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.pagehead h1{font-size:24px;font-weight:300;line-height:1.25}
+.pagehead .sub{margin-top:4px;font-size:14px;color:var(--g70)}
+.pagehead .sub b{font-weight:600;color:var(--g100)}
+.pageacts{display:flex;align-items:center;gap:8px;flex:none}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;height:40px;padding:0 16px;border:1px solid transparent;background:none;font-size:14px;font-weight:600;cursor:pointer;text-align:left;transition:background-color var(--d2) var(--ez),border-color var(--d2) var(--ez),color var(--d2) var(--ez)}
+.btn.sm{height:32px;padding:0 12px}
+.btn.primary{background:var(--blue);color:var(--g0)}
+.btn.primary:hover{background:var(--blue-h)}
+.btn.primary:active{background:var(--blue-a)}
+.btn.secondary{background:var(--g0);border-color:var(--g30);color:var(--g100)}
+.btn.secondary:hover{background:var(--g20)}
+.btn.tertiary{border-color:var(--blue);color:var(--blue);background:transparent}
+.btn.tertiary:hover{background:var(--blue10)}
+.btn.ghost{color:var(--blue);background:transparent}
+.btn.ghost:hover{background:var(--g10)}
+.btn.danger{background:var(--err);color:var(--g0)}
+.btn.danger:hover{background:var(--err-h)}
+.btn.danger:active{background:var(--err-h)}
+.btn.block{width:100%}
+.icon-btn.on-dark:hover{background:var(--g80);color:var(--g0)}
+
+/* 提示条 */
+.note{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--g0);border:1px solid var(--g20)}
+.note>svg{color:var(--blue);margin-top:2px}
+.note p{font-size:14px;color:var(--g100)}
+.note p b{font-weight:600}
+.note p a{margin-left:8px}
+.note .icon-btn{margin-left:auto;color:var(--g60)}
+
+/* 状态点与标签 */
+.st{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--g70);white-space:nowrap}
+.st i{width:6px;height:6px;background:var(--g30)}
+.st.t i{background:var(--ok-d)}
+.st.w i{background:var(--warn)}
+.st.e i{background:var(--err)}
+
+/* 网格 */
+.kpis{display:grid;grid-template-columns:repeat(16,1fr);gap:16px}
+.kpis .tile{grid-column:span 4}
+.cols{display:grid;grid-template-columns:repeat(16,1fr);gap:16px}
+.table-tile{grid-column:span 11}
+.rail{grid-column:span 5;display:flex;flex-direction:column;gap:16px}
+.cols2{display:grid;grid-template-columns:repeat(16,1fr);gap:16px}
+.cols2 .tile:nth-child(1){grid-column:span 11}
+.cols2 .tile:nth-child(2){grid-column:span 5}
+
+/* 卡片 */
+.tile{background:var(--g0);border:1px solid var(--g20);padding:16px;min-width:0}
+.tile.flush{padding:0}
+.tile-head{display:flex;align-items:flex-start;gap:16px;padding:16px;border-bottom:1px solid var(--g20)}
+.tile-head h2{font-size:16px;font-weight:600;line-height:1.25}
+.tile-head .sub{margin-top:2px;font-size:12px;color:var(--g60)}
+.tile-head .r{margin-left:auto;font-size:12px;color:var(--g60);white-space:nowrap}
+.cnt{font-family:var(--fm);font-size:12px;color:var(--g70);background:var(--g10);padding:2px 6px;margin-left:8px}
+
+/* KPI */
+.stat .lb{font-size:12px;color:var(--g70)}
+.stat .v{margin-top:8px;font-size:32px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:16px;color:var(--g60);font-weight:300}
+.stat .delta{margin-top:8px;display:flex;align-items:center;gap:4px;font-size:12px;color:var(--g60)}
+.stat .delta svg{width:12px;height:12px}
+.stat .dup{color:var(--ok-d);font-weight:600}
+
+/* 表格 */
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--g20);flex-wrap:wrap}
+.tbar .grow{flex:1}
+.tbar .meta{font-size:12px;color:var(--g60);white-space:nowrap}
+.search{position:relative;width:240px;height:40px}
+.search svg{position:absolute;left:12px;top:12px;color:var(--g60)}
+.search input{width:100%;height:100%;border:1px solid var(--g50);padding:0 12px 0 40px;font-size:14px;font-family:var(--f);background:var(--g0);color:var(--g100);transition:border-color var(--d2) var(--ez)}
+.search input::placeholder{color:var(--g50)}
+.search input:focus{outline:none;border-color:var(--blue)}
+.selwrap{position:relative;height:40px}
+.selwrap select{appearance:none;-webkit-appearance:none;height:40px;border:1px solid var(--g50);background:var(--g0);padding:0 32px 0 12px;font-size:14px;font-family:var(--f);color:var(--g100);cursor:pointer;transition:border-color var(--d2) var(--ez)}
+.selwrap select:focus{outline:none;border-color:var(--blue)}
+.selwrap svg{position:absolute;right:10px;top:13px;color:var(--g60);pointer-events:none}
+.batchbar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--g10);border-bottom:1px solid var(--g20)}
+.batchbar b{font-weight:600}
+.batchbar .lbl{margin-right:8px}
+.batchbar.hide{display:none}
+.tscroll{overflow-x:auto}
+table.dt{width:100%;border-collapse:collapse}
+.dt th{background:var(--g10);color:var(--g70);font-size:12px;font-weight:600;text-align:left;height:40px;padding:0 16px;border-bottom:1px solid var(--g30);white-space:nowrap}
+.dt td{height:40px;padding:8px 16px;border-bottom:1px solid var(--g20);font-size:14px;vertical-align:middle;white-space:nowrap}
+.dt tbody tr{cursor:pointer;transition:background-color var(--d1) var(--ez)}
+.dt tbody tr:hover{background:var(--g10)}
+.dt tbody tr.selrow{background:var(--g20)}
+.dt .cc{width:48px;text-align:center;padding:0}
+.dt .idc{font-size:12px;color:var(--g100)}
+.rc{max-width:236px}
+.rc .r1{display:block;overflow:hidden;text-overflow:ellipsis}
+.rc .r2{display:block;font-size:12px;color:var(--g60);overflow:hidden;text-overflow:ellipsis}
+.arr{color:var(--g50);padding:0 2px}
+.pc{width:150px}
+.pbar{display:inline-block;vertical-align:middle;width:72px;height:4px;background:var(--g20)}
+.pbar i{display:block;height:100%;background:var(--blue)}
+.pc .pct{font-size:12px;color:var(--g70);margin-left:8px}
+.ec{font-size:12px;color:var(--g70)}
+.dt tr.emptyrow td{height:120px;text-align:center;color:var(--g60);cursor:default}
+.dt tr.emptyrow .btn{margin-left:16px}
+.pager{display:flex;align-items:center;gap:8px;padding:12px 16px;font-size:12px;color:var(--g60)}
+.pager .n{color:var(--g100);font-weight:600}
+.pager .sp{flex:1}
+.pager .icon-btn.xs[disabled]{opacity:.4;cursor:default}
+.pager .icon-btn.xs[disabled]:hover{background:none;color:var(--g60)}
+
+/* 异常列表 */
+.alist{list-style:none}
+.alist li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--g20)}
+.alist li:last-child{border-bottom:none}
+.alist svg{margin-top:2px}
+.alist .bad{color:var(--err)}
+.alist .warn{color:var(--warn)}
+.alist .tx{min-width:0;flex:1}
+.alist b{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.alist .mt{display:block;margin-top:2px;font-size:12px;color:var(--g60);font-family:var(--fm)}
+.alist .btn{margin-left:auto;flex:none}
+
+/* 图表 */
+.chart{width:100%;height:auto;display:block;margin-top:8px}
+.chart text{font:400 12px var(--fm);fill:var(--g60)}
+.lanes{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+.lane{display:grid;grid-template-columns:72px minmax(0,1fr) 56px;align-items:center;gap:12px}
+.lane .nm{font-size:14px}
+.lbar{height:8px;background:var(--g20)}
+.lbar i{display:block;height:100%;background:var(--blue)}
+.lbar.bad i{background:var(--err)}
+.lane .vv{font-size:12px;text-align:right;color:var(--g70)}
+.footnote{margin-top:16px;font-size:12px;color:var(--g60)}
+
+/* 页脚 */
+.foot{border-top:1px solid var(--g30);padding:16px 0 8px;font:400 12px var(--fm);color:var(--g60);display:flex;gap:16px;flex-wrap:wrap}
+
+/* 提示浮层 */
+.toast{position:fixed;left:24px;bottom:24px;z-index:90;max-width:420px;background:var(--g80);color:var(--g10);padding:12px 16px;font-size:14px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity var(--d4) var(--ez),transform var(--d4) var(--ez)}
+.toast.on{opacity:1;transform:none}
+
+/* 复选框 */
+.cb{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1px solid var(--g50);background:var(--g0);cursor:pointer;position:relative;transition:background-color var(--d2) var(--ez),border-color var(--d2) var(--ez)}
+.cb:checked{background:var(--blue);border-color:var(--blue)}
+.cb:checked::after{content:"";position:absolute;inset:4px;background:var(--g0)}
+
+/* 进场（一次性，stagger 总量 <400ms） */
+.rise{animation:rise var(--d4) var(--ez) both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rise{animation:none}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 2.2c2.7 0 4.2 1.9 4.2 4.2v2.9l1.3 2.2H2.5l1.3-2.2V6.4C3.8 4.1 5.3 2.2 8 2.2z"/><path d="M6.7 13.4a1.3 1.3 0 002.6 0"/></symbol>
+  <symbol id="i-help" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><circle cx="8" cy="8" r="6.4"/><path d="M6.2 6.1c0-1 .8-1.9 1.8-1.9s1.8.7 1.8 1.7c0 1.4-1.8 1.5-1.8 2.7"/><rect x="7.55" y="10.6" width=".9" height=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5 5.8L8 10.2l4.5-4.4"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M5.8 3.5L10.2 8l-4.4 4.5"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M10.2 3.5L5.8 8l4.4 4.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M13.2 8a5.2 5.2 0 11-1.6-3.7"/><path d="M13.4 1.8v3h-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 3.2v9.6M3.2 8h9.6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="3.5" y="2.5" width="9" height="11"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.6 3.6l8.8 8.8M12.4 3.6l-8.8 8.8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><circle cx="8" cy="8" r="6.4"/><rect x="7.55" y="4.6" width=".9" height=".9" fill="currentColor" stroke="none"/><path d="M8 7.4v4"/></symbol>
+  <symbol id="i-tri" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 2.6L14.2 13H1.8z"/><path d="M8 6.4v3"/><rect x="7.55" y="10.8" width=".9" height=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="2.5" y="2.5" width="4.6" height="4.6"/><rect x="8.9" y="2.5" width="4.6" height="4.6"/><rect x="2.5" y="8.9" width="4.6" height="4.6"/><rect x="8.9" y="8.9" width="4.6" height="4.6"/></symbol>
+  <symbol id="i-rows" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="2.5" y="3" width="11" height="10"/><path d="M2.5 6.2h11M6.7 6.2V13M10.3 6.2V13"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="1.5" y="5" width="8" height="6"/><path d="M9.5 7.2h2.6l2.4 2.6V11h-5z"/><circle cx="4.6" cy="12.4" r="1.3"/><circle cx="11.8" cy="12.4" r="1.3"/></symbol>
+  <symbol id="i-route" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.2 12.2L12.8 3.2"/><rect x="2" y="11" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="6.8" y="6.8" width="2.4" height="2.4" fill="currentColor" stroke="none"/><rect x="11.6" y="2" width="2.4" height="2.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="8.5" width="2.2" height="4.5" fill="currentColor" stroke="none"/><rect x="6.9" y="5.5" width="2.2" height="7.5" fill="currentColor" stroke="none"/><rect x="10.8" y="3" width="2.2" height="10" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><rect x="5" y="3.1" width="3.2" height="2.8" fill="currentColor" stroke="none"/><rect x="8.5" y="6.6" width="3.2" height="2.8" fill="currentColor" stroke="none"/><rect x="4" y="10.1" width="3.2" height="2.8" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-kebab" viewBox="0 0 16 16" fill="none"><rect x="7" y="2" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/><rect x="7" y="12" width="2" height="2" fill="currentColor"/></symbol>
+  <symbol id="i-tup" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M3.5 12.5L12 4"/><path d="M6.6 3.5h5.9V9.4"/></symbol>
+  <symbol id="i-tdn" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M12.5 3.5L4 12"/><path d="M9.4 12.5H3.5V6.6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h17v17h-17z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 16.5L12 7.5l4.5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    <b>衡川物流</b>
+    <span class="vline"></span>
+    <span class="prod">调度控制塔</span>
+  </div>
+  <div class="gsearch">
+    <svg class="ic"><use href="#i-search"/></svg>
+    <input type="text" placeholder="搜索运单号、线路或车牌" aria-label="全局搜索">
+  </div>
+  <div class="tools">
+    <button class="icon-btn" aria-label="帮助"><svg class="ic"><use href="#i-help"/></svg></button>
+    <button class="icon-btn bell" aria-label="通知，12 条未读"><svg class="ic"><use href="#i-bell"/></svg><i></i></button>
+    <span class="vline"></span>
+    <button class="who" aria-label="账户菜单">
+      <span class="avatar">李</span><span>李昀帆</span>
+      <svg class="ic"><use href="#i-chev-d"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidenav" aria-label="主导航">
+    <button class="nav-item"><svg class="ic"><use href="#i-grid"/></svg>调度总览</button>
+    <button class="nav-item on"><svg class="ic"><use href="#i-rows"/></svg>运单监控</button>
+    <button class="nav-item"><svg class="ic"><use href="#i-truck"/></svg>车队资产</button>
+    <button class="nav-item"><svg class="ic"><use href="#i-route"/></svg>线路网络</button>
+    <button class="nav-item"><svg class="ic"><use href="#i-bars"/></svg>时效分析</button>
+    <div class="nav-sep"></div>
+    <button class="nav-item"><svg class="ic"><use href="#i-tri"/></svg>事件中心<b class="nav-badge mono">12</b></button>
+    <button class="nav-item"><svg class="ic"><use href="#i-gear"/></svg>系统设置</button>
+    <div class="nav-foot">v3.4.1 · 华东集群 A</div>
+  </nav>
+
+  <main class="main">
+    <div>
+      <div class="crumbs">
+        <a href="#">调度控制塔</a>
+        <svg class="ic"><use href="#i-chev-r"/></svg>
+        <span>运单监控</span>
+        <span class="d mono">2026-11-07 周六</span>
+      </div>
+      <div class="pagehead">
+        <div>
+          <h1>重点运单监控</h1>
+          <p class="sub">全网在途 <b class="mono">1,284</b> 单 · 本清单重点跟踪 <b class="mono">36</b> 单 · 每 <span class="mono">30</span> 秒自动轮询</p>
+        </div>
+        <div class="pageacts">
+          <button class="btn ghost sm" id="export"><svg class="ic"><use href="#i-doc"/></svg>导出 CSV</button>
+          <button class="icon-btn" id="refresh" aria-label="手动刷新" title="手动刷新"><svg class="ic"><use href="#i-refresh"/></svg></button>
+          <button class="btn primary" id="newOrder"><svg class="ic"><use href="#i-plus"/></svg>新建调度单</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="note" id="note" role="status">
+      <svg class="ic"><use href="#i-info"/></svg>
+      <p><b>班次表变更</b>　14:00 起华东区域启用冬季班次表，<span class="mono">23</span> 条线路已自动重排。<a href="#" class="tlink">查看变更明细</a></p>
+      <button class="icon-btn sm" id="noteClose" aria-label="关闭提示"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+
+    <section class="kpis">
+      <div class="tile stat rise" style="--i:0">
+        <div class="lb">在途运单（全网）</div>
+        <div class="v">1,284</div>
+        <div class="delta"><svg><use href="#i-tup"/></svg><b class="dup">+4.2%</b>较上周</div>
+      </div>
+      <div class="tile stat rise" style="--i:1">
+        <div class="lb">今日准点率</div>
+        <div class="v">96.4<small>%</small></div>
+        <div class="delta"><svg><use href="#i-tup"/></svg><b class="dup">+0.8 pt</b>较昨日</div>
+      </div>
+      <div class="tile stat rise" style="--i:2">
+        <div class="lb">活跃异常</div>
+        <div class="v">12</div>
+        <div class="delta"><svg><use href="#i-tdn"/></svg><b class="dup">-3</b>较昨日</div>
+      </div>
+      <div class="tile stat rise" style="--i:3">
+        <div class="lb">车辆在线</div>
+        <div class="v">342<small>/360</small></div>
+        <div class="delta">在线率 <b class="dup mono">95.0%</b>　维保中 18 台</div>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section class="tile flush table-tile rise" style="--i:4">
+        <header class="tile-head">
+          <div>
+            <h2>运单清单</h2>
+            <p class="sub">范围：华东六省一市干线 + 铁运联营班列</p>
+          </div>
+        </header>
+        <div class="tbar">
+          <div class="search">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input type="text" id="q" placeholder="搜索运单号 / 线路" aria-label="搜索运单">
+          </div>
+          <span class="selwrap">
+            <select id="fsel" aria-label="状态筛选">
+              <option value="all">全部状态</option>
+              <option value="t">在途</option>
+              <option value="w">预警</option>
+              <option value="e">异常</option>
+            </select>
+            <svg class="ic"><use href="#i-chev-d"/></svg>
+          </span>
+          <span class="selwrap">
+            <select id="psel" aria-label="每页条数">
+              <option value="10">10 条 / 页</option>
+              <option value="20">20 条 / 页</option>
+            </select>
+            <svg class="ic"><use href="#i-chev-d"/></svg>
+          </span>
+          <span class="grow"></span>
+          <span class="meta">共 <b class="mono" id="cnt">36</b> 条 · 更新 <b class="mono" id="upd">14:27:40</b></span>
+        </div>
+        <div class="batchbar hide" id="batch">
+          <span class="lbl">已选 <b class="mono" id="bn">0</b> 单</span>
+          <button class="btn secondary sm" id="bRe">批量改派</button>
+          <button class="btn danger sm" id="bHold">批量挂起</button>
+          <span class="grow" style="flex:1"></span>
+          <button class="btn ghost sm" id="bCancel">取消选择</button>
+        </div>
+        <div class="tscroll">
+          <table class="dt">
+            <thead>
+              <tr>
+                <th class="cc"><input type="checkbox" class="cb" id="cbAll" aria-label="全选本页"></th>
+                <th>运单号</th>
+                <th>线路 / 方式 · 车队</th>
+                <th>状态</th>
+                <th>运输进度</th>
+                <th>预计到达</th>
+                <th class="cc"><span aria-hidden="true"></span></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>共 <b class="n mono" id="cnt2">36</b> 条</span>
+          <span class="sp"></span>
+          <button class="icon-btn xs" id="pPrev" aria-label="上一页"><svg class="ic"><use href="#i-chev-l"/></svg></button>
+          <span>第 <b class="n mono" id="pgN">1</b> / <b class="mono" id="pgA">4</b> 页</span>
+          <button class="icon-btn xs" id="pNext" aria-label="下一页"><svg class="ic"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </section>
+
+      <aside class="rail">
+        <section class="tile rise" style="--i:5">
+          <header class="tile-head" style="border-bottom:none;padding:0">
+            <div><h2>发车节奏 · 今日</h2><p class="sub">按 <span class="mono">2</span> 小时区间统计发车班次</p></div>
+            <span class="r mono">共 156 班</span>
+          </header>
+          <svg class="chart" viewBox="0 0 248 124" role="img" aria-label="今日发车节奏柱状图，14 至 16 时为当前区间">
+            <line x1="4" y1="100.5" x2="244" y2="100.5" stroke="#C6C6C6" stroke-width="1"/>
+            <rect x="8" y="46" width="22" height="54" fill="#C6C6C6"/>
+            <rect x="38" y="22" width="22" height="78" fill="#C6C6C6"/>
+            <rect x="68" y="34" width="22" height="66" fill="#C6C6C6"/>
+            <rect x="98" y="43" width="22" height="57" fill="#C6C6C6"/>
+            <rect x="128" y="28" width="22" height="72" fill="#0F62FE"/>
+            <rect x="158" y="37" width="22" height="63" fill="#C6C6C6"/>
+            <rect x="188" y="58" width="22" height="42" fill="#C6C6C6"/>
+            <rect x="218" y="64" width="22" height="36" fill="#C6C6C6"/>
+            <text x="139" y="22" text-anchor="middle" fill="#161616">24</text>
+            <text x="19" y="116" text-anchor="middle">06</text>
+            <text x="49" y="116" text-anchor="middle">08</text>
+            <text x="79" y="116" text-anchor="middle">10</text>
+            <text x="109" y="116" text-anchor="middle">12</text>
+            <text x="139" y="116" text-anchor="middle" fill="#0F62FE" font-weight="600">14</text>
+            <text x="169" y="116" text-anchor="middle">16</text>
+            <text x="199" y="116" text-anchor="middle">18</text>
+            <text x="229" y="116" text-anchor="middle">20</text>
+          </svg>
+        </section>
+
+        <section class="tile rise" style="--i:6">
+          <header class="tile-head" style="border-bottom:none;padding:0">
+            <div><h2>活跃异常<span class="cnt">12</span></h2><p class="sub">重点清单内 <span class="mono">4</span> 单 · 按发生时间排序</p></div>
+          </header>
+          <ul class="alist" style="margin-top:8px">
+            <li>
+              <svg class="ic bad"><use href="#i-tri"/></svg>
+              <div class="tx"><b>温控异常 · HC-1107-0388</b><span class="mt">14:21 · 厢温 9.2°C 超阈值（4.0°C）</span></div>
+              <button class="btn ghost sm" data-inc="INC-1107-018">处置</button>
+            </li>
+            <li>
+              <svg class="ic bad"><use href="#i-tri"/></svg>
+              <div class="tx"><b>计划外滞留 · HC-1107-0351</b><span class="mt">14:02 · 徐州枢纽滞留 47 分钟</span></div>
+              <button class="btn ghost sm" data-inc="INC-1107-017">处置</button>
+            </li>
+            <li>
+              <svg class="ic warn"><use href="#i-tri"/></svg>
+              <div class="tx"><b>航线偏离 · HC-1107-0392</b><span class="mt">13:46 · 偏离计划航线 12 km</span></div>
+              <button class="btn ghost sm" data-inc="INC-1107-016">处置</button>
+            </li>
+            <li>
+              <svg class="ic warn"><use href="#i-tri"/></svg>
+              <div class="tx"><b>闸口排队 · 洋山一期</b><span class="mt">13:30 · 出口通道排队 23 车</span></div>
+              <button class="btn ghost sm" data-inc="INC-1107-015">处置</button>
+            </li>
+          </ul>
+          <button class="btn tertiary block" style="margin-top:16px" id="allInc">查看完整日志（12）</button>
+        </section>
+      </aside>
+    </div>
+
+    <div class="cols2">
+      <section class="tile flush rise" style="--i:7">
+        <header class="tile-head">
+          <div><h2>车队资源 · 今日排班</h2><p class="sub">负载 = 班次 ÷ 编制运力，出勤以 GPS 心跳为准</p></div>
+        </header>
+        <div class="tscroll">
+          <table class="dt">
+            <thead>
+              <tr><th>车队</th><th>在线 / 编制</th><th>今日班次</th><th>准点率</th><th style="width:180px">负载</th><th>状态</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>衡北一队</td><td class="mono">104 / 108</td><td class="mono">46</td><td class="mono">96.8%</td><td><div class="pbar" style="width:120px"><i style="width:42.6%"></i></div><span class="pct mono">42.6%</span></td><td><span class="st t"><i></i>正常</span></td></tr>
+              <tr><td>衡东二队</td><td class="mono">90 / 96</td><td class="mono">38</td><td class="mono">95.2%</td><td><div class="pbar" style="width:120px"><i style="width:39.6%"></i></div><span class="pct mono">39.6%</span></td><td><span class="st t"><i></i>正常</span></td></tr>
+              <tr><td>衡南三队</td><td class="mono">78 / 84</td><td class="mono">32</td><td class="mono">97.4%</td><td><div class="pbar" style="width:120px"><i style="width:38.1%"></i></div><span class="pct mono">38.1%</span></td><td><span class="st t"><i></i>正常</span></td></tr>
+              <tr><td>铁运联营段</td><td class="mono">70 / 72</td><td class="mono">40</td><td class="mono">96.1%</td><td><div class="pbar" style="width:120px"><i style="width:55.6%"></i></div><span class="pct mono">55.6%</span></td><td><span class="st w"><i></i>满负荷</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tile rise" style="--i:8">
+        <header class="tile-head" style="border-bottom:none;padding:0">
+          <div><h2>线路时效 · 近 7 日</h2><p class="sub">准点率加权值</p></div>
+        </header>
+        <div class="lanes">
+          <div class="lane"><span class="nm">青济线</span><span class="lbar"><i style="width:96.2%"></i></span><span class="vv mono">96.2%</span></div>
+          <div class="lane"><span class="nm">沪汉线</span><span class="lbar"><i style="width:94.8%"></i></span><span class="vv mono">94.8%</span></div>
+          <div class="lane"><span class="nm">郑西线</span><span class="lbar bad"><i style="width:89.4%"></i></span><span class="vv mono" style="color:var(--err)">89.4%</span></div>
+        </div>
+        <p class="footnote">达标线 <span class="mono">95.0%</span> · 郑西线因陇海段施工降速，已启用备用径路</p>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <span>衡川物流 · 调度控制塔 v3.4.1</span>
+      <span>数据延迟 ≤ 30 秒</span>
+      <span>华东集群 A</span>
+      <span>最近同步 2026-11-07 14:27:40</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var ST={t:'在途',w:'预警',e:'异常'};
+  /* id, 起点, 终点, 车队, 方式, 状态, 进度%, 预计到达 */
+  var R=[
+   ['0301','青岛前湾港','济南空港枢纽','衡北一队','整车','t',62,'今日 18:40'],
+   ['0304','上海洋山港','苏州工业园','衡东二队','零担','t',84,'今日 16:05'],
+   ['0307','连云港','郑州圃田枢纽','铁运联营段','铁运','t',47,'今日 21:15'],
+   ['0310','南京龙潭港','合肥北站','衡南三队','整车','w',71,'今日 17:30'],
+   ['0313','杭州下沙','南昌向塘','衡南三队','零担','t',38,'今日 23:20'],
+   ['0316','宁波北仑','武汉阳逻港','铁运联营段','铁运','t',55,'明日 06:40'],
+   ['0319','苏州昆山','长沙北枢纽','衡东二队','整车','e',12,'明日 09:00'],
+   ['0322','合肥北站','徐州枢纽','衡北一队','零担','t',90,'今日 15:50'],
+   ['0325','温州乐清','金华枢纽','衡南三队','整车','w',44,'今日 19:10'],
+   ['0328','盐城大丰港','连云港东','衡北一队','整车','t',33,'今日 20:05'],
+   ['0331','常州奔牛','芜湖港','衡东二队','整车','t',58,'今日 18:55'],
+   ['0334','南通家纺城','上海洋山','衡东二队','零担','t',76,'今日 16:40'],
+   ['0337','徐州枢纽','青岛前湾港','铁运联营段','铁运','t',41,'今日 22:30'],
+   ['0340','金华枢纽','温州乐清','衡南三队','零担','w',66,'今日 18:20'],
+   ['0343','武汉阳逻港','长沙北枢纽','衡南三队','整车','t',29,'今日 21:45'],
+   ['0346','合肥北站','南京龙潭港','衡北一队','零担','t',88,'今日 15:35'],
+   ['0349','济南空港枢纽','郑州圃田','衡北一队','整车','w',52,'今日 19:40'],
+   ['0351','苏州工业园','徐州枢纽','衡东二队','整车','e',78,'待定'],
+   ['0354','南昌向塘','福州江阴港','铁运联营段','铁运','t',63,'明日 04:20'],
+   ['0357','芜湖港','杭州下沙','衡南三队','零担','t',71,'今日 17:55'],
+   ['0360','长沙北枢纽','衡阳东','衡南三队','整车','t',85,'今日 16:25'],
+   ['0363','徐州枢纽','济南空港枢纽','衡北一队','零担','t',37,'今日 22:10'],
+   ['0366','上海洋山','宁波北仑','铁运联营段','铁运','t',59,'明日 05:30'],
+   ['0369','南京江北','滁州产业园','衡东二队','整车','t',93,'今日 15:10'],
+   ['0372','合肥北站','阜阳西枢纽','衡北一队','零担','w',48,'今日 20:30'],
+   ['0375','温州','台州湾新区','衡南三队','整车','t',68,'今日 18:05'],
+   ['0378','郑州圃田','西安国际港','铁运联营段','铁运','e',51,'明日 08:10'],
+   ['0381','嘉兴海宁','杭州萧山','衡东二队','零担','t',82,'今日 16:50'],
+   ['0384','徐州枢纽','连云港','衡北一队','整车','t',45,'今日 21:05'],
+   ['0388','苏州工业园','上海洋山','衡东二队','整车','e',74,'今日 17:15'],
+   ['0391','武汉阳逻港','合肥北站','铁运联营段','铁运','t',66,'今日 20:15'],
+   ['0392','南京龙潭港','杭州下沙','衡东二队','零担','w',56,'今日 19:05'],
+   ['0395','合肥北站','六安西','衡南三队','零担','t',79,'今日 16:45'],
+   ['0398','青岛前湾港','日照港','衡北一队','整车','t',35,'今日 20:50'],
+   ['0401','连云港','淮安枢纽','衡北一队','零担','t',61,'今日 18:35'],
+   ['0404','杭州萧山','义乌港','衡南三队','整车','t',74,'今日 17:20']
+  ];
+  var state={q:'',f:'all',ps:10,pg:1,sel:{}};
+  var el=function(id){return document.getElementById(id)};
+  var tbody=el('rows'),toast=el('toast'),tT=null;
+
+  function t(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('on')},2600)}
+
+  function filtered(){
+    return R.filter(function(r){
+      if(state.f!=='all'&&r[5]!==state.f)return false;
+      if(state.q){var k=r[0]+r[1]+r[2];if(k.indexOf(state.q)<0)return false}
+      return true;
+    });
+  }
+  function rowHtml(r,sel){
+    var id='HC-1107-'+r[0];
+    return '<tr data-id="'+r[0]+'"'+(sel?' class="selrow"':'')+'>'
+      +'<td class="cc"><input type="checkbox" class="cb"'+(sel?' checked':'')+' aria-label="选择 '+id+'"></td>'
+      +'<td class="mono idc">'+id+'</td>'
+      +'<td class="rc"><span class="r1">'+r[1]+' <span class="arr">→</span> '+r[2]+'</span><span class="r2">'+r[4]+' · '+r[3]+'</span></td>'
+      +'<td><span class="st '+r[5]+'"><i></i>'+ST[r[5]]+'</span></td>'
+      +'<td class="pc"><span class="pbar"><i style="width:'+r[6]+'%"></i></span><span class="pct mono">'+r[6]+'%</span></td>'
+      +'<td class="ec mono">'+r[7]+'</td>'
+      +'<td class="cc"><button class="icon-btn xs" data-hold="'+r[0]+'" title="挂起此单" aria-label="挂起 '+id+'"><svg class="ic"><use href="#i-kebab"/></svg></button></td>'
+      +'</tr>';
+  }
+  function render(){
+    var a=filtered(),n=a.length;
+    var pages=Math.max(1,Math.ceil(n/state.ps));
+    if(state.pg>pages)state.pg=pages;
+    var slice=a.slice((state.pg-1)*state.ps,state.pg*state.ps);
+    var h='';
+    if(!slice.length){
+      h='<tr class="emptyrow"><td colspan="7">未找到匹配运单<button class="btn ghost sm" id="clearF">清除筛选</button></td></tr>';
+    }else{
+      h=slice.map(function(r){return rowHtml(r,!!state.sel[r[0]])}).join('');
+    }
+    tbody.innerHTML=h;
+    el('cnt').textContent=n;el('cnt2').textContent=n;
+    el('pgN').textContent=state.pg;el('pgA').textContent=pages;
+    el('pPrev').disabled=state.pg<=1;el('pNext').disabled=state.pg>=pages;
+    var k=Object.keys(state.sel).length;
+    el('batch').classList.toggle('hide',k===0);
+    el('bn').textContent=k;
+    var all=slice.length&&slice.every(function(r){return state.sel[r[0]]});
+    var some=slice.some(function(r){return state.sel[r[0]]});
+    var cbA=el('cbAll');cbA.checked=!!all;cbA.indeterminate=!all&&some;
+  }
+
+  tbody.addEventListener('click',function(e){
+    var hold=e.target.closest('[data-hold]');
+    if(hold){t('已提交挂起申请（HC-1107-'+hold.getAttribute('data-hold')+'）');return}
+    var clr=e.target.closest('#clearF');
+    if(clr){state.q='';state.f='all';state.pg=1;el('q').value='';el('fsel').value='all';render();return}
+    var tr=e.target.closest('tr[data-id]');
+    if(!tr||e.target.closest('input,button'))return;
+    var id=tr.getAttribute('data-id');
+    if(state.sel[id])delete state.sel[id];else state.sel[id]=1;
+    render();
+  });
+  tbody.addEventListener('change',function(e){
+    var cb=e.target.closest('.cb');if(!cb)return;
+    var tr=cb.closest('tr[data-id]');if(!tr)return;
+    var id=tr.getAttribute('data-id');
+    if(cb.checked)state.sel[id]=1;else delete state.sel[id];
+    render();
+  });
+  el('cbAll').addEventListener('change',function(){
+    var a=filtered(),s=a.slice((state.pg-1)*state.ps,state.pg*state.ps);
+    var on=el('cbAll').checked;
+    s.forEach(function(r){if(on)state.sel[r[0]]=1;else delete state.sel[r[0]]});
+    render();
+  });
+  el('q').addEventListener('input',function(){state.q=this.value.trim();state.pg=1;render()});
+  el('fsel').addEventListener('change',function(){state.f=this.value;state.pg=1;render()});
+  el('psel').addEventListener('change',function(){state.ps=+this.value;state.pg=1;render()});
+  el('pPrev').addEventListener('click',function(){if(state.pg>1){state.pg--;render()}});
+  el('pNext').addEventListener('click',function(){var p=Math.max(1,Math.ceil(filtered().length/state.ps));if(state.pg<p){state.pg++;render()}});
+  el('bRe').addEventListener('click',function(){var k=Object.keys(state.sel).length;t('已进入改派流程（'+k+' 单）');state.sel={};render()});
+  el('bHold').addEventListener('click',function(){var k=Object.keys(state.sel).length;t('已提交挂起申请（'+k+' 单）');state.sel={};render()});
+  el('bCancel').addEventListener('click',function(){state.sel={};render()});
+  var dseq=7;
+  el('newOrder').addEventListener('click',function(){t('调度单草稿 HC-D1107-0'+(dseq++)+' 已创建')});
+  var eseq=142;
+  el('export').addEventListener('click',function(){t('已生成导出任务 EXP-1107-0'+(eseq++)+'（36 条）')});
+  el('refresh').addEventListener('click',function(){el('upd').textContent=new Date().toTimeString().slice(0,8)});
+  document.querySelectorAll('.nav-item').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.nav-item').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+    });
+  });
+  el('noteClose').addEventListener('click',function(){el('note').remove()});
+  document.querySelectorAll('[data-inc]').forEach(function(b){
+    b.addEventListener('click',function(){t('工单 '+b.getAttribute('data-inc')+' 已派发至值班调度')});
+  });
+  el('allInc').addEventListener('click',function(){t('事件中心 · 12 条活跃异常待处理')});
+  render();
+})();
+</script>
+</body>
+</html>
