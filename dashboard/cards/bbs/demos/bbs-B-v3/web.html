@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>回声谷 BBS · ECHOVALE — 电子公告板</title>
+<style>
+  :root{
+    --ansi-bg:#0A1428;
+    --ansi-blue:#5AB4FF;
+    --ansi-yellow:#FFD23F;
+    --ansi-green:#23D18B;
+    --ansi-red:#F14C4C;
+    --ansi-dim:#1B3A66;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--ansi-bg);}
+  body{
+    font-family:"Courier New","Courier","SimSun","NSimSun",monospace;
+    color:var(--ansi-blue);
+    font-size:16px;
+    line-height:1.35;
+    min-height:100vh;
+  }
+  .crt{
+    max-width:80ch;
+    margin:0 auto;
+    padding:18px 0 40px;
+    position:relative;
+  }
+  /* 扫描线质感（轻量，可选层） */
+  .crt::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(10,20,40,0) 0px, rgba(10,20,40,0) 2px, rgba(0,0,0,0.18) 3px);
+    z-index:9;
+  }
+  pre{font-family:inherit;white-space:pre;}
+  .banner{
+    color:var(--ansi-blue);
+    font-size:11px;
+    line-height:1.15;
+    margin-bottom:6px;
+  }
+  .statusline{
+    border-top:1px solid var(--ansi-blue);
+    border-bottom:1px solid var(--ansi-blue);
+    padding:3px 0;
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+  }
+  .statusline .dim{color:var(--ansi-dim);}
+  .box{margin-top:14px;}
+  .box-title{color:var(--ansi-yellow);}
+  .menu-list{margin:2px 0;}
+  .menu-item{
+    display:block;
+    width:100%;
+    text-align:left;
+    background:none;
+    border:none;
+    font:inherit;
+    color:var(--ansi-blue);
+    cursor:pointer;
+    padding:1px 0;
+    white-space:pre;
+  }
+  .menu-item.sel{background:var(--ansi-blue);color:var(--ansi-bg);}
+  .menu-item .key{color:var(--ansi-yellow);}
+  .menu-item.sel .key{color:var(--ansi-bg);font-weight:bold;}
+  .hint{color:var(--ansi-dim);}
+  .hl{color:var(--ansi-yellow);}
+  .ok{color:var(--ansi-green);}
+  .err{color:var(--ansi-red);}
+  .floor{white-space:pre-wrap;margin-top:10px;}
+  .floor-head{color:var(--ansi-yellow);}
+  .floor-body{white-space:pre-wrap;}
+  .quote{color:var(--ansi-dim);}
+  form{margin-top:4px;}
+  .field{white-space:pre;}
+  input[type="text"],textarea{
+    background:var(--ansi-bg);
+    border:none;
+    outline:none;
+    font:inherit;
+    color:var(--ansi-yellow);
+    padding:0;
+    width:auto;
+  }
+  textarea{width:100%;resize:none;border:1px solid var(--ansi-dim);}
+  .btn{
+    background:none;border:none;font:inherit;color:var(--ansi-yellow);
+    cursor:pointer;padding:1px 0;
+  }
+  .btn:hover{background:var(--ansi-blue);color:var(--ansi-bg);}
+  .receipt{margin-top:6px;min-height:1.35em;}
+  .hotkey{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    background:var(--ansi-bg);
+    border-top:1px solid var(--ansi-blue);
+    text-align:center;
+    padding:4px 0;
+    z-index:10;
+  }
+  .hotkey .key{color:var(--ansi-yellow);}
+  a{color:var(--ansi-blue);text-decoration:none;}
+  .cursor{
+    display:inline-block;
+    width:0.6em;height:1em;
+    background:var(--ansi-blue);
+    vertical-align:text-bottom;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+  .bootline{opacity:0;}
+  .bootline.show{opacity:1;transition:none;}
+  .view{display:none;}
+  .view.active{display:block;}
+  @media (prefers-reduced-motion: reduce){
+    .cursor{animation:none;}
+  }
+</style>
+</head>
+<body>
+<div class="crt" id="crt">
+
+<pre class="banner">
+███████╗ ██████╗██╗  ██╗ ██████╗ ██╗   ██╗ █████╗ ██╗     ███████╗
+██╔════╝██╔════╝██║  ██║██╔═══██╗██║   ██║██╔══██╗██║     ██╔════╝
+█████╗  ██║     ███████║██║   ██║██║   ██║███████║██║     █████╗
+██╔══╝  ██║     ██╔══██║██║   ██║╚██╗ ██╔╝██╔══██║██║     ██╔══╝
+███████╗╚██████╗██║  ██║╚██████╔╝ ╚████╔╝ ██║  ██║███████╗███████╗
+╚══════╝ ╚═════╝╚═╝  ╚═╝ ╚═════╝   ╚═══╝  ╚═╝  ╚═╝╚══════╝╚══════╝
+</pre>
+
+<div class="statusline">
+  <span>回声谷电子公告板 · ECHOVALE BBS v3.2</span>
+  <span class="dim">在线 37 · 呼叫者 #2049 · <span id="clock">--:--</span></span>
+</div>
+
+<div class="box bootline">
+<pre><span class="hl">欢迎回来，访客 GUEST。</span> 本站接收来自 56K 调制解调器的呼叫。
+系统时间 <span id="bootdate">2026-11-07</span> · 上次登录 2026-11-05 22:41 · 信号 <span class="ok">良好 33600bps</span></pre>
+</div>
+
+<!-- ══ 版面视图 ══ -->
+<div class="view active" id="view-boards">
+  <div class="box">
+    <pre class="box-title">┌─[ 版面菜单 BOARD LIST ]────────────────────────────────────────┐</pre>
+    <div class="menu-list" id="boardList"></div>
+    <pre>└───────────────────────────────────────────────────────────────┘</pre>
+    <pre class="hint">  ↑/↓ 选择版面 · [Enter] 进入 · 共 5 个版面 · 新帖 12 封</pre>
+  </div>
+
+  <div class="box">
+    <pre class="box-title">┌─[ 最新帖子 NEW POSTS ]─────────────────────────────────────────┐</pre>
+    <div id="newPosts"></div>
+    <pre>└───────────────────────────────────────────────────────────────┘</pre>
+  </div>
+</div>
+
+<!-- ══ 帖子视图 ══ -->
+<div class="view" id="view-thread">
+  <div class="box">
+    <pre class="box-title">┌─[ 阅读帖子 READ ]──────────────────────────────────────────────┐</pre>
+    <div id="threadHead"></div>
+    <pre>└───────────────────────────────────────────────────────────────┘</pre>
+    <div id="floors"></div>
+  </div>
+</div>
+
+<!-- ══ 聊天视图 ══ -->
+<div class="view" id="view-chat">
+  <div class="box">
+    <pre class="box-title">┌─[ 站内聊天 CHAT ]──────────────────────────────────────────────┐</pre>
+    <div id="chatLog"></div>
+    <pre>└───────────────────────────────────────────────────────────────┘</pre>
+    <form id="chatForm" autocomplete="off">
+      <div class="field"><span class="hl">你说:</span> <input type="text" id="chatInput" size="52"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ══ 发帖视图 ══ -->
+<div class="view" id="view-post">
+  <div class="box">
+    <pre class="box-title">┌─[ 发表新帖 POST ]──────────────────────────────────────────────┐</pre>
+    <form id="postForm" autocomplete="off">
+      <div class="field"><span class="hl">版面:</span> <select id="postBoard" style="background:#0A1428;color:#FFD23F;border:none;font:inherit;"></select></div>
+      <div class="field"><span class="hl">昵称:</span> <input type="text" id="postName" size="30" value="访客 GUEST"></div>
+      <div class="field"><span class="hl">标题:</span> <input type="text" id="postTitle" size="48" placeholder=""></div>
+      <div class="field"><span class="hl">正文:</span>（最多 12 行，回车提交）</div>
+      <textarea id="postBody" rows="4" cols="74"></textarea>
+      <div><button type="submit" class="btn">[S]送出</button>  <button type="button" class="btn" id="postCancel">[Q]放弃</button></div>
+    </form>
+    <div class="receipt" id="postReceipt"></div>
+    <pre>└───────────────────────────────────────────────────────────────┘</pre>
+  </div>
+</div>
+
+<!-- ══ 信箱视图 ══ -->
+<div class="view" id="view-mail">
+  <div class="box">
+    <pre class="box-title">┌─[ 站内信箱 MAILBOX ]───────────────────────────────────────────┐</pre>
+    <div id="mailList"></div>
+    <pre>└───────────────────────────────────────────────────────────────┘</pre>
+    <pre class="hint">  未读 1 封 / 共 3 封 · 已保留 30 天内的信件</pre>
+  </div>
+</div>
+
+<div class="hotkey">
+  <span class="hint">[B]版面</span> <span class="key">[C]hat</span> <span class="key">[P]ost</span> <span class="key">[M]ail</span> <span class="key">[X]it</span> <span class="hint">· 全部菜单可用键盘操作</span> <span class="cursor"></span>
+</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var D = {
+    boards: [
+      {key:"1", name:"系统公告", en:"SYSOP",    posts:342, new:2,  desc:"站规与停机通知"},
+      {key:"2", name:"硬件茶话", en:"HARDWARE", posts:1865, new:5, desc:"旧机器与板卡考古"},
+      {key:"3", name:"编程手艺", en:"CODE",     posts:2403, new:3, desc:"手写代码与调试心得"},
+      {key:"4", name:"游戏怀旧", en:"GAMES",    posts:3127, new:1, desc:"拨号时代的多人回忆"},
+      {key:"5", name:"二手集市", en:"MARKET",   posts:978,  new:1, desc:"以物易物 诚信第一"}
+    ],
+    threads: {
+      "3": { title:"用 300 行 C 重写了一个终端菜单库", board:"编程手艺", author:"夜航西飞", time:"2026-11-06 23:14", views:412, floors:[
+        {a:"夜航西飞", t:"23:14", b:"手上有个 1992 年的菜单库，源码丢了只剩二进制。\n干脆按 80×25 网格重写一个，纯 C，无依赖，\n连配色都只允许 ANSI 16 色。\n\n功能清单：\n  · 上下键选择，Enter 确认\n  · 整行反显高亮\n  · 底部快捷键行可自定义\n\n编译通过 GCC 4.8 与 Turbo C 2.0，欢迎压测。"},
+        {a:"板卡猎人", t:"23:40", b:">> 夜航西飞\nTurbo C 2.0 能过真是情怀满分。我在 5150 上\n跑了一下，选单响应延迟肉眼无感，赞。"},
+        {a:"无机酸", t:"07:02", b:"建议把快捷键行做成注册回调，现在写死在\ndraw_hotkeys() 里换站名要改源码。"},
+        {a:"夜航西飞", t:"08:21", b:">> 无机酸\n有道理，下一版加 void (*hk_cb)(int key)，\n周日发布 0.2。"}
+      ]},
+      "2": { title:"抢救一台泡水 486 的完整记录（多图无，纯字符）", board:"硬件茶话", author:"板卡猎人", time:"2026-11-05 21:03", views:388, floors:[
+        {a:"板卡猎人", t:"21:03", b:"收了一台进过水的 486 DX2/66，主板氧化。\n处理顺序：\n  1. 无水乙醇 + 软毛刷清氧化层\n  2. 内存条金手指橡皮擦\n  3. CMOS 电池早已漏液，先拆\n\n结果：点亮成功，BIOS 自检 16384KB OK。"},
+        {a:"夜航西飞", t:"21:37", b:">> 板卡猎人\n16384KB OK 这行字我看一次感动一次。"},
+        {a:"拨号侠", t:"09:15", b:"求后续：硬盘还能认出来吗？我想听它的\n主轴电机启动声。"}
+      ]},
+      "4": { title:"周末联机《创世纪：暗黑黎明》Call for Players", board:"游戏怀旧", author:"拨号侠", time:"2026-11-06 20:30", views:521, floors:[
+        {a:"拨号侠", t:"20:30", b:"周六晚 21:00 开服，支持 4 人联机。\n自备 2400bps 以上调制解调器。\n报名格式：昵称 + 职业偏好。\n\n已报名 3/4：夜航西飞(游侠)、无机酸(法师)、我(吟游诗人)。"},
+        {a:"无机酸", t:"20:44", b:">> 拨号侠\n法师就位。这次别再把我的法杖存进公用地牢。"},
+        {a:"二手好货", t:"08:52", b:"顺手出一张 33.6K 内置猫，可当备用，市集 5 号帖。"}
+      ]},
+      "5": { title:"出：33.6K 内置调制解调器一张，9 成新", board:"二手集市", author:"二手好货", time:"2026-11-07 08:50", views:64, floors:[
+        {a:"二手好货", t:"08:50", b:"型号：Star-33600（虚构型号勿对号）\n价格：以物易物优先，想换 16MB 内存条。\n成色：9 成新，附驱动软盘 2 张。\n\n诚信第一，站内信联系。"},
+        {a:"板卡猎人", t:"09:02", b:">> 二手好货\n我有一条 8MB 的，凑两条行不行？"}
+      ]}
+    },
+    mails: [
+      {from:"站务 SYSOP", time:"11-07 08:00", subj:"关于 11-09 02:00-04:00 停机维护", unread:true},
+      {from:"夜航西飞", time:"11-06 23:41", subj:"Re: 菜单库 0.2 的回调接口设计", unread:false},
+      {from:"拨号侠", time:"11-05 19:20", subj:"周六联机占用你的猫一晚？", unread:false}
+    ],
+    posts: [
+      {b:"编程手艺", t:"用 300 行 C 重写了一个终端菜单库", a:"夜航西飞", r:3, n:"11-07"},
+      {b:"游戏怀旧", t:"周末联机《创世纪：暗黑黎明》Call for Players", a:"拨号侠", r:2, n:"11-06"},
+      {b:"硬件茶话", t:"抢救一台泡水 486 的完整记录（多图无，纯字符）", a:"板卡猎人", r:2, n:"11-05"},
+      {b:"二手集市", t:"出：33.6K 内置调制解调器一张，9 成新", a:"二手好货", r:1, n:"11-07"},
+      {b:"系统公告", t:"11-09 凌晨停机维护公告", a:"站务 SYSOP", r:0, n:"11-07"},
+      {b:"编程手艺", t:"分享：手写 ANSI Art 的 12 条网格心得", a:"无机酸", r:6, n:"11-04"}
+    ]
+  };
+
+  var curBoard = 0;
+  var curView = "view-boards";
+
+  function pad(s, n){ s = String(s); while(s.length < n){ s += " "; } return s.slice(0, n); }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function renderBoards(){
+    var html = "";
+    for(var i=0;i<D.boards.length;i++){
+      var b = D.boards[i];
+      var sel = (i===curBoard);
+      html += '<button class="menu-item'+(sel?' sel':'')+'" data-i="'+i+'">'
+        + pad(" ["+b.key+"] "+b.en, 18)
+        + pad(b.name, 12)
+        + pad("帖 "+b.posts, 10)
+        + pad(b.new?("新 "+b.new):" ", 7)
+        + b.desc + '</button>';
+    }
+    document.getElementById("boardList").innerHTML = html;
+  }
+
+  function renderPosts(){
+    var html = "";
+    for(var i=0;i<D.posts.length;i++){
+      var p = D.posts[i];
+      html += '<div class="menu-item" style="cursor:default">'
+        + pad(" "+p.n, 8) + pad(p.b, 12) + p.t
+        + ' <span class="hint">'+esc(p.a)+' · 回 '+p.r+'</span></div>';
+    }
+    document.getElementById("newPosts").innerHTML = html;
+  }
+
+  function openThread(bi){
+    var b = D.boards[bi];
+    var th = D.threads[b.key];
+    if(!th) return;
+    var html = "";
+    for(var i=0;i<th.floors.length;i++){
+      var f = th.floors[i];
+      html += '<div class="floor"><span class="floor-head">第 '+(i+1)+' 楼 · '+esc(f.a)+' · '+f.t+'</span>\n'
+        + '<span class="floor-body">'+esc(f.b)+'</span></div>';
+    }
+    document.getElementById("floors").innerHTML = html;
+    document.getElementById("threadHead").innerHTML =
+      '<div class="floor" style="margin-top:0"><span class="hl">'+esc(th.title)+'</span>\n'
+      + '版面 '+esc(th.board)+' · 作者 '+esc(th.author)+' · '+th.time+' · 阅读 '+th.views+'</div>';
+    switchView("view-thread");
+    window.scrollTo(0,0);
+  }
+
+  function renderMail(){
+    var html = "";
+    for(var i=0;i<D.mails.length;i++){
+      var m = D.mails[i];
+      html += '<div class="menu-item" style="cursor:default">'
+        + pad(" "+(i+1)+".", 6)
+        + (m.unread ? '<span class="hl">'+pad("N",4)+'</span>' : pad(" ",4))
+        + pad(m.time, 8) + pad(m.from, 14) + esc(m.subj) + '</div>';
+    }
+    document.getElementById("mailList").innerHTML = html;
+  }
+
+  function switchView(id){
+    var views = document.querySelectorAll(".view");
+    for(var i=0;i<views.length;i++){ views[i].className = "view"; }
+    document.getElementById(id).className = "view active";
+    curView = id;
+  }
+
+  function receipt(id, cls, msg){
+    document.getElementById(id).innerHTML = '<span class="'+cls+'">'+esc(msg)+'</span>';
+  }
+
+  /* 聊天 */
+  var chatLines = [
+    {a:"拨号侠", b:"周六 21:00 联机，人齐了。"},
+    {a:"板卡猎人", b:"486 抢救完毕，来听启动声。"},
+    {a:"无机酸", b:"0.2 版回调接口我提了 PR。"}
+  ];
+  function renderChat(){
+    var html = "";
+    for(var i=0;i<chatLines.length;i++){
+      html += '<div class="floor" style="margin-top:2px"><span class="hl">'+esc(chatLines[i].a)+':</span> '+esc(chatLines[i].b)+'</div>';
+    }
+    document.getElementById("chatLog").innerHTML = html;
+  }
+
+  /* 发帖表单版面下拉 */
+  var sel = document.getElementById("postBoard");
+  for(var i=0;i<D.boards.length;i++){
+    var o = document.createElement("option");
+    o.value = D.boards[i].key; o.textContent = D.boards[i].name;
+    sel.appendChild(o);
+  }
+
+  document.getElementById("postForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = document.getElementById("postTitle").value.trim();
+    var b = document.getElementById("postBody").value.trim();
+    if(!t){ receipt("postReceipt","err","ERR 201: 标题不能为空"); return; }
+    if(!b){ receipt("postReceipt","err","ERR 202: 正文不能为空"); return; }
+    receipt("postReceipt","ok","OK: 帖子已存入「"+D.boards[sel.selectedIndex].name+"」，编号 #"+(2000+Math.floor(Math.random()*99)));
+    D.posts.unshift({b:D.boards[sel.selectedIndex].name, t:t, a:document.getElementById("postName").value||"访客 GUEST", r:0, n:"11-07"});
+    renderPosts();
+  });
+  document.getElementById("postCancel").addEventListener("click", function(){
+    receipt("postReceipt","hint".replace(/hint/,"err"),"已放弃草稿，未保存");
+    switchView("view-boards");
+  });
+
+  document.getElementById("chatForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var inp = document.getElementById("chatInput");
+    var v = inp.value.trim();
+    if(!v){ return; }
+    chatLines.push({a:"访客 GUEST", b:v});
+    inp.value = "";
+    renderChat();
+    document.getElementById("chatLog").lastElementChild.scrollIntoView({block:"nearest"});
+  });
+
+  /* 键盘操作 */
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target.tagName||"").toLowerCase();
+    if(tag==="input" || tag==="textarea" || tag==="select"){ return; }
+    var k = e.key.toLowerCase();
+    if(curView==="view-boards"){
+      if(e.key==="ArrowDown"){ curBoard = (curBoard+1)%D.boards.length; renderBoards(); e.preventDefault(); return; }
+      if(e.key==="ArrowUp"){ curBoard = (curBoard+D.boards.length-1)%D.boards.length; renderBoards(); e.preventDefault(); return; }
+      if(e.key==="Enter"){ openThread(curBoard); e.preventDefault(); return; }
+    }
+    if(curView==="view-thread" && e.key==="Escape"){ switchView("view-boards"); return; }
+    if(k==="b"){ curBoard = 0; renderBoards(); switchView("view-boards"); }
+    else if(k==="c"){ renderChat(); switchView("view-chat"); document.getElementById("chatInput").focus(); }
+    else if(k==="p"){ document.getElementById("postReceipt").textContent=""; switchView("view-post"); document.getElementById("postTitle").focus(); }
+    else if(k==="m"){ renderMail(); switchView("view-mail"); }
+    else if(k==="x"){
+      document.body.insertAdjacentHTML("beforeend",
+        '<div class="hotkey"><span class="hl">连接已断开 · 感谢呼叫回声谷 · NO CARRIER</span> <span class="hint">（按任意键重新连接）</span></div>');
+      var drop = function(){ var hs=document.querySelectorAll(".hotkey"); for(var i=1;i<hs.length;i++){ hs[i].remove(); } document.removeEventListener("keydown", drop); };
+      document.addEventListener("keydown", drop);
+    }
+  });
+
+  /* 菜单点击 */
+  document.getElementById("boardList").addEventListener("click", function(e){
+    var btn = e.target.closest(".menu-item");
+    if(btn){ curBoard = parseInt(btn.getAttribute("data-i"),10); renderBoards(); openThread(curBoard); }
+  });
+
+  /* 时钟 */
+  function tick(){
+    var d = new Date();
+    document.getElementById("clock").textContent =
+      ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  /* 波特率式逐行显现 */
+  var lines = document.querySelectorAll(".bootline");
+  for(var j=0;j<lines.length;j++){
+    (function(el, idx){
+      setTimeout(function(){ el.className = el.className + " show"; }, 250 + idx*280);
+    })(lines[j], j);
+  }
+
+  renderBoards();
+  renderPosts();
+})();
+</script>
+</body>
+</html>

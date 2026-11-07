@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>信澜生活 — 移动版</title>
+<style>
+  :root{
+    --brand:#1677FF; --brand-deep:#0E5FD8; --orange:#FF6010; --green:#00B578; --violet:#7B61FF;
+    --bg:#F5F6FA; --card:#FFFFFF; --txt:#333333; --txt-2:#595959; --txt-3:#8590A6;
+    --line:#EEF0F4; --radius:12px; --shadow:0 1px 4px rgba(22,119,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.6;max-width:390px;margin:0 auto;min-height:100vh}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  button{font-family:inherit;border:none;cursor:pointer;background:none;color:inherit}
+  svg.ic{width:1em;height:1em;display:block;fill:currentColor}
+
+  /* ===== 页面容器 ===== */
+  .page{display:none;padding-bottom:64px}
+  .page.show{display:block}
+
+  /* 首页头部：品牌渐变仅出现在头部，左上→右下 */
+  .head{background:linear-gradient(135deg,#1677FF 0%,#2B8CFF 55%,#F5F6FA 100%);padding:16px 16px 8px;border-radius:0 0 16px 16px}
+  .locrow{display:flex;justify-content:space-between;color:#fff;font-size:13px;align-items:center;padding:0 4px 12px}
+  .locrow .hi{font-weight:600;font-size:15px}
+  .locrow .r{display:flex;gap:14px;font-size:18px}
+
+  /* ① 支付工具条 */
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;background:#fff;border-radius:12px;box-shadow:var(--shadow)}
+  .tool{display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .3s}
+  .tool:active{transform:scale(.95)}
+  .tool .tico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:22px}
+  .tool span{font-size:12px;color:var(--txt-2)}
+
+  /* ② 搜索框：框住全端 8000+ 服务 */
+  .search{margin:12px 16px;height:38px;background:#fff;border-radius:19px;display:flex;align-items:center;gap:8px;padding:0 14px;color:var(--txt-3);font-size:13px;box-shadow:var(--shadow)}
+  .search .go{color:var(--brand);border-left:1px solid var(--line);padding-left:10px}
+
+  /* ③ 可编辑服务宫格 */
+  .gridcard{margin:12px 16px;background:#fff;border-radius:12px;padding:16px 4px 6px;box-shadow:var(--shadow)}
+  .gridhead{display:flex;justify-content:space-between;align-items:center;padding:0 14px 10px}
+  .gridhead b{font-size:15px}
+  .editlink{font-size:12px;color:var(--brand);display:flex;align-items:center;gap:3px}
+  .apps{display:grid;grid-template-columns:repeat(4,1fr)}
+  .app{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 0 14px;position:relative;transition:transform .3s}
+  .app:active{transform:scale(.93)}
+  .app .aico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:20px}
+  .app span{font-size:11px;color:var(--txt-2)}
+  .app.more .aico{background:#F0F6FF;color:var(--brand)}
+  .app.more span{color:var(--txt-3)}
+  .apps.editmode .app{animation:wiggle .4s ease-in-out infinite}
+  .apps.editmode .app .rm{display:block;position:absolute;top:6px;right:14px;width:16px;height:16px;border-radius:50%;background:rgba(51,51,51,.65);color:#fff;font-size:11px;line-height:16px;text-align:center}
+  .app .rm{display:none}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+
+  /* ④ 可插拔卡片流 */
+  .stream{margin:0 16px;display:flex;flex-direction:column;gap:12px}
+  .secttl{font-size:13px;color:var(--txt-3);margin:14px 2px 2px}
+  .plug{background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .plug .phead{display:flex;align-items:center;gap:8px;padding:12px 14px}
+  .plug .mico{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:14px}
+  .plug .phead b{font-size:13px}
+  .plug .phead .tag{font-size:10px;color:var(--txt-3);border:1px solid var(--line);border-radius:4px;padding:0 4px;line-height:16px}
+  .plug .phead small{margin-left:auto;font-size:11px;color:var(--txt-3)}
+  .plug .hero{margin:0 14px;height:92px;border-radius:10px;padding:14px 16px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+  .plug .hero .t1{font-size:16px;font-weight:600}
+  .plug .hero .t2{font-size:11px;opacity:.85;margin-top:3px}
+  .plug .pbody{padding:12px 14px;font-size:12px;color:var(--txt-2)}
+  .plug .pfoot{display:flex;justify-content:space-between;padding:0 14px 12px;font-size:11px;color:var(--txt-3)}
+  .plug .pfoot .go{color:var(--brand)}
+  .remind{background:#fff;border-radius:12px;padding:14px;border-left:3px solid var(--orange);display:flex;gap:12px;box-shadow:var(--shadow);align-items:center}
+  .remind .rico{width:34px;height:34px;border-radius:10px;background:#FFF3EC;color:var(--orange);display:grid;place-items:center;font-size:18px;flex:none}
+  .remind .mid{flex:1}
+  .remind b{font-size:13px}
+  .remind p{font-size:12px;color:var(--txt-2)}
+  .remind .amt{font-size:16px;font-weight:600;color:var(--orange)}
+  .remind .paybtn{height:60px;border-radius:10px;background:#F0F6FF;color:var(--brand);font-size:14px;font-weight:600;width:72px;transition:transform .3s}
+  .remind .paybtn:active{transform:scale(.96)}
+  .content-card{background:#fff;border-radius:12px;padding:14px;display:flex;gap:12px;box-shadow:var(--shadow)}
+  .content-card .cover{width:76px;height:76px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-size:30px}
+  .content-card b{font-size:13px;line-height:1.5}
+  .content-card p{font-size:12px;color:var(--txt-2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .content-card .meta{font-size:11px;color:var(--txt-3);margin-top:6px}
+
+  /* ⑤ 底部五页签：单色导航纪律 */
+  .tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 0 10px;z-index:50}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--txt-3);transition:color .3s}
+  .tabbar button svg{font-size:22px}
+  .tabbar button.on{color:var(--brand);font-weight:600}
+  .tabbar button:active svg{transform:scale(.9)}
+
+  /* 二级页：统一标题栏（返回/标题/关闭+更多胶囊）→ 搜索栏 → 内容 */
+  .navbar{background:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+  .navbar .back{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--txt-2);font-size:17px;transform:rotate(180deg)}
+  .navbar b{flex:1;text-align:center;font-size:15px;transform:translateX(-8px)}
+  .pill{display:flex;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+  .pill button{padding:0 12px;height:28px;color:var(--txt-2);font-size:12px;border-left:1px solid var(--line)}
+  .pill button:first-child{border-left:none}
+
+  /* 结果页三态 + 大按钮 94px 档 */
+  .result{padding:56px 24px;text-align:center}
+  .result .ok{width:72px;height:72px;border-radius:50%;background:#E8F7F1;color:var(--green);display:grid;place-items:center;margin:0 auto 20px;font-size:34px;transition:all .3s}
+  .result h2{font-size:18px}
+  .result .ramt{font-size:40px;font-weight:600;margin:8px 0 4px}
+  .result .ramt i{font-style:normal;font-size:20px;margin-right:5px}
+  .result .rsub{color:var(--txt-3);font-size:12px;margin-bottom:32px}
+  .btn-hero{width:100%;height:94px;border-radius:10px;background:var(--brand);color:#fff;font-size:18px;font-weight:600;letter-spacing:4px;transition:background .3s,transform .3s}
+  .btn-hero:active{background:var(--brand-deep);transform:scale(.99)}
+  .btn-mid{width:100%;height:60px;border-radius:10px;background:#F0F6FF;color:var(--brand);font-size:14px;font-weight:600;margin-top:12px}
+  .states{display:flex;justify-content:center;gap:12px;margin-top:24px}
+  .states button{font-size:11px;color:var(--txt-3);border:1px solid var(--line);border-radius:6px;padding:4px 12px}
+  .states button.on{color:var(--brand);border-color:var(--brand)}
+
+  /* 骨架加载 */
+  .sk{background:#EEF1F6;border-radius:8px}
+  .sk::after{content:"";display:block;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 1.2s infinite}
+  @keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+  .toast{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-12px);background:rgba(51,51,51,.9);color:#fff;font-size:12px;border-radius:8px;padding:9px 18px;opacity:0;pointer-events:none;transition:all .3s;z-index:99}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="m18.253 7.868l-5.192 5.193c-.814.727-2.097.519-2.477-.566c-.196-.561-.03-1.124.355-1.556l6.364-6.364c.354-.315.781-.49 1.261-.426c.612.083.985.538 1.37.974l.505.629c1.34 1.778 2.025 3.972 2.06 6.187a10.25 10.25 0 0 1-1.092 4.729c-2.889 5.705-9.991 7.582-15.312 4.014a10.2 10.2 0 0 1-2.777-2.777C.089 13.09 1.279 6.724 6.004 3.38a10.36 10.36 0 0 1 6.058-1.879l.883.042c.586.058 1.194.088 1.629.534c.758.778.433 2.123-.596 2.469c-.453.152-.882.02-1.344-.018l-.636-.027a7.5 7.5 0 0 0-2.788.536C4.569 6.898 3.015 12.786 6.148 16.69c2.445 3.047 6.878 3.71 10.101 1.49c3.325-2.29 4.282-6.939 2.004-10.312"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M16.229 4.026c1.134.265.976 1.905-.229 1.974H5.5c-.272.022-.5.211-.5.5s.228.478.5.5H19c.969.039 1.814.692 1.974 1.676L21 9v9c-.046 1.146-.854 1.954-2 2H5c-.43-.017-.83-.129-1.181-.386c-.526-.385-.793-.973-.819-1.614V6.5C3.052 5.072 4.072 4.052 5.5 4H16Zm-.999 7.998a1.516 1.516 0 0 0-1.206 1.746a1.516 1.516 0 0 0 1.746 1.206a1.516 1.516 0 0 0 1.206-1.746a1.516 1.516 0 0 0-1.746-1.206"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><path d="M20.829 18c-.195.46-.425.864-.797 1.207c-1.235 1.137-3.227 1.016-4.315-.261c-.247-.289-.4-.6-.546-.946H8.829c-.147.346-.3.657-.546.946c-1.088 1.277-3.08 1.398-4.315.261c-.372-.343-.602-.747-.797-1.207c-1.229 0-2.12-.737-2.171-2V8c.057-1.708 1.292-2.943 3-3h14.93c.713.025 1.382.241 1.933.706c.248.209.374.368.563.63l1.07 1.605c.322.523.481 1.051.504 1.665V16c-.051 1.263-.942 2-2.171 2M5.771 16.026c-1.274.297-.823 2.246.458 1.948c1.274-.297.823-2.246-.458-1.948m12 0c-1.274.297-.823 2.246.458 1.948c1.274-.297.823-2.246-.458-1.948M18 7v4h3V9.606a1.1 1.1 0 0 0-.168-.555l-1.07-1.606C19.307 6.847 18.695 7 18 7m-5 0v3h3V7ZM8 7v3h3V7Zm-5 3h3V7H4c-.307.018-.583.129-.78.375A1.04 1.04 0 0 0 3 8Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M17.324 2.026C18.308 2.186 18.961 3.031 19 4v16c-.046 1.146-.854 1.954-2 2H7a2.1 2.1 0 0 1-.919-.223C5.403 21.426 5.03 20.748 5 20V4c.046-1.146.854-1.954 2-2h10ZM12 16c-1.429.155-1.23 2.004.01 2c1.048-.004 1.383-1.437.44-1.898c-.118-.058-.317-.116-.45-.102"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M15.618 8h3.358c.174.01.284.023.442.099c.653.313.729 1.115.272 1.625L7.737 21.677c-.803.723-1.96.008-1.672-1.033L8.613 13H5.015l-.211-.022c-.643-.134-.936-.814-.712-1.398L8.084 2.6a1 1 0 0 1 .28-.369c.188-.156.403-.217.643-.231h7.977c.775.041 1.214.75.903 1.462Z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M19.832 8.429c.299-.135.775-.426 1.16-.429c.815-.007 1.298.959.803 1.607c-.254.332-.721.447-1.074.599l.963 1.925c.199.441.297.857.316 1.341V16c-.034.938-.354 1.573-1 2.236V19.5c-.016.358-.118.688-.353.966c-.726.862-2.16.615-2.553-.443c-.123-.33-.094-.678-.094-1.023H6c0 .345.029.693-.094 1.023c-.393 1.058-1.827 1.305-2.553.443c-.235-.278-.337-.608-.353-.966v-1.264c-.646-.663-.966-1.298-1-2.236v-2.528c.019-.484.117-.9.316-1.341l.955-1.91c-.34-.155-.813-.287-1.061-.613c-.494-.649-.022-1.615.798-1.608c.385.003.859.294 1.159.429l1.386-2.771c.404-.741 1.034-1.306 1.856-1.542c.308-.088.508-.105.827-.116h7.528c.319.011.519.028.827.116c.822.236 1.452.801 1.856 1.542Zm-3.602 4.595a1.516 1.516 0 0 0-1.206 1.746a1.516 1.516 0 0 0 1.746 1.206a1.516 1.516 0 0 0 1.206-1.746a1.516 1.516 0 0 0-1.746-1.206m-9 0a1.516 1.516 0 0 0-1.206 1.746a1.516 1.516 0 0 0 1.746 1.206a1.516 1.516 0 0 0 1.206-1.746a1.516 1.516 0 0 0-1.746-1.206M6.072 9.091c4.176 1.189 7.68 1.189 11.856 0l-1.27-2.538A1.04 1.04 0 0 0 15.764 6H8.236a1.04 1.04 0 0 0-.894.553Z"/></symbol>
+  <symbol id="i-hosp" viewBox="0 0 24 24"><path d="M17 20h1V9.5c.046-.568.562-.518 1-.5l.324.026c.984.16 1.637 1.005 1.676 1.974v9.9c-.022.442-.253.837-.672 1.014c-.155.065-.26.078-.428.086H4.1c-.622-.031-1.069-.478-1.1-1.1V4c.026-.641.293-1.229.819-1.614C4.17 2.129 4.57 2.017 5 2h10c1.146.046 1.954.854 2 2Zm-9 0h4v-4l-.026-.324c-.306-1.884-2.875-2.288-3.751-.595c-.151.291-.21.594-.223.919ZM9 7H8a1.04 1.04 0 0 0-.625.22c-.637.51-.401 1.568.396 1.754L8 9h1v1l.026.229c.186.797 1.244 1.033 1.754.396A1.04 1.04 0 0 0 11 10V9h1l.229-.026c.797-.186 1.033-1.244.396-1.754A1.04 1.04 0 0 0 12 7h-1V6a1.04 1.04 0 0 0-.22-.625c-.51-.637-1.568-.401-1.754.396L9 6Z"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M13.215 4.023c.342.075.628.333.736.666c.076.234.023.178.054.414c.045.351.254.659.58.807a1 1 0 0 0 1.008-.104c.575-.424.242-1.005.662-1.473c.196-.219.457-.317.745-.333h2c.67.022 1.298.212 1.833.625C21.582 5.204 21.969 6.067 22 7v10c-.05 1.502-1.069 2.767-2.593 2.973L19 20h-2a1.06 1.06 0 0 1-.593-.194c-.66-.486-.146-1.331-.992-1.716a1 1 0 0 0-.63-.067a1.01 1.01 0 0 0-.736.666c-.076.234-.024.178-.054.413c-.045.352-.254.66-.58.808c-.15.068-.252.081-.415.09H5c-.538-.018-1.046-.136-1.514-.41C2.551 19.043 2.036 18.066 2 17V7c.057-1.708 1.292-2.943 3-3h8Zm1.556 9.003c-.466.109-.745.514-.771.974v1c.036.63.584 1.124 1.229.974c.466-.109.745-.514.771-.974v-1c-.036-.63-.584-1.124-1.229-.974m0-5c-.466.109-.745.514-.771.974v1c.036.63.584 1.124 1.229.974c.466-.109.745-.514.771-.974V9c-.036-.63-.584-1.124-1.229-.974"/></symbol>
+  <symbol id="i-fund" viewBox="0 0 24 24"><path d="M5.329 8.585c.535-.119.198-.073 1.021-.022l.719.544l.334.777l-.1.896l-.463.554l-3.022 2.036l-.647.214c-1.133-.262-.635.001-1.491-.792l-.19-.689l.035-.868c.055-.768.197-1.529.419-2.265c1.127-3.73 4.308-6.579 8.137-7.295C16.708.436 22.792 5.733 22.493 12.469c-.259 5.84-5.327 10.386-11.165 10.013a10.6 10.6 0 0 1-7.194-3.522q-.553-.625-1-1.328c-.242-.382-.554-.838-.59-1.314c-.095-1.244 1.306-2.056 2.338-1.355c.389.264.542.675.787 1.06l.338.489a7.5 7.5 0 0 0 2.175 1.942c4.242 2.509 9.75.266 11.053-4.475a7.5 7.5 0 0 0-2.796-8.024c-3.76-2.757-8.953-1.461-11.11 2.63M14 11h1l.259.034c.842.226.996 1.396.241 1.832c-.175.101-.302.121-.5.134h-2v1h2l.259.034c.842.226.996 1.396.241 1.832c-.175.101-.302.121-.5.134h-2c0 .352.096 1.101-.134 1.5c-.436.755-1.606.601-1.832-.241L11 17v-1H9l-.259-.034c-.842-.226-.996-1.396-.241-1.832c.174-.101.302-.121.5-.134h2v-1H9c-.198-.013-.326-.033-.5-.134c-.755-.436-.601-1.606.241-1.832L9 11h1L8.2 8.6c-.108-.166-.169-.28-.193-.48c-.031-.262.044-.53.206-.738c.42-.534 1.17-.468 1.587.018l2.2 2.933L14.2 7.4c.493-.575 1.403-.534 1.72.207c.069.162.094.338.073.513c-.024.2-.085.314-.193.48Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M16.33 21v-4.67H21V19c-.046 1.146-.854 1.954-2 2Zm-2 0H9.66v-4.67h4.67Zm-6.67 0H5c-1.146-.046-1.954-.854-2-2v-2.67h4.66Zm6.67-6.67H9.66V9.66h4.67Zm6.67 0h-4.67V9.66H21Zm-13.34 0H3V9.66h4.66ZM21 7.66h-4.67V3H19c1.146.046 1.954.854 2 2Zm-6.67 0H9.66V3h4.67Zm-6.67 0H3V5c.046-1.146.854-1.954 2-2h2.66Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M20 11v8c-.046 1.147-.853 1.954-2 2h-4v-6a2.1 2.1 0 0 0-.223-.919a2.02 2.02 0 0 0-1.145-.979c-1.333-.443-2.577.545-2.632 1.898v6H6c-1.146-.046-1.954-.853-2-2v-8h-.997l-.227-.024c-.62-.136-.961-.867-.669-1.431c.077-.15.154-.225.281-.336l8.384-6.521c.422-.296.892-.461 1.414-.412c.392.036.723.188 1.042.412l8.384 6.521c.621.538.466 1.58-.388 1.767l-.227.024Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 4.339c.675-.497 1.353-.916 2.169-1.142a5.5 5.5 0 0 1 3.307.131c2.664.946 4.348 3.653 4.51 6.406c.236 4.018-2.799 7.023-5.859 9.141c-.647.448-1.132.748-1.808 1.156c-.681.412-1.484.969-2.319.969s-1.638-.557-2.319-.969a31 31 0 0 1-1.808-1.156c-3.06-2.118-6.095-5.123-5.859-9.141c.172-2.934 2.095-5.831 5.042-6.567a5.45 5.45 0 0 1 2.775.03c.816.226 1.494.645 2.169 1.142m7.748 7.472c.34-1.261.349-2.426-.118-3.666c-1.155-3.069-4.516-4.327-6.915-1.728L9.198 9.936a.83.83 0 0 0-.215.375c-.248.947 1.107 1.447 1.835 1.385c.493-.042.91-.261 1.271-.591c.063-.058.823-.883 1.156-1.104a1.86 1.86 0 0 1 1.02-.305c.508 0 .941.208 1.311.543l1.293 1.294l.31.259c.847.591 1.71.495 2.569.019"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M13 20v1a1.04 1.04 0 0 1-.22.625c-.366.457-.938.388-1.463.351l-.681-.072a10 10 0 0 1-4.437-1.784c-2.507-1.804-3.955-4.682-4.169-7.738c-.188-2.7.681-5.246 2.683-7.108a8.5 8.5 0 0 1 3.221-1.88C8.771 3.13 9.626 3.017 10.5 3h3c2.389.046 4.588.952 6.226 2.713c3.876 4.168 2.617 10.92-2.488 13.423c-1.388.681-2.71.864-4.238.864m2.23-9.976a1.516 1.516 0 0 0-1.206 1.746a1.516 1.516 0 0 0 1.746 1.206a1.516 1.516 0 0 0 1.206-1.746a1.516 1.516 0 0 0-1.746-1.206m-7 0a1.516 1.516 0 0 0-1.206 1.746a1.516 1.516 0 0 0 1.746 1.206a1.516 1.516 0 0 0 1.206-1.746a1.516 1.516 0 0 0-1.746-1.206"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M12.79 13.025a12.3 12.3 0 0 1 3.606.779c1.904.726 4.977 2.658 4.571 5.104c-.131.79-.664 1.414-1.326 1.83c-.949.597-2.11.836-3.2.997c-1.156.171-2.327.232-3.494.256c-1.793.036-3.611.007-5.388-.256c-1.381-.204-3.192-.585-4.079-1.787c-1.005-1.362-.278-2.97.769-4.046c2.098-2.155 5.616-3.062 8.541-2.877m-.279-10.999a5 5 0 0 1 2.669 1.116a5 5 0 0 1 1.595 2.371c1.06 3.412-1.737 6.821-5.286 6.461a5 5 0 0 1-2.669-1.116a5 5 0 0 1-1.595-2.371c-1.06-3.412 1.737-6.821 5.286-6.461"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="m12.475 16.564l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm0-6l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm0-6l.418.216c.985.72.742 2.274-.418 2.656L12 7.513l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656L12 4.487Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M10.586 12.001L4.929 6.344c-.359-.41-.404-1.01 0-1.414c.404-.405 1.005-.359 1.414 0L12 10.586l5.657-5.656c.409-.359 1.01-.404 1.414 0s.359 1.005 0 1.414l-5.657 5.657l5.657 5.656c.359.41.404 1.011 0 1.415s-1.005.359-1.414 0L12 13.415l-5.657 5.657c-.409.359-1.01.404-1.414 0s-.359-1.005 0-1.414Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m15.605 14.191l5.102 5.102c.359.409.404 1.01 0 1.414s-1.005.359-1.414 0l-5.102-5.102c-.696.482-1.408.878-2.226 1.116a7.03 7.03 0 0 1-8.213-3.56a7.03 7.03 0 0 1-.721-3.834a7.02 7.02 0 0 1 1.8-4.049a7.03 7.03 0 0 1 3.84-2.153a7.05 7.05 0 0 1 4.49.627a7.03 7.03 0 0 1 3.56 8.213c-.238.818-.634 1.53-1.116 2.226M9.517 5.024a5 5 0 0 0-2.888 1.285c-3.532 3.228-.904 9.121 3.854 8.667a5 5 0 0 0 2.888-1.285c3.532-3.228.904-9.121-3.854-8.667"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M11 19.057c-.063 1.1-.843 1.88-1.943 1.943H4.943c-.445-.026-.846-.153-1.198-.435c-.47-.377-.711-.915-.745-1.508v-4.114c.026-.445.153-.846.435-1.198c.377-.47.915-.711 1.508-.745h4.114c1.1.063 1.88.843 1.943 1.943Zm-5.994-4.051v3.988h3.988v-3.988Zm14.028-1.265c.262-.978 1.67-.978 1.932 0L21 14v6c-.03.451-.288.844-.741.966c-.656.176-1.217-.327-1.259-.966v-6Zm-3 4.5c.226-.842 1.396-.996 1.832-.241c.101.175.121.302.134.5V20c-.024.36-.178.68-.5.866a1 1 0 0 1-.759.1c-.453-.122-.711-.515-.741-.966v-1.5Zm-3-4.5c.262-.978 1.67-.978 1.932 0L15 14v6c-.03.451-.288.844-.741.966c-.656.176-1.217-.327-1.259-.966v-6Zm3 0c.226-.842 1.396-.978 1.932 0L21 14v6c-.03.451-.288.844-.741.966c-.656.176-1.217-.327-1.259-.966V14ZM21 9.057c-.063 1.1-.843 1.88-1.943 1.943h-4.114c-.445-.026-.846-.153-1.198-.435c-.47-.377-.711-.915-.745-1.508V4.943c.026-.445.153-.846.435-1.198c.377-.47.915-.711 1.508-.745h4.114c1.1.063 1.88.843 1.943 1.943Zm-5.994-4.051v3.988h3.988V5.006Zm-4.441-1.261c.282.352.409.753.435 1.198v4.114c-.063 1.1-.843 1.88-1.943 1.943H4.943c-.593-.034-1.131-.275-1.508-.745c-.282-.352-.409-.753-.435-1.198V4.943c.063-1.1.843-1.88 1.943-1.943h4.114c.593.034 1.131.275 1.508.745M5.006 5.006v3.988h3.988V5.006Z"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M9.137 2.522c.511.07.833.496.863.99V12c.017.43.129.83.386 1.181c.385.526.973.793 1.614.819h8.488c.328.02.622.147.816.423c.364.514.083 1.075-.139 1.584l-.313.648a10 10 0 0 1-2.732 3.254a10 10 0 0 1-3.176 1.651C7.906 23.724 1.015 17.764 2.113 10.493c.433-2.87 2.148-5.456 4.61-6.989a10 10 0 0 1 1.27-.669c.331-.145.753-.368 1.144-.313m3.973-.461c.393.03 1.049.165 1.43.265a10.08 10.08 0 0 1 6.675 5.783c.279.661.486 1.352.617 2.057c.108.582.254 1.24-.298 1.643c-.178.129-.373.18-.589.191H13c-.307-.018-.583-.129-.78-.375A1.04 1.04 0 0 1 12 11V3.055c.032-.6.502-1.04 1.11-.994"/></symbol>
+</svg>
+
+<!-- ============ 首页：五段式 ============ -->
+<div class="page show" id="p-home">
+  <div class="head">
+    <div class="locrow">
+      <span class="hi">杭州 · 晴 12°C</span>
+      <span class="r"><svg class="ic" onclick="toast('消息中心')"><use href="#i-msg"/></svg></span>
+    </div>
+    <!-- ① 支付工具条 -->
+    <div class="tools">
+      <button class="tool" onclick="toast('打开扫一扫')"><span class="tico" style="background:#1677FF"><svg class="ic"><use href="#i-scan"/></svg></span><span>扫一扫</span></button>
+      <button class="tool" onclick="toast('打开收付款')"><span class="tico" style="background:#00B578"><svg class="ic"><use href="#i-qr"/></svg></span><span>收付款</span></button>
+      <button class="tool" onclick="toast('打开出行码')"><span class="tico" style="background:#7B61FF"><svg class="ic"><use href="#i-bus"/></svg></span><span>出行码</span></button>
+    </div>
+  </div>
+
+  <!-- ② 搜索框 -->
+  <div class="search" onclick="toast('搜索 8,214 个服务')">
+    <svg class="ic" style="font-size:15px"><use href="#i-search"/></svg>
+    <span style="flex:1">框住全端 8,214 个服务</span>
+    <span class="go">搜索</span>
+  </div>
+
+  <!-- ③ 可编辑服务宫格 -->
+  <div class="gridcard">
+    <div class="gridhead"><b>常用服务</b>
+      <button class="editlink" onclick="toggleEdit()"><svg class="ic" style="font-size:13px"><use href="#i-grid"/></svg><span id="editTxt">管理</span></button>
+    </div>
+    <div class="apps" id="apps">
+      <button class="app"><span class="aico" style="background:#1677FF"><svg class="ic"><use href="#i-phone"/></svg></span><span>话费充值</span><span class="rm">−</span></button>
+      <button class="app" onclick="openResult()"><span class="aico" style="background:#00B578"><svg class="ic"><use href="#i-bolt"/></svg></span><span>生活缴费</span><span class="rm">−</span></button>
+      <button class="app"><span class="aico" style="background:#FF6010"><svg class="ic"><use href="#i-car"/></svg></span><span>网约出行</span><span class="rm">−</span></button>
+      <button class="app"><span class="aico" style="background:#7B61FF"><svg class="ic"><use href="#i-hosp"/></svg></span><span>挂号问诊</span><span class="rm">−</span></button>
+      <button class="app"><span class="aico" style="background:#1677FF"><svg class="ic"><use href="#i-ticket"/></svg></span><span>演出票务</span><span class="rm">−</span></button>
+      <button class="app"><span class="aico" style="background:#00B578"><svg class="ic"><use href="#i-fund"/></svg></span><span>基金定投</span><span class="rm">−</span></button>
+      <button class="app"><span class="aico" style="background:#7B61FF"><svg class="ic"><use href="#i-bus"/></svg></span><span>公交地铁</span><span class="rm">−</span></button>
+      <button class="app more" onclick="openApps()"><span class="aico"><svg class="ic"><use href="#i-grid"/></svg></span><span>更多</span></button>
+    </div>
+  </div>
+
+  <!-- ④ 可插拔卡片流 -->
+  <div class="secttl">为你推荐 · 自建与三方同槽混排</div>
+  <div class="stream">
+    <div class="remind">
+      <span class="rico"><svg class="ic"><use href="#i-bolt"/></svg></span>
+      <div class="mid"><b>电费提醒 · 待缴</b><p>青枫小区 2-1-402 · 11 月账单</p><div class="amt num">¥ 236.40</div></div>
+      <button class="paybtn" onclick="openResult()">去缴费</button>
+    </div>
+
+    <div class="plug">
+      <div class="phead"><span class="mico" style="background:#2E6B4F"><svg class="ic"><use href="#i-heart"/></svg></span><b>青山鲜达</b><span class="tag">小程序</span><small>最近使用</small></div>
+      <div class="hero" style="background:linear-gradient(135deg,#2E6B4F,#1F4A36)">
+        <div class="t1">今秋第①批高山红薯</div><div class="t2">产地直发 · 48 小时现挖现寄</div>
+      </div>
+      <div class="pbody">会员日满 39 减 8，已为你省 ¥26.00；明早 8 点前送达。</div>
+      <div class="pfoot"><span>12.6 万人在逛</span><span class="go">进入小程序 ›</span></div>
+    </div>
+
+    <div class="plug">
+      <div class="phead"><span class="mico" style="background:#1677FF"><svg class="ic"><use href="#i-fund"/></svg></span><b>信澜理财周报</b><small>自建服务卡</small></div>
+      <div class="pbody num" style="display:flex;gap:22px">
+        <div><div style="font-size:11px;color:var(--txt-3)">稳健组合近一年</div><div style="font-size:18px;font-weight:600;color:var(--green)">+3.82%</div></div>
+        <div><div style="font-size:11px;color:var(--txt-3)">持有收益</div><div style="font-size:18px;font-weight:600">+¥486.20</div></div>
+        <div><div style="font-size:11px;color:var(--txt-3)">风险等级</div><div style="font-size:18px;font-weight:600;color:var(--txt-2)">R2</div></div>
+      </div>
+      <div class="pfoot"><span>每周一更新</span><span class="go">查看详情 ›</span></div>
+    </div>
+
+    <div class="content-card">
+      <span class="cover" style="background:linear-gradient(135deg,#7B61FF,#4A3AB8)"><svg class="ic"><use href="#i-ticket"/></svg></span>
+      <div style="flex:1">
+        <b>城市生活指南 · 12 月展览与演出日历</b>
+        <p>本周新增 26 场：「光的褶皱」特展、新年音乐会已开票。</p>
+        <div class="meta">信澜城市号 · 2.1 万阅读</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 财富页 ============ -->
+<div class="page" id="p-wealth">
+  <div class="head" style="padding-bottom:20px">
+    <div style="color:#fff;padding:8px 4px 4px;font-size:13px;opacity:.9">总资产（元）</div>
+    <div class="num" style="color:#fff;font-size:34px;font-weight:600;padding:0 4px">¥86,204.18</div>
+    <div style="color:rgba(255,255,255,.8);font-size:11px;padding:0 4px 14px" class="num">昨日收益 +¥32.06 · 近一年 +6.42%</div>
+  </div>
+  <div class="gridcard">
+    <div class="gridhead"><b>资产分布</b></div>
+    <div class="apps" style="grid-template-columns:repeat(3,1fr)" class="num">
+      <div style="text-align:center;padding:10px 0"><div style="font-size:11px;color:var(--txt-3)">信澜宝</div><div class="num" style="font-size:16px;font-weight:600">¥12,847.50</div></div>
+      <div style="text-align:center;padding:10px 0"><div style="font-size:11px;color:var(--txt-3)">稳健理财</div><div class="num" style="font-size:16px;font-weight:600">¥60,000.00</div></div>
+      <div style="text-align:center;padding:10px 0"><div style="font-size:11px;color:var(--txt-3)">基金</div><div class="num" style="font-size:16px;font-weight:600">¥13,356.68</div></div>
+    </div>
+  </div>
+  <div class="stream">
+    <div class="plug">
+      <div class="phead"><span class="mico" style="background:#1677FF"><svg class="ic"><use href="#i-pie"/></svg></span><b>持有产品</b></div>
+      <div class="pbody" style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+        <div style="display:flex;justify-content:space-between"><span>信澜稳健 30 天 · R2</span><span class="num" style="color:var(--green)">+3.15% 年化</span></div>
+        <div style="display:flex;justify-content:space-between"><span>指数轻定投 · R3</span><span class="num" style="color:#D4380D">-1.28% 近月</span></div>
+        <div style="display:flex;justify-content:space-between"><span>信澜宝货币</span><span class="num" style="color:var(--green)">+2.31% 七日</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 生活页 ============ -->
+<div class="page" id="p-life">
+  <div class="search" style="margin-top:16px"><svg class="ic" style="font-size:15px"><use href="#i-search"/></svg><span style="flex:1">搜索身边服务</span></div>
+  <div class="gridcard">
+    <div class="gridhead"><b>便民生活</b></div>
+    <div class="apps">
+      <button class="app"><span class="aico" style="background:#00B578"><svg class="ic"><use href="#i-bolt"/></svg></span><span>水电燃气</span></button>
+      <button class="app"><span class="aico" style="background:#1677FF"><svg class="ic"><use href="#i-phone"/></svg></span><span>宽带话费</span></button>
+      <button class="app"><span class="aico" style="background:#7B61FF"><svg class="ic"><use href="#i-hosp"/></svg></span><span>医院挂号</span></button>
+      <button class="app"><span class="aico" style="background:#FF6010"><svg class="ic"><use href="#i-car"/></svg></span><span>违章代缴</span></button>
+      <button class="app"><span class="aico" style="background:#1677FF"><svg class="ic"><use href="#i-ticket"/></svg></span><span>景区购票</span></button>
+      <button class="app"><span class="aico" style="background:#7B61FF"><svg class="ic"><use href="#i-bus"/></svg></span><span>地铁乘车</span></button>
+      <button class="app"><span class="aico" style="background:#00B578"><svg class="ic"><use href="#i-fund"/></svg></span><span>公积金</span></button>
+      <button class="app more" onclick="openApps()"><span class="aico"><svg class="ic"><use href="#i-grid"/></svg></span><span>更多</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 消息页 ============ -->
+<div class="page" id="p-msg">
+  <div class="stream" style="margin-top:16px">
+    <div class="plug">
+      <div class="phead"><span class="mico" style="background:#FF6010"><svg class="ic"><use href="#i-bolt"/></svg></span><b>生活缴费</b><small>09:20</small></div>
+      <div class="pbody">电费账单已出，应缴 ¥236.40，11 月 25 日前缴纳。</div>
+    </div>
+    <div class="plug">
+      <div class="phead"><span class="mico" style="background:#1677FF"><svg class="ic"><use href="#i-msg"/></svg></span><b>服务通知</b><small>昨天</small></div>
+      <div class="pbody">你的快递已由青枫驿站代收，取件码 8-3026。</div>
+    </div>
+    <div class="plug">
+      <div class="phead"><span class="mico" style="background:#7B61FF"><svg class="ic"><use href="#i-ticket"/></svg></span><b>演出票务</b><small>周一</small></div>
+      <div class="pbody">你关注的「新年音乐会」已开票。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 我的页 ============ -->
+<div class="page" id="p-mine">
+  <div class="head" style="padding-bottom:20px;display:flex;gap:14px;align-items:center">
+    <span style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;color:#fff;font-size:26px"><svg class="ic"><use href="#i-user"/></svg></span>
+    <div style="color:#fff"><b style="font-size:17px">林晓</b><div style="font-size:11px;opacity:.85">实名认证 · V4 会员 · 加入 2,183 天</div></div>
+  </div>
+  <div class="gridcard">
+    <div class="apps" style="grid-template-columns:repeat(4,1fr)">
+      <div style="text-align:center;padding:8px 0"><div style="font-size:11px;color:var(--txt-3)">余额</div><div class="num" style="font-size:15px;font-weight:600;margin-top:4px">¥12,847.50</div></div>
+      <div style="text-align:center;padding:8px 0"><div style="font-size:11px;color:var(--txt-3)">优惠券</div><div class="num" style="font-size:15px;font-weight:600;margin-top:4px">6 张</div></div>
+      <div style="text-align:center;padding:8px 0"><div style="font-size:11px;color:var(--txt-3)">积分</div><div class="num" style="font-size:15px;font-weight:600;margin-top:4px">4,208</div></div>
+      <div style="text-align:center;padding:8px 0"><div style="font-size:11px;color:var(--txt-3)">账单</div><div class="num" style="font-size:15px;font-weight:600;margin-top:4px">11 月</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 应用中心（二级页） ============ -->
+<div class="page" id="p-apps">
+  <div class="navbar">
+    <button class="back" onclick="go('home')"><svg class="ic"><use href="#i-more"/></svg></button>
+    <b>应用中心</b>
+    <div class="pill"><button onclick="toast('已关闭并返回首页')"><svg class="ic" style="font-size:13px"><use href="#i-close"/></svg></button><button onclick="toast('更多操作')"><svg class="ic" style="font-size:13px"><use href="#i-more"/></svg></button></div>
+  </div>
+  <div class="search" style="margin-top:12px"><svg class="ic" style="font-size:15px"><use href="#i-search"/></svg><span style="flex:1">在 8,214 个服务中搜索</span></div>
+  <div class="gridcard">
+    <div class="gridhead"><b>便民生活</b></div>
+    <div class="apps">
+      <button class="app"><span class="aico" style="background:#00B578"><svg class="ic"><use href="#i-bolt"/></svg></span><span>生活缴费</span></button>
+      <button class="app"><span class="aico" style="background:#1677FF"><svg class="ic"><use href="#i-phone"/></svg></span><span>话费充值</span></button>
+      <button class="app"><span class="aico" style="background:#FF6010"><svg class="ic"><use href="#i-car"/></svg></span><span>网约出行</span></button>
+      <button class="app"><span class="aico" style="background:#7B61FF"><svg class="ic"><use href="#i-bus"/></svg></span><span>公交地铁</span></button>
+      <button class="app"><span class="aico" style="background:#1677FF"><svg class="ic"><use href="#i-scan"/></svg></span><span>扫码骑行</span></button>
+      <button class="app"><span class="aico" style="background:#00B578"><svg class="ic"><use href="#i-qr"/></svg></span><span>电子证件</span></button>
+      <button class="app"><span class="aico" style="background:#7B61FF"><svg class="ic"><use href="#i-hosp"/></svg></span><span>挂号问诊</span></button>
+      <button class="app"><span class="aico" style="background:#FF6010"><svg class="ic"><use href="#i-ticket"/></svg></span><span>演出票务</span></button>
+    </div>
+  </div>
+  <div class="gridcard" style="margin-top:0">
+    <div class="gridhead"><b>财富管理</b></div>
+    <div class="apps">
+      <button class="app"><span class="aico" style="background:#1677FF"><svg class="ic"><use href="#i-fund"/></svg></span><span>基金</span></button>
+      <button class="app"><span class="aico" style="background:#00B578"><svg class="ic"><use href="#i-wallet"/></svg></span><span>信澜宝</span></button>
+      <button class="app"><span class="aico" style="background:#7B61FF"><svg class="ic"><use href="#i-pie"/></svg></span><span>股票开户</span></button>
+      <button class="app"><span class="aico" style="background:#FF6010"><svg class="ic"><use href="#i-wallet"/></svg></span><span>信用卡还款</span></button>
+      <button class="app"><span class="aico" style="background:#1677FF"><svg class="ic"><use href="#i-grid"/></svg></span><span>记账本</span></button>
+      <button class="app"><span class="aico" style="background:#00B578"><svg class="ic"><use href="#i-pie"/></svg></span><span>养老金</span></button>
+      <button class="app"><span class="aico" style="background:#7B61FF"><svg class="ic"><use href="#i-wallet"/></svg></span><span>备用金</span></button>
+      <button class="app"><span class="aico" style="background:#FF6010"><svg class="ic"><use href="#i-fund"/></svg></span><span>黄金攒</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 缴费结果页（三态） ============ -->
+<div class="page" id="p-result">
+  <div class="navbar">
+    <button class="back" onclick="go('home')"><svg class="ic"><use href="#i-more"/></svg></button>
+    <b>缴费</b>
+    <div class="pill"><button onclick="toast('已关闭')"><svg class="ic" style="font-size:13px"><use href="#i-close"/></svg></button><button onclick="toast('更多操作')"><svg class="ic" style="font-size:13px"><use href="#i-more"/></svg></button></div>
+  </div>
+  <div class="result">
+    <div class="ok" id="rIco"><svg class="ic"><use href="#i-wallet"/></svg></div>
+    <h2 id="rTitle">缴费成功</h2>
+    <div class="ramt num" id="rAmt"><i>¥</i>236.40</div>
+    <div class="rsub" id="rSub">青枫小区 2-1-402 · 电费 · 交易号 SL2026110709286012</div>
+    <button class="btn-hero" onclick="go('home')">完 成</button>
+    <button class="btn-mid" onclick="toast('已保存电子回单')">查看电子回单</button>
+    <div class="states">
+      <button class="on" onclick="setResult('ok')">成功</button>
+      <button onclick="setResult('wait')">处理中</button>
+      <button onclick="setResult('fail')">失败</button>
+    </div>
+  </div>
+</div>
+
+<!-- ⑤ 底部五页签 -->
+<nav class="tabbar" id="tabbar">
+  <button data-t="home" class="on"><svg class="ic"><use href="#i-home"/></svg>首页</button>
+  <button data-t="wealth"><svg class="ic"><use href="#i-fund"/></svg>财富</button>
+  <button data-t="life"><svg class="ic"><use href="#i-heart"/></svg>生活</button>
+  <button data-t="msg"><svg class="ic"><use href="#i-msg"/></svg>消息</button>
+  <button data-t="mine"><svg class="ic"><use href="#i-user"/></svg>我的</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},1600)}
+function go(id){
+  var map={home:'p-home',wealth:'p-wealth',life:'p-life',msg:'p-msg',mine:'p-mine','p-apps':'p-apps','p-result':'p-result'};
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show')});
+  document.getElementById(map[id]||id).classList.add('show');
+  document.querySelectorAll('#tabbar button').forEach(function(b){b.classList.toggle('on',b.dataset.t===id)});
+  window.scrollTo(0,0);
+  if(id==='home')skeleton();
+}
+document.querySelectorAll('#tabbar button').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.t)})});
+/* 骨架加载：金融级反馈之一 */
+function skeleton(){
+  var h=document.getElementById('p-home'),g=h.querySelector('.gridcard');
+  var sk=document.createElement('div');sk.style.cssText='margin:12px 16px;padding:16px';
+  sk.innerHTML='<div class="sk" style="height:20px;width:30%"></div><div class="sk" style="height:120px;margin-top:12px"></div>';
+  g.style.display='none';h.querySelector('.stream').style.display='none';h.insertBefore(sk,h.querySelector('.secttl'));
+  setTimeout(function(){g.style.display='';h.querySelector('.stream').style.display='';sk.remove()},600);
+}
+/* 宫格编辑：容器主权 */
+var editing=false;
+function toggleEdit(){
+  editing=!editing;
+  document.getElementById('apps').classList.toggle('editmode',editing);
+  document.getElementById('editTxt').textContent=editing?'完成':'管理';
+  toast(editing?'长按拖动排序，点 − 移除':'已保存宫格');
+}
+function openApps(){go('p-apps')}
+function openResult(){go('p-result');setResult('ok')}
+/* 结果三态 */
+function setResult(s){
+  var ok=s==='ok',wait=s==='wait';
+  document.getElementById('rTitle').textContent=ok?'缴费成功':wait?'缴费处理中':'缴费失败';
+  document.getElementById('rAmt').innerHTML=ok||wait?'<i>¥</i>236.40':'<i>¥</i>0.00';
+  document.getElementById('rSub').textContent=ok?'青枫小区 2-1-402 · 电费 · 交易号 SL2026110709286012':wait?'银行处理中，预计 5 分钟内到账，无需重复支付':'余额不足 · 交易号 SL2026110709286099，可更换付款方式重试';
+  var ico=document.getElementById('rIco');
+  ico.style.background=ok?'#E8F7F1':wait?'#F0F6FF':'#FFEEE8';
+  ico.style.color=ok?'#00B578':wait?'#1677FF':'#FF6010';
+  document.querySelectorAll('.states button').forEach(function(b,i){b.classList.toggle('on',['ok','wait','fail'][i]===s)});
+}
+</script>
+</body>
+</html>

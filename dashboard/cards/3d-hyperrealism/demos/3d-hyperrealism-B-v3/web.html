@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOCTIVA Halo One — 玻璃声学舱 · 全向声场</title>
+<style>
+:root{
+  --bg:#101322;
+  --bg-deep:#0B0E1A;
+  --accent:#8FA0FF;
+  --hi:#FFFFFF;
+  --txt:#C7CCE4;
+  --txt-dim:#6B7394;
+  --panel:rgba(20,24,44,0.55);
+  --line:rgba(143,160,255,0.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg-deep)}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Inter,sans-serif;
+  color:var(--txt);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+::selection{background:rgba(143,160,255,0.35);color:var(--hi)}
+
+/* ====== 深空摄影棚底 ====== */
+.studio{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(1100px 620px at 50% 34%, #1A1F3A 0%, transparent 62%),
+    radial-gradient(900px 480px at 50% 108%, rgba(143,160,255,0.10) 0%, transparent 60%),
+    linear-gradient(180deg,#101322 0%,#0B0E1A 70%,#070912 100%);
+}
+.studio::before{ /* 体积光 */
+  content:"";position:absolute;left:50%;top:-12%;width:520px;height:900px;
+  transform:translateX(-50%) rotate(14deg);
+  background:linear-gradient(180deg,rgba(255,255,255,0.10) 0%,rgba(143,160,255,0.05) 38%,transparent 78%);
+  filter:blur(46px);
+}
+.studio::after{ /* 地平线反射板光 */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:38%;
+  background:linear-gradient(180deg,transparent 0%,rgba(143,160,255,0.06) 55%,rgba(0,0,0,0.55) 100%);
+}
+#dust{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+/* ====== 顶栏 ====== */
+header{
+  position:relative;z-index:5;height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 56px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  background:linear-gradient(180deg,rgba(11,14,26,0.7),rgba(11,14,26,0.25));
+  backdrop-filter:blur(14px);
+}
+.brand{display:flex;align-items:center;gap:12px;color:var(--hi);font-size:17px;letter-spacing:4px;font-weight:600}
+.brand .mark{width:26px;height:26px;border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 28%, #FFFFFF 0%, #8FA0FF 34%, #2A2E52 68%, #10132A 100%);
+  box-shadow:0 0 18px rgba(143,160,255,0.55), inset 0 0 6px rgba(255,255,255,0.5);
+}
+nav{display:flex;align-items:center;gap:36px;font-size:13px;color:var(--txt-dim);letter-spacing:1px}
+nav a{color:inherit;text-decoration:none;transition:color .3s}
+nav a:hover{color:var(--hi)}
+nav a.on{color:var(--accent)}
+.cta-mini{
+  font-size:12px;letter-spacing:2px;color:var(--hi);text-decoration:none;
+  padding:9px 22px;border:1px solid rgba(143,160,255,0.45);border-radius:99px;
+  background:rgba(143,160,255,0.08);
+  transition:background .3s, box-shadow .3s;
+}
+.cta-mini:hover{background:rgba(143,160,255,0.18);box-shadow:0 0 22px rgba(143,160,255,0.30)}
+
+/* ====== 舞台 Hero：3D 主体 >60%，UI 悬浮 ====== */
+.stage{
+  position:relative;z-index:4;
+  max-width:1440px;margin:0 auto;
+  min-height:calc(100vh - 72px);
+  display:flex;align-items:center;
+  padding:64px 56px 120px;
+  gap:24px;
+}
+.stage-copy{position:relative;z-index:6;flex:0 0 420px}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:3px;color:var(--accent);
+  margin-bottom:22px;
+}
+.kicker::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
+h1{
+  font-size:52px;line-height:1.22;color:var(--hi);font-weight:600;letter-spacing:2px;
+  margin-bottom:20px;
+  text-shadow:0 4px 40px rgba(7,9,18,0.9), 0 0 90px rgba(16,19,34,0.8);
+}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:15px;color:var(--txt-dim);max-width:360px;margin-bottom:34px}
+.lede strong{color:var(--txt);font-weight:500}
+.hero-cta{display:flex;align-items:center;gap:26px}
+.btn-main{
+  display:inline-block;padding:15px 42px;border-radius:99px;text-decoration:none;
+  font-size:14px;letter-spacing:3px;color:#10132A;font-weight:600;
+  background:linear-gradient(180deg,#FFFFFF 0%,#C4CEFF 100%);
+  box-shadow:0 0 34px rgba(143,160,255,0.45), 0 10px 30px rgba(0,0,0,0.5), inset 0 1px 0 #fff;
+  transition:box-shadow .3s, transform .3s;
+}
+.btn-main:hover{box-shadow:0 0 54px rgba(143,160,255,0.65), 0 10px 30px rgba(0,0,0,0.5)}
+.hero-price{font-size:13px;color:var(--txt-dim)}
+.hero-price b{color:var(--txt);font-size:16px;font-weight:600;letter-spacing:1px}
+
+/* ====== 渲染主体：玻璃舱体 + 拉丝金属环 + 倒影 ====== */
+.orbit{
+  position:relative;z-index:5;flex:1;height:760px;
+  perspective:1200px;
+}
+.orb-wrap{
+  position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+  width:460px;height:520px;
+  animation:drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  from{transform:translate(-50%,-50%) translateY(-10px)}
+  to{transform:translate(-50%,-50%) translateY(12px)}
+}
+.orb{
+  position:absolute;left:50%;top:0;transform:translateX(-50%);
+  width:400px;height:400px;border-radius:50%;
+  /* PBR 玻璃体：高光—中间调—透射衰减 */
+  background:
+    radial-gradient(circle at 33% 26%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.25) 9%, transparent 20%),
+    radial-gradient(circle at 68% 74%, rgba(143,160,255,0.45) 0%, transparent 34%),
+    radial-gradient(circle at 50% 46%, #39406B 0%, #232A4E 42%, #121631 72%, #0C0F22 100%);
+  box-shadow:
+    inset 0 -26px 60px rgba(0,0,0,0.75),
+    inset 0 14px 34px rgba(255,255,255,0.12),
+    inset -30px -10px 60px rgba(143,160,255,0.16),
+    0 0 90px rgba(143,160,255,0.22),
+    0 46px 90px rgba(0,0,0,0.65);
+  overflow:hidden;
+}
+.orb::before{ /* 折射焦散带 */
+  content:"";position:absolute;left:-14%;top:58%;width:128%;height:60%;
+  background:radial-gradient(ellipse at 50% 0%, rgba(143,160,255,0.5) 0%, rgba(143,160,255,0.12) 42%, transparent 68%);
+  filter:blur(10px);
+}
+.orb::after{ /* 玻璃边缘菲涅尔亮环 */
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.22);
+  box-shadow:inset 0 0 40px rgba(255,255,255,0.08);
+}
+/* 内核单元：缓慢自转的发光阵列 */
+.core{
+  position:absolute;left:50%;top:50%;width:250px;height:250px;
+  transform:translate(-50%,-50%);
+  animation:spin 46s linear infinite;
+}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.core i{
+  position:absolute;left:50%;top:50%;width:4px;height:112px;margin:-56px 0 0 -2px;
+  border-radius:4px;
+  background:linear-gradient(180deg,transparent, rgba(143,160,255,0.85) 30%, #FFFFFF 50%, rgba(143,160,255,0.85) 70%, transparent);
+  box-shadow:0 0 12px rgba(143,160,255,0.8);
+  opacity:0.9;
+}
+.core i:nth-child(2){transform:rotate(60deg);opacity:.55}
+.core i:nth-child(3){transform:rotate(120deg);opacity:.55}
+.core i:nth-child(4){transform:rotate(30deg);opacity:.75;height:150px;margin-top:-75px}
+.core i:nth-child(5){transform:rotate(90deg);opacity:.75;height:150px;margin-top:-75px}
+.core i:nth-child(6){transform:rotate(150deg);opacity:.75;height:150px;margin-top:-75px}
+/* 拉丝金属环 */
+.ring{
+  position:absolute;left:50%;top:50%;
+  width:452px;height:452px;margin:-226px 0 0 -226px;
+  border-radius:50%;
+  transform:rotateX(64deg);
+  border:14px solid transparent;
+  background:
+    conic-gradient(from 0deg,
+      #6E768F 0deg,#E8ECF8 40deg,#8B93AC 90deg,#F4F6FC 150deg,
+      #59607A 210deg,#D9DEF0 260deg,#7A829C 310deg,#6E768F 360deg) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  filter:drop-shadow(0 0 18px rgba(143,160,255,0.35));
+}
+.ring::after{
+  content:"";position:absolute;inset:-14px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,255,255,0.16) 0deg 2deg, transparent 2deg 4deg);
+  border:14px solid transparent;
+  opacity:.5;
+  filter:blur(0.4px);
+}
+/* 地面倒影：随距离模糊衰减 */
+.reflect{
+  position:absolute;left:50%;top:434px;transform:translateX(-50%) scaleY(-0.62);
+  width:400px;height:400px;border-radius:50%;opacity:0.35;
+  background:
+    radial-gradient(circle at 50% 34%, #39406B 0%, #1A2040 52%, transparent 78%);
+  -webkit-mask-image:linear-gradient(0deg, transparent 0%, rgba(0,0,0,0.9) 58%, #000 100%);
+  mask-image:linear-gradient(0deg, transparent 0%, rgba(0,0,0,0.9) 58%, #000 100%);
+  filter:blur(14px);
+}
+.reflect .rline{
+  position:absolute;left:50%;top:-6px;transform:translateX(-50%);
+  width:340px;height:5px;border-radius:50%;
+  background:radial-gradient(ellipse, rgba(143,160,255,0.7), transparent 70%);
+  filter:blur(3px);
+}
+/* 悬浮 UI：中性克制 */
+.float-chip{
+  position:absolute;z-index:7;
+  padding:12px 18px;border-radius:12px;
+  background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(16px);
+  box-shadow:0 18px 44px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+  font-size:12px;color:var(--txt-dim);letter-spacing:1px;
+  animation:bob 8s ease-in-out infinite alternate;
+}
+.float-chip b{display:block;font-size:15px;color:var(--hi);font-weight:600;letter-spacing:2px;margin-top:2px}
+.chip-1{left:4%;top:18%;animation-delay:0s}
+.chip-2{right:3%;top:36%;animation-delay:1.6s}
+.chip-3{left:10%;bottom:22%;animation-delay:3s}
+.chip-4{right:9%;bottom:14%;animation-delay:4.4s}
+@keyframes bob{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+
+/* ====== 材质段 ====== */
+section{position:relative;z-index:4;max-width:1280px;margin:0 auto;padding:90px 56px}
+.sec-head{margin-bottom:48px}
+.sec-head .kicker{margin-bottom:14px}
+h2{font-size:30px;color:var(--hi);font-weight:600;letter-spacing:2px;text-shadow:0 4px 30px rgba(7,9,18,0.9)}
+.sec-head p{font-size:14px;color:var(--txt-dim);margin-top:10px;max-width:620px}
+.mat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.mat-card{
+  border-radius:16px;overflow:hidden;
+  background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(16px);
+  box-shadow:0 20px 50px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+  transition:transform .3s, box-shadow .3s;
+}
+.mat-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,0.55), 0 0 40px rgba(143,160,255,0.14)}
+.mat-swatch{height:150px;position:relative}
+.sw-glass{background:
+  radial-gradient(circle at 30% 24%, rgba(255,255,255,0.85) 0%, transparent 26%),
+  radial-gradient(circle at 72% 80%, rgba(143,160,255,0.35) 0%, transparent 40%),
+  linear-gradient(160deg,#3A416C 0%,#1C2242 60%,#11142B 100%)}
+.sw-glass::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg, transparent 34%, rgba(255,255,255,0.22) 42%, transparent 50%)}
+.sw-metal{background:
+  linear-gradient(180deg,#20263F 0%, transparent 30%),
+  repeating-linear-gradient(90deg,#7C849F 0px,#DDE2F2 2px,#8A92AD 4px,#B9C1DA 6px)}
+.sw-metal::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 34% 20%, rgba(255,255,255,0.6) 0%, transparent 34%)}
+.sw-rubber{background:
+  radial-gradient(circle at 50% 120%, rgba(143,160,255,0.28) 0%, transparent 52%),
+  radial-gradient(circle at 38% 30%, rgba(255,255,255,0.10) 0%, transparent 30%),
+  #14172B}
+.sw-rubber::after{content:"";position:absolute;left:50%;top:50%;width:120px;height:120px;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #2A3054 0%, #191D38 70%);
+  box-shadow:inset 0 8px 18px rgba(255,255,255,0.08), inset 0 -10px 22px rgba(0,0,0,0.6), 0 14px 26px rgba(0,0,0,0.5)}
+.mat-body{padding:24px 26px 28px}
+.mat-body h3{font-size:17px;color:var(--hi);letter-spacing:1px;margin-bottom:8px;font-weight:600}
+.mat-body p{font-size:13px;color:var(--txt-dim)}
+.mat-body .tag{display:inline-block;margin-top:14px;font-size:11px;letter-spacing:2px;color:var(--accent);
+  border:1px solid rgba(143,160,255,0.3);border-radius:99px;padding:4px 14px;background:rgba(143,160,255,0.06)}
+
+/* ====== 声学规格段 ====== */
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.spec-cell{background:rgba(13,16,32,0.72);padding:30px 28px;backdrop-filter:blur(10px)}
+.spec-cell .num{font-size:30px;color:var(--hi);font-weight:600;letter-spacing:1px}
+.spec-cell .num small{font-size:14px;color:var(--accent);font-weight:400;margin-left:2px}
+.spec-cell .lab{font-size:12px;color:var(--txt-dim);letter-spacing:2px;margin-top:8px}
+
+/* ====== 光影细节段（压字暗角） ====== */
+.lens-band{
+  position:relative;z-index:4;max-width:1280px;margin:0 auto 0;padding:0 56px;
+}
+.lens-panel{
+  position:relative;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line);
+  min-height:340px;
+  display:flex;align-items:flex-end;
+  background:
+    radial-gradient(700px 340px at 78% 30%, rgba(143,160,255,0.28) 0%, transparent 60%),
+    radial-gradient(500px 260px at 20% 90%, rgba(143,160,255,0.10) 0%, transparent 55%),
+    linear-gradient(180deg,#141833 0%,#0C0F22 100%);
+}
+.lens-panel::before{ /* 压字暗角 */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:60%;
+  background:linear-gradient(180deg,transparent, rgba(7,9,18,0.82) 72%);
+}
+.lens-copy{position:relative;padding:38px 42px;max-width:560px}
+.lens-copy h3{font-size:22px;color:var(--hi);letter-spacing:2px;margin-bottom:12px;font-weight:600}
+.lens-copy p{font-size:13px;color:var(--txt-dim)}
+.lens-orb{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:190px;height:190px;border-radius:50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255,255,255,0.9) 0%, transparent 22%),
+    radial-gradient(circle at 66% 76%, rgba(143,160,255,0.4) 0%, transparent 40%),
+    radial-gradient(circle at 50% 48%, #454D7D 0%, #262C52 52%, #121631 100%);
+  box-shadow:inset 0 -18px 40px rgba(0,0,0,0.7), 0 0 60px rgba(143,160,255,0.25), 0 30px 60px rgba(0,0,0,0.6);
+}
+
+/* ====== 预约段 + 页脚 ====== */
+.preorder{
+  position:relative;z-index:4;text-align:center;
+  padding:110px 56px 130px;
+}
+.preorder h2{font-size:36px;margin-bottom:14px}
+.preorder p{font-size:14px;color:var(--txt-dim);margin-bottom:36px}
+.preorder .row{display:flex;justify-content:center;align-items:center;gap:26px}
+footer{
+  position:relative;z-index:4;border-top:1px solid rgba(255,255,255,0.05);
+  padding:34px 56px;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:var(--txt-dim);letter-spacing:1px;
+  background:rgba(7,9,18,0.6);
+}
+footer .cols{display:flex;gap:32px}
+footer a{color:var(--txt-dim);text-decoration:none;transition:color .3s}
+footer a:hover{color:var(--txt)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="studio"></div>
+<canvas id="dust"></canvas>
+
+<header>
+  <div class="brand"><span class="mark"></span>NOCTIVA</div>
+  <nav>
+    <a href="#" class="on">Halo One</a>
+    <a href="#materials">材质工艺</a>
+    <a href="#specs">声学规格</a>
+    <a href="#" >技术白皮书</a>
+    <a href="#" class="cta-mini">立即预约</a>
+  </nav>
+</header>
+
+<div class="stage">
+  <div class="stage-copy">
+    <span class="kicker">NOCTIVA · 2026 声学旗舰</span>
+    <h1>光，被<em>铸成</em>声学的形状</h1>
+    <p class="lede">Halo One 以整块<strong>铝硅酸盐玻璃舱体</strong>承载 12 单元环形阵列，光线穿过腔体折射成 360° 无死角声场——昂贵、精密、以假乱真。</p>
+    <div class="hero-cta">
+      <a class="btn-main" href="#preorder">预 约 首 批</a>
+      <span class="hero-price">¥6,999 起<br><b>03.18</b> 全球首发</span>
+    </div>
+  </div>
+
+  <div class="orbit" id="orbit">
+    <div class="orb-wrap">
+      <div class="ring"></div>
+      <div class="orb">
+        <div class="core"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="reflect"><span class="rline"></span></div>
+    </div>
+    <div class="float-chip chip-1">全向声场<b>360°</b></div>
+    <div class="float-chip chip-2">环形单元阵列<b>12 单元</b></div>
+    <div class="float-chip chip-3">频响范围<b>24Hz–40kHz</b></div>
+    <div class="float-chip chip-4">连续播放<b>30 小时</b></div>
+  </div>
+</div>
+
+<section id="materials">
+  <div class="sec-head">
+    <span class="kicker">MATERIAL · 材质工艺</span>
+    <h2>三种材质，一场光的物理实验</h2>
+    <p>每一处表面都按 PBR 规格推敲：金属度、粗糙度与透射系数逐项标定，反射与阴影不省一分。</p>
+  </div>
+  <div class="mat-grid">
+    <div class="mat-card">
+      <div class="mat-swatch sw-glass"></div>
+      <div class="mat-body">
+        <h3>铝硅酸盐玻璃舱体</h3>
+        <p>整块热弯成型，透光率 92%，边缘以光学级抛光处理，声波在腔内完成第一次折射。</p>
+        <span class="tag">透射 · 折射</span>
+      </div>
+    </div>
+    <div class="mat-card">
+      <div class="mat-swatch sw-metal"></div>
+      <div class="mat-body">
+        <h3>阳极氧化铝装饰环</h3>
+        <p>航空级铝合金经 27 道拉丝工序，映出环境里的每一道光，像一圈静默的轨道。</p>
+        <span class="tag">金属度 1.0</span>
+      </div>
+    </div>
+    <div class="mat-card">
+      <div class="mat-swatch sw-rubber"></div>
+      <div class="mat-body">
+        <h3>医用液态硅胶底座</h3>
+        <p>邵氏硬度 40A 的软橡胶触面，粗粝度被控制在指尖可感的临界，稳稳咬住桌面。</p>
+        <span class="tag">粗糙度 0.6</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="sec-head">
+    <span class="kicker">ACOUSTICS · 声学规格</span>
+    <h2>被逐项标定的声音</h2>
+  </div>
+  <div class="spec-grid">
+    <div class="spec-cell"><div class="num">12<small>单元</small></div><div class="lab">环形阵列单元</div></div>
+    <div class="spec-cell"><div class="num">24Hz<small>–40kHz</small></div><div class="lab">频响范围</div></div>
+    <div class="spec-cell"><div class="num">-42<small>dB</small></div><div class="lab">本底噪声</div></div>
+    <div class="spec-cell"><div class="num">116<small>dB</small></div><div class="lab">最大声压级</div></div>
+    <div class="spec-cell"><div class="num">Ø168<small>mm</small></div><div class="lab">舱体直径</div></div>
+    <div class="spec-cell"><div class="num">2.4<small>kg</small></div><div class="lab">整机重量</div></div>
+    <div class="spec-cell"><div class="num">5.4</div><div class="lab">蓝牙版本 · LDAC</div></div>
+    <div class="spec-cell"><div class="num">30<small>h</small></div><div class="lab">连续播放续航</div></div>
+  </div>
+</section>
+
+<div class="lens-band">
+  <div class="lens-panel">
+    <div class="lens-orb"></div>
+    <div class="lens-copy">
+      <h3>光尘之中，一道冷白划过</h3>
+      <p>底部反光板补光，微粒子光尘漂浮于腔体周围；当音乐响起，一道强调色细光沿金属环划过一周——这是 Halo One 与你的第一次对视。</p>
+    </div>
+  </div>
+</div>
+
+<div class="preorder" id="preorder">
+  <span class="kicker">RESERVE · 首批限量</span>
+  <h2>把一场发布会，搬回你的桌面</h2>
+  <p>首批 2,000 台 · 03.18 上午 10:00 开启 · 预约金 ¥100 可抵 ¥300</p>
+  <div class="row">
+    <a class="btn-main" href="#">立即预约</a>
+    <span class="hero-price">已预约 <b>1,742</b> 台</span>
+  </div>
+</div>
+
+<footer>
+  <div>© 2026 NOCTIVA Acoustics · 本页为虚构品牌演示</div>
+  <div class="cols"><a href="#">零售门店</a><a href="#">保修政策</a><a href="#">开发者</a><a href="#">联络我们</a></div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c = document.getElementById('dust'), ctx = c.getContext('2d');
+  var W, H, ps = [];
+  function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  for (var i = 0; i < 70; i++){
+    ps.push({ x: Math.random()*innerWidth, y: Math.random()*innerHeight,
+      r: Math.random()*1.6 + 0.4, s: Math.random()*0.18 + 0.05,
+      o: Math.random()*0.5 + 0.15, ph: Math.random()*Math.PI*2 });
+  }
+  var t = 0;
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for (var i = 0; i < ps.length; i++){
+      var p = ps[i];
+      p.y -= p.s; if (p.y < -4){ p.y = H + 4; p.x = Math.random()*W; }
+      var tw = 0.6 + 0.4*Math.sin(t*0.02 + p.ph);
+      ctx.beginPath();
+      ctx.arc(p.x + Math.sin(t*0.01 + p.ph)*6, p.y, p.r, 0, 6.283);
+      ctx.fillStyle = 'rgba(200,210,255,' + (p.o*tw).toFixed(3) + ')';
+      ctx.fill();
+    }
+    t++;
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  frame();
+
+  // 镜头视差微移
+  var orbit = document.getElementById('orbit');
+  if (!reduced && orbit){
+    var tx = 0, ty = 0, cx = 0, cy = 0;
+    addEventListener('mousemove', function(e){
+      tx = (e.clientX / innerWidth - 0.5) * 14;
+      ty = (e.clientY / innerHeight - 0.5) * 10;
+    });
+    (function ease(){
+      cx += (tx - cx) * 0.04; cy += (ty - cy) * 0.04;
+      orbit.style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px)';
+      requestAnimationFrame(ease);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
