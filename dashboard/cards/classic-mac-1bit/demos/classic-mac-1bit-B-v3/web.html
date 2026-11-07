@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>像素谷计算博物馆 — 1984 个人电脑纪念展</title>
+<style>
+:root{
+  --paper:#F6F6F2;
+  --ink:#000000;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0;}
+html,body{background:var(--paper);color:var(--ink);}
+body{
+  font-family:"Geneva","Monaco","SimSun","NSimSun",monospace;
+  font-size:12px;line-height:1.7;
+  image-rendering:pixelated;
+}
+/* ---------- 50% 抖动桌面 ---------- */
+.desktop{
+  min-height:100vh;
+  background:
+    repeating-conic-gradient(var(--ink) 0 25%, var(--paper) 0 50%) 0 0/4px 4px;
+  padding:0 24px 48px;
+}
+/* ---------- 菜单栏 ---------- */
+.menubar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:stretch;
+  height:26px;
+  background:var(--paper);
+  border-bottom:1px solid var(--ink);
+  font-size:12px;
+  user-select:none;
+}
+.mb-logo{width:34px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--ink);cursor:pointer;}
+.mb-item{padding:0 14px;display:flex;align-items:center;cursor:pointer;letter-spacing:1px;}
+.mb-item.open,.mb-item:hover{background:var(--ink);color:var(--paper);}
+.mb-right{margin-left:auto;display:flex;align-items:center;gap:0;}
+.mb-clock{padding:0 14px;border-left:1px solid var(--ink);font-family:"Monaco",monospace;}
+/* 下拉菜单 */
+.dropdown{
+  position:absolute;top:26px;left:0;min-width:180px;
+  background:var(--paper);border:1px solid var(--ink);
+  box-shadow:4px 4px 0 rgba(0,0,0,0.55);
+  z-index:60;display:none;
+}
+.dropdown.show{display:block;}
+.dd-row{padding:4px 14px;cursor:pointer;display:flex;justify-content:space-between;}
+.dd-row:hover{background:var(--ink);color:var(--paper);}
+.dd-sep{height:0;border-top:1px dashed var(--ink);margin:3px 6px;}
+.dd-key{opacity:.85;font-size:12px;}
+/* ---------- 窗口（双线直角外框） ---------- */
+.window{
+  position:relative;
+  background:var(--paper);
+  border:1px solid var(--ink);
+  outline:1px solid var(--ink);
+  outline-offset:3px;
+  box-shadow:6px 6px 0 rgba(0,0,0,0.55);
+  margin:34px 0;
+}
+.window.inactive{box-shadow:none;}
+.titlebar{
+  display:flex;align-items:center;
+  height:24px;
+  background:repeating-linear-gradient(180deg,var(--ink) 0 1px,var(--paper) 1px 3px);
+  border-bottom:1px solid var(--ink);
+  cursor:default;user-select:none;
+}
+.titlebar .tb-box{
+  width:14px;height:14px;margin:0 6px;
+  border:1px solid var(--ink);
+  background:var(--paper);
+  cursor:pointer;flex:none;
+}
+.titlebar .tb-box:hover{background:var(--ink);}
+.titlebar .tb-title{
+  margin:0 auto;
+  background:var(--paper);
+  padding:0 14px;
+  font-size:12px;letter-spacing:1px;
+}
+/* ---------- 客户区 ---------- */
+.client{padding:16px 18px;}
+h1{font-size:20px;letter-spacing:2px;line-height:1.25;margin-bottom:6px;}
+h2{font-size:14px;letter-spacing:1px;margin:14px 0 6px;}
+p{font-size:12px;margin-bottom:8px;}
+.mono{font-family:"Monaco",monospace;}
+.small{font-size:12px;}
+.blink::after{content:"█";animation:blink 1s steps(1) infinite;}
+@keyframes blink{50%{opacity:0;}}
+.hr-dash{border:none;border-top:1px dashed var(--ink);margin:12px 0;}
+/* 反白强调 */
+.inv{background:var(--ink);color:var(--paper);padding:0 4px;}
+.inv-block{background:var(--ink);color:var(--paper);padding:8px 12px;display:inline-block;}
+/* ---------- 抖动灰面板 ---------- */
+.dither-panel{
+  border:1px solid var(--ink);
+  background:
+    repeating-conic-gradient(var(--ink) 0 25%, var(--paper) 0 50%) 0 0/3px 3px;
+  padding:3px;
+}
+.dither-inner{background:var(--paper);border:1px solid var(--ink);padding:12px;}
+/* ---------- 像素图标（inline SVG 手绘点阵） ---------- */
+.pix{display:inline-block;vertical-align:middle;image-rendering:pixelated;}
+/* ---------- 双栏布局 ---------- */
+.row2{display:grid;grid-template-columns:7fr 5fr;gap:28px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+/* ---------- 表格 ---------- */
+table.grid{width:100%;border-collapse:collapse;font-size:12px;}
+table.grid th{background:var(--ink);color:var(--paper);text-align:left;padding:3px 8px;font-weight:normal;letter-spacing:1px;}
+table.grid td{border-bottom:1px solid var(--ink);padding:3px 8px;}
+table.grid tr.sel td{background:var(--ink);color:var(--paper);}
+/* ---------- 滚动条（点阵化） ---------- */
+.scrollwrap{display:flex;gap:0;border:1px solid var(--ink);}
+.scrollbar{width:16px;flex:none;border-left:1px solid var(--ink);display:flex;flex-direction:column;background:var(--paper);}
+.sb-btn{height:15px;border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.sb-btn:last-child{border-bottom:none;border-top:1px solid var(--ink);}
+.sb-track{flex:1;background:
+  repeating-conic-gradient(var(--ink) 0 25%, var(--paper) 0 50%) 0 0/2px 2px;
+  position:relative;}
+.sb-thumb{position:absolute;left:1px;right:1px;top:12px;height:44px;background:var(--paper);border:1px solid var(--ink);cursor:pointer;}
+/* ---------- 控件 ---------- */
+.btn{
+  display:inline-block;
+  background:var(--paper);
+  border:1px solid var(--ink);
+  border-radius:6px;
+  padding:3px 22px;
+  font-size:12px;letter-spacing:1px;
+  cursor:pointer;font-family:inherit;color:var(--ink);
+}
+.btn:hover{background:var(--ink);color:var(--paper);}
+.btn.default{box-shadow:0 0 0 1px var(--paper),0 0 0 3px var(--ink);border-radius:6px;}
+.chk,.rad{display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin-right:18px;}
+.chk .box{width:13px;height:13px;border:1px solid var(--ink);position:relative;flex:none;}
+.chk .box::after{content:"";position:absolute;inset:1px;display:none;
+  background:
+   linear-gradient(45deg,transparent 42%,var(--ink) 42% 58%,transparent 58%) 0 0/100% 100%,
+   linear-gradient(-45deg,transparent 42%,var(--ink) 42% 58%,transparent 58%) 0 0/100% 100%;}
+.chk input{display:none;}
+.chk input:checked + .box::after{display:block;}
+.rad .circ{width:13px;height:13px;border:1px solid var(--ink);border-radius:50%;position:relative;flex:none;}
+.rad .circ::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--ink);display:none;}
+.rad input{display:none;}
+.rad input:checked + .circ::after{display:block;}
+.txtinput{border:1px solid var(--ink);background:var(--paper);padding:3px 8px;font-family:"Monaco",monospace;font-size:12px;width:100%;}
+.txtinput:focus{outline:1px solid var(--ink);outline-offset:1px;}
+label.fld{display:block;margin-bottom:4px;letter-spacing:1px;}
+/* ---------- size box ---------- */
+.sizebox{position:absolute;right:3px;bottom:3px;width:13px;height:13px;cursor:nwse-resize;
+  background:
+   linear-gradient(45deg,var(--paper) 50%,transparent 50%),
+   repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 4px);
+  border-top:1px solid var(--ink);border-left:1px solid var(--ink);}
+/* ---------- 桌面小件 ---------- */
+.desk-widgets{position:fixed;right:26px;bottom:26px;display:flex;align-items:flex-end;gap:22px;z-index:40;}
+.widget{text-align:center;cursor:pointer;}
+.widget .wlabel{font-size:12px;margin-top:4px;background:var(--paper);display:inline-block;padding:0 4px;border:1px solid var(--ink);}
+.widget .wlabel.sel{background:var(--ink);color:var(--paper);}
+/* ---------- 表单布局 ---------- */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;}
+/* ---------- 页脚窗口条 ---------- */
+.footer-note{margin-top:36px;text-align:center;font-size:12px;color:var(--ink);}
+.footer-note .dither-line{display:inline-block;width:120px;height:6px;vertical-align:middle;margin:0 10px;
+  background:repeating-conic-gradient(var(--ink) 0 25%, var(--paper) 0 50%) 0 0/2px 2px;}
+/* 打字机 */
+.typeout{white-space:pre-wrap;}
+.cursor-watch{cursor:wait;}
+@media (prefers-reduced-motion: reduce){
+  .blink::after{animation:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ 全局菜单栏 ═══════════ -->
+<div class="menubar" id="menubar">
+  <div class="mb-logo" id="mLogo" title="谷仓菜单">
+    <svg class="pix" width="18" height="18" viewBox="0 0 18 18" shape-rendering="crispEdges" aria-hidden="true">
+      <g fill="#000"><rect x="3" y="2" width="12" height="14"/><rect x="2" y="3" width="14" height="12"/></g>
+      <g fill="#F6F6F2"><rect x="5" y="6" width="2" height="2"/><rect x="11" y="6" width="2" height="2"/><rect x="6" y="10" width="6" height="1"/><rect x="7" y="11" width="4" height="1"/><rect x="8" y="12" width="2" height="1"/></g>
+    </svg>
+  </div>
+  <div class="mb-item" data-menu="mFile">展馆</div>
+  <div class="mb-item" data-menu="mEdit">软件</div>
+  <div class="mb-item" data-menu="mView">藏品</div>
+  <div class="mb-item" data-menu="mSpecial">通讯</div>
+  <div class="mb-right">
+    <div class="mb-item" data-menu="mHelp">帮助</div>
+    <div class="mb-clock mono" id="clock">09:41</div>
+  </div>
+  <div class="dropdown" id="mFile">
+    <div class="dd-row"><span>开馆公告</span><span class="dd-key">⌘O</span></div>
+    <div class="dd-row"><span>参观路线…</span></div>
+    <div class="dd-sep"></div>
+    <div class="dd-row"><span>闭馆</span><span class="dd-key">⌘Q</span></div>
+  </div>
+  <div class="dropdown" id="mEdit">
+    <div class="dd-row"><span>软件目录</span></div>
+    <div class="dd-row"><span>开发者手稿…</span></div>
+    <div class="dd-sep"></div>
+    <div class="dd-row"><span>授权协议…</span></div>
+  </div>
+  <div class="dropdown" id="mView">
+    <div class="dd-row"><span>按年代排序</span></div>
+    <div class="dd-row"><span>按厂家排序</span></div>
+    <div class="dd-sep"></div>
+    <div class="dd-row"><span>显示抖动原稿</span><span class="dd-key">已开</span></div>
+  </div>
+  <div class="dropdown" id="mSpecial">
+    <div class="dd-row"><span>入会申请…</span></div>
+    <div class="dd-row"><span>会员通讯第 41 期</span></div>
+  </div>
+  <div class="dropdown" id="mHelp">
+    <div class="dd-row"><span>关于像素谷…</span></div>
+  </div>
+</div>
+
+<!-- ═══════════ 抖动桌面 ═══════════ -->
+<div class="desktop">
+
+  <div class="row2">
+    <!-- 窗口一：关于本馆 -->
+    <div class="window" id="winAbout">
+      <div class="titlebar">
+        <div class="tb-box" title="关闭"></div>
+        <div class="tb-title">关于像素谷计算博物馆</div>
+        <div style="width:26px;"></div>
+      </div>
+      <div class="client">
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <svg class="pix" width="64" height="64" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-label="方脸点眼微笑徽标">
+            <rect x="4" y="2" width="24" height="28" fill="#000"/>
+            <rect x="3" y="3" width="26" height="26" fill="#000"/>
+            <rect x="5" y="4" width="22" height="24" fill="#F6F6F2"/>
+            <rect x="8" y="10" width="4" height="4" fill="#000"/>
+            <rect x="20" y="10" width="4" height="4" fill="#000"/>
+            <rect x="10" y="20" width="12" height="2" fill="#000"/>
+            <rect x="9" y="19" width="2" height="1" fill="#000"/>
+            <rect x="21" y="19" width="2" height="1" fill="#000"/>
+          </svg>
+          <div>
+            <h1>像素谷计算博物馆</h1>
+            <p class="mono typeout" id="typeLine">HELLO. 我是像素谷，生于 1984。</p>
+            <p class="mono blink"></p>
+          </div>
+        </div>
+        <hr class="hr-dash">
+        <p>这是一间只收藏「两个颜色」的博物馆。1980 年代初，个人计算机的整块屏幕只有 512×342 个像素点，非黑即白：设计师在 1px 网格上手工点出每一个图标、每一行字，灰度全靠棋盘抖动硬凑。</p>
+        <p>本馆常设展<span class="inv">「512×342：计算机第一次微笑」</span>，展出点阵字库手稿、1-bit 绘图软件与抖动算法原稿共计 217 件，全部向公众开放。</p>
+        <div class="row3" style="margin-top:12px;">
+          <div class="dither-panel"><div class="dither-inner" style="text-align:center;">
+            <div class="mono" style="font-size:14px;letter-spacing:1px;">512×342</div>
+            <div class="small">首代屏幕点阵</div>
+          </div></div>
+          <div class="dither-panel"><div class="dither-inner" style="text-align:center;">
+            <div class="mono" style="font-size:14px;letter-spacing:1px;">217 件</div>
+            <div class="small">在册藏品</div>
+          </div></div>
+          <div class="dither-panel"><div class="dither-inner" style="text-align:center;">
+            <div class="mono" style="font-size:14px;letter-spacing:1px;">41 期</div>
+            <div class="small">会员通讯</div>
+          </div></div>
+        </div>
+      </div>
+      <div class="sizebox" title="调整大小"></div>
+    </div>
+
+    <!-- 窗口二：入会申请 -->
+    <div class="window" id="winForm">
+      <div class="titlebar">
+        <div class="tb-box" title="关闭"></div>
+        <div class="tb-title">入会申请</div>
+        <div style="width:26px;"></div>
+      </div>
+      <div class="client">
+        <label class="fld">会员代号</label>
+        <input class="txtinput" type="text" value="KARE_FAN_1984">
+        <label class="fld" style="margin-top:12px;">联络方式</label>
+        <input class="txtinput" type="text" value="bbs.pixelhollow.org:4151">
+        <hr class="hr-dash">
+        <label class="fld">订阅选项</label>
+        <label class="chk"><input type="checkbox" checked><span class="box"></span>纸质通讯（季刊）</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span>点阵日历</label>
+        <label class="fld" style="margin-top:12px;">会员档位</label>
+        <label class="rad"><input type="radio" name="tier" checked><span class="circ"></span>普通会员 ¥40/年</label>
+        <label class="rad"><input type="radio" name="tier"><span class="circ"></span>终身会员 ¥520</label>
+        <hr class="hr-dash">
+        <div style="text-align:right;">
+          <span class="btn">取消</span>
+          <span class="btn default" id="okBtn">好</span>
+        </div>
+        <p class="small" id="formMsg" style="margin-top:10px;min-height:20px;"></p>
+      </div>
+      <div class="sizebox" title="调整大小"></div>
+    </div>
+  </div>
+
+  <!-- 窗口三：1984 软件目录 -->
+  <div class="window" id="winList">
+    <div class="titlebar">
+      <div class="tb-box" title="关闭"></div>
+      <div class="tb-title">1984 软件目录（馆藏复刻，共 8 卷）</div>
+      <div style="width:26px;"></div>
+    </div>
+    <div class="client" style="padding-bottom:12px;">
+      <div class="scrollwrap">
+        <div style="flex:1;">
+          <table class="grid">
+            <tr><th style="width:56px;">编号</th><th>软件名</th><th>类别</th><th>载体</th><th style="width:90px;">卷号</th></tr>
+            <tr class="sel"><td class="mono">V-001</td><td>点阵画板 MacPaint 式复刻</td><td>绘图</td><td class="mono">3.5" 软盘</td><td class="mono">馆藏 01</td></tr>
+            <tr><td class="mono">V-002</td><td>打字机文稿 MacWrite 式复刻</td><td>文字</td><td class="mono">3.5" 软盘</td><td class="mono">馆藏 02</td></tr>
+            <tr><td class="mono">V-003</td><td>抖动算法试验台 DitherLab</td><td>工具</td><td class="mono">400K 软盘</td><td class="mono">馆藏 03</td></tr>
+            <tr><td class="mono">V-004</td><td>桌面拼贴 Scrapbook 复刻</td><td>工具</td><td class="mono">ROM 卡</td><td class="mono">馆藏 04</td></tr>
+            <tr><td class="mono">V-005</td><td>字体工坊 Font Forge 84</td><td>字库</td><td class="mono">400K 软盘</td><td class="mono">馆藏 05</td></tr>
+            <tr><td class="mono">V-006</td><td>终端连线 TermTalk</td><td>通信</td><td class="mono">3.5" 软盘</td><td class="mono">馆藏 06</td></tr>
+            <tr><td class="mono">V-007</td><td>迷宫探险 MazeRunner 1-bit</td><td>游戏</td><td class="mono">400K 软盘</td><td class="mono">馆藏 07</td></tr>
+            <tr><td class="mono">V-008</td><td>-Control 面板合集 Control Pack</td><td>系统</td><td class="mono">ROM 卡</td><td class="mono">馆藏 08</td></tr>
+          </table>
+        </div>
+        <div class="scrollbar">
+          <div class="sb-btn" title="向上">
+            <svg class="pix" width="9" height="6" viewBox="0 0 9 6" shape-rendering="crispEdges"><g fill="#000"><rect x="4" y="0" width="1" height="1"/><rect x="3" y="1" width="3" height="1"/><rect x="2" y="2" width="5" height="1"/><rect x="1" y="3" width="7" height="1"/><rect x="0" y="4" width="9" height="1"/><rect x="0" y="5" width="9" height="1"/></g></svg>
+          </div>
+          <div class="sb-track"><div class="sb-thumb" id="thumb"></div></div>
+          <div class="sb-btn" title="向下">
+            <svg class="pix" width="9" height="6" viewBox="0 0 9 6" shape-rendering="crispEdges"><g fill="#000"><rect x="0" y="0" width="9" height="1"/><rect x="0" y="1" width="9" height="1"/><rect x="1" y="2" width="7" height="1"/><rect x="2" y="3" width="5" height="1"/><rect x="3" y="4" width="3" height="1"/><rect x="4" y="5" width="1" height="1"/></g></svg>
+          </div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:10px;">双击任意卷可预约展厅试玩 · 上次整理：<span class="mono">1984-11-07</span> · 值班馆员：<span class="mono">Woz_W</span></p>
+    </div>
+    <div class="sizebox" title="调整大小"></div>
+  </div>
+
+  <!-- 窗口四：会员通讯摘录 -->
+  <div class="row2" style="grid-template-columns:1fr;">
+    <div class="window" id="winNews" style="max-width:920px;">
+      <div class="titlebar">
+        <div class="tb-box" title="关闭"></div>
+        <div class="tb-title">会员通讯 · 第 41 期摘录</div>
+        <div style="width:26px;"></div>
+      </div>
+      <div class="client">
+        <div class="row2">
+          <div>
+            <h2><span class="inv">头条</span>　抖动不是妥协，是美学</h2>
+            <p>本刊记者专访了馆内志愿研究员林点。她说：「当年没有灰阶，设计师用 2×2 的棋盘硬是『调』出了中间调。你以为那是技术限制，其实那是排版纪律——每一点都落在网格上。」</p>
+            <p>第 41 期还收录了《软盘保养十二则》与《点阵字间距口诀》，纸本版随会员季刊寄出。</p>
+          </div>
+          <div class="dither-panel"><div class="dither-inner">
+            <div class="small mono" style="letter-spacing:1px;">本期目录</div>
+            <hr class="hr-dash">
+            <p class="small">· 头条：抖动美学访谈<br>· 软盘保养十二则<br>· 点阵字间距口诀<br>· 馆务月报：新增藏品 6 件<br>· 下期预告：512×342 屏幕修复记</p>
+          </div></div>
+        </div>
+      </div>
+      <div class="sizebox" title="调整大小"></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span class="dither-line"></span>
+    像素谷计算博物馆 · 每周二闭馆 · 馆址：点阵路 1984 号 ·
+    <span class="mono">© 1984-2026 PIXEL HOLLOW</span>
+    <span class="dither-line"></span>
+  </div>
+</div>
+
+<!-- ═══════════ 桌面小件：软盘 + 垃圾篓 ═══════════ -->
+<div class="desk-widgets">
+  <div class="widget" title="会员软盘">
+    <svg class="pix" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="4" y="3" width="24" height="26" fill="#000"/>
+      <rect x="5" y="4" width="22" height="24" fill="#F6F6F2"/>
+      <rect x="10" y="4" width="12" height="9" fill="#000"/>
+      <rect x="17" y="5" width="3" height="7" fill="#F6F6F2"/>
+      <rect x="8" y="18" width="16" height="10" fill="#F6F6F2"/>
+      <rect x="8" y="17" width="16" height="1" fill="#000"/>
+      <rect x="8" y="17" width="16" height="1" fill="#000"/>
+      <rect x="9" y="20" width="14" height="1" fill="#000"/>
+      <rect x="9" y="23" width="10" height="1" fill="#000"/>
+    </svg>
+    <div class="wlabel">会员盘</div>
+  </div>
+  <div class="widget" id="trash" title="垃圾篓">
+    <svg class="pix" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="9" y="4" width="14" height="2" fill="#000"/>
+      <rect x="11" y="2" width="10" height="2" fill="#000"/>
+      <rect x="8" y="6" width="16" height="2" fill="#000"/>
+      <rect x="9" y="8" width="14" height="20" fill="#F6F6F2"/>
+      <rect x="9" y="8" width="2" height="20" fill="#000"/>
+      <rect x="21" y="8" width="2" height="20" fill="#000"/>
+      <rect x="9" y="26" width="14" height="2" fill="#000"/>
+      <rect x="12" y="11" width="1" height="12" fill="#000"/>
+      <rect x="16" y="11" width="1" height="12" fill="#000"/>
+      <rect x="19" y="11" width="1" height="12" fill="#000"/>
+    </svg>
+    <div class="wlabel sel">垃圾篓</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 菜单：点开整条反白，再点或点别处收起 */
+  var bar=document.getElementById('menubar');
+  var items=bar.querySelectorAll('.mb-item');
+  function closeAll(){
+    items.forEach(function(i){i.classList.remove('open');});
+    bar.querySelectorAll('.dropdown').forEach(function(d){d.classList.remove('show');});
+  }
+  items.forEach(function(it){
+    it.addEventListener('click',function(e){
+      e.stopPropagation();
+      var was=it.classList.contains('open');
+      closeAll();
+      if(!was){
+        it.classList.add('open');
+        var d=document.getElementById(it.getAttribute('data-menu'));
+        if(d){
+          d.style.left=Math.max(0,it.getBoundingClientRect().left-bar.getBoundingClientRect().left)+'px';
+          d.classList.add('show');
+        }
+      }
+    });
+  });
+  document.addEventListener('click',closeAll);
+  bar.querySelectorAll('.dropdown').forEach(function(d){
+    d.addEventListener('click',function(e){e.stopPropagation();closeAll();});
+  });
+  document.getElementById('mLogo').addEventListener('click',function(e){
+    e.stopPropagation();
+    var was=this.classList.contains('open');
+    closeAll();
+    if(!was){
+      this.classList.add('open');
+      var d=document.getElementById('mHelp');
+      d.style.left='0px';d.classList.add('show');
+    }
+  });
+  document.getElementById('mLogo').classList.add('mb-item');
+
+  /* 打字机逐字打出 */
+  var line=document.getElementById('typeLine');
+  var full=line.textContent;line.textContent='';
+  var i=0;
+  (function type(){
+    if(i<=full.length){line.textContent=full.slice(0,i);i++;setTimeout(type,55);}
+  })();
+
+  /* 菜单栏时钟 */
+  var clock=document.getElementById('clock');
+  function tick(){
+    var t=new Date();
+    clock.textContent=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+  }
+  tick();setInterval(tick,15000);
+
+  /* 表格行选中反白 */
+  document.querySelectorAll('table.grid tr').forEach(function(tr){
+    tr.addEventListener('click',function(){
+      var t=this.closest('table');
+      t.querySelectorAll('tr').forEach(function(r){r.classList.remove('sel');});
+      this.classList.add('sel');
+    });
+  });
+
+  /* 好按钮：手表光标 + 反白回执 */
+  var ok=document.getElementById('okBtn'),msg=document.getElementById('formMsg');
+  ok.addEventListener('click',function(){
+    document.body.classList.add('cursor-watch');
+    msg.innerHTML='';
+    setTimeout(function(){
+      document.body.classList.remove('cursor-watch');
+      msg.innerHTML='<span class="inv">申请已登记</span> 通讯第 42 期寄出前可到馆核对。';
+    },900);
+  });
+
+  /* 滚动条滑块可拖 */
+  var thumb=document.getElementById('thumb'),track=thumb.parentElement,drag=null;
+  thumb.addEventListener('mousedown',function(e){
+    drag={y:e.clientY,top:thumb.offsetTop};
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove',function(e){
+    if(!drag)return;
+    var max=track.clientHeight-thumb.offsetHeight-2;
+    var t=Math.max(1,Math.min(max,drag.top+e.clientY-drag.y));
+    thumb.style.top=t+'px';
+  });
+  document.addEventListener('mouseup',function(){drag=null;});
+})();
+</script>
+</body>
+</html>

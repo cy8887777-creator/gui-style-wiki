@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>墨夜侦探事务所 · 案卷室（移动端）</title>
+<style>
+  :root{
+    --film-black:#0A0A0A;
+    --silver-white:#D8D8D8;
+    --smoke-grey:#CFCFCF;
+    --dim-grey:#8A8A8A;
+    --line-grey:rgba(216,216,216,.28);
+    --fatal-red:#B3121B;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--film-black);color:var(--silver-white);}
+  body{
+    font-family:"Songti SC","SimSun","Noto Serif SC",serif;
+    font-size:14px;line-height:1.7;
+    max-width:520px;margin:0 auto;min-height:100vh;
+    padding-bottom:72px;
+  }
+  .mono{font-family:"Courier New",Consolas,monospace;}
+  .it{font-style:italic;}
+  a{color:inherit;text-decoration:none;}
+  svg{display:block;}
+
+  /* ====== 顶栏（移动精简）====== */
+  header.m-top{
+    position:sticky;top:0;z-index:5;
+    display:flex;align-items:center;gap:10px;
+    padding:14px 16px 12px;
+    background:linear-gradient(180deg,#141414 0%,#0A0A0AEE 100%);
+    border-bottom:1px solid var(--line-grey);
+    backdrop-filter:blur(4px);
+  }
+  .menu-btn{width:36px;height:36px;flex:none;border:1px solid var(--line-grey);
+    display:flex;align-items:center;justify-content:center;background:#101010;}
+  .menu-btn span{display:block;width:16px;height:0;border-top:1px solid var(--silver-white);
+    box-shadow:0 5px 0 var(--silver-white),0 -5px 0 var(--silver-white);}
+  .m-brand{flex:1;min-width:0;}
+  .m-brand .n{font-size:15px;letter-spacing:3px;}
+  .m-brand .s{font-size:10px;color:var(--dim-grey);letter-spacing:4px;}
+  .m-shift{font-size:11px;color:var(--dim-grey);letter-spacing:1px;border-left:1px solid var(--line-grey);padding-left:10px;}
+
+  /* ====== 抽屉导航 ====== */
+  nav.drawer{
+    display:none;flex-direction:column;
+    border-bottom:1px solid var(--line-grey);background:#0E0E0E;
+  }
+  nav.drawer.open{display:flex;}
+  nav.drawer a{
+    display:flex;align-items:center;gap:10px;
+    padding:13px 20px;font-size:14px;letter-spacing:2px;color:var(--smoke-grey);
+    border-top:1px solid rgba(216,216,216,.10);
+  }
+  nav.drawer a svg{width:16px;height:16px;color:var(--dim-grey);}
+  nav.drawer a.on{color:var(--silver-white);background:#131313;border-left:2px solid var(--silver-white);}
+  nav.drawer a.on svg{color:var(--silver-white);}
+  nav.drawer .cnt{margin-left:auto;font-size:12px;color:var(--dim-grey);}
+
+  main{padding:18px 16px 12px;}
+
+  /* ====== 头图：焦点区 + 百叶窗光条（对角）====== */
+  .hero{
+    position:relative;overflow:hidden;
+    border:1px solid var(--line-grey);
+    padding:22px 18px 20px;
+    background:
+      repeating-linear-gradient(115deg,
+        rgba(216,216,216,0) 0px, rgba(216,216,216,0) 34px,
+        rgba(216,216,216,.10) 34px, rgba(216,216,216,.10) 44px,
+        rgba(216,216,216,0) 44px, rgba(216,216,216,0) 90px),
+      linear-gradient(135deg,#161616 0%,var(--film-black) 60%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:-40%;
+    background:repeating-linear-gradient(115deg,
+      rgba(216,216,216,0) 0px, rgba(216,216,216,0) 70px,
+      rgba(216,216,216,.08) 70px, rgba(216,216,216,.08) 86px,
+      rgba(216,216,216,0) 86px, rgba(216,216,216,0) 160px);
+    animation:blinds 46s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes blinds{from{transform:translateX(0);}to{transform:translateX(160px);}}
+  @media (prefers-reduced-motion: reduce){ .hero::after{animation:none;} }
+  .hero-inner{position:relative;z-index:1;}
+  .kicker{font-size:11px;letter-spacing:5px;color:var(--dim-grey);margin-bottom:8px;}
+  h1{font-size:26px;line-height:1.25;letter-spacing:4px;font-weight:700;}
+  .narration{margin-top:10px;font-size:13px;color:var(--smoke-grey);}
+  .hero-meta{
+    margin-top:14px;padding-top:12px;border-top:1px solid var(--line-grey);
+    display:flex;flex-wrap:wrap;gap:8px 20px;font-size:11px;color:var(--dim-grey);
+  }
+  .hero-meta .mono{color:var(--smoke-grey);}
+
+  /* 烟雾分隔 */
+  .smoke{height:44px;
+    background:
+      radial-gradient(70% 120% at 25% 50%, rgba(207,207,207,.10) 0%, rgba(207,207,207,0) 70%),
+      radial-gradient(55% 100% at 75% 60%, rgba(207,207,207,.07) 0%, rgba(207,207,207,0) 70%);
+  }
+
+  /* ====== 统计（移动：两列流式）====== */
+  .stats{display:flex;flex-wrap:wrap;border:1px solid var(--line-grey);}
+  .stat{width:50%;padding:16px 16px 14px;border-right:1px solid var(--line-grey);
+    border-bottom:1px solid var(--line-grey);background:#0D0D0D;}
+  .stat:nth-child(2n){border-right:none;}
+  .stat:nth-child(n+3){border-bottom:none;}
+  .stat .num{font-size:24px;line-height:1.2;}
+  .stat .lbl{font-size:11px;color:var(--dim-grey);letter-spacing:3px;margin-top:4px;}
+
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:26px 0 12px;}
+  .sec-head h2{font-size:17px;letter-spacing:3px;font-weight:700;}
+  .sec-head .en{font-size:10px;letter-spacing:4px;color:var(--dim-grey);}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line-grey),transparent);}
+
+  /* ====== 案卷列表卡（移动习惯：卡式行）====== */
+  .case-card{
+    display:block;border:1px solid var(--line-grey);background:#0C0C0C;
+    padding:14px 16px;margin-bottom:12px;position:relative;
+  }
+  .case-card:focus-within,.case-card:active{background:#131313;}
+  .case-card .top{display:flex;align-items:center;gap:8px;}
+  .case-card .no{font-size:13px;letter-spacing:1px;}
+  .pill{display:inline-block;padding:1px 8px;font-size:10px;letter-spacing:2px;
+    border:1px solid var(--line-grey);color:var(--smoke-grey);}
+  .pill.hot{border-color:var(--fatal-red);color:var(--fatal-red);}
+  .seal{display:inline-block;padding:1px 7px;font-size:10px;letter-spacing:3px;
+    color:var(--fatal-red);border:1px solid var(--fatal-red);transform:rotate(-4deg);}
+  .case-card .title{font-size:14px;color:var(--silver-white);margin-top:6px;}
+  .case-card .sub{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:11px;color:var(--dim-grey);}
+  .case-card .sub .mono{color:var(--smoke-grey);}
+
+  /* ====== 卷宗摘要 ====== */
+  .card{border:1px solid var(--line-grey);background:#0C0C0C;padding:18px 16px;}
+  .card h3{font-size:15px;letter-spacing:2px;font-weight:700;margin-bottom:12px;}
+  .dl{display:grid;grid-template-columns:72px 1fr;row-gap:8px;font-size:13px;}
+  .dl dt{color:var(--dim-grey);letter-spacing:2px;}
+  .dl dd{color:var(--smoke-grey);}
+  .quote-box{margin-top:14px;padding:12px 14px;border-left:2px solid var(--silver-white);background:#111111;}
+  .quote-box p{font-size:12px;color:var(--smoke-grey);}
+  .quote-box .who{margin-top:8px;font-size:11px;color:var(--dim-grey);letter-spacing:1px;}
+
+  /* ====== 时间线 ====== */
+  .tl{position:relative;margin-top:4px;padding-left:20px;}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line-grey);}
+  .tl-item{position:relative;padding:0 0 18px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:"";position:absolute;left:-19px;top:8px;width:7px;height:7px;
+    background:var(--film-black);border:1px solid var(--silver-white);transform:rotate(45deg);}
+  .tl-item .t{font-size:11px;color:var(--dim-grey);}
+  .tl-item .e{font-size:13px;color:var(--smoke-grey);margin-top:2px;}
+  .tl-item .e b{color:var(--silver-white);}
+
+  footer.m-foot{
+    margin-top:28px;padding:14px 0 0;border-top:1px solid var(--line-grey);
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:10px;color:var(--dim-grey);letter-spacing:2px;
+  }
+
+  /* ====== 底部 Tab（移动端导航）====== */
+  .tabbar{
+    position:fixed;left:50%;bottom:0;transform:translateX(-50%);
+    width:100%;max-width:520px;z-index:6;
+    display:flex;background:#0E0E0EF2;border-top:1px solid var(--line-grey);
+    backdrop-filter:blur(4px);
+  }
+  .tabbar a{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:9px 0 8px;font-size:10px;letter-spacing:2px;color:var(--dim-grey);
+  }
+  .tabbar a svg{width:20px;height:20px;}
+  .tabbar a.on{color:var(--silver-white);border-top:2px solid var(--silver-white);padding-top:7px;}
+</style>
+</head>
+<body>
+
+<header class="m-top">
+  <button class="menu-btn" id="menuBtn" aria-label="展开案卷分类">
+    <span></span>
+  </button>
+  <div class="m-brand">
+    <div class="n">墨夜侦探事务所</div>
+    <div class="s">案 卷 室 · MOYE</div>
+  </div>
+  <div class="m-shift mono">值夜 23:00—06:00</div>
+</header>
+
+<nav class="drawer" id="drawer">
+  <a class="on" href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12.484 5.494l.053.006h7.52c.445.026.846.153 1.198.435c.47.377.711.915.745 1.508v11.614c-.034.593-.275 1.131-.745 1.508c-.352.282-.753.409-1.198.435H3.943c-.326-.019-.524-.051-.825-.198c-.683-.334-1.075-1-1.118-1.745V4.943c.063-1.1.843-1.88 1.943-1.943h5.633a2.04 2.04 0 0 1 1.47.707c.51.569.938 1.208 1.438 1.787m-2.968-.488h-5.51v13.988h15.988V7.506l-.051-.006h-7.519a2.04 2.04 0 0 1-1.47-.707c-.51-.569-.938-1.208-1.438-1.787"/></svg>
+    全部案卷 <span class="cnt mono">47</span>
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.418 16.968a5.03 5.03 0 0 1-2.955-1.431a5.03 5.03 0 0 1-1.333-2.391c-.787-3.362 2.024-6.511 5.452-6.114a5.03 5.03 0 0 1 2.955 1.431a5.03 5.03 0 0 1 1.333 2.391c.787 3.362-2.024 6.511-5.452 6.114m.231-7.946a3 3 0 0 0-1.524.638c-2.339 1.876-.751 5.663 2.226 5.318a3 3 0 0 0 1.524-.638c2.339-1.876.751-5.663-2.226-5.318m5.092-1.056c-.73-.196-.983-1.139-.448-1.673c.196-.197.436-.275.707-.293h1c.271.018.511.096.707.293c.25.25.351.624.259.966c-.122.453-.515.711-.966.741h-1ZM22 18.04c-.067 1.67-1.29 2.893-2.96 2.96H4.96c-.631-.025-1.221-.201-1.734-.577c-.773-.566-1.188-1.437-1.226-2.383V5.96c.025-.631.201-1.221.577-1.734C3.143 3.453 4.014 3.038 4.96 3h14.08c1.67.067 2.893 1.29 2.96 2.96ZM5.04 5c-.622.025-1.015.418-1.04 1.04v11.92c.011.283.09.54.295.745s.462.284.745.295h13.92c.283-.011.54-.09.745-.295s.284-.462.295-.745V6.04c-.025-.622-.418-1.015-1.04-1.04Z"/></svg>
+    跟踪监证 <span class="cnt mono">14</span>
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 20.057c-.063 1.1-.843 1.88-1.943 1.943H5.943c-.593-.034-1.131-.275-1.508-.745c-.282-.352-.409-.753-.435-1.198V3.943c.034-.593.275-1.131.745-1.508c.352-.282.753-.409 1.198-.435h7.692c.514.025.949.205 1.33.551l4.484 4.484c.346.381.526.816.551 1.33ZM12 4l-5.994.006v15.988h11.988L18 10h-4.58c-.808-.065-1.355-.612-1.42-1.42Zm2 4h3.586L14 4.414Z"/></svg>
+    失踪寻人 <span class="cnt mono">9</span>
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.541 7.034a4 4 0 0 1 3.318 2.903c.757 2.757-1.57 5.411-4.4 5.029a4 4 0 0 1-3.318-2.903c-.757-2.757 1.57-5.411 4.4-5.029m-.814 1.987c-.43.058-.833.26-1.14.566c-1.345 1.345-.195 3.647 1.686 3.392c.43-.058.833-.26 1.14-.566c1.345-1.345.195-3.647-1.686-3.392m1.01-6.992c5.217.423 9.079 5.345 8.12 10.522c-.478 2.581-2.106 4.784-4.003 6.525a21.6 21.6 0 0 1-3.374 2.52c-.312.191-.641.421-1 .516l-.48.063l-.48-.063c-.359-.095-.688-.325-1-.516c-1.2-.73-2.339-1.57-3.374-2.52c-2.084-1.913-3.84-4.398-4.11-7.289c-.518-5.546 4.175-10.206 9.701-9.758M12 20.147c2.646-1.522 5.509-3.895 6.578-6.833C20.224 8.792 16.782 4.001 12 4.001s-8.224 4.791-6.578 9.313c1.069 2.938 3.932 5.311 6.578 6.833"/></svg>
+    背景彻查 <span class="cnt mono">11</span>
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.673 2.389l.446.368c.154.171.271.433.361.64c.446 1.024.439 2.189.026 3.223a5.2 5.2 0 0 1-.495.94l-.183.238l-.12.469c-.51 1.841-1.317 3.621-2.552 5.092c-2.521 3.002-6.544 4.27-10.346 4.484l-.247 2.181c-.031.331-.016.959-.103 1.257a1.01 1.01 0 0 1-1.48.573c-.686-.417-.47-1.353-.409-2.014c.153-1.663.328-3.411.725-5.039C6.589 9.499 9.555 5.67 14.694 3.625a19 19 0 0 1 4.979-1.236M7.117 15.818c3.115-.26 6.43-1.274 8.505-3.746c.601-.715 1.05-1.513 1.448-2.354c-.63.327-1.264.642-1.919.914c-.326.136-.709.335-1.069.365c-.869.072-1.409-.978-.845-1.643c.206-.243.485-.311.771-.419l.788-.328a20 20 0 0 0 2.207-1.148c.834-.505 1.455-.862 1.73-1.836a2.3 2.3 0 0 0 .024-1.092c-2.889.545-5.774 1.744-7.878 3.848c-1.992 1.993-3.19 4.708-3.762 7.439"/></svg>
+    委托人名册 <span class="cnt mono">13</span>
+  </a>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="kicker">今 夜 值 班</div>
+      <h1>未结案卷</h1>
+      <p class="narration it">城睡下了，这些案子还醒着。</p>
+      <div class="hero-meta">
+        <span>在办 <span class="mono">47</span> 件</span>
+        <span>本周新增 <span class="mono">6</span> 件</span>
+        <span>证物待复核 <span class="mono">23</span> 件</span>
+        <span>最后归档 <span class="mono">11-06 22:47</span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="smoke" aria-hidden="true"></div>
+
+  <section class="stats">
+    <div class="stat"><div class="num mono">47</div><div class="lbl">在办案卷</div></div>
+    <div class="stat"><div class="num mono">6</div><div class="lbl">本周新立</div></div>
+    <div class="stat"><div class="num mono">12</div><div class="lbl">本月结案</div></div>
+    <div class="stat"><div class="num mono">3</div><div class="lbl">红章密卷</div></div>
+  </section>
+
+  <div class="sec-head"><h2>优先跟进</h2><span class="en">PRIORITY</span><span class="rule"></span></div>
+
+  <a class="case-card" href="#">
+    <div class="top"><span class="no mono">MY-1147</span><span class="pill hot">紧急跟进</span></div>
+    <div class="title">临江公馆 · 夜半访客行踪</div>
+    <div class="sub"><span>陆沉舟</span><span class="mono">10-29 立案</span><span>沈氏贸易（匿名）</span></div>
+  </a>
+  <a class="case-card" href="#">
+    <div class="top"><span class="no mono">MY-1151</span><span class="pill">调查中</span></div>
+    <div class="title">旧码头仓库 · 失踪司机会迹</div>
+    <div class="sub"><span>白砚</span><span class="mono">11-02 立案</span><span>家属委托 · 韩青禾</span></div>
+  </a>
+  <a class="case-card" href="#">
+    <div class="top"><span class="no mono">MY-1129</span><span class="seal">机 密</span></div>
+    <div class="title">环星酒店 · 账房亏空内查</div>
+    <div class="sub"><span>江眠</span><span class="mono">10-11 立案</span><span>机构委托（密卷）</span></div>
+  </a>
+  <a class="case-card" href="#">
+    <div class="top"><span class="no mono">MY-1108</span><span class="pill">待结案复核</span></div>
+    <div class="title">霓虹街 17 号 · 伪造签名鉴定</div>
+    <div class="sub"><span>陆沉舟</span><span class="mono">09-27 立案</span><span>个人委托 · 顾行知</span></div>
+  </a>
+
+  <div class="sec-head"><h2>案卷摘要 · MY-1147</h2><span class="rule"></span></div>
+  <div class="card">
+    <dl class="dl">
+      <dt>案由</dt><dd>临江公馆连续七夜出现不明访客，均在雨夜 01:00 前后</dd>
+      <dt>委托</dt><dd>核实访客身份与来意，不接触、不打草惊蛇</dd>
+      <dt>探员</dt><dd>陆沉舟（主）/ 白砚（协）</dd>
+      <dt>费用</dt><dd class="mono">定金 ¥18,000 · ¥1,200/夜</dd>
+    </dl>
+    <div class="quote-box">
+      <p class="it">「访客总在雨最大的时候来，鞋跟敲在湿石板上，像在给整条街打拍子。」</p>
+      <div class="who">—— 陆沉舟 · 第 4 夜观察手记</div>
+    </div>
+  </div>
+
+  <div class="sec-head"><h2>线索时间线</h2><span class="rule"></span></div>
+  <div class="card">
+    <div class="tl">
+      <div class="tl-item">
+        <div class="t mono">10-29 23:40</div>
+        <div class="e">受理委托，建立案卷 <b>MY-1147</b></div>
+      </div>
+      <div class="tl-item">
+        <div class="t mono">11-01 01:12</div>
+        <div class="e">第 1 次目击：访客自后巷入侧门，<b>持黄铜钥匙</b></div>
+      </div>
+      <div class="tl-item">
+        <div class="t mono">11-03 01:05</div>
+        <div class="e">窗台提取<b>半枚鞋印</b>，编号 ZW-1147-03</div>
+      </div>
+      <div class="tl-item">
+        <div class="t mono">11-05 21:30</div>
+        <div class="e">线人「灰雀」：访客疑涉<b>环星酒店账房案</b></div>
+      </div>
+      <div class="tl-item">
+        <div class="t mono">11-06 22:47</div>
+        <div class="e">归档第 4 夜手记，申请<b>并案彻查</b></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="m-foot">
+    <span class="mono">CASE ARCHIVE v3.2</span>
+    <span class="it">光是唯一的主角。</span>
+  </footer>
+</main>
+
+<nav class="tabbar">
+  <a class="on" href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12.484 5.494l.053.006h7.52c.445.026.846.153 1.198.435c.47.377.711.915.745 1.508v11.614c-.034.593-.275 1.131-.745 1.508c-.352.282-.753.409-1.198.435H3.943c-.326-.019-.524-.051-.825-.198c-.683-.334-1.075-1-1.118-1.745V4.943c.063-1.1.843-1.88 1.943-1.943h5.633a2.04 2.04 0 0 1 1.47.707c.51.569.938 1.208 1.438 1.787m-2.968-.488h-5.51v13.988h15.988V7.506l-.051-.006h-7.519a2.04 2.04 0 0 1-1.47-.707c-.51-.569-.938-1.208-1.438-1.787"/></svg>
+    案卷
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m15.605 14.191l5.102 5.102c.359.409.404 1.01 0 1.414s-1.005.359-1.414 0l-5.102-5.102c-.696.482-1.408.878-2.226 1.116a7.03 7.03 0 0 1-8.213-3.56a7.03 7.03 0 0 1-.721-3.834a7.02 7.02 0 0 1 1.8-4.049a7.03 7.03 0 0 1 3.84-2.153a7.05 7.05 0 0 1 4.49.627a7.03 7.03 0 0 1 3.56 8.213c-.238.818-.634 1.53-1.116 2.226M9.517 5.024a5 5 0 0 0-2.888 1.285c-3.532 3.228-.904 9.121 3.854 8.667a5 5 0 0 0 2.888-1.285c3.532-3.228.904-9.121-3.854-8.667"/></svg>
+    检索
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 20.057c-.063 1.1-.843 1.88-1.943 1.943H5.943c-.593-.034-1.131-.275-1.508-.745c-.282-.352-.409-.753-.435-1.198V3.943c.034-.593.275-1.131.745-1.508c.352-.282.753-.409 1.198-.435h7.692c.514.025.949.205 1.33.551l4.484 4.484c.346.381.526.816.551 1.33ZM12 4l-5.994.006v15.988h11.988L18 10h-4.58c-.808-.065-1.355-.612-1.42-1.42Zm2 4h3.586L14 4.414Z"/></svg>
+    证物
+  </a>
+  <a href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.75 13.022c2.566.154 5.641 1.2 7.328 3.241c.893 1.081 1.347 2.552.391 3.761c-.914 1.154-2.707 1.521-4.081 1.719c-1.451.209-2.924.257-4.388.257c-1.675 0-3.373-.054-5.023-.361c-1.215-.225-2.64-.597-3.446-1.615c-1.094-1.384-.345-3.044.741-4.146c2.097-2.129 5.57-3.031 8.478-2.856m-1.38 1.998a10.4 10.4 0 0 0-2.88.588a8.7 8.7 0 0 0-1.823.896c-.584.382-1.193.87-1.519 1.504c-.088.17-.18.394-.131.591c.159.634 1.816.979 2.325 1.073c1.284.239 2.601.301 3.904.322c1.418.023 2.845-.001 4.256-.156c.715-.078 3.092-.383 3.451-1.156c.286-.615-.857-1.624-1.254-1.922c-1.773-1.333-4.142-1.872-6.329-1.74m1.212-12.988a5.03 5.03 0 0 1 2.955 1.431a5.03 5.03 0 0 1 1.333 2.391c.787 3.362-2.024-6.511 5.452 6.114a5.03 5.03 0 0 1-2.955-1.431A5.03 5.03 0 0 1 7.13 8.146c-.787-3.362 2.024-6.511-5.452-6.114m-.933 1.99a3 3 0 0 0-1.524.638c-2.339 1.876-.751 5.663 2.226 5.318a3 3 0 0 0 1.524-.638c2.339-1.876.751-5.663-2.226-5.318"/></svg>
+    名册
+  </a>
+</nav>
+
+<script>
+  document.getElementById('menuBtn').addEventListener('click', function () {
+    document.getElementById('drawer').classList.toggle('open');
+  });
+</script>
+</body>
+</html>
