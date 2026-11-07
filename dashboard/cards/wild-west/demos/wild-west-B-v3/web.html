@@ -80,7 +80,7 @@
     transform:rotate(-.6deg);
     box-shadow:6px 10px 18px rgba(0,0,0,.45);
     animation:pin-sway 1.2s ease-out 1;
-    transition:transform .25s ease, box-shadow .25s ease;
+    transition:transform .1s cubic-bezier(.4,0,.2,1), box-shadow .1s cubic-bezier(.4,0,.2,1);
   }
   .notice:nth-child(2n){transform:rotate(.8deg);}
   .notice:nth-child(3n){transform:rotate(-.3deg);}
@@ -144,7 +144,7 @@
     padding:12px 10px;background:var(--ink);color:var(--paper-light);
     border:1px solid var(--ink);outline:1px dashed var(--ink);outline-offset:3px;
     box-shadow:3px 4px 0 rgba(0,0,0,.35);
-    transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+    transition:transform .14s cubic-bezier(.4,0,.2,1), box-shadow .14s cubic-bezier(.4,0,.2,1), background-color .14s cubic-bezier(.4,0,.2,1);
   }
   .btn:hover{transform:translateY(-2px);box-shadow:4px 7px 0 rgba(0,0,0,.4);}
   .btn:active{transform:translateY(1px);box-shadow:2px 2px 0 rgba(0,0,0,.35);}
@@ -164,6 +164,17 @@
   footer{margin-top:26px;text-align:center;font-size:11px;letter-spacing:2px;color:rgba(232,217,176,.6);}
   /* 绳索母题(关键节点,仅一处) */
   .rope{position:fixed;left:18px;top:120px;width:26px;height:220px;pointer-events:none;opacity:.85;}
+  /* 首屏进场(控件层,一次性淡入上移+小 stagger) */
+  @keyframes fade-up{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .board>section,.board>aside,.manifest{animation:fade-up .45s cubic-bezier(.4,0,.2,1) both;}
+  .board>aside{animation-delay:.08s;}
+  .manifest{animation-delay:.16s;}
+  @media (prefers-reduced-motion:reduce){
+    .notice{animation:none;}
+    .board>section,.board>aside,.manifest{animation:none;}
+    .notice,.btn{transition:none;}
+  }
+
 </style>
 </head>
 <body>
@@ -328,8 +339,10 @@
       s.style.transform = 'rotate(-14deg) scale(2.2)';
       s.style.opacity = '0';
       card.appendChild(s);
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       requestAnimationFrame(function(){
-        s.style.transition = 'transform .18s ease-out, opacity .18s ease-out';
+        if(rm){ s.style.transform = 'rotate(-14deg) scale(1)'; s.style.opacity = '.85'; return; }
+        s.style.transition = 'transform .18s cubic-bezier(.4,0,.2,1), opacity .18s cubic-bezier(.4,0,.2,1)';
         s.style.transform = 'rotate(-14deg) scale(1)';
         s.style.opacity = '.85';
       });
