@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>素墙建筑事务所 PLAINWALL — 清水混凝土的安静实践</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+:root{
+  --board:#D5D2CB; --board-mid:#C9C6BE; --seam:#B8B4AC; --deep:#55524C;
+  --ink:#45423C; --ink-2:#5C594F; --on-deep:#D5D2CB; --on-deep-2:#C9C6BE;
+  --hair:rgba(85,82,76,.22); --hair-deep:rgba(213,210,203,.20);
+  --sans:"Helvetica Neue","Segoe UI",Arial,"PingFang SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC",SimSun,serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;color-scheme:light}
+body{background:#B8B4AC;color:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.95) brightness(1.02)}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+/* 板材分割：大板 + 8px 凹缝 */
+.wall{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:8px;background:#B8B4AC}
+.board{position:relative;background:var(--board);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(69,66,60,.16)}
+.board.deep{background:var(--deep);color:var(--on-deep)}
+.board.mid{background:var(--board-mid)}
+
+/* 混凝土肌理：骨料孔 / 模板缝 / 水渍痕 */
+.tex{position:absolute;inset:0;pointer-events:none;background-image:
+  radial-gradient(rgba(69,66,60,.13) 1px,rgba(69,66,60,0) 1.6px),
+  radial-gradient(rgba(69,66,60,.09) 1px,rgba(69,66,60,0) 1.6px),
+  radial-gradient(260px 160px at 76% 12%,rgba(69,66,60,.055),rgba(69,66,60,0) 70%),
+  repeating-linear-gradient(180deg,rgba(69,66,60,0) 0 158px,rgba(69,66,60,.09) 158px 159px),
+  repeating-linear-gradient(90deg,rgba(69,66,60,0) 0 336px,rgba(69,66,60,.055) 336px 337px);
+  background-size:12px 14px,18px 20px,auto,auto,auto;background-position:0 0,7px 9px,0 0,0 0,0 0}
+.deep .tex{background-image:
+  radial-gradient(rgba(213,210,203,.09) 1px,rgba(213,210,203,0) 1.6px),
+  radial-gradient(rgba(213,210,203,.06) 1px,rgba(213,210,203,0) 1.6px),
+  radial-gradient(300px 180px at 24% 82%,rgba(213,210,203,.05),rgba(213,210,203,0) 70%),
+  repeating-linear-gradient(180deg,rgba(213,210,203,0) 0 158px,rgba(213,210,203,.07) 158px 159px),
+  repeating-linear-gradient(90deg,rgba(213,210,203,0) 0 336px,rgba(213,210,203,.05) 336px 337px);
+  background-size:12px 14px,18px 20px,auto,auto,auto;background-position:0 0,7px 9px,0 0,0 0,0 0}
+
+/* 唯一动效：日晷光斑（唯一色彩事件=一处暖光） */
+.beam{position:absolute;top:-24%;left:30%;width:42%;height:160%;pointer-events:none;transform:rotate(17deg);
+  background:linear-gradient(98deg,rgba(255,242,219,.22) 0%,rgba(255,242,219,.07) 46%,rgba(255,242,219,0) 72%);
+  animation:sundial 96s var(--ease) infinite alternate}
+@keyframes sundial{from{transform:rotate(14deg) translateX(-5%)}to{transform:rotate(20deg) translateX(6%)}}
+
+/* 螺栓孔（模板拉杆孔，板上肌理） */
+.hole{position:absolute;width:10px;height:10px;background:#C9C6BE;border:1px solid rgba(69,66,60,.30)}
+.hole::after{content:"";position:absolute;left:3px;top:3px;width:2px;height:2px;background:rgba(69,66,60,.28)}
+
+/* 刻字工具 */
+.kick{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--ink-2)}
+.deep .kick{color:var(--on-deep-2)}
+.serif{font-family:var(--serif)}
+
+/* 顶栏 */
+.topbar{display:flex;justify-content:space-between;align-items:center;height:76px;padding:0 clamp(24px,4vw,72px)}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand b{font-family:var(--serif);font-weight:300;font-size:20px;letter-spacing:.30em;color:var(--ink)}
+.brand span{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:var(--ink-2)}
+.nav{display:flex;gap:clamp(20px,2.6vw,44px)}
+.nav a{display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding-bottom:4px;border-bottom:1px solid rgba(85,82,76,0);transition:border-color .18s var(--ease)}
+.nav a i{font-style:normal;font-size:13px;letter-spacing:.22em}
+.nav a em{font-style:normal;font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-2)}
+.nav a:hover{border-bottom-color:#55524C}
+
+/* HERO：一屏一句 */
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(96px,13vh,168px) clamp(24px,6vw,96px) clamp(48px,8vh,88px);overflow:hidden}
+.hero .hole{left:12%;top:20%}
+.hero .hole.h2{left:auto;right:16%;top:30%}
+.hero .hole.h3{left:22%;top:auto;bottom:24%}
+.hero-head .kick{display:block;margin-bottom:28px}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(46px,5.4vw,80px);letter-spacing:.05em;line-height:1.3;color:#3F3C36;max-width:20em}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:64px}
+.scrollhint{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.scrollhint .line{width:1px;height:56px;background:#55524C}
+.coords{font-size:10px;letter-spacing:.30em;color:var(--ink-2)}
+
+/* 进场：一次淡入上移，总 stagger < 400ms */
+.rise{opacity:0;transform:translateY(16px);animation:rise .9s var(--ease) forwards}
+.rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.26s}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+/* 通用内距 */
+.in{position:relative;padding:clamp(72px,9vh,120px) clamp(24px,6vw,96px)}
+
+/* 照片板缝框 */
+.panel{background:var(--seam);padding:8px}
+.panel .ph{position:relative;overflow:hidden}
+.panel figcaption{padding:10px 2px 0;font-size:10px;letter-spacing:.30em;text-transform:uppercase;color:var(--ink-2)}
+.deep .panel figcaption{color:var(--on-deep-2)}
+
+/* 宣言板 */
+.manifesto .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,5vw,88px);align-items:start}
+.manifesto h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3vw,44px);letter-spacing:.06em;line-height:1.5;margin:26px 0 30px}
+.manifesto p{font-size:15px;line-height:2.2;color:var(--on-deep-2);max-width:46ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(48px,7vh,88px);border-top:1px solid var(--hair-deep)}
+.stats li{padding:28px 24px 0;border-left:1px solid var(--hair-deep)}
+.stats li:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:44px;letter-spacing:.08em;line-height:1.2}
+.stats span{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--on-deep-2)}
+
+/* 作品板 */
+.labelrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:clamp(32px,5vh,64px)}
+.works .work{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(28px,4vw,72px);padding:clamp(44px,6vh,72px) 0;border-top:1px solid var(--hair)}
+.works .work:first-of-type{border-top:1px solid var(--hair)}
+.work .ph{aspect-ratio:16/8;overflow:hidden;background:var(--seam)}
+.work .wno{display:block;margin-bottom:16px}
+.work h3{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.2vw,32px);letter-spacing:.08em;line-height:1.4;margin-bottom:8px}
+.work .wen{display:block;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-2);margin-bottom:24px}
+.work .wdesc{font-size:14px;color:var(--ink-2);line-height:2;margin-bottom:24px;max-width:30em}
+.work .wmeta{font-size:12px;letter-spacing:.14em;color:var(--ink-2);margin-bottom:28px}
+.work .wmore{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.30em;text-transform:uppercase;padding-bottom:5px;border-bottom:1px solid rgba(85,82,76,.0);transition:border-color .18s var(--ease)}
+.work .wmore:hover{border-bottom-color:#55524C}
+.work svg{width:16px;height:16px;color:#55524C}
+
+/* 工艺板 */
+.craft .lead{font-size:14px;color:var(--ink-2);margin:18px 0 clamp(40px,6vh,72px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hair)}
+.step{padding:36px 28px 12px 28px;border-left:1px solid var(--hair)}
+.step:first-child{border-left:0;padding-left:0}
+.step .n{font-family:var(--serif);font-weight:300;font-size:36px;color:#55524C;letter-spacing:.1em}
+.step h4{font-size:16px;font-weight:400;letter-spacing:.30em;margin:14px 0 4px}
+.step .en{display:block;font-size:9px;letter-spacing:.30em;text-transform:uppercase;color:var(--ink-2);margin-bottom:14px}
+.step p{font-size:13px;line-height:2;color:var(--ink-2)}
+.pour{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,4vw,72px);margin-top:clamp(56px,8vh,96px);align-items:stretch}
+.pour .ph{aspect-ratio:4/3}
+.pour dl{border-top:1px solid var(--hair)}
+.pour dl div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--hair)}
+.pour dt{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-2)}
+.pour dd{font-size:14px;letter-spacing:.08em}
+
+/* 到访板 */
+.visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,88px);align-items:start}
+.visit h2{font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.6vw,40px);letter-spacing:.06em;line-height:1.5;margin:24px 0 40px}
+.btn{display:inline-flex;align-items:center;gap:16px;height:56px;padding:0 40px;background:#55524C;color:#D5D2CB;border:1px solid #55524C;font-size:12px;letter-spacing:.34em;text-transform:uppercase;transition:background-color .18s var(--ease),border-color .18s var(--ease)}
+.btn:hover{background:#45423C;border-color:#45423C}
+.btn:active{background:#3A3833;border-color:#3A3833}
+.btn svg{width:16px;height:16px}
+.vrows{margin-top:clamp(36px,6vh,64px);border-top:1px solid var(--hair)}
+.vrow{display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--hair)}
+.vrow svg{width:18px;height:18px;color:#55524C;flex:0 0 auto;margin-top:4px}
+.vrow .k{display:block;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px}
+.vrow .v{font-size:14px;letter-spacing:.06em}
+.visit .ph{aspect-ratio:4/3.4}
+
+/* 页脚 */
+.foot .grid{display:grid;grid-template-columns:1.2fr .5fr .8fr;gap:clamp(36px,4vw,72px)}
+.foot .fb{font-family:var(--serif);font-weight:300;font-size:22px;letter-spacing:.3em;margin-bottom:12px}
+.foot .fd{font-size:13px;color:var(--on-deep-2);max-width:32em}
+.foot nav a{display:block;font-size:12px;letter-spacing:.28em;padding:8px 0;color:var(--on-deep-2);transition:color .18s var(--ease)}
+.foot nav a:hover{color:var(--on-deep)}
+.foot .fc{font-size:12px;letter-spacing:.14em;line-height:2.4;color:var(--on-deep-2)}
+.footbar{display:flex;justify-content:space-between;gap:24px;margin-top:clamp(48px,7vh,72px);padding-top:24px;border-top:1px solid var(--hair-deep);flex-wrap:wrap}
+.footbar span{font-size:10px;letter-spacing:.30em;text-transform:uppercase;color:var(--on-deep-2)}
+
+@media (max-width:980px){
+  .manifesto .grid,.visit .grid,.pour{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step{padding:32px 24px 12px 24px}
+  .step:nth-child(odd){border-left:0;padding-left:0}
+  .works .work{grid-template-columns:1fr}
+  .foot .grid{grid-template-columns:1fr}
+  .nav a i{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .beam{animation:none}
+  .rise{opacity:1;transform:none;animation:none}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" d="M5 12h14m-7-7l7 7-7 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="m22 7-9 5.73a2 2 0 0 1-2 0L2 7"/><rect width="20" height="16" x="2" y="4"/></g></symbol>
+</svg>
+
+<div class="wall">
+  <header class="board topbar">
+    <a class="brand" href="#top">
+      <b>素墙建筑事务所</b>
+      <span>Plainwall Architects</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#works"><i>作品</i><em>Works</em></a>
+      <a href="#craft"><i>工艺</i><em>Craft</em></a>
+      <a href="#visit"><i>到访</i><em>Visit</em></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO：一屏一句 -->
+    <section class="board hero">
+      <div class="tex" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <span class="hole" aria-hidden="true"></span>
+      <span class="hole h2" aria-hidden="true"></span>
+      <span class="hole h3" aria-hidden="true"></span>
+      <div class="hero-head">
+        <span class="kick rise d1">素墙建筑事务所 — 清水混凝土 / Beton Brut</span>
+        <h1 class="rise d2">墙不说话，它站着。</h1>
+      </div>
+      <div class="hero-foot rise d3">
+        <div class="scrollhint">
+          <span class="line" aria-hidden="true"></span>
+          <span class="kick">向下 / Scroll</span>
+        </div>
+        <span class="coords">EST. 2012 · HANGZHOU · N30°12′ E120°08′</span>
+      </div>
+    </section>
+
+    <!-- 宣言板（深板） -->
+    <section class="board deep manifesto">
+      <div class="tex" aria-hidden="true"></div>
+      <div class="in">
+        <div class="grid">
+          <div>
+            <span class="kick">设计观 / Approach — /00</span>
+            <h2>每一次浇筑，<br>都是一次落笔。</h2>
+            <p>素墙只做一件事：清水混凝土。不抹灰，不贴面，不追加装饰——模板的木纹、螺栓孔的阵列、浇筑缝的走向，就是建筑的全部妆容。我们把工地的耐心，留给时间来验收。</p>
+          </div>
+          <figure class="panel">
+            <div class="ph"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="清水混凝土立面，模板痕与浇筑缝清晰可读"></div>
+            <figcaption>立面 / Facade — 模板痕</figcaption>
+          </figure>
+        </div>
+        <ul class="stats">
+          <li><b>一二</b><span>年 成立 / Est.</span></li>
+          <li><b>二七</b><span>座 落成 / Built</span></li>
+          <li><b>〇四</b><span>处 在建 / Ongoing</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 精选作品板 -->
+    <section class="board works" id="works">
+      <div class="tex" aria-hidden="true"></div>
+      <div class="in">
+        <div class="labelrow">
+          <span class="kick">精选作品 / Selected Works</span>
+          <span class="kick">编号 /01–/03 · 2023–2025</span>
+        </div>
+        <article class="work">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="谷仓美术馆，仰视的白色清水混凝土体量"></div>
+          <div>
+            <span class="kick wno">No.01 — 博物馆 / Museum</span>
+            <h3>谷仓美术馆</h3>
+            <span class="wen">Grange Art Museum</span>
+            <p class="wdesc">一只埋进稻田的长匣，光从天缝里落进来。</p>
+            <p class="wmeta">2023 · 皖南 泾县 · 4,200 m² · 清水混凝土框架</p>
+            <a class="wmore" href="#works">查看项目 / Project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="work">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="海崖纪念馆，清水混凝土墙面向天空展开"></div>
+          <div>
+            <span class="kick wno">No.02 — 纪念馆 / Memorial</span>
+            <h3>海崖纪念馆</h3>
+            <span class="wen">Cliff Memorial</span>
+            <p class="wdesc">墙向海倾斜七度，让风替人低头。</p>
+            <p class="wmeta">2024 · 闽南 霞浦 · 1,800 m² · 变形缝双墙体系</p>
+            <a class="wmore" href="#works">查看项目 / Project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="work">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1486718448742-163732cd1544?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="山间茶室，弧形清水混凝土墙面"></div>
+          <div>
+            <span class="kick wno">No.03 — 茶室 / Tea House</span>
+            <h3>山间茶室</h3>
+            <span class="wen">Mountain Tea House</span>
+            <p class="wdesc">三面石墙一面空，空的那面留给山。</p>
+            <p class="wmeta">2025 · 川西 雅安 · 640 m² · 单跨清水混凝土盒</p>
+            <a class="wmore" href="#works">查看项目 / Project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 工艺板（中板） -->
+    <section class="board mid craft" id="craft">
+      <div class="in">
+        <span class="kick">工艺 / Craft</span>
+        <p class="lead">从支模到拆模，一场四个月的安静。</p>
+        <div class="steps">
+          <div class="step">
+            <span class="n serif">01</span>
+            <h4>支模</h4>
+            <span class="en">Formwork</span>
+            <p>模板即妆容：木纹与拼缝，都会印进墙面。</p>
+          </div>
+          <div class="step">
+            <span class="n serif">02</span>
+            <h4>浇筑</h4>
+            <span class="en">Pouring</span>
+            <p>一次连续浇筑，不留接槎，不赶时间。</p>
+          </div>
+          <div class="step">
+            <span class="n serif">03</span>
+            <h4>拆模</h4>
+            <span class="en">Stripping</span>
+            <p>第七天拆模，露出骨料与孔，像拆开一封信。</p>
+          </div>
+          <div class="step">
+            <span class="n serif">04</span>
+            <h4>养护</h4>
+            <span class="en">Curing</span>
+            <p>覆膜静养廿八天，色差交给时间抹平。</p>
+          </div>
+        </div>
+        <div class="pour">
+          <figure class="panel">
+            <div class="ph"><img src="https://images.unsplash.com/photo-1460574283810-2aab119d8511?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="浇筑完成后的清水混凝土墙体"></div>
+            <figcaption>墙体 / Wall — 浇筑完成面</figcaption>
+          </figure>
+          <div>
+            <span class="kick">浇筑记录 / Pour Log</span>
+            <dl style="margin-top:24px">
+              <div><dt>编号 / No.</dt><dd>PW-2025-011</dd></div>
+              <div><dt>部位 / Part</dt><dd>山间茶室 · 主墙</dd></div>
+              <div><dt>日期 / Date</dt><dd>2025-08-12</dd></div>
+              <div><dt>气温 / Temp</dt><dd>21°C</dd></div>
+              <div><dt>强度 / Grade</dt><dd>C40</dd></div>
+              <div><dt>状态 / Status</dt><dd>已拆模 / Stripped</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 到访板 -->
+    <section class="board visit" id="visit">
+      <div class="tex" aria-hidden="true"></div>
+      <div class="in">
+        <div class="grid">
+          <div>
+            <span class="kick">到访 / Visit — /04</span>
+            <h2>混凝土需要时间，<br>参观也是。</h2>
+            <a class="btn" href="#visit">预约到访 / Book a Visit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <div class="vrows">
+              <div class="vrow">
+                <svg aria-hidden="true"><use href="#i-pin"/></svg>
+                <div><span class="k">地址 / Address</span><span class="v">杭州市西湖区转塘街道 · 象山南麓 3 号仓</span></div>
+              </div>
+              <div class="vrow">
+                <svg aria-hidden="true"><use href="#i-clock"/></svg>
+                <div><span class="k">开放 / Hours</span><span class="v">周一至周五 10:00–18:00 · 预约制</span></div>
+              </div>
+              <div class="vrow">
+                <svg aria-hidden="true"><use href="#i-mail"/></svg>
+                <div><span class="k">来信 / Mail</span><span class="v">hello@plainwall.cn</span></div>
+              </div>
+            </div>
+          </div>
+          <figure class="panel">
+            <div class="ph"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="素墙工作室室内，长桌与混凝土墙"></div>
+            <figcaption>工作室 / Studio — 杭州转塘</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="board deep foot">
+    <div class="in">
+      <div class="grid">
+        <div>
+          <p class="fb">素墙建筑事务所</p>
+          <p class="fd">以清水混凝土为唯一语言的建筑事务所。作品、工艺与到访，皆可在同一面墙前完成。</p>
+        </div>
+        <nav aria-label="页脚导航">
+          <a href="#works">作品 / Works</a>
+          <a href="#craft">工艺 / Craft</a>
+          <a href="#visit">到访 / Visit</a>
+        </nav>
+        <p class="fc">杭州市西湖区转塘街道 象山南麓 3 号仓<br>hello@plainwall.cn · 周一至周五 10:00–18:00</p>
+      </div>
+      <div class="footbar">
+        <span>© 2026 素墙建筑事务所 Plainwall Architects</span>
+        <span>本页为设计风格演示 · 品牌与项目均属虚构</span>
+        <span>Concrete · Raw · Quiet</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

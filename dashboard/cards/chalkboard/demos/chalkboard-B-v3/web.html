@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雾巷咖啡 · 今日黑板</title>
+<style>
+:root{
+  --board:#1E3329;
+  --chalk:#E8E4DA;
+  --pink:#FFD9E8;
+  --wood:#8B6F4E;
+  --curve:cubic-bezier(.4,0,.2,1);
+  --hand:"Segoe Script","Bradley Hand","Xingkai SC","STXingkai","KaiTi","STKaiti","Kaiti SC","DFKai-SB","AR PL UKai CN",cursive;
+}
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--wood);
+  font-family:var(--hand);
+  color:var(--chalk);
+  line-height:1.7;
+  letter-spacing:.02em;
+}
+.wood-grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.16;z-index:0}
+.frame{position:relative;z-index:1;max-width:1408px;margin:22px auto;padding:20px;background:var(--wood);border-radius:6px}
+.frame::before{content:"";position:absolute;inset:6px;border:2px solid rgba(0,0,0,.22);border-radius:3px;pointer-events:none}
+.board{
+  position:relative;
+  background:var(--board);
+  padding:46px 58px 60px;
+  overflow:hidden;
+  border-radius:2px;
+}
+.board::after{content:"";position:absolute;inset:0;border:2px solid rgba(0,0,0,.28);border-radius:2px;pointer-events:none}
+.grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.07}
+.speck{position:absolute;background:rgba(232,228,218,.28);border-radius:50%;pointer-events:none}
+.ghost{
+  position:absolute;color:rgba(232,228,218,.12);filter:blur(2px);
+  pointer-events:none;font-size:24px;white-space:nowrap;
+}
+a{color:inherit;text-decoration:none}
+/* ---------- 进场 ---------- */
+.rise{animation:rise .4s var(--curve) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* ---------- 头部 ---------- */
+.head{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand h1{font-size:44px;font-weight:normal;line-height:1.25;transform:rotate(-1.2deg)}
+.brand .en{font-size:13px;opacity:.6;margin-left:8px;letter-spacing:.14em}
+.sub{font-size:16px;opacity:.75;margin-top:2px}
+.nav{display:flex;gap:26px;font-size:17px;padding-bottom:10px}
+.nav a{border-bottom:2px dotted rgba(232,228,218,0);padding-bottom:2px;transition:border-color .08s var(--curve),opacity .08s var(--curve);opacity:.85}
+.nav a:hover{border-color:rgba(232,228,218,.6);opacity:1}
+.squig{display:block;width:100%;height:12px;margin-top:18px;color:var(--chalk);opacity:.55}
+/* ---------- 圈标题 ---------- */
+.ring-wrap{position:relative;display:inline-block;padding:8px 22px}
+.ring{position:absolute;left:-12px;top:-8px;width:calc(100% + 24px);height:calc(100% + 16px);color:var(--chalk);opacity:.9;pointer-events:none}
+.ring.pink{color:var(--pink);opacity:.85}
+h2{font-size:28px;font-weight:normal;line-height:1.25;transform:rotate(-.8deg)}
+.sec{position:relative;margin-top:52px;scroll-margin-top:24px}
+.sec-head{display:flex;align-items:center;gap:14px}
+.sec-note{font-size:14px;opacity:.6}
+/* ---------- 今日特调 ---------- */
+.hero{position:relative;margin-top:34px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.hero-note{font-size:17px;opacity:.8;margin:14px 0 6px;max-width:34em}
+.date-line{font-size:14px;opacity:.55;margin-top:4px}
+.specials{list-style:none;margin-top:18px}
+.specials li{padding:12px 0}
+.sp-top{display:flex;align-items:flex-end}
+.sp-name{font-size:25px}
+.sp-tag{
+  font-size:12px;color:var(--pink);border:2px dotted rgba(255,217,232,.65);
+  border-radius:8px;padding:1px 8px;margin-left:12px;transform:rotate(-2deg) translateY(-4px);
+  white-space:nowrap;
+}
+.dots{flex:1 1 auto;min-width:24px;margin:0 12px 8px;border-bottom:2px dotted rgba(232,228,218,.45)}
+.mi-price{font-size:22px;white-space:nowrap}
+.mi-price i{font-style:normal;font-size:.6em;opacity:.65;margin-right:2px}
+.sp-note{font-size:14px;opacity:.6;margin-top:2px}
+.hero-foot{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;opacity:.65}
+.hero-art{position:relative;justify-self:center;text-align:center}
+.cup-svg{width:230px;max-width:100%;height:auto;color:var(--chalk);opacity:.92}
+.hero-arrow{position:absolute;left:-52px;top:64%;width:54px;height:54px;color:var(--pink);opacity:.85;transform:rotate(14deg)}
+.hero-flower{position:absolute;right:6px;top:-4px;width:30px;height:30px;color:var(--pink);opacity:.9}
+.hero-spark{position:absolute;left:8px;bottom:2px;width:22px;height:22px;color:var(--chalk);opacity:.6}
+/* ---------- 菜单行 ---------- */
+.mi-grid{list-style:none;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.mi{padding:10px 0;transition:opacity .08s var(--curve);opacity:.94}
+.mi:hover{opacity:1}
+.mi:hover .mi-name{border-color:rgba(232,228,218,.55)}
+.mi-name{border-bottom:2px dotted rgba(232,228,218,0);transition:border-color .08s var(--curve);font-size:19px}
+.mi .sp-note{margin-top:0}
+.chalk-tip{
+  display:inline-flex;align-items:center;gap:10px;margin-top:22px;
+  font-size:14px;opacity:.75;border:2px dotted rgba(232,228,218,.4);border-radius:10px;padding:6px 16px;
+}
+.chalk-tip .do{width:18px;height:18px;flex:none}
+/* ---------- 留言墙 ---------- */
+.notes-bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.notes-grid{list-style:none;margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.note-card{position:relative;padding:18px 20px;min-height:150px}
+.note-card .frame-svg{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);color:var(--chalk);opacity:.75;pointer-events:none}
+.note-card:nth-child(1){transform:rotate(-1.2deg)}
+.note-card:nth-child(2){transform:rotate(.9deg)}
+.note-card:nth-child(3){transform:rotate(-.6deg)}
+.note-msg{font-size:16px;opacity:.9}
+.note-from{font-size:13px;opacity:.55;margin-top:10px}
+.note-reply{font-size:14px;color:var(--pink);opacity:.95;margin-top:8px}
+.erase-in{animation:eraseIn .32s var(--curve)}
+@keyframes eraseIn{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
+/* ---------- 粉笔按钮 ---------- */
+.btn-chalk{
+  position:relative;background:none;border:0;color:var(--chalk);cursor:pointer;
+  font-family:var(--hand);font-size:15px;letter-spacing:.03em;
+  padding:9px 22px;transition:opacity .12s var(--curve);
+}
+.btn-chalk .frame-svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);color:var(--chalk);opacity:.85;pointer-events:none}
+.btn-chalk:hover{opacity:.88}
+.btn-chalk:active{opacity:.7}
+.btn-chalk.pink{color:var(--pink)}
+.btn-chalk.pink .frame-svg{color:var(--pink)}
+/* ---------- 预订表单 ---------- */
+.order-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;margin-top:22px;align-items:start}
+.field{margin-bottom:22px}
+.field label{display:block;font-size:15px;opacity:.7;margin-bottom:6px}
+.field input{
+  width:100%;max-width:340px;background:none;border:0;outline:0;
+  border-bottom:2px dotted rgba(232,228,218,.5);color:var(--chalk);
+  font-family:var(--hand);font-size:18px;padding:4px 2px;transition:border-color .15s var(--curve);
+}
+.field input:focus{border-color:rgba(232,228,218,.9)}
+.field textarea{
+  width:100%;background:none;border:0;outline:0;color:var(--chalk);
+  font-family:var(--hand);font-size:16px;padding:12px 14px;resize:vertical;min-height:88px;
+}
+.ta-wrap{position:relative;max-width:420px}
+.ta-wrap .frame-svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);color:var(--chalk);opacity:.7;pointer-events:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{
+  background:none;border:2px dotted rgba(232,228,218,.5);border-radius:10px;color:var(--chalk);
+  font-family:var(--hand);font-size:15px;padding:5px 14px;cursor:pointer;
+  transition:border-color .12s var(--curve),color .12s var(--curve),opacity .12s var(--curve);
+}
+.chip:hover{opacity:.9}
+.chip[aria-pressed="true"]{color:var(--pink);border-color:rgba(255,217,232,.8)}
+.order-aside{font-size:15px;opacity:.8}
+.order-aside li{list-style:none;padding:8px 0;display:flex;gap:10px;align-items:center}
+.order-aside .do{width:20px;height:20px;flex:none;opacity:.8}
+.order-done{
+  margin-top:18px;font-size:15px;color:var(--pink);display:flex;align-items:center;gap:10px;
+}
+.order-done .do{width:22px;height:22px;flex:none}
+/* ---------- 页脚粉笔槽 ---------- */
+.foot{position:relative;margin-top:60px}
+.tray{
+  position:relative;height:26px;background:var(--wood);border-radius:4px;
+  border:1px solid rgba(0,0,0,.25);
+}
+.tray .chalk-a{position:absolute;left:18%;top:6px;width:46px;height:7px;background:rgba(232,228,218,.92);border-radius:3px;transform:rotate(-2deg)}
+.tray .chalk-b{position:absolute;left:26%;top:9px;width:34px;height:6px;background:rgba(232,228,218,.6);border-radius:3px;transform:rotate(3deg)}
+.tray .chalk-c{position:absolute;left:64%;top:8px;width:38px;height:6px;background:rgba(255,217,232,.85);border-radius:3px;transform:rotate(-3deg)}
+.tray .eraser-do{position:absolute;right:12%;top:-2px;width:44px;height:30px;color:rgba(232,228,218,.8)}
+.foot-info{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;margin-top:22px;font-size:14px;opacity:.7}
+.foot-info p{display:flex;align-items:center;gap:8px}
+.foot-info .do{width:18px;height:18px;flex:none}
+.foot-sign{margin-top:8px;font-size:13px;opacity:.5;text-align:right}
+/* ---------- 响应 ---------- */
+@media (max-width:1020px){
+  .board{padding:36px 30px 48px}
+  .hero,.order-grid{grid-template-columns:1fr}
+  .mi-grid{grid-template-columns:1fr}
+  .notes-grid{grid-template-columns:1fr}
+  .hero-art{justify-self:start;margin-top:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<svg class="wood-grain" aria-hidden="true">
+  <filter id="w-noise"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.28" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.7 0 0 0 0"/></filter>
+  <rect width="100%" height="100%" filter="url(#w-noise)"/>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="s-ring" viewBox="0 0 220 90">
+      <path d="M10 46 C6 20 54 8 108 8 C164 8 212 16 210 44 C208 70 158 82 104 82 C52 82 14 72 10 46 C9 40 12 34 20 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    </symbol>
+    <symbol id="s-frame" viewBox="0 0 240 140">
+      <path d="M14 18 C70 12 168 12 226 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M227 16 C230 52 229 96 225 124" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M225 125 C160 131 74 129 16 124" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M15 123 C11 88 12 46 14 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </symbol>
+    <symbol id="s-squig" viewBox="0 0 600 14" preserveAspectRatio="none">
+      <path d="M2 8 C60 2 120 12 180 7 C240 2 300 12 360 7 C420 2 480 12 540 7 C566 5 586 9 598 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </symbol>
+    <symbol id="s-cup" viewBox="0 0 48 48">
+      <path d="M12 21 C11 31 14 37 23 38 C32 38 37 31 36 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M11 21 C18 18.5 30 18.5 36.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M36 25 C42 25 43.5 31 37 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M19 13 C18 10 21 9 20 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M27 13 C26 10 29 9 28 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-bean" viewBox="0 0 48 48">
+      <path d="M17 13 C29 8 41 17 37 29 C33 39 19 40 14 30 C11 22 12 16 17 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M20 15 C22 23 28 29 34 31" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-bread" viewBox="0 0 48 48">
+      <path d="M7 34 C5 26 12 19 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M20 20 C24 13 35 13 39 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M39 20 C45 24 45 32 40 35" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M14 27 C18 25 21 25 23 27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M30 24 C33 23 36 25 37 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-flower" viewBox="0 0 48 48">
+      <circle cx="24" cy="25" r="2" fill="currentColor"/>
+      <path d="M24 23 C20 15 27 11 29 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 24 C34 20 37 27 29 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M27 29 C32 36 25 39 24 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22 30 C16 36 11 30 18 27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M21 25 C13 26 14 18 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M24 34 C23 39 25 43 24 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M24 41 C20 39 18 41 20 43" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-arrow" viewBox="0 0 48 48">
+      <path d="M5 27 C15 15 29 13 42 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M42 21 L34 19.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M42 21 L37 27.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-spark" viewBox="0 0 48 48">
+      <path d="M24 7 L24 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M24 32 L24 41" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M7 24 L16 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M32 24 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M12 12 L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M31 31 L36 36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-heart" viewBox="0 0 48 48">
+      <path d="M24 40 C10 30 12 16 24 22 C36 16 38 30 24 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-cup2" viewBox="0 0 48 48">
+      <path d="M12 14 C20 12 30 12 36 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M14 18 C22 16.6 28 16.6 34 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M14 18 C13 28 14.5 35 16 38 C22 40.5 28 40.5 32 38 C34 34 35 26 34 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M15 27 C22 29 28 29 33 27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-clock" viewBox="0 0 48 48">
+      <path d="M24 8 C34 8 40 15 40 24 C40 34 33 40 24 40 C14 40 8 33 8 24 C8 15 15 8 24 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M24 16 L24 25 L31 29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="s-eraser" viewBox="0 0 48 48">
+      <path d="M8 20 C20 17.5 32 17.5 40 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M40 20 C39.5 24 39 27 39 29 C30 31.5 16 31.5 9 29.5 C8.6 26 8.3 23 8 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M9 25 C20 27.5 30 27.5 39 25.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-chalk" viewBox="0 0 48 48">
+      <path d="M13 35 L30 14" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <path d="M31 12 L36 17" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="frame">
+  <main class="board">
+    <svg class="grain" aria-hidden="true">
+      <filter id="c-noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.91  0 0 0 0 0.89  0 0 0 0 0.85  0.55 0 0 0 0"/></filter>
+      <rect width="100%" height="100%" filter="url(#c-noise)"/>
+    </svg>
+    <span class="speck" style="left:6%;top:14%;width:3px;height:3px"></span>
+    <span class="speck" style="left:88%;top:9%;width:2px;height:2px;opacity:.7"></span>
+    <span class="speck" style="left:93%;top:38%;width:4px;height:4px;opacity:.5"></span>
+    <span class="speck" style="left:12%;top:56%;width:2px;height:2px;opacity:.8"></span>
+    <span class="speck" style="left:48%;top:71%;width:3px;height:3px;opacity:.6"></span>
+    <span class="speck" style="left:78%;top:82%;width:2px;height:2px;opacity:.75"></span>
+    <span class="speck" style="left:30%;top:4%;width:3px;height:3px;opacity:.5;background:rgba(255,217,232,.5)"></span>
+    <span class="speck" style="left:58%;top:91%;width:3px;height:3px;opacity:.6"></span>
+    <div class="ghost" style="right:56px;top:150px;transform:rotate(-5deg)">昨日 · 热红酒美式（已擦）</div>
+    <div class="ghost" style="left:44%;bottom:210px;transform:rotate(3deg)">上周黑板报 · 姜饼人（已擦）</div>
+
+    <header class="head rise">
+      <div class="brand">
+        <h1><span class="ring-wrap"><svg class="ring" aria-hidden="true"><use href="#s-ring"/></svg>雾巷咖啡</span><span class="en">WU LANE COFFEE</span></h1>
+        <p class="sub">今日，写给你喝。</p>
+      </div>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#today">今日黑板</a>
+        <a href="#classic">经典咖啡</a>
+        <a href="#pour">手冲单品</a>
+        <a href="#bakes">烘焙小点</a>
+        <a href="#notes">留言墙</a>
+        <a href="#order">写单预订</a>
+      </nav>
+    </header>
+    <svg class="squig rise" style="--d:.04s" aria-hidden="true" preserveAspectRatio="none"><use href="#s-squig"/></svg>
+
+    <section class="sec hero rise" id="today" style="--d:.08s">
+      <div>
+        <h2><span class="ring-wrap"><svg class="ring" aria-hidden="true"><use href="#s-ring"/></svg>今日特调</span></h2>
+        <p class="date-line">十一月七日 · 周六 · 店主早班手写</p>
+        <p class="hero-note">写上黑板的东西，自带一句「认真推荐」。卖完就擦，明日新写。</p>
+        <ul class="specials">
+          <li>
+            <div class="sp-top"><span class="sp-name">桂花米酿拿铁</span><span class="sp-tag">今日限定</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>24</span></div>
+            <p class="sp-note">酒酿圆子垫底，桂香一口，秋冬限定</p>
+          </li>
+          <li>
+            <div class="sp-top"><span class="sp-name">烤栗子拿铁</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>26</span></div>
+            <p class="sp-note">栗蓉打底，奶盖手撒碎栗，暖手首选</p>
+          </li>
+        </ul>
+        <p class="hero-foot"><svg class="do" style="width:20px;height:20px" aria-hidden="true"><use href="#s-chalk"/></svg>粉笔字每天早上七点半开写，写错不改，改了算新的一天。</p>
+      </div>
+      <div class="hero-art">
+        <svg class="cup-svg" viewBox="0 0 230 190" aria-hidden="true">
+          <path d="M56 62 C52 108 68 138 112 142 C158 145 182 116 178 70" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M52 62 C92 52 148 52 182 66" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M178 84 C212 82 220 116 182 128" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M92 36 C88 24 100 20 94 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M120 34 C116 22 128 18 122 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M146 38 C142 27 153 23 148 10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M42 168 C90 178 150 178 196 166" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M30 24 C34 20 40 20 44 24 C48 28 46 34 40 36 C33 38 28 30 30 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M33 22 C34 27 38 31 42 33" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M196 30 C200 26 206 26 210 30 C214 34 212 40 206 42 C199 44 194 36 196 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path d="M199 28 C200 33 204 37 208 39" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M206 152 L210 144 M212 156 L216 148 M200 158 L204 150" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+        </svg>
+        <svg class="hero-arrow" aria-hidden="true"><use href="#s-arrow"/></svg>
+        <svg class="hero-flower" aria-hidden="true"><use href="#s-flower"/></svg>
+        <svg class="hero-spark" aria-hidden="true"><use href="#s-spark"/></svg>
+      </div>
+    </section>
+
+    <section class="sec rise" id="classic" style="--d:.16s">
+      <div class="sec-head">
+        <h2><span class="ring-wrap"><svg class="ring" aria-hidden="true"><use href="#s-ring"/></svg>经典咖啡</span></h2>
+        <span class="sec-note"> Everyday Five · 天天都在 </span>
+      </div>
+      <ul class="mi-grid">
+        <li class="mi"><div class="sp-top"><span class="mi-name">拿铁</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>18</span></div><p class="sp-note">招牌，奶咖平衡，闭眼点不出错</p></li>
+        <li class="mi"><div class="sp-top"><span class="mi-name">燕麦拿铁</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>22</span></div><p class="sp-note">植物奶打底，甜度刚好的那种</p></li>
+        <li class="mi"><div class="sp-top"><span class="mi-name">澳白</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>20</span></div><p class="sp-note">奶更厚，杯子更小，咖啡更亮</p></li>
+        <li class="mi"><div class="sp-top"><span class="mi-name">美式咖啡</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>15</span></div><p class="sp-note">基础款，不加戏</p></li>
+        <li class="mi"><div class="sp-top"><span class="mi-name">冷萃</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>25</span></div><p class="sp-note">冰滴八小时，一天就那一桶</p></li>
+      </ul>
+    </section>
+
+    <section class="sec rise" id="pour" style="--d:.22s">
+      <div class="sec-head">
+        <h2><span class="ring-wrap"><svg class="ring" aria-hidden="true"><use href="#s-ring"/></svg>手冲单品</span></h2>
+        <span class="sec-note">现磨现冲，等 4 分钟，值得</span>
+      </div>
+      <ul class="mi-grid">
+        <li class="mi"><div class="sp-top"><span class="mi-name">耶加雪菲</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>28</span></div><p class="sp-note">水洗 · 茉莉柑橘，亮</p></li>
+        <li class="mi"><div class="sp-top"><span class="mi-name">曼特宁</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>26</span></div><p class="sp-note">湿刨 · 醇厚坚果，沉</p></li>
+        <li class="mi"><div class="sp-top"><span class="mi-name">云南保山日晒</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>24</span></div><p class="sp-note">莓果红糖，本乡本土</p></li>
+      </ul>
+      <p class="chalk-tip"><svg class="do" aria-hidden="true"><use href="#s-bean"/></svg>手冲默认不加奶不加糖，想改请开口，店主耳朵很好。</p>
+    </section>
+
+    <section class="sec rise" id="bakes" style="--d:.28s">
+      <div class="sec-head">
+        <h2><span class="ring-wrap"><svg class="ring" aria-hidden="true"><use href="#s-ring"/></svg>烘焙小点</span></h2>
+        <span class="sec-note">隔壁小炉子出品，数量不多</span>
+      </div>
+      <ul class="mi-grid">
+        <li class="mi"><div class="sp-top"><span class="mi-name">黄油可颂</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>12</span></div><p class="sp-note">14:00 第二炉，酥皮掉渣</p></li>
+        <li class="mi"><div class="sp-top"><span class="mi-name">杏仁羊角</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>15</span></div><p class="sp-note">杏仁片铺满，烤到金黄</p></li>
+        <li class="mi"><div class="sp-top"><span class="mi-name">海盐司康</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>10</span></div><p class="sp-note">配美式正好，咸口救星</p></li>
+        <li class="mi"><div class="sp-top"><span class="mi-name">提拉米苏罐子</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>20</span></div><p class="sp-note">小罐装，一口一个满足</p></li>
+        <li class="mi"><div class="sp-top"><span class="mi-name">贝果奶油芝士</span><span class="dots" aria-hidden="true"></span><span class="mi-price"><i>¥</i>16</span></div><p class="sp-note">芝士给得厚，厚到倾斜</p></li>
+      </ul>
+    </section>
+
+    <section class="sec rise" id="notes" style="--d:.34s">
+      <div class="notes-bar">
+        <h2><span class="ring-wrap"><svg class="ring" aria-hidden="true"><use href="#s-ring"/></svg>黑板留言墙</span></h2>
+        <button class="btn-chalk" id="swapNotes" type="button"><svg class="frame-svg" aria-hidden="true"><use href="#s-frame"/></svg><span style="display:inline-flex;align-items:center;gap:8px"><svg class="do" style="width:18px;height:18px" aria-hidden="true"><use href="#s-eraser"/></svg>擦了换一批</span></button>
+      </div>
+      <ul class="notes-grid" id="notesGrid">
+        <li class="note-card">
+          <svg class="frame-svg" aria-hidden="true"><use href="#s-frame"/></svg>
+          <p class="note-msg">冰美式少冰，谢啦！</p>
+          <p class="note-from">—— 总坐窗边的眼镜同学</p>
+          <p class="note-reply">记下了，窗边给你留座</p>
+        </li>
+        <li class="note-card">
+          <svg class="frame-svg" aria-hidden="true"><use href="#s-frame"/></svg>
+          <p class="note-msg">周六下午有黑胶场吗？</p>
+          <p class="note-from">—— 路过的贝斯手</p>
+          <p class="note-reply">下周三晚七点，黑胶场见</p>
+        </li>
+        <li class="note-card">
+          <svg class="frame-svg" aria-hidden="true"><use href="#s-frame"/></svg>
+          <p class="note-msg">贝果抹厚厚奶油芝士，多谢！</p>
+          <p class="note-from">—— 早起赶稿的人</p>
+          <p class="note-reply">厚到倾斜，放心</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sec rise" id="order" style="--d:.4s">
+      <h2><span class="ring-wrap"><svg class="ring" aria-hidden="true"><use href="#s-ring"/></svg>写单预订</span></h2>
+      <div class="order-grid">
+        <form id="orderForm" novalidate>
+          <div class="field">
+            <label for="fname">怎么称呼你</label>
+            <input id="fname" name="fname" type="text" autocomplete="nickname" placeholder="写个名字或外号">
+          </div>
+          <div class="field">
+            <label id="ftimeLabel">取餐时间</label>
+            <div class="chips" role="group" aria-labelledby="ftimeLabel">
+              <button class="chip" type="button" aria-pressed="true">10:30</button>
+              <button class="chip" type="button" aria-pressed="false">11:00</button>
+              <button class="chip" type="button" aria-pressed="false">11:30</button>
+              <button class="chip" type="button" aria-pressed="false">随到随取</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fnote">想写在板上的话</label>
+            <div class="ta-wrap">
+              <svg class="frame-svg" aria-hidden="true"><use href="#s-frame"/></svg>
+              <textarea id="fnote" name="fnote" placeholder="少冰、加浓、想听黑胶，都可以写"></textarea>
+            </div>
+          </div>
+          <button class="btn-chalk pink" type="submit"><svg class="frame-svg" aria-hidden="true"><use href="#s-frame"/></svg>写上黑板</button>
+          <p class="order-done" id="orderDone" hidden><svg class="do" aria-hidden="true"><use href="#s-flower"/></svg>好嘞！你的单子已经写上取餐板，到点喊你名字。</p>
+        </form>
+        <ul class="order-aside">
+          <li><svg class="do" aria-hidden="true"><use href="#s-clock"/></svg>写完等店主抬头看你一眼，单子就算接了</li>
+          <li><svg class="do" aria-hidden="true"><use href="#s-chalk"/></svg>名字会写在取餐板右侧那一列</li>
+          <li><svg class="do" aria-hidden="true"><use href="#s-heart"/></svg>急单直接喊一声，比什么都快</li>
+          <li><svg class="do" aria-hidden="true"><use href="#s-spark"/></svg>预订只到当天 17:00，之后明天请早</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="foot rise" style="--d:.46s">
+      <div class="tray" aria-hidden="true">
+        <span class="chalk-a"></span><span class="chalk-b"></span><span class="chalk-c"></span>
+        <svg class="eraser-do" aria-hidden="true"><use href="#s-eraser"/></svg>
+      </div>
+      <div class="foot-info">
+        <p><svg class="do" aria-hidden="true"><use href="#s-cup"/></svg>巷尾路 7 号，绿邮筒旁边那家</p>
+        <p><svg class="do" aria-hidden="true"><use href="#s-clock"/></svg>每天 08:30 – 19:00 · 周二店休</p>
+        <p><svg class="do" aria-hidden="true"><use href="#s-flower"/></svg>本板由店主每天早上手写</p>
+      </div>
+      <p class="foot-sign">雾巷咖啡 · 今日黑板 · 写上就作数</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 留言墙：擦了换一批 */
+  var batches = [
+    [
+      ['冰美式少冰，谢啦！','—— 总坐窗边的眼镜同学','记下了，窗边给你留座'],
+      ['周六下午有黑胶场吗？','—— 路过的贝斯手','下周三晚七点，黑胶场见'],
+      ['贝果抹厚厚奶油芝士，多谢！','—— 早起赶稿的人','厚到倾斜，放心']
+    ],
+    [
+      ['求上架桂花米酿！','—— 秋天最后一波','已经写上今日板了'],
+      ['店猫叫什么名字？','—— 常来的新面孔','它叫粉笔，别喂它喝咖啡'],
+      ['美式配司康，人间值得','—— 下午三点打工人','明日出炉，给你留一块']
+    ]
+  ];
+  var bi = 0;
+  var grid = document.getElementById('notesGrid');
+  document.getElementById('swapNotes').addEventListener('click', function(){
+    bi = (bi + 1) % batches.length;
+    var html = '';
+    batches[bi].forEach(function(n){
+      html += '<li class="note-card"><svg class="frame-svg" aria-hidden="true"><use href="#s-frame"/></svg>'
+        + '<p class="note-msg">' + n[0] + '</p>'
+        + '<p class="note-from">' + n[1] + '</p>'
+        + '<p class="note-reply">' + n[2] + '</p></li>';
+    });
+    grid.innerHTML = html;
+    if(!reduce){
+      grid.classList.remove('erase-in');
+      void grid.offsetWidth;
+      grid.classList.add('erase-in');
+    }
+  });
+
+  /* 预订表单： chips 单选 + 假提交回执 */
+  var chips = document.querySelectorAll('.chip');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+    });
+  });
+  document.getElementById('orderForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var done = document.getElementById('orderDone');
+    done.hidden = false;
+    if(!reduce){
+      done.classList.remove('erase-in');
+      void done.offsetWidth;
+      done.classList.add('erase-in');
+    }
+  });
+})();
+</script>
+</body>
+</html>

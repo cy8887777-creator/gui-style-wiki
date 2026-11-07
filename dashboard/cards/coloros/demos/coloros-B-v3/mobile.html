@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澜序 OS · 沄速览 — 负一屏</title>
+<style>
+:root{
+  --bg:#F5F6F8;
+  --card:#FFFFFF;
+  --ink:#1F2430;
+  --ink2:#5A6270;
+  --ink3:#98A0AE;
+  --blue:#2A63F5;
+  --blue-05:rgba(42,99,245,.05);
+  --blue-08:rgba(42,99,245,.08);
+  --blue-12:rgba(42,99,245,.12);
+  --green:#006B33;
+  --line:rgba(31,36,48,.07);
+  --sh:0 2px 10px rgba(31,36,48,.04),0 12px 30px rgba(42,99,245,.06);
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","HarmonyOS Sans SC","Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:14.5px;line-height:1.65;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:active{transform:scale(.96)}
+.num{font-variant-numeric:tabular-nums}
+.thin{font-weight:200}
+svg{display:block}
+
+.atmo{
+  position:absolute;top:0;left:0;right:0;height:300px;pointer-events:none;
+  background:
+    radial-gradient(320px circle at 82% 6%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%),
+    linear-gradient(168deg,#BFD3F0 0%,#D3CBEA 44%,#F0CDB2 100%);
+}
+.page{position:relative;max-width:432px;margin:0 auto;padding:14px 16px 118px}
+.card{position:relative;border-radius:24px;background:var(--card);box-shadow:var(--sh);padding:18px;overflow:hidden;animation:rise .5s var(--ease) backwards}
+.card:nth-of-type(1){animation-delay:0ms}
+.card:nth-of-type(2){animation-delay:70ms}
+.card:nth-of-type(3){animation-delay:140ms}
+.card:nth-of-type(4){animation-delay:210ms}
+.card:nth-of-type(5){animation-delay:280ms}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+.m-top{position:relative;display:flex;align-items:center;gap:10px;padding:2px 2px 0}
+.mini-brand{width:30px;height:30px;border-radius:38%;background:var(--green);color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none}
+.m-date{font-size:13px;color:var(--ink2)}
+.m-weather{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);
+  padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.65)}
+
+.clock{position:relative;padding:18px 2px 16px}
+.big-num{font-size:88px;font-weight:200;line-height:1.04;letter-spacing:-.02em}
+.clock-meta{font-size:13px;color:var(--ink2);margin-top:6px}
+.clock-sub{font-size:12.5px;color:var(--ink3);margin-top:2px}
+
+.sec-label{font-size:13px;font-weight:600;color:var(--ink2);margin:18px 2px 10px;display:flex;align-items:baseline;gap:8px}
+.sec-label small{font-size:11.5px;font-weight:400;color:var(--ink3)}
+
+.capsule{border-radius:20px;background:var(--card);box-shadow:var(--sh);padding:14px 15px;margin-bottom:10px;animation:rise .5s var(--ease) backwards}
+.capsule.c1{animation-delay:60ms}
+.capsule.c2{animation-delay:120ms}
+.capsule.c3{animation-delay:180ms}
+.cap-row{display:flex;align-items:center;gap:12px}
+.ic{display:flex;align-items:center;justify-content:center;border-radius:38%;flex:none;background:var(--blue-08);color:var(--blue)}
+.ic-40{width:40px;height:40px}.ic-34{width:34px;height:34px}.ic-28{width:28px;height:28px}
+.ic-gray{background:rgba(31,36,48,.06);color:var(--ink2)}
+.cap-main{flex:1;min-width:0}
+.cap-title{display:flex;align-items:baseline;gap:7px}
+.cap-title b{font-size:14px;font-weight:600;white-space:nowrap}
+.cap-title span{font-size:11.5px;color:var(--ink3)}
+.cap-sub{font-size:12.5px;color:var(--ink2);margin-top:1px}
+.cap-eta{text-align:right;flex:none}
+.cap-eta b{font-size:14.5px;font-weight:600;color:var(--blue);display:block;line-height:1.3}
+.cap-eta span{font-size:11px;color:var(--ink3)}
+.cap-bar{height:5px;border-radius:999px;background:var(--blue-12);margin-top:10px;overflow:hidden}
+.cap-bar.slim{margin-top:8px}
+.cap-fill{height:100%;border-radius:999px;background:var(--blue)}
+.cap-act{display:flex;gap:8px;margin-top:11px}
+.btn-ghost{padding:6px 14px;border-radius:999px;font-size:12px;color:var(--blue);border:1px solid rgba(42,99,245,.35);transition:background-color .15s var(--ease)}
+.btn-ghost:hover{background:var(--blue-08)}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:13px 4px 11px;border-radius:18px;background:var(--card);
+  box-shadow:0 1px 4px rgba(31,36,48,.03);color:var(--ink2);font-size:11.5px;
+  transition:background-color .16s var(--ease),color .16s var(--ease);
+}
+.tile small{font-size:10px;color:var(--ink3);transition:color .16s var(--ease)}
+.tile.is-on{background:var(--blue);color:#FFFFFF}
+.tile.is-on small{color:rgba(255,255,255,.78)}
+.tile svg{color:var(--ink2);transition:color .16s var(--ease)}
+.tile.is-on svg{color:#FFFFFF}
+
+.stat-card .stats{display:flex;align-items:stretch}
+.stat{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:2px 6px}
+.stat + .stat{border-left:1px solid var(--line)}
+.stat .v{font-size:24px;font-weight:200;line-height:1.2}
+.stat .v i{font-style:normal;font-size:13px;font-weight:400}
+.stat .l{font-size:11.5px;color:var(--ink3)}
+.stat .s{font-size:11px;color:var(--ink3)}
+.usage{margin-top:14px}
+.u-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:rgba(31,36,48,.05)}
+.u-bar i{display:block;height:100%}
+.u-legend{display:flex;gap:14px;margin-top:8px;font-size:11.5px;color:var(--ink3)}
+.u-legend em{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+.list-card{padding:8px 18px}
+.row-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row-item:last-child{border-bottom:0}
+.row-txt{flex:1;min-width:0}
+.row-txt b{font-size:14px;font-weight:600;display:block;line-height:1.4}
+.row-txt span{font-size:12px;color:var(--ink3)}
+.chev{color:#C4CAD4;flex:none}
+
+.dock{position:fixed;bottom:14px;left:0;right:0;display:flex;justify-content:center;pointer-events:none;z-index:30}
+.dock-island{
+  pointer-events:auto;display:flex;gap:14px;padding:10px 16px;border-radius:26px;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 8px 26px rgba(31,36,48,.10),0 2px 8px rgba(42,99,245,.06);
+  border:1px solid rgba(255,255,255,.7);
+}
+.dock-app{width:44px;height:44px;border-radius:38%;background:var(--blue-08);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.m-foot{text-align:center;font-size:11.5px;color:var(--ink3);padding:14px 0 2px}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="atmo" aria-hidden="true"></div>
+<div class="page">
+
+  <div class="m-top">
+    <span class="mini-brand" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.2c2.6-1.8 5-1.8 7.5 0s4.9 1.8 7.5 0v2.2c-2.6 1.8-5 1.8-7.5 0s-4.9-1.8-7.5 0V9.2zm0 5.4c2.6-1.8 5-1.8 7.5 0s4.9 1.8 7.5 0V17c-2.6 1.8-5 1.8-7.5 0s-4.9-1.8-7.5 0v-2.4z"/></svg>
+    </span>
+    <span class="m-date num">10月24日 星期五</span>
+    <span class="m-weather num">
+      <svg width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M5.012 12.256a5.96 5.96 0 0 1 .691-3.073c1.824-3.481 6.412-4.204 9.32-1.631c.147-.579.213-1.152.149-1.75a4.6 4.6 0 0 0-.206-.948c-.181-.545-.464-.987-.021-1.506c.412-.482.993-.341 1.531-.204a7.3 7.3 0 0 1 3.366 1.937c2.397 2.433 2.882 6.273 1.013 9.17c.169.79.187 1.581.028 2.375c-.518 2.594-2.789 4.316-5.383 4.374h-9c-.938-.023-1.854-.284-2.619-.842c-2.934-2.142-2.294-6.674 1.131-7.902m10.317-.419c-.38-.267-.393-.669-.527-1.079a4 4 0 0 0-.389-.843a4.03 4.03 0 0 0-3.414-1.914c-1.872-.002-3.542 1.357-3.916 3.192a4 4 0 0 0-.06 1.223c.044.431.17.804-.105 1.188c-.259.361-.612.372-1.007.468a2.4 2.4 0 0 0-.565.212c-1.213.632-1.697 2.181-1.052 3.39c.449.842 1.302 1.297 2.237 1.326h8.942c.512-.014 1.003-.099 1.472-.312c2.015-.915 2.688-3.486 1.369-5.267a3.52 3.52 0 0 0-2.121-1.351c-.308-.062-.598-.047-.864-.233m1.088-2.415l.286.714c1.187.306 2.235.897 3.022 1.852c.809-2.436-.279-5.241-2.569-6.437c.119 1.414-.109 2.602-.739 3.871"/></svg>
+      湖城 · 晴 21°C
+    </span>
+  </div>
+
+  <div class="clock">
+    <div class="big-num num thin">19:30</div>
+    <div class="clock-meta num">日落 17:48 · 晚霞正落在湖面上</div>
+    <div class="clock-sub">漾空间已同步 3 台设备 · 全部数据就绪</div>
+  </div>
+
+  <div class="sec-label">流体云 <small>跨应用实时活动 · 多卡组合</small></div>
+
+  <div class="capsule c1">
+    <div class="cap-row">
+      <span class="ic ic-40">
+        <svg width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="M11.301 13.983a14 14 0 0 1-1.325-.125c-.954-.133-1.9-.362-2.801-.701c-.27-.101-.603-.206-.827-.398a1.01 1.01 0 0 1-.249-1.192a1.01 1.01 0 0 1 1.086-.55c.172.033.338.126.499.192l.786.276a12.3 12.3 0 0 0 4.744.456a12 12 0 0 0 1.945-.35l.952-.302c.496-.186.928-.473 1.453-.115a1 1 0 0 1 .088 1.585c-.224.192-.557.297-.827.398c-.901.339-1.847.568-2.801.701l-1.276.122a15 15 0 0 1-1.447.003M15 19H9c-.084 1.14-.827 1.957-2 2H5.118c-.726-.026-1.359-.382-1.733-1.009l-.056-.097l-1.118-2.236l-.124-.323A2.3 2.3 0 0 1 2 16.764v-4.498c.014-.352.101-.68.264-.993l3.58-6.265c.205-.331.476-.606.825-.785c.285-.146.593-.212.911-.223h8.84l.317.028c.604.097 1.101.465 1.419.98l3.58 6.265c.163.313.25.641.264.993v4.498a2.3 2.3 0 0 1-.211.894l-1.118 2.236a2.1 2.1 0 0 1-.648.745a2.1 2.1 0 0 1-1.141.361H17c-1.173-.043-1.916-.86-2-2m2.006-.006h1.872l.029-.044l1.067-2.134l.019-.054l.007-.056v-4.375l-.032-.122l-3.522-6.163l-.029-.041H7.583l-.029.041l-3.522 6.163l-.032.122v4.375l.007.056l.019.054l1.067 2.134l.029.044h1.872c.013-.35-.061-.877.04-1.253c.122-.453.515-.711.966-.741h8c.451.03.844.288.966.741c.101.376.027.903.04 1.253"/></svg>
+      </span>
+      <div class="cap-main">
+        <div class="cap-title"><b>网约车 · 接驾中</b><span>湖城出行</span></div>
+        <div class="cap-sub num">陈师傅 · 湖A·7K29 白色轿车 · 距上车点 800 m</div>
+      </div>
+      <div class="cap-eta"><b class="num">3 分钟</b><span>到达上车点</span></div>
+    </div>
+    <div class="cap-bar"><span class="cap-fill" style="width:68%"></span></div>
+    <div class="cap-act">
+      <button class="btn-ghost">联系司机</button>
+      <button class="btn-ghost">行程分享</button>
+    </div>
+  </div>
+
+  <div class="capsule c2">
+    <div class="cap-row">
+      <span class="ic ic-40 ic-gray">
+        <svg width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="M21 11.637V19c-.017.43-.129.83-.386 1.181c-.385.526-.973.793-1.614.819H5c-1.146-.046-1.954-.854-2-2v-7.363a3.94 3.94 0 0 1-.973-2.171C1.986 9.112 1.989 8.203 2 8c.012-.23.072-.409.2-.6l2.7-3.6c.265-.326.586-.575.989-.705A2 2 0 0 1 6.5 3h11a2.09 2.09 0 0 1 1.6.8l2.7 3.6c.128.191.188.37.2.6c.011.203.014 1.112-.027 1.466A3.94 3.94 0 0 1 21 11.637m-6 0a3.993 3.993 0 0 1-6 0c-1.017 1.135-2.521 1.586-4 1.233V19h14v-6.13c-1.479.353-2.983-.098-4-1.233M5 7h14l-1.5-2h-11Zm15 2h-4c.023.285.012.36.102.632c.553 1.666 2.869 1.845 3.675.287c.154-.299.196-.589.223-.919m-6 0h-4c.027.33.069.62.223.919c.806 1.558 3.122 1.379 3.675-.287c.09-.272.079-.347.102-.632M8 9H4c.023.285.012.36.102.632c.553 1.666 2.869 1.845 3.675.287C7.931 9.62 7.973 9.33 8 9"/></svg>
+      </span>
+      <div class="cap-main">
+        <div class="cap-title"><b>外卖 · 配送中</b><span>山茶轻食</span></div>
+        <div class="cap-bar slim"><span class="cap-fill" style="width:42%"></span></div>
+      </div>
+      <div class="cap-eta"><b class="num">19:52</b><span>预计送达</span></div>
+    </div>
+  </div>
+
+  <div class="capsule c3">
+    <div class="cap-row">
+      <span class="ic ic-40">
+        <svg width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="M14 10.721v6.748c-.043 2.291-1.62 4.209-3.937 4.498a4.5 4.5 0 0 1-1.67-.103a4.52 4.52 0 0 1-2.588-1.792a4.53 4.53 0 0 1-.772-3.135c.333-2.671 2.967-4.461 5.574-3.801c.511.129.948.352 1.393.625V6.402c.052-1.309.788-2.331 2.014-2.794l4.078-1.359c.281-.073.458-.094.751-.025c.669.156 1.11.731 1.157 1.4v3.708a2.025 2.025 0 0 1-1.317 1.828Zm-4.815 4.3a2.5 2.5 0 0 0-1.553.82c-1.524 1.714-.087 4.421 2.183 4.138a2.5 2.5 0 0 0 1.553-.82c1.524-1.714.087-4.421-2.183-4.138M14 8.613l3.995-1.338L18 4.387L14.721 5.48c-.451.171-.702.519-.721 1.001Z"/></svg>
+      </span>
+      <div class="cap-main">
+        <div class="cap-title"><b>澜序电台</b><span>《山谷来信》</span></div>
+        <div class="cap-bar slim"><span class="cap-fill" style="width:58%"></span></div>
+      </div>
+      <div class="cap-eta num"><b>02:41 / 04:36</b><span>播放进度</span></div>
+    </div>
+  </div>
+
+  <div class="sec-label">快捷开关</div>
+  <div class="tiles">
+    <button class="tile is-on" aria-pressed="true">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="M11.741 18.966a1 1 0 0 1-.607-.466c-.442-.765.297-1.691 1.135-1.466c.254.068.475.238.607.466c.442.765-.297 1.691-1.135 1.466m1.866-3.498a3.03 3.03 0 0 0-3.214 0c-.345.219-.598.594-1.016.682a1.01 1.01 0 0 1-1.204-1.033c.039-.716 1.068-1.336 1.627-1.61c1.853-.908 4.237-.571 5.696.92c.608.622.312 1.693-.613 1.743c-.559.031-.851-.432-1.276-.702m2.429-3.187A7.06 7.06 0 0 0 9 11.674a7 7 0 0 0-1.509.973c-.128.107-.463.467-.685.583c-.67.349-1.494-.174-1.462-.929c.022-.53.489-.875.856-1.185a9 9 0 0 1 1.941-1.25c2.906-1.38 6.424-1.076 9.05.78l.608.47c.278.234.691.544.812.928c.226.721-.434 1.44-1.172 1.275c-.394-.088-.638-.426-.93-.672Zm2.583-3.067c-2.991-2.256-7.037-2.83-10.538-1.495c-.965.368-1.876.873-2.7 1.495l-.597.484c-.061.053-.561.573-.8.7c-.667.355-1.495-.163-1.469-.918c.01-.278.131-.499.317-.696l.638-.596a13 13 0 0 1 2.232-1.564c3.877-2.15 8.719-2.15 12.596 0c.796.441 1.545.967 2.232 1.564c.019.018.656.562.803.797c.462.74-.223 1.7-1.073 1.504c-.431-.1-.74-.527-1.044-.791Z"/></svg>
+      Wi-Fi<small>湖畔 5G</small>
+    </button>
+    <button class="tile is-on" aria-pressed="true">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="M10.333 12L5.4 8.3c-.413-.355-.543-.943-.2-1.4s.944-.498 1.4-.2L11 10V3c.04-.576.483-1.051 1.09-.996c.212.019.334.082.51.196l6 4.5c.532.457.532 1.143 0 1.6L13.667 12l4.933 3.7c.532.457.532 1.143 0 1.6l-6 4.5c-.176.114-.298.177-.51.196c-.607.055-1.05-.42-1.09-.996v-7l-4.4 3.3c-.456.298-1.057.257-1.4-.2s-.213-1.045.2-1.4ZM13 19l3.333-2.5L13 14Zm0-9l3.333-2.5L13 5Zm4.741 2.966c-.842-.226-.996-1.396-.241-1.832c.175-.101.302-.121.5-.134h2c.36.024.68.178.866.5c.132.228.168.504.1.759c-.122.453-.515.711-.966.741h-2Zm-14 0c-.842-.226-.996-1.396-.241-1.832c.175-.101.302-.121.5-.134h2c.36.024.68.178.866.5c.132.228.168.504.1.759c-.122.453-.515.711-.966.741H4Z"/></svg>
+      蓝牙<small>已连 2 台</small>
+    </button>
+    <button class="tile" aria-pressed="false">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="M11.026 11.771c.209-.895 1.47-1.035 1.872-.211A1 1 0 0 1 13 12v2c-.022.383-.206.725-.56.898c-.693.339-1.398-.169-1.44-.898v-2ZM16 11.322V20c-.01.245-.024.399-.102.632c-.276.833-1.042 1.334-1.898 1.368h-4c-.641-.026-1.229-.293-1.614-.819C8.129 20.83 8.017 20.43 8 20v-8.678C5.491 10.041 4.064 7.829 4 5V3.5c.02-.446.186-.854.534-1.147A1.48 1.48 0 0 1 5.5 2h13c.271.012.52.066.757.205c.472.276.719.76.743 1.295V5c-.064 2.829-1.491 5.041-4 6.322M14 20v-9.341c.049-.94.926-.979 1.588-1.38c.901-.546 1.544-1.338 1.994-2.279H6.418c.45.941 1.093 1.733 1.994 2.279c.662.401 1.539.44 1.588 1.38V20Zm4-16H6v1h12Z"/></svg>
+      手电筒<small>未开启</small>
+    </button>
+    <button class="tile" aria-pressed="false">
+      <svg width="21" height="21" viewBox="0 0 24 24"><path fill="currentColor" d="M10.625 20.896a9 9 0 0 1-3.67-1.443a9.06 9.06 0 0 1-3.259-3.982a9 9 0 0 1-.42-1.26c-.164-.651-.327-1.384.419-1.736c.195-.092.419-.118.63-.074c.274.057.521.206.787.294l.607.167c.428.094.842.137 1.281.138a6.03 6.03 0 0 0 4.777-2.369a6.03 6.03 0 0 0 1.188-4.282a6 6 0 0 0-.269-1.237c-.188-.568-.537-1.046-.105-1.603a1 1 0 0 1 .331-.276c.198-.103.411-.127.63-.097c1.457.2 3.024.979 4.153 1.905c5.506 4.515 3.804 13.395-2.988 15.542a9.1 9.1 0 0 1-4.092.313m-5.001-6.015a7.1 7.1 0 0 0 1.849 2.457a7 7 0 0 0 3.887 1.633c4.849.439 8.686-4.14 7.387-8.84a7 7 0 0 0-1.409-2.658a7.1 7.1 0 0 0-2.457-1.849c.089.683.148 1.343.092 2.032c-.294 3.636-3.074 6.653-6.675 7.239c-.901.147-1.774.104-2.674-.014"/></svg>
+      勿扰<small>22:00 自动</small>
+    </button>
+  </div>
+
+  <div class="card stat-card" style="margin-top:18px">
+    <div class="stats">
+      <div class="stat">
+        <span class="v num thin">72<i>%</i></span>
+        <span class="l">电量 · 预计续航 9 小时 42 分</span>
+        <span class="s num">剩余 4,176 mAh</span>
+      </div>
+      <div class="stat">
+        <span class="v num thin">8,432<i>步</i></span>
+        <span class="l">今日步数 · 目标 10,000</span>
+        <span class="s num">Watch S3 已同步</span>
+      </div>
+      <div class="stat">
+        <span class="v num thin">3 小时 26 分</span>
+        <span class="l">今日屏幕时间</span>
+        <span class="s num">较昨日 +13%</span>
+      </div>
+    </div>
+    <div class="usage">
+      <div class="u-bar num">
+        <i style="width:40%;background:#2A63F5"></i>
+        <i style="width:36%;background:#7FA3F3"></i>
+        <i style="width:24%;background:#D4DCE9"></i>
+      </div>
+      <div class="u-legend num">
+        <span><em style="background:#2A63F5"></em>社交 82 分</span>
+        <span><em style="background:#7FA3F3"></em>视频 74 分</span>
+        <span><em style="background:#D4DCE9"></em>其他 50 分</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card list-card" style="margin-top:14px">
+    <div class="row-item">
+      <span class="ic ic-34">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path fill="currentColor" d="m16.975 9.564l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm3.483-3.518c.9.21 1.49.995 1.542 1.897v11.448c-.026.444-.153.845-.435 1.197c-.377.471-.915.711-1.508.745H6.943c-.593-.034-1.131-.274-1.508-.745c-.282-.352-.409-.753-.435-1.197V7.943c.063-1.1.843-1.88 1.943-1.943h13.114ZM7 18.676l.006.651h12.988l.006-.65l-2.375-2.376l-.354.354c.14.16.257.29.314.503c.195.73-.495 1.42-1.225 1.225c-.195-.053-.299-.128-.448-.259c-.268-.235-.511-.511-.763-.763l-3.417-3.417Zm.006-10.67L7 15.848l3.942-3.942l.46-.264h.661l.459.264l3.335 3.335l.978-.978l.46-.264h.66l.46.264L20 15.848l-.006-7.842Zm11.253-4.972c1.098.294.945 1.887-.259 1.966H5.04c-.23.009-.44.057-.628.195c-.28.204-.398.509-.412.845V17c-.057.869-1.052 1.362-1.707.707c-.197-.196-.275-.436-.293-.707V5.96C2.067 4.29 3.29 3.067 4.96 3H18Z"/></svg>
+      </span>
+      <div class="row-txt"><b>壁纸与样式</b><span>日暮 · 随时刻流动的氛围渐变</span></div>
+      <svg class="chev" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="m12.414 12l-2.121-2.121c-.423-.482-.381-1.234.207-1.573c.407-.235.867-.139 1.207.158l2.828 2.829c.378.43.378.984 0 1.414l-2.828 2.829c-.149.13-.254.206-.448.258c-.73.196-1.421-.494-1.225-1.224c.052-.195.128-.3.259-.449Z"/></svg>
+    </div>
+    <div class="row-item">
+      <span class="ic ic-34 ic-gray">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path fill="currentColor" d="M20.095 12.595c.323-.612 1.085-.829 1.612-.302c.124.124.213.279.259.448L22 13v6c-.072 1.095-1.396 1.369-1.905.405c-2.681 1.597-6.097-.248-6.097-3.405a4.01 4.01 0 0 1 1.556-3.168A4 4 0 0 1 18 11.998c.75 0 1.454.215 2.095.597m-2.368 1.426c-.43.058-.833.26-1.14.566c-1.345 1.345-.195 3.647 1.686 3.392c.43-.058.833-.26 1.14-.566c1.345-1.345.195-3.647-1.686-3.392M5.015 16l-1.063 3.306c-.073.185-.131.3-.281.435a1 1 0 0 1-.72.258c-.678-.034-1.059-.684-.903-1.305L6.415 5.109c.259-.66.859-1.117 1.585-1.117s1.326.457 1.585 1.117l4.367 13.585c.184.734-.375 1.454-1.163 1.283a1 1 0 0 1-.741-.671L10.985 16Zm.643-2h4.684L8 6.712Z"/></svg>
+      </span>
+      <div class="row-txt"><b>显示与字体</b><span>全局字号 · 自适应字重</span></div>
+      <svg class="chev" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="m12.414 12l-2.121-2.121c-.423-.482-.381-1.234.207-1.573c.407-.235.867-.139 1.207.158l2.828 2.829c.378.43.378.984 0 1.414l-2.828 2.829c-.149.13-.254.206-.448.258c-.73.196-1.421-.494-1.225-1.224c.052-.195.128-.3.259-.449Z"/></svg>
+    </div>
+    <div class="row-item">
+      <span class="ic ic-34">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path fill="currentColor" d="M10.625 20.896a9 9 0 0 1-3.67-1.443a9.06 9.06 0 0 1-3.259-3.982a9 9 0 0 1-.42-1.26c-.164-.651-.327-1.384.419-1.736c.195-.092.419-.118.63-.074c.274.057.521.206.787.294l.607.167c.428.094.842.137 1.281.138a6.03 6.03 0 0 0 4.777-2.369a6.03 6.03 0 0 0 1.188-4.282a6 6 0 0 0-.269-1.237c-.188-.568-.537-1.046-.105-1.603a1 1 0 0 1 .331-.276c.198-.103.411-.127.63-.097c1.457.2 3.024.979 4.153 1.905c5.506 4.515 3.804 13.395-2.988 15.542a9.1 9.1 0 0 1-4.092.313m-5.001-6.015a7.1 7.1 0 0 0 1.849 2.457a7 7 0 0 0 3.887 1.633c4.849.439 8.686-4.14 7.387-8.84a7 7 0 0 0-1.409-2.658a7.1 7.1 0 0 0-2.457-1.849c.089.683.148 1.343.092 2.032c-.294 3.636-3.074 6.653-6.675 7.239c-.901.147-1.774.104-2.674-.014"/></svg>
+      </span>
+      <div class="row-txt"><b>专注模式</b><span>勿扰 22:00 – 07:30 · 睡眠转场</span></div>
+      <svg class="chev" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="m12.414 12l-2.121-2.121c-.423-.482-.381-1.234.207-1.573c.407-.235.867-.139 1.207.158l2.828 2.829c.378.43.378.984 0 1.414l-2.828 2.829c-.149.13-.254.206-.448.258c-.73.196-1.421-.494-1.225-1.224c.052-.195.128-.3.259-.449Z"/></svg>
+    </div>
+    <div class="row-item">
+      <span class="ic ic-34 ic-gray">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path fill="currentColor" d="M19.75 4.838A2.03 2.03 0 0 1 21 6.642v5.435l-.033.759c-.275 3.173-2.131 5.788-4.923 7.26l-3.443 1.721c-.299.122-.5.17-.833.118l-.369-.118l-3.443-1.721c-.911-.48-1.739-1.066-2.454-1.811c-1.629-1.7-2.451-3.87-2.502-6.208V6.642c.02-.397.123-.761.352-1.091s.533-.554.898-.713l7.104-2.664l.407-.099c.348-.042.56-.001.885.099ZM5.005 6.696L5 6.744v5.29c.049 2.25 1.011 4.3 2.84 5.65c.901.666 2.257 1.246 3.16 1.698V4.443ZM13 19.382c.903-.452 2.259-1.032 3.16-1.698c1.829-1.35 2.791-3.4 2.84-5.65v-5.29l-.005-.048L13 4.443Z"/></svg>
+      </span>
+      <div class="row-txt"><b>隐私与安全</b><span>指纹解锁 · 支付保护已开启</span></div>
+      <svg class="chev" width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="m12.414 12l-2.121-2.121c-.423-.482-.381-1.234.207-1.573c.407-.235.867-.139 1.207.158l2.828 2.829c.378.43.378.984 0 1.414l-2.828 2.829c-.149.13-.254.206-.448.258c-.73.196-1.421-.494-1.225-1.224c.052-.195.128-.3.259-.449Z"/></svg>
+    </div>
+  </div>
+
+  <div class="m-foot">澜序 OS 4「漾」 · 设计风格研究用虚构演示界面</div>
+</div>
+
+<div class="dock">
+  <div class="dock-island">
+    <button class="dock-app" aria-label="浏览器">
+      <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M13 18.946V20h3l.259.034c.625.168.931.906.607 1.466c-.186.322-.506.477-.866.5H8c-.755-.049-1.269-.802-.866-1.5c.088-.152.214-.278.366-.366c.175-.101.302-.121.5-.134h3v-1.054c-2.513-.297-4.711-1.351-6.42-3.24l-.478-.57c-.412-.53-.904-1.146-.376-1.792c.166-.204.412-.336.674-.362c.689-.069.92.459 1.282.925a8 8 0 0 0 2.22 1.965c3.414 2.041 7.855 1.228 10.34-1.869c1.937-2.413 2.299-5.831.907-8.596a8 8 0 0 0-.986-1.507l-.399-.446c-.263-.274-.614-.5-.725-.886c-.209-.726.469-1.429 1.202-1.246c.389.096.713.482.965.744a10 10 0 0 1 2.67 5.353c.73 4.596-1.834 9.134-6.155 10.867c-.879.352-1.783.551-2.721.66m4.169-14.668a7.02 7.02 0 0 1 1.8 4.049c.495 5.192-4.687 9.107-9.545 7.185a7 7 0 0 1-2.593-1.79a7.02 7.02 0 0 1-1.8-4.049C4.536 4.481 9.718.566 14.576 2.489a7 7 0 0 1 2.593 1.789m-5.652-.254a5 5 0 0 0-2.888 1.285c-3.532 3.228-.905 9.121 3.854 8.667a5 5 0 0 0 2.888-1.285c3.532-3.228.904-9.12-3.854-8.667"/></svg>
+    </button>
+    <button class="dock-app" aria-label="相机">
+      <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12.582 7.532a5.03 5.03 0 0 1 2.955 1.431a5.03 5.03 0 0 1 1.333 2.391c.787 3.362-2.024 6.511-5.452 6.114a5.03 5.03 0 0 1-2.955-1.431a5.03 5.03 0 0 1-1.333-2.391c-.787-3.362 2.024-6.511 5.452-6.114m-.933 1.99a3 3 0 0 0-1.524.638c-2.339 1.876-.751 5.663 2.226 5.318a3 3 0 0 0 1.524-.638c2.339-1.876.751-5.663-2.226-5.318m5.767-4.527c.88.026 1.762-.045 2.641.005l.401.046c.9.21 1.49.995 1.542 1.897v12.114c-.034.593-.275 1.131-.745 1.508c-.352.282-.753.409-1.198.435H3.943c-1.1-.063-1.88-.843-1.943-1.943V6.943c.052-.902.642-1.687 1.542-1.897L3.943 5c.879-.05 1.761.021 2.641-.005c.496-.468.945-.986 1.451-1.444c.207-.188.347-.293.612-.403s.438-.134.718-.148h5.27c.514.025.949.205 1.33.551c.506.458.955.976 1.451 1.444m-8 .01c-.496.468-.945.986-1.451 1.444A2.05 2.05 0 0 1 6.635 7c-.873.043-1.755-.027-2.629.006v11.988h15.988V7.006c-.873-.032-1.756.037-2.629-.006a2.05 2.05 0 0 1-1.33-.551c-.506-.458-.955-.976-1.451-1.444Z"/></svg>
+    </button>
+    <button class="dock-app" aria-label="相册">
+      <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="m16.975 9.564l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm3.483-3.518c.9.21 1.49.995 1.542 1.897v11.448c-.026.444-.153.845-.435 1.197c-.377.471-.915.711-1.508.745H6.943c-.593-.034-1.131-.274-1.508-.745c-.282-.352-.409-.753-.435-1.197V7.943c.063-1.1.843-1.88 1.943-1.943h13.114ZM7 18.676l.006.651h12.988l.006-.65l-2.375-2.376l-.354.354c.14.16.257.29.314.503c.195.73-.495 1.42-1.225 1.225c-.195-.053-.299-.128-.448-.259c-.268-.235-.511-.511-.763-.763l-3.417-3.417Zm.006-10.67L7 15.848l3.942-3.942l.46-.264h.661l.459.264l3.335 3.335l.978-.978l.46-.264h.66l.46.264L20 15.848l-.006-7.842Zm11.253-4.972c1.098.294.945 1.887-.259 1.966H5.04c-.23.009-.44.057-.628.195c-.28.204-.398.509-.412.845V17c-.057.869-1.052 1.362-1.707.707c-.197-.196-.275-.436-.293-.707V5.96C2.067 4.29 3.29 3.067 4.96 3H18Z"/></svg>
+    </button>
+    <button class="dock-app" aria-label="设置">
+      <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12.474 8.03a3.9 3.9 0 0 1 2.02.845c3.12 2.54 1.029 7.522-2.968 7.096a3.9 3.9 0 0 1-2.02-.845c-3.12-2.54-1.029-7.522 2.968-7.096m-.747 1.991c-.43.058-.833.26-1.14.567c-1.345 1.345-.195 3.646 1.686 3.392c.43-.058.833-.26 1.14-.567c1.345-1.345.195-3.646-1.686-3.392m3.375-7.488c.414.054.809.251 1.178.429c.526.254.938.493 1.42.823c.36.246.813.538 1.046.937c.245.421.18.833.177 1.296a3.4 3.4 0 0 0 .44 1.732c.241.418.576.773.97 1.051c.605.427 1.234.519 1.474 1.309c.258.851.281 3.12-.057 3.938c-.083.2-.217.387-.379.532c-.213.189-.484.286-.728.425a3.4 3.4 0 0 0-1.28 1.247a3.4 3.4 0 0 0-.44 1.732c.002.28.053.563-.005.842a1.5 1.5 0 0 1-.269.592c-.542.707-2.515 1.821-3.384 2.023c-.803.187-1.198-.313-1.87-.623A3.3 3.3 0 0 0 12 20.503c-.482 0-.958.113-1.395.315c-.792.366-1.134.895-2.082.561c-.789-.279-1.535-.69-2.223-1.161c-.484-.331-.987-.668-1.176-1.244c-.108-.331-.049-.648-.047-.99a3.4 3.4 0 0 0-.44-1.732a3.3 3.3 0 0 0-.97-1.05c-.605-.427-1.234-.52-1.474-1.309c-.263-.868-.263-2.916 0-3.784c.067-.219.176-.404.329-.574c.232-.261.537-.368.834-.537c.42-.239.795-.556 1.083-.945a3.3 3.3 0 0 0 .623-1.667c.058-.637-.132-1.252.289-1.802c.252-.328.614-.57.949-.799c.482-.33.894-.569 1.42-.823c.396-.191.88-.442 1.347-.444c.487-.002.812.261 1.212.495A3.4 3.4 0 0 0 12 3.5c.482 0 .958-.114 1.395-.316c.581-.268 1.019-.741 1.707-.651M7.064 5.715c.119 2.215-.998 4.151-2.977 5.155a8.7 8.7 0 0 0 0 2.263c1.979 1.003 3.096 2.939 2.977 5.154c.61.468 1.248.838 1.958 1.133c1.86-1.212 4.096-1.212 5.956 0a8.6 8.6 0 0 0 1.958-1.133c-.119-2.215.998-4.15 2.977-5.154a8.7 8.7 0 0 0 0-2.263c-1.979-1.004-3.096-2.94-2.977-5.155a8.6 8.6 0 0 0-1.959-1.133c-1.859 1.212-4.095 1.212-5.954 0a8.6 8.6 0 0 0-1.959 1.133"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+  document.querySelectorAll('.tile').forEach(function(t){
+    t.addEventListener('click', function(){
+      var on = t.classList.toggle('is-on');
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>
