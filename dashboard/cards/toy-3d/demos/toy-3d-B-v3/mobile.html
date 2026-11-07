@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>波波盒 BoboBox — 每月一盒，玩出小小科学家</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Poppins", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+    background: #DFF3FF;
+    color: #1F2D3D;
+    overflow-x: hidden;
+  }
+  ::selection { background: #FFB525; color: #FFFFFF; }
+
+  /* ---------- 弹性入场 ---------- */
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(0.6) translateY(40px); }
+    62%  { opacity: 1; transform: scale(1.06) translateY(-6px); }
+    82%  { transform: scale(0.98) translateY(2px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .pop { opacity: 0; animation: popIn 0.7s cubic-bezier(0.34, 1.2, 0.5, 1) forwards; }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.15s; } .d3 { animation-delay: 0.25s; }
+  .d4 { animation-delay: 0.35s; } .d5 { animation-delay: 0.45s; } .d6 { animation-delay: 0.55s; }
+
+  /* ---------- 3D 形体动效 ---------- */
+  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
+  @keyframes floatySlow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes orbitA { 0%,100% { transform: translateY(0) rotate(3deg); } 50% { transform: translateY(-12px) rotate(-3deg); } }
+  @keyframes orbitB { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-9px) rotate(4deg); } }
+  @keyframes twinkle { 0%,100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.25); opacity: 1; } }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    8%   { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+  }
+
+  /* ---------- 顶栏 ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(223, 243, 255, 0.92);
+    backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-badge {
+    width: 44px; height: 44px; border-radius: 15px; background: #FFB525;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 18px rgba(255, 181, 37, 0.35), inset 0 -4px 0 rgba(0,0,0,0.08), inset 0 4px 0 rgba(255,255,255,0.45);
+  }
+  .logo-badge img { width: 28px; height: 28px; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.12)); }
+  .logo-name { font-size: 18px; font-weight: 700; }
+  .logo-name span { color: #2E9BD6; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: none; cursor: pointer; border-radius: 999px; font-family: inherit; font-weight: 700;
+    transition: transform 0.3s cubic-bezier(0.34, 1.3, 0.5, 1), box-shadow 0.3s ease;
+  }
+  .btn:hover { transform: translateY(-2px) scale(1.03); }
+  .btn:active { transform: translateY(0) scale(0.98); }
+  .btn-primary {
+    background: #FFB525; color: #5A3A00; font-size: 15px; padding: 11px 24px;
+    box-shadow: 0 10px 22px rgba(255, 181, 37, 0.45), inset 0 -4px 0 rgba(0,0,0,0.10), inset 0 4px 0 rgba(255,255,255,0.5);
+  }
+  .btn-blue {
+    background: #2E9BD6; color: #FFFFFF; font-size: 15px; padding: 12px 30px;
+    box-shadow: 0 12px 26px rgba(46, 155, 214, 0.4), inset 0 -4px 0 rgba(0,0,0,0.12), inset 0 4px 0 rgba(255,255,255,0.35);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 34px 22px 20px; text-align: center; position: relative; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #FFFFFF; border-radius: 999px; padding: 8px 18px;
+    font-size: 13px; font-weight: 700; color: #2E9BD6;
+    box-shadow: 0 8px 20px rgba(46, 155, 214, 0.15);
+  }
+  .hero-badge img { width: 18px; height: 18px; }
+  .hero h1 { margin: 20px auto 12px; font-size: 34px; line-height: 1.3; font-weight: 700; letter-spacing: 0.5px; }
+  .hero h1 .c1 { color: #FFB525; } .hero h1 .c2 { color: #2E9BD6; }
+  .hero p { font-size: 15px; line-height: 1.7; color: #5B718A; margin-bottom: 26px; }
+  .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+  .hero-stage { position: relative; margin: 34px auto 0; width: 300px; height: 260px; }
+  .hero-main {
+    position: absolute; left: 50%; top: 16px; transform: translateX(-50%);
+    width: 200px; height: 200px; animation: floaty 4.2s ease-in-out infinite;
+    filter: drop-shadow(0 24px 24px rgba(31, 45, 61, 0.18));
+    z-index: 3;
+  }
+  .ground-shadow {
+    position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+    width: 230px; height: 38px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(46, 107, 155, 0.28) 0%, rgba(46, 107, 155, 0) 68%);
+  }
+  .orbit { position: absolute; z-index: 2; filter: drop-shadow(0 12px 12px rgba(31, 45, 61, 0.15)); }
+  .orbit img { width: 100%; height: 100%; }
+  .orbit-o1 { width: 72px; height: 72px; left: -2px; top: 66px; animation: orbitA 3.8s ease-in-out infinite; }
+  .orbit-o2 { width: 62px; height: 62px; right: 4px; top: 34px; animation: orbitB 3.4s ease-in-out infinite; }
+  .orbit-o3 { width: 56px; height: 56px; right: 46px; bottom: 20px; animation: orbitA 4.4s ease-in-out 0.6s infinite; }
+  .spark { position: absolute; z-index: 1; animation: twinkle 2.4s ease-in-out infinite; }
+  .spark img { width: 100%; height: 100%; }
+  .spark-s1 { width: 28px; height: 28px; left: 120px; top: 0; }
+  .spark-s2 { width: 22px; height: 22px; right: 76px; top: 10px; animation-delay: 0.8s; }
+
+  .hero-stats {
+    margin: 26px 22px 0; display: flex; justify-content: space-between;
+    background: #FFFFFF; border-radius: 26px; padding: 18px 12px;
+    box-shadow: 0 14px 30px rgba(46, 107, 155, 0.12);
+  }
+  .stat { flex: 1; text-align: center; }
+  .stat b { display: block; font-size: 21px; font-weight: 700; color: #2E9BD6; }
+  .stat b em { font-style: normal; color: #FFB525; }
+  .stat span { font-size: 11px; color: #5B718A; }
+
+  /* ---------- 彩纸 ---------- */
+  .confetti {
+    position: fixed; top: 0; width: 9px; height: 13px; border-radius: 4px;
+    pointer-events: none; z-index: 1; animation: confettiFall linear infinite;
+  }
+
+  /* ---------- 区块 ---------- */
+  section { padding: 58px 22px 12px; }
+  .sec-head { margin-bottom: 32px; }
+  .sec-head h2 { font-size: 26px; font-weight: 700; letter-spacing: 0.5px; }
+  .sec-head h2 .c1 { color: #FFB525; } .sec-head h2 .c2 { color: #2E9BD6; }
+  .sec-head p { margin-top: 8px; font-size: 14px; color: #5B718A; line-height: 1.7; }
+
+  /* 特性：横向卡片流（移动习惯） */
+  .features { display: flex; gap: 16px; overflow-x: auto; padding: 4px 22px 26px; margin: 0 -22px; scroll-snap-type: x mandatory; }
+  .features::-webkit-scrollbar { display: none; }
+  .feature {
+    scroll-snap-align: center; flex: 0 0 240px;
+    background: #FFFFFF; border-radius: 30px; padding: 30px 24px; text-align: center;
+    box-shadow: 0 16px 36px rgba(46, 107, 155, 0.12);
+  }
+  .feature-icon {
+    width: 92px; height: 92px; margin: 0 auto 18px; border-radius: 32px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feature-icon img { width: 64px; height: 64px; filter: drop-shadow(0 8px 8px rgba(31,45,61,0.14)); animation: floatySlow 3.6s ease-in-out infinite; }
+  .fi-amber { background: #FFF1D6; } .fi-blue { background: #DCF0FB; } .fi-red { background: #FFE4DE; }
+  .feature h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .feature p { font-size: 13px; line-height: 1.75; color: #5B718A; }
+
+  /* 方案：纵向堆叠 */
+  .plans { display: flex; flex-direction: column; gap: 24px; }
+  .plan {
+    background: #FFFFFF; border-radius: 32px; padding: 30px 26px;
+    box-shadow: 0 16px 36px rgba(46, 107, 155, 0.12);
+    position: relative;
+  }
+  .plan-hot { background: #2E9BD6; color: #FFFFFF; }
+  .plan-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .plan-tag {
+    position: absolute; top: -14px; left: 24px;
+    background: #FFB525; color: #5A3A00; font-size: 12px; font-weight: 700;
+    border-radius: 999px; padding: 6px 16px;
+    box-shadow: 0 8px 16px rgba(255, 181, 37, 0.45), inset 0 -3px 0 rgba(0,0,0,0.1), inset 0 3px 0 rgba(255,255,255,0.45);
+  }
+  .plan h3 { font-size: 19px; font-weight: 700; }
+  .plan .price { font-size: 30px; font-weight: 700; }
+  .plan .price small { font-size: 13px; font-weight: 500; }
+  .plan .desc { font-size: 13px; opacity: 0.8; margin: 6px 0 16px; }
+  .plan ul { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 22px; }
+  .plan li { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.5; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #FFB525; flex: none; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), inset 0 2px 0 rgba(255,255,255,0.6); }
+  .plan-hot .dot { background: #FFFFFF; }
+  .plan .btn { width: 100%; font-size: 14px; padding: 12px 0; }
+  .plan .btn-plan { background: #FFB525; color: #5A3A00;
+    box-shadow: 0 10px 20px rgba(255, 181, 37, 0.45), inset 0 -4px 0 rgba(0,0,0,0.1), inset 0 4px 0 rgba(255,255,255,0.5); }
+  .plan:not(.plan-hot) .btn-plan { background: #DCF0FB; color: #1D6E9C; box-shadow: 0 8px 18px rgba(46, 155, 214, 0.18); }
+
+  /* 主题：2 列网格（移动端卡片栅格） */
+  .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .theme {
+    background: #FFFFFF; border-radius: 26px; padding: 24px 16px; text-align: center;
+    box-shadow: 0 14px 30px rgba(46, 107, 155, 0.12);
+    transition: transform 0.3s cubic-bezier(0.34, 1.3, 0.5, 1);
+  }
+  .theme:hover { transform: translateY(-4px) rotate(-1deg); }
+  .theme img { width: 64px; height: 64px; filter: drop-shadow(0 10px 10px rgba(31,45,61,0.15)); animation: floatySlow 3.8s ease-in-out infinite; }
+  .theme h4 { margin-top: 12px; font-size: 16px; font-weight: 700; }
+  .theme .month {
+    display: inline-block; margin-bottom: 10px; font-size: 11px; font-weight: 700;
+    color: #2E9BD6; background: #DCF0FB; border-radius: 999px; padding: 4px 12px;
+  }
+  .theme p { margin-top: 6px; font-size: 12px; color: #5B718A; line-height: 1.65; }
+
+  /* CTA */
+  .cta-banner {
+    margin: 58px 22px 26px; background: #2E9BD6; border-radius: 36px;
+    padding: 44px 28px; text-align: center; position: relative; overflow: hidden;
+    box-shadow: 0 24px 48px rgba(46, 155, 214, 0.35);
+  }
+  .cta-banner h2 { color: #FFFFFF; font-size: 24px; font-weight: 700; line-height: 1.4; }
+  .cta-banner p { color: rgba(255,255,255,0.85); font-size: 14px; margin: 10px 0 24px; line-height: 1.6; }
+  .cta-banner .floating-deco { position: absolute; filter: drop-shadow(0 8px 8px rgba(0,0,0,0.15)); }
+  .fd1 { width: 58px; left: -8px; top: 16%; animation: floaty 4s ease-in-out infinite; }
+  .fd2 { width: 50px; right: -4px; top: 12%; animation: orbitB 3.6s ease-in-out infinite; }
+  .fd3 { width: 44px; left: 10%; bottom: 8%; animation: orbitA 3.8s ease-in-out 0.4s infinite; }
+  .fd4 { width: 40px; right: 10%; bottom: 12%; animation: orbitB 4.2s ease-in-out 0.8s infinite; }
+
+  /* 底部吸附订阅条（移动端习惯） */
+  .sticky-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px rgba(46, 107, 155, 0.15);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .sticky-bar .price-mini { flex: 1; }
+  .sticky-bar .price-mini b { font-size: 20px; color: #FFB525; font-weight: 700; }
+  .sticky-bar .price-mini span { display: block; font-size: 11px; color: #5B718A; }
+  .sticky-bar .btn-primary { flex: none; }
+
+  footer { background: #FFFFFF; border-radius: 32px 32px 0 0; padding: 36px 22px 110px; text-align: center; }
+  .foot-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px; }
+  .foot-logo img { width: 30px; height: 30px; }
+  .foot-logo b { font-size: 16px; font-weight: 700; }
+  .foot-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 14px; flex-wrap: wrap; }
+  .foot-links a { color: #5B718A; text-decoration: none; font-size: 13px; }
+  .foot-copy { font-size: 12px; color: #9AB0C4; line-height: 1.7; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .pop { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="confetti" style="left:8%; background:#FFB525; animation-duration:9s;"></div>
+<div class="confetti" style="left:34%; background:#2E9BD6; animation-duration:11s; animation-delay:2.5s;"></div>
+<div class="confetti" style="left:55%; background:#FF8A65; animation-duration:10s; animation-delay:5s;"></div>
+<div class="confetti" style="left:76%; background:#4CD97B; animation-duration:12s; animation-delay:1.2s;"></div>
+<div class="confetti" style="left:92%; background:#FFB525; animation-duration:9.5s; animation-delay:4s;"></div>
+
+<div class="topbar pop d1">
+  <div class="logo">
+    <div class="logo-badge"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Package/3D/package_3d.png" alt="波波盒 logo"></div>
+    <div class="logo-name">波波盒 <span>BoboBox</span></div>
+  </div>
+  <button class="btn btn-primary">订阅</button>
+</div>
+
+<header class="hero">
+  <div class="hero-badge pop d2"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sparkles/3D/sparkles_3d.png" alt="">第 42 期「磁力星球」已发货</div>
+  <h1 class="pop d3">每月一盒<span class="c1">实验玩具</span><br>玩出<span class="c2">小小科学家</span></h1>
+  <p class="pop d4">适合 4-8 岁孩子 · 每月一个科学主题<br>附讲解手册与家长引导卡</p>
+  <div class="hero-cta pop d5">
+    <button class="btn btn-blue">开始订阅 · ¥99 起</button>
+  </div>
+
+  <div class="hero-stage pop d6">
+    <div class="spark spark-s1"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Glowing%20star/3D/glowing_star_3d.png" alt=""></div>
+    <div class="spark spark-s2"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sparkles/3D/sparkles_3d.png" alt=""></div>
+    <div class="orbit orbit-o1"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Test%20tube/3D/test_tube_3d.png" alt="试管"></div>
+    <div class="orbit orbit-o2"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Magnet/3D/magnet_3d.png" alt="磁铁"></div>
+    <div class="orbit orbit-o3"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Light%20bulb/3D/light_bulb_3d.png" alt="灯泡"></div>
+    <img class="hero-main" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Package/3D/package_3d.png" alt="波波盒每月订阅盒">
+    <div class="ground-shadow"></div>
+  </div>
+
+  <div class="hero-stats pop d6">
+    <div class="stat"><b><em>12,847</em></b><span>家庭订阅中</span></div>
+    <div class="stat"><b>42</b><span>期主题</span></div>
+    <div class="stat"><b><em>4.9</em></b><span>家长满意度</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head pop d2">
+    <h2>一盒三步，<span class="c1">玩</span>就是<span class="c2">学</span></h2>
+    <p>每个主题盒 = 3 个实验 + 1 套拼装 + 1 枚勋章</p>
+  </div>
+  <div class="features">
+    <div class="feature pop d3">
+      <div class="feature-icon fi-amber"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Alembic/3D/alembic_3d.png" alt="蒸馏瓶"></div>
+      <h3>动手做实验</h3>
+      <p>安全配比材料包，配图解手册，独立完成「彩虹密度塔」「隐形墨水」等小实验。</p>
+    </div>
+    <div class="feature pop d4">
+      <div class="feature-icon fi-blue"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Puzzle%20piece/3D/puzzle_piece_3d.png" alt="拼块"></div>
+      <h3>拼装小玩具</h3>
+      <p>卡扣式结构件无需工具，每月拼出一个会动的装置，比如风力小车和液压手臂。</p>
+    </div>
+    <div class="feature pop d5">
+      <div class="feature-icon fi-red"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Trophy/3D/trophy_3d.png" alt="奖杯"></div>
+      <h3>收集成长勋章</h3>
+      <p>每期一枚主题徽章，攒齐 12 枚兑换年度科学小达人奖座，成就感看得见。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head pop d2">
+    <h2>选一个<span class="c1">适合你家</span>的方案</h2>
+    <p>随时暂停或取消，寄丢免费补发</p>
+  </div>
+  <div class="plans">
+    <div class="plan plan-hot pop d3">
+      <div class="plan-tag">最受欢迎</div>
+      <div class="plan-row"><h3>月月订阅</h3><div class="price">¥79<small> /月</small></div></div>
+      <div class="desc">每月 15 号自动发货</div>
+      <ul>
+        <li><span class="dot"></span>每月主题盒 × 1，月月不重样</li>
+        <li><span class="dot"></span>专属线上小课堂回看</li>
+        <li><span class="dot"></span>勋章收集册 + 生日彩蛋盒</li>
+        <li><span class="dot"></span>随时暂停，跳过某月主题</li>
+      </ul>
+      <button class="btn btn-plan">订阅月月方案</button>
+    </div>
+    <div class="plan pop d4">
+      <div class="plan-row"><h3>体验盒</h3><div class="price">¥99<small> / 单盒</small></div></div>
+      <div class="desc">先玩一盒试试手感</div>
+      <ul>
+        <li><span class="dot"></span>当月主题盒 × 1</li>
+        <li><span class="dot"></span>图解手册 + 家长引导卡</li>
+        <li><span class="dot"></span>全国包邮</li>
+      </ul>
+      <button class="btn btn-plan">选体验盒</button>
+    </div>
+    <div class="plan pop d5">
+      <div class="plan-row"><h3>年卡全家桶</h3><div class="price">¥828<small> /年</small></div></div>
+      <div class="desc">12 盒一次锁定，立省 ¥120</div>
+      <ul>
+        <li><span class="dot"></span>含月月订阅全部权益</li>
+        <li><span class="dot"></span>限定周年纪念盒 × 1</li>
+        <li><span class="dot"></span>二胎家庭可加购兄弟包</li>
+      </ul>
+      <button class="btn btn-plan">选年卡</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head pop d2">
+    <h2>近四期<span class="c2">主题</span>一览</h2>
+    <p>每期一个科学世界，像拆礼物一样拆知识</p>
+  </div>
+  <div class="themes">
+    <div class="theme pop d3">
+      <span class="month">第 42 期 · 本月</span>
+      <img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Magnet/3D/magnet_3d.png" alt="磁铁">
+      <h4>磁力星球</h4>
+      <p>自制指南针、磁悬浮笔架，探索看不见的磁场。</p>
+    </div>
+    <div class="theme pop d4">
+      <span class="month">第 41 期</span>
+      <img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Telescope/3D/telescope_3d.png" alt="望远镜">
+      <h4>夜空侦探</h4>
+      <p>组装纸筒星象仪，认识北斗七星与月相变化。</p>
+    </div>
+    <div class="theme pop d5">
+      <span class="month">第 40 期</span>
+      <img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Rocket/3D/rocket_3d.png" alt="火箭">
+      <h4>气压发射场</h4>
+      <p>用气泡片和水压发射小火箭，理解反作用力。</p>
+    </div>
+    <div class="theme pop d6">
+      <span class="month">第 39 期</span>
+      <img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Abacus/3D/abacus_3d.png" alt="算珠">
+      <h4>数学游乐场</h4>
+      <p>齿轮计数器和骰子概率游戏，把算术玩成闯关。</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner pop d2">
+  <img class="floating-deco fd1" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bell/3D/bell_3d.png" alt="">
+  <img class="floating-deco fd2" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Party%20popper/3D/party_popper_3d.png" alt="">
+  <img class="floating-deco fd3" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Test%20tube/3D/test_tube_3d.png" alt="">
+  <img class="floating-deco fd4" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Light%20bulb/3D/light_bulb_3d.png" alt="">
+  <h2>下个月的科学冒险，正在装盒</h2>
+  <p>本月订阅的家庭，11 月 15 日收到「磁力星球」主题盒</p>
+  <button class="btn btn-primary" style="background:#FFB525;">立即加入 · 首盒 8 折</button>
+</div>
+
+<footer>
+  <div class="foot-logo">
+    <img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Package/3D/package_3d.png" alt="波波盒">
+    <b>波波盒 BoboBox</b>
+  </div>
+  <div class="foot-links"><a href="#top">怎么玩</a><a href="#top">会员方案</a><a href="#top">每月主题</a><a href="#top">家长安全说明</a></div>
+  <div class="foot-copy">© 2026 波波盒 · 本页面为风格演示，数据均为虚构</div>
+</footer>
+
+<div class="sticky-bar">
+  <div class="price-mini"><b>¥79 /月</b><span>下期 11 月 15 日发货</span></div>
+  <button class="btn btn-primary">立即订阅</button>
+</div>
+
+</body>
+</html>

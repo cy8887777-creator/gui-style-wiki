@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>澜桥支付 · 开发者文档 — 移动版</title>
+<style>
+:root{
+  --ink:#0A2540;
+  --ink-70:rgba(10,37,64,.70);
+  --ink-55:rgba(10,37,64,.55);
+  --blurple:#635BFF;
+  --cyan:#00D4FF;
+  --line:rgba(10,37,64,.10);
+  --radius:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:#FFFFFF;line-height:1.7;font-size:15px;
+}
+code,pre,.mono{font-family:"SF Mono",SFMono-Regular,ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+a{color:var(--blurple);text-decoration:none}
+button{font-family:inherit}
+
+/* ---------- 顶栏 + 抽屉 ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;height:54px;padding:0 16px;gap:10px}
+.menu-btn{background:none;border:none;cursor:pointer;padding:6px;display:flex}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--ink)}
+.brand svg{display:block}
+.topbar .btn-primary{margin-left:auto;padding:8px 14px;font-size:13px}
+.drawer-mask{position:fixed;inset:0;background:rgba(10,37,64,.45);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:70}
+.drawer{position:fixed;left:0;top:0;bottom:0;width:min(78vw,320px);background:#FFFFFF;z-index:80;transform:translateX(-102%);transition:transform .28s ease;padding:20px;overflow-y:auto}
+body.open .drawer{transform:none}
+body.open .drawer-mask{opacity:1;pointer-events:auto}
+.drawer h4{font-size:12px;letter-spacing:.14em;color:var(--ink-55);margin:20px 0 10px;font-weight:600}
+.drawer h4:first-of-type{margin-top:26px}
+.drawer ul{list-style:none}
+.drawer li a{display:block;padding:10px 12px;border-radius:var(--radius);color:var(--ink-70);font-size:15px;font-weight:500}
+.drawer li a.on{background:rgba(99,91,255,.08);color:var(--blurple)}
+.drawer .close{position:absolute;right:12px;top:16px;background:none;border:none;font-size:20px;color:var(--ink-55);cursor:pointer;line-height:1}
+
+/* ---------- 渐变带 ---------- */
+.hero{position:relative;background:var(--ink);color:#FFF;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px}
+.aurora{position:absolute;left:-30%;right:-30%;top:-45%;height:150%;transform:skewY(-12deg) rotate(-12deg);
+  background:
+   radial-gradient(46% 60% at 20% 40%,rgba(99,91,255,.85) 0%,rgba(99,91,255,0) 70%),
+   radial-gradient(42% 55% at 52% 32%,rgba(91,120,255,.75) 0%,rgba(91,120,255,0) 72%),
+   radial-gradient(48% 60% at 80% 44%,rgba(0,212,255,.72) 0%,rgba(0,212,255,0) 70%);
+  filter:blur(24px);opacity:.8;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{
+  0%{transform:skewY(-12deg) rotate(-12deg) translateX(-4%)}
+  100%{transform:skewY(-12deg) rotate(-12deg) translateX(6%)}
+}
+.hero-inner{position:relative;padding:44px 20px 40px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;color:rgba(255,255,255,.72);text-transform:uppercase}
+.hero h1{font-size:27px;line-height:1.35;font-weight:700;margin:12px 0 12px;letter-spacing:-.01em}
+.hero p.lead{font-size:14.5px;color:rgba(255,255,255,.78);margin-bottom:24px}
+.hero-actions{display:flex;flex-direction:column;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;border-radius:var(--radius);font-weight:600;transition:opacity .2s ease}
+.btn-white{background:#FFFFFF;color:var(--ink);padding:12px 20px;font-size:15px;box-shadow:0 6px 18px rgba(10,37,64,.28)}
+.btn-ghost{background:transparent;color:#FFF;border:1px solid rgba(255,255,255,.35);padding:12px 20px;font-size:15px}
+.btn:hover{opacity:.88}
+.btn-primary{background:linear-gradient(120deg,var(--blurple) 0%,#5B78FF 45%,var(--cyan) 100%);color:#FFF;padding:8px 14px;font-size:13px}
+.hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.14);margin-top:32px;border:1px solid rgba(255,255,255,.14);border-radius:8px;overflow:hidden}
+.hero-meta div{background:var(--ink);padding:12px 14px}
+.hero-meta b{display:block;font-size:18px;font-weight:700}
+.hero-meta span{font-size:11.5px;color:rgba(255,255,255,.62)}
+
+/* ---------- 文档正文（单列流式） ---------- */
+.pagebody{padding:28px 20px 48px}
+.doc h2{font-size:21px;font-weight:700;margin:36px 0 8px;padding-top:8px;scroll-margin-top:70px}
+.doc h2:first-child{margin-top:0}
+.doc p{color:var(--ink-70);margin:10px 0;font-size:14.5px}
+.doc p b{color:var(--ink)}
+.callout{display:flex;gap:10px;background:rgba(99,91,255,.06);border:1px solid rgba(99,91,255,.22);border-radius:var(--radius);padding:12px 14px;font-size:13.5px;color:var(--ink-70);margin:16px 0}
+.callout svg{flex:none;margin-top:2px}
+.steps{list-style:none;counter-reset:s;margin:16px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 20px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--blurple);color:#FFF;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steps li::after{content:"";position:absolute;left:12px;top:30px;bottom:4px;width:1px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-size:14.5px;color:var(--ink)}
+.steps span{font-size:13.5px;color:var(--ink-70)}
+.doc table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;display:block;overflow-x:auto}
+.doc th{text-align:left;font-size:11px;letter-spacing:.06em;color:var(--ink-55);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.doc td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--ink-70)}
+.doc td:first-child{color:var(--ink);font-weight:500;white-space:nowrap}
+.doc td .mono{font-size:12px;color:var(--blurple)}
+.sec-nav{display:flex;gap:8px;overflow-x:auto;padding:16px 20px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sec-nav::-webkit-scrollbar{display:none}
+.sec-nav a{flex:none;font-size:13px;font-weight:500;color:var(--ink-70);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:#FFF}
+.sec-nav a.on{background:var(--blurple);border-color:var(--blurple);color:#FFF}
+
+/* ---------- 代码卡 ---------- */
+.term{background:#0A2540;border-radius:10px;box-shadow:0 10px 24px rgba(10,37,64,.16);overflow:hidden;margin:18px 0}
+.term-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.10)}
+.term-bar i{width:9px;height:9px;border-radius:50%;display:block}
+.term-bar i:nth-child(1){background:#FF5F57}
+.term-bar i:nth-child(2){background:#FEBC2E}
+.term-bar i:nth-child(3){background:#28C840}
+.term-bar span{margin-left:8px;font-size:11px;color:rgba(255,255,255,.55);font-family:ui-monospace,monospace}
+.term pre{padding:14px 16px;font-size:11.5px;line-height:1.75;color:rgba(255,255,255,.86);overflow-x:auto}
+.tk-c{color:rgba(255,255,255,.40)}
+.tk-k{color:#7DD3FC}
+.tk-s{color:#86EFAC}
+.tk-f{color:#C4B5FD}
+.tk-n{color:#FDBA74}
+
+/* ---------- 底部锚点栏 ---------- */
+.fab{position:sticky;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center}
+.fab .btn-deep{flex:1;background:var(--blurple);color:#FFF;padding:11px 16px;font-size:14px}
+.fab small{font-size:12px;color:var(--ink-55);white-space:nowrap}
+
+/* ---------- 滚动揭示 ---------- */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .aurora{animation:none}.reveal{opacity:1;transform:none;transition:none}
+  .drawer,.drawer-mask{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="打开目录">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 6h16M3 11h16M3 16h16" stroke="#0A2540" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="#" aria-label="澜桥支付">
+    <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
+      <rect x="1" y="1" width="24" height="24" rx="6" fill="#635BFF"/>
+      <path d="M6 16.5 L11 9 L15 14 L20 7.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="20" cy="7.5" r="1.6" fill="#00D4FF"/>
+    </svg>
+    澜桥支付
+  </a>
+  <a class="btn btn-primary" href="#quickstart">接入控制台</a>
+</nav>
+
+<div class="drawer-mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <button class="close" id="closeBtn" aria-label="关闭目录">×</button>
+  <a class="brand" href="#" style="margin-top:4px">
+    <svg width="24" height="24" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" fill="#635BFF"/><path d="M6 16.5 L11 9 L15 14 L20 7.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="7.5" r="1.6" fill="#00D4FF"/></svg>
+    开发者文档
+  </a>
+  <h4>本页目录</h4>
+  <ul>
+    <li><a href="#quickstart" class="on">快速开始</a></li>
+    <li><a href="#pricing">费率与结算</a></li>
+    <li><a href="#webhook">Webhook 事件</a></li>
+    <li><a href="#errorcodes">错误码</a></li>
+    <li><a href="#limits">速率限制</a></li>
+  </ul>
+  <h4>更多</h4>
+  <ul>
+    <li><a href="#">API 参考</a></li>
+    <li><a href="#">SDK 下载</a></li>
+    <li><a href="#">系统状态</a></li>
+    <li><a href="#">登录控制台</a></li>
+  </ul>
+</aside>
+
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="aurora"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Cross-border Payments API · v2.6</p>
+    <h1>三行代码，接入覆盖 38 国的跨境收款网络</h1>
+    <p class="lead">澜桥支付为 SaaS 与跨境电商提供统一的收款、分账与结汇 API。沙箱即时开通，生产审核平均 1.8 个工作日。</p>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="#quickstart">开始接入</a>
+      <a class="btn btn-ghost" href="#errorcodes">查看 API 参考</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>99.99%</b><span>近 12 个月可用性</span></div>
+      <div><b>217 ms</b><span>下单 P95 延迟</span></div>
+      <div><b>38 国</b><span>持牌收单覆盖</span></div>
+      <div><b>12 亿</b><span>2025 清算额（USD）</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="sec-nav" id="secNav">
+  <a href="#quickstart" class="on">快速开始</a>
+  <a href="#pricing">费率与结算</a>
+  <a href="#webhook">Webhook</a>
+  <a href="#errorcodes">错误码</a>
+  <a href="#limits">速率限制</a>
+</div>
+
+<main class="pagebody doc">
+  <section id="quickstart">
+    <h2>快速开始</h2>
+    <p>所有接口以 <b>API Key</b> 鉴权，密钥在控制台「开发者 → 密钥管理」页生成，分 <b>test</b> 与 <b>live</b> 两个环境。</p>
+    <ol class="steps">
+      <li><b>获取密钥</b><span>注册后自动创建沙箱商户号 <code class="mono">lq_test_9f3K</code> 并下发测试密钥。</span></li>
+      <li><b>创建收款单</b><span>调用 <code class="mono">POST /v2/checkout/sessions</code> 生成收银台链接。</span></li>
+      <li><b>监听回调</b><span>配置 Webhook 地址，接收 <code class="mono">payment.succeeded</code> 并核对签名。</span></li>
+    </ol>
+    <div class="callout">
+      <svg width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" stroke="#635BFF" stroke-width="1.4"/><path d="M9 8v4.2M9 5.6v.2" stroke="#635BFF" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>沙箱用测试卡号 <code class="mono">4242 4242 4242 4242</code> 可模拟支付成败路径，不产生真实资金流。</span>
+    </div>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>quickstart.sh</span></div>
+      <pre><span class="tk-c"># 创建一笔 128.00 USD 收款单</span>
+curl https://api.lanqiaopay.cn/v2/checkout/sessions \
+  -H <span class="tk-s">"Authorization: Bearer lq_test_9f3K"</span> \
+  -d amount=<span class="tk-n">12800</span> \
+  -d currency=<span class="tk-s">usd</span> \
+  -d idempotency_key=<span class="tk-s">ord_20261107_0042</span></pre>
+    </div>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>server.js</span></div>
+      <pre><span class="tk-k">import</span> Lanqiao <span class="tk-k">from</span> <span class="tk-s">"@lanqiao/node"</span>;
+<span class="tk-k">const</span> lq = <span class="tk-k">new</span> <span class="tk-f">Lanqiao</span>(process.env.<span class="tk-n">LQ_KEY</span>);
+
+<span class="tk-k">const</span> session = <span class="tk-k">await</span> lq.checkout.<span class="tk-f">create</span>({
+  amount: <span class="tk-n">12800</span>,
+  currency: <span class="tk-s">"usd"</span>,
+  success_url: <span class="tk-s">"https://shop.demo.cn/paid"</span>,
+});
+console.<span class="tk-f">log</span>(session.url);
+<span class="tk-c">// =&gt; https://pay.lanqiaopay.cn/cs/9dKq2A</span></pre>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>费率与结算</h2>
+    <p>费率按结算币种分档，无月费与接入费，量级达标后自动降档。</p>
+    <table>
+      <thead><tr><th>结算币种</th><th>标准费率</th><th>月流水 50 万 USD+</th><th>结算周期</th></tr></thead>
+      <tbody>
+        <tr><td>USD 美元</td><td><span class="mono">0.8%</span></td><td><span class="mono">0.55%</span></td><td>T+2</td></tr>
+        <tr><td>EUR 欧元</td><td><span class="mono">0.9%</span></td><td><span class="mono">0.62%</span></td><td>T+2</td></tr>
+        <tr><td>JPY 日元</td><td><span class="mono">1.0%</span></td><td><span class="mono">0.70%</span></td><td>T+3</td></tr>
+        <tr><td>CNY 人民币结汇</td><td><span class="mono">0.4%</span></td><td><span class="mono">0.28%</span></td><td>T+1</td></tr>
+      </tbody>
+    </table>
+    <p>换算按 15:00（UTC+8）中间价加 <b>0.35%</b> 点差，明细随结算单逐笔导出。</p>
+  </section>
+
+  <section id="webhook">
+    <h2>Webhook 事件</h2>
+    <p>事件经 HTTPS POST 推送，<code class="mono">Lq-Signature</code> 为 HMAC-SHA256 签名；失败按 1s / 5s / 30s / 5min 重试 8 次。</p>
+    <table>
+      <thead><tr><th>事件</th><th>触发时机</th></tr></thead>
+      <tbody>
+        <tr><td><span class="mono">payment.succeeded</span></td><td>支付成功，资金进入待结算余额</td></tr>
+        <tr><td><span class="mono">payment.failed</span></td><td>支付失败或 3D 验证被拒</td></tr>
+        <tr><td><span class="mono">payout.paid</span></td><td>结算款已出账至绑定银行账户</td></tr>
+        <tr><td><span class="mono">refund.settled</span></td><td>退款清算完成，含手续费回冲</td></tr>
+      </tbody>
+    </table>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>webhook.js</span></div>
+      <pre>lq.webhooks.<span class="tk-f">on</span>(<span class="tk-s">"payment.succeeded"</span>,
+  <span class="tk-k">async</span> (event) =&gt; {
+    <span class="tk-k">await</span> orders.<span class="tk-f">markPaid</span>(
+      event.data.order_no);
+  });</pre>
+    </div>
+  </section>
+
+  <section id="errorcodes">
+    <h2>错误码</h2>
+    <p>非 2xx 响应统一返回 <code class="mono">code / message / doc_url</code> 三字段。</p>
+    <table>
+      <thead><tr><th>code</th><th>HTTP</th><th>含义与建议</th></tr></thead>
+      <tbody>
+        <tr><td><span class="mono">card_declined</span></td><td>402</td><td>发卡行拒绝，换卡重试</td></tr>
+        <tr><td><span class="mono">currency_unsupported</span></td><td>400</td><td>先调 <span class="mono">GET /v2/capabilities</span></td></tr>
+        <tr><td><span class="mono">idempotency_conflict</span></td><td>409</td><td>同幂等键绑定了其他请求体</td></tr>
+        <tr><td><span class="mono">rate_limited</span></td><td>429</td><td>按 <span class="mono">Retry-After</span> 退避</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="limits">
+    <h2>速率限制</h2>
+    <p>生产默认 <b>100 次/秒</b>，批量查询 <b>20 次/秒</b>；响应头 <code class="mono">Lq-RateLimit-Remaining</code> 实时返回余量，压测可申请临时提升，30 分钟内生效。</p>
+  </section>
+</main>
+
+<div class="fab">
+  <small>v2.6.1 · 2026-11-02</small>
+  <a class="btn btn-deep" href="#quickstart">开始接入</a>
+</div>
+
+<script>
+(function(){
+  var body=document.body;
+  document.getElementById('menuBtn').addEventListener('click',function(){body.classList.add('open')});
+  document.getElementById('closeBtn').addEventListener('click',function(){body.classList.remove('open')});
+  document.getElementById('mask').addEventListener('click',function(){body.classList.remove('open')});
+  document.querySelectorAll('.drawer a').forEach(function(a){
+    a.addEventListener('click',function(){body.classList.remove('open')});
+  });
+  var navLinks=document.querySelectorAll('#secNav a');
+  navLinks.forEach(function(a){
+    a.addEventListener('click',function(){
+      navLinks.forEach(function(x){x.classList.remove('on')});
+      a.classList.add('on');
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.doc section,.term').forEach(function(el,i){
+      el.classList.add('reveal');
+      el.style.transitionDelay=(i%3)*50+'ms';
+      io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>

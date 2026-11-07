@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RASTERWERK — 构建观测平台 · 移动端</title>
+<style>
+  /* 瑞士现代主义 2.0 移动端：同网格纪律、1px 规则线、圆角 0、单一红强调 */
+  :root{
+    --ink:#141414;
+    --paper:#FBFBF9;
+    --paper-2:#F1F1EE;
+    --ink-60:rgba(20,20,20,.62);
+    --ink-40:rgba(20,20,20,.42);
+    --ink-16:rgba(20,20,20,.16);
+    --red:#DA291C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;border-radius:0;}
+  html{background:var(--paper);}
+  body{
+    font-family:"Inter","Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);background:var(--paper);
+    font-size:15px;line-height:1.7;
+  }
+  .mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;}
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--ink);color:var(--paper);}
+
+  /* ---------- 顶栏：精简导航（桌面导航收进抽屉） ---------- */
+  header.top{border-bottom:1px solid var(--ink);position:sticky;top:0;background:var(--paper);z-index:20;}
+  .top-row{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:56px;}
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo-mark{width:24px;height:24px;display:block;}
+  .logo-word{font-weight:700;font-size:15px;letter-spacing:.06em;}
+  .burger{width:44px;height:44px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .burger svg{display:block;}
+  /* 抽屉 */
+  .drawer{position:fixed;inset:56px 0 auto 0;background:var(--paper);border-bottom:1px solid var(--ink);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s linear,transform .25s linear;z-index:19;}
+  .drawer.open{transform:translateY(0);opacity:1;pointer-events:auto;}
+  .drawer a{display:block;padding:16px;border-top:1px solid var(--ink-16);font-size:14px;letter-spacing:.12em;color:var(--ink-60);}
+  .drawer a:first-child{border-top:none;}
+  .drawer a.on{color:var(--ink);}
+  .drawer .who{padding:12px 16px;font-size:11px;color:var(--ink-40);}
+
+  /* ---------- Hero：display 标题 44px 级（移动尺度），左对齐 ---------- */
+  .hero{padding:48px 16px 40px;border-bottom:1px solid var(--ink);}
+  .kicker{font-size:11px;letter-spacing:.24em;color:var(--ink-40);margin-bottom:20px;}
+  .kicker .acc{color:var(--red);}
+  h1.display{font-size:44px;line-height:1.08;font-weight:700;letter-spacing:-0.03em;margin-bottom:24px;}
+  h1.display .thin{font-weight:300;}
+  .hero-lede{color:var(--ink-60);margin-bottom:24px;}
+  .hero-meta{font-size:11px;line-height:2;color:var(--ink-40);border-top:1px solid var(--ink);padding-top:10px;margin-bottom:24px;}
+  .hero-act{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+  .btn-primary{background:var(--red);color:var(--paper);font-size:13px;font-weight:600;letter-spacing:.14em;padding:11px 24px;border:none;cursor:pointer;}
+  .btn-primary:hover{background:var(--ink);}
+  .btn-line{background:transparent;color:var(--ink);border:1px solid var(--ink);font-size:13px;letter-spacing:.14em;padding:10px 22px;cursor:pointer;}
+  .btn-line:hover{background:var(--ink);color:var(--paper);}
+  .hero-fig{margin-top:32px;}
+  .hero-fig svg{display:block;width:100%;height:auto;}
+
+  /* ---------- 指标带：2×2 细线分组 ---------- */
+  .metrics{border-bottom:1px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;}
+  .metric{padding:20px 16px;border-left:1px solid var(--ink-16);border-top:1px solid var(--ink-16);}
+  .metric:nth-child(1){border-left:none;border-top:none;}
+  .metric:nth-child(2){border-top:none;}
+  .metric:nth-child(3){border-left:none;}
+  .metric .num{font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1.15;}
+  .metric .num .u{font-size:12px;font-weight:400;color:var(--ink-40);margin-left:4px;}
+  .metric .lab{font-size:11px;letter-spacing:.14em;color:var(--ink-40);margin-top:8px;}
+  .metric .delta{font-size:11px;margin-top:4px;color:var(--ink-60);}
+  .metric .delta .up{color:var(--red);}
+
+  section{padding:56px 16px;}
+  .sec-head{margin-bottom:28px;}
+  .sec-no{font-size:12px;letter-spacing:.2em;color:var(--red);font-weight:600;display:block;margin-bottom:8px;}
+  .sec-title{font-size:26px;font-weight:700;letter-spacing:-0.02em;line-height:1.25;display:block;}
+  .sec-note{font-size:10px;color:var(--ink-40);display:block;margin-top:10px;}
+
+  /* ---------- 构建列表：桌面表格转条目列表 ---------- */
+  .item{border-top:1px solid var(--ink-16);padding:16px 0;}
+  .item:first-of-type{border-top:1px solid var(--ink);}
+  .item .l1{display:flex;justify-content:space-between;align-items:baseline;}
+  .item .id{font-size:13px;font-weight:600;}
+  .item .repo{font-size:12px;color:var(--ink-60);margin-top:2px;}
+  .item .st{font-size:11px;letter-spacing:.06em;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+  .st .dot{width:8px;height:8px;background:var(--ink);display:inline-block;}
+  .st.ok .dot{background:var(--red);}
+  .st.run .dot{background:transparent;border:1px solid var(--ink);}
+  .item .l2{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-40);margin-top:8px;}
+  .list-foot{font-size:11px;color:var(--ink-40);margin-top:16px;}
+
+  /* ---------- 越界检测：正文 + 线稿 ---------- */
+  .col-text p{margin-bottom:1.3em;color:var(--ink-60);}
+  .col-text p b{color:var(--ink);}
+  .fig{margin-top:8px;}
+  .fig svg{display:block;width:100%;height:auto;}
+  .figcap{font-size:10px;color:var(--ink-40);margin-top:10px;}
+
+  /* ---------- 深底反相区 ---------- */
+  .invert{background:var(--ink);color:var(--paper);}
+  .invert .sec-title{color:var(--paper);}
+  .inv-rows .row{display:grid;grid-template-columns:1fr 72px;column-gap:12px;align-items:center;border-top:1px solid rgba(251,251,249,.22);padding:14px 0;}
+  .inv-rows .row:first-child{border-top:1px solid var(--paper);}
+  .inv-rows .nm{font-size:12px;color:rgba(251,251,249,.85);grid-column:1 / span 2;}
+  .inv-rows .bar{grid-column:1;height:8px;position:relative;margin-top:8px;}
+  .inv-rows .bar i{position:absolute;inset:0 auto 0 0;background:var(--paper);display:block;}
+  .inv-rows .row.first .bar i{background:var(--red);}
+  .inv-rows .pc{grid-column:2;grid-row:2;text-align:right;font-size:11px;color:rgba(251,251,249,.5);margin-top:8px;}
+  .inv-note{font-size:11px;line-height:1.9;color:rgba(251,251,249,.5);border-top:1px solid var(--paper);padding-top:12px;margin-top:20px;}
+  .inv-cells{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(251,251,249,.22);margin-top:32px;}
+  .inv-cell{padding:16px 16px 16px 0;}
+  .inv-cell+.inv-cell{padding-left:16px;}
+  .inv-cell:nth-child(odd){border-right:1px solid rgba(251,251,249,.22);}
+  .inv-cell:nth-child(n+3){border-top:1px solid rgba(251,251,249,.22);}
+  .inv-cell .v{font-size:26px;font-weight:700;letter-spacing:-0.02em;}
+  .inv-cell .v small{font-size:12px;font-weight:400;color:rgba(251,251,249,.5);}
+  .inv-cell .k{font-size:10px;letter-spacing:.16em;color:rgba(251,251,249,.5);margin-top:6px;}
+  .inv-cell.hot .v{color:var(--red);}
+
+  /* ---------- CTA + 底部 Tab（移动导航习惯） ---------- */
+  .cta{padding:48px 16px;border-top:1px solid var(--ink);}
+  .cta h2{font-size:30px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;margin-bottom:20px;}
+  .cta .act{display:flex;align-items:center;gap:12px;}
+  .cta .mono{font-size:10px;color:var(--ink-40);}
+
+  footer.tabbar{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);z-index:20;}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0 12px;font-size:10px;letter-spacing:.08em;color:var(--ink-40);}
+  .tabbar a.on{color:var(--ink);}
+  .tabbar a.on svg{stroke:var(--red);}
+  .tabbar svg{display:block;}
+  .page-pad{padding-bottom:24px;}
+
+  /* 动效：淡入，短促无回弹 */
+  .fade{opacity:0;transition:opacity .3s linear;}
+  .fade.in{opacity:1;}
+  button,a{transition:background-color .3s,color .3s,border-color .3s;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="1" y="1" width="26" height="26" fill="none" stroke="#141414" stroke-width="1.5"/>
+        <line x1="1" y1="10" x2="27" y2="10" stroke="#141414" stroke-width="1.5"/>
+        <line x1="10" y1="10" x2="10" y2="27" stroke="#141414" stroke-width="1.5"/>
+        <rect x="14" y="14" width="8" height="8" fill="#DA291C"/>
+      </svg>
+      <span class="logo-word">RASTERWERK</span>
+    </div>
+    <button class="burger" id="burger" aria-label="菜单">
+      <svg width="20" height="14" viewBox="0 0 20 14"><line x1="0" y1="1" x2="20" y2="1" stroke="#141414" stroke-width="1.5"/><line x1="0" y1="7" x2="20" y2="7" stroke="#141414" stroke-width="1.5"/><line x1="0" y1="13" x2="20" y2="13" stroke="#141414" stroke-width="1.5"/></svg>
+    </button>
+  </div>
+  <nav class="drawer" id="drawer">
+    <a href="#" class="on">总览</a>
+    <a href="#">流水线</a>
+    <a href="#">构建档案</a>
+    <a href="#">网格拓扑</a>
+    <a href="#">报告</a>
+    <p class="who mono">OPS-07 · 韩青 · v3.2.1</p>
+  </nav>
+</header>
+
+<div class="hero fade in">
+  <p class="kicker mono">BUILD OBSERVATORY <span class="acc">/</span> 2026 · W45</p>
+  <h1 class="display">每次构建，<br><span class="thin">都咬在网格上。</span></h1>
+  <p class="hero-lede">把持续集成的每一次编译、测试与发布折算成一张可核对的网格：哪个环节超时、哪条依赖越界，一目了然。</p>
+  <div class="hero-meta mono">
+    接入仓库 214 个 / 18 组织<br>
+    采样窗口 2026-10-26 → 11-01<br>
+    网格规格 12 栏 · 槽距 8px
+  </div>
+  <div class="hero-act">
+    <button class="btn-primary" type="button">新建构建</button>
+    <button class="btn-line" type="button">方法论</button>
+  </div>
+  <div class="hero-fig" aria-hidden="true">
+    <svg viewBox="0 0 358 160">
+      <g stroke="rgba(20,20,20,.16)" stroke-width="1">
+        <line x1="0" y1="40" x2="358" y2="40"/><line x1="0" y1="80" x2="358" y2="80"/><line x1="0" y1="120" x2="358" y2="120"/>
+        <line x1="60" y1="0" x2="60" y2="150"/><line x1="120" y1="0" x2="120" y2="150"/>
+        <line x1="180" y1="0" x2="180" y2="150"/><line x1="240" y1="0" x2="240" y2="150"/><line x1="300" y1="0" x2="300" y2="150"/>
+      </g>
+      <polyline points="0,120 60,96 120,104 180,56 240,72 358,30" fill="none" stroke="#141414" stroke-width="1.5"/>
+      <circle cx="180" cy="56" r="3" fill="#DA291C"/>
+      <line x1="180" y1="56" x2="180" y2="12" stroke="#141414" stroke-width="1"/>
+      <text x="186" y="20" font-size="9" fill="rgba(20,20,20,.42)" font-family="Consolas,monospace">P99 · 08:42</text>
+      <line x1="300" y1="146" x2="358" y2="146" stroke="#141414" stroke-width="1"/>
+      <text x="306" y="142" font-size="9" fill="rgba(20,20,20,.42)" font-family="Consolas,monospace">+24%</text>
+    </svg>
+  </div>
+</div>
+
+<div class="metrics">
+  <div class="metric">
+    <div class="num">12,847<span class="u">次</span></div>
+    <div class="lab">本周构建</div>
+    <div class="delta">环比 <span class="up">+6.4%</span></div>
+  </div>
+  <div class="metric">
+    <div class="num">98.2<span class="u">%</span></div>
+    <div class="lab">一次通过率</div>
+    <div class="delta">环比 +0.3pt</div>
+  </div>
+  <div class="metric">
+    <div class="num">4:12<span class="u">min</span></div>
+    <div class="lab">P50 时长</div>
+    <div class="delta">环比 −18 秒</div>
+  </div>
+  <div class="metric">
+    <div class="num">17<span class="u">次</span></div>
+    <div class="lab">自动回滚</div>
+    <div class="delta">全部可溯</div>
+  </div>
+</div>
+
+<section>
+  <div class="sec-head">
+    <span class="sec-no">01</span>
+    <h2 class="sec-title">流水线档案</h2>
+    <span class="sec-note mono">最近 4 条构建，按发起时间倒序。</span>
+  </div>
+  <div class="item fade">
+    <div class="l1">
+      <div><span class="id mono">#B-12847</span><div class="repo">atlas-core · main</div></div>
+      <span class="st ok"><span class="dot"></span>通过</span>
+    </div>
+    <div class="l2"><span>发布 → 产线灰度 12%</span><span class="mono">06:48 · 1,842 / 0 失败</span></div>
+  </div>
+  <div class="item fade">
+    <div class="l1">
+      <div><span class="id mono">#B-12846</span><div class="repo">atlas-web · release/3.2</div></div>
+      <span class="st ok"><span class="dot"></span>通过</span>
+    </div>
+    <div class="l2"><span>镜像打包</span><span class="mono">03:26 · 912 / 0 失败</span></div>
+  </div>
+  <div class="item fade">
+    <div class="l1">
+      <div><span class="id mono">#B-12845</span><div class="repo">raster-cli · feat/grid-export</div></div>
+      <span class="st"><span class="dot"></span>待复核</span>
+    </div>
+    <div class="l2"><span>集成测试</span><span class="mono">05:11 · 1,020 / 3 失败</span></div>
+  </div>
+  <div class="item fade">
+    <div class="l1">
+      <div><span class="id mono">#B-12843</span><div class="repo">mesh-gateway · main</div></div>
+      <span class="st run"><span class="dot"></span>执行中</span>
+    </div>
+    <div class="l2"><span>压测门禁</span><span class="mono">09:34 · 640 / 1 失败</span></div>
+  </div>
+  <p class="list-foot mono">数据窗口 11-01 → 11-07 · 抽样 4 / 12,847</p>
+</section>
+
+<section style="padding-top:0;">
+  <div class="sec-head">
+    <span class="sec-no">02</span>
+    <h2 class="sec-title">越界检测</h2>
+    <span class="sec-note mono">图 1 / 依赖越界拓扑，红线为越界路径。</span>
+  </div>
+  <div class="col-text">
+    <p><b>依赖不是越多越好。</b>引用跨越超过 3 栏距离即记为一次越界。本周捕获 <b>9 次</b>，6 次来自 atlas-core 缓存模块被页面代码直连，应改经 mesh-gateway 转发。</p>
+    <p>越界不阻断构建，但计入仓库「网格健康分」，连续两周未清理进入强制架构评审。</p>
+  </div>
+  <div class="fig fade">
+    <svg viewBox="0 0 326 210" aria-label="依赖越界拓扑示意">
+      <g stroke="rgba(20,20,20,.16)" stroke-width="1">
+        <line x1="40" y1="0" x2="40" y2="170"/><line x1="115" y1="0" x2="115" y2="170"/>
+        <line x1="190" y1="0" x2="190" y2="170"/><line x1="265" y1="0" x2="265" y2="170"/>
+      </g>
+      <g font-size="9" fill="rgba(20,20,20,.42)" font-family="Consolas,monospace" text-anchor="middle">
+        <text x="40" y="188">C2</text><text x="115" y="188">C5</text><text x="190" y="188">C8</text><text x="265" y="188">C11</text>
+      </g>
+      <g fill="none" stroke="#141414" stroke-width="1.5">
+        <rect x="22" y="26" width="40" height="24"/>
+        <rect x="140" y="80" width="44" height="24"/>
+        <rect x="224" y="140" width="48" height="24"/>
+        <rect x="224" y="26" width="48" height="24"/>
+      </g>
+      <g font-size="9" fill="#141414" font-family="Consolas,monospace">
+        <text x="22" y="20">core/cache</text>
+        <text x="140" y="74">web/page-a</text>
+        <text x="224" y="176">mesh-gw</text>
+        <text x="224" y="20">web/page-c</text>
+      </g>
+      <g fill="none" stroke="#141414" stroke-width="1">
+        <path d="M62 38 L162 38 L162 76"/>
+        <path d="M62 50 L248 50 L248 136"/>
+        <path d="M272 140 L272 104 L248 104 L248 50" stroke-width="1"/>
+      </g>
+      <polygon points="162,76 158,68 166,68" fill="#141414"/>
+      <polygon points="248,136 244,128 252,128" fill="#141414"/>
+      <path d="M62 32 L120 32 L120 96 L296 96 L296 38" fill="none" stroke="#DA291C" stroke-width="1.5"/>
+      <polygon points="296,42 292,50 300,50" fill="#DA291C"/>
+      <text x="126" y="110" font-size="9" fill="#DA291C" font-family="Consolas,monospace">越界 ×6 · 跨 9 栏</text>
+    </svg>
+    <p class="figcap mono">图 1 · atlas-core 依赖拓扑节选 · 2026-11-06</p>
+  </div>
+</section>
+
+<div class="invert">
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <h2 class="sec-title">本周最贵的五个环节</h2>
+      <span class="sec-note mono">按累计耗时降序，含排队与重试。</span>
+    </div>
+    <div class="inv-rows">
+      <div class="row first"><span class="nm mono">atlas-core / 集成测试</span><span class="bar"><i style="width:100%"></i></span><span class="pc mono">41.2 h</span></div>
+      <div class="row"><span class="nm mono">mesh-gateway / 压测门禁</span><span class="bar"><i style="width:72%"></i></span><span class="pc mono">29.7 h</span></div>
+      <div class="row"><span class="nm mono">atlas-web / 镜像打包</span><span class="bar"><i style="width:51%"></i></span><span class="pc mono">21.0 h</span></div>
+      <div class="row"><span class="nm mono">raster-cli / 静态检查</span><span class="bar"><i style="width:33%"></i></span><span class="pc mono">13.6 h</span></div>
+      <div class="row"><span class="nm mono">atlas-core / 缓存校验</span><span class="bar"><i style="width:22%"></i></span><span class="pc mono">9.1 h</span></div>
+    </div>
+    <p class="inv-note">集成测试仍是最大瓶颈：并行度 8 已到上限，建议拆分慢套件。—— 值班工程师 宋屿，11-06</p>
+    <div class="inv-cells">
+      <div class="inv-cell"><div class="v">41.2<small> h</small></div><div class="k">测试累计耗时</div></div>
+      <div class="inv-cell hot"><div class="v">9<small> 次</small></div><div class="k">越界捕获</div></div>
+      <div class="inv-cell"><div class="v">2.3<small> 倍</small></div><div class="k">缓存提速</div></div>
+      <div class="inv-cell"><div class="v">100<small> %</small></div><div class="k">回滚可溯率</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="cta fade">
+  <h2>把下一千次构建，放进同一张网格。</h2>
+  <div class="act">
+    <button class="btn-primary" type="button">申请接入</button>
+    <span class="mono">评审 ≤ 2 工作日</span>
+  </div>
+</div>
+
+<footer class="tabbar">
+  <a href="#" class="on">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#141414" stroke-width="1.5"><rect x="1.5" y="1.5" width="15" height="15"/><line x1="1.5" y1="6.5" x2="16.5" y2="6.5"/></svg>
+    总览
+  </a>
+  <a href="#">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#141414" stroke-width="1.5"><circle cx="4" cy="4" r="2.5"/><circle cx="14" cy="14" r="2.5"/><path d="M6 5.5 L12 12.5"/></svg>
+    流水线
+  </a>
+  <a href="#">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#141414" stroke-width="1.5"><rect x="2" y="2" width="14" height="14"/><line x1="2" y1="7" x2="16" y2="7"/><line x1="7" y1="7" x2="7" y2="16"/></svg>
+    档案
+  </a>
+  <a href="#">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#141414" stroke-width="1.5"><line x1="2" y1="14" x2="16" y2="14"/><line x1="5" y1="14" x2="5" y2="9"/><line x1="9" y1="14" x2="9" y2="5"/><line x1="13" y1="14" x2="13" y2="11"/></svg>
+    报告
+  </a>
+</footer>
+
+<script>
+  // 动效纪律：仅淡入，短促无回弹
+  (function(){
+    var els = document.querySelectorAll('.fade');
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.1});
+    els.forEach(function(el){ io.observe(el); });
+    var d = document.getElementById('drawer'), b = document.getElementById('burger');
+    b.addEventListener('click', function(){ d.classList.toggle('open'); });
+  })();
+</script>
+</body>
+</html>

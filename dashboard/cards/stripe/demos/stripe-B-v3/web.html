@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>澜桥支付 · 开发者文档 — 3 分钟接入跨境收款 API</title>
+<style>
+:root{
+  --ink:#0A2540;
+  --ink-70:rgba(10,37,64,.70);
+  --ink-55:rgba(10,37,64,.55);
+  --blurple:#635BFF;
+  --cyan:#00D4FF;
+  --line:rgba(10,37,64,.10);
+  --bg:#FFFFFF;
+  --radius:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px;
+}
+code,pre,.mono{font-family:"SF Mono",SFMono-Regular,ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+a{color:var(--blurple);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* ---------- 顶部导航 ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:64px;gap:32px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink)}
+.brand svg{display:block}
+.brand small{font-weight:500;font-size:12px;color:var(--ink-55);border-left:1px solid var(--line);padding-left:10px;margin-left:2px}
+.nav-links{display:flex;gap:28px;margin-left:16px}
+.nav-links a{color:var(--ink-70);font-size:14px;font-weight:500}
+.nav-links a.on{color:var(--blurple)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-right .login{font-size:14px;font-weight:500;color:var(--ink-70)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;border-radius:var(--radius);font-family:inherit;font-weight:600;transition:opacity .2s ease,box-shadow .2s ease}
+.btn-primary{background:linear-gradient(120deg,var(--blurple) 0%,#5B78FF 45%,var(--cyan) 100%);color:#FFFFFF;padding:10px 20px;font-size:14px}
+.btn-deep{background:var(--blurple);color:#FFFFFF;padding:10px 20px;font-size:14px}
+.btn-white{background:#FFFFFF;color:var(--ink);padding:12px 24px;font-size:15px;box-shadow:0 6px 18px rgba(10,37,64,.28)}
+.btn:hover{opacity:.88;text-decoration:none}
+
+/* ---------- 渐变带 Hero ---------- */
+.hero{position:relative;background:var(--ink);overflow:hidden;color:#FFFFFF}
+.hero-grid{position:absolute;inset:0;background-image:
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:48px 48px}
+.aurora{position:absolute;left:-20%;right:-20%;top:-38%;height:130%;transform:skewY(-12deg) rotate(-12deg);
+  background:
+   radial-gradient(42% 60% at 18% 38%,rgba(99,91,255,.85) 0%,rgba(99,91,255,0) 70%),
+   radial-gradient(40% 55% at 46% 30%,rgba(91,120,255,.75) 0%,rgba(91,120,255,0) 72%),
+   radial-gradient(46% 62% at 72% 40%,rgba(0,212,255,.72) 0%,rgba(0,212,255,0) 70%);
+  filter:blur(28px);opacity:.8;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{
+  0%{transform:skewY(-12deg) rotate(-12deg) translateX(-4%)}
+  100%{transform:skewY(-12deg) rotate(-12deg) translateX(6%)}
+}
+.hero .wrap{position:relative;padding:96px 32px 88px;max-width:1200px}
+.hero .eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;color:rgba(255,255,255,.72);text-transform:uppercase}
+.hero h1{font-size:52px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:14px 0 18px;max-width:720px}
+.hero p.lead{font-size:18px;color:rgba(255,255,255,.78);max-width:560px;margin-bottom:36px}
+.hero-actions{display:flex;gap:16px;align-items:center}
+.hero-meta{display:flex;gap:40px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.hero-meta b{display:block;font-size:22px;font-weight:700}
+.hero-meta span{font-size:13px;color:rgba(255,255,255,.66)}
+.uptag{position:absolute;right:32px;top:88px;font-size:12px;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px}
+
+/* ---------- 文档三栏 ---------- */
+.docs{display:grid;grid-template-columns:220px minmax(0,1fr) 400px;gap:56px;padding:64px 0 96px}
+.toc{position:sticky;top:96px;align-self:start;font-size:14px}
+.toc h4{font-size:12px;letter-spacing:.14em;color:var(--ink-55);text-transform:uppercase;margin-bottom:14px;font-weight:600}
+.toc ul{list-style:none}
+.toc li{margin:2px 0}
+.toc a{display:block;padding:6px 12px;color:var(--ink-70);border-left:2px solid transparent;border-radius:0 var(--radius) var(--radius) 0}
+.toc a:hover{color:var(--ink);text-decoration:none;background:rgba(10,37,64,.04)}
+.toc a.on{color:var(--blurple);border-left-color:var(--blurple);font-weight:600}
+.doc h2{font-size:28px;line-height:1.3;font-weight:700;margin:0 0 8px;padding-top:40px;scroll-margin-top:96px}
+.doc h2:first-child{padding-top:0}
+.doc h3{font-size:18px;font-weight:600;margin:32px 0 10px}
+.doc p{color:var(--ink-70);margin:12px 0;max-width:640px}
+.doc p b{color:var(--ink)}
+.doc .callout{display:flex;gap:12px;background:rgba(99,91,255,.06);border:1px solid rgba(99,91,255,.22);border-radius:var(--radius);padding:14px 16px;font-size:14px;color:var(--ink-70);margin:20px 0;max-width:640px}
+.doc .callout svg{flex:none;margin-top:2px}
+.doc table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0;max-width:640px}
+.doc th{text-align:left;font-size:12px;letter-spacing:.06em;color:var(--ink-55);font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line)}
+.doc td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink-70)}
+.doc td:first-child{color:var(--ink);font-weight:500}
+.doc td .mono{font-size:13px;color:var(--blurple)}
+.steps{list-style:none;counter-reset:s;margin:20px 0;max-width:640px}
+.steps li{counter-increment:s;position:relative;padding:0 0 22px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--blurple);color:#FFF;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steps li::after{content:"";position:absolute;left:13px;top:32px;bottom:6px;width:1px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-size:15px;color:var(--ink)}
+.steps span{font-size:14px;color:var(--ink-70)}
+
+/* ---------- 代码栏 ---------- */
+.codecol{position:sticky;top:96px;align-self:start}
+.term{background:#0A2540;border-radius:10px;box-shadow:0 12px 32px rgba(10,37,64,.16),0 2px 6px rgba(10,37,64,.08);overflow:hidden;margin-bottom:28px}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.10)}
+.term-bar i{width:10px;height:10px;border-radius:50%;display:block}
+.term-bar i:nth-child(1){background:#FF5F57}
+.term-bar i:nth-child(2){background:#FEBC2E}
+.term-bar i:nth-child(3){background:#28C840}
+.term-bar span{margin-left:10px;font-size:12px;color:rgba(255,255,255,.55);font-family:ui-monospace,monospace}
+.term pre{padding:18px 20px;font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.86);overflow-x:auto}
+.tk-c{color:rgba(255,255,255,.40)}
+.tk-k{color:#7DD3FC}
+.tk-s{color:#86EFAC}
+.tk-f{color:#C4B5FD}
+.tk-n{color:#FDBA74}
+
+/* ---------- Footer ---------- */
+footer{background:var(--ink);color:rgba(255,255,255,.72);position:relative;overflow:hidden}
+footer .fgrid{position:absolute;inset:0;background-image:
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px}
+footer .wrap{position:relative;padding:56px 32px 40px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;font-size:14px}
+footer h5{color:#FFF;font-size:13px;letter-spacing:.08em;margin-bottom:14px;font-weight:600}
+footer ul{list-style:none}
+footer li{margin:8px 0}
+footer a{color:rgba(255,255,255,.68)}
+footer a:hover{color:#FFF;text-decoration:none}
+footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:12.5px;color:rgba(255,255,255,.45);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- 滚动揭示 ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .aurora{animation:none}.reveal{opacity:1;transform:none;transition:none}
+}
+@media (max-width:1180px){
+  .docs{grid-template-columns:200px minmax(0,1fr);gap:40px}
+  .codecol{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="澜桥支付首页">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="#635BFF"/>
+        <path d="M6 16.5 L11 9 L15 14 L20 7.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="20" cy="7.5" r="1.6" fill="#00D4FF"/>
+      </svg>
+      澜桥支付<small>开发者平台</small>
+    </a>
+    <div class="nav-links">
+      <a href="#" class="on">文档</a><a href="#">API 参考</a><a href="#">费率</a><a href="#">控制台</a><a href="#">更新日志</a>
+    </div>
+    <div class="nav-right">
+      <a class="login" href="#">登录控制台</a>
+      <a class="btn btn-deep" href="#quickstart">接入控制台</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="aurora"></div>
+  <span class="uptag">API v2.6 · 2026-11 稳定版</span>
+  <div class="wrap">
+    <p class="eyebrow">Cross-border Payments API</p>
+    <h1>三行代码，接入覆盖 38 国的跨境收款网络</h1>
+    <p class="lead">澜桥支付为 SaaS 与跨境电商提供统一的收款、分账与结汇 API。沙箱环境即时开通，生产环境平均审核 1.8 个工作日。</p>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="#quickstart">开始接入</a>
+      <a class="btn" style="background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.35);padding:12px 24px;font-size:15px" href="#errorcodes">查看 API 参考</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>99.99%</b><span>近 12 个月接口可用性</span></div>
+      <div><b>217 ms</b><span>下单接口 P95 延迟</span></div>
+      <div><b>38 国</b><span>持牌收单覆盖地区</span></div>
+      <div><b>12 亿</b><span>2025 年累计清算金额（USD）</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="docs">
+
+    <aside class="toc">
+      <h4>本页目录</h4>
+      <ul>
+        <li><a href="#quickstart" class="on">快速开始</a></li>
+        <li><a href="#pricing">费率与结算</a></li>
+        <li><a href="#webhook">Webhook 事件</a></li>
+        <li><a href="#errorcodes">错误码</a></li>
+        <li><a href="#limits">速率限制</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc">
+      <section id="quickstart">
+        <h2>快速开始</h2>
+        <p>接入澜桥收款 API 只需三步。所有接口均以 <b>API Key</b> 鉴权，密钥在控制台「开发者 → 密钥管理」页生成，分 <b>test</b> 与 <b>live</b> 两个环境，互不相通。</p>
+        <ol class="steps">
+          <li><b>获取密钥</b><span>注册控制台账号后，系统自动创建沙箱商户号 <code class="mono">lq_test_9f3K</code> 并下发测试密钥。</span></li>
+          <li><b>创建收款单</b><span>调用 <code class="mono">POST /v2/checkout/sessions</code> 生成收银台链接，买家完成支付后返回 <code class="mono">succeeded</code>。</span></li>
+          <li><b>监听回调</b><span>在控制台配置 Webhook 地址，接收 <code class="mono">payment.succeeded</code> 等事件并核对签名。</span></li>
+        </ol>
+        <div class="callout">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" stroke="#635BFF" stroke-width="1.4"/><path d="M9 8v4.2M9 5.6v.2" stroke="#635BFF" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>沙箱环境使用测试卡号 <code class="mono">4242 4242 4242 4242</code> 可模拟任意币种的支付成功与失败路径，不产生真实资金流。</span>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <h2>费率与结算</h2>
+        <p>费率按结算币种分档，跨境通道费已含目标市场的本地收单成本，无月费、无接入费，量级达到后自动降档。</p>
+        <table>
+          <thead><tr><th>结算币种</th><th>标准费率</th><th>月流水 50 万 USD 以上</th><th>结算周期</th></tr></thead>
+          <tbody>
+            <tr><td>USD 美元</td><td><span class="mono">0.8%</span></td><td><span class="mono">0.55%</span></td><td>T+2</td></tr>
+            <tr><td>EUR 欧元</td><td><span class="mono">0.9%</span></td><td><span class="mono">0.62%</span></td><td>T+2</td></tr>
+            <tr><td>JPY 日元</td><td><span class="mono">1.0%</span></td><td><span class="mono">0.70%</span></td><td>T+3</td></tr>
+            <tr><td>CNY 人民币结汇</td><td><span class="mono">0.4%</span></td><td><span class="mono">0.28%</span></td><td>T+1</td></tr>
+          </tbody>
+        </table>
+        <p>货币换算按当日 15:00（UTC+8）中间价加 <b>0.35%</b> 点差执行，换算明细随每笔结算单导出，可对接财务系统逐笔核对。</p>
+      </section>
+
+      <section id="webhook">
+        <h2>Webhook 事件</h2>
+        <p>所有事件通过 HTTPS POST 推送，请求头携带 <code class="mono">Lq-Signature</code>，使用控制台 Webhook 密钥做 HMAC-SHA256 校验。推送失败按 1s / 5s / 30s / 5min 间隔重试 8 次。</p>
+        <table>
+          <thead><tr><th>事件</th><th>触发时机</th></tr></thead>
+          <tbody>
+            <tr><td><span class="mono">payment.succeeded</span></td><td>买家支付成功，资金进入待结算余额</td></tr>
+            <tr><td><span class="mono">payment.failed</span></td><td>支付失败或 3D 验证被拒</td></tr>
+            <tr><td><span class="mono">payout.paid</span></td><td>结算款已出账至绑定银行账户</td></tr>
+            <tr><td><span class="mono">refund.settled</span></td><td>退款清算完成，含手续费回冲明细</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="errorcodes">
+        <h2>错误码</h2>
+        <p>非 2xx 响应统一返回 <code class="mono">code / message / doc_url</code> 三字段，<code class="mono">doc_url</code> 直接指向本页锚点，便于客服工单归因。</p>
+        <table>
+          <thead><tr><th>code</th><th>HTTP</th><th>含义与处理建议</th></tr></thead>
+          <tbody>
+            <tr><td><span class="mono">card_declined</span></td><td>402</td><td>发卡行拒绝，可提示买家换卡重试</td></tr>
+            <tr><td><span class="mono">currency_unsupported</span></td><td>400</td><td>币种不在商户开通范围内，先调 <span class="mono">GET /v2/capabilities</span></td></tr>
+            <tr><td><span class="mono">idempotency_conflict</span></td><td>409</td><td>同幂等键已绑定其他请求体，检查键生成逻辑</td></tr>
+            <tr><td><span class="mono">rate_limited</span></td><td>429</td><td>超出速率限制，按 <span class="mono">Retry-After</span> 退避</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="limits">
+        <h2>速率限制</h2>
+        <p>限额按商户号统计，响应头 <code class="mono">Lq-RateLimit-Remaining</code> 实时返回余量。生产默认 <b>100 次/秒</b>，批量查询接口 <b>20 次/秒</b>；压测需求可在控制台申请临时提升，30 分钟内生效。</p>
+      </section>
+    </article>
+
+    <aside class="codecol">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>quickstart.sh</span></div>
+        <pre><span class="tk-c"># 创建一笔 128.00 USD 收款单</span>
+curl https://api.lanqiaopay.cn/v2/checkout/sessions \
+  -H <span class="tk-s">"Authorization: Bearer lq_test_9f3K"</span> \
+  -d amount=<span class="tk-n">12800</span> \
+  -d currency=<span class="tk-s">usd</span> \
+  -d idempotency_key=<span class="tk-s">ord_20261107_0042</span></pre>
+      </div>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>server.js</span></div>
+        <pre><span class="tk-k">import</span> Lanqiao <span class="tk-k">from</span> <span class="tk-s">"@lanqiao/node"</span>;
+<span class="tk-k">const</span> lq = <span class="tk-k">new</span> <span class="tk-f">Lanqiao</span>(process.env.<span class="tk-n">LQ_KEY</span>);
+
+<span class="tk-k">const</span> session = <span class="tk-k">await</span> lq.checkout.<span class="tk-f">create</span>({
+  amount: <span class="tk-n">12800</span>,
+  currency: <span class="tk-s">"usd"</span>,
+  success_url: <span class="tk-s">"https://shop.demo.cn/paid"</span>,
+});
+
+<span class="tk-c">// 返回收银台链接，重定向买家即可</span>
+console.<span class="tk-f">log</span>(session.url);
+<span class="tk-c">// =&gt; https://pay.lanqiaopay.cn/cs/9dKq2A</span></pre>
+      </div>
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>webhook.js</span></div>
+        <pre>lq.webhooks.<span class="tk-f">on</span>(<span class="tk-s">"payment.succeeded"</span>,
+  <span class="tk-k">async</span> (event) =&gt; {
+    <span class="tk-k">await</span> orders.<span class="tk-f">markPaid</span>(
+      event.data.order_no);
+  });</pre>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer>
+  <div class="fgrid"></div>
+  <div class="wrap">
+    <div>
+      <a class="brand" style="color:#FFFFFF" href="#" aria-label="澜桥支付">
+        <svg width="24" height="24" viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="6" fill="#635BFF"/><path d="M6 16.5 L11 9 L15 14 L20 7.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="7.5" r="1.6" fill="#00D4FF"/></svg>
+        澜桥支付
+      </a>
+      <p style="margin-top:14px;font-size:13.5px;max-width:280px">持牌跨境收单与结汇基础设施，服务 4,200+ 家出海企业。本页数据为演示样例。</p>
+    </div>
+    <div><h5>产品</h5><ul><li><a href="#">收银台 Checkout</a></li><li><a href="#">分账 Split</a></li><li><a href="#">结汇 FX</a></li><li><a href="#">风控 Radar</a></li></ul></div>
+    <div><h5>开发者</h5><ul><li><a href="#">API 参考</a></li><li><a href="#">SDK 下载</a></li><li><a href="#">沙箱环境</a></li><li><a href="#">系统状态</a></li></ul></div>
+    <div><h5>公司</h5><ul><li><a href="#">关于澜桥</a></li><li><a href="#">合规牌照</a></li><li><a href="#">加入我们</a></li><li><a href="#">联系我们</a></li></ul></div>
+    <div class="copy"><span>© 2026 澜桥支付科技有限公司 · 演示页面，品牌与数据均为虚构</span><span>文档版本 v2.6.1 · 更新于 2026-11-02</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var links=document.querySelectorAll('.toc a');
+  links.forEach(function(a){
+    a.addEventListener('click',function(){
+      links.forEach(function(x){x.classList.remove('on')});
+      a.classList.add('on');
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.doc section,.codecol .term').forEach(function(el,i){
+      el.classList.add('reveal');
+      el.style.transitionDelay=(i%3)*60+'ms';
+      io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>

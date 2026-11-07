@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRIDRIOT 格栅暴动 — 排版实验季刊 · 第09期档案</title>
+<style>
+:root{
+  --paper:#F2F0EB;
+  --ink:#141414;
+  --red:#DA291C;
+  --line:rgba(20,20,20,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--paper);color:var(--ink);}
+body{
+  font-family:"Helvetica Neue",Helvetica,"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  min-width:1280px;
+  overflow-x:auto;
+}
+::selection{background:var(--red);color:var(--paper);}
+
+/* ===== 可见网格参照线 ===== */
+.gridlines{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.gridlines i{position:absolute;top:0;bottom:0;width:1px;background:var(--line);}
+.gridlines i:nth-child(1){left:25%;}
+.gridlines i:nth-child(2){left:50%;border-left:1px dashed rgba(20,20,20,.28);}
+.gridlines i:nth-child(3){left:75%;}
+
+/* ===== 通用 ===== */
+.wrap{position:relative;z-index:1;}
+.mono-label{
+  font-size:11px;letter-spacing:.42em;text-transform:uppercase;font-weight:400;
+}
+.rule{border-top:1px solid var(--ink);}
+.rule-dash{border-top:1px dashed rgba(20,20,20,.45);}
+a{color:inherit;text-decoration:none;}
+a:hover{color:var(--red);}
+
+/* ===== 顶部条 ===== */
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 48px;border-bottom:1px solid var(--ink);
+  position:relative;z-index:3;background:var(--paper);
+}
+.topbar .mono-label b{font-weight:700;}
+.topbar nav{display:flex;gap:36px;font-size:13px;font-weight:700;letter-spacing:.14em;}
+.topbar nav a{padding:2px 6px;}
+.topbar nav a.on{background:var(--ink);color:var(--paper);}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;min-height:560px;
+  border-bottom:1px solid var(--ink);
+  overflow:hidden;
+}
+.hero-baseline{
+  position:absolute;left:0;right:0;height:1px;background:var(--line);
+}
+.hero-baseline:nth-of-type(1){top:110px;}
+.hero-baseline:nth-of-type(2){top:220px;}
+.hero-baseline:nth-of-type(3){top:330px;}
+.hero-baseline:nth-of-type(4){top:440px;}
+.hero-baseline:nth-of-type(5){top:550px;}
+.hero .kicker{
+  position:absolute;top:26px;left:48px;
+  writing-mode:vertical-rl;
+  font-size:12px;letter-spacing:.5em;font-weight:400;color:var(--ink);
+}
+.hero-title{
+  position:absolute;top:64px;left:210px;z-index:2;
+  font-weight:900;
+}
+.hero-title .l1{
+  font-size:148px;line-height:.82;letter-spacing:-.06em;
+  display:block;
+}
+.hero-title .l2{
+  font-size:148px;line-height:.82;letter-spacing:-.06em;
+  display:block;color:var(--red);
+  transform:rotate(-8deg) translateX(46px);
+  margin-top:8px;
+}
+.hero-title .l3{
+  display:block;font-size:30px;font-weight:400;letter-spacing:.9em;
+  margin-top:26px;
+}
+.hero-block{
+  position:absolute;right:48px;top:118px;width:300px;z-index:2;
+  background:var(--ink);color:var(--paper);
+  padding:22px 20px;transform:rotate(6deg);
+  font-size:13px;line-height:1.9;
+}
+.hero-block .mono-label{color:rgba(242,240,235,.6);display:block;margin-bottom:10px;}
+.hero-stamp{
+  position:absolute;right:330px;top:430px;z-index:2;
+  font-weight:900;font-size:64px;letter-spacing:.2em;
+  color:var(--red);
+  border:4px solid var(--red);
+  padding:6px 22px;
+  transform:rotate(-15deg);
+}
+.hero-issue{
+  position:absolute;left:48px;bottom:34px;z-index:2;
+  font-size:13px;line-height:1.9;max-width:420px;
+}
+.hero-issue strong{font-weight:900;font-size:16px;letter-spacing:.1em;}
+.hero-halftone{
+  position:absolute;left:340px;bottom:-40px;width:340px;height:280px;
+  background-image:radial-gradient(var(--ink) 1.6px, transparent 1.6px);
+  background-size:9px 9px;
+  transform:rotate(-4deg);opacity:.9;
+  mix-blend-mode:multiply;
+}
+.hero-halftone img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(1) contrast(1.55);
+  mix-blend-mode:screen;opacity:.86;
+}
+.crop{
+  position:absolute;width:18px;height:18px;pointer-events:none;
+}
+.crop.tl{border-top:1px solid var(--ink);border-left:1px solid var(--ink);}
+.crop.tr{border-top:1px solid var(--ink);border-right:1px solid var(--ink);}
+.crop.bl{border-bottom:1px solid var(--ink);border-left:1px solid var(--ink);}
+.crop.br{border-bottom:1px solid var(--ink);border-right:1px solid var(--ink);}
+
+/* ===== 字距爆改走马字条 ===== */
+.ticker{
+  border-bottom:1px solid var(--ink);overflow:hidden;position:relative;z-index:2;background:var(--paper);
+}
+.ticker-inner{
+  display:inline-block;white-space:nowrap;
+  font-weight:900;font-size:34px;letter-spacing:.55em;
+  padding:12px 0;
+  animation:tick 26s linear infinite;
+}
+.ticker-inner .r{color:var(--red);}
+.ticker-inner .tight{letter-spacing:-.12em;}
+@keyframes tick{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+@media (prefers-reduced-motion: reduce){
+  .ticker-inner{animation:none;}
+  .card-t:hover .tt{transform:rotate(0) translateY(0);}
+}
+
+/* ===== 栏目：本期目录（网格先立后踩） ===== */
+.section-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:34px 48px 18px;
+}
+.section-head h2{font-size:52px;font-weight:900;letter-spacing:-.03em;}
+.section-head .mono-label{letter-spacing:.42em;}
+.toc{
+  display:grid;grid-template-columns:repeat(12,1fr);
+  padding:0 48px 56px;column-gap:0;row-gap:44px;
+}
+.t-card{
+  border-top:3px solid var(--ink);
+  padding:16px 20px 0 0;
+  position:relative;
+}
+.t-card .no{
+  font-size:11px;font-weight:400;letter-spacing:.4em;color:var(--red);
+  display:block;margin-bottom:8px;
+}
+.t-card h3{font-weight:900;line-height:1.15;}
+.t-card p{font-size:13px;line-height:1.85;margin-top:10px;color:rgba(20,20,20,.78);}
+.t-card .author{font-size:11px;letter-spacing:.3em;margin-top:12px;display:block;}
+.t-card .tt{transition:transform .16s steps(2,end);}
+.t-card:hover .tt{transform:rotate(-3deg) translateY(-2px);}
+.c1{grid-column:1/5;}
+.c2{grid-column:6/9;margin-top:56px;}
+.c3{grid-column:9/13;transform:rotate(2deg);}
+.c4{grid-column:2/6;margin-top:24px;}
+.c5{grid-column:7/11;transform:rotate(-2deg);border-top-color:var(--red);}
+.c6{grid-column:11/13;margin-top:96px;}
+.c6 h3{writing-mode:vertical-rl;font-size:20px;letter-spacing:.3em;}
+
+/* ===== 字样试验台（文字块当图形） ===== */
+.specimen{
+  border-top:1px solid var(--ink);
+  position:relative;overflow:hidden;
+}
+.spec-head{
+  display:flex;align-items:stretch;border-bottom:1px solid var(--ink);
+}
+.spec-head .cell{
+  padding:18px 26px;border-right:1px dashed rgba(20,20,20,.45);
+  font-size:12px;letter-spacing:.35em;display:flex;align-items:center;
+}
+.spec-head .cell:last-child{border-right:none;margin-left:auto;border-left:1px dashed rgba(20,20,20,.45);}
+.spec-grid{
+  display:grid;grid-template-columns:7fr 5fr;min-height:460px;
+}
+.spec-main{
+  border-right:1px solid var(--ink);padding:44px 48px;position:relative;overflow:hidden;
+}
+.giant{
+  font-weight:900;font-size:190px;line-height:.78;letter-spacing:-.07em;
+  position:relative;z-index:1;
+}
+.giant .cut{color:var(--paper);text-shadow:-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),2px 2px 0 var(--ink);}
+.giant .redw{color:var(--red);}
+.giant-row2{
+  display:block;transform:rotate(3deg) translateX(30px);
+  font-size:120px;margin-top:12px;letter-spacing:.05em;
+}
+.spec-caption{
+  position:absolute;left:48px;bottom:26px;right:48px;z-index:2;
+  display:flex;justify-content:space-between;font-size:12px;letter-spacing:.24em;
+}
+.spec-side{padding:36px 40px;position:relative;}
+.spec-side h4{font-size:14px;letter-spacing:.4em;font-weight:900;margin-bottom:16px;}
+.wrow{
+  display:flex;align-items:baseline;border-bottom:1px dashed rgba(20,20,20,.35);
+  padding:12px 0;font-size:14px;
+}
+.wrow .w{font-weight:400;width:120px;letter-spacing:.05em;}
+.wrow .b{font-weight:900;width:120px;letter-spacing:.05em;}
+.wrow .x{font-weight:900;letter-spacing:-.14em;}
+.wrow .l{font-weight:400;letter-spacing:.6em;word-break:break-all;}
+.weight-demo{margin-top:26px;}
+.weight-demo .big1{font-weight:100;font-size:44px;}
+.weight-demo .big2{font-weight:900;font-size:44px;margin-top:-10px;letter-spacing:-.04em;}
+.spec-dot{
+  position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+  background-image:radial-gradient(var(--red) 2px, transparent 2px);
+  background-size:11px 11px;transform:rotate(12deg);opacity:.55;
+}
+
+/* ===== 档案表 ===== */
+.archive{border-top:1px solid var(--ink);}
+.archive table{width:100%;border-collapse:collapse;}
+.archive th{
+  text-align:left;font-size:11px;letter-spacing:.4em;font-weight:400;
+  padding:16px 48px;border-bottom:1px solid var(--ink);
+}
+.archive td{
+  padding:20px 48px;border-bottom:1px dashed rgba(20,20,20,.35);
+  font-size:14px;vertical-align:baseline;
+}
+.archive td.isbn{font-size:12px;letter-spacing:.12em;color:rgba(20,20,20,.6);}
+.archive td .st{
+  display:inline-block;font-size:11px;letter-spacing:.28em;padding:3px 10px;
+  border:1px solid var(--ink);
+}
+.archive td .st.sold{background:var(--ink);color:var(--paper);}
+.archive td .st.now{border-color:var(--red);color:var(--red);}
+.archive tr:hover td{background:rgba(20,20,20,.05);}
+
+/* ===== 订阅条 ===== */
+.join{
+  border-top:1px solid var(--ink);
+  display:grid;grid-template-columns:8fr 4fr;position:relative;overflow:hidden;
+}
+.join-l{padding:48px;position:relative;}
+.join-l h2{
+  font-weight:900;font-size:72px;line-height:.95;letter-spacing:-.04em;
+}
+.join-l h2 .rot{display:inline-block;transform:rotate(-6deg);color:var(--red);}
+.join-l p{margin-top:22px;font-size:14px;line-height:1.9;max-width:560px;}
+.join-form{display:flex;margin-top:30px;max-width:560px;}
+.join-form input{
+  flex:1;border:1px solid var(--ink);background:transparent;
+  padding:14px 16px;font-size:14px;font-family:inherit;color:var(--ink);
+  border-right:none;outline:none;
+}
+.join-form button{
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+  padding:14px 30px;font-size:13px;letter-spacing:.3em;font-weight:700;
+  cursor:pointer;font-family:inherit;
+  transition:background .15s steps(2,end),color .15s steps(2,end);
+}
+.join-form button:hover{background:var(--red);border-color:var(--red);}
+.join-msg{font-size:12px;letter-spacing:.2em;margin-top:12px;color:var(--red);min-height:16px;}
+.join-r{
+  border-left:1px solid var(--ink);padding:40px 36px;
+  background-image:radial-gradient(var(--ink) 1.2px, transparent 1.2px);
+  background-size:13px 13px;position:relative;
+}
+.join-r .box{
+  background:var(--paper);border:1px solid var(--ink);padding:24px 22px;
+  transform:rotate(-3deg);
+}
+.join-r .mono-label{display:block;margin-bottom:10px;}
+.join-r .num{font-weight:900;font-size:56px;line-height:1;letter-spacing:-.04em;}
+.join-r .num .r{color:var(--red);}
+.join-r .sub{font-size:12px;letter-spacing:.24em;margin-top:8px;}
+
+/* ===== 页脚 ===== */
+footer{
+  border-top:3px solid var(--ink);
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding:30px 48px 40px;position:relative;overflow:hidden;
+}
+footer .col p{font-size:12px;line-height:2;color:rgba(20,20,20,.7);}
+footer .big{
+  font-weight:900;font-size:44px;letter-spacing:.02em;line-height:.9;
+  transform:rotate(4deg);
+}
+footer .big .tight{letter-spacing:-.1em;}
+footer .mono-label{display:block;margin-top:14px;}
+</style>
+</head>
+<body>
+<div class="gridlines" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+
+<header class="topbar">
+  <span class="mono-label"><b>GRIDRIOT</b>／格栅暴动 · 排版实验季刊</span>
+  <nav>
+    <a href="#toc" class="on">本期目录</a>
+    <a href="#specimen">字样试验台</a>
+    <a href="#archive">过刊档案</a>
+    <a href="#join">订阅</a>
+  </nav>
+  <span class="mono-label">VOL.09 — 2026 冬</span>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="crop tl" style="left:16px;top:16px;"></span>
+  <span class="crop tr" style="right:16px;top:16px;"></span>
+  <span class="crop bl" style="left:16px;bottom:16px;"></span>
+  <span class="crop br" style="right:16px;bottom:16px;"></span>
+  <span class="hero-baseline" aria-hidden="true"></span>
+  <span class="hero-baseline" aria-hidden="true"></span>
+  <span class="hero-baseline" aria-hidden="true"></span>
+  <span class="hero-baseline" aria-hidden="true"></span>
+  <span class="hero-baseline" aria-hidden="true"></span>
+  <span class="kicker">WEINGART · BASEL · 1974 → 网格先立，再把字当乐器砸</span>
+  <h1 class="hero-title">
+    <span class="l1">字条</span>
+    <span class="l2">越界</span>
+    <span class="l3">乱，但处处是排版语法</span>
+  </h1>
+  <aside class="hero-block">
+    <span class="mono-label">本期主张 / THESIS</span>
+    排版解构是风格本体：字距、字位、字序的极限操作即内容。参照线可见，字条跨栏出血、一正一斜；解构有语法，不是自由涂鸦。
+  </aside>
+  <div class="hero-stamp">踩网格</div>
+  <div class="hero-halftone">
+    <img src="https://picsum.photos/id/1062/680/560?grayscale" alt="印刷车间黑白半调影像">
+  </div>
+  <p class="hero-issue">
+    <strong>第09期 ·「叠印」</strong><br>
+    四篇长文＋一份字样试验台＋过刊档案全量开放。印刷语言入屏：半调网点、叠印错版、裁切标记——纸上的 rebellion，搬进浏览器。
+  </p>
+</section>
+
+<!-- 字距走马条 -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    GRID RIOT<span class="tight">格栅</span>暴动&nbsp;·&nbsp;<span class="r">超黑</span>对撞常规&nbsp;·&nbsp;字距拉开到词形<span class="tight">断裂</span>&nbsp;·&nbsp;±15°&nbsp;·&nbsp;GRID RIOT<span class="tight">格栅</span>暴动&nbsp;·&nbsp;<span class="r">超黑</span>对撞常规&nbsp;·&nbsp;字距拉开到词形<span class="tight">断裂</span>&nbsp;·&nbsp;±15°&nbsp;·
+  </div>
+</div>
+
+<!-- 目录 -->
+<section id="toc">
+  <div class="section-head">
+    <h2>本期目录</h2>
+    <span class="mono-label">CONTENTS / 04 ESSAYS</span>
+  </div>
+  <div class="toc">
+    <article class="t-card c1">
+      <span class="no">01 / FIELD</span>
+      <h3><span class="tt">把栏线当琴弦：巴塞尔学派的十二年越轨实录</span></h3>
+      <p>从 Weingart 的课堂作业到 New Wave 的全球扩散——为什么"先立后踩"的网格纪律反而催生了最失控的字面？本文比对 1974–1986 年间 37 件原版印张的栏位偏移量。</p>
+      <span class="author">撰文 — 林渡 · 14,200 字</span>
+    </article>
+    <article class="t-card c2">
+      <span class="no">02 / TYPE</span>
+      <h3><span class="tt">新怪诞体的极限拉伸手册</span></h3>
+      <p>同一族无衬线，靠字重与字距就能演出一场对撞：超黑压紧到字形重叠，常规拉开到词形断裂。附 12 组可复用的间距参数。</p>
+      <span class="author">撰文 — 沈一格 · 8,600 字</span>
+    </article>
+    <article class="t-card c3">
+      <span class="no">03 / INK</span>
+      <h3><span class="tt">三色止步：米白、近黑与一把强调红</span></h3>
+      <p>红只给一两条字条，或关键词级的小面积。色相就此打住——克制的配色如何为失控的排版兜底。</p>
+      <span class="author">撰文 — 顾叠印 · 6,100 字</span>
+    </article>
+    <article class="t-card c4">
+      <span class="no">04 / SCREEN</span>
+      <h3><span class="tt">半调网点上网：印刷质感的前端转译</span></h3>
+      <p>照片压成黑白半调，叠印错版变成硬切动效。一套把 1970 年代印张语言搬进屏幕的实操路径，含全部参数表。</p>
+      <span class="author">撰文 — 陆网点 · 9,800 字</span>
+    </article>
+    <article class="t-card c5">
+      <span class="no">05 / OPINION</span>
+      <h3><span class="tt">解构不是涂鸦：越界者的语法自查表</span></h3>
+      <p>每个越界元素都应能追溯到它的网格位置。本文给出 9 问自查表：你的乱，是语法还是噪音？</p>
+      <span class="author">撰文 — 白参照 · 4,300 字</span>
+    </article>
+    <article class="t-card c6">
+      <h3>附卷<br>字样<br>试验台<br>→</h3>
+    </article>
+  </div>
+</section>
+
+<!-- 字样试验台 -->
+<section id="specimen" class="specimen">
+  <div class="spec-head">
+    <span class="cell">SPECIMEN LAB / 字样试验台</span>
+    <span class="cell">单一字族 · 无衬线全程</span>
+    <span class="cell">不引入第二种西文字族</span>
+  </div>
+  <div class="spec-grid">
+    <div class="spec-main">
+      <div class="giant">
+        GR<span class="cut">I</span>D<br>
+        <span class="giant-row2"><span class="redw">RI</span>OT</span>
+      </div>
+      <div class="spec-caption">
+        <span>Univers 900 / letter-spacing −0.07em</span>
+        <span>字条跨栏 · 叠压裁切 · ±15°</span>
+      </div>
+    </div>
+    <div class="spec-side">
+      <div class="spec-dot" aria-hidden="true"></div>
+      <h4>字重对撞 / WEIGHT CLASH</h4>
+      <div class="wrow"><span class="w">常规 Regular</span><span class="x">超黑压紧</span></div>
+      <div class="wrow"><span class="b">超 黑</span><span class="l">拉开断裂拉开断裂</span></div>
+      <div class="wrow"><span class="w">常规 Regular</span><span class="x">重叠重叠</span></div>
+      <div class="weight-demo">
+        <div class="big1">细字重基线 100</div>
+        <div class="big2">超黑压顶 900</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 过刊档案 -->
+<section id="archive" class="archive">
+  <table>
+    <thead>
+      <tr><th>期号</th><th>专题</th><th>发行</th><th>页数</th><th>状态</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>VOL.09</strong></td><td>叠印 OVERPRINT</td><td class="isbn">2026 · 冬 — ISSN 2709-4417</td><td>128</td><td><span class="st now">本期 · 阅读中</span></td>
+      </tr>
+      <tr>
+        <td><strong>VOL.08</strong></td><td>错版 MISREGISTER</td><td class="isbn">2026 · 秋 — ISSN 2709-4417</td><td>112</td><td><span class="st">可下载</span></td>
+      </tr>
+      <tr>
+        <td><strong>VOL.07</strong></td><td>断裂 RUPTURE</td><td class="isbn">2026 · 夏 — ISSN 2709-4417</td><td>96</td><td><span class="st">可下载</span></td>
+      </tr>
+      <tr>
+        <td><strong>VOL.06</strong></td><td>网点 HALFTONE</td><td class="isbn">2026 · 春 — ISSN 2709-4417</td><td>104</td><td><span class="st sold">纸本售罄</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 订阅 -->
+<section id="join" class="join">
+  <div class="join-l">
+    <h2>下一期<br>别<span class="rot">错过</span></h2>
+    <p>VOL.10「倒置」征稿中：倒立的字条、拆开的词、跳变的字号——只要每个元素都能被追溯到网格位置。留邮箱，出刊即达。</p>
+    <form class="join-form" id="subForm" onsubmit="return doSub(event)">
+      <input type="email" id="subMail" placeholder="you@grid.example" aria-label="邮箱地址" required>
+      <button type="submit">订阅出刊通知</button>
+    </form>
+    <div class="join-msg" id="subMsg"></div>
+  </div>
+  <div class="join-r">
+    <div class="box">
+      <span class="mono-label">发行数据 / CIRCULATION</span>
+      <div class="num">12,<span class="r">7</span>40</div>
+      <div class="sub">在订读者 · 覆盖 23 城</div>
+      <div class="sub" style="margin-top:14px;">退订率 0.8% — 我们只在你需要时出现</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <p>GRIDRIOT 格栅暴动 · 虚构排版实验季刊<br>
+    编辑部： Basel 街 1974 号（虚构地址）<br>
+    本页为风格卡示例演示，非真实刊物</p>
+    <span class="mono-label">© 2026 GRIDRIOT PRESS — DEMO ONLY</span>
+  </div>
+  <div class="big">先立<span class="tight">后踩</span></div>
+</footer>
+
+</div>
+<script>
+function doSub(e){
+  e.preventDefault();
+  var v=document.getElementById('subMail').value.trim();
+  var m=document.getElementById('subMsg');
+  if(!v||v.indexOf('@')<1){m.textContent='× 邮箱格式不合法 — 参照线还在，地址得先立住';return false;}
+  m.textContent='[OK] 已登记 VOL.10 通知（演示环境，无真实发送）';
+  document.getElementById('subMail').value='';
+  return false;
+}
+</script>
+</body>
+</html>

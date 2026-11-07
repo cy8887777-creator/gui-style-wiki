@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>波波盒 BoboBox — 每月一盒，玩出小小科学家</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Poppins", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+    background: #DFF3FF;
+    color: #1F2D3D;
+    overflow-x: hidden;
+  }
+  ::selection { background: #FFB525; color: #FFFFFF; }
+
+  /* ---------- 弹性入场 ---------- */
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(0.6) translateY(40px); }
+    62%  { opacity: 1; transform: scale(1.06) translateY(-6px); }
+    82%  { transform: scale(0.98) translateY(2px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .pop { opacity: 0; animation: popIn 0.7s cubic-bezier(0.34, 1.2, 0.5, 1) forwards; }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.15s; } .d3 { animation-delay: 0.25s; }
+  .d4 { animation-delay: 0.35s; } .d5 { animation-delay: 0.45s; } .d6 { animation-delay: 0.55s; }
+
+  /* ---------- 3D 形体动效：缓慢浮动 ---------- */
+  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(2deg); } }
+  @keyframes floatySlow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes orbitA { 0%,100% { transform: translateY(0) rotate(3deg); } 50% { transform: translateY(-16px) rotate(-3deg); } }
+  @keyframes orbitB { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+  @keyframes twinkle { 0%,100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.25); opacity: 1; } }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    8%   { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+  }
+
+  /* ---------- 顶部导航 ---------- */
+  nav {
+    max-width: 1240px; margin: 0 auto; padding: 28px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-badge {
+    width: 52px; height: 52px; border-radius: 18px; background: #FFB525;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 22px rgba(255, 181, 37, 0.35), inset 0 -4px 0 rgba(0,0,0,0.08), inset 0 4px 0 rgba(255,255,255,0.45);
+  }
+  .logo-badge img { width: 34px; height: 34px; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.12)); }
+  .logo-name { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+  .logo-name span { color: #2E9BD6; }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    color: #35506B; text-decoration: none; font-size: 15px; font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease; display: inline-block;
+  }
+  .nav-links a:hover { color: #2E9BD6; transform: translateY(-2px); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer;
+    border-radius: 999px; font-family: inherit; font-weight: 700;
+    transition: transform 0.3s cubic-bezier(0.34, 1.3, 0.5, 1), box-shadow 0.3s ease;
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.03); }
+  .btn:active { transform: translateY(0) scale(0.98); }
+  .btn-primary {
+    background: #FFB525; color: #5A3A00; font-size: 16px; padding: 14px 34px;
+    box-shadow: 0 12px 26px rgba(255, 181, 37, 0.45), inset 0 -5px 0 rgba(0,0,0,0.10), inset 0 5px 0 rgba(255,255,255,0.5);
+  }
+  .btn-blue {
+    background: #2E9BD6; color: #FFFFFF; font-size: 16px; padding: 14px 34px;
+    box-shadow: 0 12px 26px rgba(46, 155, 214, 0.4), inset 0 -5px 0 rgba(0,0,0,0.12), inset 0 5px 0 rgba(255,255,255,0.35);
+  }
+  .btn-ghost {
+    background: #FFFFFF; color: #2E9BD6; font-size: 16px; padding: 14px 34px;
+    box-shadow: 0 10px 22px rgba(46, 155, 214, 0.18);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { max-width: 1240px; margin: 0 auto; padding: 48px 32px 90px; position: relative; text-align: center; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #FFFFFF; border-radius: 999px; padding: 9px 22px;
+    font-size: 14px; font-weight: 700; color: #2E9BD6;
+    box-shadow: 0 8px 20px rgba(46, 155, 214, 0.15);
+  }
+  .hero-badge img { width: 20px; height: 20px; }
+  .hero h1 {
+    margin: 26px auto 18px; font-size: 58px; line-height: 1.22; font-weight: 700; letter-spacing: 1px;
+  }
+  .hero h1 .c1 { color: #FFB525; } .hero h1 .c2 { color: #2E9BD6; }
+  .hero p { font-size: 19px; color: #5B718A; margin-bottom: 38px; letter-spacing: 0.5px; }
+  .hero-cta { display: flex; gap: 20px; justify-content: center; }
+
+  .hero-stage { position: relative; margin: 54px auto 0; width: 620px; height: 380px; }
+  .hero-main {
+    position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
+    width: 320px; height: 320px; animation: floaty 4.2s ease-in-out infinite;
+    filter: drop-shadow(0 30px 30px rgba(31, 45, 61, 0.18));
+    z-index: 3;
+  }
+  .ground-shadow {
+    position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%);
+    width: 340px; height: 52px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(46, 107, 155, 0.28) 0%, rgba(46, 107, 155, 0) 68%);
+  }
+  .orbit {
+    position: absolute; z-index: 2;
+    filter: drop-shadow(0 16px 16px rgba(31, 45, 61, 0.15));
+  }
+  .orbit img { width: 100%; height: 100%; }
+  .orbit-o1 { width: 108px; height: 108px; left: 6px; top: 90px; animation: orbitA 3.8s ease-in-out infinite; }
+  .orbit-o2 { width: 92px; height: 92px; right: 22px; top: 52px; animation: orbitB 3.4s ease-in-out infinite; }
+  .orbit-o3 { width: 84px; height: 84px; right: 84px; bottom: 42px; animation: orbitA 4.4s ease-in-out 0.6s infinite; }
+  .orbit-o4 { width: 66px; height: 66px; left: 128px; bottom: 16px; animation: orbitB 3.9s ease-in-out 0.3s infinite; }
+  .spark {
+    position: absolute; z-index: 1; animation: twinkle 2.4s ease-in-out infinite;
+  }
+  .spark img { width: 100%; height: 100%; }
+  .spark-s1 { width: 40px; height: 40px; left: 218px; top: 6px; }
+  .spark-s2 { width: 30px; height: 30px; right: 130px; top: 20px; animation-delay: 0.8s; }
+  .hero-stats {
+    margin-top: 46px; display: flex; justify-content: center; gap: 64px;
+  }
+  .stat b { display: block; font-size: 30px; font-weight: 700; color: #2E9BD6; }
+  .stat b em { font-style: normal; color: #FFB525; }
+  .stat span { font-size: 14px; color: #5B718A; }
+
+  /* ---------- 彩纸粒子 ---------- */
+  .confetti {
+    position: fixed; top: 0; width: 10px; height: 14px; border-radius: 4px;
+    pointer-events: none; z-index: 1; animation: confettiFall linear infinite;
+  }
+
+  /* ---------- 区块通用 ---------- */
+  section { max-width: 1240px; margin: 0 auto; padding: 76px 32px; }
+  .sec-head { text-align: center; margin-bottom: 52px; }
+  .sec-head h2 { font-size: 38px; font-weight: 700; letter-spacing: 1px; }
+  .sec-head h2 .c1 { color: #FFB525; } .sec-head h2 .c2 { color: #2E9BD6; }
+  .sec-head p { margin-top: 12px; font-size: 17px; color: #5B718A; }
+
+  /* ---------- 特性卡 ---------- */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+  .feature {
+    background: #FFFFFF; border-radius: 36px; padding: 44px 36px 40px; text-align: center;
+    box-shadow: 0 20px 44px rgba(46, 107, 155, 0.12);
+    transition: transform 0.3s cubic-bezier(0.34, 1.3, 0.5, 1), box-shadow 0.3s ease;
+  }
+  .feature:hover { transform: translateY(-8px); box-shadow: 0 30px 56px rgba(46, 107, 155, 0.18); }
+  .feature-icon {
+    width: 118px; height: 118px; margin: 0 auto 26px; border-radius: 40px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feature-icon img { width: 82px; height: 82px; filter: drop-shadow(0 10px 10px rgba(31,45,61,0.14)); animation: floatySlow 3.6s ease-in-out infinite; }
+  .fi-amber { background: #FFF1D6; } .fi-blue { background: #DCF0FB; } .fi-red { background: #FFE4DE; }
+  .feature h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .feature p { font-size: 15px; line-height: 1.8; color: #5B718A; }
+
+  /* ---------- 会员方案 ---------- */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; align-items: stretch; }
+  .plan {
+    background: #FFFFFF; border-radius: 40px; padding: 44px 38px;
+    box-shadow: 0 20px 44px rgba(46, 107, 155, 0.12);
+    position: relative; display: flex; flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.34, 1.3, 0.5, 1);
+  }
+  .plan:hover { transform: translateY(-8px); }
+  .plan-hot { background: #2E9BD6; color: #FFFFFF; transform: scale(1.04); }
+  .plan-hot:hover { transform: scale(1.04) translateY(-8px); }
+  .plan-tag {
+    position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+    background: #FFB525; color: #5A3A00; font-size: 14px; font-weight: 700;
+    border-radius: 999px; padding: 8px 24px;
+    box-shadow: 0 10px 20px rgba(255, 181, 37, 0.45), inset 0 -3px 0 rgba(0,0,0,0.1), inset 0 3px 0 rgba(255,255,255,0.45);
+  }
+  .plan h3 { font-size: 22px; font-weight: 700; }
+  .plan .price { margin: 18px 0 6px; font-size: 44px; font-weight: 700; }
+  .plan .price small { font-size: 16px; font-weight: 500; }
+  .plan .desc { font-size: 14px; opacity: 0.8; margin-bottom: 24px; }
+  .plan ul { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; flex: 1; }
+  .plan li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #FFB525; flex: none; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1), inset 0 2px 0 rgba(255,255,255,0.6); }
+  .plan-hot .dot { background: #FFFFFF; }
+  .plan .btn { justify-content: center; font-size: 15px; padding: 13px 0; }
+  .plan .btn-plan { background: #FFB525; color: #5A3A00; width: 100%;
+    box-shadow: 0 12px 24px rgba(255, 181, 37, 0.45), inset 0 -4px 0 rgba(0,0,0,0.1), inset 0 4px 0 rgba(255,255,255,0.5); }
+  .plan-hot .btn-plan { background: #FFB525; }
+  .plan:not(.plan-hot) .btn-plan { background: #DCF0FB; color: #1D6E9C; box-shadow: 0 10px 20px rgba(46, 155, 214, 0.18); }
+
+  /* ---------- 每月主题 ---------- */
+  .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .theme {
+    background: #FFFFFF; border-radius: 34px; padding: 36px 28px; text-align: center;
+    box-shadow: 0 18px 40px rgba(46, 107, 155, 0.12);
+    transition: transform 0.3s cubic-bezier(0.34, 1.3, 0.5, 1);
+  }
+  .theme:hover { transform: translateY(-6px) rotate(-1deg); }
+  .theme img { width: 86px; height: 86px; filter: drop-shadow(0 12px 12px rgba(31,45,61,0.15)); animation: floatySlow 3.8s ease-in-out infinite; }
+  .theme h4 { margin-top: 18px; font-size: 19px; font-weight: 700; }
+  .theme .month {
+    display: inline-block; margin-bottom: 14px; font-size: 13px; font-weight: 700;
+    color: #2E9BD6; background: #DCF0FB; border-radius: 999px; padding: 5px 16px;
+  }
+  .theme p { margin-top: 8px; font-size: 14px; color: #5B718A; line-height: 1.7; }
+
+  /* ---------- CTA 横幅 ---------- */
+  .cta-banner {
+    background: #2E9BD6; border-radius: 48px; max-width: 1240px; margin: 0 auto 90px;
+    padding: 72px 60px; text-align: center; position: relative; overflow: hidden;
+    box-shadow: 0 30px 60px rgba(46, 155, 214, 0.35);
+  }
+  .cta-banner h2 { color: #FFFFFF; font-size: 40px; font-weight: 700; letter-spacing: 1px; }
+  .cta-banner p { color: rgba(255,255,255,0.85); font-size: 17px; margin: 14px 0 34px; }
+  .cta-banner .floating-deco { position: absolute; filter: drop-shadow(0 12px 12px rgba(0,0,0,0.15)); }
+  .fd1 { width: 92px; left: 7%; top: 22%; animation: floaty 4s ease-in-out infinite; }
+  .fd2 { width: 76px; right: 9%; top: 18%; animation: orbitB 3.6s ease-in-out infinite; }
+  .fd3 { width: 66px; left: 14%; bottom: 14%; animation: orbitA 3.8s ease-in-out 0.4s infinite; }
+  .fd4 { width: 60px; right: 15%; bottom: 20%; animation: orbitB 4.2s ease-in-out 0.8s infinite; }
+
+  /* ---------- 页脚 ---------- */
+  footer { background: #FFFFFF; border-radius: 40px 40px 0 0; padding: 48px 32px 40px; }
+  .foot-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  .foot-links { display: flex; gap: 28px; }
+  .foot-links a { color: #5B718A; text-decoration: none; font-size: 14px; transition: color 0.3s ease; }
+  .foot-links a:hover { color: #2E9BD6; }
+  .foot-copy { font-size: 13px; color: #9AB0C4; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .pop { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 彩纸粒子 -->
+<div class="confetti" style="left:6%; background:#FFB525; animation-duration:9s; animation-delay:0s;"></div>
+<div class="confetti" style="left:22%; background:#2E9BD6; animation-duration:11s; animation-delay:2.5s;"></div>
+<div class="confetti" style="left:41%; background:#FF8A65; animation-duration:10s; animation-delay:5s;"></div>
+<div class="confetti" style="left:57%; background:#4CD97B; animation-duration:12s; animation-delay:1.2s;"></div>
+<div class="confetti" style="left:73%; background:#FFB525; animation-duration:9.5s; animation-delay:4s;"></div>
+<div class="confetti" style="left:88%; background:#2E9BD6; animation-duration:10.5s; animation-delay:3s;"></div>
+
+<nav class="pop d1">
+  <div class="logo">
+    <div class="logo-badge"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Package/3D/package_3d.png" alt="波波盒 logo"></div>
+    <div class="logo-name">波波盒 <span>BoboBox</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#features">怎么玩</a>
+    <a href="#plans">会员方案</a>
+    <a href="#themes">每月主题</a>
+    <a href="#cta">家长说</a>
+  </div>
+  <button class="btn btn-primary">立即订阅</button>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge pop d2"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sparkles/3D/sparkles_3d.png" alt=" sparkle">第 42 期主题「磁力星球」已发货</div>
+  <h1 class="pop d3">每月一盒<span class="c1">实验玩具</span><br>玩出<span class="c2">小小科学家</span></h1>
+  <p class="pop d4">适合 4-8 岁孩子 · 每月一个科学主题 · 附讲解手册与家长引导卡</p>
+  <div class="hero-cta pop d5">
+    <button class="btn btn-primary">开始订阅 · ¥99 起</button>
+    <button class="btn btn-ghost">先看本月盒子</button>
+  </div>
+
+  <div class="hero-stage pop d6">
+    <div class="spark spark-s1"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Glowing%20star/3D/glowing_star_3d.png" alt=""></div>
+    <div class="spark spark-s2"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sparkles/3D/sparkles_3d.png" alt=""></div>
+    <div class="orbit orbit-o1"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Test%20tube/3D/test_tube_3d.png" alt="试管"></div>
+    <div class="orbit orbit-o2"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Magnet/3D/magnet_3d.png" alt="磁铁"></div>
+    <div class="orbit orbit-o3"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Puzzle%20piece/3D/puzzle_piece_3d.png" alt="拼块"></div>
+    <div class="orbit orbit-o4"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Light%20bulb/3D/light_bulb_3d.png" alt="灯泡"></div>
+    <img class="hero-main" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Package/3D/package_3d.png" alt="波波盒每月订阅盒">
+    <div class="ground-shadow"></div>
+  </div>
+
+  <div class="hero-stats pop d6">
+    <div class="stat"><b><em>12,847</em></b><span>个家庭正在订阅</span></div>
+    <div class="stat"><b>42</b><span>期主题持续更新</span></div>
+    <div class="stat"><b><em>4.9</em></b><span>家长满意度评分</span></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="sec-head pop d2">
+    <h2>一盒三步，<span class="c1">玩</span>就是<span class="c2">学</span></h2>
+    <p>每个主题盒 = 3 个动手实验 + 1 套拼装玩具 + 1 枚成长勋章</p>
+  </div>
+  <div class="features">
+    <div class="feature pop d3">
+      <div class="feature-icon fi-amber"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Alembic/3D/alembic_3d.png" alt="蒸馏瓶"></div>
+      <h3>动手做实验</h3>
+      <p>安全配比的材料包，配图解手册，孩子独立完成「彩虹密度塔」「隐形墨水」等小实验。</p>
+    </div>
+    <div class="feature pop d4">
+      <div class="feature-icon fi-blue"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Puzzle%20piece/3D/puzzle_piece_3d.png" alt="拼块"></div>
+      <h3>拼装小玩具</h3>
+      <p>无需工具的卡扣式结构件，每月拼出一个会动的机械装置，比如风力小车和液压手臂。</p>
+    </div>
+    <div class="feature pop d5">
+      <div class="feature-icon fi-red"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Trophy/3D/trophy_3d.png" alt="奖杯"></div>
+      <h3>收集成长勋章</h3>
+      <p>每期附一枚主题徽章，攒齐 12 枚可兑换年度科学小达人奖座，让成就感看得见。</p>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="sec-head pop d2">
+    <h2>选一个<span class="c1">适合你家</span>的方案</h2>
+    <p>随时暂停或取消，盒子寄丢免费补发</p>
+  </div>
+  <div class="plans">
+    <div class="plan pop d3">
+      <h3>体验盒</h3>
+      <div class="price">¥99<small> / 单盒</small></div>
+      <div class="desc">先玩一盒试试手感</div>
+      <ul>
+        <li><span class="dot"></span>当月主题盒 × 1</li>
+        <li><span class="dot"></span>图解手册 + 家长引导卡</li>
+        <li><span class="dot"></span>全国包邮</li>
+      </ul>
+      <button class="btn btn-plan">选体验盒</button>
+    </div>
+    <div class="plan plan-hot pop d4">
+      <div class="plan-tag">最受欢迎</div>
+      <h3>月月订阅</h3>
+      <div class="price">¥79<small> / 每月</small></div>
+      <div class="desc">每月 15 号自动发货</div>
+      <ul>
+        <li><span class="dot"></span>每月主题盒 × 1，月月不重样</li>
+        <li><span class="dot"></span>专属线上小课堂回看</li>
+        <li><span class="dot"></span>勋章收集册 + 生日彩蛋盒</li>
+        <li><span class="dot"></span>随时暂停，跳过某月主题</li>
+      </ul>
+      <button class="btn btn-plan">订阅月月方案</button>
+    </div>
+    <div class="plan pop d5">
+      <h3>年卡全家桶</h3>
+      <div class="price">¥828<small> / 每年</small></div>
+      <div class="desc">12 盒一次锁定，立省 ¥120</div>
+      <ul>
+        <li><span class="dot"></span>含月月订阅全部权益</li>
+        <li><span class="dot"></span>限定周年纪念盒 × 1</li>
+        <li><span class="dot"></span>二胎家庭可加购兄弟包</li>
+      </ul>
+      <button class="btn btn-plan">选年卡</button>
+    </div>
+  </div>
+</section>
+
+<section id="themes">
+  <div class="sec-head pop d2">
+    <h2>近四期<span class="c2">主题</span>一览</h2>
+    <p>每期一个科学世界，孩子像拆礼物一样拆知识</p>
+  </div>
+  <div class="themes">
+    <div class="theme pop d3">
+      <span class="month">第 42 期 · 本月</span>
+      <img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Magnet/3D/magnet_3d.png" alt="磁铁">
+      <h4>磁力星球</h4>
+      <p>自制指南针、磁悬浮笔架，探索看不见的磁场。</p>
+    </div>
+    <div class="theme pop d4">
+      <span class="month">第 41 期</span>
+      <img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Telescope/3D/telescope_3d.png" alt="望远镜">
+      <h4>夜空侦探</h4>
+      <p>组装纸筒星象仪，认识北斗七星与月相变化。</p>
+    </div>
+    <div class="theme pop d5">
+      <span class="month">第 40 期</span>
+      <img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Rocket/3D/rocket_3d.png" alt="火箭">
+      <h4>气压发射场</h4>
+      <p>用气泡片和水压发射小火箭，理解反作用力。</p>
+    </div>
+    <div class="theme pop d6">
+      <span class="month">第 39 期</span>
+      <img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Abacus/3D/abacus_3d.png" alt="算珠">
+      <h4>数学游乐场</h4>
+      <p>齿轮计数器和骰子概率游戏，把算术玩成闯关。</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner pop d2" id="cta">
+  <img class="floating-deco fd1" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bell/3D/bell_3d.png" alt="">
+  <img class="floating-deco fd2" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Party%20popper/3D/party_popper_3d.png" alt="">
+  <img class="floating-deco fd3" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Test%20tube/3D/test_tube_3d.png" alt="">
+  <img class="floating-deco fd4" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Light%20bulb/3D/light_bulb_3d.png" alt="">
+  <h2>下个月的科学冒险，正在装盒</h2>
+  <p>本月订阅的家庭，将在 11 月 15 日收到「磁力星球」主题盒</p>
+  <button class="btn btn-primary">立即加入 · 首盒 8 折</button>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="logo">
+      <div class="logo-badge" style="width:44px;height:44px;border-radius:15px;"><img src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Package/3D/package_3d.png" alt="波波盒" style="width:28px;height:28px;"></div>
+      <div class="logo-name" style="font-size:17px;">波波盒 BoboBox</div>
+    </div>
+    <div class="foot-links">
+      <a href="#features">怎么玩</a><a href="#plans">会员方案</a><a href="#themes">每月主题</a><a href="#top">家长安全说明</a>
+    </div>
+    <div class="foot-copy">© 2026 波波盒 · 本页面为风格演示，数据均为虚构</div>
+  </div>
+</footer>
+
+</body>
+</html>
