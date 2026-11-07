@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空屿建筑 KONGYU</title>
+<style>
+  :root{
+    --ink:#141414;
+    --paper:#F4F2ED;
+    --red:#DA291C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+  }
+  ::selection{background:var(--ink);color:var(--paper);}
+
+  /* 顶栏极小化：品牌 + 折叠到边缘的联络入口 */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 20px;
+    z-index:10;
+  }
+  header .brand{font-size:11px;letter-spacing:0.3em;}
+  header a{
+    font-size:11px;letter-spacing:0.2em;
+    color:var(--ink);text-decoration:none;opacity:0.7;
+    transition:opacity 0.3s ease;
+  }
+  header a:hover{opacity:1;}
+
+  section{
+    min-height:100svh;
+    position:relative;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:88px 6vw 96px;
+    overflow:hidden;
+  }
+  .giant{
+    font-weight:900;
+    font-size:clamp(3rem,34vw,12rem);
+    letter-spacing:-0.05em;
+    line-height:0.98;
+  }
+  .fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease;}
+  .fade-in.on{opacity:1;transform:none;}
+
+  .note{
+    font-size:11px;
+    letter-spacing:0.12em;
+    line-height:2;
+    opacity:0.65;
+    margin-top:28px;
+  }
+
+  .red-dot{
+    display:inline-block;
+    width:10px;height:10px;
+    background:var(--red);
+    vertical-align:middle;
+    margin-left:8px;
+  }
+
+  /* 唯一几何形：黑方块，孤零零占住下半屏 */
+  .square{
+    width:52vw;height:52vw;
+    background:var(--ink);
+    margin-top:14vh;
+    margin-left:auto;
+    will-change:transform;
+  }
+
+  footer{
+    min-height:80svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:88px 6vw 48px;
+    position:relative;
+  }
+  footer .contact{
+    font-size:clamp(1.8rem,9vw,3rem);
+    font-weight:900;letter-spacing:-0.03em;line-height:1.4;
+  }
+  footer .mail{
+    display:inline-block;margin-top:26px;
+    font-size:12px;font-weight:400;letter-spacing:0.15em;
+    color:var(--ink);text-decoration:none;
+    border-bottom:1px solid var(--ink);
+    padding-bottom:5px;
+    transition:opacity 0.3s ease;
+  }
+  footer .mail:hover{opacity:0.55;}
+  footer .copy{
+    position:absolute;left:6vw;bottom:24px;
+    font-size:11px;letter-spacing:0.15em;opacity:0.5;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .fade-in{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand">空屿建筑</span>
+  <a href="#contact">联络</a>
+</header>
+
+<!-- 第一屏：一个字压住画面，注释放底部 -->
+<section id="work">
+  <h1 class="giant fade-in">空<span class="red-dot"></span></h1>
+  <p class="note fade-in">空屿建筑事务所<br>2016 年创立于杭州<br>建成项目 23 座 · 在建 4 座</p>
+</section>
+
+<!-- 第二屏：一句话 + 唯一几何形 -->
+<section id="manifesto">
+  <h2 class="giant fade-in">少，是唯一的奢侈。</h2>
+  <div class="square" id="sq"></div>
+  <p class="note fade-in">作品「白屿美术馆」<br>2024 · 建筑面积 4,800 平方米</p>
+</section>
+
+<!-- 第三屏：联络，说完就停 -->
+<footer id="contact">
+  <div class="fade-in">
+    <p class="contact">来谈一个<br>安静的项目。</p>
+    <a class="mail" href="mailto:hello@kongyu.example">hello@kongyu.example</a>
+  </div>
+  <p class="copy">© 2026 空屿建筑 KONGYU</p>
+</footer>
+
+<script>
+  // 特征动效仅有两件：文字淡入 + 视差级微移
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  },{threshold:0.2});
+  document.querySelectorAll('.fade-in').forEach(function(el){ io.observe(el); });
+
+  var sq = document.getElementById('sq');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(sq && !reduced){
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        sq.style.transform = 'translateY(' + (y * -0.04) + 'px)';
+        ticking = false;
+      });
+    }, {passive:true});
+  }
+</script>
+</body>
+</html>

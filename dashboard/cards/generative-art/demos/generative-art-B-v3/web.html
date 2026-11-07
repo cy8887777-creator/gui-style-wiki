@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>衍屿生成引擎 YANYU ENGINE — 流场创作台</title>
+<style>
+  :root{
+    --bg:#101423;
+    --bg-deep:#0B0F1B;
+    --cyan:#4FD1C5;
+    --pink:#F687B3;
+    --yellow:#F2B705;
+    --line:rgba(79,209,197,0.14);
+    --txt:#DCE4F5;
+    --txt-dim:rgba(220,228,245,0.55);
+    --mono:ui-monospace,'SFMono-Regular','Cascadia Mono',Consolas,'Courier New',monospace;
+    --sans:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:var(--sans);
+    font-size:14px;
+    line-height:1.6;
+    overflow:hidden;
+  }
+  /* ── 顶栏 ─────────────────────────── */
+  header{
+    height:52px;
+    display:flex;
+    align-items:center;
+    gap:24px;
+    padding:0 24px;
+    border-bottom:1px solid var(--line);
+    background:var(--bg-deep);
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand svg{display:block;}
+  .brand-name{font-size:15px;font-weight:600;letter-spacing:0.02em;}
+  .brand-en{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:0.14em;}
+  nav{display:flex;gap:4px;margin-left:16px;}
+  nav a{
+    color:var(--txt-dim);
+    text-decoration:none;
+    font-size:13px;
+    padding:5px 12px;
+    border-radius:6px;
+    transition:color 0.3s,background 0.3s;
+  }
+  nav a:hover{color:var(--txt);background:rgba(79,209,197,0.08);}
+  nav a.on{color:var(--cyan);background:rgba(79,209,197,0.10);}
+  .head-right{margin-left:auto;display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:11px;color:var(--txt-dim);}
+  .head-right .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px rgba(79,209,197,0.8);}
+  /* ── 主体三区 ─────────────────────── */
+  main{
+    display:grid;
+    grid-template-columns:272px 1fr 236px;
+    height:calc(100% - 52px);
+  }
+  /* 左：参数面板 */
+  aside.params{
+    border-right:1px solid var(--line);
+    padding:20px 18px;
+    overflow-y:auto;
+    background:var(--bg-deep);
+  }
+  .sec-title{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.18em;
+    color:var(--txt-dim);
+    margin:22px 0 12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .sec-title:first-child{margin-top:0;}
+  .sec-title::after{content:'';flex:1;height:1px;background:var(--line);}
+  .seed-row{display:flex;gap:8px;}
+  input[type=text]{
+    flex:1;
+    min-width:0;
+    background:rgba(79,209,197,0.05);
+    border:1px solid var(--line);
+    border-radius:8px;
+    color:var(--cyan);
+    font-family:var(--mono);
+    font-size:13px;
+    padding:8px 10px;
+    outline:none;
+    transition:border-color 0.3s;
+  }
+  input[type=text]:focus{border-color:rgba(79,209,197,0.45);}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    border:1px solid var(--line);
+    background:rgba(79,209,197,0.06);
+    color:var(--txt);
+    border-radius:8px;
+    padding:8px 12px;
+    font-size:13px;
+    font-family:var(--sans);
+    cursor:pointer;
+    transition:background 0.3s,border-color 0.3s,transform 0.3s;
+  }
+  .btn:hover{background:rgba(79,209,197,0.14);border-color:rgba(79,209,197,0.4);}
+  .btn:active{transform:scale(0.97);}
+  .btn.icon-only{padding:8px;width:36px;flex:none;}
+  .btn svg{flex:none;}
+  .btn-row{display:flex;gap:8px;margin-top:10px;}
+  .btn-row .btn{flex:1;}
+  .btn.primary{
+    background:rgba(79,209,197,0.16);
+    border-color:rgba(79,209,197,0.45);
+    color:var(--cyan);
+  }
+  .ctrl{margin-bottom:14px;}
+  .ctrl label{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:var(--txt-dim);
+    margin-bottom:6px;
+  }
+  .ctrl label b{font-family:var(--mono);font-weight:400;color:var(--cyan);font-size:12px;}
+  input[type=range]{
+    width:100%;
+    -webkit-appearance:none;
+    appearance:none;
+    height:3px;
+    border-radius:2px;
+    background:rgba(79,209,197,0.2);
+    outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:14px;height:14px;border-radius:50%;
+    background:var(--cyan);
+    border:3px solid var(--bg-deep);
+    box-shadow:0 0 8px rgba(79,209,197,0.6);
+    cursor:pointer;
+  }
+  .palette{display:flex;gap:8px;}
+  .swatch{flex:1;height:34px;border-radius:8px;position:relative;overflow:hidden;}
+  .swatch i{
+    position:absolute;left:0;right:0;bottom:0;
+    font-style:normal;font-family:var(--mono);font-size:9px;
+    color:rgba(11,15,27,0.85);text-align:center;line-height:1.4;
+    background:rgba(255,255,255,0.35);
+  }
+  .palette-note{font-size:11px;color:var(--txt-dim);margin-top:8px;line-height:1.5;}
+  /* 中：作品画布 */
+  section.stage{position:relative;overflow:hidden;}
+  #field{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .sig{
+    position:absolute;
+    left:18px;bottom:16px;
+    font-family:var(--mono);
+    font-size:11px;
+    line-height:1.7;
+    color:rgba(220,228,245,0.62);
+    pointer-events:none;
+    text-shadow:0 1px 4px rgba(11,15,27,0.9);
+  }
+  .sig .k{color:var(--cyan);}
+  .live-badge{
+    position:absolute;
+    top:16px;right:18px;
+    display:flex;align-items:center;gap:7px;
+    font-family:var(--mono);font-size:11px;
+    color:var(--cyan);
+    background:rgba(11,15,27,0.6);
+    border:1px solid rgba(79,209,197,0.3);
+    padding:4px 10px;
+    border-radius:99px;
+    pointer-events:none;
+    backdrop-filter:blur(4px);
+  }
+  .live-badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 4px rgba(79,209,197,0.9);}50%{opacity:0.35;box-shadow:0 0 1px rgba(79,209,197,0.2);}}
+  /* 右：种子图鉴 */
+  aside.gallery{
+    border-left:1px solid var(--line);
+    padding:20px 16px;
+    overflow-y:auto;
+    background:var(--bg-deep);
+  }
+  .thumb{
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    cursor:pointer;
+    margin-bottom:12px;
+    transition:border-color 0.3s,transform 0.3s;
+    background:var(--bg);
+  }
+  .thumb:hover{border-color:rgba(79,209,197,0.45);transform:translateY(-2px);}
+  .thumb.cur{border-color:var(--cyan);box-shadow:0 0 10px rgba(79,209,197,0.25);}
+  .thumb canvas{display:block;width:100%;height:74px;}
+  .thumb .meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:6px 10px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--txt-dim);
+  }
+  .thumb .meta em{font-style:normal;color:var(--pink);font-size:10px;}
+  /* toast */
+  #toast{
+    position:fixed;
+    left:50%;bottom:28px;
+    transform:translateX(-50%) translateY(12px);
+    background:rgba(11,15,27,0.92);
+    border:1px solid rgba(79,209,197,0.4);
+    color:var(--cyan);
+    font-family:var(--mono);
+    font-size:12px;
+    padding:8px 18px;
+    border-radius:99px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.3s,transform 0.3s;
+    z-index:9;
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+      <circle cx="13" cy="13" r="11.5" stroke="#4FD1C5" stroke-width="1.4"/>
+      <path d="M4 16 C 9 8, 14 20, 22 10" stroke="#4FD1C5" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <circle cx="22" cy="10" r="2" fill="#F687B3"/>
+      <circle cx="7" cy="12" r="1.4" fill="#F2B705"/>
+    </svg>
+    <div>
+      <div class="brand-name">衍屿生成引擎</div>
+      <div class="brand-en">YANYU ENGINE</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#" class="on">创作台</a>
+    <a href="#">种子画廊</a>
+    <a href="#">算法文档</a>
+    <a href="#">发行记录</a>
+  </nav>
+  <div class="head-right">
+    <span class="dot"></span>
+    <span>RENDER·60FPS</span>
+    <span>v2.3.1</span>
+  </div>
+</header>
+
+<main>
+  <!-- 左：参数面板 -->
+  <aside class="params">
+    <div class="sec-title">SEED 种子</div>
+    <div class="seed-row">
+      <input type="text" id="seedInput" value="YNY-0417" spellcheck="false" aria-label="种子编号">
+      <button class="btn icon-only" id="diceBtn" title="随机种子" aria-label="随机种子">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1.5" y="1.5" width="13" height="13" rx="3.5" stroke="#4FD1C5" stroke-width="1.3"/>
+          <circle cx="5.4" cy="5.4" r="1.3" fill="#4FD1C5"/>
+          <circle cx="10.6" cy="10.6" r="1.3" fill="#4FD1C5"/>
+          <circle cx="10.6" cy="5.4" r="1.3" fill="#F687B3"/>
+          <circle cx="5.4" cy="10.6" r="1.3" fill="#F687B3"/>
+        </svg>
+      </button>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="applyBtn">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2 7.5 L5.5 11 L12 3.5" stroke="#4FD1C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        应用种子
+      </button>
+      <button class="btn" id="pauseBtn" aria-label="播放或暂停">
+        <svg id="icoPause" width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <rect x="2.5" y="2" width="2.6" height="9" rx="1" fill="#DCE4F5"/>
+          <rect x="7.9" y="2" width="2.6" height="9" rx="1" fill="#DCE4F5"/>
+        </svg>
+        <svg id="icoPlay" width="13" height="13" viewBox="0 0 13 13" fill="none" style="display:none">
+          <path d="M3.5 2.2 L11 6.5 L3.5 10.8 Z" fill="#DCE4F5"/>
+        </svg>
+        <span id="pauseLabel">暂停</span>
+      </button>
+    </div>
+
+    <div class="sec-title">FLOW FIELD 流场</div>
+    <div class="ctrl">
+      <label>粒子数 <b id="vParticles">720</b></label>
+      <input type="range" id="rParticles" min="200" max="1400" step="20" value="720">
+    </div>
+    <div class="ctrl">
+      <label>噪声尺度 <b id="vScale">2.4</b></label>
+      <input type="range" id="rScale" min="0.8" max="5" step="0.1" value="2.4">
+    </div>
+    <div class="ctrl">
+      <label>步长 <b id="vStep">2.2</b></label>
+      <input type="range" id="rStep" min="1" max="4" step="0.1" value="2.2">
+    </div>
+    <div class="ctrl">
+      <label>笔迹辉光 <b id="vGlow">0.35</b></label>
+      <input type="range" id="rGlow" min="0.1" max="0.8" step="0.05" value="0.35">
+    </div>
+
+    <div class="sec-title">PALETTE 插值色板</div>
+    <div class="palette">
+      <div class="swatch" style="background:#101423"><i>打底</i></div>
+      <div class="swatch" style="background:#4FD1C5"><i>主体</i></div>
+      <div class="swatch" style="background:#F687B3"><i>对撞</i></div>
+      <div class="swatch" style="background:#F2B705"><i>点缀</i></div>
+    </div>
+    <p class="palette-note">色彩由算法在四参数间插值生成，随 seed 与参数联动——配色是系统的输出，不是手调色板。</p>
+
+    <div class="sec-title">OUTPUT 导出</div>
+    <div class="btn-row">
+      <button class="btn" id="shotBtn">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <rect x="1.5" y="3" width="11" height="9" rx="2" stroke="#4FD1C5" stroke-width="1.3"/>
+          <path d="M5 3 L6 1.5 H8 L9 3" stroke="#4FD1C5" stroke-width="1.3" fill="none"/>
+          <circle cx="7" cy="7.5" r="2.2" stroke="#4FD1C5" stroke-width="1.3"/>
+        </svg>
+        导出当前帧
+      </button>
+    </div>
+  </aside>
+
+  <!-- 中：满幅作品 -->
+  <section class="stage">
+    <canvas id="field"></canvas>
+    <div class="live-badge"><span class="pulse"></span>LIVE</div>
+    <div class="sig" id="sig"></div>
+  </section>
+
+  <!-- 右：种子图鉴 -->
+  <aside class="gallery">
+    <div class="sec-title">SEEDS 种子图鉴</div>
+    <div id="thumbList"></div>
+  </aside>
+</main>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  /* ── 随机与噪声：全部随机量来自显式规则，seed 约束 ── */
+  function mulberry32(a){
+    return function(){
+      a|=0; a=a+0x6D2B79F5|0;
+      var t=Math.imul(a^a>>>15,1|a);
+      t=t+Math.imul(t^t>>>7,61|t)^t;
+      return ((t^t>>>14)>>>0)/4294967296;
+    };
+  }
+  function hashSeed(str){
+    var h=2166136261;
+    for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+    return h>>>0;
+  }
+  /* 2D Perlin 梯度噪声：相邻点值连续，曲线平滑不交叉 */
+  function makeNoise(seedInt){
+    var rand=mulberry32(seedInt);
+    var perm=new Uint8Array(512);
+    var base=[];
+    for(var i=0;i<256;i++)base.push(i);
+    for(var j=255;j>0;j--){
+      var k=Math.floor(rand()*(j+1));
+      var tmp=base[j];base[j]=base[k];base[k]=tmp;
+    }
+    for(var m=0;m<512;m++)perm[m]=base[m&255];
+    function fade(t){return t*t*t*(t*(t*6-15)+10);}
+    function lerp(t,a,b){return a+t*(b-a);}
+    function grad(h,x,y){
+      switch(h&3){
+        case 0:return x+y;
+        case 1:return -x+y;
+        case 2:return x-y;
+        default:return -x-y;
+      }
+    }
+    return function(x,y){
+      var X=Math.floor(x)&255,Y=Math.floor(y)&255;
+      x-=Math.floor(x);y-=Math.floor(y);
+      var u=fade(x),v=fade(y);
+      var a=perm[X]+Y,b=perm[X+1]+Y;
+      return lerp(v,
+        lerp(u,grad(perm[a],x,y),grad(perm[b],x-1,y)),
+        lerp(u,grad(perm[a+1],x,y-1),grad(perm[b+1],x-1,y-1)));
+    };
+  }
+  /* 归一到 0–1，角→弧度 */
+  function fieldAngle(noise,x,y,scale){
+    var n=(noise(x*scale,y*scale)+1)*0.5; /* 0–1 */
+    return n*Math.PI*4;
+  }
+
+  /* ── 全局状态 ── */
+  var COL={bg:'#101423',cyan:'#4FD1C5',pink:'#F687B3',yellow:'#F2B705'};
+  var state={
+    seed:'YNY-0417',
+    particles:720,
+    scale:2.4,
+    step:2.2,
+    glow:0.35,
+    playing:true,
+    version:'v2.3.1',
+    date:'2026-11-06'
+  };
+  var noise=null,pts=[],w=0,h=0,dpr=Math.min(window.devicePixelRatio||1,2);
+  var canvas=document.getElementById('field');
+  var ctx=canvas.getContext('2d');
+
+  function resize(){
+    var r=canvas.parentElement.getBoundingClientRect();
+    w=Math.max(1,Math.round(r.width));
+    h=Math.max(1,Math.round(r.height));
+    canvas.width=Math.round(w*dpr);
+    canvas.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle=COL.bg;
+    ctx.fillRect(0,0,w,h);
+    spawn();
+  }
+
+  function spawn(){
+    var rand=mulberry32(hashSeed(state.seed)^0x9E3779B9);
+    pts=[];
+    var n=state.particles;
+    for(var i=0;i<n;i++){
+      /* 主体青 78% · 对撞粉 17% · 点缀黄 5%（小面积点缀来自显式比例规则） */
+      var pick=rand();
+      var c=pick<0.78?COL.cyan:(pick<0.95?COL.pink:COL.yellow);
+      pts.push({
+        x:rand()*w,
+        y:rand()*h,
+        life:120+Math.floor(rand()*260),
+        c:c,
+        px:0,py:0
+      });
+      pts[i].px=pts[i].x;pts[i].py=pts[i].y;
+    }
+  }
+
+  function stepFrame(){
+    /* 半透明底 → 笔迹自然衰减成流线 */
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='rgba(16,20,35,0.055)';
+    ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation='lighter'; /* 加色混合叠加 */
+    ctx.lineWidth=1.1;
+    var t=perf*0.0012; /* 噪声第三维近似：整体缓慢漂移 */
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      var a=fieldAngle(noise,(p.x+t*40)/140,p.y/140+t*0.6,state.scale);
+      p.px=p.x;p.py=p.y;
+      p.x+=Math.cos(a)*state.step;
+      p.y+=Math.sin(a)*state.step;
+      p.life--;
+      if(p.life<=0||p.x<-8||p.x>w+8||p.y<-8||p.y>h+8){
+        var rand=mulberry32(hashSeed(state.seed)+i*7919+frameN);
+        p.x=rand()*w;p.y=rand()*h;p.px=p.x;p.py=p.y;
+        p.life=120+Math.floor(rand()*260);
+        var pick=rand();
+        p.c=pick<0.78?COL.cyan:(pick<0.95?COL.pink:COL.yellow);
+        continue;
+      }
+      ctx.strokeStyle=p.c;
+      ctx.globalAlpha=0.5;
+      ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+      /* 同色小半径光晕 */
+      ctx.globalAlpha=state.glow*0.25;
+      ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,6.2832);ctx.fillStyle=p.c;ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.globalCompositeOperation='source-over';
+  }
+
+  /* ── 署名（等宽字体＝署名位） ── */
+  var sigEl=document.getElementById('sig');
+  function renderSig(){
+    sigEl.innerHTML=
+      '<span class="k">seed</span> '+state.seed+'<br>'+
+      '<span class="k">rule</span> flow-field · perlin · '+state.scale+'x<br>'+
+      '<span class="k">gen</span> '+state.version+' · '+state.date+' · ed.1/1';
+  }
+
+  /* ── 主循环 ── */
+  var perf=0,frameN=0,lastT=0;
+  function loop(ts){
+    requestAnimationFrame(loop);
+    if(!lastT)lastT=ts;
+    perf+=ts-lastT;lastT=ts;
+    if(!state.playing)return;
+    frameN++;
+    stepFrame();
+  }
+
+  /* ── 种子图鉴缩略图：同一套规则换个 seed（静态低步数渲染） ── */
+  var thumbSeeds=['YNY-0417','YNY-1088','YNY-2371','YNY-5590','YNY-6622','YNY-9014'];
+  function renderThumb(cv,seedStr){
+    var tw=200,th=88;
+    cv.width=tw;cv.height=th;
+    var c2=cv.getContext('2d');
+    c2.fillStyle=COL.bg;c2.fillRect(0,0,tw,th);
+    var nz=makeNoise(hashSeed(seedStr));
+    var rd=mulberry32(hashSeed(seedStr)^0x85EBCA6B);
+    c2.globalCompositeOperation='lighter';
+    c2.lineWidth=0.8;
+    for(var i=0;i<60;i++){
+      var pick=rd();
+      var col=pick<0.78?COL.cyan:(pick<0.95?COL.pink:COL.yellow);
+      var x=rd()*tw,y=rd()*th;
+      c2.strokeStyle=col;c2.globalAlpha=0.55;
+      c2.beginPath();c2.moveTo(x,y);
+      for(var s=0;s<70;s++){
+        var a=fieldAngle(nz,x/140,y/140,2.4);
+        x+=Math.cos(a)*2;y+=Math.sin(a)*2;
+        c2.lineTo(x,y);
+      }
+      c2.stroke();
+    }
+    c2.globalAlpha=1;c2.globalCompositeOperation='source-over';
+  }
+  var thumbList=document.getElementById('thumbList');
+  function buildThumbs(){
+    thumbList.innerHTML='';
+    thumbSeeds.forEach(function(s){
+      var d=document.createElement('div');
+      d.className='thumb'+(s===state.seed?' cur':'');
+      var cv=document.createElement('canvas');
+      var meta=document.createElement('div');
+      meta.className='meta';
+      meta.innerHTML='<span>'+s+'</span><em>'+['流场','分叉','涡旋','网格','密织','疏影'][thumbSeeds.indexOf(s)]+'</em>';
+      d.appendChild(cv);d.appendChild(meta);
+      d.addEventListener('click',function(){
+        applySeed(s);
+        toast('已应用种子 '+s);
+      });
+      thumbList.appendChild(d);
+      renderThumb(cv,s);
+    });
+  }
+
+  /* ── 交互 ── */
+  function applySeed(str){
+    state.seed=str;
+    noise=makeNoise(hashSeed(str));
+    ctx.fillStyle=COL.bg;
+    ctx.fillRect(0,0,w,h);
+    spawn();
+    renderSig();
+    var thumbs=thumbList.querySelectorAll('.thumb');
+    thumbs.forEach(function(el,i){el.classList.toggle('cur',thumbSeeds[i]===state.seed);});
+  }
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm=setTimeout(function(){t.classList.remove('show');},1800);
+  }
+  function randomSeedStr(){
+    return 'YNY-'+String(1000+Math.floor(Math.random()*9000));
+  }
+
+  document.getElementById('applyBtn').addEventListener('click',function(){
+    var v=document.getElementById('seedInput').value.trim()||randomSeedStr();
+    applySeed(v);
+    toast('种子已应用：'+v);
+  });
+  document.getElementById('diceBtn').addEventListener('click',function(){
+    var v=randomSeedStr();
+    document.getElementById('seedInput').value=v;
+    applySeed(v);
+    toast('重掷种子：'+v);
+  });
+  document.getElementById('seedInput').addEventListener('keydown',function(e){
+    if(e.key==='Enter')document.getElementById('applyBtn').click();
+  });
+  var pauseBtn=document.getElementById('pauseBtn');
+  pauseBtn.addEventListener('click',function(){
+    state.playing=!state.playing;
+    document.getElementById('icoPause').style.display=state.playing?'':'none';
+    document.getElementById('icoPlay').style.display=state.playing?'none':'';
+    document.getElementById('pauseLabel').textContent=state.playing?'暂停':'播放';
+  });
+  function bindRange(id,key,label,fmt){
+    var r=document.getElementById(id);
+    r.addEventListener('input',function(){
+      state[key]=parseFloat(r.value);
+      document.getElementById(label).textContent=fmt?fmt(state[key]):state[key];
+      if(key==='particles')spawn();
+    });
+  }
+  bindRange('rParticles','particles','vParticles');
+  bindRange('rScale','scale','vScale',function(v){return v.toFixed(1);});
+  bindRange('rStep','step','vStep',function(v){return v.toFixed(1);});
+  bindRange('rGlow','glow','vGlow',function(v){return v.toFixed(2);});
+  document.getElementById('shotBtn').addEventListener('click',function(){
+    try{
+      var a=document.createElement('a');
+      a.download='yanyu-'+state.seed+'.png';
+      a.href=canvas.toDataURL('image/png');
+      a.click();
+      toast('已导出 '+state.seed+'.png');
+    }catch(err){toast('导出失败');}
+  });
+  window.addEventListener('resize',resize);
+
+  /* ── 启动 ── */
+  resize();
+  applySeed(state.seed);
+  buildThumbs();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

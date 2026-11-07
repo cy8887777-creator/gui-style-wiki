@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>涟屿环境 · 移动端</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:"Segoe UI","Frutiger","PingFang SC","Microsoft YaHei",sans-serif;
+    color:#1B4A63;
+    background:linear-gradient(180deg,#6FBDF2 0%,#9BD6F8 24%,#CFEBFB 52%,#F4FBFF 100%);
+    min-height:100vh;
+    padding-bottom:76px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  .sun-glow { position:fixed; top:-90px; left:50%; transform:translateX(-50%); width:420px; height:260px;
+    background:radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.6), rgba(255,255,255,0) 64%); pointer-events:none; }
+  .grass { position:fixed; left:0; right:0; bottom:0; height:70px; pointer-events:none; }
+  .leaf { animation:sway 5.5s ease-in-out infinite alternate; transform-origin:bottom center; }
+  @keyframes sway { from { transform:rotate(-4deg); } to { transform:rotate(4deg); } }
+  .bubble { position:fixed; z-index:1; pointer-events:none; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #FFFFFF 0%, #D9F1FF 34%, rgba(190,228,250,.55) 62%, rgba(150,205,238,.35) 100%);
+    box-shadow:inset -3px -4px 6px rgba(90,150,190,.28), inset 2px 3px 5px rgba(255,255,255,.9);
+    animation:rise 9s ease-in infinite; }
+  .bubble::before { content:""; position:absolute; left:18%; top:14%; width:40%; height:24%;
+    border-radius:50%; background:rgba(255,255,255,.95); transform:rotate(-24deg); }
+  @keyframes rise { 0% { transform:translateY(0); opacity:0; } 8% { opacity:.9; } 92% { opacity:.7; } 100% { transform:translateY(-60vh); opacity:0; } }
+
+  /* 顶栏 */
+  .topbar { position:relative; z-index:2; display:flex; align-items:center; gap:10px; padding:16px 18px 10px; }
+  .topbar .drop { width:26px; height:26px; filter:drop-shadow(0 2px 4px rgba(70,130,170,.35)); }
+  .topbar .name { font-size:17px; font-weight:600; color:#155273; letter-spacing:1px; flex:1; }
+  .icon-btn { width:36px; height:36px; border:none; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(216,241,252,.8));
+    box-shadow:0 3px 8px rgba(80,140,180,.22), inset 0 1px 0 #FFFFFF; cursor:pointer; }
+  .icon-btn svg { width:18px; height:18px; }
+
+  .wrap { position:relative; z-index:2; padding:0 16px; }
+
+  /* 主卡：今日空气 */
+  .hero-card { padding:20px; border-radius:22px; position:relative; overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(228,246,255,.5) 100%);
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 10px 28px rgba(70,130,170,.2), inset 0 1px 0 #FFFFFF, inset 0 -12px 20px rgba(150,205,238,.18); }
+  .hero-card .loc { display:flex; align-items:center; gap:6px; font-size:12px; color:#3A7596; }
+  .hero-card .loc svg { width:13px; height:13px; }
+  .hero-card .big { display:flex; align-items:center; gap:16px; margin-top:12px; }
+  .aqi-ring { width:86px; height:86px; flex:none; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:conic-gradient(#5FBF4A 0% 78%, rgba(120,185,225,.35) 78% 100%);
+    box-shadow:0 5px 14px rgba(80,150,100,.3); }
+  .aqi-ring .in { width:68px; height:68px; border-radius:50%; background:linear-gradient(180deg,#FFFFFF,#DFF3FD);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow:inset 0 2px 0 #FFFFFF, inset 0 -6px 8px rgba(120,185,225,.35); }
+  .aqi-ring .in b { font-size:24px; font-weight:600; color:#2C8A38; line-height:1; }
+  .aqi-ring .in span { font-size:10px; color:#41799B; margin-top:2px; }
+  .hero-card .desc .grade { font-size:18px; font-weight:600; color:#155273; }
+  .hero-card .desc .grade em { font-style:normal; color:#2C8A38; }
+  .hero-card .desc p { font-size:12px; color:#3A7596; line-height:1.7; margin-top:4px; }
+  .pill-row { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .pill { flex:1; min-width:88px; text-align:center; padding:8px 6px; border-radius:14px; font-size:11px; color:#2E6488;
+    background:rgba(255,255,255,.65); border:1px solid rgba(255,255,255,.9); box-shadow:inset 0 1px 0 #FFFFFF; }
+  .pill b { display:block; font-size:15px; color:#0F5B84; margin-top:2px; }
+  .sweep { position:relative; overflow:hidden; }
+  .sweep::after { content:""; position:absolute; top:0; bottom:0; left:-70%; width:46%;
+    background:linear-gradient(105deg, rgba(255,255,255,0), rgba(255,255,255,.55) 50%, rgba(255,255,255,0));
+    transform:skewX(-18deg); animation:glare 6.5s ease-in-out 1.2s 1; pointer-events:none; }
+  @keyframes glare { 0% { left:-70%; } 45% { left:130%; } 100% { left:130%; } }
+
+  /* 快捷四格 */
+  .quick { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+  .glass { padding:14px 14px 12px; border-radius:18px;
+    background:linear-gradient(180deg, rgba(255,255,255,.8), rgba(228,246,255,.5));
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 8px 20px rgba(70,130,170,.18), inset 0 1px 0 #FFFFFF, inset 0 -10px 16px rgba(150,205,238,.16); }
+  .glass .k { font-size:11px; color:#41799B; }
+  .glass .v { font-size:20px; font-weight:600; color:#0F5B84; margin-top:3px; }
+  .glass .v small { font-size:11px; font-weight:400; color:#41799B; margin-left:2px; }
+  .glass .state { display:inline-block; margin-top:5px; padding:2px 9px; border-radius:999px; font-size:10px; color:#2C7A22;
+    background:rgba(150,220,140,.35); border:1px solid rgba(120,200,110,.5); }
+
+  /* 水域列表 */
+  .section { margin-top:20px; }
+  .section h2 { font-size:15px; font-weight:600; color:#155273; display:flex; align-items:center; gap:7px; margin-bottom:10px; }
+  .section h2 svg { width:16px; height:16px; }
+  .river { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px; margin-bottom:10px;
+    background:linear-gradient(180deg, rgba(255,255,255,.78), rgba(232,247,255,.52));
+    border:1px solid rgba(255,255,255,.95); box-shadow:0 6px 16px rgba(70,130,170,.16), inset 0 1px 0 #FFFFFF; }
+  .river .dot { width:10px; height:10px; border-radius:50%; flex:none; }
+  .river .info { flex:1; }
+  .river .info b { font-size:13px; color:#155273; display:block; }
+  .river .meter { height:7px; border-radius:999px; background:rgba(120,185,225,.3); margin-top:7px; overflow:hidden; }
+  .river .meter i { display:block; height:100%; border-radius:999px;
+    background:linear-gradient(180deg,#A8DEFB,#3D9BD3); box-shadow:inset 0 1px 0 rgba(255,255,255,.7); }
+  .river .grade { font-size:12px; color:#2E6488; white-space:nowrap; }
+
+  /* 生态贴士横滑 */
+  .eco-strip { display:flex; gap:12px; overflow-x:auto; padding-bottom:6px; -webkit-overflow-scrolling:touch; }
+  .eco-card { flex:none; width:210px; padding:14px; border-radius:16px;
+    background:linear-gradient(180deg, rgba(224,248,222,.85), rgba(198,238,214,.6));
+    border:1px solid rgba(255,255,255,.95); box-shadow:0 6px 16px rgba(70,150,110,.18), inset 0 1px 0 #FFFFFF; }
+  .eco-card .t { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#226433; }
+  .eco-card .t svg { width:14px; height:14px; }
+  .eco-card p { font-size:12px; color:#2C6A3B; line-height:1.65; margin-top:7px; }
+
+  /* 底部 Tab */
+  .tabbar { position:fixed; left:0; right:0; bottom:0; z-index:3; display:flex; padding:8px 10px 14px; gap:4px;
+    background:linear-gradient(180deg, rgba(235,249,255,.9), rgba(212,240,252,.95));
+    border-top:1px solid rgba(255,255,255,.95); box-shadow:0 -8px 24px rgba(70,130,170,.22);
+    backdrop-filter:blur(6px); }
+  .tab { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; color:#5A93B4;
+    text-decoration:none; padding:4px 0; border-radius:12px; }
+  .tab svg { width:21px; height:21px; }
+  .tab.on { color:#0F5B84; }
+  .tab.on .pip { width:26px; height:4px; border-radius:999px; margin-top:1px;
+    background:linear-gradient(180deg,#A8DEFB,#3D9BD3); box-shadow:inset 0 1px 0 rgba(255,255,255,.7); }
+  .pip { width:26px; height:0; margin-top:1px; }
+</style>
+</head>
+<body>
+<div class="sun-glow"></div>
+
+<svg class="grass" viewBox="0 0 390 70" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,32 C90,58 190,14 280,40 C330,54 370,30 390,38 L390,70 L0,70 Z" fill="#7BC96A"/>
+  <path d="M0,46 C110,66 210,32 320,52 L390,60 L390,70 L0,70 Z" fill="#5FBF4A"/>
+  <g class="leaf" transform="translate(46,50)">
+    <ellipse cx="0" cy="-10" rx="6" ry="15" fill="#3E9E33" transform="rotate(-16)"/>
+    <ellipse cx="12" cy="-6" rx="5" ry="12" fill="#5FBF4A" transform="rotate(8)"/>
+  </g>
+  <g class="leaf" transform="translate(344,52)">
+    <ellipse cx="0" cy="-9" rx="5" ry="14" fill="#3E9E33" transform="rotate(12)"/>
+    <ellipse cx="-11" cy="-5" rx="5" ry="11" fill="#5FBF4A" transform="rotate(-8)"/>
+  </g>
+</svg>
+
+<div class="bubble" style="width:18px;height:18px;left:12%;bottom:-30px;animation-delay:0s;"></div>
+<div class="bubble" style="width:26px;height:26px;left:56%;bottom:-30px;animation-delay:2.4s;"></div>
+<div class="bubble" style="width:14px;height:14px;left:82%;bottom:-30px;animation-delay:4.8s;"></div>
+<div class="bubble" style="width:20px;height:20px;left:36%;bottom:-30px;animation-delay:6.6s;"></div>
+
+<header class="topbar">
+  <svg class="drop" viewBox="0 0 30 30"><defs><radialGradient id="dg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#E8F6FF"/><stop offset=".45" stop-color="#7EC8F5"/><stop offset="1" stop-color="#2E8AC4"/></radialGradient></defs><path d="M15 2 C15 2 4 14.5 4 19.5 C4 25.6 9 29 15 29 C21 29 26 25.6 26 19.5 C26 14.5 15 2 15 2 Z" fill="url(#dg)"/><ellipse cx="11.5" cy="13" rx="4" ry="6" fill="#FFFFFF" opacity=".7" transform="rotate(-18 11.5 13)"/></svg>
+  <div class="name">涟屿环境</div>
+  <button class="icon-btn" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="#2E6488" stroke-width="2"/><path d="M15.2 15.2 L20 20" stroke="#2E6488" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="icon-btn" aria-label="通知"><svg viewBox="0 0 24 24"><path d="M12 3 C8.7 3 6.5 5.5 6.5 9 L6.5 13 L5 16 L19 16 L17.5 13 L17.5 9 C17.5 5.5 15.3 3 12 3 Z" fill="none" stroke="#2E6488" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 18.5 A2.2 2.2 0 0 0 14 18.5" stroke="#2E6488" stroke-width="1.8" fill="none"/></svg></button>
+</header>
+
+<div class="wrap">
+  <section class="hero-card sweep">
+    <div class="loc"><svg viewBox="0 0 24 24"><path d="M12 21 C12 21 5 14.5 5 9.8 A7 7 0 1 1 19 9.8 C19 14.5 12 21 12 21 Z" fill="none" stroke="#3A7596" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" fill="#3A7596"/></svg>湖心站 · 更新于 10:24</div>
+    <div class="big">
+      <div class="aqi-ring"><div class="in"><b>42</b><span>AQI</span></div></div>
+      <div class="desc">
+        <div class="grade">空气 <em>优</em> · 东南风 2 级</div>
+        <p>晴间多云 18°C · 湿度 62%<br>6 个监测站点全部在线</p>
+      </div>
+    </div>
+    <div class="pill-row">
+      <div class="pill">温度<b>18°C</b></div>
+      <div class="pill">负氧离子<b>3,180</b></div>
+      <div class="pill">噪音<b>46 dB</b></div>
+      <div class="pill">紫外线<b>中等</b></div>
+    </div>
+  </section>
+
+  <div class="quick">
+    <div class="glass"><div class="k">湖心水质</div><div class="v">Ⅱ 类<small>清洁</small></div><span class="state">连续 21 天达标</span></div>
+    <div class="glass"><div class="k">绿意指数</div><div class="v">86<small> / 良好</small></div><span class="state">绿化率 41.2%</span></div>
+  </div>
+
+  <section class="section">
+    <h2><svg viewBox="0 0 24 24"><path d="M3 15 C6 13.5 9 16.5 12 15 C15 13.5 18 16.5 21 15" stroke="#3D9BD3" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M3 19 C6 17.5 9 20.5 12 19 C15 17.5 18 20.5 21 19" stroke="#7EC8F5" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>重点水域</h2>
+    <div class="river"><span class="dot" style="background:#3E9E33;"></span><div class="info"><b>涟屿东湖 · 饮用备用水源</b><div class="meter"><i style="width:88%;"></i></div></div><span class="grade">88 分 · Ⅱ 类</span></div>
+    <div class="river"><span class="dot" style="background:#3D9BD3;"></span><div class="info"><b>青溪河 · 景观河道</b><div class="meter"><i style="width:74%;"></i></div></div><span class="grade">74 分 · Ⅲ 类</span></div>
+    <div class="river"><span class="dot" style="background:#3E9E33;"></span><div class="info"><b>南塘湿地 · 生态保护区</b><div class="meter"><i style="width:92%;"></i></div></div><span class="grade">92 分 · Ⅰ 类</span></div>
+    <div class="river"><span class="dot" style="background:#D8A24A;"></span><div class="info"><b>老港湾 · 近岸海域</b><div class="meter"><i style="width:61%;"></i></div></div><span class="grade">61 分 · Ⅳ 类</span></div>
+  </section>
+
+  <section class="section">
+    <h2><svg viewBox="0 0 24 24"><path d="M5 19 C7 13 12 9 19 8 C18 15 13 19 5 19 Z" fill="#5FBF4A"/><path d="M5 19 C9 15 13 12 17 10" stroke="#FFFFFF" stroke-width="1.3" fill="none"/></svg>本周生态贴士</h2>
+    <div class="eco-strip">
+      <div class="eco-card"><div class="t"><svg viewBox="0 0 24 24"><path d="M5 19 C7 13 12 9 19 8 C18 15 13 19 5 19 Z" fill="#5FBF4A"/></svg>湖畔慢跑路线</div><p>东湖环线 6.8 km 更新完毕，全程负氧离子均值 3,100+ 个/cm³。</p></div>
+      <div class="eco-card"><div class="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#7EC8F5"/><path d="M8.5 12 H15.5 M12 8.5 V15.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/></svg>节水挑战第 3 周</div><p>人均日用水量降至 96 L，较上月下降 7%，本周继续冲榜。</p></div>
+      <div class="eco-card"><div class="t"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="8" ry="5" fill="#3E9E33"/><path d="M4 9 C5 15 19 15 20 9 C19 17 5 17 4 9 Z" fill="#5FBF4A"/></svg>候鸟观察窗</div><p>南塘湿地今晨记录白鹭 23 只，观鸟步道限时开放。</p></div>
+    </div>
+  </section>
+</div>
+
+<nav class="tabbar">
+  <a class="tab on" href="#"><svg viewBox="0 0 24 24"><path d="M4 11 L12 4 L20 11 L20 20 L14.5 20 L14.5 14.5 L9.5 14.5 L9.5 20 L4 20 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>总览<span class="pip"></span></a>
+  <a class="tab" href="#"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="3.5" height="8" rx="1.5" fill="currentColor" opacity=".8"/><rect x="10.2" y="7" width="3.5" height="13" rx="1.5" fill="currentColor"/><rect x="16.4" y="10" width="3.5" height="10" rx="1.5" fill="currentColor" opacity=".8"/></svg>数据<span class="pip"></span></a>
+  <a class="tab" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8 L12 12 L15 14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>动态<span class="pip"></span></a>
+  <a class="tab" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 19.5 C6 15.5 9 14 12 14 C15 14 18 15.5 19 19.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>我的<span class="pip"></span></a>
+</nav>
+</body>
+</html>

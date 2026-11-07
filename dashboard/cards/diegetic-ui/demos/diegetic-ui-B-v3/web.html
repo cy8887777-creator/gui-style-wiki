@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>青鸾号 · 气闸段工程站 — 闸门三控制台</title>
+<style>
+/* ============ 叙事内嵌界面 · 舱壁工程台 ============
+   色彩来自材质与光源：黄铜 B8860B / 舱壁灰 2B2B33 / 指示黄 E8B62A / 应急红 C23B22
+   主光源：右上方检修灯，投影方向统一向左下 */
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#141419;}
+body{
+  font-family:"Courier New","Courier",monospace;
+  color:#D8D2C4;
+  min-height:100vh;
+  background:
+    radial-gradient(1100px 600px at 78% 12%, rgba(232,182,42,.10), transparent 60%),
+    radial-gradient(900px 700px at 15% 90%, rgba(194,59,34,.06), transparent 55%),
+    repeating-linear-gradient(105deg, rgba(255,255,255,.012) 0 2px, transparent 2px 7px),
+    linear-gradient(160deg,#26262e 0%,#2B2B33 40%,#1B1B21 100%);
+  overflow-x:hidden;
+  padding:34px 44px 46px;
+}
+/* ===== 顶栏：舱段铭牌（凿刻 + 螺丝孔 + 磨损） ===== */
+.header{
+  display:flex;align-items:stretch;gap:22px;margin-bottom:26px;
+}
+.nameplate{
+  flex:1;position:relative;
+  background:linear-gradient(175deg,#8A6A1F 0%,#B8860B 30%,#7A5A12 62%,#93711A 100%);
+  border:3px solid #4A3608;border-radius:4px;
+  padding:16px 30px 14px;
+  box-shadow:0 10px 26px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,236,170,.35), inset 0 -3px 6px rgba(0,0,0,.45);
+}
+.nameplate::after{ /* 黄铜划痕与磨损 */
+  content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;
+  background:
+    linear-gradient(112deg, transparent 12%, rgba(255,244,200,.14) 13%, transparent 14.5%),
+    linear-gradient(80deg, transparent 42%, rgba(40,26,4,.22) 43%, transparent 45%),
+    linear-gradient(135deg, transparent 68%, rgba(255,240,190,.10) 69%, transparent 71%);
+}
+.rivet{position:absolute;width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #E9C876 0%, #8A6A1F 55%, #4A3608 100%);
+  box-shadow:0 1px 2px rgba(0,0,0,.7), inset 0 -1px 1px rgba(0,0,0,.5);}
+.rivet.tl{top:7px;left:9px}.rivet.tr{top:7px;right:9px}
+.rivet.bl{bottom:7px;left:9px}.rivet.br{bottom:7px;right:9px}
+.np-line1{font-size:24px;font-weight:bold;letter-spacing:7px;color:#3A2A06;
+  text-shadow:0 1px 0 rgba(255,238,180,.5), 0 -1px 1px rgba(0,0,0,.55); /* 凿刻浮雕 */}
+.np-line2{font-size:12px;letter-spacing:4px;color:#5A4410;margin-top:6px;
+  text-shadow:0 1px 0 rgba(255,238,180,.35);}
+/* 顶栏右侧：状态灯排 */
+.lamp-rack{
+  width:300px;background:linear-gradient(180deg,#33333c,#26262d);
+  border:2px solid #0d0d12;border-radius:6px;padding:14px 18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 8px 20px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;gap:10px;
+}
+.rack-label{font-size:11px;letter-spacing:3px;color:#8f897a;}
+.lamp-row{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2px;color:#c8c2b2;}
+.lamp{width:16px;height:16px;border-radius:50%;position:relative;flex:none;
+  border:2px solid #101014;background:#3a3a42;}
+.lamp.on-green{background:radial-gradient(circle at 40% 35%, #d6ffe2 0%, #3fae66 45%, #14552f 100%);
+  box-shadow:0 0 14px 4px rgba(80,220,130,.45), 0 0 34px 10px rgba(80,220,130,.15);}
+.lamp.on-yellow{background:radial-gradient(circle at 40% 35%, #fff2c0 0%, #E8B62A 45%, #7a5c0c 100%);
+  box-shadow:0 0 14px 4px rgba(232,182,42,.5), 0 0 34px 10px rgba(232,182,42,.15);
+  animation:lampBreath 2.6s ease-in-out infinite;}
+.lamp.on-red{background:radial-gradient(circle at 40% 35%, #ffd9cf 0%, #C23B22 45%, #6d1c0e 100%);
+  box-shadow:0 0 14px 4px rgba(226,88,60,.55), 0 0 36px 12px rgba(226,88,60,.18);
+  animation:lampBlink 1.2s steps(2,jump-none) infinite;}
+@keyframes lampBreath{0%,100%{filter:brightness(.85)}50%{filter:brightness(1.25)}}
+@keyframes lampBlink{0%{filter:brightness(1.4)}100%{filter:brightness(.45)}}
+
+/* ===== 警示斜纹分隔条（褪色） ===== */
+.hazard{
+  height:26px;border-radius:3px;margin-bottom:26px;position:relative;overflow:hidden;
+  background:repeating-linear-gradient(-45deg,#D9A418 0 26px,#1c1c22 26px 52px);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.55);
+  opacity:.88;
+}
+.hazard::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg, rgba(30,30,36,.55), transparent 30%, transparent 70%, rgba(30,30,36,.5));}
+.hazard .hz-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:#1c1c22;color:#E8B62A;font-size:11px;letter-spacing:5px;padding:4px 20px;
+  border:1px solid #E8B62A55;}
+
+/* ===== 三栏主体 ===== */
+.main{display:grid;grid-template-columns:380px 1fr 360px;gap:26px;align-items:start;}
+
+/* —— 左：闸门 A 铭牌面板 —— */
+.panel{
+  background:linear-gradient(168deg,#31313a 0%,#2B2B33 55%,#232329 100%);
+  border:2px solid #101015;border-radius:8px;
+  box-shadow:0 14px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07);
+  position:relative;
+}
+.panel::before{ /* 左上受光、右下落影 */
+  content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
+  background:linear-gradient(200deg, rgba(255,236,170,.08) 0%, transparent 34%),
+             linear-gradient(20deg, rgba(0,0,0,.35) 0%, transparent 30%);
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;border-bottom:2px solid #101015;
+  background:linear-gradient(180deg,#3a3a44,#2e2e36);
+  border-radius:6px 6px 0 0;
+}
+.panel-head .ph-title{font-size:15px;font-weight:bold;letter-spacing:4px;color:#E8B62A;
+  text-shadow:0 0 10px rgba(232,182,42,.35);}
+.ph-tag{font-size:10px;letter-spacing:2px;color:#8f897a;border:1px solid #55504666;padding:3px 8px;}
+.panel-body{padding:18px;}
+.door-plate{
+  background:linear-gradient(170deg,#9c7822,#B8860B 45%,#7A5A12);
+  border:2px solid #4A3608;border-radius:4px;padding:14px 16px;position:relative;
+  box-shadow:0 6px 14px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,238,180,.4);
+}
+.door-plate .dp-big{font-size:22px;font-weight:bold;letter-spacing:5px;color:#33240a;
+  text-shadow:0 1px 0 rgba(255,238,180,.45);}
+.door-plate .dp-sub{font-size:11px;letter-spacing:3px;color:#52400f;margin-top:6px;}
+.gauge-wrap{display:flex;justify-content:center;margin:16px 0 6px;}
+/* 表盘：数据环绕表盘 */
+.gauge{
+  width:210px;height:210px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 36% 30%, #4a4a55 0%, #2e2e36 55%, #1c1c22 100%);
+  border:6px solid #45454f;
+  box-shadow:0 10px 24px rgba(0,0,0,.6), inset 0 3px 8px rgba(255,255,255,.08), inset 0 -6px 14px rgba(0,0,0,.6);
+}
+.gauge::before{content:"";position:absolute;inset:14px;border-radius:50%;
+  border:2px solid #514b3e;background:radial-gradient(circle at 40% 32%, #232329 0%, #17171c 70%);}
+.needle{position:absolute;left:50%;top:50%;width:4px;height:74px;
+  background:linear-gradient(180deg,#E8B62A,#8a6a14);border-radius:2px;
+  transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(118deg);
+  box-shadow:0 0 8px rgba(232,182,42,.5);}
+.gauge-center{position:absolute;left:50%;top:50%;width:20px;height:20px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 35% 30%, #e9c876, #6d5210 60%, #33260a);
+  box-shadow:0 2px 4px rgba(0,0,0,.7);}
+.gauge-tick{position:absolute;left:50%;top:50%;width:2px;height:9px;background:#8f897a;
+  transform-origin:50% 0;}
+.gauge-num{position:absolute;font-size:10px;color:#a89f8d;letter-spacing:1px;}
+.readout-ring{ /* 环绕表盘的数据标注 */
+  font-size:10px;letter-spacing:2px;color:#9a937f;position:absolute;white-space:nowrap;
+}
+.gauge-digit{position:absolute;left:50%;top:58%;transform:translateX(-50%);
+  font-size:26px;font-weight:bold;color:#ffd873;letter-spacing:2px;
+  text-shadow:0 0 12px rgba(232,182,42,.6);}
+.gauge-unit{position:absolute;left:50%;top:74%;transform:translateX(-50%);
+  font-size:10px;color:#8f897a;letter-spacing:3px;}
+/* 丝印小字条 */
+.silk-row{display:flex;justify-content:space-between;font-size:11px;letter-spacing:2px;
+  color:#9a937f;margin-top:14px;padding-top:12px;border-top:1px dashed #4a463c;}
+.silk-row b{color:#ffd873;font-weight:normal;text-shadow:0 0 8px rgba(232,182,42,.4);}
+
+/* —— 中：主操作台（实体控件） —— */
+.console{display:flex;flex-direction:column;gap:22px;}
+.lever-bank{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:22px;
+}
+.lever{position:relative;text-align:center;}
+.lever-slot{width:18px;height:120px;margin:0 auto;border-radius:9px;
+  background:linear-gradient(90deg,#101014,#26262d 45%,#101014);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.85);position:relative;}
+.lever-arm{position:absolute;left:50%;width:12px;height:86px;border-radius:6px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,#8a6a1f,#d9b45c 45%,#6d5210);
+  box-shadow:2px 3px 6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,238,180,.4);
+  transition:top .3s ease;}
+.lever-arm .knob{position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  width:28px;height:28px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #f2dfae, #B8860B 55%, #4A3608);
+  box-shadow:0 3px 6px rgba(0,0,0,.65);}
+.lever-arm.down{top:38px;}
+.lever-arm.up{top:2px;}
+.lever-label{margin-top:12px;font-size:12px;letter-spacing:3px;color:#c8c2b2;}
+.lever-state{margin-top:5px;font-size:10px;letter-spacing:2px;color:#7dd39a;}
+.lever-state.off{color:#C23B22;text-shadow:0 0 8px rgba(194,59,34,.4);}
+.lever{cursor:pointer;user-select:none;}
+/* 实体按键排 */
+.key-bank{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 22px 22px;}
+.key{position:relative;border:none;cursor:pointer;border-radius:6px;padding:16px 8px 13px;
+  font-family:inherit;font-size:11px;letter-spacing:3px;color:#e6dfcf;
+  background:linear-gradient(180deg,#3c3c46,#2a2a32 60%,#232329);
+  border:2px solid #101015;
+  box-shadow:0 6px 0 #17171c, 0 9px 16px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.09);
+  transition:transform .12s ease, box-shadow .12s ease;}
+.key:active{transform:translateY(4px);box-shadow:0 2px 0 #17171c, 0 4px 8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.09);}
+.key .dot{display:block;width:10px;height:10px;border-radius:50%;margin:0 auto 8px;
+  background:#3a3a42;border:1px solid #101014;}
+.key.lit .dot{background:radial-gradient(circle,#fff2c0,#E8B62A 60%);
+  box-shadow:0 0 10px 3px rgba(232,182,42,.55);}
+/* 闸刀开关 */
+.knife-row{display:flex;align-items:center;gap:20px;padding:16px 22px;border-top:2px solid #101015;
+  background:linear-gradient(180deg,#2e2e36,#26262d);border-radius:0 0 6px 6px;}
+.knife{cursor:pointer;display:flex;align-items:center;gap:14px;user-select:none;}
+.knife-base{width:64px;height:26px;position:relative;border-radius:4px;
+  background:linear-gradient(180deg,#141419,#1f1f25);border:2px solid #101015;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.8);}
+.knife-handle{position:absolute;top:2px;left:3px;width:26px;height:18px;border-radius:3px;
+  background:linear-gradient(90deg,#c23b2255,#e0563c 40%,#8a2415);
+  transition:left .25s ease;}
+.knife.on .knife-handle{left:33px;background:linear-gradient(90deg,#14552f,#3fae66 40%,#0d3a20);}
+.knife-label{font-size:12px;letter-spacing:3px;color:#c8c2b2;}
+.knife-val{font-size:12px;color:#ffd873;letter-spacing:2px;text-shadow:0 0 8px rgba(232,182,42,.45);}
+
+/* —— 右：全息货舱清单 —— */
+.holo-panel{position:relative;padding:0;}
+.holo-frame{position:relative;overflow:hidden;border-radius:6px;
+  background:linear-gradient(190deg, rgba(70,120,150,.12), rgba(20,30,40,.28) 60%);
+  border:1px solid rgba(140,200,230,.28);
+  box-shadow:0 0 26px rgba(120,190,225,.10), inset 0 0 30px rgba(120,190,225,.06);}
+.holo-frame::before{ /* 扫描线 */
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:repeating-linear-gradient(0deg, rgba(160,220,255,.05) 0 2px, transparent 2px 5px);
+}
+.holo-frame::after{ /* 扫描刷新带 */
+  content:"";position:absolute;left:0;right:0;height:56px;z-index:4;pointer-events:none;
+  background:linear-gradient(180deg, transparent, rgba(150,215,250,.10), transparent);
+  animation:scan 5.5s linear infinite;
+}
+@keyframes scan{0%{top:-60px}100%{top:110%}}
+.holo-head{padding:13px 16px;border-bottom:1px solid rgba(140,200,230,.25);
+  font-size:12px;letter-spacing:4px;color:#9fd4ee;text-shadow:0 0 8px rgba(140,210,245,.5);}
+.holo-body{padding:14px 16px 16px;font-size:11px;letter-spacing:1px;color:#bfe2f4;}
+.holo-body .h-row{display:flex;justify-content:space-between;padding:7px 2px;
+  border-bottom:1px dashed rgba(140,200,230,.18);}
+.holo-body .h-row span:last-child{color:#eaf7ff;text-shadow:0 0 6px rgba(160,220,250,.55);}
+.holo-note{margin-top:12px;font-size:10px;color:#8bb8cf;letter-spacing:2px;}
+.holo-flicker{animation:flick 7s steps(1) infinite;}
+@keyframes flick{0%,96.5%,100%{opacity:1}97%{opacity:.72}97.8%{opacity:1}98.4%{opacity:.8}}
+/* 手写标注（贴近被注物体） */
+.scribble{
+  position:absolute;right:-14px;top:118px;z-index:6;width:120px;
+  font-family:"KaiTi","STKaiti",cursive;font-size:13px;color:#e8d9a8;line-height:1.5;
+  text-shadow:0 1px 2px rgba(0,0,0,.8);transform:rotate(6deg);
+}
+.scribble::after{content:"";position:absolute;left:-34px;top:26px;width:44px;height:1.5px;
+  background:#e8d9a8;transform:rotate(28deg);opacity:.8;}
+
+/* 底部：维修日志丝印条 */
+.footer{
+  margin-top:26px;padding:14px 20px;font-size:11px;letter-spacing:2px;color:#8f897a;
+  border-top:2px solid #101015;display:flex;justify-content:space-between;gap:20px;
+  background:linear-gradient(180deg, rgba(0,0,0,.18), transparent);
+}
+.footer b{color:#c8c2b2;font-weight:normal;}
+/* 尘埃层压在信息层上 */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 30%, rgba(255,240,200,.28), transparent 60%),
+    radial-gradient(1px 1px at 34% 64%, rgba(255,240,200,.2), transparent 60%),
+    radial-gradient(1.6px 1.6px at 58% 22%, rgba(255,240,200,.22), transparent 60%),
+    radial-gradient(1px 1px at 72% 78%, rgba(255,240,200,.18), transparent 60%),
+    radial-gradient(1.3px 1.3px at 88% 44%, rgba(255,240,200,.22), transparent 60%),
+    radial-gradient(1px 1px at 46% 88%, rgba(255,240,200,.15), transparent 60%);
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部：舱段铭牌 + 状态灯排 -->
+<div class="header">
+  <div class="nameplate">
+    <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+    <div class="np-line1">青鸾轨道重工 · 气闸段 3</div>
+    <div class="np-line2">KUINGLUEN ORBITAL WORKS · AIRLOCK MODULE 3 · 工程站编号 KL-A3-0714 · 2187 年第 4 批冲压出厂</div>
+  </div>
+  <div class="lamp-rack">
+    <div class="rack-label">段 路 状 态 灯 排</div>
+    <div class="lamp-row"><span class="lamp on-green"></span>外侧闸门 · 密封到位</div>
+    <div class="lamp-row"><span class="lamp on-yellow"></span>均压进行中 · 剩余 42 秒</div>
+    <div class="lamp-row"><span class="lamp on-red"></span>3 号采样口 · 压差告警</div>
+  </div>
+</div>
+
+<div class="hazard"><span class="hz-text">闸 门 操 作 区 · 先 均 压 后 开 门</span></div>
+
+<div class="main">
+
+  <!-- 左栏：闸门 A 铭牌 + 表盘 -->
+  <div class="panel">
+    <div class="panel-head">
+      <span class="ph-title">闸门 A · 均压表盘</span>
+      <span class="ph-tag">检验章 KL-09</span>
+    </div>
+    <div class="panel-body">
+      <div class="door-plate">
+        <div class="dp-big">气闸 A · 已密封</div>
+        <div class="dp-sub">SEALED · 密封圈更换 2187-09-12 · 质检 冉</div>
+      </div>
+      <div class="gauge-wrap">
+        <div class="gauge">
+          <span class="gauge-tick" style="transform:translate(-50%,0) rotate(-90deg)"></span>
+          <span class="gauge-tick" style="transform:translate(-50%,0) rotate(-45deg)"></span>
+          <span class="gauge-tick" style="transform:translate(-50%,0) rotate(0deg)"></span>
+          <span class="gauge-tick" style="transform:translate(-50%,0) rotate(45deg)"></span>
+          <span class="gauge-tick" style="transform:translate(-50%,0) rotate(90deg)"></span>
+          <span class="gauge-num" style="left:16px;top:96px;">0</span>
+          <span class="gauge-num" style="left:96px;top:14px;">50</span>
+          <span class="gauge-num" style="right:14px;top:96px;">100</span>
+          <div class="needle"></div>
+          <div class="gauge-center"></div>
+          <div class="gauge-digit">94.2</div>
+          <div class="gauge-unit">千帕 · 舱内压力</div>
+          <!-- 数据环绕表盘 -->
+          <span class="readout-ring" style="left:-86px;top:60px;">目标 101.3 kPa ↘</span>
+          <span class="readout-ring" style="right:-92px;top:118px;">外舱 101.3 kPa · 压差 7.1</span>
+          <span class="readout-ring" style="left:-70px;bottom:38px;">容许 ±0.5 后开门</span>
+        </div>
+      </div>
+      <div class="silk-row">
+        <span>氧 浓 度 <b>20.9 %</b></span>
+        <span>温 度 <b>18.6 ℃</b></span>
+        <span>湿 度 <b>41 %</b></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中栏：主操作台 -->
+  <div class="console">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="ph-title">闸门三 · 实体操作台</span>
+        <span class="ph-tag">授权班组 B-2</span>
+      </div>
+      <div class="lever-bank">
+        <div class="lever" id="lv1">
+          <div class="lever-slot"><div class="lever-arm up"><span class="knob"></span></div></div>
+          <div class="lever-label">外 闸 联 锁</div>
+          <div class="lever-state">投入</div>
+        </div>
+        <div class="lever" id="lv2">
+          <div class="lever-slot"><div class="lever-arm down"><span class="knob"></span></div></div>
+          <div class="lever-label">快 速 均 压</div>
+          <div class="lever-state off">未投入</div>
+        </div>
+        <div class="lever" id="lv3">
+          <div class="lever-slot"><div class="lever-arm up"><span class="knob"></span></div></div>
+          <div class="lever-label">应 急 通 风</div>
+          <div class="lever-state">投入</div>
+        </div>
+      </div>
+      <div class="key-bank">
+        <button class="key lit" data-k="1"><span class="dot"></span>均压启动</button>
+        <button class="key" data-k="2"><span class="dot"></span>照明检修</button>
+        <button class="key" data-k="3"><span class="dot"></span>排气试漏</button>
+        <button class="key" data-k="4"><span class="dot"></span>告警消音</button>
+      </div>
+      <div class="knife-row">
+        <div class="knife on" id="kf1">
+          <div class="knife-base"><div class="knife-handle"></div></div>
+          <span class="knife-label">主 风 路 闸 刀</span>
+        </div>
+        <span class="knife-val" id="kf1v">合 · 流量 6.8 m³/min</span>
+        <div class="knife" id="kf2" style="margin-left:auto;">
+          <div class="knife-base"><div class="knife-handle"></div></div>
+          <span class="knife-label">备 用 电 源</span>
+        </div>
+        <span class="knife-val" id="kf2v">分</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="ph-title">操 作 规 程（冲压丝印）</span>
+        <span class="ph-tag">铭文编号 GZ-3-11</span>
+      </div>
+      <div class="panel-body" style="font-size:12px;letter-spacing:2px;line-height:2;color:#b3ac9c;">
+        一 · 确认外闸联锁杆处于<b style="color:#ffd873;">投入</b>位；<br>
+        二 · 按下「均压启动」实体键，等待表盘压差归入 ±0.5 千帕；<br>
+        三 · 压差合格后，黄灯转绿灯方可转动开门手轮；<br>
+        四 · 异常时拉下应急通风杆，人员沿黄黑斜纹通道撤离。
+      </div>
+    </div>
+  </div>
+
+  <!-- 右栏：全息货舱清单 -->
+  <div class="panel holo-panel">
+    <div class="holo-frame holo-flicker">
+      <div class="holo-head">全息投影 · 货舱在位清单</div>
+      <div class="holo-body">
+        <div class="h-row"><span>冷藏箱 R-114 · 低温 4.0 ℃</span><span>在位</span></div>
+        <div class="h-row"><span>备件笼 S-08 · 密封件 6 组</span><span>在位</span></div>
+        <div class="h-row"><span>气瓶架 G-22 · 高压氧 4 瓶</span><span>在位</span></div>
+        <div class="h-row"><span>工具箱 T-03 · 归位 18/20</span><span>缺 2 件</span></div>
+        <div class="h-row"><span>样本柜 Y-51 · 低温待运</span><span>在位</span></div>
+        <div class="holo-note">投影自舱顶节点 N-7 发出 · 尘埃折射正常 · 视角偏移时画面随动透视</div>
+      </div>
+    </div>
+    <div class="scribble">T-03 少的两件<br>扳手在 B 班更衣柜<br>—— 检修 魏 10-02</div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>维保记录：<b>2187-10-02 密封圈试漏合格 · 检修 魏</b></span>
+  <span>下次校验：<b>2188-01-02 · 压力表 KL-YB-33</b></span>
+  <span>本台由黄铜铭牌与舱壁钢板构成 · 界面即舱内实物</span>
+</div>
+
+<script>
+// 实物在响应：拨杆 / 实体键 / 闸刀 —— 动效克制，像实物在响应
+document.querySelectorAll('.lever').forEach(function(lv){
+  lv.addEventListener('click', function(){
+    var arm = lv.querySelector('.lever-arm');
+    var st  = lv.querySelector('.lever-state');
+    var up  = arm.classList.contains('up');
+    arm.classList.toggle('up', !up);
+    arm.classList.toggle('down', up);
+    st.textContent = up ? '未投入' : '投入';
+    st.classList.toggle('off', up);
+  });
+});
+document.querySelectorAll('.key').forEach(function(k){
+  k.addEventListener('click', function(){ k.classList.toggle('lit'); });
+});
+function wireKnife(id, vid, onTxt, offTxt){
+  var kf = document.getElementById(id), vv = document.getElementById(vid);
+  kf.addEventListener('click', function(){
+    kf.classList.toggle('on');
+    vv.textContent = kf.classList.contains('on') ? onTxt : offTxt;
+  });
+}
+wireKnife('kf1','kf1v','合 · 流量 6.8 m³/min','分');
+wireKnife('kf2','kf2v','合 · 24V 应急母线','分');
+</script>
+</body>
+</html>

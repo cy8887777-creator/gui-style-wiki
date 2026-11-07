@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>衍屿生成引擎 — 移动创作台</title>
+<style>
+  :root{
+    --bg:#101423;
+    --bg-deep:#0B0F1B;
+    --cyan:#4FD1C5;
+    --pink:#F687B3;
+    --yellow:#F2B705;
+    --line:rgba(79,209,197,0.14);
+    --txt:#DCE4F5;
+    --txt-dim:rgba(220,228,245,0.55);
+    --mono:ui-monospace,'SFMono-Regular','Cascadia Mono',Consolas,'Courier New',monospace;
+    --sans:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:var(--sans);
+    font-size:14px;
+    line-height:1.6;
+    min-height:100vh;
+    padding-bottom:64px; /* 底部 Tab 占位 */
+  }
+  /* ── 顶栏 ─────────────────────────── */
+  header{
+    position:sticky;top:0;z-index:5;
+    height:52px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 16px;
+    background:rgba(11,15,27,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:8px;}
+  .brand-name{font-size:15px;font-weight:600;}
+  .head-right{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--txt-dim);}
+  /* ── 作品区 ───────────────────────── */
+  .stage{
+    position:relative;
+    width:100%;
+    aspect-ratio:4/5;
+    max-height:70vh;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  #field{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .sig{
+    position:absolute;
+    left:14px;bottom:12px;
+    font-family:var(--mono);
+    font-size:10px;
+    line-height:1.7;
+    color:rgba(220,228,245,0.62);
+    pointer-events:none;
+    text-shadow:0 1px 4px rgba(11,15,27,0.9);
+  }
+  .sig .k{color:var(--cyan);}
+  .live-badge{
+    position:absolute;
+    top:12px;right:14px;
+    display:flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:10px;
+    color:var(--cyan);
+    background:rgba(11,15,27,0.6);
+    border:1px solid rgba(79,209,197,0.3);
+    padding:3px 9px;
+    border-radius:99px;
+    pointer-events:none;
+  }
+  .live-badge .pulse{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 4px rgba(79,209,197,0.9);}50%{opacity:0.35;box-shadow:0 0 1px rgba(79,209,197,0.2);}}
+  /* ── 控制条 ───────────────────────── */
+  .controlbar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 16px;
+    background:var(--bg-deep);
+    border-bottom:1px solid var(--line);
+  }
+  .seed-chip{
+    flex:1;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(79,209,197,0.05);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:9px 12px;
+    cursor:pointer;
+  }
+  .seed-chip .lab{font-size:11px;color:var(--txt-dim);flex:none;}
+  .seed-chip .val{font-family:var(--mono);font-size:13px;color:var(--cyan);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .rbtn{
+    width:40px;height:40px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);
+    background:rgba(79,209,197,0.06);
+    border-radius:10px;
+    cursor:pointer;
+    transition:background 0.3s,transform 0.3s;
+  }
+  .rbtn:active{transform:scale(0.94);}
+  /* ── 参数抽屉 ─────────────────────── */
+  .panel{
+    padding:16px;
+    border-bottom:1px solid var(--line);
+    display:none;
+  }
+  .panel.open{display:block;animation:slide 0.3s ease;}
+  @keyframes slide{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+  .panel-title{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.18em;
+    color:var(--txt-dim);margin-bottom:12px;
+  }
+  .ctrl{margin-bottom:14px;}
+  .ctrl label{display:flex;justify-content:space-between;font-size:12px;color:var(--txt-dim);margin-bottom:6px;}
+  .ctrl label b{font-family:var(--mono);font-weight:400;color:var(--cyan);font-size:12px;}
+  input[type=range]{
+    width:100%;
+    -webkit-appearance:none;
+    appearance:none;
+    height:3px;border-radius:2px;
+    background:rgba(79,209,197,0.2);
+    outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:16px;height:16px;border-radius:50%;
+    background:var(--cyan);
+    border:3px solid var(--bg);
+    box-shadow:0 0 8px rgba(79,209,197,0.6);
+    cursor:pointer;
+  }
+  .palette{display:flex;gap:8px;margin-top:4px;}
+  .swatch{flex:1;height:30px;border-radius:8px;position:relative;overflow:hidden;}
+  .swatch i{
+    position:absolute;left:0;right:0;bottom:0;
+    font-style:normal;font-family:var(--mono);font-size:9px;
+    color:rgba(11,15,27,0.85);text-align:center;line-height:1.4;
+    background:rgba(255,255,255,0.35);
+  }
+  .palette-note{font-size:11px;color:var(--txt-dim);margin-top:8px;line-height:1.5;}
+  .apply-btn{
+    width:100%;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    border:none;
+    background:rgba(79,209,197,0.16);
+    border:1px solid rgba(79,209,197,0.45);
+    color:var(--cyan);
+    border-radius:10px;
+    padding:11px 0;
+    font-size:14px;
+    font-family:var(--sans);
+    cursor:pointer;
+    transition:transform 0.3s;
+  }
+  .apply-btn:active{transform:scale(0.97);}
+  /* ── 种子图鉴横滑 ─────────────────── */
+  .gallery{padding:16px 0 8px;}
+  .gallery-title{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.18em;
+    color:var(--txt-dim);margin:0 16px 12px;
+  }
+  .rail{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding:0 16px 8px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .rail::-webkit-scrollbar{display:none;}
+  .thumb{
+    flex:0 0 148px;
+    scroll-snap-align:start;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--bg-deep);
+    cursor:pointer;
+    transition:border-color 0.3s;
+  }
+  .thumb.cur{border-color:var(--cyan);}
+  .thumb canvas{display:block;width:100%;height:76px;}
+  .thumb .meta{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:6px 10px;
+    font-family:var(--mono);font-size:10px;color:var(--txt-dim);
+  }
+  .thumb .meta em{font-style:normal;color:var(--pink);}
+  /* ── 底部 Tab ─────────────────────── */
+  .tabbar{
+    position:fixed;
+    left:0;right:0;bottom:0;z-index:6;
+    height:60px;
+    display:flex;
+    background:rgba(11,15,27,0.96);
+    backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+  }
+  .tab{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    color:var(--txt-dim);
+    font-size:10px;
+    text-decoration:none;
+    transition:color 0.3s;
+  }
+  .tab.on{color:var(--cyan);}
+  #toast{
+    position:fixed;
+    left:50%;bottom:76px;
+    transform:translateX(-50%) translateY(10px);
+    background:rgba(11,15,27,0.92);
+    border:1px solid rgba(79,209,197,0.4);
+    color:var(--cyan);
+    font-family:var(--mono);
+    font-size:12px;
+    padding:8px 18px;
+    border-radius:99px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.3s,transform 0.3s;
+    z-index:9;
+    white-space:nowrap;
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
+      <circle cx="13" cy="13" r="11.5" stroke="#4FD1C5" stroke-width="1.4"/>
+      <path d="M4 16 C 9 8, 14 20, 22 10" stroke="#4FD1C5" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <circle cx="22" cy="10" r="2" fill="#F687B3"/>
+      <circle cx="7" cy="12" r="1.4" fill="#F2B705"/>
+    </svg>
+    <div class="brand-name">衍屿生成引擎</div>
+  </div>
+  <div class="head-right">v2.3.1</div>
+</header>
+
+<!-- 满幅作品 -->
+<div class="stage">
+  <canvas id="field"></canvas>
+  <div class="live-badge"><span class="pulse"></span>LIVE</div>
+  <div class="sig" id="sig"></div>
+</div>
+
+<!-- 控制条 -->
+<div class="controlbar">
+  <div class="seed-chip" id="panelToggle" role="button" tabindex="0" aria-label="展开参数面板">
+    <span class="lab">种子</span>
+    <span class="val" id="seedLabel">YNY-0417</span>
+  </div>
+  <button class="rbtn" id="diceBtn" aria-label="随机种子">
+    <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+      <rect x="1.5" y="1.5" width="13" height="13" rx="3.5" stroke="#4FD1C5" stroke-width="1.3"/>
+      <circle cx="5.4" cy="5.4" r="1.3" fill="#4FD1C5"/>
+      <circle cx="10.6" cy="10.6" r="1.3" fill="#4FD1C5"/>
+      <circle cx="10.6" cy="5.4" r="1.3" fill="#F687B3"/>
+      <circle cx="5.4" cy="10.6" r="1.3" fill="#F687B3"/>
+    </svg>
+  </button>
+  <button class="rbtn" id="pauseBtn" aria-label="播放或暂停">
+    <svg id="icoPause" width="15" height="15" viewBox="0 0 13 13" fill="none">
+      <rect x="2.5" y="2" width="2.6" height="9" rx="1" fill="#DCE4F5"/>
+      <rect x="7.9" y="2" width="2.6" height="9" rx="1" fill="#DCE4F5"/>
+    </svg>
+    <svg id="icoPlay" width="15" height="15" viewBox="0 0 13 13" fill="none" style="display:none">
+      <path d="M3.5 2.2 L11 6.5 L3.5 10.8 Z" fill="#DCE4F5"/>
+    </svg>
+  </button>
+</div>
+
+<!-- 参数抽屉 -->
+<div class="panel" id="panel">
+  <div class="panel-title">PARAMS 流场参数</div>
+  <div class="ctrl">
+    <label>粒子数 <b id="vParticles">560</b></label>
+    <input type="range" id="rParticles" min="200" max="1000" step="20" value="560">
+  </div>
+  <div class="ctrl">
+    <label>噪声尺度 <b id="vScale">2.4</b></label>
+    <input type="range" id="rScale" min="0.8" max="5" step="0.1" value="2.4">
+  </div>
+  <div class="ctrl">
+    <label>笔迹辉光 <b id="vGlow">0.35</b></label>
+    <input type="range" id="rGlow" min="0.1" max="0.8" step="0.05" value="0.35">
+  </div>
+  <div class="palette">
+    <div class="swatch" style="background:#101423"><i>打底</i></div>
+    <div class="swatch" style="background:#4FD1C5"><i>主体</i></div>
+    <div class="swatch" style="background:#F687B3"><i>对撞</i></div>
+    <div class="swatch" style="background:#F2B705"><i>点缀</i></div>
+  </div>
+  <p class="palette-note">色彩由算法在四参数间插值生成，随 seed 与参数联动——配色是系统的输出，不是手调色板。</p>
+  <button class="apply-btn" id="applyBtn" style="margin-top:14px">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M2 7.5 L5.5 11 L12 3.5" stroke="#4FD1C5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    应用参数
+  </button>
+</div>
+
+<!-- 种子图鉴 -->
+<div class="gallery">
+  <div class="gallery-title">SEEDS 种子图鉴 · 横滑查看</div>
+  <div class="rail" id="thumbRail"></div>
+</div>
+
+<!-- 底部 Tab -->
+<nav class="tabbar">
+  <a class="tab on" href="#">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <path d="M2.5 13.5 C 6 7.5, 10 15, 17.5 6.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <circle cx="17.5" cy="6.5" r="1.8" fill="currentColor"/>
+    </svg>
+    创作
+  </a>
+  <a class="tab" href="#">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="11" y="11" width="6" height="6" rx="3" fill="currentColor"/>
+    </svg>
+    画廊
+  </a>
+  <a class="tab" href="#">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="7" r="3.2" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M3.8 16.5 C 5 13.5, 15 13.5, 16.2 16.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    我的
+  </a>
+</nav>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  /* ── 随机与噪声：全部随机量来自显式规则，seed 约束 ── */
+  function mulberry32(a){
+    return function(){
+      a|=0; a=a+0x6D2B79F5|0;
+      var t=Math.imul(a^a>>>15,1|a);
+      t=t+Math.imul(t^t>>>7,61|t)^t;
+      return ((t^t>>>14)>>>0)/4294967296;
+    };
+  }
+  function hashSeed(str){
+    var h=2166136261;
+    for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+    return h>>>0;
+  }
+  /* 2D Perlin 梯度噪声：相邻点值连续，曲线平滑不交叉 */
+  function makeNoise(seedInt){
+    var rand=mulberry32(seedInt);
+    var perm=new Uint8Array(512);
+    var base=[];
+    for(var i=0;i<256;i++)base.push(i);
+    for(var j=255;j>0;j--){
+      var k=Math.floor(rand()*(j+1));
+      var tmp=base[j];base[j]=base[k];base[k]=tmp;
+    }
+    for(var m=0;m<512;m++)perm[m]=base[m&255];
+    function fade(t){return t*t*t*(t*(t*6-15)+10);}
+    function lerp(t,a,b){return a+t*(b-a);}
+    function grad(h,x,y){
+      switch(h&3){
+        case 0:return x+y;
+        case 1:return -x+y;
+        case 2:return x-y;
+        default:return -x-y;
+      }
+    }
+    return function(x,y){
+      var X=Math.floor(x)&255,Y=Math.floor(y)&255;
+      x-=Math.floor(x);y-=Math.floor(y);
+      var u=fade(x),v=fade(y);
+      var a=perm[X]+Y,b=perm[X+1]+Y;
+      return lerp(v,
+        lerp(u,grad(perm[a],x,y),grad(perm[b],x-1,y)),
+        lerp(u,grad(perm[a+1],x,y-1),grad(perm[b+1],x-1,y-1)));
+    };
+  }
+  function fieldAngle(noise,x,y,scale){
+    var n=(noise(x*scale,y*scale)+1)*0.5; /* 0–1 */
+    return n*Math.PI*4;
+  }
+
+  var COL={bg:'#101423',cyan:'#4FD1C5',pink:'#F687B3',yellow:'#F2B705'};
+  var state={
+    seed:'YNY-0417',
+    particles:560,
+    scale:2.4,
+    glow:0.35,
+    playing:true,
+    version:'v2.3.1',
+    date:'2026-11-06'
+  };
+  var noise=null,pts=[],w=0,h=0,dpr=Math.min(window.devicePixelRatio||1,2);
+  var canvas=document.getElementById('field');
+  var ctx=canvas.getContext('2d');
+
+  function resize(){
+    var r=canvas.parentElement.getBoundingClientRect();
+    w=Math.max(1,Math.round(r.width));
+    h=Math.max(1,Math.round(r.height));
+    canvas.width=Math.round(w*dpr);
+    canvas.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle=COL.bg;
+    ctx.fillRect(0,0,w,h);
+    spawn();
+  }
+
+  function spawn(){
+    var rand=mulberry32(hashSeed(state.seed)^0x9E3779B9);
+    pts=[];
+    var n=state.particles;
+    for(var i=0;i<n;i++){
+      var pick=rand();
+      var c=pick<0.78?COL.cyan:(pick<0.95?COL.pink:COL.yellow);
+      pts.push({x:rand()*w,y:rand()*h,life:120+Math.floor(rand()*260),c:c,px:0,py:0});
+      pts[i].px=pts[i].x;pts[i].py=pts[i].y;
+    }
+  }
+
+  var perf=0,frameN=0,lastT=0;
+  function stepFrame(){
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='rgba(16,20,35,0.055)';
+    ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation='lighter';
+    ctx.lineWidth=1.1;
+    var t=perf*0.0012;
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      var a=fieldAngle(noise,(p.x+t*40)/140,p.y/140+t*0.6,state.scale);
+      p.px=p.x;p.py=p.y;
+      p.x+=Math.cos(a)*2.2;
+      p.y+=Math.sin(a)*2.2;
+      p.life--;
+      if(p.life<=0||p.x<-8||p.x>w+8||p.y<-8||p.y>h+8){
+        var rand=mulberry32(hashSeed(state.seed)+i*7919+frameN);
+        p.x=rand()*w;p.y=rand()*h;p.px=p.x;p.py=p.y;
+        p.life=120+Math.floor(rand()*260);
+        var pick=rand();
+        p.c=pick<0.78?COL.cyan:(pick<0.95?COL.pink:COL.yellow);
+        continue;
+      }
+      ctx.strokeStyle=p.c;
+      ctx.globalAlpha=0.5;
+      ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+      ctx.globalAlpha=state.glow*0.25;
+      ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,6.2832);ctx.fillStyle=p.c;ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.globalCompositeOperation='source-over';
+  }
+  function loop(ts){
+    requestAnimationFrame(loop);
+    if(!lastT)lastT=ts;
+    perf+=ts-lastT;lastT=ts;
+    if(!state.playing)return;
+    frameN++;
+    stepFrame();
+  }
+
+  var sigEl=document.getElementById('sig');
+  function renderSig(){
+    sigEl.innerHTML=
+      '<span class="k">seed</span> '+state.seed+'<br>'+
+      '<span class="k">rule</span> flow-field · perlin · '+state.scale+'x<br>'+
+      '<span class="k">gen</span> '+state.version+' · '+state.date+' · ed.1/1';
+  }
+
+  /* 种子图鉴：同一套规则换个 seed（静态低步数渲染） */
+  var thumbSeeds=['YNY-0417','YNY-1088','YNY-2371','YNY-5590','YNY-6622','YNY-9014'];
+  var thumbTags=['流场','分叉','涡旋','网格','密织','疏影'];
+  function renderThumb(cv,seedStr){
+    var tw=160,th=76;
+    cv.width=tw;cv.height=th;
+    var c2=cv.getContext('2d');
+    c2.fillStyle=COL.bg;c2.fillRect(0,0,tw,th);
+    var nz=makeNoise(hashSeed(seedStr));
+    var rd=mulberry32(hashSeed(seedStr)^0x85EBCA6B);
+    c2.globalCompositeOperation='lighter';
+    c2.lineWidth=0.8;
+    for(var i=0;i<44;i++){
+      var pick=rd();
+      var col=pick<0.78?COL.cyan:(pick<0.95?COL.pink:COL.yellow);
+      var x=rd()*tw,y=rd()*th;
+      c2.strokeStyle=col;c2.globalAlpha=0.55;
+      c2.beginPath();c2.moveTo(x,y);
+      for(var s=0;s<56;s++){
+        var a=fieldAngle(nz,x/140,y/140,2.4);
+        x+=Math.cos(a)*2;y+=Math.sin(a)*2;
+        c2.lineTo(x,y);
+      }
+      c2.stroke();
+    }
+    c2.globalAlpha=1;c2.globalCompositeOperation='source-over';
+  }
+  var rail=document.getElementById('thumbRail');
+  function buildThumbs(){
+    rail.innerHTML='';
+    thumbSeeds.forEach(function(s,i){
+      var d=document.createElement('div');
+      d.className='thumb'+(s===state.seed?' cur':'');
+      var cv=document.createElement('canvas');
+      var meta=document.createElement('div');
+      meta.className='meta';
+      meta.innerHTML='<span>'+s+'</span><em>'+thumbTags[i]+'</em>';
+      d.appendChild(cv);d.appendChild(meta);
+      d.addEventListener('click',function(){
+        applySeed(s);
+        toast('已应用种子 '+s);
+      });
+      rail.appendChild(d);
+      renderThumb(cv,s);
+    });
+  }
+
+  function applySeed(str){
+    state.seed=str;
+    noise=makeNoise(hashSeed(str));
+    ctx.fillStyle=COL.bg;
+    ctx.fillRect(0,0,w,h);
+    spawn();
+    renderSig();
+    document.getElementById('seedLabel').textContent=str;
+    var thumbs=rail.querySelectorAll('.thumb');
+    thumbs.forEach(function(el,i){el.classList.toggle('cur',thumbSeeds[i]===state.seed);});
+  }
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm=setTimeout(function(){t.classList.remove('show');},1800);
+  }
+  function randomSeedStr(){
+    return 'YNY-'+String(1000+Math.floor(Math.random()*9000));
+  }
+
+  var panel=document.getElementById('panel');
+  var toggle=document.getElementById('panelToggle');
+  toggle.addEventListener('click',function(){panel.classList.toggle('open');});
+  toggle.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();panel.classList.toggle('open');}
+  });
+  document.getElementById('diceBtn').addEventListener('click',function(){
+    var v=randomSeedStr();
+    applySeed(v);
+    toast('重掷种子：'+v);
+  });
+  document.getElementById('applyBtn').addEventListener('click',function(){
+    toast('参数已应用 · seed '+state.seed);
+    panel.classList.remove('open');
+  });
+  var pauseBtn=document.getElementById('pauseBtn');
+  pauseBtn.addEventListener('click',function(){
+    state.playing=!state.playing;
+    document.getElementById('icoPause').style.display=state.playing?'':'none';
+    document.getElementById('icoPlay').style.display=state.playing?'none':'';
+  });
+  function bindRange(id,key,label,fmt){
+    var r=document.getElementById(id);
+    r.addEventListener('input',function(){
+      state[key]=parseFloat(r.value);
+      document.getElementById(label).textContent=fmt?fmt(state[key]):state[key];
+      if(key==='particles')spawn();
+      if(key==='scale')renderSig();
+    });
+  }
+  bindRange('rParticles','particles','vParticles');
+  bindRange('rScale','scale','vScale',function(v){return v.toFixed(1);});
+  bindRange('rGlow','glow','vGlow',function(v){return v.toFixed(2);});
+  window.addEventListener('resize',resize);
+
+  resize();
+  applySeed(state.seed);
+  buildThumbs();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
