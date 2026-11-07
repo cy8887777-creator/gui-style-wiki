@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>潮匣 BOXD — 先鉴别，后发货 · 潮流交易社区</title>
+<style>
+/* ============ tokens ============ */
+:root{
+  --blue:#2E6BFF; --blue-2:#3D7FFF; --blue-deep:#1E4FD6;
+  --ink:#0A0A0A; --ink-2:#141419;
+  --price:#FF3F1A; --price-deep:#E5320F;
+  --bg:#F4F5F9; --card:#FFFFFF;
+  --t1:#16161D; --t2:#5A5F6E; --t3:#9AA0AE;
+  --line:#E8EAF1;
+  --sh-card:0 2px 8px rgba(22,26,48,.06),0 8px 24px rgba(22,26,48,.06);
+  --r-md:10px; --r-lg:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);color:var(--t1);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;line-height:1.6}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font-family:inherit;border:none;cursor:pointer;background:none}
+.price{font-family:"Arial Narrow","HelveticaNeue-Condensed Bold","PingFang SC",sans-serif;
+  font-stretch:condensed;font-weight:700;color:var(--price);letter-spacing:0}
+.price .yen{font-size:70%;margin-right:2px;vertical-align:baseline}
+.cap{font-size:12px;color:var(--t3)}
+/* 图标纪律：硬朗无圆角直角图标，linecap=square，不倒角 */
+.ic{width:22px;height:22px;flex:none}
+svg [stroke]{stroke-linecap:square;stroke-linejoin:miter}
+
+/* ============ 深色品牌时刻顶带（品牌层：篆刻基因标题字 + 50.4°斜杠母题） ============ */
+.brandbar{position:relative;background:var(--ink);overflow:hidden}
+.brandbar .aurora{position:absolute;inset:0;
+  background:
+   radial-gradient(560px 200px at 18% 120%, rgba(147,86,255,.40), transparent 70%),
+   radial-gradient(520px 190px at 50% 130%, rgba(255,86,160,.30), transparent 70%),
+   radial-gradient(620px 210px at 84% 120%, rgba(46,107,255,.45), transparent 70%);
+  pointer-events:none}
+.brandbar .inner{position:relative;max-width:1440px;margin:0 auto;padding:20px 40px;
+  display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff}
+.logo .box{width:40px;height:40px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.logo .box svg{width:26px;height:26px}
+.logo .name{font-weight:900;font-size:22px;letter-spacing:2px}
+.logo .name i{font-style:normal;color:var(--blue-2)}
+.logo .slash{display:inline-block;width:3px;height:22px;background:#fff;transform:rotate(50.4deg);margin-left:2px}
+.brandtag{font-size:12px;color:rgba(255,255,255,.72);letter-spacing:4px;border-left:2px solid rgba(255,255,255,.28);padding-left:14px;line-height:1.4}
+.brandtag b{display:block;color:#fff;font-size:13px;letter-spacing:2px}
+.brandstat{margin-left:auto;display:flex;gap:36px;color:#fff}
+.brandstat .n{font-size:20px;font-weight:800;font-stretch:condensed}
+.brandstat .l{font-size:11px;color:rgba(255,255,255,.6);letter-spacing:2px}
+
+/* ============ 顶部导航 ============ */
+.topnav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topnav .inner{max-width:1440px;margin:0 auto;padding:0 40px;height:60px;display:flex;align-items:center;gap:28px}
+.navtab{font-size:15px;color:var(--t2);padding:0 4px;height:60px;display:flex;align-items:center;border-bottom:3px solid transparent;letter-spacing:1px}
+.navtab.on{color:var(--t1);font-weight:700;border-bottom-color:var(--blue)}
+.search{flex:1;max-width:520px;height:38px;background:#F1F2F7;display:flex;align-items:center;padding:0 14px;gap:10px}
+.search input{border:none;background:none;outline:none;flex:1;font-size:13px;color:var(--t1)}
+.search input::placeholder{color:var(--t3)}
+.search .hot{font-size:12px;color:var(--blue);white-space:nowrap}
+.topact{margin-left:auto;display:flex;align-items:center;gap:18px}
+/* 单品高压决策语法：无购物车入口 */
+.qr-btn{height:34px;padding:0 16px;background:var(--ink);color:#fff;font-size:13px;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+
+/* ============ 主体三区：金刚区+瀑布流 | 详情仪式栏 ============ */
+.wrap{max-width:1440px;margin:0 auto;padding:24px 40px 48px;display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+
+/* 金刚区 */
+.kingkong{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh-card);padding:18px 20px;display:grid;grid-template-columns:repeat(8,1fr)}
+.kk{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--t2);padding:6px 0}
+.kk .cub{width:46px;height:46px;background:#EEF3FF;display:flex;align-items:center;justify-content:center}
+.kk .cub svg{width:26px;height:26px}
+.kk em{font-style:normal;color:var(--price);font-size:10px;line-height:1;margin-top:-4px}
+
+/* 区块标题 */
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:22px 2px 12px}
+.sec-head h2{font-size:18px;font-weight:800;letter-spacing:1px}
+.sec-head .sub{font-size:12px;color:var(--t3)}
+.sec-head .tabs{margin-left:auto;display:flex;gap:18px;font-size:13px;color:var(--t2)}
+.sec-head .tabs b{color:var(--blue)}
+
+/* 双列瀑布流（桌面四栏，卡头截断暗示无限） */
+.feed{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fcard{background:var(--card);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--sh-card);transition:transform .3s,box-shadow .3s}
+.fcard:hover{transform:translateY(-2px)}
+.fcard .ph{height:210px;overflow:hidden;position:relative}
+.fcard .ph.tall{height:262px}
+.badges{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:11px;line-height:1;padding:4px 8px;letter-spacing:0;display:inline-flex;align-items:center;gap:4px}
+.pill svg{width:10px;height:10px}
+.pill.b{background:rgba(46,107,255,.92);color:#fff}
+.pill.r{background:rgba(255,63,26,.92);color:#fff}
+.pill.k{background:rgba(10,10,10,.82);color:#fff}
+.pill.w{background:#fff;color:var(--t2);border:1px solid var(--line)}
+.fbody{padding:12px 14px 14px}
+.ftitle{font-size:13px;font-weight:600;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow{display:flex;align-items:flex-end;gap:8px;margin-top:8px}
+.frow .price{font-size:20px;line-height:1}
+.frow .cap{padding-bottom:2px}
+.fsub{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--t3)}
+.fsub .b{color:var(--blue)}
+.fcut{height:14px;background:linear-gradient(#fff,#F1F2F7);border-top:1px solid var(--line)}
+.feedmore{margin:16px auto 0;display:block;width:220px;height:42px;border:1px solid var(--blue);color:var(--blue);font-size:13px;letter-spacing:2px}
+
+/* ============ 右栏：详情页固定仪式序列 ============ */
+.ritual{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+.rcard{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh-card);overflow:hidden}
+.gal{position:relative;height:300px;background:var(--ink)}
+.gal .aurora{position:absolute;inset:0;
+  background:radial-gradient(300px 160px at 20% 110%,rgba(147,86,255,.35),transparent 70%),
+             radial-gradient(280px 150px at 85% 115%,rgba(46,107,255,.35),transparent 70%)}
+.gal .shoe{position:absolute;inset:0}
+.gal img{mix-blend-mode:normal}
+.rot360{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;color:#fff;font-size:12px;letter-spacing:1px;
+  background:rgba(10,10,10,.66);padding:8px 12px}
+.rot360 svg{width:18px;height:18px}
+.ar-try{position:absolute;right:14px;bottom:14px;color:#fff;font-size:12px;background:var(--blue);padding:8px 12px;display:flex;gap:6px;align-items:center}
+.ar-try svg{width:14px;height:14px}
+.gal .dots{position:absolute;top:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.gal .dots i{width:16px;height:3px;background:rgba(255,255,255,.4)}
+.gal .dots i.on{background:#fff}
+
+.rbody{padding:18px 20px 20px}
+.rname{font-size:16px;font-weight:800;line-height:1.45}
+.rtags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+/* 大字价格压小灰注：价格排版固定语法 */
+.bigprice{margin-top:14px;display:flex;align-items:flex-end;gap:10px}
+.bigprice .price{font-size:44px;line-height:.95}
+.bigprice .notes{padding-bottom:4px}
+.bigprice .notes .cap{display:block;line-height:1.5}
+.bigprice .notes .cap b{color:var(--price);font-weight:600}
+.cd{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t2)}
+.cd .tt{display:flex;gap:3px}
+.cd .tt i{font-style:normal;background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:2px 6px;min-width:24px;text-align:center}
+/* 信任条：先鉴别，后发货 */
+.trustbar{margin-top:14px;background:linear-gradient(90deg,#EEF3FF,#F6F9FF);border-left:3px solid var(--blue);
+  padding:10px 14px;display:flex;align-items:center;gap:10px}
+.trustbar svg{width:20px;height:20px}
+.trustbar .tx{font-size:13px;font-weight:700;color:var(--blue-deep);letter-spacing:1px}
+.trustbar .cap{margin-left:auto}
+/* 全宽蓝色大按钮：一屏一个核心动作 */
+.buy{margin-top:16px;width:100%;height:52px;background:var(--blue);color:#fff;font-size:17px;font-weight:700;letter-spacing:4px;position:relative;overflow:hidden}
+.buy:hover{background:var(--blue-2)}
+.buy .sh{position:absolute;top:0;bottom:0;width:26px;left:-40px;background:rgba(255,255,255,.18);transform:skewX(-50.4deg);animation:shine 3.2s linear infinite}
+@keyframes shine{0%{left:-40px}55%{left:110%}100%{left:110%}}
+/* 鉴别进度全链路可视化 */
+.verify{padding:18px 20px}
+.verify h3{font-size:14px;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.verify h3 svg{width:16px;height:16px}
+.vsteps{margin-top:14px;position:relative}
+.vsteps:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.vs{position:relative;display:flex;gap:14px;padding:7px 0}
+.vs .dot{width:20px;height:20px;flex:none;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;z-index:1}
+.vs .dot svg{width:12px;height:12px}
+.vs.done .dot{border-color:var(--blue);background:var(--blue)}
+.vs.run .dot{border-color:var(--blue)}
+.vs.run .dot:after{content:"";width:8px;height:8px;background:var(--blue);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.vs .vt{font-size:13px;font-weight:600}
+.vs .vd{font-size:11px;color:var(--t3)}
+.vs.run .vt{color:var(--blue-deep)}
+/* 保障胶囊组 */
+.gwrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.g{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);background:#F6F7FB;padding:6px 10px}
+.g svg{width:13px;height:13px}
+.g b{color:var(--t1)}
+/* 尺码半屏上拉（桌面以面板呈现） */
+.sizecard{padding:16px 20px 18px}
+.sizecard .hd{display:flex;justify-content:space-between;align-items:center}
+.sizecard .hd b{font-size:14px;font-weight:800}
+.sizecard .hd span{font-size:12px;color:var(--t3)}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.sz{border:1px solid var(--line);background:#fff;padding:8px 0;text-align:center;font-size:13px;color:var(--t1)}
+.sz b{display:block;font-size:13px}
+.sz span{font-size:11px;color:var(--price)}
+.sz.on{border-color:var(--blue);color:var(--blue);background:#EEF3FF}
+.sz.off{color:var(--t3);background:#F6F7FB}
+.sz.off span{color:var(--t3)}
+.grab{width:44px;height:4px;background:var(--line);margin:0 auto 12px}
+
+/* 深色社区横带（品牌时刻第二轨） */
+.darkband{grid-column:1 / -1;background:var(--ink);border-radius:var(--r-lg);position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1fr 300px;min-height:150px}
+.darkband .aurora{position:absolute;inset:0;
+  background:radial-gradient(420px 200px at 12% 130%,rgba(147,86,255,.38),transparent 70%),
+             radial-gradient(380px 190px at 46% 140%,rgba(255,86,160,.26),transparent 70%),
+             radial-gradient(460px 220px at 82% 130%,rgba(46,107,255,.42),transparent 70%)}
+.darkband .l{position:relative;padding:24px 32px;color:#fff}
+.darkband .l .k{font-size:12px;letter-spacing:4px;color:rgba(255,255,255,.6)}
+.darkband .l h3{font-size:22px;font-weight:900;letter-spacing:2px;margin-top:6px}
+.darkband .l p{font-size:12px;color:rgba(255,255,255,.72);margin-top:6px;max-width:560px}
+.darkband .r{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;color:#fff}
+.darkband .cert{width:112px;height:74px;background:#101018;border:1px solid rgba(255,255,255,.16);padding:8px 10px}
+.darkband .cert svg{width:100%;height:100%}
+.darkband .certtx{font-size:11px;color:rgba(255,255,255,.72);max-width:120px;line-height:1.5}
+.darkband .certtx b{color:#fff;display:block;font-size:12px}
+
+footer{background:var(--ink);color:rgba(255,255,255,.5);font-size:12px;text-align:center;padding:22px 0;margin-top:8px;letter-spacing:1px}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<!-- 深色品牌时刻顶带 -->
+<div class="brandbar">
+  <div class="aurora"></div>
+  <div class="inner">
+    <div class="logo">
+      <div class="box">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v5H4zM4 12h10v3H4zM4 18h16v2H4z" fill="#fff"/><path d="M16 12l4 6" stroke="#fff" stroke-width="2"/></svg>
+      </div>
+      <div class="name">潮匣<i>BOXD</i><span class="slash"></span></div>
+    </div>
+    <div class="brandtag"><b>先鉴别 · 后发货</b>每一件，都过鉴别实验室</div>
+    <div class="brandstat">
+      <div><div class="n">12,847,306</div><div class="l">累计鉴别件数</div></div>
+      <div><div class="n">3,206</div><div class="l">驻场鉴别师</div></div>
+      <div><div class="n">99.982%</div><div class="l">鉴别准确率</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 顶部导航 -->
+<div class="topnav">
+  <div class="inner">
+    <div class="navtab on">购买</div>
+    <div class="navtab">社区</div>
+    <div class="navtab">鉴别服务</div>
+    <div class="navtab">探索</div>
+    <div class="navtab">我的</div>
+    <div class="search">
+      <svg class="ic" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none"><path d="M4 10h16M4 14h16M10 4v16M14 4v10" stroke="#9AA0AE" stroke-width="2"/></svg>
+      <input placeholder="搜索球鞋 / 服饰 / 配件 / 鉴别编号">
+      <span class="hot">热搜：低帮 灰橙</span>
+    </div>
+    <div class="topact">
+      <button class="qr-btn">
+        <svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="none"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" stroke="#fff" stroke-width="2"/></svg>
+        扫码验真
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- 左：金刚区 + 双列瀑布流 -->
+  <div>
+    <div class="kingkong">
+      <div class="kk"><div class="cub"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9h16v11H4zM2 9l3-5h14l3 5M9 13h6" stroke="#2E6BFF" stroke-width="2"/></svg></div>闪电直发<em>次日达</em></div>
+      <div class="kk"><div class="cub"><svg viewBox="0 0 24 24" fill="none"><path d="M5 3h14v18H5zM9 3v18M5 8h14" stroke="#2E6BFF" stroke-width="2"/></svg></div>鉴别证书</div>
+      <div class="kk"><div class="cub"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l4-8h8l4 8-8 9z" stroke="#2E6BFF" stroke-width="2"/><path d="M8 12h8" stroke="#2E6BFF" stroke-width="2"/></svg></div>720°视图</div>
+      <div class="kk"><div class="cub"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18" stroke="#2E6BFF" stroke-width="2"/></svg></div>AR 试穿</div>
+      <div class="kk"><div class="cub"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="#2E6BFF" stroke-width="2"/></svg></div>求购大厅</div>
+      <div class="kk"><div class="cub"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h10l5 5v11H5zM15 4v5h5" stroke="#2E6BFF" stroke-width="2"/></svg></div>新品预售</div>
+      <div class="kk"><div class="cub"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8l8-5 8 5-8 5zM4 8v8l8 5 8-5V8" stroke="#2E6BFF" stroke-width="2"/></svg></div>防伪扣查</div>
+      <div class="kk"><div class="cub"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4zM8 5v14M12 9h8" stroke="#2E6BFF" stroke-width="2"/></svg></div>微瑕专区</div>
+    </div>
+
+    <div class="sec-head">
+      <h2>今日必抢</h2><span class="sub">已鉴别现货 · 极速发货</span>
+      <div class="tabs"><b>球鞋</b><span>服饰</span><span>配件</span><span>潮玩</span></div>
+    </div>
+
+    <div class="feed">
+      <!-- 卡1 -->
+      <div class="fcard">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=640&q=80" alt="商品图">
+          <div class="badges"><span class="pill b"><svg viewBox="0 0 24 24" fill="none"><path d="M13 3L5 14h5l-1 7 8-11h-5z" stroke="#fff" stroke-width="2"/></svg>闪电直发</span><span class="pill k">已鉴别</span></div>
+        </div>
+        <div class="fbody">
+          <div class="ftitle">响尾 VOLT 2.0 低帮缓震跑鞋 灰橙</div>
+          <div class="frow"><span class="price"><span class="yen">¥</span>1,299</span><span class="cap">近30日最低</span></div>
+          <div class="fsub"><span>42.5 码 · 3 人正在出价</span><span class="b">识货 2,381</span></div>
+        </div><div class="fcut"></div>
+      </div>
+      <!-- 卡2 -->
+      <div class="fcard">
+        <div class="ph tall"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=640&q=80" alt="商品图">
+          <div class="badges"><span class="pill b">预售 · 11.20 发货</span></div>
+        </div>
+        <div class="fbody">
+          <div class="ftitle">白壳 STAN 厚底板鞋 奶白拼接</div>
+          <div class="frow"><span class="price"><span class="yen">¥</span>869</span><span class="cap">预售锁价</span></div>
+          <div class="fsub"><span>36-44 码全</span><span class="b">识货 1,046</span></div>
+        </div><div class="fcut"></div>
+      </div>
+      <!-- 卡3 -->
+      <div class="fcard">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=640&q=80" alt="商品图">
+          <div class="badges"><span class="pill r">微瑕 · 9.5成新</span><span class="pill k">已鉴别</span></div>
+        </div>
+        <div class="fbody">
+          <div class="ftitle">锐速 COURT 90 复古网球鞋 白绿</div>
+          <div class="frow"><span class="price"><span class="yen">¥</span>599</span><span class="cap">微瑕特惠</span></div>
+          <div class="fsub"><span>41 码 · 仅 1 件</span><span class="b">识货 872</span></div>
+        </div><div class="fcut"></div>
+      </div>
+      <!-- 卡4 -->
+      <div class="fcard">
+        <div class="ph tall"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=640&q=80" alt="商品图">
+          <div class="badges"><span class="pill b"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7z" stroke="#fff" stroke-width="2"/></svg>先鉴后发</span></div>
+        </div>
+        <div class="fbody">
+          <div class="ftitle">跃点 AIRFRAME 高帮实战篮球鞋 黑金</div>
+          <div class="frow"><span class="price"><span class="yen">¥</span>1,680</span><span class="cap">新品尝鲜</span></div>
+          <div class="fsub"><span>40-46 码</span><span class="b">识货 3,517</span></div>
+        </div><div class="fcut"></div>
+      </div>
+      <!-- 卡5 -->
+      <div class="fcard">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=640&q=80" alt="商品图">
+          <div class="badges"><span class="pill w">求购中 · 差价 ¥30</span></div>
+        </div>
+        <div class="fbody">
+          <div class="ftitle">素面 CANVAS 01 低帮帆布鞋 米白</div>
+          <div class="frow"><span class="price"><span class="yen">¥</span>329</span><span class="cap">386 人求购</span></div>
+          <div class="fsub"><span>35-44 码</span><span class="b">识货 604</span></div>
+        </div><div class="fcut"></div>
+      </div>
+      <!-- 卡6 -->
+      <div class="fcard">
+        <div class="ph tall"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=640&q=80" alt="商品图">
+          <div class="badges"><span class="pill k">已鉴别</span><span class="pill b">闪电直发</span></div>
+        </div>
+        <div class="fbody">
+          <div class="ftitle">风驰 GLIDE 5 代际经典慢跑鞋 雾灰</div>
+          <div class="frow"><span class="price"><span class="yen">¥</span>949</span><span class="cap">比发售价 -18%</span></div>
+          <div class="fsub"><span>39-45 码</span><span class="b">识货 1,928</span></div>
+        </div><div class="fcut"></div>
+      </div>
+      <!-- 卡7 -->
+      <div class="fcard">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=640&q=80" alt="商品图">
+          <div class="badges"><span class="pill r">秒杀倒计时</span></div>
+        </div>
+        <div class="fbody">
+          <div class="ftitle">拼色 BLOCK 限定联名板鞋 红蓝撞色</div>
+          <div class="frow"><span class="price"><span class="yen">¥</span>759</span><span class="cap">限量 200 双</span></div>
+          <div class="fsub"><span>38-43 码</span><span class="b">识货 2,204</span></div>
+        </div><div class="fcut"></div>
+      </div>
+      <!-- 卡8 -->
+      <div class="fcard">
+        <div class="ph tall"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=640&q=80" alt="商品图">
+          <div class="badges"><span class="pill b">已鉴别</span></div>
+        </div>
+        <div class="fbody">
+          <div class="ftitle"> Urban Trek 03 都市通勤老爹鞋 沙棕</div>
+          <div class="frow"><span class="price"><span class="yen">¥</span>1,099</span><span class="cap">现货 47 件</span></div>
+          <div class="fsub"><span>36-44 码</span><span class="b">识货 1,133</span></div>
+        </div><div class="fcut"></div>
+      </div>
+    </div>
+    <button class="feedmore">下拉加载更多已鉴别现货</button>
+  </div>
+
+  <!-- 右：详情仪式序列 -->
+  <div class="ritual">
+    <div class="rcard">
+      <div class="gal">
+        <div class="aurora"></div>
+        <div class="shoe"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80" alt="商品主图 720°"></div>
+        <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div class="rot360">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 12c0-2.5 4-4.5 9-4.5s9 2 9 4.5-4 4.5-9 4.5S3 14.5 3 12z" stroke="#fff" stroke-width="2"/><path d="M8 10l-3 2 3 2M16 10l3 2-3 2" stroke="#fff" stroke-width="2"/></svg>
+          720° 3D 查看 · 拖动旋转
+        </div>
+        <div class="ar-try">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="#fff" stroke-width="2"/></svg>
+          AR 上脚试穿
+        </div>
+      </div>
+      <div class="rbody">
+        <div class="rname">响尾 VOLT 2.0 低帮缓震跑鞋 灰橙 · 男款</div>
+        <div class="rtags">
+          <span class="pill w">43 码 · 现货 12 件</span>
+          <span class="pill w">闪电直发</span>
+          <span class="pill w">支持微瑕鉴检</span>
+        </div>
+        <div class="bigprice">
+          <span class="price"><span class="yen">¥</span>1,299</span>
+          <span class="notes">
+            <span class="cap">变现参考价 <b>¥1,180</b> · 30 日涨跌 <b>+4.2%</b></span>
+            <span class="cap">含鉴别服务费与极光蓝封箱</span>
+          </span>
+        </div>
+        <div class="cd">距下一场新人价结束 <span class="tt"><i>01</i><i>47</i><i>22</i></span></div>
+        <div class="trustbar">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7z" stroke="#2E6BFF" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="#2E6BFF" stroke-width="2"/></svg>
+          <span class="tx">先鉴别，后发货</span>
+          <span class="cap">假一赔三 · 极光蓝封箱出库</span>
+        </div>
+        <button class="buy">立即出价 ￥1,299<span class="sh"></span></button>
+        <div class="gwrap">
+          <div class="g"><svg viewBox="0 0 24 24" fill="none"><path d="M13 3L5 14h5l-1 7 8-11h-5z" stroke="#2E6BFF" stroke-width="2"/></svg><b>闪电直发</b>鉴别通过后 24h 出库</div>
+          <div class="g"><svg viewBox="0 0 24 24" fill="none"><path d="M5 3h14v18H5zM9 3v18" stroke="#2E6BFF" stroke-width="2"/></svg><b>鉴别证书</b>唯一编号可查</div>
+          <div class="g"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8l8-5 8 5-8 5zM4 8v8l8 5 8-5V8" stroke="#2E6BFF" stroke-width="2"/></svg><b>防伪扣</b>一次性锁扣封装</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 鉴别进度全链路可视化 -->
+    <div class="rcard verify">
+      <h3><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h10l5 5v11H5zM15 4v5h5" stroke="#2E6BFF" stroke-width="2"/></svg>本单鉴别进度 · 编号 BX-20261107-04417</h3>
+      <div class="vsteps">
+        <div class="vs done"><div class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-10" stroke="#fff" stroke-width="3"/></svg></div><div><div class="vt">卖家发货 · 已入极光蓝箱</div><div class="vd">11-06 21:32 · 上海转运中心</div></div></div>
+        <div class="vs done"><div class="dot"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-10" stroke="#fff" stroke-width="3"/></svg></div><div><div class="vt">到仓拆封 · 双人录像</div><div class="vd">11-07 08:15 · 鉴别实验室 A3</div></div></div>
+        <div class="vs run"><div class="dot"></div><div><div class="vt">九项实物鉴别中</div><div class="vd">鞋标 / 中底 / 鞋盒钢印 / 防伪扣…预计 2 小时</div></div></div>
+        <div class="vs"><div class="dot"></div><div><div class="vt">出具电子鉴别证书</div><div class="vd">通过后同步挂链存证</div></div></div>
+        <div class="vs"><div class="dot"></div><div><div class="vt">重新封装 · 闪电直发</div><div class="vd">预计 11-08 送达</div></div></div>
+      </div>
+    </div>
+
+    <!-- 尺码半屏上拉（桌面面板形态） -->
+    <div class="rcard sizecard">
+      <div class="grab"></div>
+      <div class="hd"><b>选择尺码 · 43 码</b><span>按出价由低到高</span></div>
+      <div class="sizes">
+        <div class="sz off"><b>39</b><span>缺货</span></div>
+        <div class="sz"><b>40</b><span>¥1,319</span></div>
+        <div class="sz"><b>41</b><span>¥1,305</span></div>
+        <div class="sz"><b>42</b><span>¥1,288</span></div>
+        <div class="sz on"><b>43</b><span>¥1,299</span></div>
+        <div class="sz"><b>44</b><span>¥1,342</span></div>
+        <div class="sz"><b>44.5</b><span>¥1,377</span></div>
+        <div class="sz off"><b>45</b><span>缺货</span></div>
+        <div class="sz"><b>46</b><span>¥1,401</span></div>
+        <div class="sz"><b>求购</b><span>自定价</span></div>
+      </div>
+    </div>
+
+    <!-- 深色品牌时刻横带 -->
+    <div class="darkband">
+      <div class="aurora"></div>
+      <div class="l">
+        <div class="k">BOXD LAB · 品牌时刻</div>
+        <h3>11.11 极光鉴别夜 · 每件必鉴</h3>
+        <p>大促期间全线订单加赠防伪扣二次封装与纸质鉴别证书；鉴别进度全链路可视化，把信任过程演给你看。</p>
+      </div>
+      <div class="r">
+        <div class="cert"><svg viewBox="0 0 112 74" fill="none"><rect x="1" y="1" width="110" height="72" stroke="#3D7FFF" stroke-width="2"/><path d="M12 14h40M12 22h28" stroke="#9AA0AE" stroke-width="3"/><circle cx="86" cy="24" r="12" stroke="#3D7FFF" stroke-width="2"/><path d="M81 24l4 4 7-8" stroke="#3D7FFF" stroke-width="2"/><path d="M12 44h88M12 52h60M12 60h72" stroke="#2A2A38" stroke-width="4"/><path d="M96 50l6 10" stroke="#3D7FFF" stroke-width="3" transform="rotate(50.4 96 50)"/></svg></div>
+        <div class="certtx"><b>电子鉴别证书</b>唯一编号 · 极光蓝签章 · 可验真伪</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><b>潮匣 BOXD</b> — 先鉴别 · 后发货 ｜ 本页为虚构品牌演示，全部品牌与数据均为虚构</footer>
+
+</body>
+</html>
