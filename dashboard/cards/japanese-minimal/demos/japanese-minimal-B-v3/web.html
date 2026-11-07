@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灰庭工坊 — 手作陶与亚麻 | web</title>
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --ink:#3A3733;
+    --shu:#B3402E;
+    --paper-deep:#EFEAE0;
+    --ink-soft:rgba(58,55,51,.52);
+    --ink-faint:rgba(58,55,51,.18);
+    --serif:"Noto Serif SC","Noto Serif JP","Source Han Serif SC","Songti SC","SimSun",serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    line-height:2.0;
+    letter-spacing:.08em;
+    font-size:15px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  /* 和纸质感：极淡噪点 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:0;
+    opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .24 0 0 0 0 .22 0 0 0 0 .20 0 0 0 .035 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  }
+  main{position:relative;z-index:1;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;filter:saturate(.72) contrast(.92);width:100%;height:100%;object-fit:cover;}
+
+  /* ---------- 顶栏 ---------- */
+  header.top{
+    display:flex;align-items:baseline;justify-content:space-between;
+    padding:44px 72px 0 88px;
+  }
+  .brand{font-size:19px;letter-spacing:.34em;}
+  .brand small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.42em;color:var(--ink-soft);margin-top:2px;}
+  nav.gnav{display:flex;gap:44px;font-family:var(--sans);font-size:12px;letter-spacing:.3em;color:var(--ink-soft);}
+  nav.gnav a{position:relative;padding-bottom:6px;}
+  nav.gnav a:hover{color:var(--ink);}
+  nav.gnav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .5s ease;}
+  nav.gnav a:hover::after{width:100%;}
+
+  /* ---------- 首屏 ---------- */
+  .hero{
+    display:grid;
+    grid-template-columns:5fr 7fr;
+    align-items:center;
+    padding:64px 88px 120px 88px;
+    gap:72px;
+  }
+  .hero-left{max-width:380px;}
+  .enso{
+    width:132px;height:132px;margin-bottom:40px;
+  }
+  .enso path{
+    fill:none;stroke:var(--ink);stroke-width:5;
+    stroke-linecap:round;
+  }
+  h1{
+    font-size:28px;font-weight:600;
+    letter-spacing:.22em;line-height:1.9;
+    margin-bottom:28px;
+  }
+  .hero-sub{
+    font-family:var(--sans);font-size:12.5px;
+    color:var(--ink-soft);letter-spacing:.14em;line-height:2.2;
+  }
+  .hero-photo{
+    height:520px;
+    background:var(--paper-deep);
+    overflow:hidden;
+  }
+  .hero-cap{
+    font-family:var(--sans);font-size:11px;color:var(--ink-soft);
+    letter-spacing:.2em;margin-top:14px;
+  }
+
+  /* 细墨线 */
+  .hairline{height:1px;background:var(--ink-faint);margin:0 88px;}
+
+  /* ---------- 器物 ---------- */
+  section{padding:110px 88px;}
+  .sec-head{display:flex;align-items:baseline;gap:26px;margin-bottom:72px;}
+  .sec-head h2{font-size:17px;font-weight:600;letter-spacing:.4em;}
+  .sec-head span{font-family:var(--sans);font-size:10px;letter-spacing:.34em;color:var(--ink-soft);}
+  .works{
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    gap:64px 48px;
+  }
+  .work{position:relative;}
+  .work .plate{
+    aspect-ratio:1/1;
+    background:var(--paper-deep);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .5s ease;
+  }
+  .work:hover .plate{background:#EAE4D6;}
+  .work:nth-child(1){grid-column:1/5;}
+  .work:nth-child(2){grid-column:6/10;margin-top:96px;}
+  .work:nth-child(3){grid-column:2/6;margin-top:24px;}
+  .work:nth-child(4){grid-column:8/12;margin-top:120px;}
+  /* 器物剪影：细线小插画（代码绘制，非图片素材） */
+  .work .plate svg{width:46%;height:46%;stroke:var(--ink);fill:none;stroke-width:1.4;}
+  .work h3{font-size:14.5px;font-weight:600;letter-spacing:.24em;margin-top:26px;}
+  .work .meta{font-family:var(--sans);font-size:11px;color:var(--ink-soft);letter-spacing:.16em;margin-top:4px;}
+  .work .price{font-family:var(--sans);font-size:12px;letter-spacing:.1em;margin-top:8px;}
+
+  /* ---------- 工房 ---------- */
+  .studio{
+    display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:center;
+  }
+  .studio-photo{height:440px;background:var(--paper-deep);overflow:hidden;}
+  .studio p{font-family:var(--sans);font-size:13px;letter-spacing:.14em;line-height:2.3;color:var(--ink-soft);margin-bottom:22px;}
+  .studio p b{color:var(--ink);font-weight:600;}
+
+  /* ---------- 朱印 + 円相落款 ---------- */
+  .seal-row{
+    display:flex;align-items:center;justify-content:flex-end;
+    padding:0 88px;gap:32px;
+  }
+  .seal{
+    width:56px;height:56px;flex:none;
+  }
+  .seal rect{fill:var(--shu);}
+  .seal text{fill:var(--paper);font-family:var(--serif);font-size:19px;letter-spacing:2px;}
+
+  /* ---------- 日志 ---------- */
+  .journal{max-width:820px;margin-left:88px;}
+  .post{
+    display:grid;grid-template-columns:110px 1fr auto;
+    gap:36px;align-items:baseline;
+    padding:34px 0;
+  }
+  .post + .post{border-top:1px solid var(--ink-faint);}
+  .post time{font-family:var(--sans);font-size:11px;color:var(--ink-soft);letter-spacing:.14em;}
+  .post h3{font-size:15px;font-weight:600;letter-spacing:.2em;}
+  .post p{font-family:var(--sans);font-size:12px;color:var(--ink-soft);letter-spacing:.1em;margin-top:6px;line-height:2;}
+  .post a{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--ink-soft);}
+  .post a:hover{color:var(--ink);}
+
+  /* ---------- 来访 ---------- */
+  .visit{
+    display:grid;grid-template-columns:1fr 1fr;gap:72px;
+    max-width:860px;
+  }
+  .visit h3{font-size:13px;font-weight:600;letter-spacing:.34em;margin-bottom:20px;}
+  .visit p{font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);letter-spacing:.12em;line-height:2.4;}
+  .visit .ic{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.3;vertical-align:-3px;margin-right:10px;}
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    padding:88px 88px 64px;
+    display:flex;justify-content:space-between;align-items:flex-end;
+  }
+  footer .fbrand{font-size:15px;letter-spacing:.3em;}
+  footer small{display:block;font-family:var(--sans);font-size:10px;color:var(--ink-soft);letter-spacing:.2em;margin-top:12px;line-height:2;}
+  footer nav{display:flex;gap:30px;font-family:var(--sans);font-size:11px;letter-spacing:.26em;color:var(--ink-soft);}
+
+  /* ---------- 动效：呼吸淡入 ---------- */
+  .breath{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .breath.on{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .breath{opacity:1;transform:none;transition:none;}
+    nav.gnav a::after{transition:none;}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="top">
+    <div class="brand">灰庭工坊<small>HAITEI STUDIO</small></div>
+    <nav class="gnav">
+      <a href="#works">器物</a>
+      <a href="#studio">工房</a>
+      <a href="#journal">日志</a>
+      <a href="#visit">来访</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-left breath">
+      <svg class="enso" viewBox="0 0 132 132" aria-hidden="true">
+        <path d="M 100 34 A 50 50 0 1 0 108 74"/>
+      </svg>
+      <h1>留一处空，<br>盛一日三餐。</h1>
+      <p class="hero-sub">灰庭工坊烧制粗陶与织亚麻的日用器。不做满饰，不追匀净——釉泪、指痕与歪斜，都被留下来。器物是空的容器，装下各人各自的日常。</p>
+    </div>
+    <div class="breath">
+      <div class="hero-photo"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1400&amp;q=60&amp;fm=jpg" alt="自然光下的工坊一角，亚麻与陶器"></div>
+      <p class="hero-cap">工房二层 · 午后的漫射光</p>
+    </div>
+  </div>
+
+  <div class="hairline"></div>
+
+  <section id="works">
+    <div class="sec-head breath"><h2>器物</h2><span>WORKS · 秋季窑变十二件，选其四</span></div>
+    <div class="works">
+      <div class="work breath">
+        <div class="plate">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 40 Q50 26 78 40 Q76 66 50 70 Q24 66 22 40 Z"/><path d="M30 44 Q50 36 70 44"/></svg>
+        </div>
+        <h3>粉引深钵</h3>
+        <p class="meta">陶 · 直径 210mm · 一型仅六件</p>
+        <p class="price">¥ 480</p>
+      </div>
+      <div class="work breath">
+        <div class="plate">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M36 24 Q36 18 44 18 L56 18 Q64 18 64 24 L62 44 L70 74 Q70 80 62 80 L38 80 Q30 80 30 74 L38 44 Z"/></svg>
+        </div>
+        <h3>绫部水瓶</h3>
+        <p class="meta">陶 · 容量 900ml · 原木塞</p>
+        <p class="price">¥ 620</p>
+      </div>
+      <div class="work breath">
+        <div class="plate">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="58" rx="26" ry="16"/><path d="M30 52 Q50 44 70 52"/></svg>
+        </div>
+        <h3>刳小皿 · 两枚组</h3>
+        <p class="meta">陶 · 直径 120mm · 手刳木底</p>
+        <p class="price">¥ 260</p>
+      </div>
+      <div class="work breath">
+        <div class="plate">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 30 L74 30 L70 78 L30 78 Z"/><path d="M30 42 L70 42"/></svg>
+        </div>
+        <h3>亚麻茶巾 · 井字织</h3>
+        <p class="meta">麻 · 340×340mm · 三枚组</p>
+        <p class="price">¥ 150</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="hairline"></div>
+
+  <section id="studio">
+    <div class="sec-head breath"><h2>工房</h2><span>STUDIO · 自一九八九年起，在同一座坡上烧窑</span></div>
+    <div class="studio">
+      <div class="studio-photo breath"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1000&amp;q=60&amp;fm=jpg" alt="木桌与手作工具"></div>
+      <div class="breath">
+        <p><b>灰庭不追求「完成」。</b>每一窑开窑，都有几件歪了、裂了、釉色跑出了预想。我们把它们摆在北侧的木架上，不丢弃，也不急着命名——直到某天有人恰好拿起它，说「这个正好」。</p>
+        <p>窑烧以松柴为薪，七天七夜，温度全凭看火的经验。器底不落款，因为器物属于使用它的人，不属于做它的人。</p>
+        <p>工房常年开放参观，若逢开窑日，可随我们一同取窑。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="seal-row breath">
+    <svg class="seal" viewBox="0 0 56 56" aria-hidden="true" role="img" aria-label="朱印：灰庭">
+      <rect x="1" y="1" width="54" height="54" rx="2"/>
+      <text x="28" y="35" text-anchor="middle">灰庭</text>
+    </svg>
+  </div>
+
+  <section id="journal">
+    <div class="sec-head breath"><h2>日志</h2><span>JOURNAL</span></div>
+    <div class="journal">
+      <div class="post breath">
+        <time>二〇二五 · 十一 · 初二</time>
+        <div><h3>秋窑开窑记：七日看火，得器一百四十</h3><p>第五夜落了雨，窑温低了三十度。歪掉的十二件里，有一件歪得很好看。</p></div>
+        <a href="#journal">读全文 →</a>
+      </div>
+      <div class="post breath">
+        <time>二〇二五 · 九 · 廿一</time>
+        <div><h3>亚麻收了：从一畦田到一块布</h3><p>今年的井字织比去年更粗一点。粗，才挂得住水。</p></div>
+        <a href="#journal">读全文 →</a>
+      </div>
+      <div class="post breath">
+        <time>二〇二五 · 八 · 初七</time>
+        <div><h3>关于「不落款」的由来</h3><p>常有客人问器底为何是光的。写下这段话，以后不再重复回答。</p></div>
+        <a href="#journal">读全文 →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="hairline"></div>
+
+  <section id="visit">
+    <div class="sec-head breath" style="margin-bottom:56px;"><h2>来访</h2><span>VISIT</span></div>
+    <div class="visit">
+      <div class="breath">
+        <h3>工房</h3>
+        <p>
+          <svg class="ic" viewBox="0 0 16 16"><path d="M8 14.5 Q3 9.8 3 6.5 A5 5 0 0 1 13 6.5 Q13 9.8 8 14.5 Z"/><circle cx="8" cy="6.5" r="1.8"/></svg>坡下町三丁目 17 番，旧杣屋的旧址<br>
+          <svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.5 L8 8 L11 10"/></svg>木·金·土 11:00 – 17:00（开窑日另告）<br>
+          <svg class="ic" viewBox="0 0 16 16"><path d="M2 4 L8 9 L14 4"/><rect x="2" y="4" width="12" height="9" rx="1"/></svg>hello@haitei-studio.example
+        </p>
+      </div>
+      <div class="breath">
+        <h3>购买</h3>
+        <p>店内现货随季节更替，线上不设常设商店。<br>每季开窑后寄出一封信，附本季器目与价格，<br>按回信先后为序，售完即止。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="fbrand">灰庭工坊</div>
+      <small>© 二〇二五 灰庭工坊 · 坡下町手作陶与亚麻<br>本页器物价格含税 · 运费另计</small>
+    </div>
+    <nav>
+      <a href="#works">器物</a>
+      <a href="#studio">工房</a>
+      <a href="#journal">日志</a>
+      <a href="#visit">来访</a>
+    </nav>
+  </footer>
+
+</main>
+<script>
+  (function(){
+    var els=document.querySelectorAll('.breath');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on');});return;}
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target);}});
+    },{threshold:.12});
+    els.forEach(function(e){io.observe(e);});
+  })();
+</script>
+</body>
+</html>

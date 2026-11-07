@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沉铅印社 · 手工活版印刷工坊（移动版）</title>
+<style>
+  :root{
+    --paper:#F1EDE2;
+    --ink:#3E3A32;
+    --cinnabar:#B3402E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{background:var(--paper);}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman","Songti SC","STSong","SimSun",serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.24 0 0 0 0 0.22 0 0 0 0 0.18 0 0 0 0.14 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  }
+  main,header,footer{position:relative;z-index:1;}
+  .wrap{padding:0 20px;}
+
+  .lp{
+    color:var(--ink);
+    text-shadow:-1px -1px 1px rgba(46,42,35,.55), 1px 1px 1px rgba(255,253,246,.75);
+  }
+  .lp-deep{
+    font-weight:900;
+    letter-spacing:.06em;
+    text-shadow:-2px -2px 2px rgba(40,36,30,.6), 2px 2px 2px rgba(255,253,246,.8);
+  }
+  .note{font-style:italic;letter-spacing:.05em;opacity:.85;}
+
+  .rule{
+    border:none;height:2px;margin:0 auto;
+    background:var(--ink);
+    box-shadow:inset 0 1px 1px rgba(30,26,20,.5), inset 0 -1px 0 rgba(255,253,246,.6);
+    opacity:.75;
+  }
+  .rule.thin{height:1px;opacity:.55;}
+
+  @keyframes pressIn{
+    0%{opacity:0;transform:translateY(7px) scale(.965);}
+    55%{opacity:1;transform:translateY(2px) scale(.985);}
+    100%{opacity:1;transform:translateY(0) scale(1);}
+  }
+  .press{animation:pressIn .3s ease-out both;}
+  .d1{animation-delay:.05s;} .d2{animation-delay:.12s;} .d3{animation-delay:.19s;}
+  .d4{animation-delay:.26s;}
+
+  /* 移动顶栏：精简顶栏＋抽屉导航 */
+  header{padding:16px 0 0;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;}
+  .brand{font-size:20px;font-weight:900;letter-spacing:.14em;}
+  .brand .seal{
+    display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;
+    background:var(--cinnabar);color:var(--paper);font-size:14px;font-weight:900;
+    margin-right:8px;vertical-align:-5px;
+    box-shadow:inset 0 2px 3px rgba(60,10,4,.45), inset 0 -1px 0 rgba(255,220,200,.25);
+    text-shadow:none;
+  }
+  .burger{
+    background:transparent;border:2px solid var(--ink);width:40px;height:36px;
+    display:flex;flex-direction:column;justify-content:center;gap:5px;align-items:center;cursor:pointer;
+    box-shadow:inset 0 2px 3px rgba(46,42,35,.28);
+  }
+  .burger span{display:block;width:18px;height:2px;background:var(--ink);}
+  header .rule{margin:0;}
+  nav.drawer{
+    display:none;
+    border-bottom:1px solid rgba(62,58,50,.5);
+    background:rgba(255,252,244,.7);
+    box-shadow:inset 0 2px 4px rgba(46,42,35,.14);
+  }
+  nav.drawer.open{display:block;}
+  nav.drawer a{
+    display:block;padding:13px 22px;color:var(--ink);text-decoration:none;
+    font-size:16px;letter-spacing:.2em;border-bottom:1px solid rgba(62,58,50,.18);
+  }
+  nav.drawer a:last-child{border-bottom:none;}
+  nav.drawer a:active{color:var(--cinnabar);}
+
+  /* 英雄区 */
+  .hero{text-align:center;padding:60px 0 56px;}
+  .kicker{font-size:13px;letter-spacing:.28em;}
+  .hero h1{font-size:52px;line-height:1.3;margin:20px 0 14px;}
+  .hero .sub{font-size:16px;margin-bottom:32px;}
+  .hero .rule{width:160px;margin-bottom:32px;}
+  .btnrow{display:flex;flex-direction:column;gap:14px;align-items:center;}
+  .btn{
+    display:block;width:100%;max-width:320px;padding:14px 20px;font-size:16px;letter-spacing:.2em;
+    text-decoration:none;font-family:inherit;cursor:pointer;border:none;text-align:center;
+  }
+  .btn-ink{
+    background:var(--cinnabar);color:var(--paper);
+    box-shadow:inset 0 3px 5px rgba(70,14,6,.5), inset 0 -2px 0 rgba(255,215,190,.28);
+    text-shadow:0 1px 1px rgba(70,14,6,.5);
+  }
+  .btn-ink:active{box-shadow:inset 0 5px 8px rgba(70,14,6,.65);}
+  .btn-ghost{
+    background:transparent;color:var(--ink);border:2px solid var(--ink);
+    box-shadow:inset 0 2px 3px rgba(46,42,35,.28), inset 0 -1px 0 rgba(255,253,246,.6);
+  }
+  .stats{display:flex;justify-content:space-between;gap:12px;margin-top:52px;padding:0 6px;}
+  .stat{flex:1;}
+  .stat b{display:block;font-size:30px;font-weight:900;}
+  .stat span{font-size:12px;letter-spacing:.1em;opacity:.8;display:block;}
+
+  .sechead{text-align:center;padding:56px 0 32px;}
+  .sechead .note{font-size:13px;letter-spacing:.24em;}
+  .sechead h2{font-size:32px;margin:10px 0 14px;}
+  .sechead .rule{width:100px;}
+
+  /* 工艺 */
+  .steps{display:flex;flex-direction:column;gap:22px;padding-bottom:16px;}
+  .step{
+    background:rgba(255,252,244,.55);
+    border:1px solid rgba(62,58,50,.5);
+    padding:26px 20px 22px;text-align:center;
+    box-shadow:inset 0 2px 4px rgba(46,42,35,.18), inset 0 -2px 0 rgba(255,253,246,.7);
+  }
+  .step .num{font-size:13px;letter-spacing:.3em;color:var(--cinnabar);font-weight:900;}
+  .step svg{display:block;margin:16px auto 12px;}
+  .step h3{font-size:20px;font-weight:900;letter-spacing:.14em;margin-bottom:8px;}
+  .step p{font-size:14px;text-align:justify;}
+
+  /* 作品 */
+  .gallery{display:flex;flex-direction:column;gap:22px;padding-bottom:16px;}
+  .plate{position:relative;border:1px solid rgba(62,58,50,.55);
+    box-shadow:inset 0 2px 4px rgba(46,42,35,.16);padding:8px;background:rgba(255,252,244,.5);}
+  .plate figure{position:relative;overflow:hidden;margin:0;}
+  .plate img{
+    display:block;width:100%;height:190px;object-fit:cover;
+    filter:grayscale(1) contrast(1.45) brightness(.96);
+  }
+  .plate figure::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(62,58,50,.32) 1px, transparent 1.4px);
+    background-size:4px 4px;
+    mix-blend-mode:multiply;pointer-events:none;
+  }
+  .plate figcaption{font-size:13px;padding:10px 4px 2px;}
+  .plate figcaption em{color:var(--cinnabar);font-style:italic;font-size:11px;letter-spacing:.12em;}
+
+  /* 字样 */
+  .specimen{display:flex;flex-direction:column;gap:22px;padding-bottom:16px;}
+  .sp-card{
+    border:1px solid rgba(62,58,50,.5);padding:22px 20px;background:rgba(255,252,244,.5);
+    box-shadow:inset 0 2px 4px rgba(46,42,35,.16), inset 0 -2px 0 rgba(255,253,246,.7);
+    display:flex;gap:22px;align-items:center;
+  }
+  .sp-card .glyph{font-size:64px;font-weight:900;line-height:1;}
+  .sp-card .desc h4{font-size:16px;font-weight:900;letter-spacing:.08em;margin-bottom:6px;}
+  .sp-card .desc p{font-size:13px;}
+
+  /* 订制 */
+  .order{
+    margin:0 2px 64px;
+    border:2px solid var(--ink);padding:28px 20px 32px;background:rgba(255,252,244,.6);
+    box-shadow:inset 0 3px 6px rgba(46,42,35,.2), inset 0 -3px 0 rgba(255,253,246,.7);
+  }
+  .order h3{font-size:22px;font-weight:900;letter-spacing:.14em;text-align:center;margin-bottom:6px;}
+  .order .note{text-align:center;font-size:13px;margin-bottom:24px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:13px;letter-spacing:.16em;margin-bottom:6px;}
+  .field input,.field select{
+    width:100%;padding:11px 12px;font-family:inherit;font-size:16px;color:var(--ink);
+    background:rgba(241,237,226,.9);border:1px solid rgba(62,58,50,.6);border-radius:0;
+    box-shadow:inset 0 2px 4px rgba(46,42,35,.22);
+    outline:none;
+  }
+  .field input:focus,.field select:focus{border-color:var(--cinnabar);}
+  .papers{display:flex;gap:20px;padding:2px 0 0;flex-wrap:wrap;}
+  .papers label{font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer;}
+  .papers input{accent-color:var(--cinnabar);width:16px;height:16px;}
+  .order .btn-ink{margin:24px auto 0;}
+  .pricehint{text-align:center;font-size:12px;margin-top:12px;}
+
+  footer{border-top:2px solid rgba(62,58,50,.6);padding:28px 0 40px;
+    box-shadow:inset 0 1px 1px rgba(46,42,35,.3);}
+  .foot{font-size:13px;}
+  .foot b{letter-spacing:.14em;font-size:15px;}
+  .foot p{opacity:.85;}
+  .foot .r{text-align:left;margin-top:14px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar press">
+    <div class="brand lp-deep"><span class="seal">沉</span>沉铅印社</div>
+    <button class="burger" onclick="var d=document.getElementById('drawer');d.classList.toggle('open');" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <hr class="rule">
+  <nav class="drawer" id="drawer">
+    <a href="#craft" onclick="document.getElementById('drawer').classList.remove('open')">工艺</a>
+    <a href="#works" onclick="document.getElementById('drawer').classList.remove('open')">作品</a>
+    <a href="#type" onclick="document.getElementById('drawer').classList.remove('open')">字体</a>
+    <a href="#order" onclick="document.getElementById('drawer').classList.remove('open')">订制</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="kicker note press d1">EST. 2016 · 手工活版印刷工坊</p>
+    <h1 class="lp-deep press d2">铅字有重量</h1>
+    <p class="sub note press d2">一页纸，两色专色，三百公斤的压力。</p>
+    <hr class="rule press d3">
+    <div class="btnrow press d3">
+      <a class="btn btn-ink" href="#order">开始订制</a>
+      <a class="btn btn-ghost" href="#works">看看作品</a>
+    </div>
+    <div class="stats press d4">
+      <div class="stat"><b class="lp-deep">128</b><span class="note">副铅字盘</span></div>
+      <div class="stat"><b class="lp-deep">42</b><span class="note">种棉纸</span></div>
+      <div class="stat"><b class="lp-deep">9,600</b><span class="note">张印次</span></div>
+    </div>
+  </section>
+
+  <hr class="rule thin wrap">
+
+  <section id="craft" class="wrap">
+    <div class="sechead">
+      <p class="note">PROCESS · 三道工序</p>
+      <h2 class="lp-deep">慢印的凹痕</h2>
+      <hr class="rule">
+    </div>
+    <div class="steps">
+      <div class="step press d1">
+        <p class="num">壹 / 排字</p>
+        <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="#3E3A32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="14" width="48" height="36" stroke-width="2.5"/>
+          <line x1="16" y1="24" x2="34" y2="24"/>
+          <line x1="16" y1="32" x2="30" y2="32"/>
+          <line x1="16" y1="40" x2="38" y2="40"/>
+          <rect x="42" y="36" width="8" height="8" fill="#B3402E" stroke="none"/>
+        </svg>
+        <h3>手排铅字</h3>
+        <p>从字盘中逐枚拣字，按文稿反排入字盘。一枚铅字一毫米的偏差，都会留在纸上——所以每一版都校两遍。</p>
+      </div>
+      <div class="step press d2">
+        <p class="num">贰 / 调墨</p>
+        <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="#3E3A32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 44 C20 30 28 22 32 16 C36 22 44 30 44 44 A12 8 0 0 1 20 44 Z" stroke-width="2.5"/>
+          <path d="M26 42 C26 34 30 29 32 25" stroke="#B3402E"/>
+        </svg>
+        <h3>专色调墨</h3>
+        <p>只调两色：油墨黑褐与朱砂印。墨辊匀墨三分钟，让墨层薄而实——墨可印九成半，不印满。</p>
+      </div>
+      <div class="step press d3">
+        <p class="num">叁 / 压印</p>
+        <svg width="52" height="52" viewBox="0 0 64 64" fill="none" stroke="#3E3A32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 10 L32 30" stroke-width="2.5"/>
+          <path d="M18 30 L46 30 L40 44 L24 44 Z" stroke-width="2.5"/>
+          <line x1="12" y1="52" x2="52" y2="52" stroke-width="2.5"/>
+          <line x1="20" y1="52" x2="20" y2="48"/>
+          <line x1="44" y1="52" x2="44" y2="48"/>
+        </svg>
+        <h3>一次压成</h3>
+        <p>棉纸过机，三百公斤压力一次压印。字凹进纸面，墨色浓淡低频不均——这正是活版的签名。</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule thin wrap">
+
+  <section id="works" class="wrap">
+    <div class="sechead">
+      <p class="note">PORTFOLIO · 近期印件</p>
+      <h2 class="lp-deep">纸上留痕</h2>
+      <hr class="rule">
+    </div>
+    <div class="gallery">
+      <div class="plate press d1">
+        <figure><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&q=70" alt="请柬印件"></figure>
+        <figcaption class="note">双喜请柬 · 朱砂专色<br><em>棉纸 300g / 两色压印</em></figcaption>
+      </div>
+      <div class="plate press d2">
+        <figure><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&q=70" alt="诗签印件"></figure>
+        <figcaption class="note">诗集扉页 · 单色黑褐<br><em>毛边纸 / 手排宋体</em></figcaption>
+      </div>
+      <div class="plate press d3">
+        <figure><img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=600&q=70" alt="名片印件"></figure>
+        <figcaption class="note">名片 · 双色对裱<br><em>棉卡 600g / 凹痕加深</em></figcaption>
+      </div>
+      <div class="plate press d4">
+        <figure><img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=600&q=70" alt="海报印件"></figure>
+        <figcaption class="note">展览海报 · 特重字压<br><em>牛皮棉纸 / 4 开</em></figcaption>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule thin wrap">
+
+  <section id="type" class="wrap">
+    <div class="sechead">
+      <p class="note">TYPE SPECIMEN · 字样</p>
+      <h2 class="lp-deep">字重即压深</h2>
+      <hr class="rule">
+    </div>
+    <div class="specimen">
+      <div class="sp-card press d1">
+        <div class="glyph lp-deep">Aa</div>
+        <div class="desc">
+          <h4>老式衬线 · 特重</h4>
+          <p class="note">标题声部。特重字重、字距放宽，压痕最深，笔缘微洇。</p>
+        </div>
+      </div>
+      <div class="sp-card press d2">
+        <div class="glyph lp-deep">拾</div>
+        <div class="desc">
+          <h4>活字宋体 · 中文标题</h4>
+          <p class="note">横细竖粗、字肩带磨损。小注取意体，只留轻纹理。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="wrap">
+    <div class="sechead">
+      <p class="note">COMMISSION · 订制询价</p>
+      <h2 class="lp-deep">把你的字压进纸里</h2>
+      <hr class="rule">
+    </div>
+    <form class="order press d1" onsubmit="event.preventDefault();this.querySelector('.pricehint').textContent='已收到您的询价，工坊将在两个工作日内回信。';">
+      <h3 class="lp-deep">订制单</h3>
+      <p class="note">填写后我们按纸样与印色逐项报价。</p>
+      <div class="field">
+        <label>印品品类</label>
+        <select>
+          <option>请柬 / 喜帖</option>
+          <option>名片 / 卡片</option>
+          <option>海报 / 页面</option>
+          <option>诗集 / 扉页</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>数量（份）</label>
+        <input type="text" value="200">
+      </div>
+      <div class="field">
+        <label>纸张</label>
+        <div class="papers">
+          <label><input type="radio" name="paper" checked>棉纸 300g</label>
+          <label><input type="radio" name="paper">棉卡 600g</label>
+          <label><input type="radio" name="paper">毛边纸</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>称呼</label>
+        <input type="text" placeholder="怎么称呼您">
+      </div>
+      <div class="field">
+        <label>回信邮箱</label>
+        <input type="text" placeholder="you@example.com">
+      </div>
+      <button class="btn btn-ink" type="submit">寄出订制单</button>
+      <p class="pricehint note">参考价：两色请柬 200 份起 ¥2,800 / 含一次校样</p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <b class="lp-deep">沉铅印社</b>
+    <p class="note">杭州市·虚拟巷 12 号 · 周三至周日 10:00–18:00</p>
+    <div class="r">
+      <p class="note">预约到坊：visit@chenqian.press（虚构示例）</p>
+      <p class="note">© 2026 沉铅印社 · 字是有重量的。</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
