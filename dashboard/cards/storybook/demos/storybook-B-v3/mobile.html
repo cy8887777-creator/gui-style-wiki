@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豆荚晚安岛 · App</title>
+<style>
+  :root{
+    --paper:#FDF8EE;
+    --paper-deep:#F6EDDB;
+    --ink:#4A4238;
+    --ink-soft:#8A7E6E;
+    --orange:#E8956D;
+    --red:#C0392B;
+    --lamp:#F2B705;
+    --leaf:#9DB07A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(rgba(74,66,56,.045) 1px, transparent 1px),
+      radial-gradient(rgba(74,66,56,.03) 1px, transparent 1px);
+    background-size:20px 20px, 12px 12px;
+    background-position:0 0, 6px 8px;
+    color:var(--ink);
+    font-family:"Yuanti SC","YouYuan","幼圆","STYuanti","KaiTi","楷体","STKaiti",serif;
+    font-size:15px;line-height:1.7;
+  }
+  .app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:86px;}
+  @media (min-width:481px){
+    body{padding:24px 0;}
+    .app{
+      border:2px solid rgba(74,66,56,.5);
+      border-radius:18px 8px 20px 10px / 10px 20px 8px 18px;
+      box-shadow:0 16px 34px rgba(74,66,56,.15);
+      overflow:hidden;
+    }
+  }
+  .serif{font-family:Georgia,serif;font-style:italic;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* 顶栏 */
+  .top{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 20px 14px;
+    position:sticky;top:0;z-index:20;
+    background:rgba(253,248,238,.95);
+    border-bottom:2px solid rgba(74,66,56,.18);
+    backdrop-filter:blur(3px);
+  }
+  .brand{display:flex;align-items:center;gap:9px;}
+  .brand-name{font-size:18px;letter-spacing:1.5px;}
+  .brand-name em{color:var(--red);font-style:italic;font-family:Georgia,serif;}
+  .lamp-btn{
+    width:38px;height:38px;border:2px solid rgba(74,66,56,.6);
+    border-radius:50% 44% 52% 46% / 46% 54% 44% 50%;
+    background:rgba(242,183,5,.3);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:1px 2px 0 rgba(74,66,56,.2);
+    transition:transform .3s ease;
+  }
+  .lamp-btn:active{transform:scale(.94) rotate(-4deg);}
+
+  /* 今晚的一页（翻开单页） */
+  .tonight{padding:20px 16px 8px;}
+  .kicker{font-family:Georgia,serif;font-style:italic;color:var(--red);font-size:13px;letter-spacing:1px;}
+  .page-card{
+    margin-top:10px;
+    background:linear-gradient(180deg,var(--paper) 0 92%, #EFE4CE 92% 100%);
+    border:2px solid rgba(74,66,56,.6);
+    border-radius:16px 6px 18px 8px / 8px 18px 6px 16px;
+    box-shadow:0 10px 22px rgba(74,66,56,.13);
+    padding:18px 16px 16px;
+    position:relative;
+    overflow:hidden;
+  }
+  .page-card::before{ /* 书缝 */
+    content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;
+    background:repeating-linear-gradient(180deg, rgba(74,66,56,.35) 0 7px, transparent 7px 12px);
+  }
+  .once{font-family:Georgia,serif;font-style:italic;color:var(--ink-soft);font-size:13.5px;}
+  .page-card h1{font-size:23px;line-height:1.4;letter-spacing:1px;margin:8px 0 6px;font-weight:600;}
+  .page-card h1 .accent{color:var(--orange);}
+  .page-meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px;}
+  .tag{
+    font-size:11.5px;color:var(--ink);
+    border:1.5px dashed rgba(192,57,43,.55);
+    border-radius:12px 40px 12px 40px / 40px 12px 40px 12px;
+    padding:1px 10px;background:rgba(242,183,5,.14);
+  }
+  .art{display:flex;justify-content:center;margin-bottom:10px;}
+  .art svg{width:100%;max-width:300px;height:auto;}
+  .caption{font-size:12px;color:var(--ink-soft);text-align:center;font-style:italic;margin-bottom:14px;}
+  .btn-open{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;
+    background:var(--red);color:var(--paper);
+    font-size:16px;letter-spacing:2px;
+    padding:12px 20px;
+    border:2px solid rgba(74,66,56,.8);
+    border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;
+    box-shadow:2px 3px 0 rgba(74,66,56,.3);
+    transition:transform .3s ease;
+  }
+  .btn-open:active{transform:translateY(1px) rotate(-.4deg);}
+
+  /* 绘本架（横向滑动书脊） */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;padding:24px 20px 12px;}
+  .sec-head h2{font-size:19px;letter-spacing:1.5px;}
+  .sec-head a{font-size:12.5px;color:var(--ink-soft);border-bottom:1.5px dotted rgba(74,66,56,.4);}
+  .shelf-row{display:flex;gap:14px;overflow-x:auto;padding:4px 20px 10px;scrollbar-width:none;}
+  .shelf-row::-webkit-scrollbar{display:none;}
+  .mini-card{
+    flex:0 0 150px;
+    background:rgba(255,253,247,.75);
+    border:2px solid rgba(74,66,56,.55);
+    border-radius:14px 6px 16px 8px / 8px 16px 6px 14px;
+    padding:12px 12px 12px;
+    box-shadow:2px 2px 0 rgba(74,66,56,.12);
+  }
+  .mini-card svg{width:100%;height:auto;display:block;margin-bottom:8px;}
+  .mini-card h3{font-size:13.5px;line-height:1.5;margin-bottom:4px;font-weight:600;}
+  .mini-card .m{font-size:11px;color:var(--ink-soft);}
+  .sticker{
+    display:inline-block;font-size:10.5px;background:var(--lamp);
+    border:1.5px solid rgba(74,66,56,.6);
+    border-radius:30px 6px 30px 6px / 6px 30px 6px 30px;
+    padding:0 8px;margin-bottom:8px;transform:rotate(-2deg);
+  }
+
+  /* 睡前清单 */
+  .ritual{padding:10px 16px 0;}
+  .ritual-box{
+    border:2px dashed rgba(74,66,56,.4);
+    border-radius:16px 8px 18px 8px / 8px 18px 8px 16px;
+    background:rgba(255,253,247,.6);
+    padding:16px 16px 8px;
+  }
+  .ritual-box h2{font-size:17px;letter-spacing:1px;margin-bottom:2px;}
+  .ritual-box .en{font-family:Georgia,serif;font-style:italic;color:var(--ink-soft);font-size:12px;margin-bottom:12px;}
+  .task{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1.5px dashed rgba(74,66,56,.2);}
+  .task:last-child{border-bottom:none;}
+  .tick{
+    width:24px;height:24px;flex:none;
+    border:2px solid rgba(74,66,56,.65);
+    border-radius:46% 52% 48% 50% / 50% 46% 54% 48%;
+    background:#FFFDF7;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .task.done .tick{background:var(--lamp);transform:rotate(-6deg);}
+  .tick svg{opacity:0;transition:opacity .3s ease;}
+  .task.done .tick svg{opacity:1;}
+  .task .t-label{font-size:14px;flex:1;}
+  .task.done .t-label{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(192,57,43,.5);}
+  .task .t-when{font-size:11.5px;color:var(--ink-soft);}
+
+  /* 小账本统计 */
+  .ledger{display:flex;gap:12px;padding:20px 16px 6px;}
+  .ledger .cell{
+    flex:1;text-align:center;padding:14px 6px;
+    border:2px solid rgba(74,66,56,.4);
+    border-radius:14px 6px 16px 8px / 8px 16px 6px 14px;
+    background:rgba(255,253,247,.6);
+  }
+  .ledger .n{font-family:Georgia,serif;font-style:italic;font-size:24px;color:var(--red);}
+  .ledger .n small{font-size:12px;}
+  .ledger .l{font-size:11.5px;color:var(--ink-soft);letter-spacing:1px;}
+
+  /* 底部 Tab */
+  .tabbar{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+    width:100%;max-width:480px;z-index:30;
+    background:rgba(253,248,238,.97);
+    border-top:2px solid rgba(74,66,56,.3);
+    display:flex;
+    padding:8px 8px calc(10px + env(safe-area-inset-bottom));
+    backdrop-filter:blur(3px);
+  }
+  @media (min-width:481px){ .tabbar{border-radius:0 0 16px 16px;} }
+  .tab{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-size:11px;color:var(--ink-soft);
+    background:none;border:none;padding:4px 0;
+    transition:color .3s ease;
+  }
+  .tab.on{color:var(--red);}
+  .tab svg{display:block;}
+
+  /* 动效 */
+  .draw path,.draw circle,.draw line,.draw ellipse,.draw polyline{
+    stroke-dasharray:1200;stroke-dashoffset:1200;
+    animation:grow 1.5s ease forwards;
+  }
+  .draw .d2{animation-delay:.18s;}.draw .d3{animation-delay:.36s;}
+  .draw .d4{animation-delay:.54s;}.draw .d5{animation-delay:.72s;}
+  .draw .d6{animation-delay:.9s;}
+  @keyframes grow{to{stroke-dashoffset:0;}}
+  .pop{animation:pop .65s ease both;}
+  @keyframes pop{0%{opacity:0;transform:translateY(12px) scale(.95);}100%{opacity:1;transform:none;}}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  .page-flip{animation:flip .8s ease both;}
+  @keyframes flip{0%{opacity:0;transform:perspective(900px) rotateY(-12deg);transform-origin:left center;}100%{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+    .draw path,.draw circle,.draw line,.draw ellipse,.draw polyline{stroke-dashoffset:0;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 顶栏 -->
+  <header class="top">
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M6 30 C4 22 8 12 20 10 C32 8 37 16 35 24 C33 32 24 34 18 33 C12 32 7 32 6 30 Z" fill="#F2B705" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M20 10 C18 7 15 6 13 6.5" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="17" cy="21" r="1.6" fill="#4A4238"/>
+        <circle cx="26" cy="20" r="1.6" fill="#4A4238"/>
+        <path d="M18 26 Q22 29 26 25" stroke="#C0392B" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">豆荚<em>晚安岛</em></span>
+    </div>
+    <button class="lamp-btn" type="button" aria-label="睡前灯光模式">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 2 C8.4 4.5 10.5 5.4 11 8 C11.5 10.6 9.8 13 8 13 C6.2 13 4.5 10.6 5 8 C5.5 5.4 7.6 4.5 8 2 Z" stroke="#4A4238" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- 今晚的一页 -->
+  <section class="tonight">
+    <div class="kicker">Chapter One · Tonight · 11 月 7 日</div>
+    <div class="page-card page-flip">
+      <div class="once">once upon a time…</div>
+      <h1>今晚，<span class="accent">豆荚小船</span>要划去哪里？</h1>
+      <div class="page-meta">
+        <span class="tag">3–6 岁</span>
+        <span class="tag">约 8 分钟</span>
+        <span class="tag">旁白+轻音乐</span>
+      </div>
+      <div class="art">
+        <svg class="draw" viewBox="0 0 300 210" fill="none" aria-hidden="true">
+          <!-- 月亮 -->
+          <circle cx="236" cy="44" r="30" fill="#F2B705" fill-opacity=".28"/>
+          <path d="M236 18 A26 26 0 1 0 262 46 A21 21 0 0 1 236 18 Z" fill="#F2B705" fill-opacity=".6" stroke="#4A4238" stroke-width="1.8"/>
+          <!-- 星星 -->
+          <path class="d3" d="M52 30 L54 36 L60 36 L55 40 L57 46 L52 42 L47 46 L49 40 L44 36 L50 36 Z" fill="#F2B705" fill-opacity=".8"/>
+          <circle class="d3" cx="120" cy="24" r="2.4" fill="#F2B705" fill-opacity=".6"/>
+          <!-- 远山 -->
+          <path d="M-6 150 Q50 96 110 138 Q160 104 210 140 Q260 110 306 146 L306 214 L-6 214 Z" fill="#9DB07A" fill-opacity=".3"/>
+          <path class="d2" d="M-6 150 Q50 96 110 138 Q160 104 210 140 Q260 110 306 146" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- 小屋 -->
+          <path d="M96 150 L96 112 L140 82 L184 112 L184 150 Z" fill="#E8956D" fill-opacity=".45"/>
+          <path class="d2" d="M92 152 L92 110 L140 78 L188 110 L188 152" stroke="#4A4238" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="d2" d="M92 110 L188 110" stroke="#4A4238" stroke-width="1.6"/>
+          <path class="d3" d="M168 92 L168 76 L180 76 L180 100" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="116" y="122" width="16" height="16" fill="#F2B705" fill-opacity=".7"/>
+          <path class="d4" d="M114 120 L132 120 L132 140 L114 140 Z" stroke="#4A4238" stroke-width="1.8"/>
+          <path class="d3" d="M124 76 Q118 66 126 60" stroke="#8A7E6E" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5"/>
+          <!-- 兔子 -->
+          <ellipse cx="228" cy="168" rx="20" ry="13" fill="#FDF8EE"/>
+          <path class="d5" d="M208 168 Q207 154 220 156 Q232 154 236 166 M234 154 Q232 140 238 138 Q243 136 242 152 M242 154 Q247 140 252 143 Q255 146 250 160" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="222" cy="166" r="1.5" fill="#4A4238"/><circle cx="230" cy="166" r="1.5" fill="#4A4238"/>
+          <path class="d5" d="M250 170 Q260 167 264 160" stroke="#4A4238" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- 草地 -->
+          <path d="M-6 170 Q80 152 160 166 Q240 180 306 164 L306 214 L-6 214 Z" fill="#9DB07A" fill-opacity=".35"/>
+          <path class="d6" d="M-6 170 Q80 152 160 166 Q240 180 306 164" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round"/>
+          <g stroke="#4A4238" stroke-width="1.4" stroke-linecap="round">
+            <path class="d6" d="M50 188 Q52 180 50 176"/><path class="d6" d="M58 189 Q60 181 62 178"/>
+            <path class="d6" d="M262 186 Q264 178 262 174"/>
+          </g>
+        </svg>
+      </div>
+      <div class="caption">图 · 豆荚小船今晚停靠在第 7 页的小屋前</div>
+      <button class="btn-open" type="button">
+        翻开今晚的故事
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M3 9 H14 M11 5 L15 9 L11 13" stroke="#FDF8EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 绘本架 -->
+  <section>
+    <div class="sec-head">
+      <h2>绘本架 · 12 本</h2>
+      <a href="#shelf">全部 ›</a>
+    </div>
+    <div class="shelf-row">
+      <article class="mini-card reveal">
+        <span class="sticker">今晚上新</span>
+        <svg viewBox="0 0 150 90" fill="none" aria-hidden="true">
+          <circle cx="120" cy="24" r="14" fill="#F2B705" fill-opacity=".5"/>
+          <path d="M120 10 A14 14 0 1 0 134 26 A11 11 0 0 1 120 10 Z" fill="#F2B705" fill-opacity=".7" stroke="#4A4238" stroke-width="1.5"/>
+          <path d="M8 68 Q40 44 75 62 Q110 44 142 66" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M6 76 Q50 66 75 72 Q110 80 144 70" stroke="#4A4238" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M6 76 Q50 66 75 72 Q110 80 144 70 L144 86 L6 86 Z" fill="#9DB07A" fill-opacity=".3"/>
+          <rect x="55" y="46" width="40" height="22" fill="#E8956D" fill-opacity=".5"/>
+          <path d="M53 46 L97 46 L97 68 L53 68 Z M67 68 L67 56 L85 56 L85 68" stroke="#4A4238" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <h3>小屋里的灯为什么还亮着</h3>
+        <div class="m">8 分钟 · 3–6 岁</div>
+      </article>
+      <article class="mini-card reveal">
+        <svg viewBox="0 0 150 90" fill="none" aria-hidden="true">
+          <path d="M12 62 Q40 30 78 50 Q100 62 138 52" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M10 70 Q50 62 78 68 Q110 74 140 66" stroke="#8A7E6E" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+          <ellipse cx="75" cy="58" rx="18" ry="10" fill="#B9CBD6" fill-opacity=".55"/>
+          <path d="M57 58 Q55 44 70 41 Q84 38 90 50 Q93 55 91 60" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M68 40 Q66 30 71 28 Q75 28 74 39 M76 39 Q78 29 82 31 Q85 33 82 42" stroke="#4A4238" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="70" cy="50" r="1.4" fill="#4A4238"/><circle cx="77" cy="50" r="1.4" fill="#4A4238"/>
+          <path d="M92 56 Q102 53 105 47" stroke="#4A4238" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>过河的小兔子和一朵云</h3>
+        <div class="m">6 分钟 · 3–5 岁</div>
+      </article>
+      <article class="mini-card reveal">
+        <svg viewBox="0 0 150 90" fill="none" aria-hidden="true">
+          <circle cx="42" cy="38" r="20" fill="#E8956D" fill-opacity=".4"/>
+          <path d="M42 18 Q39 13 42 10 Q45 13 42 18" stroke="#4A4238" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="36" cy="36" r="1.6" fill="#4A4238"/><circle cx="48" cy="36" r="1.6" fill="#4A4238"/>
+          <path d="M38 44 Q42 47 46 44" stroke="#C0392B" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M78 66 Q90 52 108 58 Q122 62 132 54" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M74 74 Q104 68 140 72" stroke="#8A7E6E" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 6"/>
+          <circle cx="120" cy="22" r="8" fill="#F2B705" fill-opacity=".6"/>
+          <path d="M120 14 A8 8 0 1 0 128 24 A6.5 6.5 0 0 1 120 14 Z" fill="#F2B705" stroke="#4A4238" stroke-width="1.4"/>
+        </svg>
+        <h3>爱打哈欠的橘子山</h3>
+        <div class="m">7 分钟 · 4–6 岁</div>
+      </article>
+      <article class="mini-card reveal">
+        <svg viewBox="0 0 150 90" fill="none" aria-hidden="true">
+          <path d="M20 30 L42 30 L50 54 L28 54 Z" fill="#C0392B" fill-opacity=".2"/>
+          <path d="M18 30 L44 30 L52 56 L26 56 Z" stroke="#4A4238" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M29 30 L29 20 Q32 17 35 20 L35 30" stroke="#4A4238" stroke-width="1.4" stroke-linecap="round"/>
+          <ellipse cx="94" cy="56" rx="21" ry="12" fill="#9DB07A" fill-opacity=".4"/>
+          <path d="M73 58 Q75 44 90 44 Q103 43 108 52 Q111 58 108 63 Q94 69 79 64 Q73 62 73 58" stroke="#4A4238" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="87" cy="54" r="1.4" fill="#4A4238"/><circle cx="95" cy="54" r="1.4" fill="#4A4238"/>
+          <path d="M85 60 Q89 63 93 60" stroke="#C0392B" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M78 42 Q75 33 81 30 M87 42 Q86 31 92 28" stroke="#4A4238" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3>刺猬邮差的最后一封信</h3>
+        <div class="m">9 分钟 · 5–7 岁</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 睡前清单 -->
+  <section class="ritual">
+    <div class="ritual-box reveal">
+      <h2>今晚的睡前小事</h2>
+      <div class="en">the bedtime ritual · 点亮一件就少一件</div>
+      <div class="task done">
+        <span class="tick">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 7.5 L6 10.5 L11.5 3.5" stroke="#C0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="t-label">把房间的大灯调暗</span>
+        <span class="t-when">19:40 完成</span>
+      </div>
+      <div class="task done">
+        <span class="tick">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 7.5 L6 10.5 L11.5 3.5" stroke="#C0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="t-label">洗好小牙齿</span>
+        <span class="t-when">19:55 完成</span>
+      </div>
+      <div class="task">
+        <span class="tick">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 7.5 L6 10.5 L11.5 3.5" stroke="#C0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="t-label">翻开今晚的一页</span>
+        <span class="t-when">20:00 开始</span>
+      </div>
+      <div class="task">
+        <span class="tick">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 7.5 L6 10.5 L11.5 3.5" stroke="#C0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="t-label">合上书，说晚安</span>
+        <span class="t-when">约 20:10</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小账本 -->
+  <section class="ledger reveal">
+    <div class="cell"><div class="n">42<small>晚</small></div><div class="l">连续共读</div></div>
+    <div class="cell"><div class="n">36<small>本</small></div><div class="l">读过故事</div></div>
+    <div class="cell"><div class="n">5.2<small>时</small></div><div class="l">本月共读</div></div>
+  </section>
+
+  <!-- 底部 Tab -->
+  <nav class="tabbar">
+    <button class="tab on" type="button">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M4 6 Q8 4 11 5.5 Q14 4 18 6 L18 16 Q14 14.5 11 16 Q8 14.5 4 16 Z" stroke="#C0392B" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M11 5.5 L11 16" stroke="#C0392B" stroke-width="1.4"/>
+      </svg>
+      今晚
+    </button>
+    <button class="tab" type="button">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M5 4 L9 4 L11 7 L9 18 L5 18 L7 7 Z" stroke="#4A4238" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M13 4 L17 4 L19 7 L17 18 L13 18 L15 7 Z" stroke="#4A4238" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+      书架
+    </button>
+    <button class="tab" type="button">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M8 3 C8.6 6.2 11.5 7.4 12.2 11 C12.9 14.6 10.5 18 8 18 C5.5 18 3.1 14.6 3.8 11 C4.5 7.4 7.4 6.2 8 3 Z" stroke="#4A4238" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 9 C16.4 11 18 11.8 18.4 13.6 C18.8 15.4 17.4 17 16 17 C14.6 17 13.2 15.4 13.6 13.6 C14 11.8 15.6 11 16 9 Z" stroke="#4A4238" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      发现
+    </button>
+    <button class="tab" type="button">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <circle cx="11" cy="8" r="3.5" stroke="#4A4238" stroke-width="1.6"/>
+        <path d="M4 18 Q5 13.5 11 13.5 Q17 13.5 18 18" stroke="#4A4238" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      我的
+    </button>
+  </nav>
+</div>
+
+<script>
+  // 点击任务打勾（界面反馈，克制短过渡）
+  document.querySelectorAll('.task').forEach(function(t){
+    t.addEventListener('click',function(){
+      t.classList.toggle('done');
+      var w = t.querySelector('.t-when');
+      if(t.classList.contains('done') && w.textContent.indexOf('完成')<0){
+        var d=new Date();
+        w.textContent = ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' 完成';
+      }
+    });
+  });
+  // Tab 切换态
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    });
+  });
+  // 进入视口触发生长/浮现
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        var svgs = e.target.querySelectorAll('svg.draw');
+        svgs.forEach(function(s){
+          if(!s.classList.contains('draw-run')){
+            var c = s.cloneNode(true);
+            s.parentNode.replaceChild(c,s);
+            c.classList.add('draw','draw-run');
+          }
+        });
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
