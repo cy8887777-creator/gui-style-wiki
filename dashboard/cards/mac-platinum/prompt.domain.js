@@ -10,7 +10,7 @@ window.DSW.card["mac-platinum"]["prompt"]={
   },
   {
    "anchor": "只给选中、高亮与默认按钮",
-   "note": " 是卡内 colors/colorNote 既定的系统紫蓝（Apple 当时品牌色），卡内注明用于选中与高亮；GUIdebook 图档馆存有 Mac OS 8/9 全套界面截图，灰阶与高亮的配比可逐件对拍。"
+   "note": "#6E7BD9 是卡内 colors/colorNote 既定的系统紫蓝（Apple 当时品牌色），卡内注明用于选中与高亮；GUIdebook 图档馆存有 Mac OS 8/9 全套界面截图，灰阶与高亮的配比可逐件对拍。"
   },
   {
    "anchor": "Chicago 点阵用于菜单条与窗口标题",

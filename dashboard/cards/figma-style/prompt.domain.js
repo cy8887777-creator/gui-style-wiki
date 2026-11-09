@@ -18,7 +18,7 @@ window.DSW.card["figma-style"]["prompt"]={
   },
   {
    "anchor": "不要亮色或白色画布——画布必须暗",
-   "note": "暗画布是第一识别符，也是与 notion-style 文档风的分界：亮底会把「工作台」降级成普通内容页。 为卡内权威值，面板暗灰与 UI 蓝 出自 figma-plugin-ds 镜像，均实抓。"
+   "note": "暗画布是第一识别符，也是与 notion-style 文档风的分界：亮底会把「工作台」降级成普通内容页。#1E1E1E 为卡内权威值，面板暗灰与 UI 蓝 #18A0FB 出自 figma-plugin-ds 镜像，均实抓。"
   }
  ]
 };

@@ -6,11 +6,11 @@ window.DSW.card["win95-retro"]["prompt"]={
  "prompt_notes": [
   {
    "anchor": "面板必须是无彩的中性灰，铺满 3D 面",
-   "note": "三色取自卡内 colors/cover 字段， 即 Win16 色板 silver，98.css 源码同值；写「铺满全部面」防各控件配出多种灰——单一面板灰正是 Win95 面板感来源。"
+   "note": "三色取自卡内 colors/cover 字段，#C0C0C0 即 Win16 色板 silver，98.css 源码同值；写「铺满全部面」防各控件配出多种灰——单一面板灰正是 Win95 面板感来源。"
   },
   {
    "anchor": "亮边白与浅灰两档，暗边深灰与黑两档",
-   "note": "四色双边核对自 98.css 源码凸起按钮的 box-shadow（#fff/、grey/）；真机深黑边即 16 色板纯黑。整套立体感只在这 2px 双边里，写「双边」不写「阴影」，防模型自作主张补柔和投影。"
+   "note": "四色双边核对自 98.css 源码凸起按钮的 box-shadow（#fff/#dfdfdf、grey/#0a0a0a）；真机深黑边即 16 色板纯黑。整套立体感只在这 2px 双边里，写「双边」不写「阴影」，防模型自作主张补柔和投影。"
   },
   {
    "anchor": "MS Sans Serif 位图字体",

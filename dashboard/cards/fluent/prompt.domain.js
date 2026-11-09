@@ -6,7 +6,7 @@ window.DSW.card["fluent"]["prompt"]={
  "prompt_notes": [
   {
    "anchor": "强调色来自用户 Windows 个性化设置",
-   "note": "官方 color 页明确：强调色由系统按用户个性化设置生成，运行时经 SystemAccentColor 取得，没有固定默认值——写死一个「微软蓝」反而是错的， 只是生态惯用示例。提示词因此只给使用边界。"
+   "note": "官方 color 页明确：强调色由系统按用户个性化设置生成，运行时经 SystemAccentColor 取得，没有固定默认值——写死一个「微软蓝」反而是错的，#0078D4 只是生态惯用示例。提示词因此只给使用边界。"
   },
   {
    "anchor": "卡片底约 5% 白叠加、描边约 10% 黑、分隔线约 8% 白",

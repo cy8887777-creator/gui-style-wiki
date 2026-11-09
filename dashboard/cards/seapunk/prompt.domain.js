@@ -14,7 +14,7 @@ window.DSW.card["seapunk"]["prompt"]={
   },
   {
    "anchor": "深色用近黑深蓝而非纯黑",
-   "note": " 取自卡内 color_variants 的 daisyUI demo 主题 base-content；Curio 观察黑色少用、近黑海军蓝充当深色。纯黑会掐断「隔水看色」的微过曝水感。"
+   "note": "#001946 取自卡内 color_variants 的 daisyUI demo 主题 base-content；Curio 观察黑色少用、近黑海军蓝充当深色。纯黑会掐断「隔水看色」的微过曝水感。"
   },
   {
    "anchor": "大理石胸像、阴阳符号是蒸汽波共享母题，只少量点缀",

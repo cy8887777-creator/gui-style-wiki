@@ -6,7 +6,7 @@ window.DSW.card["risograph"]["prompt"]={
  "prompt_notes": [
   {
    "anchor": "本卡配方是荧光粉与宝蓝两支专色压在米纸底上",
-   "note": "荧光粉即 Riso 官方色筒 Fluorescent Pink，stencil.wiki 色值页为（Pantone 806 U），与本卡逐字一致；宝蓝是本卡自选（官方 Blue 色筒），提示词按卡值取用。"
+   "note": "荧光粉即 Riso 官方色筒 Fluorescent Pink，stencil.wiki 色值页为 #FF48B0（Pantone 806 U），与本卡逐字一致；宝蓝是本卡自选（官方 Blue 色筒 #0078BF），提示词按卡值取用。"
   },
   {
    "anchor": "粉与蓝叠出深紫，是签名效果",

@@ -10,7 +10,7 @@ window.DSW.card["aero-glass"]["prompt"]={
   },
   {
    "anchor": "玻璃色随系统 colorization 与壁纸走",
-   "note": "Aero 玻璃色不是固定品牌色：DWM 通过 DwmGetColorizationColor 暴露颜色与不透明度，默认水蓝。写成「随系统与壁纸走」比硬编码一种蓝更贴近真实行为； 等 hex 只作示例，不是微软官方色值。"
+   "note": "Aero 玻璃色不是固定品牌色：DWM 通过 DwmGetColorizationColor 暴露颜色与不透明度，默认水蓝。写成「随系统与壁纸走」比硬编码一种蓝更贴近真实行为；#0A3D62 等 hex 只作示例，不是微软官方色值。"
   },
   {
    "anchor": "图标是 Aero 式高光立体物件：透视、倒角、玻璃反光与投影",

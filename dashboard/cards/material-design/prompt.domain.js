@@ -10,7 +10,7 @@ window.DSW.card["material-design"]["prompt"]={
   },
   {
    "anchor": "官方基线代表值存色彩数据层",
-   "note": "数值逐字取自官方令牌文件：primary 即 primary40、primary-container 即 primary90。「代表值」的说法有意留了口：换源色整套重算，基线值不是唯一答案。"
+   "note": "数值逐字取自官方令牌文件：primary 即 primary40 #6750A4、primary-container 即 primary90 #EADDFF。「代表值」的说法有意留了口：换源色整套重算，基线值不是唯一答案。"
   },
   {
    "anchor": "动态取色（Material You）按源色生成整套调色板",

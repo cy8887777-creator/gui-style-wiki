@@ -6,7 +6,7 @@ window.DSW.card["swiss-modernism-2"]["prompt"]={
  "prompt_notes": [
   {
    "anchor": "红是传统选点，示例值无官方色卡",
-   "note": "瑞士国际主义没有官方色号，市面色卡都是后人复刻；瑞士航空官方红实为（Pantone 2347 C，brandcolorcode 依品牌指南换算），所以 只能标示例，不能冒充官方或航司色。"
+   "note": "瑞士国际主义没有官方色号，市面色卡都是后人复刻；瑞士航空官方红实为 #E60005（Pantone 2347 C，brandcolorcode 依品牌指南换算），所以 #DA291C 只能标示例，不能冒充官方或航司色。"
   },
   {
    "anchor": "栏线，间距取 8 的倍数",

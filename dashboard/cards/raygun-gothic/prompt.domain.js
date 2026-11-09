@@ -10,7 +10,7 @@ window.DSW.card["raygun-gothic"]["prompt"]={
   },
   {
    "anchor": "火箭橘红做主色，荧光青做辅助强调",
-   "note": "hex 全部出自官方 design.md（卡内 color_variants 同源）；橘青独立并置、互不调和是 Curio 的观察；深蓝打底而非纯黑，高光读作夜幕点亮的招牌。卡封面深紫 属插画变体，不进 UI 色板。"
+   "note": "hex 全部出自官方 design.md（卡内 color_variants 同源）；橘青独立并置、互不调和是 Curio 的观察；深蓝打底而非纯黑，高光读作夜幕点亮的招牌。卡封面深紫 #1C1230 属插画变体，不进 UI 色板。"
   },
   {
    "anchor": "Broadway/Futura/Arial Black 一系宽体几何展示字",

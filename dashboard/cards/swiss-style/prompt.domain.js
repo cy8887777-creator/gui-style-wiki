@@ -10,7 +10,7 @@ window.DSW.card["swiss-style"]["prompt"]={
   },
   {
    "anchor": "瑞士旗红 Pantone 485 C 的常见换算",
-   "note": "联邦官方企业设计页写明国旗红为 CMYK 0/100/100/0、Pantone 485 C、RGB 255/0/0、Hex； 只是该色的常见换算，不是官方 hex，故标示例值。"
+   "note": "联邦官方企业设计页写明国旗红为 CMYK 0/100/100/0、Pantone 485 C、RGB 255/0/0、Hex #FF0000；#DA291C 只是该色的常见换算，不是官方 hex，故标示例值。"
   },
   {
    "anchor": "单一新怪诞体走天下：Helvetica",
