@@ -2,6 +2,19 @@
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["tapd"]=window.DSW.card["tapd"]||{};
 window.DSW.card["tapd"]["gen"]={
  "gen_instances": [
+ {
+  "n": 3,
+  "label": "生成实例3 · B · r3 映程巡展协作",
+  "condition": "B",
+  "condition_label": "九段合并版 v2（功能清单剥离后）",
+  "model": "GPT-6.1-sol",
+  "prompt_source": "卡内 prompt.md「九段合并版（v2）」节，2026-11-09 修订版",
+  "web": "cards/tapd/demos/tapd-B-v2-r3/web.html",
+  "mobile": "cards/tapd/demos/tapd-B-v2-r3/mobile.html",
+  "made_at": "2026-11-09",
+  "bytes_web": 26895,
+  "bytes_mobile": 23899
+ },
 {
   "n": 2,
   "label": "生成实例2 · 风格提示词 v2 · r2 二轮",

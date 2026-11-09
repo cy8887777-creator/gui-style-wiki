@@ -3,6 +3,19 @@ window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["x
 window.DSW.card["xiaoe"]["gen"]={
  "gen_instances": [
   {
+   "n": 3,
+   "label": "生成实例3 · B · r3 栖物共享空间运营",
+   "condition": "B",
+   "condition_label": "九段合并版 v2（导航修正版）",
+   "model": "GPT-6.1-sol",
+   "prompt_source": "卡内 prompt.md「九段合并版（v2）」节，2026-11-09 导航修正版",
+   "web": "cards/xiaoe/demos/xiaoe-B-v2-r3/web.html",
+   "mobile": "cards/xiaoe/demos/xiaoe-B-v2-r3/mobile.html",
+   "made_at": "2026-11-09",
+   "bytes_web": 25939,
+   "bytes_mobile": 19268
+  },
+  {
    "label": "生成实例 · 九段合并版 v2 · B-v2 · r2 二轮",
    "condition": "B",
    "condition_label": "九段合并版 v2",
