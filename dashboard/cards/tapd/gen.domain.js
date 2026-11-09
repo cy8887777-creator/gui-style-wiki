@@ -3,6 +3,19 @@ window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["t
 window.DSW.card["tapd"]["gen"]={
  "gen_instances": [
 {
+  "n": 2,
+  "label": "生成实例2 · 风格提示词 v2 · r2 二轮",
+  "condition": "B",
+  "condition_label": "风格提示词 prompt_v2（二轮重做 r2）",
+  "model": "GLM-5.3-Flash",
+  "prompt_source": "卡内 prompt.md「九段合并版（v2）」节",
+  "web": "cards/tapd/demos/tapd-B-v2-r2/web.html",
+  "mobile": "cards/tapd/demos/tapd-B-v2-r2/mobile.html",
+  "made_at": "2026-11-09",
+  "bytes_web": 32517,
+  "bytes_mobile": 21065
+},
+{
   "n": 1,
   "label": "生成实例1 · 风格提示词 v2",
   "condition": "B",
