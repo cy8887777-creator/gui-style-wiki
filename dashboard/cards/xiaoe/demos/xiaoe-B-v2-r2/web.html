@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>知了学堂 · 商家工作台 — 全卡片容器</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: #F5F7FA;
+    color: #303133;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  a { text-decoration: none; color: inherit; }
+  /* ===== 顶栏横导航 ===== */
+  .topbar {
+    height: 56px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #EBEEF5;
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .logo { display: flex; align-items: center; gap: 8px; margin-right: 40px; }
+  .logo-mark {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: #409EFF;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark svg { width: 16px; height: 16px; }
+  .logo-name { font-size: 16px; font-weight: 600; color: #303133; }
+  .logo-sub { font-size: 12px; color: #909399; margin-left: 4px; }
+  .main-nav { display: flex; gap: 8px; flex: 1; }
+  .main-nav a {
+    padding: 6px 16px; border-radius: 4px; color: #606266;
+    transition: color 0.2s, background 0.2s;
+  }
+  .main-nav a:hover { color: #409EFF; background: #ECF5FF; }
+  .main-nav a.active { color: #409EFF; font-weight: 600; background: #ECF5FF; }
+  .user-zone { display: flex; align-items: center; gap: 16px; }
+  .user-zone .msg-dot { position: relative; cursor: pointer; color: #909399; display: flex; }
+  .user-zone .msg-dot .dot {
+    position: absolute; top: -2px; right: -4px;
+    min-width: 15px; height: 15px; line-height: 15px;
+    background: #F56C6C; color: #FFFFFF; font-size: 11px;
+    border-radius: 8px; text-align: center; padding: 0 3px;
+  }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .user-name { color: #606266; }
+  /* ===== 页面主体 ===== */
+  .page { max-width: 1360px; margin: 0 auto; padding: 24px 32px 48px; }
+  .card {
+    background: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #EBEEF5;
+    padding: 20px;
+    transition: box-shadow 0.2s;
+  }
+  .card.hoverable:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  /* ===== 渐变横幅：唯一的通栏容器 ===== */
+  .banner {
+    border-radius: 8px;
+    background: linear-gradient(100deg, #E8F3FF 0%, #D9ECFF 55%, #CBE4FF 100%);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .banner-title { font-size: 20px; font-weight: 600; color: #303133; margin-bottom: 4px; }
+  .banner-title em { font-style: normal; color: #409EFF; }
+  .banner-desc { color: #606266; font-size: 13px; }
+  .banner-art { flex-shrink: 0; }
+  /* ===== 编号步骤卡 ===== */
+  .section-title { font-size: 15px; font-weight: 600; color: #303133; margin: 24px 0 12px; }
+  .steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .step-card { display: flex; gap: 14px; align-items: flex-start; }
+  .step-no { font-size: 24px; font-weight: 700; color: #C6E2FF; line-height: 1.2; }
+  .step-body h4 { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .step-body h4 svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .step-body p { font-size: 12px; color: #909399; }
+  .step-card.done .step-no { color: #409EFF; }
+  /* ===== 数据卡行 ===== */
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat-card .stat-label { font-size: 13px; color: #909399; display: flex; justify-content: space-between; align-items: center; }
+  .stat-num { font-size: 28px; font-weight: 700; color: #303133; margin-top: 8px; }
+  .stat-num .unit { font-size: 13px; font-weight: 400; color: #909399; margin-left: 2px; }
+  .stat-trend { font-size: 12px; margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+  .up { color: #67C23A; } .down { color: #F56C6C; }
+  .badge {
+    display: inline-block; font-size: 11px; line-height: 18px; padding: 0 7px;
+    border-radius: 9px; font-weight: 400;
+  }
+  .badge-blue { background: #ECF5FF; color: #409EFF; }
+  .badge-green { background: #F0F9EB; color: #67C23A; }
+  .badge-orange { background: #FDF6EC; color: #E6A23C; }
+  .badge-red { background: #FEF0F0; color: #F56C6C; }
+  .badge-gray { background: #F4F4F5; color: #909399; }
+  /* ===== 业务模块入口卡阵 ===== */
+  .module-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .module-card { display: flex; align-items: flex-start; gap: 14px; }
+  .module-icon {
+    width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .module-icon svg { width: 20px; height: 20px; }
+  .bg-blue { background: #ECF5FF; } .bg-green { background: #F0F9EB; }
+  .bg-orange { background: #FDF6EC; } .bg-purple { background: #F4F4F5; }
+  .module-body { flex: 1; min-width: 0; }
+  .module-head { display: flex; align-items: center; justify-content: space-between; }
+  .module-head h4 { font-size: 14px; font-weight: 600; }
+  .module-body p { font-size: 12px; color: #909399; margin-top: 4px; }
+  .module-foot { margin-top: 10px; font-size: 12px; color: #606266; display: flex; gap: 16px; }
+  .module-foot b { font-weight: 600; color: #303133; }
+  /* ===== 表格卡 ===== */
+  .table-card { padding: 0; overflow: hidden; }
+  .table-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; border-bottom: 1px solid #EBEEF5;
+  }
+  .table-toolbar h3 { font-size: 15px; font-weight: 600; }
+  .toolbar-ops { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    font-size: 13px; border-radius: 4px; padding: 7px 14px; border: 1px solid #DCDFE6;
+    background: #FFFFFF; color: #606266; cursor: pointer; font-family: inherit;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .btn:hover { color: #409EFF; border-color: #C6E2FF; background: #ECF5FF; }
+  .btn-primary { background: #409EFF; border-color: #409EFF; color: #FFFFFF; }
+  .btn-primary:hover { background: #66B1FF; border-color: #66B1FF; color: #FFFFFF; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: #909399; font-weight: 500; padding: 10px 20px; background: #FAFBFC; border-bottom: 1px solid #EBEEF5; }
+  td { padding: 12px 20px; border-bottom: 1px solid #F2F6FC; color: #606266; }
+  tbody tr { transition: background 0.15s; }
+  tbody tr:hover { background: #F5F7FA; }
+  .course-cell { display: flex; align-items: center; gap: 10px; color: #303133; }
+  .course-cell img { width: 44px; height: 30px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
+  .table-footer { display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 12px 20px; font-size: 13px; color: #606266; }
+  .page-btn {
+    min-width: 28px; height: 28px; border: 1px solid #DCDFE6; border-radius: 4px;
+    background: #FFFFFF; color: #606266; font-size: 13px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;
+    transition: color 0.2s, border-color 0.2s;
+    font-family: inherit;
+  }
+  .page-btn:hover { color: #409EFF; border-color: #409EFF; }
+  .page-btn.on { background: #409EFF; border-color: #409EFF; color: #FFFFFF; }
+  .table-footer span.gap { color: #C0C4CC; }
+  /* 两列收尾：课程列表卡 + 公告列表卡 */
+  .duo { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+  .list-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid #F2F6FC; align-items: center; }
+  .list-item:last-child { border-bottom: none; }
+  .list-item img { width: 96px; height: 60px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+  .list-body { flex: 1; min-width: 0; }
+  .list-body h5 { font-size: 14px; font-weight: 600; color: #303133; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .list-meta { font-size: 12px; color: #909399; margin-top: 4px; display: flex; gap: 12px; }
+  .list-ops { text-align: right; }
+  .price { color: #F56C6C; font-weight: 700; font-size: 16px; }
+  .notice-item { padding: 12px 0; border-bottom: 1px solid #F2F6FC; }
+  .notice-item:last-child { border-bottom: none; }
+  .notice-item h5 { font-size: 13px; font-weight: 600; color: #303133; display: flex; align-items: center; gap: 8px; }
+  .notice-item p { font-size: 12px; color: #909399; margin-top: 4px; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .card-head h3 { font-size: 15px; font-weight: 600; }
+  .more-link { font-size: 13px; color: #409EFF; cursor: pointer; transition: color 0.2s; }
+  .more-link:hover { color: #66B1FF; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V15c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg>
+    </div>
+    <span class="logo-name">知了学堂</span><span class="logo-sub">商家工作台</span>
+  </div>
+  <nav class="main-nav">
+    <a class="active" href="#">工作台</a>
+    <a href="#">课程</a>
+    <a href="#">直播</a>
+    <a href="#">订单</a>
+    <a href="#">学员</a>
+    <a href="#">营销</a>
+    <a href="#">数据</a>
+    <a href="#">设置</a>
+  </nav>
+  <div class="user-zone">
+    <span class="msg-dot">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#909399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+      <i class="dot">6</i>
+    </span>
+    <span class="avatar"><img src="https://picsum.photos/seed/zhiliao-avatar/60/60" alt="头像"></span>
+    <span class="user-name">陈老师</span>
+  </div>
+</header>
+
+<main class="page">
+  <!-- 渐变横幅：唯一通栏容器 -->
+  <section class="banner">
+    <div>
+      <div class="banner-title">下午好，陈老师！今天有 <em>6</em> 项待办需要处理</div>
+      <div class="banner-desc">店铺「知了学堂」运营第 128 天 · 昨日访客 2,431 · 支付转化率 4.8%</div>
+    </div>
+    <svg class="banner-art" width="150" height="76" viewBox="0 0 150 76" fill="none" aria-hidden="true">
+      <rect x="10" y="30" width="58" height="40" rx="6" fill="#FFFFFF"/>
+      <rect x="18" y="40" width="26" height="6" rx="3" fill="#C6E2FF"/>
+      <rect x="18" y="52" width="40" height="4" rx="2" fill="#E4EEF9"/>
+      <rect x="18" y="60" width="32" height="4" rx="2" fill="#E4EEF9"/>
+      <circle cx="104" cy="26" r="16" fill="#FFFFFF"/>
+      <path d="M98 26l4 4 8-8" stroke="#409EFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="92" y="48" width="46" height="22" rx="5" fill="#FFFFFF"/>
+      <rect x="99" y="56" width="20" height="4" rx="2" fill="#C6E2FF"/>
+      <rect x="99" y="63" width="30" height="3" rx="1.5" fill="#E4EEF9"/>
+      <circle cx="76" cy="12" r="3" fill="#FFFFFF"/>
+      <circle cx="140" cy="40" r="3" fill="#FFFFFF"/>
+    </svg>
+  </section>
+
+  <!-- 编号步骤卡：门户签名模块 -->
+  <h2 class="section-title">开店引导 · 四步完成</h2>
+  <div class="steps-row">
+    <div class="card hoverable step-card done">
+      <span class="step-no">01</span>
+      <div class="step-body">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="#409EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v10a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M9 21V12h6v9"/></svg>创建店铺</h4>
+        <p>已完成认证，店铺名称与主营类目就绪</p>
+      </div>
+    </div>
+    <div class="card hoverable step-card done">
+      <span class="step-no">02</span>
+      <div class="step-body">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="#409EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg>上架课程</h4>
+        <p>已上架 12 门课程，建议补充 2 门引流课</p>
+      </div>
+    </div>
+    <div class="card hoverable step-card">
+      <span class="step-no">03</span>
+      <div class="step-body">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="#909399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>配置营销</h4>
+        <p>优惠券与拼团工具尚未启用，点击配置</p>
+      </div>
+    </div>
+    <div class="card hoverable step-card">
+      <span class="step-no">04</span>
+      <div class="step-body">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="#909399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>开启直播</h4>
+        <p>完成首场直播可解锁流量扶持包</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 数据卡行 -->
+  <h2 class="section-title">今日经营</h2>
+  <div class="stat-row">
+    <div class="card hoverable stat-card">
+      <div class="stat-label">待办事项 <span class="badge badge-red">6 项紧急</span></div>
+      <div class="stat-num">6<span class="unit">项</span></div>
+      <div class="stat-trend down">较昨日 +2</div>
+    </div>
+    <div class="card hoverable stat-card">
+      <div class="stat-label">今日销售额</div>
+      <div class="stat-num">¥3,286<span class="unit"></span></div>
+      <div class="stat-trend up">较昨日 +12.4%</div>
+    </div>
+    <div class="card hoverable stat-card">
+      <div class="stat-label">今日直播场次</div>
+      <div class="stat-num">3<span class="unit">场</span></div>
+      <div class="stat-trend"><span class="badge badge-blue">1 场进行中</span></div>
+    </div>
+    <div class="card hoverable stat-card">
+      <div class="stat-label">新增学员</div>
+      <div class="stat-num">128<span class="unit">人</span></div>
+      <div class="stat-trend up">较昨日 +18.2%</div>
+    </div>
+  </div>
+
+  <!-- 业务模块入口卡阵 -->
+  <h2 class="section-title">业务模块</h2>
+  <div class="module-grid">
+    <div class="card hoverable module-card">
+      <div class="module-icon bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#409EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></div>
+      <div class="module-body">
+        <div class="module-head"><h4>课程管理</h4><span class="badge badge-orange">2 门待审核</span></div>
+        <p>专栏、视频课、音频课与训练营的统一管理</p>
+        <div class="module-foot"><span>已上架 <b>12</b> 门</span><span>本周新增 <b>2</b> 门</span></div>
+      </div>
+    </div>
+    <div class="card hoverable module-card">
+      <div class="module-icon bg-green"><svg viewBox="0 0 24 24" fill="none" stroke="#67C23A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+      <div class="module-body">
+        <div class="module-head"><h4>直播管理</h4><span class="badge badge-green">1 场直播中</span></div>
+        <p>直播预告、推流设置与回放剪辑管理</p>
+        <div class="module-foot"><span>本周 <b>5</b> 场</span><span>累计观看 <b>8,462</b></span></div>
+      </div>
+    </div>
+    <div class="card hoverable module-card">
+      <div class="module-icon bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#409EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg></div>
+      <div class="module-body">
+        <div class="module-head"><h4>订单管理</h4><span class="badge badge-red">3 笔待发货</span></div>
+        <p>订单查询、退款处理与对账明细</p>
+        <div class="module-foot"><span>今日 <b>86</b> 笔</span><span>待处理 <b>3</b> 笔</span></div>
+      </div>
+    </div>
+    <div class="card hoverable module-card">
+      <div class="module-icon bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#409EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <div class="module-body">
+        <div class="module-head"><h4>学员管理</h4><span class="badge badge-gray">216 封未读</span></div>
+        <p>学员分层、标签画像与留言答疑</p>
+        <div class="module-foot"><span>累计 <b>6,204</b> 人</span><span>活跃率 <b>36%</b></span></div>
+      </div>
+    </div>
+    <div class="card hoverable module-card">
+      <div class="module-icon bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="#E6A23C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+      <div class="module-body">
+        <div class="module-head"><h4>营销工具</h4><span class="badge badge-blue">新功能</span></div>
+        <p>优惠券、拼团、分销与会员卡的配置入口</p>
+        <div class="module-foot"><span>进行中活动 <b>4</b> 个</span><span>券核销率 <b>62%</b></span></div>
+      </div>
+    </div>
+    <div class="card hoverable module-card">
+      <div class="module-icon bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#409EFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <div class="module-body">
+        <div class="module-head"><h4>数据看板</h4></div>
+        <p>流量、转化与营收的核心指标总览</p>
+        <div class="module-foot"><span>昨日 GMV <b>¥2,924</b></span><span>访客 <b>2,431</b></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 表格卡：表格也装卡 -->
+  <h2 class="section-title">最新订单</h2>
+  <div class="card table-card">
+    <div class="table-toolbar">
+      <h3>订单明细</h3>
+      <div class="toolbar-ops">
+        <button class="btn">导出</button>
+        <button class="btn">批量备注</button>
+        <button class="btn btn-primary">新建订单</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>课程</th><th>学员</th><th>金额</th><th>支付方式</th><th>状态</th><th>下单时间</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="course-cell"><img src="https://picsum.photos/seed/zl-course1/88/60" alt="封面"><span>零基础短视频实操营</span></div></td>
+          <td>林晓*</td><td>¥299.00</td><td>微信支付</td><td><span class="badge badge-green">已支付</span></td><td>14:32</td>
+        </tr>
+        <tr>
+          <td><div class="course-cell"><img src="https://picsum.photos/seed/zl-course2/88/60" alt="封面"><span>声音变现训练课</span></div></td>
+          <td>王承*</td><td>¥199.00</td><td>支付宝</td><td><span class="badge badge-green">已支付</span></td><td>13:47</td>
+        </tr>
+        <tr>
+          <td><div class="course-cell"><img src="https://picsum.photos/seed/zl-course3/88/60" alt="封面"><span>亲子阅读指导专栏</span></div></td>
+          <td>赵敏*</td><td>¥129.00</td><td>微信支付</td><td><span class="badge badge-orange">待发货</span></td><td>11:20</td>
+        </tr>
+        <tr>
+          <td><div class="course-cell"><img src="https://picsum.photos/seed/zl-course4/88/60" alt="封面"><span>职场写作 21 天陪跑</span></div></td>
+          <td>李慕*</td><td>¥399.00</td><td>微信支付</td><td><span class="badge badge-red">退款中</span></td><td>10:05</td>
+        </tr>
+        <tr>
+          <td><div class="course-cell"><img src="https://picsum.photos/seed/zl-course5/88/60" alt="封面"><span>摄影构图入门音频课</span></div></td>
+          <td>何雨*</td><td>¥69.00</td><td>微信支付</td><td><span class="badge badge-green">已支付</span></td><td>09:18</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-footer">
+      共 86 条
+      <button class="page-btn">上一页</button>
+      <button class="page-btn on">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <span class="gap">…</span>
+      <button class="page-btn">9</button>
+      <button class="page-btn">下一页</button>
+    </div>
+  </div>
+
+  <!-- 课程列表卡 + 公告列表卡 -->
+  <div class="duo" style="margin-top:16px;">
+    <div class="card hoverable">
+      <div class="card-head"><h3>课程动态</h3><span class="more-link">查看全部</span></div>
+      <div class="list-item">
+        <img src="https://picsum.photos/seed/zl-course1/192/120" alt="封面">
+        <div class="list-body">
+          <h5>零基础短视频实操营 · 第 3 期</h5>
+          <div class="list-meta"><span>已报名 428 人</span><span>完课率 71%</span></div>
+        </div>
+        <div class="list-ops"><div class="price">¥299</div><div class="list-meta"><span class="badge badge-blue">招生中</span></div></div>
+      </div>
+      <div class="list-item">
+        <img src="https://picsum.photos/seed/zl-course2/192/120" alt="封面">
+        <div class="list-body">
+          <h5>声音变现训练课</h5>
+          <div class="list-meta"><span>已报名 1,062 人</span><span>好评率 96%</span></div>
+        </div>
+        <div class="list-ops"><div class="price">¥199</div><div class="list-meta"><span class="badge badge-green">热销</span></div></div>
+      </div>
+      <div class="list-item">
+        <img src="https://picsum.photos/seed/zl-course3/192/120" alt="封面">
+        <div class="list-body">
+          <h5>亲子阅读指导专栏 · 已更新 42 篇</h5>
+          <div class="list-meta"><span>订阅 873 人</span><span>周更 3 篇</span></div>
+        </div>
+        <div class="list-ops"><div class="price">¥129</div><div class="list-meta"><span class="badge badge-gray">连载中</span></div></div>
+      </div>
+    </div>
+    <div class="card hoverable">
+      <div class="card-head"><h3>平台公告</h3><span class="more-link">更多</span></div>
+      <div class="notice-item">
+        <h5><span class="badge badge-blue">功能</span>直播间连麦功能上线</h5>
+        <p>11-06 · 支持学员实时连麦提问，可在直播设置中开启</p>
+      </div>
+      <div class="notice-item">
+        <h5><span class="badge badge-orange">提醒</span>11 月对账单生成通知</h5>
+        <p>11-05 · 请在结算中心确认 10 月分账明细并完成确认</p>
+      </div>
+      <div class="notice-item">
+        <h5><span class="badge badge-gray">活动</span>知识付费增长公开课报名中</h5>
+        <p>11-04 · 11-12 晚 8 点开播，可免费预约观看回放</p>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

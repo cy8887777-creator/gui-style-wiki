@@ -3,6 +3,19 @@ window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["x
 window.DSW.card["xiaoe"]["gen"]={
  "gen_instances": [
   {
+   "label": "生成实例 · 九段合并版 v2 · B-v2 · r2 二轮",
+   "condition": "B",
+   "condition_label": "九段合并版 v2",
+   "model": "GLM-5.3-Flash",
+   "prompt_source": "卡内 prompt.md「九段合并版（v2）」节",
+   "web": "cards/xiaoe/demos/xiaoe-B-v2-r2/web.html",
+   "mobile": "cards/xiaoe/demos/xiaoe-B-v2-r2/mobile.html",
+   "made_at": "2026-11-09",
+   "agent_cost": "运行时未暴露",
+   "bytes_web": 23550,
+   "bytes_mobile": 18055
+  },
+  {
    "n": 1,
    "label": "生成实例 · 九段合并版 v2 · B-v2",
    "condition": "B",
