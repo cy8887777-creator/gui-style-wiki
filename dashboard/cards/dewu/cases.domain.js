@@ -21,7 +21,7 @@ window.DSW.card["dewu"]["cases"]={
   {
    "title": "得物技术博客：极光蓝纸箱尺寸设计实践（'极光蓝等于得物'）",
    "url": "https://tech.dewu.com/article?id=14",
-   "type": "official"
+   "type": "article"
   },
   {
    "title": "前得物设计师：得物设计系统（1du=4pt/价格排版规范）",

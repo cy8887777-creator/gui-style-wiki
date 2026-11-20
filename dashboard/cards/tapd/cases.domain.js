@@ -25,12 +25,12 @@ window.DSW.card["tapd"]["cases"]={
   {
    "title": "《TAPD 7.0 焕新升级内容实操》官方实操（55:51，现役工作台界面演示）",
    "url": "https://www.bilibili.com/video/BV1gjNteeE3i",
-   "type": "official"
+   "type": "article"
   },
   {
    "title": "腾讯TAPD 官方号《两分钟，轻松上手TAPD故事墙！》（2022-07-05，官方账号活跃下限直证）",
    "url": "https://www.bilibili.com/video/BV1sN4y1M7hJ",
-   "type": "official"
+   "type": "article"
   }
  ],
  "real_cases": [

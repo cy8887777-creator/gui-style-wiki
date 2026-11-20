@@ -50,7 +50,7 @@ window.DSW.card["acid-graphics"]["cases"]={
   {
    "title": "酸性设计 | QQJOY设计大揭秘（腾讯 ISUX）",
    "url": "https://isux.tencent.com/articles/qqjoy-design.html",
-   "type": "official"
+   "type": "article"
   },
   {
    "title": "QQJOY设计大揭秘（腾讯云开发者社区）",

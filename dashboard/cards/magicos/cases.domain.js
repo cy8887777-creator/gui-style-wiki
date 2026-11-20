@@ -18,13 +18,13 @@ window.DSW.card["magicos"]["cases"]={
  ],
  "references": [
   {
-   "title": "荣耀俱乐部官方号：Flow Design 灵动视觉设计体系",
-   "url": "https://club.honor.com/cn/thread-27031676-1-1.html",
+   "title": "荣耀官网：MagicOS 7.0 产品页（Flow Design 时代官方门户）",
+   "url": "https://www.honor.com/cn/magic-os-7/",
    "type": "official"
   },
   {
-   "title": "荣耀官网：MagicOS 7.0 产品页（Flow Design 时代官方门户）",
-   "url": "https://www.honor.com/cn/magic-os-7/",
+   "title": "荣耀俱乐部官方号：Flow Design 灵动视觉设计体系",
+   "url": "https://club.honor.com/cn/thread-27031676-1-1.html",
    "type": "official"
   },
   {

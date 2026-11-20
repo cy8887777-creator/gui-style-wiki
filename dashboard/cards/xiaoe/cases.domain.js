@@ -29,7 +29,7 @@ window.DSW.card["xiaoe"]["cases"]={
   {
    "title": "小鹅通官方 B 站号发布样本（官方发布渠道，2026-10-30 仍在更）",
    "url": "https://www.bilibili.com/video/BV1YVxe6QE9F",
-   "type": "official"
+   "type": "article"
   }
  ],
  "real_cases": [

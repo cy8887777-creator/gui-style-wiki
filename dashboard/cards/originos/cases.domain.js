@@ -25,7 +25,7 @@ window.DSW.card["originos"]["cases"]={
   {
    "title": "vivo 发布 OriginOS，带来全新的设计和交互体验（中国日报网）",
    "url": "http://tech.chinadaily.com.cn/a/202011/18/WS5fb71adca3101e7ce97309eb.html",
-   "type": "official"
+   "type": "article"
   },
   {
    "title": "锋潮科技：OriginOS 5 发布",
