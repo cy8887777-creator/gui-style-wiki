@@ -15,8 +15,8 @@ window.DSW.card["flat-illustration-ui"]["gen"]={
    "mobile": "cards/flat-illustration-ui/demos/flat-illustration-ui-B-v1/mobile.html",
    "made_at": "2026-11-20",
    "agent_cost": "运行时未暴露",
-   "bytes_web": 14851,
-   "bytes_mobile": 8957
+   "bytes_web": 15696,
+   "bytes_mobile": 11901
   },
   {
    "n": 2,
