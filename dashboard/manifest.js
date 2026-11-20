@@ -9329,8 +9329,7 @@ window.DSW_DATA = {
     "mobile"
    ],
    "feel": "刺激、粘稠、迷幻电子——视觉上的酸性糖果，含一下就麻。",
-   "evolves_from": "psychedelic",
-   "official_site": "https://isux.tencent.com/articles/qqjoy-design.html"
+   "evolves_from": "psychedelic"
   },
   {
    "id": "art-nouveau",
