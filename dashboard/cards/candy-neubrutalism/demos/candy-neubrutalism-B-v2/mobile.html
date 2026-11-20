@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方糖积木 UI · 移动端</title>
+<style>
+:root{
+  --ink:#1A1A1A;
+  --butter:#FDF7C4;
+  --pink-light:#FCE9F3;
+  --lavender:#EEE6FE;
+  --mint-light:#DEFCE9;
+  --sky-light:#DCEBFE;
+  --orange-light:#FFEDD6;
+  --pink:#FC64AB;
+  --yellow:#FACC00;
+  --green:#05E17A;
+  --purple:#A985FF;
+  --blue:#0099FF;
+  --white:#FFFFFF;
+  --gray:#6B6B6B;
+  --line:#E7E7E7;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3{line-height:1.25;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{padding:0 20px;max-width:520px;margin:0 auto;}
+
+/* ===== 硬影与描边身份语法 ===== */
+.bd{border:2px solid var(--ink);}
+.hs{box-shadow:4px 4px 0 0 var(--ink);}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;padding:12px 24px;
+  font-size:16px;font-weight:700;color:var(--ink);
+  border:2px solid var(--ink);
+  box-shadow:4px 4px 0 0 var(--ink);
+  background:var(--white);
+  transition:transform .12s ease-out,box-shadow .12s ease-out;
+}
+.btn:hover{transform:translate(4px,4px);box-shadow:0 0 0 0 var(--ink);}
+.btn:active{transform:translate(1px,1px);box-shadow:2px 2px 0 0 var(--ink);}
+.btn-primary{background:var(--pink);}
+.btn-yellow{background:var(--yellow);}
+.btn-ghost{background:var(--white);}
+.btn-block{width:100%;}
+
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  border:2px solid var(--ink);border-radius:999px;
+  padding:3px 12px;font-size:12px;font-weight:700;
+  background:var(--white);box-shadow:3px 3px 0 0 var(--ink);
+}
+.card{
+  background:var(--white);
+  border:2px solid var(--ink);border-radius:14px;
+  box-shadow:4px 4px 0 0 var(--ink);
+}
+
+/* ===== 顶栏 + 折叠菜单 ===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:var(--white);
+  border-bottom:2px solid var(--ink);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;}
+.logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:900;}
+.logo-mark{
+  width:32px;height:32px;border:2px solid var(--ink);border-radius:10px;
+  background:var(--yellow);box-shadow:3px 3px 0 0 var(--ink);
+  display:grid;place-items:center;font-size:15px;font-weight:900;
+}
+.menu-btn{
+  width:42px;height:42px;border:2px solid var(--ink);border-radius:12px;
+  background:var(--butter);box-shadow:3px 3px 0 0 var(--ink);
+  display:grid;place-items:center;
+  transition:transform .12s ease-out,box-shadow .12s ease-out;
+}
+.menu-btn:hover{transform:translate(3px,3px);box-shadow:0 0 0 0 var(--ink);}
+.mobile-menu{
+  display:none;border-top:2px solid var(--ink);
+  background:var(--lavender);padding:8px 20px 16px;
+}
+.mobile-menu.open{display:block;}
+.mobile-menu a{
+  display:block;padding:12px 16px;margin-top:8px;
+  background:var(--white);border:2px solid var(--ink);border-radius:999px;
+  font-weight:700;font-size:15px;box-shadow:3px 3px 0 0 var(--ink);
+  transition:transform .12s ease-out,box-shadow .12s ease-out;
+}
+.mobile-menu a:hover{transform:translate(3px,3px);box-shadow:0 0 0 0 var(--ink);}
+
+/* ===== Hero ===== */
+.hero{padding:40px 0 36px;background:var(--lavender);border-bottom:2px solid var(--ink);}
+.hero h1{font-size:32px;font-weight:900;margin:16px 0 12px;}
+.hero h1 .hl{background:var(--yellow);padding:0 8px;border-radius:10px;border:2px solid var(--ink);display:inline-block;box-shadow:3px 3px 0 0 var(--ink);}
+.hero p{font-size:15px;}
+.hero-actions{display:grid;gap:14px;margin-top:22px;}
+.hero-note{font-size:12px;color:var(--gray);margin-top:12px;}
+
+/* ===== 数据条 ===== */
+.stats{padding:28px 0;background:var(--white);border-bottom:2px solid var(--ink);}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.stat{padding:16px;}
+.stat .num{font-size:24px;font-weight:900;}
+.stat .lbl{font-size:12px;color:var(--gray);}
+
+/* ===== 区块通用 ===== */
+section{padding:44px 0;}
+.sec-head h2{font-size:24px;font-weight:900;}
+.sec-head .sub{font-size:13.5px;color:var(--gray);margin:8px 0 20px;}
+
+/* ===== 试吃区 ===== */
+.stage{padding:18px;}
+.stage-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.stage-title{font-weight:900;font-size:15px;}
+.stage-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0;border-top:2px dashed var(--line);}
+.stage-row:first-of-type{border-top:none;}
+.stage-label{font-size:12px;color:var(--gray);width:52px;flex:none;}
+.demo-btn{
+  border:2px solid var(--ink);border-radius:12px;padding:8px 16px;
+  font-size:14px;font-weight:700;background:var(--white);
+  box-shadow:3px 3px 0 0 var(--ink);
+  transition:transform .12s ease-out,box-shadow .12s ease-out;
+}
+.demo-btn:hover{transform:translate(3px,3px);box-shadow:0 0 0 0 var(--ink);}
+.demo-btn.pink{background:var(--pink);}
+.demo-btn.mint{background:var(--green);}
+.demo-input{
+  border:2px solid var(--ink);border-radius:12px;padding:8px 14px;
+  font-size:16px;font-family:inherit;width:100%;max-width:220px;background:var(--butter);
+}
+.demo-input:focus{outline:2px solid var(--blue);outline-offset:2px;}
+.demo-tag{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700;background:var(--mint-light);box-shadow:2px 2px 0 0 var(--ink);}
+.tip{font-size:12px;margin-top:8px;display:none;}
+.tip.show{display:block;}
+.tip.ok{color:#0A7F43;}
+.tip.err{color:#C0234B;}
+
+/* ===== 特性 ===== */
+.feat-list{display:grid;gap:16px;}
+.feat{padding:18px;display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;}
+.feat .icon-box{
+  width:48px;height:48px;border:2px solid var(--ink);border-radius:14px;
+  display:grid;place-items:center;box-shadow:3px 3px 0 0 var(--ink);
+}
+.feat h3{font-size:16px;font-weight:800;}
+.feat p{font-size:13.5px;color:var(--gray);margin-top:4px;}
+
+/* ===== 糖色横滑 ===== */
+.swatch-strip{
+  display:grid;grid-template-columns:repeat(9,64px);
+  gap:12px;overflow-x:auto;padding:4px 20px 14px;
+  -webkit-overflow-scrolling:touch;
+}
+.swatch{border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 0 var(--ink);overflow:hidden;background:var(--white);flex:none;}
+.swatch .chip{height:52px;border-bottom:2px solid var(--ink);}
+.swatch .meta{padding:6px 8px;font-size:11px;font-weight:700;}
+.swatch .meta span{display:block;font-weight:400;color:var(--gray);font-size:10px;}
+
+/* ===== 定价 ===== */
+.pricing{background:var(--butter);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);}
+.plan-stack{display:grid;gap:18px;margin-top:4px;}
+.plan{padding:22px;position:relative;}
+.plan .plan-name{font-size:14px;font-weight:800;}
+.plan .price{font-size:32px;font-weight:900;margin:6px 0 2px;}
+.plan .price small{font-size:13px;font-weight:500;color:var(--gray);}
+.plan ul{list-style:none;margin:12px 0 18px;}
+.plan li{font-size:13.5px;padding:5px 0;display:flex;gap:10px;align-items:flex-start;}
+.plan li svg{flex:none;margin-top:5px;}
+.plan-hot{background:var(--pink-light);}
+.plan-hot .hot-tag{position:absolute;top:-13px;right:16px;transform:rotate(4deg);}
+.plan .btn{width:100%;}
+.cycle-row{margin-bottom:20px;}
+#cycleBtn{width:100%;}
+#buyTip{text-align:center;}
+
+/* ===== 页脚 ===== */
+footer{background:var(--white);padding:28px 0;border-top:2px solid var(--ink);}
+.foot{font-size:12px;color:var(--gray);text-align:center;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="方糖积木 UI 首页">
+      <span class="logo-mark">方</span>
+      <span>方糖积木 UI</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3 5 L17 5 M3 10 L17 10 M3 15 L17 15" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#features">能力清单</a>
+    <a href="#colors">九颗方糖</a>
+    <a href="#pricing">定价</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="badge badge-butter">v3.2 糖果主题包已发布</span>
+      <h1>组件库也能是<br><span class="hl">糖果色</span>的积木盒</h1>
+      <p>128 个组件、9 档糖色主题、开箱即用的硬影语法——骨架生猛，外表甜。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-block" href="#pricing">免费领取组件包</a>
+        <a class="btn btn-ghost btn-block" href="#features">先看能力清单</a>
+      </div>
+      <p class="hero-note">MIT 开源 · 支持 Vue 3 与 React 18 · 演示数据均为虚构</p>
+    </div>
+  </div>
+
+  <!-- 数据条 -->
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="card stat" style="background:#FDF7C4;"><div class="num">128</div><div class="lbl">开箱即用组件</div></div>
+      <div class="card stat" style="background:#FCE9F3;"><div class="num">9 档</div><div class="lbl">糖色主题一键换</div></div>
+      <div class="card stat" style="background:#DEFCE9;"><div class="num">12,800+</div><div class="lbl">本周 npm 下载</div></div>
+      <div class="card stat" style="background:#DCEBFE;"><div class="num">4.9 / 5</div><div class="lbl">1,204 位开发者评分</div></div>
+    </div>
+  </div>
+
+  <!-- 试吃区 -->
+  <section id="play">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>先摸再装</h2>
+        <p class="sub">组件是实机演示：按钮按得动、输入框打得字，风格手感当场验货。</p>
+        <div class="card stage" role="img" aria-label="组件实机演示">
+          <div class="stage-head">
+            <span class="stage-title">试吃区</span>
+            <span class="badge badge-pink">实机演示</span>
+          </div>
+          <div class="stage-row">
+            <span class="stage-label">按钮</span>
+            <button class="demo-btn pink" id="likeBtn" type="button">点赞 <span id="likeNum">2,048</span></button>
+            <button class="demo-btn mint" type="button">加入购物袋</button>
+          </div>
+          <div class="stage-row">
+            <span class="stage-label">输入框</span>
+            <input class="demo-input" type="text" placeholder="输入口令「糖果」试试" id="magicInput">
+          </div>
+          <div class="stage-row">
+            <span class="stage-label">徽章</span>
+            <span class="demo-tag">新品</span>
+            <span class="demo-tag" style="background:#FCE9F3;">限免</span>
+            <span class="demo-tag" style="background:#EEE6FE;">热卖</span>
+          </div>
+          <p class="tip" id="magicTip"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 能力 -->
+  <section id="features" style="padding-top:0;">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>积木盒里有什么</h2>
+        <p class="sub">样式层只有一层语法：黑描边、硬影、糖色变量。少写样式，多出页面。</p>
+      </div>
+      <div class="feat-list">
+        <div class="card feat">
+          <div class="icon-box" style="background:#FDF7C4;">
+            <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="6" stroke="#1A1A1A" stroke-width="2.5"/><rect x="8" y="8" width="10" height="10" rx="3" fill="#FC64AB" stroke="#1A1A1A" stroke-width="2.5"/></svg>
+          </div>
+          <div>
+            <h3>128 个糖纸组件</h3>
+            <p>按钮、卡片、表单、导航到数据表全齐，拼页面像搭积木。</p>
+          </div>
+        </div>
+        <div class="card feat">
+          <div class="icon-box" style="background:#DEFCE9;">
+            <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="#05E17A" stroke="#1A1A1A" stroke-width="2.5"/><circle cx="18" cy="15" r="6" fill="#A985FF" stroke="#1A1A1A" stroke-width="2.5"/></svg>
+          </div>
+          <div>
+            <h3>9 档糖色主题</h3>
+            <p>一套 CSS 变量整体换肤，品牌色接入只需改 9 个变量。</p>
+          </div>
+        </div>
+        <div class="card feat">
+          <div class="icon-box" style="background:#EEE6FE;">
+            <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M4 20 L4 12 M10 20 L10 6 M16 20 L16 10 M22 20 L22 4" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h3>46 套暗数据示例</h3>
+            <p>订单表、会员卡、聊天流，复制粘贴就是能演示的页面。</p>
+          </div>
+        </div>
+        <div class="card feat">
+          <div class="icon-box" style="background:#FCE9F3;">
+            <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3" y="5" width="20" height="14" rx="4" stroke="#1A1A1A" stroke-width="2.5"/><path d="M9 22 L13 19 L17 22" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>响应式栅格</h3>
+            <p>12 列栅格 + 四档断点，窄屏自动叠列，不用重写布局。</p>
+          </div>
+        </div>
+        <div class="card feat">
+          <div class="icon-box" style="background:#DCEBFE;">
+            <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="9" stroke="#1A1A1A" stroke-width="2.5"/><path d="M13 8 L13 13 L17 15" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>轻快动效预设</h3>
+            <p>悬停吃影、按下回位，120ms 起步，不打扰阅读。</p>
+          </div>
+        </div>
+        <div class="card feat">
+          <div class="icon-box" style="background:#FFEDD6;">
+            <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 3 L15.6 9.4 L22 10 L17.2 14.4 L18.8 21 L13 17.4 L7.2 21 L8.8 14.4 L4 10 L10.4 9.4 Z" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>无障碍达标</h3>
+            <p>浅底正文近黑配色，对比度过 WCAG AA，焦点环齐全。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 糖色 -->
+  <section id="colors" style="padding-top:0;">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>九颗方糖</h2>
+        <p class="sub">浅糖大面 + 纯黑结构 + 高饱和小点缀，三层结构写死在变量里，横滑查看全部。</p>
+      </div>
+    </div>
+    <div class="swatch-strip" aria-label="糖色列表，横向滚动">
+      <div class="swatch"><div class="chip" style="background:#FDF7C4;"></div><div class="meta">奶油黄<span>#FDF7C4</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#FCE9F3;"></div><div class="meta">浅粉<span>#FCE9F3</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#EEE6FE;"></div><div class="meta">薰衣草<span>#EEE6FE</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#DEFCE9;"></div><div class="meta">薄荷<span>#DEFCE9</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#DCEBFE;"></div><div class="meta">浅天蓝<span>#DCEBFE</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#FFEDD6;"></div><div class="meta">浅橙<span>#FFEDD6</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#FC64AB;"></div><div class="meta">糖果粉<span>#FC64AB</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#FACC00;"></div><div class="meta">糖果黄<span>#FACC00</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#0099FF;"></div><div class="meta">天蓝<span>#0099FF</span></div></div>
+    </div>
+  </section>
+
+  <!-- 定价 -->
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>定价：按盒买，不按颗</h2>
+        <p class="sub">开源核心永远免费；付费买主题包、示例集和协作位，价格含税。</p>
+        <div class="cycle-row">
+          <button class="btn btn-ghost" id="cycleBtn" type="button">切换年付 · 立省 2 个月</button>
+        </div>
+      </div>
+      <div class="plan-stack">
+        <div class="card plan">
+          <div class="plan-name">体验盒</div>
+          <div class="price">¥0<small> / 永久</small></div>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 11 L12 3" stroke="#0A7F43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>全部 128 个基础组件</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 11 L12 3" stroke="#0A7F43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>3 档默认糖色主题</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 11 L12 3" stroke="#0A7F43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>社区论坛支持</li>
+          </ul>
+          <a class="btn btn-ghost" href="#top">直接下载</a>
+        </div>
+        <div class="card plan plan-hot">
+          <span class="badge badge-butter hot-tag">最多人选</span>
+          <div class="plan-name">工作室盒</div>
+          <div class="price" data-m="¥49" data-y="¥490"><small>￥</small>49<small> / 月</small></div>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 11 L12 3" stroke="#0A7F43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>含体验盒全部内容</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 11 L12 3" stroke="#0A7F43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>9 档糖色主题 + 品牌换肤工具</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 11 L12 3" stroke="#0A7F43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>46 套暗数据示例集</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 11 L12 3" stroke="#0A7F43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>5 个协作席位 + 工单支持</li>
+          </ul>
+          <button class="btn btn-primary" id="buyBtn" type="button">开盒 · 月付 ¥49</button>
+        </div>
+        <div class="card plan">
+          <div class="plan-name">品牌定制盒</div>
+          <div class="price" data-m="¥129" data-y="¥1290"><small>￥</small>129<small> / 月</small></div>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 11 L12 3" stroke="#0A7F43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>含工作室盒全部内容</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 11 L12 3" stroke="#0A7F43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>专属糖色主题定制 1 次/季</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 8 L6 11 L12 3" stroke="#0A7F43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>席位不限 + 专属顾问</li>
+          </ul>
+          <a class="btn btn-ghost" href="#top">联系售卖</a>
+        </div>
+      </div>
+      <p class="tip" id="buyTip"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    © 2026 方糖积木 UI · 本页为风格演示，数据均为虚构
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 折叠菜单
+  var menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+  });
+
+  // 点赞计数
+  var likes = 2048, likeBtn = document.getElementById('likeBtn'), likeNum = document.getElementById('likeNum');
+  likeBtn.addEventListener('click', function(){
+    likes += 1;
+    likeNum.textContent = likes.toLocaleString('zh-CN');
+  });
+
+  // 口令彩蛋
+  var mi = document.getElementById('magicInput'), tip = document.getElementById('magicTip');
+  mi.addEventListener('input', function(){
+    var v = mi.value.trim();
+    if (v === '糖果') {
+      tip.textContent = '口令正确！主题包八折码：CANDY-0826（演示数据）';
+      tip.className = 'tip show ok';
+    } else if (v.length > 0) {
+      tip.textContent = '还没猜中，提示：两个字的甜东西。';
+      tip.className = 'tip show err';
+    } else {
+      tip.className = 'tip';
+    }
+  });
+
+  // 月付 / 年付切换
+  var yearly = false, cycleBtn = document.getElementById('cycleBtn'), buyBtn = document.getElementById('buyBtn');
+  cycleBtn.addEventListener('click', function(){
+    yearly = !yearly;
+    document.querySelectorAll('.price[data-m]').forEach(function(el){
+      var v = yearly ? el.getAttribute('data-y') : el.getAttribute('data-m');
+      el.childNodes[1].nodeValue = v;
+    });
+    cycleBtn.textContent = yearly ? '切回月付' : '切换年付 · 立省 2 个月';
+    buyBtn.textContent = yearly ? '开盒 · 年付 ¥490' : '开盒 · 月付 ¥49';
+  });
+
+  // 开盒反馈
+  var buyTip = document.getElementById('buyTip');
+  buyBtn.addEventListener('click', function(){
+    buyTip.textContent = yearly
+      ? '已加入购物袋：工作室盒 · 年付 ¥490（演示，不会真的扣款）'
+      : '已加入购物袋：工作室盒 · 月付 ¥49（演示，不会真的扣款）';
+    buyTip.className = 'tip show ok';
+  });
+})();
+</script>
+</body>
+</html>
