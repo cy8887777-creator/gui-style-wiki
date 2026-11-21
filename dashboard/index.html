@@ -467,6 +467,18 @@ body.sheet-open,html.sheet-open{overflow:hidden}
 .upd-c li i.add{background:var(--acc-soft);color:var(--acc-deep)}
 .upd-c li i.imp{background:#EAF4FD;color:#2563EB}
 .upd-c li i.fix{background:#F0F1F3;color:var(--ink2)}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.skill-card{border:1px solid var(--line);background:var(--panel);border-radius:var(--r-m);padding:16px 18px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;display:flex;flex-direction:column;gap:8px}
+.skill-card:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 8px 22px rgba(0,0,0,.07)}
+.skill-card.soon{cursor:default;opacity:.62}
+.skill-card.soon:hover{transform:none;border-color:var(--line);box-shadow:none}
+.sk-en{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.sk-name{font-size:17px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.sk-soon{font-size:11px;font-weight:400;color:var(--mut);border:1px solid var(--line2);border-radius:99px;padding:1px 8px}
+.sk-desc{font-size:13px;color:var(--mut2);line-height:1.7}
+.sk-files{display:flex;gap:6px;flex-wrap:wrap}
+.sk-files code{font-family:var(--mono);font-size:11px;background:var(--acc-soft);color:var(--acc-deep);border-radius:4px;padding:2px 7px}
+.sk-open{font-size:13px;color:var(--acc-deep);margin-top:auto}
 .pg-back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;font-size:13px;font-weight:600;cursor:pointer;opacity:.82;margin-bottom:auto;padding-bottom:14px;align-self:flex-start}
 .pg-back:hover{opacity:1;text-decoration:underline}
 .pg-back:hover{text-decoration:underline}
@@ -500,6 +512,7 @@ body.sheet-open,html.sheet-open{overflow:hidden}
     <button data-view="scene">场景选风格</button>
     <button data-view="glossary">名词释义</button>
     <button data-view="changelog">更新记录</button>
+    <button data-view="skills">技能库</button>
     <button data-view="about">关于</button>
   </nav>
   <div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="text" placeholder="搜风格：中文关键词、英文原名…" aria-label="搜风格"></div>
@@ -1323,6 +1336,25 @@ function viewAbout(){
 }
 
 
+/* ============ 视图：技能库 ============ */
+const SKILLS=[
+ {id:"wiki-demo-gen",name:"示例页生成",en:"Wiki Demo Gen",desc:"为风格卡生成 web+mobile 双端示例页：按卡片九段提示词制作，过图标纪律与静态质检，含去 AI 味与动效双技能精修，完成后登记进卡片实例。",files:["SKILL.md","references/","scripts/"],status:"ready"},
+ {id:"wiki-card-gen",name:"风格卡创建",en:"Wiki Card Gen",desc:"为新的设计风格创建一张完整的风格卡数据套件：AI 提示词、风格指纹、真实案例、资源、封面等全套文件。",files:["SKILL.md","references/","00-principles.md"],status:"soon"},
+ {id:"icon-provisioner",name:"图标供给",en:"Icon Provisioner",desc:"图标需求交付服务：本地 41 库离线检索 + Iconify 在线集合，形态判定贴合风格，找不到时报最近似候选。",files:["SKILL.md","references/"],status:"soon"}
+];
+function viewSkills(){
+ return `<div class="page-head"><h2>技能库</h2><p>本站方法论背后的工作流工具——每个技能是一套可安装的指令包，供 AI 编码代理使用。</p></div>
+ <div class="skill-grid">${SKILLS.map(sk=>{
+   const ready=sk.status==="ready";
+   return `<div class="skill-card${ready?"":" soon"}" ${ready?`onclick="location.href='skills/${sk.id}/index.html'"`:""}>
+     <div class="sk-en">${sk.en}</div>
+     <div class="sk-name">${sk.name}${ready?"":'<span class="sk-soon">即将上线</span>'}</div>
+     <div class="sk-desc">${sk.desc}</div>
+     <div class="sk-files">${sk.files.map(f=>`<code>${f}</code>`).join("")}</div>
+     ${ready?'<div class="sk-open">查看介绍 →</div>':""}
+   </div>`;
+ }).join("")}</div>`;
+}
 /* ============ 视图：更新记录 ============ */
 function viewChangelog(){
   return `<div class="upd"><h3>更新记录</h3><div class="upd-tl">
@@ -1715,6 +1747,7 @@ function render(){
   else if(v==="scene")m.innerHTML=viewScene();
    else if(v==="glossary")m.innerHTML=viewGlossary();
    else if(v==="changelog")m.innerHTML=viewChangelog();
+else if(v==="skills")m.innerHTML=viewSkills();
   else m.innerHTML=viewAbout();
   $("#count").textContent=DATA.styles.length+" 风格";
   const hbN=$("#hb-count");if(hbN)hbN.textContent=DATA.styles.length;
@@ -1790,6 +1823,7 @@ function route(){
   else if(h.startsWith("#/lineage")){state.view="lineage";render();}
   else if(h.startsWith("#/scene")){state.view="scene";render();}
   else if(h.startsWith("#/glossary")){state.view="glossary";render();}
+  else if(h.startsWith("#/skills")){state.view="skills";render();}
   else if(h.startsWith("#/about")){state.view="about";render();}
   else {state.view="wall";render();}
 }
