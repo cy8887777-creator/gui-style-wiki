@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#FFFFFF" id="metaTheme">
+<title>清梧茶研 · 连锁运营中台（移动端）</title>
+<style>
+/* ============ 设计令牌：与桌面端同源，浅色派生链挂在主蓝上，暗色为独立令牌 ============ */
+:root{
+  --primary:#409EFF; --primary-hover:#79BBFF; --primary-active:#337ECC;
+  --primary-l7:#C6E2FF; --primary-l8:#D9ECFF; --primary-l9:#ECF5FF;
+  --primary-soft:rgba(64,158,255,0.08); --primary-soft2:rgba(64,158,255,0.16);
+  --ring:rgba(64,158,255,0.20);
+  --success:#67C23A; --warning:#E6A23C; --danger:#F56C6C; --info:#909399;
+  --success-l9:#F0F9EB; --success-l8:#E1F3D8;
+  --warning-l9:#FDF6EC; --warning-l8:#FAECD8;
+  --danger-l9:#FEF0F0; --danger-l8:#FDE2E2;
+  --info-l9:#F4F4F5; --info-l8:#E9E9EB;
+  --shell:#F5F7FA; --panel:#FFFFFF; --hover:#F5F7FA;
+  --border:#E5E7EB; --border2:#D1D5DB;
+  --t1:#1F2937; --t2:#4B5563; --t3:#9CA3AF; --t4:#C4C9D2;
+  --btn-primary-text:#FFFFFF;
+  --shadow1:0 1px 2px rgba(31,41,55,0.05);
+  --shadow2:0 4px 12px rgba(31,41,55,0.08),0 1px 3px rgba(31,41,55,0.05);
+  --shadow3:0 12px 32px rgba(31,41,55,0.12),0 4px 12px rgba(31,41,55,0.06);
+  --mask:rgba(17,24,39,0.50);
+  --r-lg:14px; --r-md:10px; --r-sm:8px; --r-xs:6px;
+  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-inout:cubic-bezier(0.55,0,0.1,1);
+  --app-w:520px; --appbar-h:52px; --tabbar-h:56px;
+  --font:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --primary:#60A5FA; --primary-hover:#93C5FD; --primary-active:#3B82F6;
+  --primary-l7:rgba(96,165,250,0.35); --primary-l8:rgba(96,165,250,0.25); --primary-l9:rgba(96,165,250,0.12);
+  --primary-soft:rgba(96,165,250,0.10); --primary-soft2:rgba(96,165,250,0.20);
+  --ring:rgba(96,165,250,0.25);
+  --success:#95D475; --warning:#EEBE77; --danger:#F89898; --info:#A6A9AD;
+  --success-l9:rgba(103,194,58,0.15); --success-l8:rgba(103,194,58,0.30);
+  --warning-l9:rgba(230,162,60,0.15); --warning-l8:rgba(230,162,60,0.30);
+  --danger-l9:rgba(245,108,108,0.15); --danger-l8:rgba(245,108,108,0.30);
+  --info-l9:rgba(144,147,153,0.15); --info-l8:rgba(144,147,153,0.30);
+  --shell:#0F1216; --panel:#171A20; --hover:#1D2129;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.16);
+  --t1:rgba(243,246,250,0.92); --t2:rgba(243,246,250,0.72); --t3:rgba(243,246,250,0.48); --t4:rgba(243,246,250,0.30);
+  --btn-primary-text:#0F1216;
+  --shadow1:0 1px 2px rgba(0,0,0,0.30);
+  --shadow2:0 4px 12px rgba(0,0,0,0.40),0 1px 3px rgba(0,0,0,0.30);
+  --shadow3:0 12px 32px rgba(0,0,0,0.50),0 4px 12px rgba(0,0,0,0.35);
+  --mask:rgba(0,0,0,0.60);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+html,body{margin:0;padding:0}
+body{background:var(--shell);color:var(--t1);font-family:var(--font);font-size:14px;line-height:1.65;font-weight:400;transition:background-color .25s var(--ease-out),color .25s var(--ease-out)}
+body.lock{overflow:hidden}
+input,select,textarea{font-family:var(--font);font-size:16px}
+button,[role="button"]{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.ic{width:16px;height:16px;fill:currentColor;flex:0 0 auto;display:inline-block;vertical-align:middle}
+.ic-12{width:12px;height:12px}.ic-14{width:14px;height:14px}.ic-18{width:18px;height:18px}.ic-20{width:20px;height:20px}
+
+/* ============ 骨架：白顶栏 + 浅灰壳底内容 + 底部页签 ============ */
+.app{max-width:var(--app-w);margin:0 auto;min-height:100vh;min-height:100dvh;position:relative}
+.appbar{position:sticky;top:0;height:var(--appbar-h);background:var(--panel);border-bottom:1px solid var(--border);box-shadow:var(--shadow1);display:flex;align-items:center;gap:8px;padding:0 10px 0 12px;z-index:50;transition:background-color .25s var(--ease-out),border-color .25s var(--ease-out)}
+.ab-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.ab-logo{width:32px;height:32px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:0 0 32px}
+.ab-logo .ic{width:18px;height:18px}
+.ab-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.ab-txt .n{font-size:14px;font-weight:600;color:var(--t1)}
+.ab-txt .s{font-size:10px;color:var(--t3);letter-spacing:1px}
+.ab-spacer{flex:1}
+.ab-btn{width:36px;height:36px;padding:0;border-radius:var(--r-md);background:transparent;color:var(--t2);border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.bell-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--danger);border:2px solid var(--panel)}
+.content{padding:12px 12px calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + 22px)}
+.view{display:none}
+.view.active{display:block;animation:viewIn .2s var(--ease-out)}
+@keyframes viewIn{from{opacity:0}to{opacity:1}}
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--app-w);background:var(--panel);border-top:1px solid var(--border);display:flex;z-index:46;padding-bottom:env(safe-area-inset-bottom,0px);transition:background-color .25s var(--ease-out),border-color .25s var(--ease-out)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--tabbar-h);background:none;border:none;color:var(--t3);cursor:pointer;font-family:var(--font);font-size:11px;font-weight:400;transition:color .2s var(--ease-out)}
+.tab .ic{width:20px;height:20px;transition:transform .15s var(--ease-out)}
+.tab:active .ic{transform:scale(0.9)}
+.tab.on{color:var(--primary);font-weight:500}
+.fab{position:fixed;bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px) + 14px);right:max(16px,calc(50% - 244px));width:48px;height:48px;border-radius:var(--r-lg);background:var(--primary);color:var(--btn-primary-text);border:none;display:none;align-items:center;justify-content:center;box-shadow:var(--shadow2);cursor:pointer;z-index:45;transition:background-color .2s var(--ease-out),transform .15s var(--ease-out)}
+.fab .ic{width:22px;height:22px}
+.fab:active{background:var(--primary-active);transform:scale(0.94)}
+.fab.show{display:flex}
+
+/* ============ 面板与控件：14px 面板 / 10px 控件，静态面板无影 ============ */
+.pnl{background:var(--panel);border:1px solid var(--border);border-radius:var(--r-lg);transition:background-color .25s var(--ease-out),border-color .25s var(--ease-out)}
+.stack > .pnl + .pnl{margin-top:12px}
+.mt12{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 16px;border-radius:var(--r-md);border:1px solid transparent;font-family:var(--font);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out),color .2s var(--ease-out)}
+.btn:active{transform:translateY(0.5px)}
+.btn .ic{width:16px;height:16px}
+.btn-primary{background:var(--primary);color:var(--btn-primary-text)}
+.btn-primary:active{background:var(--primary-active)}
+.btn-plain{background:var(--panel);border-color:var(--border2);color:var(--t2)}
+.btn-text{border:none;background:transparent;color:var(--primary);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;padding:2px 4px;display:inline-flex;align-items:center;gap:4px;height:auto}
+.btn.block{width:100%}
+.inp{height:42px;border:1px solid var(--border2);border-radius:var(--r-md);background:var(--panel);color:var(--t1);padding:0 12px;font-size:16px;width:100%;transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out),background-color .25s var(--ease-out)}
+.inp::placeholder{color:var(--t4)}
+.inp:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 2px var(--ring)}
+.inp[disabled]{background:var(--hover);color:var(--t3);cursor:not-allowed}
+textarea.inp{height:auto;min-height:72px;padding:10px 12px;resize:vertical;line-height:1.6}
+.inp[type="date"]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.selwrap{position:relative;display:block}
+.selwrap select.inp{appearance:none;-webkit-appearance:none;padding-right:32px;cursor:pointer}
+.selwrap > .ic{position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--t3);width:14px;height:14px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:var(--r-xs);font-size:12px;font-weight:500;border:1px solid transparent;white-space:nowrap}
+.tag .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 6px}
+.tag-success{color:var(--success);background:var(--success-l9);border-color:var(--success-l8)}
+.tag-warning{color:var(--warning);background:var(--warning-l9);border-color:var(--warning-l8)}
+.tag-danger{color:var(--danger);background:var(--danger-l9);border-color:var(--danger-l8)}
+.tag-info{color:var(--info);background:var(--info-l9);border-color:var(--info-l8)}
+.tag-primary{color:var(--primary);background:var(--primary-l9);border-color:var(--primary-l8)}
+.act-btn{width:28px;height:28px;border-radius:var(--r-md);border:none;background:var(--primary-soft);color:var(--primary);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background-color .2s var(--ease-out)}
+.act-btn .ic{width:14px;height:14px}
+.act-btn:active{background:var(--primary-soft2)}
+.mava{width:24px;height:24px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:0 0 24px}
+
+/* ============ 工作台：英雄营收卡 + 三小卡 + 趋势/品类/待办/订单/热销 ============ */
+.whead{padding:2px 2px 12px}
+.wtitle{font-size:20px;font-weight:600;line-height:1.3}
+.wdate{font-size:12px;color:var(--t3);margin-top:3px;line-height:1.55}
+.stat-hero{padding:16px}
+.st-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st-label{font-size:13px;color:var(--t3)}
+.st-ic{width:36px;height:36px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+.st-ic .ic{width:18px;height:18px}
+.st-val{font-size:26px;font-weight:600;color:var(--t1);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:10px}
+.st-delta{font-size:12px;color:var(--t3);margin-top:6px;display:flex;align-items:center;gap:4px}
+.up{display:inline-flex;align-items:center;gap:2px;color:var(--success);font-weight:500}
+.up .ic{width:12px;height:12px}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;margin-bottom:12px}
+.ss{padding:12px 12px 11px}
+.ss-label{font-size:11px;color:var(--t3);white-space:nowrap}
+.ss-val{font-size:17px;font-weight:600;color:var(--t1);font-variant-numeric:tabular-nums;margin-top:6px;white-space:nowrap}
+.ss-val i{font-style:normal;font-size:12px;color:var(--t3);font-weight:400}
+.ss-delta{font-size:11px;color:var(--t3);margin-top:4px;line-height:1.45}
+.ss-delta .up .ic{width:10px;height:10px}
+.pnl-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;gap:8px}
+.pnl-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;min-width:0}
+.pnl-title .ic{width:16px;height:16px;color:var(--primary)}
+.pnl-sub{font-size:11px;color:var(--t3);white-space:nowrap}
+.trend{padding:2px 16px 14px}
+.trend-plot{position:relative;height:150px;display:flex;align-items:flex-end;gap:10px;padding:0 2px;margin-left:32px;border-bottom:1px solid var(--border)}
+.trend-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.gl{border-top:1px dashed var(--border);position:relative;height:0}
+.gl span{position:absolute;left:-8px;top:-8px;transform:translateX(-100%);font-size:10px;color:var(--t4);font-variant-numeric:tabular-nums}
+.avg-line{position:absolute;left:0;right:0;border-top:1px dashed var(--t3);z-index:0;pointer-events:none}
+.trend-col{flex:1;display:flex;align-items:flex-end;justify-content:center;height:100%;position:relative;z-index:1;cursor:pointer}
+.trend-bar{width:62%;max-width:26px;background:var(--primary);border-radius:var(--r-xs) var(--r-xs) 0 0;height:0;position:relative;transition:height .3s var(--ease-out),background-color .2s var(--ease-out)}
+.trend-col.picked .trend-bar{background:var(--primary-hover)}
+.trend-tip{position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:var(--t1);color:var(--panel);font-size:11px;padding:2px 8px;border-radius:var(--r-xs);opacity:0;transition:opacity .2s var(--ease-out);white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.trend-col.picked .trend-tip{opacity:1}
+.trend-x{display:flex;gap:10px;padding:8px 2px 0;margin-left:32px}
+.trend-x span{flex:1;text-align:center;font-size:10px;color:var(--t3)}
+.trend-x span.today{color:var(--t1);font-weight:600}
+.trend-legend{display:flex;gap:14px;font-size:11px;color:var(--t3);margin:10px 0 0 32px;align-items:center}
+.lg-sw{width:10px;height:10px;border-radius:3px;background:var(--primary);display:inline-block;margin-right:5px;vertical-align:-1px}
+.lg-avg{width:14px;border-top:1px dashed var(--t3);display:inline-block;margin-right:5px;vertical-align:3px}
+.cats{padding:2px 16px 14px;display:flex;flex-direction:column;gap:14px}
+.cat{display:flex;align-items:center;gap:12px}
+.cat-ic{width:32px;height:32px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:0 0 32px}
+.cat-ic .ic{width:16px;height:16px}
+.cat-main{flex:1;min-width:0}
+.cat-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:8px}
+.cat-name{color:var(--t1);font-weight:500}
+.cat-pct{color:var(--t3);font-variant-numeric:tabular-nums}
+.cat-track{height:6px;border-radius:3px;background:var(--hover);overflow:hidden}
+.cat-fill{height:100%;border-radius:3px;background:var(--primary);width:0;transition:width .3s var(--ease-out)}
+.cat-amt{font-size:11px;color:var(--t3);margin-top:4px;font-variant-numeric:tabular-nums}
+.todos{padding:2px 16px 6px;display:flex;flex-direction:column}
+.todo{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.todo:last-child{border-bottom:none;padding-bottom:12px}
+.todo-ic{width:32px;height:32px;border-radius:var(--r-md);flex:0 0 32px;display:flex;align-items:center;justify-content:center}
+.todo-ic .ic{width:15px;height:15px}
+.todo-main{flex:1;min-width:0}
+.todo-t{font-size:13px;font-weight:500;color:var(--t1)}
+.todo-d{font-size:12px;color:var(--t3);margin-top:2px;line-height:1.5}
+.todo-time{font-size:11px;color:var(--t4);margin-top:3px}
+.todo-act{align-self:center;flex:0 0 auto}
+.olist{padding:0 0 4px}
+.orow{padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background-color .2s var(--ease-out)}
+.orow:last-child{border-bottom:none}
+.orow-t{display:flex;align-items:center;gap:8px}
+.ono{font-size:13px;font-weight:600;color:var(--t1);font-variant-numeric:tabular-nums}
+.oamt{margin-left:auto;font-size:15px;font-weight:600;color:var(--t1);font-variant-numeric:tabular-nums}
+.orow-b{display:flex;align-items:center;gap:6px;margin-top:7px;flex-wrap:wrap}
+.orow-b .ostore{font-size:12px;color:var(--t3)}
+.otime{margin-left:auto;font-size:11px;color:var(--t4);font-variant-numeric:tabular-nums}
+.prods{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.prods::-webkit-scrollbar{display:none}
+.prod{flex:0 0 150px;scroll-snap-align:start;padding:12px;position:relative;touch-action:pan-x}
+.prod-img{width:100%;height:86px;border-radius:var(--r-md);object-fit:cover;display:block;border:1px solid var(--border);background:var(--primary-soft)}
+.prod-fallback{width:100%;height:86px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:none;align-items:center;justify-content:center}
+.prod-fallback .ic{width:26px;height:26px}
+.prod-rank{font-size:11px;font-weight:600;color:var(--primary);margin-top:10px}
+.prod-name{font-size:14px;font-weight:600;color:var(--t1);margin-top:2px}
+.prod-cat{font-size:11px;color:var(--t3);margin-top:1px}
+.prod-nums{display:flex;justify-content:space-between;font-size:11px;color:var(--t2);margin-top:8px;font-variant-numeric:tabular-nums;gap:6px}
+.prod-track{height:4px;border-radius:2px;background:var(--hover);overflow:hidden;margin-top:6px}
+.prod-fill{height:100%;border-radius:2px;background:var(--primary)}
+.fnote{text-align:center;font-size:11px;color:var(--t4);padding:16px 0 2px}
+
+/* ============ 门店：粘性搜索与筛选胶囊 + 卡片列表 + 加载更多 ============ */
+.shead{position:sticky;top:var(--appbar-h);z-index:40;background:var(--shell);margin:0 -12px 10px;padding:2px 12px 10px;transition:background-color .25s var(--ease-out)}
+.srch{position:relative}
+.srch .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--t3);width:16px;height:16px;pointer-events:none}
+.srch .inp{padding-left:35px;border-radius:var(--r-md)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:30px;padding:0 13px;border-radius:var(--r-md);border:1px solid var(--border2);background:var(--panel);color:var(--t2);font-size:13px;font-family:var(--font);white-space:nowrap;cursor:pointer;transition:background-color .2s var(--ease-out),color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.chip.on{background:var(--primary-l9);border-color:var(--primary-l7);color:var(--primary);font-weight:600}
+.slist-info{display:flex;align-items:center;padding:0 2px 8px;font-size:12px;color:var(--t3);min-height:24px}
+.slist-info .btn-text{margin-left:auto}
+.slist{display:flex;flex-direction:column;gap:10px}
+.scard{padding:13px 14px;cursor:pointer;transition:background-color .2s var(--ease-out)}
+.scard:active{background:var(--hover)}
+.sc-top{display:flex;align-items:flex-start;gap:8px}
+.sc-name{font-size:15px;font-weight:600;color:var(--t1);flex:1;min-width:0;display:flex;align-items:center;gap:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-name .ic{color:var(--t1)}
+.sc-top .tag{flex:0 0 auto}
+.sc-sub{font-size:12px;color:var(--t3);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-meta{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--t2);overflow:hidden}
+.sc-meta .sc-tel{color:var(--t3);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-foot{display:flex;align-items:center;margin-top:11px;padding-top:11px;border-top:1px solid var(--border)}
+.sc-rev{font-size:12px;color:var(--t3)}
+.sc-rev b{font-size:14px;color:var(--t1);font-weight:600;font-variant-numeric:tabular-nums;margin-left:4px}
+.sc-rev .na{color:var(--t4)}
+.scard .acts{margin-left:auto;display:flex;gap:8px}
+.empty{padding:44px 0;text-align:center;color:var(--t3)}
+.empty .ic{width:40px;height:40px;color:var(--t4)}
+.empty p{margin:10px 0 6px;font-size:13px}
+
+/* ============ 我的：个人卡 + 分组行 + 开关 ============ */
+.pcard{display:flex;align-items:center;gap:14px;padding:18px 16px;cursor:pointer;transition:background-color .2s var(--ease-out)}
+.pava{width:52px;height:52px;border-radius:var(--r-lg);background:var(--primary);color:var(--btn-primary-text);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;flex:0 0 52px}
+.pinfo{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4}
+.pn{font-size:17px;font-weight:600;color:var(--t1)}
+.pr{font-size:12px;color:var(--t3);margin-top:2px}
+.pcard > .ic{color:var(--t4);width:14px;height:14px}
+.mgroup-t{font-size:12px;color:var(--t3);padding:14px 4px 8px;font-weight:500}
+.mgroup-card{overflow:hidden;padding:0}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;height:52px;padding:0 16px;background:none;border:none;border-bottom:1px solid var(--border);font-size:14px;color:var(--t1);font-family:var(--font);cursor:pointer;text-align:left;transition:background-color .2s var(--ease-out)}
+.mrow:last-child{border-bottom:none}
+.mrow .ic{width:17px;height:17px;color:var(--t3)}
+.mrow span{flex:0 0 auto}
+.mrow .mrow-end{flex:1;display:flex;justify-content:flex-end;align-items:center}
+.mrow .ic-arrow{margin-left:auto;color:var(--t4);width:14px;height:14px;flex:0 0 auto}
+.mrow.danger{color:var(--danger)}
+.mrow.danger .ic{color:var(--danger)}
+.sw{appearance:none;-webkit-appearance:none;width:44px;height:24px;border-radius:12px;background:var(--border2);position:relative;cursor:pointer;margin:0;transition:background-color .2s var(--ease-out)}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transition:transform .2s var(--ease-out);box-shadow:0 1px 2px rgba(31,41,55,0.15)}
+.sw:checked{background:var(--primary)}
+.sw:checked::after{transform:translateX(20px)}
+
+/* ============ 底部弹层：详情 / 表单 / 动作面板 / 通知 ============ */
+.mask{position:fixed;inset:0;background:var(--mask);z-index:300;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s var(--ease-out)}
+.mask.open{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:var(--app-w);background:var(--panel);border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:var(--shadow3);transform:translateY(100%);transition:transform .28s var(--ease-out);max-height:82vh;max-height:82dvh;display:flex;flex-direction:column}
+.mask.open .sheet{transform:none}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--border2);margin:10px auto 2px;flex:0 0 auto}
+.sh-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px 10px;flex:0 0 auto}
+.sh-title{font-size:16px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-close{width:32px;height:32px;padding:0;border-radius:var(--r-md);background:transparent;color:var(--t3);border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.sh-body{padding:0 16px 12px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;flex:1 1 auto}
+.sh-foot{display:flex;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border);flex:0 0 auto}
+.sh-foot .btn{flex:1}
+.sh-sep{height:1px;background:var(--border);margin:6px 0}
+.fitem{margin-bottom:14px}
+.flabel{display:block;font-size:13px;font-weight:500;color:var(--t2);margin-bottom:6px}
+.flabel.req::before{content:"*";color:var(--danger);margin-right:4px}
+.ferr{font-size:12px;color:var(--danger);margin-top:4px;display:none}
+.fitem.bad .ferr{display:block}
+.fitem.bad .inp{border-color:var(--danger)}
+.fitem.bad .inp:focus{box-shadow:0 0 0 2px rgba(245,108,108,0.20)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:2px 0 10px}
+.ditem.full{grid-column:1 / -1}
+.dk{font-size:12px;color:var(--t3);margin-bottom:3px}
+.dv{font-size:14px;color:var(--t1);word-break:break-all}
+.as-list{padding:2px 0 12px;display:flex;flex-direction:column;gap:2px}
+.as-item{display:flex;align-items:center;gap:12px;width:100%;height:50px;padding:0 6px;border:none;background:none;font-family:var(--font);font-size:15px;color:var(--t2);cursor:pointer;border-radius:var(--r-sm);text-align:left;transition:background-color .2s var(--ease-out)}
+.as-item .ic{width:17px;height:17px;color:var(--t3)}
+.as-item.danger{color:var(--danger)}
+.as-item.danger .ic{color:var(--danger)}
+.nbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 8px;font-size:12px;color:var(--t3)}
+.nlist{padding-bottom:8px}
+.ntf{display:flex;gap:10px;padding:10px 2px;border-radius:var(--r-md);cursor:pointer;transition:background-color .2s var(--ease-out)}
+.ntf.read{opacity:.55}
+.ntf-ic{width:32px;height:32px;border-radius:var(--r-md);flex:0 0 32px;display:flex;align-items:center;justify-content:center}
+.ntf-ic .ic{width:16px;height:16px}
+.ntf-main{flex:1;min-width:0;display:block}
+.ntf-t{display:block;font-size:13px;color:var(--t1);font-weight:500;line-height:1.4}
+.ntf-d{display:block;font-size:12px;color:var(--t3);margin-top:2px;line-height:1.5}
+.ntf-time{display:block;font-size:11px;color:var(--t4);margin-top:3px}
+
+/* ============ 轻提示 ============ */
+.toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:86vw}
+.toast{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow2);padding:9px 14px;font-size:13px;color:var(--t1);animation:toastIn .25s var(--ease-out)}
+.toast.out{opacity:0;transform:translateY(-6px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.toast .ic{width:16px;height:16px}
+.toast-success .ic{color:var(--success)}
+.toast-warning .ic{color:var(--warning)}
+.toast-danger .ic{color:var(--danger)}
+.toast-info .ic{color:var(--primary)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* ============ 桌面指针才有 hover；触屏按压态全局生效 ============ */
+@media (hover:hover) and (pointer:fine){
+  .ab-btn:hover{background:var(--hover);color:var(--t1)}
+  .btn-primary:hover{background:var(--primary-hover)}
+  .btn-plain:hover{color:var(--primary);border-color:var(--primary-l7);background:var(--primary-l9)}
+  .btn-text:hover{text-decoration:underline}
+  .chip:hover{border-color:var(--primary-l7);color:var(--primary)}
+  .act-btn:hover{background:var(--primary-soft2)}
+  .scard:hover{background:var(--hover)}
+  .orow:hover{background:var(--hover)}
+  .todo .btn-text:hover{text-decoration:underline}
+  .pcard:hover{background:var(--hover)}
+  .mrow:hover{background:var(--hover)}
+  .as-item:hover{background:var(--hover)}
+  .ntf:hover{background:var(--hover)}
+  .trend-col:hover .trend-bar{background:var(--primary-hover)}
+  .tab:not(.on):hover{color:var(--t2)}
+  .sh-close:hover{background:var(--hover);color:var(--t1)}
+  .fab:hover{background:var(--primary-hover)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- 图标供给：solo-img-line-cy-icon-provisioner · ep 集合（Element 系线性图标，MIT）· 与同实例桌面端一套贯穿 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-odometer" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896"/><path fill="currentColor" d="M192 512a320 320 0 1 1 640 0a32 32 0 1 1-64 0a256 256 0 1 0-512 0a32 32 0 0 1-64 0"/><path fill="currentColor" d="M570.4 627.8a96 96 0 1 1-60.8-19.8l61-187.8a32 32 0 1 1 60.8 19.8zm-68.3 106.7a32 32 0 1 0 19.8-61a32 32 0 0 0-19.8 61"/></symbol>
+<symbol id="i-shop" viewBox="0 0 1024 1024"><path fill="currentColor" d="M704 704h64v192H256V704h64v64h384zm188.5-152.2c2 7.8 3.5 15.8 3.5 24.2a96 96 0 1 1-192 0a96 96 0 1 1-192 0a96 96 0 1 1-192 0a96 96 0 1 1-192 0c0-8.4 1.4-16.4 3.4-24.2L192 128h640z"/></symbol>
+<symbol id="i-milk-tea" viewBox="0 0 1024 1024"><path fill="currentColor" d="M416 128V96a96 96 0 0 1 96-96h128a32 32 0 1 1 0 64H512a32 32 0 0 0-32 32v32h320a96 96 0 0 1 11.7 191.3l-39.7 581a64 64 0 0 1-63.8 59.7H315.8a64 64 0 0 1-63.9-59.6l-39.6-581.1A96 96 0 0 1 224 128zM276.5 320l39.3 576h392.4l4.8-70.8a224 224 0 0 1 30-439.8l4.5-65.4zM224 256h576a32 32 0 1 0 0-64H224a32 32 0 0 0 0 64m493.4 503.9l21.2-309.1a160 160 0 0 0-21.2 309"/></symbol>
+<symbol id="i-document" viewBox="0 0 1024 1024"><path fill="currentColor" d="M832 384H576V128H192v768h640zm-26.5-64L640 154.5V320zM160 64h480l256 256v608a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32m160 448h384v64H320zm0-192h160v64H320zm0-384h384v64H320z"/></symbol>
+<symbol id="i-user" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 512a192 192 0 1 0 0-384a192 192 0 0 0 0 384m0 64a256 256 0 1 1 0-512a256 256 0 0 1 0 512m320 320v-96a96 96 0 0 0-96-96H288a96 96 0 0 0-96 96v96a32 32 0 1 1-64 0v-96a160 160 0 0 1 160-160h448a160 160 0 0 1 160 160v96a32 32 0 1 1-64 0"/></symbol>
+<symbol id="i-box" viewBox="0 0 1024 1024"><path fill="currentColor" d="M317 128L128 344v552h768V344L707 128zm-14.5-64h419a32 32 0 0 1 24 10.9l206.6 236A32 32 0 0 1 960 332v596a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V332a32 32 0 0 1 8-21L278.3 75a32 32 0 0 1 24.1-11"/><path fill="currentColor" d="M64 320h896v64H64z"/><path fill="currentColor" d="M448 327.9V640h128V327.9L526 128h-28zM448 64h128l64 256v352a32 32 0 0 1-32 32H416a32 32 0 0 1-32-32V320z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 1024 1024"><path fill="currentColor" d="M224 448a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h576a32 32 0 0 0 32-32V480a32 32 0 0 0-32-32zm0-64h576a96 96 0 0 1 96 96v384a96 96 0 0 1-96 96H224a96 96 0 0 1-96-96V480a96 96 0 0 1 96-96"/><path fill="currentColor" d="M512 544a32 32 0 0 1 32 32v192a32 32 0 1 1-64 0V576a32 32 0 0 1 32-32m192-160v-64a192 192 0 1 0-384 0v64zM512 64a256 256 0 0 1 256 256v128H256V320A256 256 0 0 1 512 64"/></symbol>
+<symbol id="i-bell" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64a64 64 0 0 1 64 64v64H448v-64a64 64 0 0 1 64-64"/><path fill="currentColor" d="M256 768h512V448a256 256 0 1 0-512 0zm256-640a320 320 0 0 1 320 320v384H192V448a320 320 0 0 1 320-320"/><path fill="currentColor" d="M96 768h832q32 0 32 32t-32 32H96q-32 0-32-32t32-32m352 128h128a64 64 0 0 1-128 0"/></symbol>
+<symbol id="i-moon" viewBox="0 0 1024 1024"><path fill="currentColor" d="M240.4 240.4A384 384 0 1 0 800 766.1a448 448 0 0 1-542-542a391 391 0 0 0-17.5 16.3m181.1 362.1a384 384 0 0 0 525.6 16.4a448 448 0 1 1-542-542.1a384 384 0 0 0 16.4 525.7"/></symbol>
+<symbol id="i-search" viewBox="0 0 1024 1024"><path fill="currentColor" d="m795.9 750.7l125 125a32 32 0 0 1-45.3 45.2l-125-125a416 416 0 1 1 45.3-45.2M480 832a352 352 0 1 0 0-704a352 352 0 0 0 0 704"/></symbol>
+<symbol id="i-close" viewBox="0 0 1024 1024"><path fill="currentColor" d="M764.3 214.6L512 466.9L259.7 214.6a32 32 0 0 0-45.1 45.1L466.8 512L214.5 764.2a32 32 0 1 0 45.1 45.2L512 557.2l252.3 252.3a32 32 0 0 0 45.1-45.1L557.1 512l252.3-252.4a32 32 0 1 0-45.1-45.2z"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 1024 1024"><path fill="currentColor" d="M831.9 340.9L512 652.7L192.1 340.9a30.6 30.6 0 0 0-42.7 0a29 29 0 0 0 0 41.6l340.3 331.7a32 32 0 0 0 44.6 0l340.3-331.7a29 29 0 0 0 0-41.7a30.6 30.6 0 0 0-42.7 0z"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 1024 1024"><path fill="currentColor" d="M340.9 149.3a30.6 30.6 0 0 0 0 42.8L652.7 512L341 831.9a30.6 30.6 0 0 0 0 42.7a29 29 0 0 0 41.7 0l331.6-340.3a32 32 0 0 0 0-44.6L382.6 149.4a29 29 0 0 0-41.7 0z"/></symbol>
+<symbol id="i-add" viewBox="0 0 1024 1024"><path fill="currentColor" d="M480 480V128a32 32 0 0 1 64 0v352h352a32 32 0 1 1 0 64H544v352a32 32 0 1 1-64 0V544H128a32 32 0 0 1 0-64z"/></symbol>
+<symbol id="i-delete" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 256H96a32 32 0 0 1 0-64h256V96a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32v96h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32zm448-64v-64H416v64zM224 896h576V256H224zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32m192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32"/></symbol>
+<symbol id="i-edit" viewBox="0 0 1024 1024"><path fill="currentColor" d="M832 512a32 32 0 1 1 64 0v352a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32h352a32 32 0 0 1 0 64H192v640h640z"/><path fill="currentColor" d="m470 554.2l52.8-7.5L847 222.4a32 32 0 1 0-45.2-45.2L477.4 501.4l-7.5 52.8zm422.4-422.4a96 96 0 0 1 0 135.8L560.5 599.5a32 32 0 0 1-18.1 9l-105.6 15.2a32 32 0 0 1-36.2-36.2l15-105.6a32 32 0 0 1 9.1-18.2l332-331.8a96 96 0 0 1 135.7 0z"/></symbol>
+<symbol id="i-more" viewBox="0 0 1024 1024"><path fill="currentColor" d="M176 416a112 112 0 1 0 0 224a112 112 0 0 0 0-224m0 64a48 48 0 1 1 0 96a48 48 0 0 1 0-96m336-64a112 112 0 1 1 0 224a112 112 0 0 1 0-224m0 64a48 48 0 1 0 0 96a48 48 0 0 0 0-96m336-64a112 112 0 1 1 0 224a112 112 0 0 1 0-224m0 64a48 48 0 1 0 0 96a48 48 0 0 0 0-96"/></symbol>
+<symbol id="i-caret-top" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 320L192 704h640z"/></symbol>
+<symbol id="i-money" viewBox="0 0 1024 1024"><path fill="currentColor" d="M256 640v192h640V384H768v-64h151c14.2 0 19.4 1.5 24.6 4.3a29 29 0 0 1 12.2 12c2.7 5.3 4.2 10.5 4.2 24.7v494c0 14.2-1.5 19.4-4.3 24.6a29 29 0 0 1-12 12.2c-5.3 2.7-10.5 4.2-24.7 4.2H233c-14.2 0-19.4-1.5-24.6-4.3a29 29 0 0 1-12.2-12c-2.7-5.3-4.2-10.5-4.2-24.7V640z"/><path fill="currentColor" d="M768 192H128v448h640zm64-23v494c0 14.2-1.5 19.4-4.3 24.6a29 29 0 0 1-12 12.2c-5.3 2.7-10.5 4.2-24.7 4.2H105c-14.2 0-19.4-1.5-24.6-4.3a29 29 0 0 1-12.2-12c-2.7-5.3-4.2-10.5-4.2-24.7V169c0-14.2 1.5-19.4 4.3-24.6a29 29 0 0 1 12-12.2c5.3-2.7 10.5-4.2 24.7-4.2h686c14.2 0 19.4 1.5 24.6 4.3a29 29 0 0 1 12.1 12c2.8 5.3 4.2 10.5 4.2 24.7z"/><path fill="currentColor" d="M448 576a160 160 0 1 1 0-320a160 160 0 0 1 0 320m0-64a96 96 0 1 0 0-192a96 96 0 0 0 0 192"/></symbol>
+<symbol id="i-shopping-bag" viewBox="0 0 1024 1024"><path fill="currentColor" d="M704 320v96a32 32 0 0 1-32 32h-32V320H384v128h-32a32 32 0 0 1-32-32v-96H192v576h640V320zm-384-64a192 192 0 1 1 384 0h160a32 32 0 0 1 32 32v640a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V288a32 32 0 0 1 32-32zm64 0h256a128 128 0 1 0-256 0"/><path fill="currentColor" d="M192 704h640v64H192z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 1024 1024"><path fill="currentColor" d="M480 896V702a256 256 0 0 1-216-190h-32.6a96 96 0 0 1-92-68.4L93.7 290.9a76.8 76.8 0 0 1 73.6-98.9H256V96a32 32 0 0 1 32-32h448a32 32 0 0 1 32 32v96h88.8a76.8 76.8 0 0 1 73.6 98.9l-46 152.6a96 96 0 0 1-91.8 68.5h-32.7A256 256 0 0 1 544 702v194h128a32 32 0 1 1 0 64H352a32 32 0 1 1 0-64zm224-448V128H320v320a192 192 0 1 0 384 0m64 0h24.6a32 32 0 0 0 30.6-22.8l45.9-152.8a12.8 12.8 0 0 0-12.3-16.4H768zm-512 0V256h-88.8a12.8 12.8 0 0 0-12.3 16.4l45.9 152.8a32 32 0 0 0 30.6 22.8z"/></symbol>
+<symbol id="i-notebook" viewBox="0 0 1024 1024"><path fill="currentColor" d="M192 128v768h640V128zm-32-64h704a32 32 0 0 1 32 32v832a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32"/><path fill="currentColor" d="M672 128h64v768h-64zM96 192h128q32 0 32 32t-32 32H96q-32 0-32-32t32-32m0 192h128q32 0 32 32t-32 32H96q-32 0-32-32t32-32m0 192h128q32 0 32 32t-32 32H96q-32 0-32-32t32-32m0 192h128q32 0 32 32t-32 32H96q-32 0-32-32t32-32"/></symbol>
+<symbol id="i-warning" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64a448 448 0 1 1 0 896a448 448 0 0 1 0-896m0 832a384 384 0 0 0 0-768a384 384 0 0 0 0 768m48-176a48 48 0 1 1-96 0a48 48 0 0 1 96 0m-48-464a32 32 0 0 1 32 32v288a32 32 0 0 1-64 0V288a32 32 0 0 1 32-32"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896"/><path fill="currentColor" d="M745.3 361.3a32 32 0 0 1 45.4 45.4l-288 288a32 32 0 0 1-45.4 0l-160-160a32 32 0 1 1 45.4-45.4L480 626.8z"/></symbol>
+<symbol id="i-circle-close" viewBox="0 0 1024 1024"><path fill="currentColor" d="m466.8 512l-90.5-90.5a32 32 0 0 1 45.2-45.2l90.5 90.5l90.5-90.5a32 32 0 1 1 45.2 45.2L557.2 512l90.5 90.5a32 32 0 1 1-45.2 45.2L512 557.2l-90.5 90.5a32 32 0 0 1-45.2-45.2z"/><path fill="currentColor" d="M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896"/></symbol>
+<symbol id="i-info-filled" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64a448 448 0 1 1 0 896a448 448 0 0 1 0-896m67.2 275c33.3 0 60.3-23 60.3-57.3s-27-57.3-60.3-57.3s-60.2 23-60.2 57.3s27 57.4 60.2 57.4m11.7 360.1c0-6.8 2.4-24.6 1-34.8L539.3 725c-10.9 11.4-24.5 19.4-30.9 17.3a13 13 0 0 1-8.2-14.7l87.6-277c7.2-35.2-12.5-67.2-54.3-71.3c-44 0-109 44.7-148.5 101.5c0 6.8-1.3 23.6 0 33.8l52.6-60.6c11-11.4 23.6-19.4 30-17.2a13 13 0 0 1 7.8 16.1l-87 275.7c-10 32.2 9 63.8 55.1 71c67.9 0 108-43.6 147.5-100.4z"/></symbol>
+<symbol id="i-promotion" viewBox="0 0 1024 1024"><path fill="currentColor" d="m64 448l832-320l-128 704l-446-243.3L832 192L242.8 545.5zm256 512V657l192 111z"/></symbol>
+<symbol id="i-van" viewBox="0 0 1024 1024"><path fill="currentColor" d="M128.9 736H96a32 32 0 0 1-32-32V224a32 32 0 0 1 32-32h576a32 32 0 0 1 32 32v96h164.5a32 32 0 0 1 31.7 27.1l54.1 352a32 32 0 0 1-31.6 36.9h-91.5a144 144 0 1 1-286.3 0H415.1a144 144 0 1 1-286.3 0zm23.4-64a144 144 0 0 1 239.4 0h176.6c17.1-25.6 42.3-45.4 71.8-55.8V256H128v416zm655.4 0h77.7l-19.7-128H704v64.9A144 144 0 0 1 807.7 672M856 480l-14.7-96H704v96zM688 832a80 80 0 1 0 0-160a80 80 0 0 0 0 160m-416 0a80 80 0 1 0 0-160a80 80 0 0 0 0 160"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 1024 1024"><path fill="currentColor" d="M640 832H64V640a128 128 0 1 0 0-256V192h576v160h64V192h256v192a128 128 0 1 0 0 256v192H704V672h-64zm0-416v192h64V416z"/></symbol>
+<symbol id="i-location" viewBox="0 0 1024 1024"><path fill="currentColor" d="M800 416a288 288 0 1 0-576 0c0 118.1 94.5 272.1 288 456.6C705.5 688 800 534 800 416M512 960Q160 640 160 416a352 352 0 0 1 704 0q0 224-352 544"/><path fill="currentColor" d="M512 512a96 96 0 1 0 0-192a96 96 0 0 0 0 192m0 64a160 160 0 1 1 0-320a160 160 0 0 1 0 320"/></symbol>
+<symbol id="i-switch-button" viewBox="0 0 1024 1024"><path fill="currentColor" d="M352 159.9v70.5a352 352 0 1 0 320 0v-70.5A416.1 416.1 0 0 1 512 960a416 416 0 0 1-160-800.1"/><path fill="currentColor" d="M512 64q32 0 32 32v320q0 32-32 32t-32-32V96q0-32 32-32"/></symbol>
+<symbol id="i-star" viewBox="0 0 1024 1024"><path fill="currentColor" d="m512 747.8l228.2 120a6.4 6.4 0 0 0 9.2-6.7L706 607l184.5-180a6.4 6.4 0 0 0-3.5-10.8L632 379L517.7 147.9a6.4 6.4 0 0 0-11.6 0l-114 231.2L137 416a6.4 6.4 0 0 0-3.5 11L318 607l-43.6 254a6.4 6.4 0 0 0 9.3 6.8zM313.6 924.5a70.4 70.4 0 0 1-102.1-74.3l37.8-220.9L89 473a70.4 70.4 0 0 1 39-120.1l221.8-32.3l99.2-201a70.4 70.4 0 0 1 126.2 0l99.2 201L896.2 353a70.4 70.4 0 0 1 39 120L774.7 629.5l38 220.9a70.4 70.4 0 0 1-102.2 74.2L512 820.1z"/></symbol>
+<symbol id="i-goods" viewBox="0 0 1024 1024"><path fill="currentColor" d="M320 288v-22.3C320 154.7 405.5 64 512 64s192 90.7 192 201.7V288h131a32 32 0 0 1 31.9 28.8l57.6 576a32 32 0 0 1-31.8 35.2H131.3a32 32 0 0 1-31.8-35.2l57.6-576A32 32 0 0 1 189 288zm64 0h256v-22.3c0-76.5-57.7-137.7-128-137.7s-128 61.2-128 137.7zm-64 64H218l-51.3 512h690.6L806 352H704v96a32 32 0 1 1-64 0v-96H384v96a32 32 0 1 1-64 0z"/></symbol>
+<symbol id="i-coffee-cup" viewBox="0 0 1024 1024"><path fill="currentColor" d="M768 192a192 192 0 1 1-8 383.8A256 256 0 0 1 512 768H320A256 256 0 0 1 64 512V160a32 32 0 0 1 32-32h640a32 32 0 0 1 32 32zm0 64v256a128 128 0 1 0 0-256M96 832h640a32 32 0 1 1 0 64H96a32 32 0 1 1 0-64m32-640v320a192 192 0 0 0 192 192h192a192 192 0 0 0 192-192V192z"/></symbol>
+<symbol id="i-apple" viewBox="0 0 1024 1024"><path fill="currentColor" d="M599.9 203.8a189 189 0 0 1 64.4-4.7l2.6.1c31.1 1 51.2 4.1 79.5 16.4c37.6 16 74.5 45 111.5 89.3c96.3 115.3 82.7 372.8-34.8 521.7c-7.7 9.8-32 41.6-30.7 40a427 427 0 0 1-30.1 35.7c-31.2 32.6-65.3 49.3-110 50c-31.4.7-53.6-5.2-84.4-18.7l-6.5-2.8c-21-9.3-30.6-12-47.3-12c-18.1 0-28.6 3-51.1 12.7l-6.5 2.8c-28.4 12.3-48.3 18-76.1 19.2c-74.2 2.8-117-38-180.7-132.1C103 679.3 67 472 144.7 335c46.2-82 129.9-133.7 220.6-135c32.8-.6 60.3 6.8 99.7 22.7a426 426 0 0 0 37.3 14.2q24.4-30.3 34.6-50.2q20.4-39.5 40.7-100.8a32 32 0 1 1 60.8 20.2a837 837 0 0 1-38.5 97.7m-51.5 78a1161 1161 0 0 1-52 58.9a32 32 0 1 1-46.7-43.8l12.3-13.3c-28-11.2-61.2-26.6-95.7-26c-70.4 1-135.3 41.5-171.6 105.7C121.6 492.6 176 684.2 247.3 789c34.8 51.3 76.3 109 131 107c52.4-2.2 72.3-34.8 135.8-34.8s81.3 34.7 137 33.6c56.4-1.1 75.7-39 126.8-103.9c108-136.8 108-362.7 35.8-449S689 257.6 662 256.6c-41.5-4.3-81.6 12.5-113.6 25.2"/></symbol>
+<symbol id="i-lollipop" viewBox="0 0 1024 1024"><path fill="currentColor" d="M513.3 448a64 64 0 1 1 76.5 49.7A96 96 0 0 0 768 448h64a160 160 0 0 1-320 0zm-127-29.7a256 256 0 1 0 43.5-180.5A256 256 0 0 1 832 448h-64a192 192 0 0 0-381.7-29.7M492 667.8L285.7 874A96 96 0 0 1 150 738.3L356.2 532A320 320 0 1 1 492 667.8m-54.5-36a322 322 0 0 1-45.2-45.3l-197.1 197a32 32 0 1 0 45.2 45.3l197.1-197.1z"/></symbol>
+<symbol id="i-histogram" viewBox="0 0 1024 1024"><path fill="currentColor" d="M416 896V128h192v768zm-288 0V448h192v448zm576 0V320h192v576z"/></symbol>
+</svg>
+
+<!-- ============ 顶栏：品牌 + 通知 ============ -->
+<div class="app">
+<header class="appbar">
+  <div class="ab-brand">
+    <span class="ab-logo"><svg class="ic" aria-hidden="true"><use href="#i-milk-tea"/></svg></span>
+    <span class="ab-txt"><span class="n">清梧茶研</span><span class="s">连锁运营中台</span></span>
+  </div>
+  <span class="ab-spacer"></span>
+  <button class="ab-btn" id="bellBtn" aria-label="通知"><svg class="ic ic-18" aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-dot" id="bellDot"></span></button>
+</header>
+
+<main class="content">
+  <!-- ============ 工作台 ============ -->
+  <section class="view active" id="view-work">
+    <div class="whead">
+      <div class="wtitle" id="greet">早上好，苏晚晴</div>
+      <div class="wdate">2026年11月23日 星期一 · 杭州 多云 12℃ · 数据更新于 09:40</div>
+    </div>
+    <div class="pnl stat-hero" id="heroStat"></div>
+    <div class="stat3" id="stat3"></div>
+    <div class="stack">
+      <div class="pnl">
+        <div class="pnl-head">
+          <span class="pnl-title"><svg class="ic" aria-hidden="true"><use href="#i-histogram"/></svg>近7日营收趋势</span>
+          <span class="pnl-sub">单位：万元 · 含堂食与外卖渠道</span>
+        </div>
+        <div class="trend">
+          <div class="trend-plot" id="trendPlot" role="img" aria-label="近7日营收柱状图，点按柱体查看数值"></div>
+          <div class="trend-x" id="trendX"></div>
+          <div class="trend-legend"><span><span class="lg-sw"></span>日营收</span><span><span class="lg-avg"></span>7日均值</span></div>
+        </div>
+      </div>
+      <div class="pnl">
+        <div class="pnl-head">
+          <span class="pnl-title"><svg class="ic" aria-hidden="true"><use href="#i-goods"/></svg>品类销售占比</span>
+          <span class="pnl-sub">今日</span>
+        </div>
+        <div class="cats" id="cats"></div>
+      </div>
+      <div class="pnl">
+        <div class="pnl-head">
+          <span class="pnl-title"><svg class="ic" aria-hidden="true"><use href="#i-notebook"/></svg>待办事项</span>
+          <span class="pnl-sub" id="todoCnt"></span>
+        </div>
+        <div class="todos" id="todos"></div>
+      </div>
+      <div class="pnl">
+        <div class="pnl-head">
+          <span class="pnl-title"><svg class="ic" aria-hidden="true"><use href="#i-document"/></svg>最新订单</span>
+          <span class="pnl-sub">今日</span>
+        </div>
+        <div class="olist" id="orderList"></div>
+      </div>
+      <div class="pnl" style="padding:0">
+        <div class="pnl-head">
+          <span class="pnl-title"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>热销单品 TOP4</span>
+          <span class="pnl-sub">今日 · 左右滑动查看</span>
+        </div>
+        <div class="prods" id="prods"></div>
+      </div>
+    </div>
+    <div class="fnote">移动端演示 · 数据与桌面端同源</div>
+  </section>
+
+  <!-- ============ 门店 ============ -->
+  <section class="view" id="view-stores">
+    <div class="shead">
+      <div class="srch">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="inp" id="qName" type="search" placeholder="搜索门店名称 / 编码" enterkeyhint="search" autocomplete="off" aria-label="搜索门店名称或编码">
+      </div>
+      <div class="chips" id="dChips" aria-label="按区域筛选"></div>
+      <div class="chips" id="sChips" aria-label="按状态筛选"></div>
+    </div>
+    <div class="slist-info"><span id="sCount"></span><button class="btn-text" id="sClear" style="display:none">重置筛选</button></div>
+    <div class="slist" id="storeList"></div>
+    <div class="empty" id="storeEmpty" hidden>
+      <svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>
+      <p>未找到符合条件的门店</p>
+      <button class="btn-text" id="emptyClear">清空筛选条件</button>
+    </div>
+    <button class="btn btn-plain block mt12" id="loadMore" style="display:none"></button>
+  </section>
+
+  <!-- ============ 我的 ============ -->
+  <section class="view" id="view-mine">
+    <div class="pnl pcard" id="pcard" role="button" tabindex="0" aria-label="个人中心">
+      <span class="pava">苏</span>
+      <span class="pinfo"><span class="pn">苏晚晴</span><span class="pr">运营总监 · 华东大区</span></span>
+      <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+    </div>
+    <div class="mgroup-t">偏好设置</div>
+    <div class="pnl mgroup-card">
+      <label class="mrow" for="darkSw"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>深色模式</span><span class="mrow-end"><input type="checkbox" class="sw" id="darkSw" aria-label="切换深色模式"></span></label>
+      <button class="mrow" data-mact="ntf"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span>消息通知</span><svg class="ic ic-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+    </div>
+    <div class="mgroup-t">账户</div>
+    <div class="pnl mgroup-card">
+      <button class="mrow" data-mact="profile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>个人中心</span><svg class="ic ic-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      <button class="mrow" data-mact="pwd"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>修改密码</span><svg class="ic ic-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      <button class="mrow" data-mact="about"><svg class="ic" aria-hidden="true"><use href="#i-info-filled"/></svg><span>关于</span><svg class="ic ic-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      <button class="mrow danger" data-mact="logout"><svg class="ic" aria-hidden="true"><use href="#i-switch-button"/></svg><span>退出登录</span></button>
+    </div>
+    <div class="fnote">清梧茶研 · 连锁运营中台 · 演示环境</div>
+  </section>
+</main>
+</div>
+
+<!-- ============ 底部页签 / 浮起新增 ============ -->
+<nav class="tabbar" aria-label="底部导航">
+  <button class="tab on" data-tab="work"><svg class="ic" aria-hidden="true"><use href="#i-odometer"/></svg><span>工作台</span></button>
+  <button class="tab" data-tab="stores"><svg class="ic" aria-hidden="true"><use href="#i-shop"/></svg><span>门店</span></button>
+  <button class="tab" data-tab="mine"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>我的</span></button>
+</nav>
+<button class="fab" id="fab" aria-label="新增门店"><svg class="ic" aria-hidden="true"><use href="#i-add"/></svg></button>
+
+<!-- ============ 底部弹层 ============ -->
+<div class="mask" id="mask">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sh-head"><span class="sh-title" id="shTitle"></span><button class="sh-close" id="shClose" aria-label="关闭弹层"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="sh-body" id="shBody"></div>
+    <div class="sh-foot" id="shFoot" style="display:none"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ============ 工具（与桌面端同源） ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const ic = (n, c) => '<svg class="ic ' + (c || '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmtMoney = n => '¥' + n.toLocaleString('zh-CN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fmtWan = n => (n / 10000).toFixed(1);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rng = mulberry32(20261123);
+const pad = (n, w) => String(n).padStart(w, '0');
+const dstr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2);
+
+/* ============ 假数据：128 家门店，与桌面端同一推导链，数字自洽 ============ */
+const DISTRICTS = ['西湖区','上城区','拱墅区','滨江区','余杭区','萧山区','钱塘区','临平区'];
+const ROADS = ['文一路','文三路','教工路','古墩路','丰潭路','紫荆花路','申花路','莫干山路','湖墅南路','大关路','上塘路','东新路','石桥路','丁桥','笕桥','彭埠','九堡','乔司','南苑','临平大道','邱山大街','星光街','北大街','南大街','市心北路','金城路','工人路','育才路','回澜路','萧然西路','闻堰','义桥','浦沿','长河','西兴','江南大道','滨盛路','伟业路','信诚路','江虹路','江汉路','网商路','海创园','梦想小镇','五常','仓前','闲林','老余杭','瓶窑','径山','塘栖','崇贤','仁和','勾庄','三墩','蒋村','留下','小和山','转塘','之江','双浦','龙坞','灵隐','满觉陇','虎跑路','南山路','北山街','龙井路','梅家坞','茅家埠','浴鹄湾','九溪','六和塔','之江路','复兴路','南星桥','望江东路','近江','四季青','采荷','凯旋路','景芳','钱江路','富春路','解放东路','秋涛路','艮山西路','环城北路','体育场路','凤起路','庆春路','平海路','东坡路','延安路','建国路','新华路','中河路','上塘高架','德胜路','香积寺路','大关苑路','和睦路','小河路','拱宸桥','丽水路','湖州街','石祥路','康桥','半山','田园','笕丁路','机场路','天城路','新塘路','环站北路','明月桥路','之江东路','钱塘江路','学源街','学林街','文泽路','文渊路','银海街','云涛路','幸福南路','海达南路','下沙路','乔莫线','翁梅','良熟','星桥','天都城','藕花洲大街','世纪大道','迎宾路','玩月街','河南埭路','北沙路','振兴路','沿山路','邱山隧道','东湖路','星河路','宏达路','兴元路','顺风路','兴超路','宁桥大道','兴中路','昌达路','望梅路','小白线','东湖北路','运河路','亭趾','博陆','五杭','塘宁路','东塘路','獐山','云会','栅庄桥','良渚路','玉鸟路','大陆村','安溪','良上线','长下线','104国道','东西大道','疏港公路','仁河大道','仁和大道','獐山路','良塘线','塘康路','崇超路','三家村','独山','新洲','东湖高架','望梅高架','秋石高架','留石高架','上塘高架南','中河高架','时代高架','风情大道','建设一路','建设二路','建设三路','建设四路','北塘路','金惠路','山阴路','城北路','潘水路','湘湖路','越王路','休博路','乐园路','长江路','江晖路','江陵路','丹枫路','物联网街','西兴路','固陵路','青春路','东信大道','六和路','新生路','浦沿路','杨家墩','明德路','至仁路','怀德路','咏渡路','诵和路','闻涛路','观澜路','听涛路','映波路','跨虹桥','锁澜桥','压堤桥','东浦桥','锦带桥','映山桥','翠苑','文新','古荡','西溪','留下东','龙坞西','转塘南','之江北','双浦东','袁浦','周浦','铜鉴湖','灵山','风水洞','白龙潭','大清谷','未来世界','极地海洋','湘湖','跨湖桥','下孙','城山','越王城山','老虎洞','石岩山','先照寺','一览亭','湘浦','观荷','梦湖','枕流','澄碧','涵虚','凝翠','叠翠','掬星','揽月','栖霞','卧虹','拂柳','听莺','望湖','涌金','清波','钱王祠','柳浪','长桥','雷峰','净慈','南屏','苏堤春晓','曲院','平湖','断桥残雪','宝石','保俶','葛岭','栖霞岭','岳庙','玉泉','植物园','灵峰','青芝坞','外桐坞','何家村','上城埭','长埭村','慈母桥','龙门坎','大清','龙坞茶镇','九街','茶博','双峰','茅乡','三台山','八盘岭','五老峰','南高峰','北高峰','美人峰','龙门山','石人岭','天竺','法喜','法净','法镜','永福','韬光','灵隐寺','飞来峰','冷泉','壑雷','春淙','听壑','翠微','云林','禅源','天目山','径山寺','陆羽泉','双溪','竹海','漂流','山沟沟','太公堂','彩虹谷','仙山谷','大麓寺','九龙瀑'];
+const MANAGERS = ['沈清禾','陆晚晴','顾言舟','唐书瑶','何景行','宋知夏','白鹭汀','温言秋','池屿白','江暮雪','林听澜','叶知秋','秦望舒','许南乔','周砚青','吴羡鱼','郑舒窈','王叙白','冯静姝','陈屿森','褚云岫','卫阑珊','蒋牧遥','韩拾光','杨未央','朱颜辞','尤溪月','施暮云','张既明','孔繁星','曹惊鸿','严望川','华清越','金穗安','魏澜音','陶知许','姜晚柠','戚砚辞','谢临川','邹映真'];
+const STATUS_TAG = {'营业中':'success','筹备中':'warning','装修中':'warning','暂停营业':'info'};
+
+const stores = [];
+const HAND = [
+  ['湖滨步行街店','西湖区','沈清禾','13857120046','营业中',18642.50,'2023-04-18'],
+  ['望江路店','上城区','陆晚晴','13906531272','营业中',15208.00,'2023-06-02'],
+  ['滨江江陵路店','滨江区','顾言舟','13758240916','营业中',12976.80,'2023-09-15'],
+  ['西溪文二西路店','西湖区','唐书瑶','15869012375','装修中',null,'2024-01-20'],
+  ['拱墅运河广场店','拱墅区','何景行','13605718842','营业中',11432.60,'2024-03-08'],
+  ['钱江新城店','上城区','宋知夏','15968123704','营业中',16890.20,'2024-05-26'],
+  ['下沙学院街店','钱塘区','白鹭汀','13857196023','暂停营业',null,'2024-08-11'],
+  ['良渚古城店','余杭区','温言秋','15068723419','营业中',9864.30,'2024-11-30'],
+  ['未来科技城店','余杭区','池屿白','13957186240','筹备中',null,'2026-12-08'],
+  ['萧山市心路店','萧山区','江暮雪','13705712986','营业中',13527.90,'2025-02-14']
+];
+HAND.forEach((h, i) => {
+  stores.push({id: i + 1, code: 'QW-HZ-' + pad(i + 1, 3), name: h[0], district: h[1], manager: h[2], phone: h[3], status: h[4], revenue: h[5], open: h[6], addr: '杭州市' + h[1] + h[0].replace(/店$/, '') + ' 88 号', fav: i === 0});
+});
+const usedNames = new Set(stores.map(s => s.name));
+for (let i = 11; i <= 128; i++) {
+  const district = DISTRICTS[i % DISTRICTS.length];
+  let base = ROADS[Math.floor(rng() * ROADS.length)] + '店';
+  let name = base, k = 2;
+  while (usedNames.has(name)) { name = base.replace(/店$/, '') + ['二','三','四','五'][k - 2] + '店'; k++; }
+  usedNames.add(name);
+  const r = rng();
+  const status = r < 0.05 ? '装修中' : r < 0.09 ? '暂停营业' : r < 0.13 ? '筹备中' : '营业中';
+  const revenue = status === '营业中' ? Math.round((6000 + rng() * 16000) * 100) / 100 : null;
+  let open;
+  if (status === '筹备中') { open = dstr(new Date(2026, 11, 8 + Math.floor(rng() * 40))); }
+  else { open = dstr(new Date(2023, 0, 10 + Math.floor(rng() * 1300))); }
+  const phone = '1' + [3,5,7,8,9][Math.floor(rng() * 5)] + pad(Math.floor(rng() * 1000000000), 9);
+  stores.push({id: i, code: 'QW-HZ-' + pad(i, 3), name, district, manager: MANAGERS[i % MANAGERS.length], phone, status, revenue, open, addr: '杭州市' + district + name.replace(/店$/, '') + ' ' + (1 + Math.floor(rng() * 200)) + ' 号', fav: false});
+}
+
+/* ============ 状态 ============ */
+const state = {
+  tab: 'work',
+  q: {name: '', district: '', status: ''},
+  shown: 10,
+  bellRead: false
+};
+const NOTIFS = [
+  {icon: 'warning', tone: 'warning', t: '库存预警', d: '3 家门店「青山乳茶」基底库存低于安全线，请及时补货。', time: '2 小时前'},
+  {icon: 'promotion', tone: 'primary', t: '营销审批', d: '「冬季暖饮计划」满减活动已提交，等待运营总监审批。', time: '5 小时前'},
+  {icon: 'van', tone: 'info', t: '配送确认', d: '未来科技城店首批物料将于 11-24 送达，请确认收货安排。', time: '昨天 17:20'}
+];
+const PRODUCTS = [
+  {name: '青山乳茶', cat: '乳茶系列', price: 22, sales: 1286, img: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=240&h=180&q=80'},
+  {name: '莓莓雪山', cat: '鲜果茶', price: 28, sales: 1054, img: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=240&h=180&q=80'},
+  {name: '柠檬青露', cat: '鲜果茶', price: 19, sales: 986, img: 'https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=240&h=180&q=80'},
+  {name: '桂雨乌龙', cat: '纯茶清饮', price: 16, sales: 742, img: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=240&h=180&q=80'}
+];
+
+/* ============ 轻提示 ============ */
+function toast(msg, type) {
+  type = type || 'success';
+  const icons = {success: 'circle-check', warning: 'warning', danger: 'circle-close', info: 'info-filled'};
+  const el = document.createElement('div');
+  el.className = 'toast toast-' + type;
+  el.innerHTML = ic(icons[type]) + '<span>' + esc(msg) + '</span>';
+  $('#toasts').appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 220); }, 2400);
+}
+
+/* ============ 底部弹层管理 ============ */
+let sheetOpen = false;
+function openSheet() {
+  $('#mask').classList.add('open');
+  document.body.classList.add('lock');
+  sheetOpen = true;
+}
+function closeSheet() {
+  if (!sheetOpen) return;
+  $('#mask').classList.remove('open');
+  document.body.classList.remove('lock');
+  sheetOpen = false;
+}
+function setSheet(title, bodyHtml, footHtml) {
+  $('#shTitle').textContent = title;
+  $('#shBody').innerHTML = bodyHtml;
+  $('#shFoot').innerHTML = footHtml || '';
+  $('#shFoot').style.display = footHtml ? '' : 'none';
+}
+$('#shClose').addEventListener('click', closeSheet);
+$('#mask').addEventListener('click', e => { if (e.target === $('#mask')) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* ============ 工作台渲染（数据由门店集推导，与桌面端同口径） ============ */
+function todaySum() { return stores.reduce((a, s) => a + (s.revenue || 0), 0); }
+function renderWork() {
+  const sum = todaySum();
+  const openN = stores.filter(s => s.status === '营业中').length;
+  const prepN = stores.filter(s => s.status === '筹备中').length;
+  const decoN = stores.filter(s => s.status === '装修中').length;
+  const stopN = stores.filter(s => s.status === '暂停营业').length;
+  const orders = Math.round(sum / 36.8);
+  const h = new Date().getHours();
+  $('#greet').textContent = (h < 11 ? '早上好' : h < 14 ? '中午好' : h < 18 ? '下午好' : '晚上好') + '，苏晚晴';
+  $('#heroStat').innerHTML =
+    '<div class="st-top"><span class="st-label">今日营收</span><span class="st-ic">' + ic('money') + '</span></div>' +
+    '<div class="st-val">' + fmtMoney(sum) + '</div>' +
+    '<div class="st-delta"><span class="up">' + ic('caret-top') + '12.4%</span> 较昨日 · 更新于 09:40</div>';
+  const ssc = (label, val, delta) =>
+    '<div class="pnl ss"><div class="ss-label">' + label + '</div><div class="ss-val">' + val + '</div><div class="ss-delta">' + delta + '</div></div>';
+  $('#stat3').innerHTML =
+    ssc('今日订单', orders.toLocaleString('zh-CN'), '<span class="up">' + ic('caret-top') + '8.2%</span> 较昨日') +
+    ssc('活跃会员', '46,210', '<span class="up">' + ic('caret-top') + '218</span> 今日新增') +
+    ssc('营业门店', openN + ' <i>/ ' + stores.length + '</i>', '筹备 ' + prepN + ' · 装修 ' + decoN + ' · 暂停 ' + stopN);
+  renderTrend(sum);
+  renderCats(sum);
+  renderOrders();
+  renderTodos();
+  renderProds();
+}
+function renderTrend(sum) {
+  const factors = [0.84, 0.87, 0.90, 0.98, 1.12, 1.08, 1.00];
+  const days = ['11-17','11-18','11-19','11-20','11-21','11-22','11-23'];
+  const vals = factors.map(f => Math.round(sum * f));
+  const max = Math.ceil(Math.max.apply(null, vals) / 10000 / 4) * 4 * 10000;
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  let grid = '';
+  for (let i = 4; i >= 0; i--) grid += '<div class="gl"><span>' + (max / 10000 / 4 * i) + '</span></div>';
+  $('#trendPlot').innerHTML = '<div class="trend-grid">' + grid + '</div>' +
+    '<div class="avg-line" style="bottom:' + (avg / max * 100) + '%"></div>' +
+    vals.map((v, i) =>
+      '<div class="trend-col" data-i="' + i + '"><div class="trend-bar" data-h="' + (v / max * 100) + '"><span class="trend-tip">' + days[i] + ' · ' + fmtWan(v) + ' 万</span></div></div>'
+    ).join('');
+  $('#trendX').innerHTML = days.map((d, i) => '<span class="' + (i === 6 ? 'today' : '') + '">' + d + '</span>').join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$('#trendPlot .trend-bar').forEach(b => { b.style.height = b.dataset.h + '%'; });
+  }));
+}
+$('#trendPlot').addEventListener('click', e => {
+  const col = e.target.closest('.trend-col');
+  const was = col && col.classList.contains('picked');
+  $$('#trendPlot .trend-col').forEach(c => c.classList.remove('picked'));
+  if (col && !was) col.classList.add('picked');
+});
+function renderCats(sum) {
+  const cats = [
+    {icon: 'milk-tea', name: '乳茶系列', pct: 38},
+    {icon: 'apple', name: '鲜果茶', pct: 29},
+    {icon: 'coffee-cup', name: '纯茶清饮', pct: 18},
+    {icon: 'lollipop', name: '季节限定', pct: 15}
+  ];
+  $('#cats').innerHTML = cats.map(c =>
+    '<div class="cat"><span class="cat-ic">' + ic(c.icon) + '</span><div class="cat-main">' +
+    '<div class="cat-top"><span class="cat-name">' + c.name + '</span><span class="cat-pct">' + c.pct + '%</span></div>' +
+    '<div class="cat-track"><div class="cat-fill" data-w="' + c.pct + '"></div></div>' +
+    '<div class="cat-amt">' + fmtMoney(Math.round(sum * c.pct / 100)) + '</div></div></div>'
+  ).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$('#cats .cat-fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  }));
+}
+function renderOrders() {
+  const channels = ['小程序', '堂食', '外卖平台'];
+  const statuses = [['已完成','success'],['制作中','warning'],['已完成','success'],['待支付','info'],['已完成','success'],['已退款','danger']];
+  const times = ['09:38','09:31','09:24','09:12','08:57','08:42'];
+  let html = '';
+  for (let i = 0; i < 6; i++) {
+    const s = stores[(i * 7 + 2) % stores.length];
+    const amount = Math.round((18 + rng() * 50) * 100) / 100;
+    const st = statuses[i];
+    html += '<div class="orow" data-order="' + i + '" role="button" tabindex="0" aria-label="查看订单">' +
+      '<div class="orow-t"><span class="ono">QW261123' + pad(842 - i * 17, 4) + '</span><span class="oamt">' + fmtMoney(amount) + '</span></div>' +
+      '<div class="orow-b"><span class="ostore">' + esc(s.name) + '</span>' +
+      '<span class="tag tag-' + (i === 1 ? 'primary' : 'info') + '">' + channels[i % 3] + '</span>' +
+      '<span class="tag tag-' + st[1] + '"><span class="dot"></span>' + st[0] + '</span>' +
+      '<span class="otime">' + times[i] + '</span></div></div>';
+  }
+  $('#orderList').innerHTML = html;
+}
+$('#orderList').addEventListener('click', e => {
+  if (e.target.closest('.orow')) toast('订单详情抽屉未在本演示中开放', 'info');
+});
+function renderTodos() {
+  const todos = [
+    {icon: 'warning', tone: 'warning', t: '库存预警', d: '3 家门店「青山乳茶」基底低于安全库存线', time: '2 小时前', act: '处理'},
+    {icon: 'promotion', tone: 'primary', t: '营销审批', d: '「冬季暖饮计划」满减活动待审批', time: '5 小时前', act: '审批'},
+    {icon: 'van', tone: 'info', t: '配送确认', d: '未来科技城店 11-24 首批物料待确认', time: '昨天 17:20', act: '确认'},
+    {icon: 'ticket', tone: 'success', t: '会员活动', d: '12 月会员日双倍积分方案待发布', time: '昨天 10:05', act: '发布'}
+  ];
+  $('#todoCnt').textContent = todos.length + ' 项待处理';
+  $('#todos').innerHTML = todos.map((t, i) =>
+    '<div class="todo"><span class="todo-ic" style="background:var(--' + (t.tone === 'primary' ? 'primary-l9' : t.tone + '-l9') + ');color:var(--' + (t.tone === 'primary' ? 'primary' : t.tone) + ')">' + ic(t.icon) + '</span>' +
+    '<div class="todo-main"><div class="todo-t">' + t.t + '</div><div class="todo-d">' + t.d + '</div><div class="todo-time">' + t.time + '</div></div>' +
+    '<span class="todo-act"><button class="btn-text" data-todo="' + i + '">' + t.act + '</button></span></div>'
+  ).join('');
+}
+$('#todos').addEventListener('click', e => {
+  if (e.target.closest('[data-todo]')) toast('待办处理页未在本演示中开放', 'info');
+});
+function renderProds() {
+  const max = Math.max.apply(null, PRODUCTS.map(p => p.sales));
+  $('#prods').innerHTML = PRODUCTS.map((p, i) =>
+    '<div class="pnl prod"><img class="prod-img" src="' + p.img + '" alt="' + p.name + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
+    '<span class="prod-fallback">' + ic('milk-tea') + '</span>' +
+    '<div class="prod-rank">TOP ' + (i + 1) + '</div>' +
+    '<div class="prod-name">' + p.name + '</div><div class="prod-cat">' + p.cat + ' · ' + fmtMoney(p.price) + '</div>' +
+    '<div class="prod-nums"><span>' + p.sales.toLocaleString('zh-CN') + ' 杯</span><span>' + fmtMoney(p.price * p.sales) + '</span></div>' +
+    '<div class="prod-track"><div class="prod-fill" style="width:' + Math.round(p.sales / max * 100) + '%"></div></div></div>'
+  ).join('');
+}
+
+/* ============ 门店：筛选 + 卡片列表 ============ */
+function filtered() {
+  const q = state.q;
+  return stores.filter(s => {
+    if (q.name && !(s.name.toLowerCase().includes(q.name.toLowerCase()) || s.code.toLowerCase().includes(q.name.toLowerCase()))) return false;
+    if (q.district && s.district !== q.district) return false;
+    if (q.status && s.status !== q.status) return false;
+    return true;
+  });
+}
+function cardHtml(s) {
+  return '<div class="pnl scard" data-id="' + s.id + '" role="button" tabindex="0" aria-label="查看' + esc(s.name) + '详情">' +
+    '<div class="sc-top"><span class="sc-name">' + esc(s.name) + (s.fav ? ' ' + ic('star', 'ic-12') : '') + '</span>' +
+    '<span class="tag tag-' + STATUS_TAG[s.status] + '"><span class="dot"></span>' + s.status + '</span></div>' +
+    '<div class="sc-sub">' + esc(s.code) + ' · ' + esc(s.district) + ' · ' + esc(s.open) + ' 开业</div>' +
+    '<div class="sc-meta"><span class="mava">' + esc(s.manager[0]) + '</span><span>' + esc(s.manager) + '</span><span class="sc-tel">' + esc(s.phone) + '</span></div>' +
+    '<div class="sc-foot"><span class="sc-rev">今日营收' + (s.revenue == null ? ' <span class="na">—</span>' : ' <b>' + fmtMoney(s.revenue) + '</b>') + '</span>' +
+    '<span class="acts"><button class="act-btn" data-act="edit" aria-label="编辑' + esc(s.name) + '">' + ic('edit') + '</button>' +
+    '<button class="act-btn" data-act="more" aria-label="更多操作">' + ic('more') + '</button></span></div></div>';
+}
+function renderStores() {
+  const list = filtered();
+  const rows = list.slice(0, state.shown);
+  $('#sCount').textContent = '共 ' + list.length + ' 家门店';
+  const hasQ = state.q.name || state.q.district || state.q.status;
+  $('#sClear').style.display = hasQ ? '' : 'none';
+  $('#storeEmpty').hidden = rows.length > 0;
+  $('#loadMore').style.display = list.length > rows.length ? '' : 'none';
+  if (list.length > rows.length) $('#loadMore').textContent = '加载更多（剩余 ' + (list.length - rows.length) + ' 家）';
+  $('#storeList').innerHTML = rows.map(cardHtml).join('');
+}
+function chipHtml(label, type, val) {
+  const on = (type === 'd' ? state.q.district : state.q.status) === val;
+  return '<button class="chip' + (on ? ' on' : '') + '" data-type="' + type + '" data-val="' + esc(val) + '" aria-pressed="' + on + '">' + label + '</button>';
+}
+function renderChips() {
+  $('#dChips').innerHTML = chipHtml('全部区域', 'd', '') + DISTRICTS.map(d => chipHtml(d, 'd', d)).join('');
+  $('#sChips').innerHTML = chipHtml('全部状态', 's', '') + ['营业中','筹备中','装修中','暂停营业'].map(s => chipHtml(s, 's', s)).join('');
+}
+[['#dChips','district'],['#sChips','status']].forEach(pair => {
+  $(pair[0]).addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    state.q[pair[1]] = chip.dataset.val;
+    state.shown = 10;
+    renderChips();
+    renderStores();
+  });
+});
+$('#qName').addEventListener('input', e => {
+  state.q.name = e.target.value.trim();
+  state.shown = 10;
+  renderStores();
+});
+function resetFilters(silent) {
+  state.q = {name: '', district: '', status: ''};
+  state.shown = 10;
+  $('#qName').value = '';
+  renderChips();
+  renderStores();
+  if (!silent) toast('筛选条件已重置', 'info');
+}
+$('#sClear').addEventListener('click', () => resetFilters());
+$('#emptyClear').addEventListener('click', () => resetFilters());
+$('#loadMore').addEventListener('click', () => { state.shown += 10; renderStores(); });
+$('#storeList').addEventListener('click', e => {
+  const card = e.target.closest('.scard');
+  if (!card) return;
+  const s = stores.find(x => x.id === +card.dataset.id);
+  const btn = e.target.closest('.act-btn');
+  if (btn) {
+    e.stopPropagation();
+    if (btn.dataset.act === 'edit') openForm(s);
+    else openActions(s);
+    return;
+  }
+  openDetail(s);
+});
+$('#storeList').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const card = e.target.closest('.scard');
+  if (card) openDetail(stores.find(x => x.id === +card.dataset.id));
+});
+$('#fab').addEventListener('click', () => openForm(null));
+
+/* ============ 弹层：通知 / 详情 / 表单 / 动作面板 ============ */
+function openNotifs() {
+  const n = state.bellRead ? 0 : NOTIFS.length;
+  setSheet('通知',
+    '<div class="nbar"><span>' + (state.bellRead ? '全部已读' : '未读 ' + n + ' 条') + '</span>' +
+    '<button class="btn-text" id="readAll"' + (state.bellRead ? ' style="visibility:hidden"' : '') + '>全部已读</button></div>' +
+    '<div class="nlist">' + NOTIFS.map((nt, i) =>
+      '<div class="ntf' + (state.bellRead ? ' read' : '') + '" data-ntf="' + i + '">' +
+      '<span class="ntf-ic" style="background:var(--' + (nt.tone === 'primary' ? 'primary-l9' : nt.tone + '-l9') + ');color:var(--' + (nt.tone === 'primary' ? 'primary' : nt.tone) + ')">' + ic(nt.icon) + '</span>' +
+      '<span class="ntf-main"><span class="ntf-t">' + nt.t + '</span><span class="ntf-d">' + nt.d + '</span><span class="ntf-time">' + nt.time + '</span></span></div>'
+    ).join('') + '</div>', '');
+  $('#readAll').addEventListener('click', () => { state.bellRead = true; $('#bellDot').style.display = 'none'; openNotifs(); toast('全部通知已标记为已读', 'info'); });
+  $('#shBody').addEventListener('click', function h(e) {
+    const item = e.target.closest('[data-ntf]');
+    if (!item) return;
+    $('#shBody').removeEventListener('click', h);
+    closeSheet();
+    toast('已打开「' + NOTIFS[+item.dataset.ntf].t + '」处理页（演示）', 'info');
+  });
+  openSheet();
+}
+$('#bellBtn').addEventListener('click', openNotifs);
+function openDetail(s) {
+  const item = (k, v, full) => '<div class="ditem' + (full ? ' full' : '') + '"><div class="dk">' + k + '</div><div class="dv">' + v + '</div></div>';
+  setSheet('门店详情',
+    '<div class="dgrid">' +
+    item('门店名称', esc(s.name) + (s.fav ? ' ' + ic('star', 'ic-12') : '')) +
+    item('门店编码', esc(s.code)) +
+    item('所属区域', esc(s.district)) +
+    item('门店状态', '<span class="tag tag-' + STATUS_TAG[s.status] + '"><span class="dot"></span>' + s.status + '</span>') +
+    item('店长', esc(s.manager)) +
+    item('联系电话', esc(s.phone)) +
+    item('开业日期', esc(s.open)) +
+    item('今日营收', s.revenue == null ? '—' : fmtMoney(s.revenue)) +
+    item('门店地址', esc(s.addr), true) +
+    item('备注', esc(s.note || '暂无备注'), true) +
+    '</div>',
+    '<button class="btn btn-plain" id="shCancel">关闭</button><button class="btn btn-primary" id="shEdit">编辑门店</button>');
+  $('#shCancel').onclick = closeSheet;
+  $('#shEdit').onclick = () => openForm(s);
+  openSheet();
+}
+function districtOpts(sel) {
+  return DISTRICTS.map(d => '<option' + (d === sel ? ' selected' : '') + '>' + d + '</option>').join('');
+}
+function openForm(s) {
+  const nextCode = 'QW-HZ-' + pad(stores.reduce((m, x) => Math.max(m, x.id), 0) + 1, 3);
+  setSheet(s ? '编辑门店' : '新增门店',
+    '<div class="fitem"><label class="flabel req" for="fName">门店名称</label><input class="inp" id="fName" type="text" placeholder="如：滨江江陵路店" value="' + esc(s ? s.name : '') + '"><div class="ferr">请输入门店名称</div></div>' +
+    '<div class="fitem"><label class="flabel" for="fCode">门店编码</label><input class="inp" id="fCode" type="text" value="' + (s ? esc(s.code) : nextCode) + '" disabled></div>' +
+    '<div class="fitem"><label class="flabel req" for="fDistrict">所属区域</label><span class="selwrap"><select class="inp" id="fDistrict">' + districtOpts(s ? s.district : DISTRICTS[0]) + '</select>' + ic('arrow-down') + '</span><div class="ferr">请选择区域</div></div>' +
+    '<div class="fitem"><label class="flabel req" for="fMgr">店长</label><input class="inp" id="fMgr" type="text" placeholder="请输入店长姓名" value="' + esc(s ? s.manager : '') + '"><div class="ferr">请输入店长姓名</div></div>' +
+    '<div class="fitem"><label class="flabel req" for="fPhone">联系电话</label><input class="inp" id="fPhone" type="tel" inputmode="numeric" placeholder="11 位手机号" maxlength="11" value="' + esc(s ? s.phone : '') + '"><div class="ferr">请输入 11 位手机号</div></div>' +
+    '<div class="fitem"><label class="flabel req" for="fOpen">开业日期</label><input class="inp" id="fOpen" type="date" value="' + (s ? s.open : '2026-12-01') + '"><div class="ferr">请选择开业日期</div></div>' +
+    '<div class="fitem"><label class="flabel" for="fAddr">门店地址</label><input class="inp" id="fAddr" type="text" placeholder="杭州市 ×× 区 ×× 路 ×× 号" value="' + esc(s ? s.addr : '') + '"></div>' +
+    '<div class="fitem"><label class="flabel" for="fNote">备注</label><textarea class="inp" id="fNote" placeholder="筹备进度、商圈特点等（选填）">' + esc(s && s.note ? s.note : '') + '</textarea></div>',
+    '<button class="btn btn-plain" id="shCancel">取消</button><button class="btn btn-primary" id="shSave">' + (s ? '保存修改' : '确定创建') + '</button>');
+  $('#shCancel').onclick = closeSheet;
+  $('#shSave').onclick = () => saveForm(s);
+  openSheet();
+  setTimeout(() => { const f = $('#fName'); if (f) f.focus({preventScroll: true}); }, 200);
+}
+function saveForm(s) {
+  const name = $('#fName').value.trim(), mgr = $('#fMgr').value.trim(), phone = $('#fPhone').value.trim(), open = $('#fOpen').value;
+  let ok = true;
+  const mark = (id, bad) => { $('#' + id).closest('.fitem').classList.toggle('bad', bad); if (bad) ok = false; };
+  mark('fName', !name);
+  mark('fMgr', !mgr);
+  mark('fPhone', !/^1\d{10}$/.test(phone));
+  mark('fOpen', !open);
+  if (!ok) { toast('请完善必填项后再提交', 'warning'); return; }
+  const district = $('#fDistrict').value, addr = $('#fAddr').value.trim(), note = $('#fNote').value.trim();
+  if (s) {
+    Object.assign(s, {name, manager: mgr, phone, open, district, addr: addr || s.addr, note});
+    toast('「' + name + '」已保存', 'success');
+  } else {
+    const id = stores.reduce((m, x) => Math.max(m, x.id), 0) + 1;
+    stores.unshift({id, code: $('#fCode').value, name, district, manager: mgr, phone, status: '筹备中', revenue: null, open, addr: addr || '杭州市' + district + name.replace(/店$/, ''), note, fav: false});
+    state.shown = 10;
+    toast('门店「' + name + '」已创建，进入筹备流程', 'success');
+  }
+  closeSheet();
+  renderStores();
+}
+function openActions(s) {
+  setSheet(s.name,
+    '<div class="as-list">' +
+    '<button class="as-item" data-ract="fav">' + ic('star') + (s.fav ? '取消收藏' : '收藏门店') + '</button>' +
+    '<button class="as-item" data-ract="transfer">' + ic('location') + '转移区域</button>' +
+    '<button class="as-item" data-ract="suspend">' + ic('switch-button') + (s.status === '暂停营业' ? '恢复营业' : '停用门店') + '</button>' +
+    '<div class="sh-sep"></div>' +
+    '<button class="as-item danger" data-ract="remove">' + ic('delete') + '删除门店</button></div>', '');
+  $('#shBody').addEventListener('click', function h(e) {
+    const b = e.target.closest('[data-ract]');
+    if (!b) return;
+    $('#shBody').removeEventListener('click', h);
+    closeSheet();
+    const act = b.dataset.ract;
+    if (act === 'fav') { s.fav = !s.fav; renderStores(); toast(s.fav ? '已收藏「' + s.name + '」' : '已取消收藏', 'info'); }
+    else if (act === 'transfer') toast('区域转移申请已提交至大区审批', 'info');
+    else if (act === 'suspend') {
+      if (s.status === '暂停营业') { s.status = '营业中'; s.revenue = Math.round((6000 + rng() * 16000) * 100) / 100; toast('「' + s.name + '」已恢复营业', 'success'); }
+      else { s.status = '暂停营业'; s.revenue = null; toast('「' + s.name + '」已停用', 'warning'); }
+      renderStores();
+    }
+    else if (act === 'remove') {
+      stores.splice(stores.indexOf(s), 1);
+      renderStores();
+      toast('已删除「' + s.name + '」', 'success');
+    }
+  });
+  openSheet();
+}
+
+/* ============ 我的 ============ */
+$('#pcard').addEventListener('click', () => toast('个人中心（演示环境不执行）', 'info'));
+$('#pcard').addEventListener('keydown', e => { if (e.key === 'Enter') toast('个人中心（演示环境不执行）', 'info'); });
+const MACT = {ntf: '消息通知设置', profile: '个人中心', pwd: '修改密码', about: '关于系统', logout: '退出登录'};
+$$('[data-mact]').forEach(b => b.addEventListener('click', () => toast(MACT[b.dataset.mact] + '（演示环境不执行）', 'info')));
+$('#darkSw').addEventListener('change', e => {
+  const dark = e.target.checked;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('#metaTheme').setAttribute('content', dark ? '#171A20' : '#FFFFFF');
+});
+
+/* ============ 页签导航 ============ */
+function nav(key) {
+  if (state.tab === key) return;
+  state.tab = key;
+  $$('.view').forEach(v => v.classList.remove('active'));
+  $('#view-' + key).classList.add('active');
+  $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === key));
+  $('#fab').classList.toggle('show', key === 'stores');
+  if (key === 'work') renderWork();
+  window.scrollTo({top: 0});
+}
+$$('.tab').forEach(t => t.addEventListener('click', () => nav(t.dataset.tab)));
+
+/* ============ 初始化（先列表后工作台，保持与桌面端相同的随机序列） ============ */
+renderChips();
+renderStores();
+renderWork();
+</script>
+</body>
+</html>
