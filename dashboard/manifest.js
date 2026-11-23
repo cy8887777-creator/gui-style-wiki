@@ -2853,6 +2853,85 @@ window.DSW_DATA = {
    "official_site": "https://tdesign.tencent.com/"
   },
   {
+   "id": "uni-ui",
+   "zh": "原生 uni app",
+   "en": "Native Uni App",
+   "family": "reference",
+   "era": "2018-",
+   "mode": "light",
+   "tags": [
+    "uni 默认脸",
+    "主蓝 2979ff",
+    "中型标准件",
+    "多端一致",
+    "45 组件族"
+   ],
+   "best_for": [
+    "uni-app 多端项目（App/小程序/H5 一套代码）",
+    "DCloud 生态工具与管理轻应用",
+    "RuoYi-App 同型的移动后端配位",
+    "快速跨端 MVP 与内部工具"
+   ],
+   "avoid_for": [
+    "追求品牌差异化的 C 端产品（默认脸无品牌记忆）",
+    "重动效重质感的内容社区",
+    "桌面优先复杂中后台（移动组件族）",
+    "微信深度合规场景（那是 weui 位）"
+   ],
+   "gui_tier": "main",
+   "heat": 60,
+   "source": "known",
+   "fp": [
+    "主蓝 2979ff 三阶派生",
+    "场景四色各带三阶",
+    "文字灰阶四级",
+    "边框四档浅灰",
+    "圆角 5px 小圆角档",
+    "中型标准件尺寸",
+    "按压加深 10% 反馈",
+    "宫格列表弹出层移动组件族",
+    "多端一致 App 小程序 H5",
+    "壳底浅灰白",
+    "无风格化动效组件内置过渡"
+   ],
+   "colors": [
+    {
+     "h": "#2979FF",
+     "name": "uni-ui 主蓝",
+     "use": "主按钮/选中/链接（官方 color.html+variables.scss 双源直证；disable #94BCFF、light #D4E4FF 两阶派生）"
+    },
+    {
+     "h": "#18BC37",
+     "name": "成功绿（现行版）",
+     "use": "成功/完成状态（现行色板直证；遗产层 theme.scss 为 #4CD964，勿混用）"
+    },
+    {
+     "h": "#3A3A3A",
+     "name": "主文字",
+     "use": "一级文字（文字四级 #3A3A3A/#6A6A6A/#909399/#C7C7C7 之首）"
+    },
+    {
+     "h": "#F7F7F7",
+     "name": "壳底浅灰",
+     "use": "页面底（官方 $uni-bg-color 直证）"
+    }
+   ],
+   "cover": {
+    "t": "app",
+    "bg": "#F7F7F7",
+    "fg": "#3A3A3A",
+    "ac": "#2979FF"
+   },
+   "summary": "原生 uni app：uni-app 生态的默认移动脸——DCloud 官方组件库 uni-ui 的标准视觉：主蓝、5px 小圆角、中型标准件、45 个移动组件（宫格/索引列表/弹出层/日历…）一套代码跑 App/小程序/H5 三端；官方定",
+   "one": "主蓝宫格、中型标准件、一套代码三端同脸——看到 uni-app 多端模板的默认样子，想到原生 uni app。",
+   "platforms": [
+    "mobile",
+    "web"
+   ],
+   "feel": "标准、中型、工具感、多端通用、无品牌意图。",
+   "official_site": "https://uniapp.dcloud.net.cn/component/uniui/uni-ui.html"
+  },
+  {
    "id": "vercel-geist",
    "zh": "Vercel Geist",
    "en": "Vercel Geist",
@@ -3719,6 +3798,84 @@ window.DSW_DATA = {
    ],
    "feel": "安静、书卷、有结构、一抹绿——把知识库当书房管，编辑器退后，让目录和正文说话。",
    "official_site": "https://www.yuque.com/"
+  },
+  {
+   "id": "plus-ui",
+   "zh": "RuoYi-Plus 轻圆角清爽后台",
+   "en": "Plus UI",
+   "family": "grid-module",
+   "era": "2020s",
+   "mode": "both",
+   "tags": [
+    "14px 大圆角",
+    "白侧栏轻阴影",
+    "明暗双主题",
+    "方形操作钮",
+    "Element 系重定参"
+   ],
+   "best_for": [
+    "Java 企业后台（RuoYi-Vue-Plus 官方配位）",
+    "想去掉 Element 素骨架感的 Vue3 中后台",
+    "需要明暗双主题的管理系统",
+    "高密度 CRUD 但要现代轻 SaaS 观感的运营后台"
+   ],
+   "avoid_for": [
+    "品牌官网与营销落地页",
+    "强品牌色体系产品（换主色需接管整套令牌链）",
+    "移动端 App（桌面优先骨架）",
+    "传统深侧栏 admin 观感偏好者"
+   ],
+   "gui_tier": "main",
+   "heat": 52,
+   "source": "known",
+   "fp": [
+    "圆角基准 14px",
+    "三层轻阴影冷灰调",
+    "白侧栏浅灰壳底",
+    "冷灰四级文字",
+    "主蓝沿用 Element 官方",
+    "方形圆角操作钮",
+    "表头浅灰专色",
+    "明暗双主题独立令牌",
+    "菜单项高 50px",
+    "中高密度留白慷慨",
+    "动效 0.2-0.3s 官方档"
+   ],
+   "colors": [
+    {
+     "h": "#409EFF",
+     "name": "主蓝（沿用 Element 官方）",
+     "use": "主按钮/链接/选中态/页签激活（官方源码 $color-primary 直证；换品牌色须接管整套令牌派生链）"
+    },
+    {
+     "h": "#1F2937",
+     "name": "冷灰主文字",
+     "use": "侧栏与一级文字（官方源码 --menuColor 直证；冷灰调是本卡与若依系深侧栏的分界色）"
+    },
+    {
+     "h": "#F5F7FA",
+     "name": "壳底浅灰",
+     "use": "页面底，白面板浮于其上（官方源码 --app-shell-bg 直证）"
+    },
+    {
+     "h": "#60A5FA",
+     "name": "暗色态强调蓝",
+     "use": "暗色主题 accent-strong：操作钮软底/强文字（官方源码 _theme-dark.scss 直证）"
+    }
+   ],
+   "cover": {
+    "t": "dash",
+    "bg": "#F5F7FA",
+    "fg": "#1F2937",
+    "ac": "#409EFF"
+   },
+   "summary": "plus-ui：RuoYi-Vue-Plus 生态官方前端——把 Element Plus 重新定参的现代轻 SaaS 后台：14px 圆角体系、三层轻阴影、白侧栏冷灰四级文字、明暗双主题独立令牌，token 层整体接管 Element 默",
+   "one": "面板圆角大得一眼认出、阴影轻得几乎不存在、侧栏白得发亮——看到这种圆润白净的后台，想到 plus-ui。",
+   "platforms": [
+    "web"
+   ],
+   "feel": "清爽、圆润、白净、轻商务——把 Element 的工业感调成了 SaaS 产品的亲和感。",
+   "official_site": "https://plus-doc.dromara.org/"
   },
   {
    "id": "candy-neubrutalism",
