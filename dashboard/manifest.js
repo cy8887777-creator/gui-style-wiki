@@ -3831,13 +3831,13 @@ window.DSW_DATA = {
    "fp": [
     "圆角基准 14px",
     "三层轻阴影冷灰调",
-    "白侧栏浅灰壳底",
+    "slate 深侧栏悬浮卡",
     "冷灰四级文字",
     "主蓝沿用 Element 官方",
     "方形圆角操作钮",
     "表头浅灰专色",
     "明暗双主题独立令牌",
-    "菜单项高 50px",
+    "菜单项高 40px",
     "中高密度留白慷慨",
     "动效 0.2-0.3s 官方档"
    ],
@@ -3848,9 +3848,14 @@ window.DSW_DATA = {
      "use": "主按钮/链接/选中态/页签激活（官方源码 $color-primary 直证；换品牌色须接管整套令牌派生链）"
     },
     {
+     "h": "#111827",
+     "name": "slate 深侧栏（出厂默认）",
+     "use": "侧栏底（settings.ts sideTheme 默认 theme-dark + Sidebar/index.vue 直证；近白字 #E5EDF8，选中主蓝 22% 软底+白字+#60A5FA 指示线；设置可切纯白另一套令牌）"
+    },
+    {
      "h": "#1F2937",
      "name": "冷灰主文字",
-     "use": "侧栏与一级文字（官方源码 --menuColor 直证；冷灰调是本卡与若依系深侧栏的分界色）"
+     "use": "内容区一级文字与浅侧栏选项文字（官方 --menuColor/--side-menu-text 浅套直证）"
     },
     {
      "h": "#F5F7FA",
@@ -3869,8 +3874,8 @@ window.DSW_DATA = {
     "fg": "#1F2937",
     "ac": "#409EFF"
    },
-   "summary": "plus-ui：RuoYi-Vue-Plus 生态官方前端——把 Element Plus 重新定参的现代轻 SaaS 后台：14px 圆角体系、三层轻阴影、白侧栏冷灰四级文字、明暗双主题独立令牌，token 层整体接管 Element 默",
-   "one": "面板圆角大得一眼认出、阴影轻得几乎不存在、侧栏白得发亮——看到这种圆润白净的后台，想到 plus-ui。",
+   "summary": "plus-ui：RuoYi-Vue-Plus 生态官方前端——把 Element Plus 重新定参的现代轻 SaaS 后台：14px 圆角体系、三层轻阴影、slate 深侧栏悬浮卡（设置可切纯白）+冷灰四级文字、明暗双主题独立令牌，tok",
+   "one": "面板圆角大得一眼认出、阴影轻得几乎不存在、slate 深侧栏悬浮在左——看到这种圆润白净的后台，想到 plus-ui。",
    "platforms": [
     "web"
    ],
