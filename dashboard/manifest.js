@@ -3801,7 +3801,7 @@ window.DSW_DATA = {
   },
   {
    "id": "plus-ui",
-   "zh": "RuoYi-Plus 轻圆角清爽后台",
+   "zh": "RuoYi plus ui",
    "en": "Plus UI",
    "family": "grid-module",
    "era": "2020s",
