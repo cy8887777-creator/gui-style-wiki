@@ -11,7 +11,7 @@ window.DSW.card["uni-ui"]["gen"]={
   "prompt_source": "卡内 prompt.md「九段合并版（v2）」节",
   "mobile": "cards/uni-ui/demos/uni-ui-B-v2/mobile.html",
   "made_at": "2026-11-23",
-  "bytes_mobile": 85578
+  "bytes_mobile": 85685
  }
  ]
 };
