@@ -1,5 +1,15 @@
 # ① 调研笔记 — plus-ui（取证于官方源码直证，2026-11-23；独立审读后勘误版）
 
+## 勘误二（2026-11-23 用户实机官方演示抓偏后定案）
+
+- **侧栏出厂默认是 slate 深，不是白**：settings.ts:15 `sideTheme: 'theme-dark'` + layout/components/Sidebar/index.vue:49 `bgColor = sideTheme==='theme-dark' ? '#111827' : '#ffffff'`（内联 style 挂 .sidebar-shell）。先前只读 tokens/_theme.scss 的 `--menuBg:#ffffff`（那是浅侧栏选项/亮色基线），未查默认 applied 主题，误把可切换选项写成"第一身份"并加"禁深侧栏"错误禁令——已全链纠正（prompt/gui/card.json/card.md/notes/cases/cover/demo）。
+- 深侧栏菜单配方（_shell.scss .el-scrollbar.theme-dark）：文字 #e5edf8、hover 白 8%、active 主蓝 22% 软底+白字+border rgba(96,165,250,.24)+inset 3px #60a5fa 指示线；浅套（theme-light）：文字 #1f2937、hover 主蓝 8%、active 主蓝 12%+主蓝字+#409eff 线。
+- **菜单项高 40px**（_menu.scss height:40px + margin:3px 8px → 行距 46），先前"50px"无据已纠。
+- 悬浮几何直证：_shell.scss .sidebar-container fixed top:12px left:12px height:calc(100vh - 24px)，main-container margin-left=width+12 → 四向 12 内缩成立。
+- 版本漂移排除：官方演示登录页品牌词（Plus UI Workspace / 企业级后台管理系统 / Workspace Sign In）与克隆 login.vue 逐字一致 → 演示跑的就是本 6.X 代码+默认设置。
+- 用户第三张截图绿色脸=设置面板主题色切换器（蓝→绿），印证"主色可换"，非偏差。
+- _theme-dark.scss scope 为 html.dark（整站暗色），与 sideTheme 深侧栏是两条独立链，勿混。
+
 ## 勘误（2026-11-23 独立审读后修正）
 
 - 表格行内操作钮软底色：全局规则为 `--app-accent-soft` = rgba(64,158,255,.08)（28px 主蓝 8%，!important 压制页级变体 32px/#356DFF）——先前记录的 rgba(53,109,255,.08) 是 _page-shell.scss 页级混入变体，已被压制，勿再引用。

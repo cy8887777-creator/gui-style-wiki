@@ -1,4 +1,4 @@
-﻿/* 域真源：plus-ui / gen — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
+/* 域真源：plus-ui / gen — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["plus-ui"]=window.DSW.card["plus-ui"]||{};
 window.DSW.card["plus-ui"]["gen"]={
  "gen_instances": [
@@ -11,7 +11,7 @@ window.DSW.card["plus-ui"]["gen"]={
   "prompt_source": "卡内 prompt.md「九段合并版（v2）」节",
   "web": "cards/plus-ui/demos/plus-ui-B-v2/web.html",
   "made_at": "2026-11-23",
-  "bytes_web": 129040
+  "bytes_web": 129326
  }
  ]
 };
