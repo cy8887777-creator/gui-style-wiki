@@ -1630,7 +1630,7 @@ function genPaneHTML(s){
     return `<div class="ds-note" style="background:var(--bg);border-color:#E4DCC8;color:var(--ink2)">以下为该风格的双端界面演示。</div><div class="tabbar">${demos.map((d,i2)=>`<button class="tab ${i2===0?"on":""}" data-demo="${i2}">${esc(d.label||d.device)}</button>`).join("")}</div><div class="demo-shell"><button class="demo-open" title="新窗口打开原尺寸">新窗口打开 ⧉</button><div class="demo-wrap ${demos[0].device==="mobile"?"mobile":""}"><iframe id="demo-frame" src="${esc(demos[0].path)}" loading="lazy"></iframe></div></div>`;
   }
   const tabs=gi.map((g,i)=>`<button class="stab${i===0?" on":""}" data-gen="${i}">实例${i+1}</button>`).join("");
-  const metas=gi.map((g,i)=>`<div class="gmeta${i===0?"":" hide"}" data-gmeta="${i}" style="margin:14px 0 0"><div class="meta-kv"><span class="mk">生成模型：<b>${esc(g.model||"模型未记录")}</b></span><span class="mk">输入条件：<b>${esc(g.condition_label||"—")}</b></span>${g.agent_cost?`<span class="mk">代理消耗：<b>${esc(g.agent_cost)}</b></span>`:""}${g.bytes_web?`<span class="mk">产物规模：<b>Web ${(g.bytes_web/1024).toFixed(1)}KB · 移动 ${(g.bytes_mobile/1024).toFixed(1)}KB</b></span>`:""}${g.made_at?`<span class="mk">制作时间：<b>${esc(g.made_at)}</b></span>`:""}</div></div>`).join("");
+  const metas=gi.map((g,i)=>`<div class="gmeta${i===0?"":" hide"}" data-gmeta="${i}" style="margin:14px 0 0"><div class="meta-kv"><span class="mk">生成模型：<b>${esc(g.model||"模型未记录")}</b></span><span class="mk">输入条件：<b>${esc(g.condition_label||"—")}</b></span>${g.agent_cost?`<span class="mk">代理消耗：<b>${esc(g.agent_cost)}</b></span>`:""}${(g.bytes_web||g.bytes_mobile)?`<span class="mk">产物规模：<b>${g.bytes_web?`Web ${(g.bytes_web/1024).toFixed(1)}KB`:""}${g.bytes_web&&g.bytes_mobile?" · ":""}${g.bytes_mobile?`移动 ${(g.bytes_mobile/1024).toFixed(1)}KB`:""}</b></span>`:""}${g.made_at?`<span class="mk">制作时间：<b>${esc(g.made_at)}</b></span>`:""}</div></div>`).join("");
   const mobFirst=(s.platforms||[])[0]==="mobile";
   const panes=gi.map((g,i)=>{
     const fWeb=g.web?`<div class="demo-shell"><button class="demo-open" title="新窗口打开原尺寸">新窗口打开 ⧉</button><div class="demo-wrap"><iframe ${(!mobFirst&&i===0)?`src="${esc(g.web)}"`:`data-src="${esc(g.web)}"`} loading="lazy"></iframe></div></div>`:'<p class="empty-note">暂无</p>';
@@ -1638,9 +1638,11 @@ function genPaneHTML(s){
     const promptSub=`<div class="pn-head"><span class="pn-label" style="color:var(--ink2)">输入提示词全文</span><button class="copy" data-copy="${esc(g.prompt||"")}"><svg class="ic"><use href="#i-copy"/></svg> 复制</button></div>
       <div class="codeblock" style="max-width:none">${esc(g.prompt||"暂无")}</div>
       <p class="off-src">版本出处：${esc(g.prompt_source||"—")}</p>${g.input_note?`<p class="off-src">${esc(g.input_note)}</p>`:""}`;
-    const stabbar=mobFirst?`<button class="stab on" data-stab="m">移动端</button><button class="stab" data-stab="w">Web 端</button><button class="stab" data-stab="p">生成提示词</button>`:`<button class="stab on" data-stab="w">Web 端</button><button class="stab" data-stab="m">移动端</button><button class="stab" data-stab="p">生成提示词</button>`;
-    const spW=`<div class="sp${mobFirst?" hide":""}" data-spane="w">${fWeb}</div>`;
-    const spM=`<div class="sp${mobFirst?"":" hide"}" data-spane="m">${fMob}</div>`;
+    const ends=(mobFirst?["m","w"]:["w","m"]).filter(e=>e==="m"?g.mobile:g.web);
+    const firstEnd=ends[0]||"p";
+    const stabbar=ends.map((e,ei)=>`<button class="stab${ei===0?" on":""}" data-stab="${e}">${e==="m"?"移动端":"Web 端"}</button>`).join("")+`<button class="stab${firstEnd==="p"?" on":""}" data-stab="p">生成提示词</button>`;
+    const spW=`<div class="sp${firstEnd==="w"?"":" hide"}" data-spane="w">${fWeb}</div>`;
+    const spM=`<div class="sp${firstEnd==="m"?"":" hide"}" data-spane="m">${fMob}</div>`;
     return `<div class="gp${i===0?"":" hide"}" data-gpane="${i}"><div data-stabg><div class="stabbar">${stabbar}</div>${spW}${spM}<div class="sp hide" data-spane="p">${promptSub}</div></div></div>`;
   }).join("");
   return `<div data-geng><div class="stabbar">${tabs}</div>${metas}${panes}</div>`;
