@@ -6,7 +6,7 @@ window.DSW.card["plus-ui"]["prompt"]={
  "prompt_notes": [
   {
    "anchor": "圆角从 4px 提到 14px 基准",
-   "note": "14 是官方 --app-radius-base 直证值，反接 --el-border-radius-base 全组件生效；写死防 AI 回落 4px。侧栏深浅是配置项（出厂 slate 深、可切纯白），不是身份——把可切换选项写成身份或禁令，是这张卡踩过的坑。"
+   "note": "14 是官方 --app-radius-base 直证值，写死防 AI 回落 4px。侧栏深浅是配置项（出厂 slate 深、可切纯白），不是身份——把可切换选项写成身份或禁令，是这张卡踩过的坑。"
   },
   {
    "anchor": "行内操作钮是自创形态",
