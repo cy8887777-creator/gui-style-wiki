@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>清梧茶研 · 连锁运营中台</title>
+<style>
+/* ============ 设计令牌：浅色派生链挂在主蓝上，暗色为独立令牌 ============ */
+:root{
+  --primary:#409EFF; --primary-hover:#79BBFF; --primary-active:#337ECC;
+  --primary-l7:#C6E2FF; --primary-l8:#D9ECFF; --primary-l9:#ECF5FF;
+  --primary-soft:rgba(64,158,255,0.08); --primary-soft2:rgba(64,158,255,0.16);
+  --ring:rgba(64,158,255,0.20);
+  --success:#67C23A; --warning:#E6A23C; --danger:#F56C6C; --info:#909399;
+  --success-l9:#F0F9EB; --success-l8:#E1F3D8;
+  --warning-l9:#FDF6EC; --warning-l8:#FAECD8;
+  --danger-l9:#FEF0F0; --danger-l8:#FDE2E2;
+  --info-l9:#F4F4F5; --info-l8:#E9E9EB;
+  --shell:#F5F7FA; --panel:#FFFFFF; --panel2:#F8FAFC; --hover:#F5F7FA;
+  --border:#E5E7EB; --border2:#D1D5DB;
+  --t1:#1F2937; --t2:#4B5563; --t3:#9CA3AF; --t4:#C4C9D2;
+  --head-bg:#F8FAFC; --head-t:#1F2937;
+  --row-hover:#F5F7FA; --row-sel:#ECF5FF;
+  --btn-primary-text:#FFFFFF;
+  --shadow1:0 1px 2px rgba(31,41,55,0.05);
+  --shadow2:0 4px 12px rgba(31,41,55,0.08),0 1px 3px rgba(31,41,55,0.05);
+  --shadow3:0 12px 32px rgba(31,41,55,0.12),0 4px 12px rgba(31,41,55,0.06);
+  --mask:rgba(17,24,39,0.50);
+  --r-lg:14px; --r-md:10px; --r-sm:8px; --r-xs:6px;
+  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-inout:cubic-bezier(0.55,0,0.1,1);
+  --sidebar-w:220px; --topbar-h:56px; --tags-h:42px;
+  --font:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+:root[data-theme="dark"]{
+  --primary:#60A5FA; --primary-hover:#93C5FD; --primary-active:#3B82F6;
+  --primary-l7:rgba(96,165,250,0.35); --primary-l8:rgba(96,165,250,0.25); --primary-l9:rgba(96,165,250,0.12);
+  --primary-soft:rgba(96,165,250,0.10); --primary-soft2:rgba(96,165,250,0.20);
+  --ring:rgba(96,165,250,0.25);
+  --success:#95D475; --warning:#EEBE77; --danger:#F89898; --info:#A6A9AD;
+  --success-l9:rgba(103,194,58,0.15); --success-l8:rgba(103,194,58,0.30);
+  --warning-l9:rgba(230,162,60,0.15); --warning-l8:rgba(230,162,60,0.30);
+  --danger-l9:rgba(245,108,108,0.15); --danger-l8:rgba(245,108,108,0.30);
+  --info-l9:rgba(144,147,153,0.15); --info-l8:rgba(144,147,153,0.30);
+  --shell:#0F1216; --panel:#171A20; --panel2:#1D2129; --hover:#1D2129;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.16);
+  --t1:rgba(243,246,250,0.92); --t2:rgba(243,246,250,0.72); --t3:rgba(243,246,250,0.48); --t4:rgba(243,246,250,0.30);
+  --head-bg:#1D2129; --head-t:rgba(243,246,250,0.92);
+  --row-hover:#1D2129; --row-sel:#202B3A;
+  --btn-primary-text:#0F1216;
+  --shadow1:0 1px 2px rgba(0,0,0,0.30);
+  --shadow2:0 4px 12px rgba(0,0,0,0.40),0 1px 3px rgba(0,0,0,0.30);
+  --shadow3:0 12px 32px rgba(0,0,0,0.50),0 4px 12px rgba(0,0,0,0.35);
+  --mask:rgba(0,0,0,0.60);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-padding-block-start:calc(var(--topbar-h) + var(--tags-h))}
+body{background:var(--shell);color:var(--t1);font-family:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:14px;line-height:1.6;font-weight:400;transition:background-color .25s var(--ease-out),color .25s var(--ease-out)}
+button,input,select,textarea{font-family:var(--font)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.ic{width:16px;height:16px;fill:currentColor;flex:0 0 auto;display:inline-block;vertical-align:middle}
+.ic-12{width:12px;height:12px}.ic-14{width:14px;height:14px}.ic-18{width:18px;height:18px}
+
+/* ============ 骨架：悬浮白卡侧栏 + 纯白顶栏 + 浅灰壳底内容区 ============ */
+.sidenav{position:fixed;left:12px;top:12px;bottom:12px;width:var(--sidebar-w);background:var(--panel);border:1px solid var(--border);border-radius:var(--r-lg);display:flex;flex-direction:column;z-index:60;overflow:hidden;transition:width .28s var(--ease-inout),background-color .25s var(--ease-out),border-color .25s var(--ease-out)}
+body.collapsed .sidenav{width:64px}
+.main{margin-left:calc(var(--sidebar-w) + 24px);min-width:1100px;transition:margin-left .28s var(--ease-inout)}
+body.collapsed .main{margin-left:88px}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;flex:0 0 auto}
+.brand-logo{width:36px;height:36px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+.brand-logo .ic{width:20px;height:20px}
+.brand-txt{overflow:hidden;white-space:nowrap;transition:opacity .2s var(--ease-out)}
+.brand-name{font-size:16px;font-weight:600;color:var(--t1);line-height:1.3}
+.brand-sub{font-size:11px;color:var(--t3);letter-spacing:1px}
+.menu{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 12px 12px}
+.menu::-webkit-scrollbar{width:6px}
+.mgroup{font-size:12px;color:var(--t3);padding:14px 12px 6px;font-weight:500;white-space:nowrap;transition:opacity .2s var(--ease-out)}
+.mitem{display:flex;align-items:center;gap:10px;height:50px;padding:0 12px;border-radius:var(--r-md);color:var(--t2);font-weight:500;cursor:pointer;position:relative;white-space:nowrap;margin-bottom:2px;background:transparent;border:none;width:100%;text-align:left;font-size:14px;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.mitem .ic{width:18px;height:18px;flex:0 0 18px}
+.mitem:hover{background:var(--hover);color:var(--t1)}
+.mitem.on{background:var(--primary-l9);color:var(--primary)}
+.mitem.on::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:3px;border-radius:2px;background:var(--primary)}
+.mitem.sub{padding-left:20px}
+.mlabel{overflow:hidden;text-overflow:ellipsis;transition:opacity .2s var(--ease-out)}
+body.collapsed .brand{justify-content:center;padding:16px 0 12px}
+body.collapsed .brand-txt{opacity:0;width:0}
+body.collapsed .mgroup{opacity:0;height:10px;padding:0;overflow:hidden}
+body.collapsed .mlabel{opacity:0;width:0}
+body.collapsed .mitem{justify-content:center;padding:0}
+body.collapsed .mitem.sub{padding:0}
+body.collapsed .mitem.on::before{left:4px}
+.sidenav-foot{border-top:1px solid var(--border);padding:10px 12px;flex:0 0 auto}
+.sidenav-foot .mitem{height:40px;margin-bottom:0}
+.topbar{position:sticky;top:0;height:var(--topbar-h);background:var(--panel);border-bottom:1px solid var(--border);box-shadow:var(--shadow1);display:flex;align-items:center;gap:6px;padding:0 16px;z-index:50;transition:background-color .25s var(--ease-out),border-color .25s var(--ease-out)}
+.crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t3);margin-left:6px}
+.crumb .ic{width:12px;height:12px;color:var(--t4)}
+.crumb b{color:var(--t1);font-weight:500}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:4px}
+.vdiv{width:1px;height:20px;background:var(--border);margin:0 6px}
+.btn-icon{width:32px;height:32px;padding:0;border-radius:var(--r-md);background:transparent;color:var(--t2);border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.btn-icon:hover{background:var(--hover);color:var(--t1)}
+.bell-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--danger);border:2px solid var(--panel)}
+.userbtn{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:var(--r-md);cursor:pointer;background:transparent;border:none;transition:background-color .2s var(--ease-out)}
+.userbtn:hover{background:var(--hover)}
+.uava{width:30px;height:30px;border-radius:var(--r-md);background:var(--primary);color:var(--btn-primary-text);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:0 0 30px}
+.uname{font-size:13px;color:var(--t1);font-weight:500}
+.userbtn .ic{width:12px;height:12px;color:var(--t3)}
+.tagsbar{position:sticky;top:var(--topbar-h);height:var(--tags-h);background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 12px;gap:6px;z-index:49;transition:background-color .25s var(--ease-out),border-color .25s var(--ease-out)}
+.tagitem{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--panel);color:var(--t2);font-size:12px;cursor:pointer;white-space:nowrap;transition:color .2s var(--ease-out),border-color .2s var(--ease-out),background-color .2s var(--ease-out)}
+.tagitem:hover{color:var(--primary);border-color:var(--primary-l7)}
+.tagitem.on{background:var(--primary);border-color:var(--primary);color:var(--btn-primary-text)}
+.tagitem .ic{width:12px;height:12px}
+.tclose{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:inherit;cursor:pointer;padding:0}
+.tclose .ic{width:10px;height:10px}
+.tclose:hover{background:var(--primary-soft2)}
+.tagitem.on .tclose:hover{background:rgba(255,255,255,0.25)}
+.tags-right{margin-left:auto;display:flex;gap:2px}
+.tags-right .btn-icon{width:28px;height:28px}
+.content{padding:12px}
+.view{display:none}
+.view.active{display:block;animation:viewIn .2s var(--ease-out)}
+@keyframes viewIn{from{opacity:0}to{opacity:1}}
+.view.refreshing{opacity:.45;transition:opacity .15s var(--ease-out)}
+
+/* ============ 面板与控件：14px 面板 / 10px 控件，静态面板无影 ============ */
+.pnl{background:var(--panel);border:1px solid var(--border);border-radius:var(--r-lg);transition:background-color .25s var(--ease-out),border-color .25s var(--ease-out)}
+.pnl + .pnl{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 15px;border-radius:var(--r-md);border:1px solid transparent;font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;user-select:none;transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out),color .2s var(--ease-out),box-shadow .2s var(--ease-out),transform .12s var(--ease-out)}
+.btn:active{transform:scale(0.98)}
+.btn .ic{width:15px;height:15px}
+.btn-primary{background:var(--primary);color:var(--btn-primary-text)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary:active{background:var(--primary-active)}
+.btn-primary-plain{background:var(--primary-soft);border-color:var(--primary-l7);color:var(--primary)}
+.btn-primary-plain:hover{background:var(--primary-soft2)}
+.btn-plain{background:var(--panel);border-color:var(--border2);color:var(--t2)}
+.btn-plain:hover{color:var(--primary);border-color:var(--primary-l7);background:var(--primary-l9)}
+.btn-text{background:transparent;color:var(--primary);padding:0 6px}
+.btn-text:hover{background:var(--primary-soft)}
+.btn-sm{height:28px;padding:0 12px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.inp{height:32px;border:1px solid var(--border2);border-radius:var(--r-md);background:var(--panel);color:var(--t1);padding:0 12px;font-family:var(--font);font-size:14px;width:100%;transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out),background-color .25s var(--ease-out)}
+.inp::placeholder{color:var(--t4)}
+.inp:hover{border-color:var(--t3)}
+.inp:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 2px var(--ring)}
+.inp[disabled]{background:var(--hover);color:var(--t3);cursor:not-allowed}
+textarea.inp{height:auto;min-height:64px;padding:8px 12px;resize:vertical;line-height:1.6}
+.selwrap{position:relative;display:inline-block}
+.selwrap select.inp{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer}
+.selwrap > .ic{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--t3);width:14px;height:14px}
+.w-input{width:220px}.w-date{width:280px}
+.daterange{display:flex;align-items:center;gap:6px;width:280px}
+.daterange .inp{flex:1;min-width:0}
+.daterange .sep{color:var(--t3);font-size:13px;flex:0 0 auto}
+.inp[type="date"]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.ck{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1px solid var(--border2);border-radius:4px;background:var(--panel);cursor:pointer;position:relative;vertical-align:middle;margin:0;transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.ck:hover{border-color:var(--primary)}
+.ck:checked{background:var(--primary);border-color:var(--primary)}
+.ck:checked::after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid var(--btn-primary-text);border-width:0 2px 2px 0;transform:rotate(45deg);animation:ckIn .15s var(--ease-out)}
+.ck:indeterminate{background:var(--primary);border-color:var(--primary)}
+.ck:indeterminate::after{content:"";position:absolute;left:3px;top:6.5px;width:8px;height:2px;background:var(--btn-primary-text)}
+
+/* ============ 列表页三段式：查询表单 → 表格 → 分页 ============ */
+.qform{padding:18px 20px 6px}
+.qrow{display:flex;flex-wrap:wrap;gap:0 24px}
+.qrow.extra{display:none}
+.qform.expanded .qrow.extra{display:flex}
+.qfield{display:flex;align-items:center;margin-bottom:12px}
+.qlabel{width:70px;flex:0 0 70px;text-align:right;padding-right:10px;font-weight:500;color:var(--t2);font-size:14px}
+.qactions{margin-left:auto;display:flex;gap:8px;margin-bottom:12px;align-items:center}
+.qexpand .ic{transition:transform .2s var(--ease-out)}
+.qform.expanded .qexpand .ic{transform:rotate(180deg)}
+.tbl-toolbar{display:flex;align-items:center;gap:8px;padding:16px 20px}
+.tbl-title{font-size:15px;font-weight:600;margin-right:2px}
+.cnt{font-size:12px;color:var(--t3);font-weight:400}
+.sel-info{font-size:13px;color:var(--t3);margin-left:6px}
+.tbl-tools{margin-left:auto;display:flex;gap:2px}
+.tbl-wrap{overflow-x:auto;padding:0 20px}
+table.dtable{width:100%;min-width:1074px;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:var(--r-md);table-layout:fixed;font-size:14px}
+.dtable th,.dtable td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dtable thead th{background:var(--head-bg);color:var(--head-t);font-weight:600;font-size:13px;padding:10px 14px;position:relative}
+.dtable thead th:first-child{border-top-left-radius:var(--r-md)}
+.dtable thead th:last-child{border-top-right-radius:var(--r-md)}
+.dtable tbody tr:last-child td:first-child{border-bottom-left-radius:var(--r-md)}
+.dtable tbody tr:last-child td:last-child{border-bottom-right-radius:var(--r-md)}
+.dtable tbody tr:last-child td{border-bottom:none}
+.dtable tbody tr{background:var(--panel);transition:background-color .2s var(--ease-out)}
+.dtable tbody tr:hover{background:var(--row-hover)}
+.dtable tbody tr.sel{background:var(--row-sel)}
+.dtable td{background:inherit;color:var(--t2)}
+.dtable td.strong{color:var(--t1)}
+.dtable .num{text-align:right;font-variant-numeric:tabular-nums}
+.dtable th.num{text-align:right}
+.sticky-col{position:sticky;right:0;z-index:2;border-left:1px solid var(--border)}
+.dtable thead th.sticky-col{z-index:3;background:var(--head-bg)}
+.cell-name{display:flex;flex-direction:column;line-height:1.4}
+.cell-name .nm{color:var(--t1);font-weight:500}
+.cell-name .cd{font-size:12px;color:var(--t3)}
+.cell-mgr{display:flex;align-items:center;gap:8px}
+.mava{width:26px;height:26px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:0 0 26px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:var(--r-xs);font-size:12px;font-weight:500;border:1px solid transparent;white-space:nowrap}
+.tag .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 6px}
+.tag-success{color:var(--success);background:var(--success-l9);border-color:var(--success-l8)}
+.tag-warning{color:var(--warning);background:var(--warning-l9);border-color:var(--warning-l8)}
+.tag-danger{color:var(--danger);background:var(--danger-l9);border-color:var(--danger-l8)}
+.tag-info{color:var(--info);background:var(--info-l9);border-color:var(--info-l8)}
+.tag-primary{color:var(--primary);background:var(--primary-l9);border-color:var(--primary-l8)}
+.acts{display:flex;gap:6px}
+.act-btn{width:28px;height:28px;border-radius:var(--r-md);border:none;background:var(--primary-soft);color:var(--primary);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background-color .2s var(--ease-out),color .2s var(--ease-out),transform .12s var(--ease-out)}
+.act-btn .ic{width:14px;height:14px}
+.act-btn:hover{background:var(--primary-soft2)}
+.act-btn:active{background:var(--primary-l8);transform:scale(0.92)}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--primary)}
+.sort-carets{display:inline-flex;flex-direction:column;vertical-align:middle;margin-left:4px;gap:1px}
+.sort-carets .ic{width:10px;height:10px;color:var(--t4)}
+.sort-carets .ic.on{color:var(--primary)}
+.empty{padding:48px 0;text-align:center;color:var(--t3)}
+.empty .ic{width:40px;height:40px;color:var(--t4)}
+.empty p{margin:10px 0 6px;font-size:13px}
+.pgn{display:flex;align-items:center;gap:12px;padding:14px 20px;flex-wrap:wrap}
+.pgn-total{font-size:13px;color:var(--t2)}
+.pgn-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pgn-size{width:104px}
+.pgn-size .inp{height:28px;font-size:13px}
+.pager{display:flex;align-items:center;gap:4px}
+.pg-btn{min-width:28px;height:28px;padding:0 6px;border-radius:var(--r-xs);background:transparent;color:var(--t2);font-size:13px;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font);transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.pg-btn:hover{background:var(--hover);color:var(--primary)}
+.pg-btn.on{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.pg-btn[disabled]{opacity:.4;cursor:not-allowed}
+.pg-btn .ic{width:12px;height:12px}
+.pg-ellipsis{color:var(--t4);font-size:12px;padding:0 2px}
+.pgn-jump{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t2)}
+.pgn-jump .inp{width:46px;height:28px;text-align:center;padding:0 4px;font-size:13px}
+
+/* ============ 浮层：下拉 / 弹层 / 通知，三层轻阴影只给浮层 ============ */
+.dd{position:fixed;z-index:200;background:var(--panel);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow2);padding:6px;min-width:160px;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.dd.open{opacity:1;transform:none;pointer-events:auto}
+.dd-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--r-sm);font-size:13px;color:var(--t2);cursor:pointer;white-space:nowrap;border:none;background:transparent;width:100%;text-align:left;font-family:var(--font);transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.dd-item:hover{background:var(--hover);color:var(--t1)}
+.dd-item .ic{width:15px;height:15px;color:var(--t3)}
+.dd-item.danger{color:var(--danger)}
+.dd-item.danger .ic{color:var(--danger)}
+.dd-item.danger:hover{background:var(--danger-l9)}
+.dd-sep{height:1px;background:var(--border);margin:6px 4px}
+.dd-head{padding:8px 10px 6px;font-size:12px;color:var(--t3);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dd-link{color:var(--primary);cursor:pointer;background:none;border:none;font-size:12px;font-family:var(--font);padding:0}
+.dd-link:hover{text-decoration:underline}
+.dd-user{display:flex;align-items:center;gap:10px;padding:10px}
+.dd-user .uava{width:36px;height:36px;flex:0 0 36px;font-size:14px}
+.dd-user .n{font-size:14px;font-weight:600;color:var(--t1)}
+.dd-user .r{font-size:12px;color:var(--t3)}
+.dd-bell{width:320px}
+.ntf{display:flex;gap:10px;padding:10px;border-radius:var(--r-md);cursor:pointer;transition:background-color .2s var(--ease-out)}
+.ntf:hover{background:var(--hover)}
+.ntf.read{opacity:.55}
+.ntf-ic{width:32px;height:32px;border-radius:var(--r-md);flex:0 0 32px;display:flex;align-items:center;justify-content:center}
+.ntf-ic .ic{width:16px;height:16px}
+.ntf-t{font-size:13px;color:var(--t1);font-weight:500;line-height:1.4}
+.ntf-d{font-size:12px;color:var(--t3);margin-top:2px;line-height:1.5}
+.ntf-time{font-size:11px;color:var(--t4);margin-top:3px}
+.dd-search{width:264px}
+.dd-search .inp{height:30px;font-size:13px}
+.sr-list{margin-top:6px;max-height:264px;overflow-y:auto}
+.sr-empty{padding:14px 10px;font-size:12px;color:var(--t3);text-align:center}
+.dd-cols .dd-item{justify-content:flex-start}
+.dd-cols .ck{margin-right:2px}
+.mask{position:fixed;inset:0;background:var(--mask);z-index:300;display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px 16px;opacity:0;pointer-events:none;transition:opacity .25s var(--ease-out)}
+.mask.open{opacity:1;pointer-events:auto}
+.modal{width:560px;max-width:100%;background:var(--panel);border-radius:var(--r-lg);box-shadow:var(--shadow3);transform:translateY(-12px);transition:transform .25s var(--ease-out);max-height:84vh;display:flex;flex-direction:column}
+.mask.open .modal{transform:none}
+.m-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 14px;flex:0 0 auto}
+.m-title{font-size:16px;font-weight:600}
+.m-body{padding:4px 22px 8px;overflow-y:auto}
+.m-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 22px 18px;border-top:1px solid var(--border);flex:0 0 auto}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px}
+.fitem{margin-bottom:14px}
+.fitem.full{grid-column:1 / -1}
+.flabel{display:block;font-size:13px;font-weight:500;color:var(--t2);margin-bottom:6px}
+.flabel.req::before{content:"*";color:var(--danger);margin-right:4px}
+.ferr{font-size:12px;color:var(--danger);margin-top:4px;display:none}
+.fitem.bad .ferr{display:block}
+.fitem.bad .inp{border-color:var(--danger)}
+.fitem.bad .inp:focus{box-shadow:0 0 0 2px rgba(245,108,108,0.20)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;padding-bottom:8px}
+.ditem.full{grid-column:1 / -1}
+.dk{font-size:12px;color:var(--t3);margin-bottom:3px}
+.dv{font-size:14px;color:var(--t1);word-break:break-all}
+.toasts{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--shadow2);padding:9px 16px;font-size:13px;color:var(--t1);animation:toastIn .25s var(--ease-out);max-width:480px}
+.toast.out{opacity:0;transform:translateY(-6px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.toast .ic{width:16px;height:16px}
+.toast-success .ic{color:var(--success)}
+.toast-warning .ic{color:var(--warning)}
+.toast-danger .ic{color:var(--danger)}
+.toast-info .ic{color:var(--primary)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes ckIn{from{transform:rotate(45deg) scale(0.6)}to{transform:rotate(45deg) scale(1)}}
+
+/* ============ 工作台：统计卡 / 常规统计图 / 待办 / 热销 ============ */
+.whead{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px;gap:12px}
+.wtitle{font-size:18px;font-weight:600;line-height:1.3}
+.wdate{font-size:13px;color:var(--t3);margin-top:2px}
+.wacts{display:flex;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stat-label{font-size:13px;color:var(--t3)}
+.stat-ic{width:38px;height:38px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:0 0 38px}
+.stat-ic .ic{width:19px;height:19px}
+.stat-val{font-size:26px;font-weight:600;color:var(--t1);font-variant-numeric:tabular-nums;line-height:1.2}
+.stat-delta{font-size:12px;color:var(--t3);display:flex;align-items:center;gap:4px}
+.stat-delta .ic{width:12px;height:12px}
+.stat-delta .up{color:var(--success)}
+.stat-delta .down{color:var(--danger)}
+.grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.span8{grid-column:span 8}.span4{grid-column:span 4}.span3{grid-column:span 3}
+.pnl-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;gap:8px}
+.pnl-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pnl-title .ic{width:16px;height:16px;color:var(--primary)}
+.pnl-sub{font-size:12px;color:var(--t3)}
+.pnl-more{font-size:12px;color:var(--t3);display:flex;align-items:center;gap:2px;cursor:pointer;background:none;border:none;font-family:var(--font);padding:0;transition:color .2s var(--ease-out)}
+.pnl-more:hover{color:var(--primary)}
+.pnl-more .ic{width:12px;height:12px}
+.trend{padding:6px 20px 18px}
+.trend-plot{position:relative;height:210px;display:flex;align-items:flex-end;gap:18px;padding:0 8px;margin-left:36px;border-bottom:1px solid var(--border)}
+.trend-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.gl{border-top:1px dashed var(--border);position:relative;height:0}
+.gl span{position:absolute;left:-10px;top:-8px;transform:translateX(-100%);font-size:11px;color:var(--t4);font-variant-numeric:tabular-nums}
+.avg-line{position:absolute;left:0;right:0;border-top:1px dashed var(--t3);z-index:0;pointer-events:none}
+.trend-col{flex:1;display:flex;align-items:flex-end;justify-content:center;height:100%;position:relative;z-index:1}
+.trend-bar{width:62%;max-width:42px;background:var(--primary);border-radius:var(--r-xs) var(--r-xs) 0 0;position:relative;transform:scaleY(0);transform-origin:bottom;transition:transform .3s var(--ease-out),background-color .2s var(--ease-out)}
+.trend-col:hover .trend-bar{background:var(--primary-hover)}
+.trend-tip{position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:var(--t1);color:var(--panel);font-size:11px;padding:2px 8px;border-radius:var(--r-xs);opacity:0;transition:opacity .2s var(--ease-out);white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.trend-col:hover .trend-tip{opacity:1}
+.trend-x{display:flex;gap:18px;padding:8px 8px 0;margin-left:36px}
+.trend-x span{flex:1;text-align:center;font-size:12px;color:var(--t3)}
+.trend-x span.today{color:var(--t1);font-weight:600}
+.trend-legend{display:flex;gap:16px;font-size:12px;color:var(--t3);margin:12px 0 0 36px;align-items:center}
+.lg-sw{width:10px;height:10px;border-radius:3px;background:var(--primary);display:inline-block;margin-right:5px;vertical-align:-1px}
+.lg-avg{width:14px;border-top:1px dashed var(--t3);display:inline-block;margin-right:5px;vertical-align:3px}
+.cats{padding:4px 20px 18px;display:flex;flex-direction:column;gap:16px}
+.cat{display:flex;align-items:center;gap:12px}
+.cat-ic{width:34px;height:34px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:0 0 34px}
+.cat-ic .ic{width:17px;height:17px}
+.cat-main{flex:1;min-width:0}
+.cat-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;gap:8px}
+.cat-name{color:var(--t1);font-weight:500}
+.cat-pct{color:var(--t3);font-variant-numeric:tabular-nums}
+.cat-track{height:6px;border-radius:3px;background:var(--hover);overflow:hidden}
+.cat-fill{height:100%;border-radius:3px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease-out)}
+.cat-amt{font-size:12px;color:var(--t3);margin-top:4px;font-variant-numeric:tabular-nums}
+.orders-wrap{padding:0 20px 18px;overflow-x:auto}
+.orders-wrap .dtable{min-width:700px}
+.todos{padding:4px 20px 14px;display:flex;flex-direction:column}
+.todo{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.todo:last-child{border-bottom:none}
+.todo-ic{width:34px;height:34px;border-radius:var(--r-md);flex:0 0 34px;display:flex;align-items:center;justify-content:center}
+.todo-ic .ic{width:16px;height:16px}
+.todo-main{flex:1;min-width:0}
+.todo-t{font-size:13px;font-weight:500;color:var(--t1)}
+.todo-d{font-size:12px;color:var(--t3);margin-top:2px;line-height:1.5}
+.todo-time{font-size:11px;color:var(--t4);margin-top:3px}
+.todo-act{align-self:center;flex:0 0 auto}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.prod{padding:16px;display:flex;gap:12px;align-items:center;position:relative}
+.prod-img{width:56px;height:56px;border-radius:var(--r-md);object-fit:cover;flex:0 0 56px;border:1px solid var(--border);background:var(--primary-soft)}
+.prod-fallback{width:56px;height:56px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:none;align-items:center;justify-content:center;flex:0 0 56px}
+.prod-fallback .ic{width:24px;height:24px}
+.prod-main{flex:1;min-width:0;padding-right:18px}
+.prod-name{font-size:14px;font-weight:600;color:var(--t1)}
+.prod-cat{font-size:12px;color:var(--t3);margin-top:1px}
+.prod-nums{display:flex;justify-content:space-between;font-size:12px;color:var(--t2);margin-top:6px;font-variant-numeric:tabular-nums;gap:6px}
+.prod-track{height:4px;border-radius:2px;background:var(--hover);overflow:hidden;margin-top:6px}
+.prod-fill{height:100%;border-radius:2px;background:var(--primary)}
+.prod-rank{position:absolute;top:10px;right:12px;font-size:11px;font-weight:600;color:var(--t4)}
+.prod-rank.top{color:var(--primary)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- 图标供给：solo-img-line-cy-icon-provisioner · ep 集合（Element 系线性图标，MIT）· Iconify API 取用落缓存 · 一套贯穿 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-odometer" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896"/><path fill="currentColor" d="M192 512a320 320 0 1 1 640 0a32 32 0 1 1-64 0a256 256 0 1 0-512 0a32 32 0 0 1-64 0"/><path fill="currentColor" d="M570.4 627.8a96 96 0 1 1-60.8-19.8l61-187.8a32 32 0 1 1 60.8 19.8zm-68.3 106.7a32 32 0 1 0 19.8-61a32 32 0 0 0-19.8 61"/></symbol>
+<symbol id="i-shop" viewBox="0 0 1024 1024"><path fill="currentColor" d="M704 704h64v192H256V704h64v64h384zm188.5-152.2c2 7.8 3.5 15.8 3.5 24.2a96 96 0 1 1-192 0a96 96 0 1 1-192 0a96 96 0 1 1-192 0a96 96 0 1 1-192 0c0-8.4 1.4-16.4 3.4-24.2L192 128h640z"/></symbol>
+<symbol id="i-milk-tea" viewBox="0 0 1024 1024"><path fill="currentColor" d="M416 128V96a96 96 0 0 1 96-96h128a32 32 0 1 1 0 64H512a32 32 0 0 0-32 32v32h320a96 96 0 0 1 11.7 191.3l-39.7 581a64 64 0 0 1-63.8 59.7H315.8a64 64 0 0 1-63.9-59.6l-39.6-581.1A96 96 0 0 1 224 128zM276.5 320l39.3 576h392.4l4.8-70.8a224 224 0 0 1 30-439.8l4.5-65.4zM224 256h576a32 32 0 1 0 0-64H224a32 32 0 0 0 0 64m493.4 503.9l21.2-309.1a160 160 0 0 0-21.2 309"/></symbol>
+<symbol id="i-document" viewBox="0 0 1024 1024"><path fill="currentColor" d="M832 384H576V128H192v768h640zm-26.5-64L640 154.5V320zM160 64h480l256 256v608a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32m160 448h384v64H320zm0-192h160v64H320zm0 384h384v64H320z"/></symbol>
+<symbol id="i-user" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 512a192 192 0 1 0 0-384a192 192 0 0 0 0 384m0 64a256 256 0 1 1 0-512a256 256 0 0 1 0 512m320 320v-96a96 96 0 0 0-96-96H288a96 96 0 0 0-96 96v96a32 32 0 1 1-64 0v-96a160 160 0 0 1 160-160h448a160 160 0 0 1 160 160v96a32 32 0 1 1-64 0"/></symbol>
+<symbol id="i-box" viewBox="0 0 1024 1024"><path fill="currentColor" d="M317 128L128 344v552h768V344L707 128zm-14.5-64h419a32 32 0 0 1 24 10.9l206.6 236A32 32 0 0 1 960 332v596a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V332a32 32 0 0 1 8-21L278.3 75a32 32 0 0 1 24.1-11"/><path fill="currentColor" d="M64 320h896v64H64z"/><path fill="currentColor" d="M448 327.9V640h128V327.9L526 128h-28zM448 64h128l64 256v352a32 32 0 0 1-32 32H416a32 32 0 0 1-32-32V320z"/></symbol>
+<symbol id="i-shopping-cart" viewBox="0 0 1024 1024"><path fill="currentColor" d="M432 928a48 48 0 1 1 0-96a48 48 0 0 1 0 96m320 0a48 48 0 1 1 0-96a48 48 0 0 1 0 96M96 128a32 32 0 0 1 0-64h160a32 32 0 0 1 31.4 25.7L320.6 256H928a32 32 0 0 1 31.3 38.7l-96 448A32 32 0 0 1 832 768H384a32 32 0 0 1-31.4-25.7L229.8 128zm314.2 576h396l82.2-384h-555z"/></symbol>
+<symbol id="i-trend-charts" viewBox="0 0 1024 1024"><path fill="currentColor" d="M128 896V128h768v768zm291.7-327.3l128 102.4L728 469.3l-48-42.6l-139.7 156.6l-128-102.4L232 682.7l47.8 42.6zM816 352a48 48 0 1 0-96 0a48 48 0 0 0 96 0"/></symbol>
+<symbol id="i-avatar" viewBox="0 0 1024 1024"><path fill="currentColor" d="M628.7 528.9A416 416 0 0 1 928 928H96a416 416 0 0 1 299.3-399.1L512 704zM720 304a208 208 0 1 1-416 0a208 208 0 0 1 416 0"/></symbol>
+<symbol id="i-lock" viewBox="0 0 1024 1024"><path fill="currentColor" d="M224 448a32 32 0 0 0-32 32v384a32 32 0 0 0 32 32h576a32 32 0 0 0 32-32V480a32 32 0 0 0-32-32zm0-64h576a96 96 0 0 1 96 96v384a96 96 0 0 1-96 96H224a96 96 0 0 1-96-96V480a96 96 0 0 1 96-96"/><path fill="currentColor" d="M512 544a32 32 0 0 1 32 32v192a32 32 0 1 1-64 0V576a32 32 0 0 1 32-32m192-160v-64a192 192 0 1 0-384 0v64zM512 64a256 256 0 0 1 256 256v128H256V320A256 256 0 0 1 512 64"/></symbol>
+<symbol id="i-setting" viewBox="0 0 1024 1024"><path fill="currentColor" d="M600.7 64a32 32 0 0 1 30.5 22.2l35.2 109.4a348 348 0 0 1 42.4 24.5l112.4-24.2a32 32 0 0 1 34.4 15.4l88.7 153.5a32 32 0 0 1-4 37.5l-77.1 85.1a357 357 0 0 1 0 49l77 85.3a32 32 0 0 1 4.1 37.5l-88.7 153.6a32 32 0 0 1-34.4 15.3l-112.4-24.2q-20.2 13.6-42.4 24.5l-35.2 109.4a32 32 0 0 1-30.5 22.2H423.3a32 32 0 0 1-30.5-22.2l-35.1-109.3a352 352 0 0 1-42.6-24.7l-112.3 24.3a32 32 0 0 1-34.4-15.4L79.7 659.2a32 32 0 0 1 4-37.5l77.1-85.3a357 357 0 0 1 0-48.8l-77-85.3a32 32 0 0 1-4.1-37.5l88.7-153.6a32 32 0 0 1 34.4-15.3l112.3 24.3a355 355 0 0 1 42.6-24.7l35.2-109.3A32 32 0 0 1 423.2 64zm-23.4 64H446.7l-36.3 113l-24.5 12a294 294 0 0 0-34.9 20.2l-22.6 15.3l-116.2-25l-65.3 113l79.7 88.3l-2 27.1a293 293 0 0 0 0 40.2l2 27.1l-79.8 88.2L212 760.6l116.2-25l22.7 15.2a294 294 0 0 0 34.8 20.1l24.5 12L446.7 896h130.7L614 782.8l24.4-11.9a288 288 0 0 0 34.8-20l22.6-15.3l116.3 25l65.2-113.2l-79.7-88.2l2-27.1a293 293 0 0 0 0-40.3l-2-27.1l79.8-88.1L812 263.4l-116.3 25l-22.6-15.2a288 288 0 0 0-34.8-20.1L614 241zM512 320a192 192 0 1 1 0 384a192 192 0 0 1 0-384m0 64a128 128 0 1 0 0 256a128 128 0 0 0 0-256"/></symbol>
+<symbol id="i-fold" viewBox="0 0 1024 1024"><path fill="currentColor" d="M896 192H128v128h768zm0 256H384v128h512zm0 256H128v128h768zM320 384L128 512l192 128z"/></symbol>
+<symbol id="i-expand" viewBox="0 0 1024 1024"><path fill="currentColor" d="M128 192h768v128H128zm0 256h512v128H128zm0 256h768v128H128zm576-352l192 160l-192 128z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64a64 64 0 0 1 64 64v64H448v-64a64 64 0 0 1 64-64"/><path fill="currentColor" d="M256 768h512V448a256 256 0 1 0-512 0zm256-640a320 320 0 0 1 320 320v384H192V448a320 320 0 0 1 320-320"/><path fill="currentColor" d="M96 768h832q32 0 32 32t-32 32H96q-32 0-32-32t32-32m352 128h128a64 64 0 0 1-128 0"/></symbol>
+<symbol id="i-sunny" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 704a192 192 0 1 0 0-384a192 192 0 0 0 0 384m0 64a256 256 0 1 1 0-512a256 256 0 0 1 0 512m0-704a32 32 0 0 1 32 32v64a32 32 0 0 1-64 0V96a32 32 0 0 1 32-32m0 768a32 32 0 0 1 32 32v64a32 32 0 1 1-64 0v-64a32 32 0 0 1 32-32M195.2 195.2a32 32 0 0 1 45.2 0l45.3 45.2a32 32 0 1 1-45.3 45.3l-45.2-45.3a32 32 0 0 1 0-45.2m543.1 543.1a32 32 0 0 1 45.3 0l45.2 45.3a32 32 0 0 1-45.2 45.2l-45.3-45.2a32 32 0 0 1 0-45.3M64 512a32 32 0 0 1 32-32h64a32 32 0 0 1 0 64H96a32 32 0 0 1-32-32m768 0a32 32 0 0 1 32-32h64a32 32 0 1 1 0 64h-64a32 32 0 0 1-32-32M195.2 828.8a32 32 0 0 1 0-45.2l45.2-45.3a32 32 0 0 1 45.3 45.3l-45.3 45.2a32 32 0 0 1-45.2 0m543.1-543.1a32 32 0 0 1 0-45.3l45.3-45.2a32 32 0 0 1 45.2 45.2l-45.2 45.3a32 32 0 0 1-45.3 0"/></symbol>
+<symbol id="i-moon" viewBox="0 0 1024 1024"><path fill="currentColor" d="M240.4 240.4A384 384 0 1 0 800 766.1a448 448 0 0 1-542-542a391 391 0 0 0-17.5 16.3m181.1 362.1a384 384 0 0 0 525.6 16.4a448 448 0 1 1-542-542.1a384 384 0 0 0 16.4 525.7"/></symbol>
+<symbol id="i-full-screen" viewBox="0 0 1024 1024"><path fill="currentColor" d="m160 96l192 .3a32 32 0 0 1 0 64l-192-.2V352a32 32 0 0 1-64 0V96zm0 832H96V672a32 32 0 1 1 64 0v192l192-.3a32 32 0 1 1 0 64zM864 96h64v256a32 32 0 1 1-64 0V160l-192 .3a32 32 0 1 1 0-64zm0 832l-192-.3a32 32 0 0 1 0-64l192 .2V672a32 32 0 1 1 64 0v256z"/></symbol>
+<symbol id="i-search" viewBox="0 0 1024 1024"><path fill="currentColor" d="m795.9 750.7l125 125a32 32 0 0 1-45.3 45.2l-125-125a416 416 0 1 1 45.3-45.2M480 832a352 352 0 1 0 0-704a352 352 0 0 0 0 704"/></symbol>
+<symbol id="i-close" viewBox="0 0 1024 1024"><path fill="currentColor" d="M764.3 214.6L512 466.9L259.7 214.6a32 32 0 0 0-45.1 45.1L466.8 512L214.5 764.2a32 32 0 1 0 45.1 45.2L512 557.2l252.3 252.3a32 32 0 0 0 45.1-45.1L557.1 512l252.3-252.4a32 32 0 1 0-45.1-45.2z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 1024 1024"><path fill="currentColor" d="M771.8 794.9A384 384 0 0 1 128 512h64a320 320 0 0 0 555.7 216.4h-93a32 32 0 1 1 0-64h149a32 32 0 0 1 32 32v149a32 32 0 1 1-64 0zM276.3 295.6h93a32 32 0 0 1 0 64H220.2a32 32 0 0 1-32-32v-149a32 32 0 0 1 64 0V229a384 384 0 0 1 644 282.9h-64a320 320 0 0 0-555.8-216.4z"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 1024 1024"><path fill="currentColor" d="M831.9 340.9L512 652.7L192.1 340.9a30.6 30.6 0 0 0-42.7 0a29 29 0 0 0 0 41.6l340.3 331.7a32 32 0 0 0 44.6 0l340.3-331.7a29 29 0 0 0 0-41.7a30.6 30.6 0 0 0-42.7 0z"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 1024 1024"><path fill="currentColor" d="M488.8 344.3L149 701a32 32 0 0 0 0 44.2l.4.3a29.4 29.4 0 0 0 42.7 0l320-335.8l319.8 335.8a29.4 29.4 0 0 0 42.7 0l.4-.3a32 32 0 0 0 0-44.2L535.2 344.3a32 32 0 0 0-46.4 0"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 1024 1024"><path fill="currentColor" d="M609.4 149.4L277.8 489.6a32 32 0 0 0 0 44.7l331.6 340.3a29 29 0 0 0 41.7 0a30.6 30.6 0 0 0 0-42.7l-311.8-320L651 192.1a30.6 30.6 0 0 0 0-42.7a29 29 0 0 0-41.7 0"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 1024 1024"><path fill="currentColor" d="M340.9 149.3a30.6 30.6 0 0 0 0 42.8L652.7 512L341 831.9a30.6 30.6 0 0 0 0 42.7a29 29 0 0 0 41.7 0l331.6-340.3a32 32 0 0 0 0-44.6L382.6 149.4a29 29 0 0 0-41.7 0z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 1024 1024"><path fill="currentColor" d="M128 384v512h768V192H768v32a32 32 0 1 1-64 0v-32H320v32a32 32 0 0 1-64 0v-32H128v128h768v64zm192-256h384V96a32 32 0 1 1 64 0v32h160a32 32 0 0 1 32 32v768a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32h160V96a32 32 0 0 1 64 0zm-32 384h64a32 32 0 0 1 0 64h-64a32 32 0 0 1 0-64m0 192h64a32 32 0 1 1 0 64h-64a32 32 0 1 1 0-64m192-192h64a32 32 0 0 1 0 64h-64a32 32 0 0 1 0-64m0 192h64a32 32 0 1 1 0 64h-64a32 32 0 1 1 0-64m192-192h64a32 32 0 0 1 0 64h-64a32 32 0 0 1 0-64m0 192h64a32 32 0 1 1 0 64h-64a32 32 0 1 1 0-64"/></symbol>
+<symbol id="i-add" viewBox="0 0 1024 1024"><path fill="currentColor" d="M480 480V128a32 32 0 0 1 64 0v352h352a32 32 0 1 1 0 64H544v352a32 32 0 1 1-64 0V544H128a32 32 0 0 1 0-64z"/></symbol>
+<symbol id="i-download" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 832h704a32 32 0 1 1 0 64H160a32 32 0 1 1 0-64m384-253.7L780.3 342l45.2 45.2L508.8 704L192 387.2l45.2-45.2L480 584.7V128h64z"/></symbol>
+<symbol id="i-delete" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 256H96a32 32 0 0 1 0-64h256V96a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32v96h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32zm448-64v-64H416v64zM224 896h576V256H224zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32m192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32"/></symbol>
+<symbol id="i-edit" viewBox="0 0 1024 1024"><path fill="currentColor" d="M832 512a32 32 0 1 1 64 0v352a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32h352a32 32 0 0 1 0 64H192v640h640z"/><path fill="currentColor" d="m470 554.2l52.8-7.5L847 222.4a32 32 0 1 0-45.2-45.2L477.4 501.4l-7.5 52.8zm422.4-422.4a96 96 0 0 1 0 135.8L560.5 599.5a32 32 0 0 1-18.1 9l-105.6 15.2a32 32 0 0 1-36.2-36.2l15-105.6a32 32 0 0 1 9.1-18.2l332-331.8a96 96 0 0 1 135.7 0z"/></symbol>
+<symbol id="i-view" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 160c320 0 512 352 512 352S832 864 512 864S0 512 0 512s192-352 512-352m0 64c-225.3 0-384.1 208-436.8 288c52.6 79.9 211.5 288 436.8 288s384.1-208 436.8-288C896.2 432.1 737.3 224 512 224m0 64a224 224 0 1 1 0 448a224 224 0 0 1 0-448m0 64a160 160 0 0 0-160 160c0 88.2 71.7 160 160 160s160-71.8 160-160s-71.7-160-160-160"/></symbol>
+<symbol id="i-more" viewBox="0 0 1024 1024"><path fill="currentColor" d="M176 416a112 112 0 1 0 0 224a112 112 0 0 0 0-224m0 64a48 48 0 1 1 0 96a48 48 0 0 1 0-96m336-64a112 112 0 1 1 0 224a112 112 0 0 1 0-224m0 64a48 48 0 1 0 0 96a48 48 0 0 0 0-96m336-64a112 112 0 1 1 0 224a112 112 0 0 1 0-224m0 64a48 48 0 1 0 0 96a48 48 0 0 0 0-96"/></symbol>
+<symbol id="i-operation" viewBox="0 0 1024 1024"><path fill="currentColor" d="M389.4 768a96 96 0 0 1 181.2 0H896v64H570.6a96 96 0 0 1-181.2 0H128v-64zm192-288a96 96 0 0 1 181.2 0H896v64H762.6a96 96 0 0 1-181.2 0H128v-64zm-320-288a96 96 0 0 1 181.2 0H896v64H442.6a96 96 0 0 1-181.2 0H128v-64z"/></symbol>
+<symbol id="i-caret-top" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 320L192 704h640z"/></symbol>
+<symbol id="i-caret-bottom" viewBox="0 0 1024 1024"><path fill="currentColor" d="m192 384l320 384l320-384z"/></symbol>
+<symbol id="i-money" viewBox="0 0 1024 1024"><path fill="currentColor" d="M256 640v192h640V384H768v-64h151c14.2 0 19.4 1.5 24.6 4.3a29 29 0 0 1 12.2 12c2.7 5.3 4.2 10.5 4.2 24.7v494c0 14.2-1.5 19.4-4.3 24.6a29 29 0 0 1-12 12.2c-5.3 2.7-10.5 4.2-24.7 4.2H233c-14.2 0-19.4-1.5-24.6-4.3a29 29 0 0 1-12.2-12c-2.7-5.3-4.2-10.5-4.2-24.7V640z"/><path fill="currentColor" d="M768 192H128v448h640zm64-23v494c0 14.2-1.5 19.4-4.3 24.6a29 29 0 0 1-12 12.2c-5.3 2.7-10.5 4.2-24.7 4.2H105c-14.2 0-19.4-1.5-24.6-4.3a29 29 0 0 1-12.2-12c-2.7-5.3-4.2-10.5-4.2-24.7V169c0-14.2 1.5-19.4 4.3-24.6a29 29 0 0 1 12-12.2c5.3-2.7 10.5-4.2 24.7-4.2h686c14.2 0 19.4 1.5 24.6 4.3a29 29 0 0 1 12.1 12c2.8 5.3 4.2 10.5 4.2 24.7z"/><path fill="currentColor" d="M448 576a160 160 0 1 1 0-320a160 160 0 0 1 0 320m0-64a96 96 0 1 0 0-192a96 96 0 0 0 0 192"/></symbol>
+<symbol id="i-shopping-bag" viewBox="0 0 1024 1024"><path fill="currentColor" d="M704 320v96a32 32 0 0 1-32 32h-32V320H384v128h-32a32 32 0 0 1-32-32v-96H192v576h640V320zm-384-64a192 192 0 1 1 384 0h160a32 32 0 0 1 32 32v640a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V288a32 32 0 0 1 32-32zm64 0h256a128 128 0 1 0-256 0"/><path fill="currentColor" d="M192 704h640v64H192z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 1024 1024"><path fill="currentColor" d="M480 896V702a256 256 0 0 1-216-190h-32.6a96 96 0 0 1-92-68.4L93.7 290.9a76.8 76.8 0 0 1 73.6-98.9H256V96a32 32 0 0 1 32-32h448a32 32 0 0 1 32 32v96h88.8a76.8 76.8 0 0 1 73.6 98.9l-46 152.6a96 96 0 0 1-91.8 68.5h-32.7A256 256 0 0 1 544 702v194h128a32 32 0 1 1 0 64H352a32 32 0 1 1 0-64zm224-448V128H320v320a192 192 0 1 0 384 0m64 0h24.6a32 32 0 0 0 30.6-22.8l45.9-152.8a12.8 12.8 0 0 0-12.3-16.4H768zm-512 0V256h-88.8a12.8 12.8 0 0 0-12.3 16.4l45.9 152.8a32 32 0 0 0 30.6 22.8z"/></symbol>
+<symbol id="i-timer" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 896a320 320 0 1 0 0-640a320 320 0 0 0 0 640m0 64a384 384 0 1 1 0-768a384 384 0 0 1 0 768"/><path fill="currentColor" d="M512 320a32 32 0 0 1 32 32l-.5 224a32 32 0 1 1-64 0l.5-224a32 32 0 0 1 32-32"/><path fill="currentColor" d="M448 576a64 64 0 1 0 128 0a64 64 0 1 0-128 0m96-448v128h-64V128h-96a32 32 0 0 1 0-64h256a32 32 0 1 1 0 64z"/></symbol>
+<symbol id="i-notebook" viewBox="0 0 1024 1024"><path fill="currentColor" d="M192 128v768h640V128zm-32-64h704a32 32 0 0 1 32 32v832a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32"/><path fill="currentColor" d="M672 128h64v768h-64zM96 192h128q32 0 32 32t-32 32H96q-32 0-32-32t32-32m0 192h128q32 0 32 32t-32 32H96q-32 0-32-32t32-32m0 192h128q32 0 32 32t-32 32H96q-32 0-32-32t32-32m0 192h128q32 0 32 32t-32 32H96q-32 0-32-32t32-32"/></symbol>
+<symbol id="i-warning" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64a448 448 0 1 1 0 896a448 448 0 0 1 0-896m0 832a384 384 0 0 0 0-768a384 384 0 0 0 0 768m48-176a48 48 0 1 1-96 0a48 48 0 0 1 96 0m-48-464a32 32 0 0 1 32 32v288a32 32 0 0 1-64 0V288a32 32 0 0 1 32-32"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896"/><path fill="currentColor" d="M745.3 361.3a32 32 0 0 1 45.4 45.4l-288 288a32 32 0 0 1-45.4 0l-160-160a32 32 0 1 1 45.4-45.4L480 626.8z"/></symbol>
+<symbol id="i-circle-close" viewBox="0 0 1024 1024"><path fill="currentColor" d="m466.8 512l-90.5-90.5a32 32 0 0 1 45.2-45.2l90.5 90.5l90.5-90.5a32 32 0 1 1 45.2 45.2L557.2 512l90.5 90.5a32 32 0 1 1-45.2 45.2L512 557.2l-90.5 90.5a32 32 0 0 1-45.2-45.2z"/><path fill="currentColor" d="M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896"/></symbol>
+<symbol id="i-info-filled" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64a448 448 0 1 1 0 896a448 448 0 0 1 0-896m67.2 275c33.3 0 60.3-23 60.3-57.3s-27-57.3-60.3-57.3s-60.2 23-60.2 57.3s27 57.4 60.2 57.4m11.7 360.1c0-6.8 2.4-24.6 1-34.8L539.3 725c-10.9 11.4-24.5 19.4-30.9 17.3a13 13 0 0 1-8.2-14.7l87.6-277c7.2-35.2-12.5-67.2-54.3-71.3c-44 0-109 44.7-148.5 101.5c0 6.8-1.3 23.6 0 33.8l52.6-60.6c11-11.4 23.6-19.4 30-17.2a13 13 0 0 1 7.8 16.1l-87 275.7c-10 32.2 9 63.8 55.1 71c67.9 0 108-43.6 147.5-100.4z"/></symbol>
+<symbol id="i-promotion" viewBox="0 0 1024 1024"><path fill="currentColor" d="m64 448l832-320l-128 704l-446-243.3L832 192L242.8 545.5zm256 512V657l192 111z"/></symbol>
+<symbol id="i-van" viewBox="0 0 1024 1024"><path fill="currentColor" d="M128.9 736H96a32 32 0 0 1-32-32V224a32 32 0 0 1 32-32h576a32 32 0 0 1 32 32v96h164.5a32 32 0 0 1 31.7 27.1l54.1 352a32 32 0 0 1-31.6 36.9h-91.5a144 144 0 1 1-286.3 0H415.1a144 144 0 1 1-286.3 0zm23.4-64a144 144 0 0 1 239.4 0h176.6c17.1-25.6 42.3-45.4 71.8-55.8V256H128v416zm655.4 0h77.7l-19.7-128H704v64.9A144 144 0 0 1 807.7 672M856 480l-14.7-96H704v96zM688 832a80 80 0 1 0 0-160a80 80 0 0 0 0 160m-416 0a80 80 0 1 0 0-160a80 80 0 0 0 0 160"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 1024 1024"><path fill="currentColor" d="M640 832H64V640a128 128 0 1 0 0-256V192h576v160h64V192h256v192a128 128 0 1 0 0 256v192H704V672h-64zm0-416v192h64V416z"/></symbol>
+<symbol id="i-location" viewBox="0 0 1024 1024"><path fill="currentColor" d="M800 416a288 288 0 1 0-576 0c0 118.1 94.5 272.1 288 456.6C705.5 688 800 534 800 416M512 960Q160 640 160 416a352 352 0 0 1 704 0q0 224-352 544"/><path fill="currentColor" d="M512 512a96 96 0 1 0 0-192a96 96 0 0 0 0 192m0 64a160 160 0 1 1 0-320a160 160 0 0 1 0 320"/></symbol>
+<symbol id="i-phone" viewBox="0 0 1024 1024"><path fill="currentColor" d="m79.4 432.3l512.3 512.3a32 32 0 0 0 35.2 6.8L880.4 843a32 32 0 0 0 10-52L736.5 637a32 32 0 0 0-37-6l-69.8 35l-271.6-271.7l35-69.8a32 32 0 0 0-6-37l-154-153.8a32 32 0 0 0-52 10L72.5 397.1a32 32 0 0 0 6.8 35.2zm60.4-30l81.6-190l104.2 104.2l-24.7 49.2l-20.6 41.2l32.6 32.7L584.4 711l32.7 32.6l41.2-20.6l49.3-24.6l104.2 104.1L621.7 884zM512 320v-64a256 256 0 0 1 256 256h-64a192 192 0 0 0-192-192m0-192V64a448 448 0 0 1 448 448h-64a384 384 0 0 0-384-384"/></symbol>
+<symbol id="i-office-building" viewBox="0 0 1024 1024"><path fill="currentColor" d="M192 128v704h384V128zm-32-64h448a32 32 0 0 1 32 32v768a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32"/><path fill="currentColor" d="M256 256h256v64H256zm0 192h256v64H256zm0 192h256v64H256zm384-128h128v64H640zm0 128h128v64H640zM64 832h896v64H64z"/><path fill="currentColor" d="M640 384v448h192V384zm-32-64h256a32 32 0 0 1 32 32v512a32 32 0 0 1-32 32H608a32 32 0 0 1-32-32V352a32 32 0 0 1 32-32"/></symbol>
+<symbol id="i-switch-button" viewBox="0 0 1024 1024"><path fill="currentColor" d="M352 159.9v70.5a352 352 0 1 0 320 0v-70.5A416.1 416.1 0 0 1 512 960a416 416 0 0 1-160-800.1"/><path fill="currentColor" d="M512 64q32 0 32 32v320q0 32-32 32t-32-32V96q0-32 32-32"/></symbol>
+<symbol id="i-check" viewBox="0 0 1024 1024"><path fill="currentColor" d="M406.7 707L195.8 496.2a32 32 0 1 0-45.2 45.2l256 256l512-512a32 32 0 0 0-45.3-45.2L406.6 706.9z"/></symbol>
+<symbol id="i-star" viewBox="0 0 1024 1024"><path fill="currentColor" d="m512 747.8l228.2 120a6.4 6.4 0 0 0 9.2-6.7L706 607l184.5-180a6.4 6.4 0 0 0-3.5-10.8L632 379L517.7 147.9a6.4 6.4 0 0 0-11.6 0l-114 231.2L137 416a6.4 6.4 0 0 0-3.5 11L318 607l-43.6 254a6.4 6.4 0 0 0 9.3 6.8zM313.6 924.5a70.4 70.4 0 0 1-102.1-74.3l37.8-220.9L89 473a70.4 70.4 0 0 1 39-120.1l221.8-32.3l99.2-201a70.4 70.4 0 0 1 126.2 0l99.2 201L896.2 353a70.4 70.4 0 0 1 39 120L774.7 629.5l38 220.9a70.4 70.4 0 0 1-102.2 74.2L512 820.1z"/></symbol>
+<symbol id="i-goods" viewBox="0 0 1024 1024"><path fill="currentColor" d="M320 288v-22.3C320 154.7 405.5 64 512 64s192 90.7 192 201.7V288h131a32 32 0 0 1 31.9 28.8l57.6 576a32 32 0 0 1-31.8 35.2H131.3a32 32 0 0 1-31.8-35.2l57.6-576A32 32 0 0 1 189 288zm64 0h256v-22.3c0-76.5-57.7-137.7-128-137.7s-128 61.2-128 137.7zm-64 64H218l-51.3 512h690.6L806 352H704v96a32 32 0 1 1-64 0v-96H384v96a32 32 0 0 1-64 0z"/></symbol>
+<symbol id="i-coffee-cup" viewBox="0 0 1024 1024"><path fill="currentColor" d="M768 192a192 192 0 1 1-8 383.8A256 256 0 0 1 512 768H320A256 256 0 0 1 64 512V160a32 32 0 0 1 32-32h640a32 32 0 0 1 32 32zm0 64v256a128 128 0 1 0 0-256M96 832h640a32 32 0 1 1 0 64H96a32 32 0 1 1 0-64m32-640v320a192 192 0 0 0 192 192h192a192 192 0 0 0 192-192V192z"/></symbol>
+<symbol id="i-apple" viewBox="0 0 1024 1024"><path fill="currentColor" d="M599.9 203.8a189 189 0 0 1 64.4-4.7l2.6.1c31.1 1 51.2 4.1 79.5 16.4c37.6 16 74.5 45 111.5 89.3c96.3 115.3 82.7 372.8-34.8 521.7c-7.7 9.8-32 41.6-30.7 40a427 427 0 0 1-30.1 35.7c-31.2 32.6-65.3 49.3-110 50c-31.4.7-53.6-5.2-84.4-18.7l-6.5-2.8c-21-9.3-30.6-12-47.3-12c-18.1 0-28.6 3-51.1 12.7l-6.5 2.8c-28.4 12.3-48.3 18-76.1 19.2c-74.2 2.8-117-38-180.7-132.1C103 679.3 67 472 144.7 335c46.2-82 129.9-133.7 220.6-135c32.8-.6 60.3 6.8 99.7 22.7a426 426 0 0 0 37.3 14.2q24.4-30.3 34.6-50.2q20.4-39.5 40.7-100.8a32 32 0 1 1 60.8 20.2a837 837 0 0 1-38.5 97.7m-51.5 78a1161 1161 0 0 1-52 58.9a32 32 0 1 1-46.7-43.8l12.3-13.3c-28-11.2-61.2-26.6-95.7-26c-70.4 1-135.3 41.5-171.6 105.7C121.6 492.6 176 684.2 247.3 789c34.8 51.3 76.3 109 131 107c52.4-2.2 72.3-34.8 135.8-34.8s81.3 34.7 137 33.6c56.4-1.1 75.7-39 126.8-103.9c108-136.8 108-362.7 35.8-449S689 257.6 662 256.6c-41.5-4.3-81.6 12.5-113.6 25.2"/></symbol>
+<symbol id="i-lollipop" viewBox="0 0 1024 1024"><path fill="currentColor" d="M513.3 448a64 64 0 1 1 76.5 49.7A96 96 0 0 0 768 448h64a160 160 0 0 1-320 0zm-127-29.7a256 256 0 1 0 43.5-180.5A256 256 0 0 1 832 448h-64a192 192 0 0 0-381.7-29.7M492 667.8L285.7 874A96 96 0 0 1 150 738.3L356.2 532A320 320 0 1 1 492 667.8m-54.5-36a322 322 0 0 1-45.2-45.3l-197.1 197a32 32 0 1 0 45.2 45.3l197.1-197.1z"/></symbol>
+<symbol id="i-ice-cream" viewBox="0 0 1024 1024"><path fill="currentColor" d="M128.6 448a208 208 0 0 1 193.6-191.6A224 224 0 0 1 767.4 272a208 208 0 0 1 127.4 176h1.2L548.8 983.7a32 32 0 0 1-53.2.7L128 448zm64.3 0h286.2a144 144 0 0 0-286.2 0m351.4 0h286.2a144 144 0 0 0-286.2 0m-294.9 64l271.8 396.6l257-396.6zm262.3-159.4a208 208 0 0 1 189.2-96.2a160 160 0 0 0-314.8 5.7c52.6 13 97.3 46 125.6 90.5"/></symbol>
+<symbol id="i-histogram" viewBox="0 0 1024 1024"><path fill="currentColor" d="M416 896V128h192v768zm-288 0V448h192v448zm576 0V320h192v576z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896"/><path fill="currentColor" d="M480 256a32 32 0 0 1 32 32v256a32 32 0 0 1-64 0V288a32 32 0 0 1 32-32"/><path fill="currentColor" d="M480 512h256q32 0 32 32t-32 32H480q-32 0-32-32t32-32"/></symbol>
+<symbol id="i-service" viewBox="0 0 1024 1024"><path fill="currentColor" d="M864 409.6A192 192 0 0 1 826.1 759A256 256 0 0 1 576 960h-96a32 32 0 1 1 0-64h96a192 192 0 0 0 181.1-128H736a32 32 0 0 1-32-32V416a32 32 0 0 1 32-32h32q15.5 0 30.5 2.4a288 288 0 0 0-573 0A193 193 0 0 1 256 384h32a32 32 0 0 1 32 32v320a32 32 0 0 1-32 32h-32a192 192 0 0 1-96-358.4a352 352 0 0 1 704 0M256 448a128 128 0 1 0 0 256zm640 128a128 128 0 0 0-128-128v256a128 128 0 0 0 128-128"/></symbol>
+<symbol id="i-discount" viewBox="0 0 1024 1024"><path fill="currentColor" d="M224 704h576V318.3L552.5 115.8a64 64 0 0 0-81 0L224 318.3zm0 64v128h576V768zM593 66.3l259.2 212.1a32 32 0 0 1 11.8 24.8V928a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32V303.2a32 32 0 0 1 11.7-24.8L431 66.3a128 128 0 0 1 162.1 0"/><path fill="currentColor" d="M512 448a64 64 0 1 0 0-128a64 64 0 0 0 0 128m0 64a128 128 0 1 1 0-256a128 128 0 0 1 0 256"/></symbol>
+<symbol id="i-coin" viewBox="0 0 1024 1024"><path fill="currentColor" d="m162 580.7l29.8 59c-20.5 20-31.8 42-31.8 64.3c0 82.3 155.3 160 352 160s352-77.7 352-160c0-22.3-11.4-44.2-31.8-64.3l30.5-58.5C903.9 615.8 928 657.7 928 704c0 129.7-188.5 224-416 224S96 833.7 96 704c0-46.6 24.3-88.6 66-123.3"/><path fill="currentColor" d="m162 388.7l29.8 59c-20.5 20.1-31.8 42-31.8 64.3c0 82.3 155.3 160 352 160s352-77.7 352-160c0-22.3-11.4-44.2-31.8-64.3l30.5-58.5C903.9 423.8 928 465.7 928 512c0 129.7-188.5 224-416 224S96 641.7 96 512c0-46.6 24.3-88.6 66-123.3"/><path fill="currentColor" d="M512 544c-227.5 0-416-94.3-416-224S284.5 96 512 96s416 94.3 416 224s-188.5 224-416 224m0-64c196.7 0 352-77.7 352-160S708.7 160 512 160s-352 77.7-352 160s155.3 160 352 160"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 1024 1024"><path fill="currentColor" d="M640 288h-64V128H128v704h384v32a32 32 0 0 0 32 32H96a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32h512a32 32 0 0 1 32 32z"/><path fill="currentColor" d="M128 320v512h768V320zm-32-64h832a32 32 0 0 1 32 32v576a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V288a32 32 0 0 1 32-32"/><path fill="currentColor" d="M704 640a64 64 0 1 1 0-128a64 64 0 0 1 0 128"/></symbol>
+<symbol id="i-present" viewBox="0 0 1024 1024"><path fill="currentColor" d="M480 896V640H192v-64h288V320H192v576zm64 0h288V320H544v256h288v64H544zM128 256h768v672a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32z"/><path fill="currentColor" d="M96 256h832q32 0 32 32t-32 32H96q-32 0-32-32t32-32"/><path fill="currentColor" d="M416 256a64 64 0 1 0 0-128a64 64 0 0 0 0 128m0 64a128 128 0 1 1 0-256a128 128 0 0 1 0 256"/><path fill="currentColor" d="M608 256a64 64 0 1 0 0-128a64 64 0 0 0 0 128m0 64a128 128 0 1 1 0-256a128 128 0 0 1 0 256"/></symbol>
+<symbol id="i-flag" viewBox="0 0 1024 1024"><path fill="currentColor" d="M288 128h608L736 384l160 256H288v320h-96V64h96z"/></symbol>
+<symbol id="i-finished" viewBox="0 0 1024 1024"><path fill="currentColor" d="M280.8 753.7L691.5 167a32 32 0 1 1 52.4 36.7L314.2 817.5a32 32 0 0 1-45.4 7.3L38.4 652a32 32 0 0 1 38.4-51.2zM736 448a32 32 0 1 1 0-64h192a32 32 0 1 1 0 64zM608 640a32 32 0 0 1 0-64h320a32 32 0 1 1 0 64zM480 832a32 32 0 1 1 0-64h448a32 32 0 1 1 0 64z"/></symbol>
+<symbol id="i-set-up" viewBox="0 0 1024 1024"><path fill="currentColor" d="M224 160a64 64 0 0 0-64 64v576a64 64 0 0 0 64 64h576a64 64 0 0 0 64-64V224a64 64 0 0 0-64-64zm0-64h576a128 128 0 0 1 128 128v576a128 128 0 0 1-128 128H224A128 128 0 0 1 96 800V224A128 128 0 0 1 224 96"/><path fill="currentColor" d="M384 416a64 64 0 1 0 0-128a64 64 0 0 0 0 128m0 64a128 128 0 1 1 0-256a128 128 0 0 1 0 256"/><path fill="currentColor" d="M480 320h256q32 0 32 32t-32 32H480q-32 0-32-32t32-32m160 416a64 64 0 1 0 0-128a64 64 0 0 0 0 128m0 64a128 128 0 1 1 0-256a128 128 0 0 1 0 256"/><path fill="currentColor" d="M288 640h256q32 0 32 32t-32 32H288q-32 0-32-32t32-32"/></symbol>
+<symbol id="i-tools" viewBox="0 0 1024 1024"><path fill="currentColor" d="M764.4 254.7A352 352 0 0 1 850.8 404H960v192H850.8a352 352 0 0 1-86.4 149.4l54.7 94.7L653 936l-54.6-94.7a353 353 0 0 1-172.5 0L371 936l-166-96l54.7-94.7A352 352 0 0 1 173.2 596H64V404h109.2a352 352 0 0 1 86.4-149.3L204.8 160L371 64h.2l54.7 94.6a353 353 0 0 1 172.4 0L652.8 64h.1l166.3 96zM704 500a192 192 0 1 0-384 0a192 192 0 0 0 384 0"/></symbol>
+<symbol id="i-rank" viewBox="0 0 1024 1024"><path fill="currentColor" d="m186.5 544l41.4 41.3a32 32 0 1 1-45.2 45.4l-96-96a32 32 0 0 1 0-45.4l96-96a32 32 0 1 1 45.2 45.4L186.5 480h290.8V186.4L435.8 228a32 32 0 1 1-45.2-45.2l96-96.1a32 32 0 0 1 45.3 0l96 96a32 32 0 0 1-45.2 45.2l-41.4-41.2V480H832l-41.3-41.3a32 32 0 0 1 45.2-45.4l96 96a32 32 0 0 1 0 45.4l-96 96a32 32 0 0 1-45.2-45.4L832 544H541.3v293.4l41.4-41.2a32 32 0 1 1 45.2 45.2l-96 96a32 32 0 0 1-45.3 0l-96-96a32 32 0 1 1 45.3-45.2l41.4 41.4V544z"/></symbol>
+<symbol id="i-picture" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 160v704h704V160zm-32-64h768a32 32 0 0 1 32 32v768a32 32 0 0 1-32 32H128a32 32 0 0 1-32-32V128a32 32 0 0 1 32-32"/><path fill="currentColor" d="M384 288q64 0 64 64t-64 64t-64-64t64-64M185.4 877l-50.8-39l216.1-282a96 96 0 0 1 134.6-17.8l1.9 1.4L610 638.8a32 32 0 0 0 45-4.9L871 364l50 40l-215.8 269.8l-.3.3a96 96 0 0 1-135 14.5l-123-99.1l-.6-.5a32 32 0 0 0-44.8 6z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 1024 1024"><path fill="currentColor" d="M896 256H128v576h768zm-199.4-64l-32-64h-305l-32 64zM96 192h160l46.3-92.6A64 64 0 0 1 359.6 64h305a64 64 0 0 1 57.1 35.3l46.5 92.7H928a32 32 0 0 1 32 32v640a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V224a32 32 0 0 1 32-32m416 512a160 160 0 1 0 0-320a160 160 0 0 0 0 320m0 64a224 224 0 1 1 0-448a224 224 0 0 1 0 448"/></symbol>
+<symbol id="i-cellphone" viewBox="0 0 1024 1024"><path fill="currentColor" d="M256 128a64 64 0 0 0-64 64v640a64 64 0 0 0 64 64h512a64 64 0 0 0 64-64V192a64 64 0 0 0-64-64zm0-64h512a128 128 0 0 1 128 128v640a128 128 0 0 1-128 128H256a128 128 0 0 1-128-128V192A128 128 0 0 1 256 64m128 128h256a32 32 0 1 1 0 64H384a32 32 0 0 1 0-64m128 640a64 64 0 1 1 0-128a64 64 0 0 1 0 128"/></symbol>
+<symbol id="i-collection" viewBox="0 0 1024 1024"><path fill="currentColor" d="M192 736h640V128H256a64 64 0 0 0-64 64zm64-672h608a32 32 0 0 1 32 32v672a32 32 0 0 1-32 32H160l-32 57.5V192A128 128 0 0 1 256 64"/><path fill="currentColor" d="M240 800a48 48 0 1 0 0 96h592v-96zm0-64h656v160a64 64 0 0 1-64 64H240a112 112 0 0 1 0-224m144-608v250.9l96-76.8l96 76.8V128zm-64-64h320v381.4a32 32 0 0 1-52 25L480 384l-108 86.4a32 32 0 0 1-52-25z"/></symbol>
+<symbol id="i-reading" viewBox="0 0 1024 1024"><path fill="currentColor" d="m512 863.4l384-54.9V169.8l-370.4 53a96 96 0 0 1-27.2 0l-370.4-53v638.7zm-375-757l370.5 53a32 32 0 0 0 9 0l370.5-53a64 64 0 0 1 73 63.4v638.7a64 64 0 0 1-55 63.4l-388.5 55.5a32 32 0 0 1-9 0L119 871.9a64 64 0 0 1-55-63.4V169.8a64 64 0 0 1 73-63.4"/><path fill="currentColor" d="M480 192h64v704h-64z"/></symbol>
+<symbol id="i-guide" viewBox="0 0 1024 1024"><path fill="currentColor" d="M640 608h-64V416h64zm0 160v160a32 32 0 0 1-32 32H416a32 32 0 0 1-32-32V768h64v128h128V768zM384 608V416h64v192zm256-352h-64V128H448v128h-64V96a32 32 0 0 1 32-32h192a32 32 0 0 1 32 32z"/><path fill="currentColor" d="m220.8 256l-71.2 80l71.1 80H768V256zm-14.4-64H800a32 32 0 0 1 32 32v224a32 32 0 0 1-32 32H206.4a32 32 0 0 1-24-10.8L83 357.2a32 32 0 0 1 0-42.4l99.6-112a32 32 0 0 1 23.9-10.8m678.8 496L814 768H266.8V608H814zm-56.8-144H235a32 32 0 0 0-32 32v224a32 32 0 0 0 32 32h593.6a32 32 0 0 0 24-10.8l99.5-112a32 32 0 0 0 0-42.4l-99.6-112a32 32 0 0 0-24-10.8"/></symbol>
+<symbol id="i-sell" viewBox="0 0 1024 1024"><path fill="currentColor" d="M704 288h131a32 32 0 0 1 31.9 28.8L886.4 512H822l-16-160H704v96a32 32 0 1 1-64 0v-96H384v96a32 32 0 0 1-64 0v-96H218l-51.3 512H512v64H131.3a32 32 0 0 1-31.8-35.2l57.6-576A32 32 0 0 1 189 288h131v-22.3C320 154.7 405.5 64 512 64s192 90.7 192 201.7zm-64 0v-22.3c0-76.5-57.7-137.7-128-137.7s-128 61.2-128 137.7V288zm201.4 483.8L768 698.5V928a32 32 0 1 1-64 0V698.5l-73.3 73.3a32 32 0 1 1-45.3-45.2l128-128a32 32 0 0 1 45.3 0l128 128a32 32 0 1 1-45.3 45.2"/></symbol>
+<symbol id="i-tickets" viewBox="0 0 1024 1024"><path fill="currentColor" d="M192 128v768h640V128zm-32-64h704a32 32 0 0 1 32 32v832a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32m160 448h384v64H320zm0-192h192v64H320zm0 384h384v64H320z"/></symbol>
+<symbol id="i-opportunity" viewBox="0 0 1024 1024"><path fill="currentColor" d="M384 960v-64h192v64zm448-544a351 351 0 0 1-128.3 271.4C665.3 719 640 763.8 640 813.5V832H320v-14.3c0-48-19.4-95.4-57.2-125a352 352 0 0 1-128.5-344.3A351 351 0 0 1 404.1 72A352.4 352.4 0 0 1 832 416m-544 32c0-132.3 75.9-224 192-224v-64c-154.4 0-256 122.8-256 288z"/></symbol>
+<symbol id="i-stopwatch" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896"/><path fill="currentColor" d="M672 234.9q-58.7 261.6-122.7 372.5c-64 110.8-202.6 30.8-138.6-80q64-110.9 261.3-292.6z"/></symbol>
+<symbol id="i-data-board" viewBox="0 0 1024 1024"><path fill="currentColor" d="M32 128h960v64H32z"/><path fill="currentColor" d="M192 192v512h640V192zm-64-64h768v608a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32z"/><path fill="currentColor" d="M322.2 960h-73.9L393 709.4l55.4 32zm453.9 0h-73.9L576 741.4l55.4-32z"/></symbol>
+<symbol id="i-home-filled" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 128L128 448v448h256V640h256v256h256V448z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 448a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32v256a32 32 0 0 1-32 32zm448 0a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32v256a32 32 0 0 1-32 32zM160 896a32 32 0 0 1-32-32V608a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32v256a32 32 0 0 1-32 32zm448 0a32 32 0 0 1-32-32V608a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32v256a32 32 0 0 1-32 32z"/></symbol>
+<symbol id="i-back" viewBox="0 0 1024 1024"><path fill="currentColor" d="M224 480h640a32 32 0 1 1 0 64H224a32 32 0 0 1 0-64"/><path fill="currentColor" d="m237.2 512l265.5 265.3a32 32 0 0 1-45.4 45.4l-288-288a32 32 0 0 1 0-45.4l288-288a32 32 0 1 1 45.4 45.4z"/></symbol>
+<symbol id="i-question-filled" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64a448 448 0 1 1 0 896a448 448 0 0 1 0-896m23.7 191.5q-77.9 0-123.2 44.3c-31 29.6-45.7 70.4-45.7 122.5H447c0-29.5 5.7-52.8 17.6-69c13.4-19.7 35.2-28.8 66.2-28.8q36.2-.2 56.3 19.7a77 77 0 0 1 19.7 54.9a78 78 0 0 1-19 50l-8.4 9.8c-45.8 40.9-73.2 70.4-82.4 89.5c-9.8 19-14 42.2-14 69v9.8h80.9v-9.9c0-16.9 3.5-31.6 10.6-45.7a109 109 0 0 1 28.1-35.2c33.8-29.6 54.2-48.6 60.6-55.6c16.9-22.6 26-51.4 26-86.6q0-64.4-42.2-101.4c-28.2-25.3-65.5-37.3-111.3-37.3m-12.6 406.2a54 54 0 0 0-38.7 14.8a49 49 0 0 0-15.5 38c0 15.5 4.9 28.2 15.5 38A55 55 0 0 0 523 768c15.5 0 28.1-5 38.7-14.8a52 52 0 0 0 16.2-38.7a52 52 0 0 0-15.5-38a56 56 0 0 0-39.4-14.8"/></symbol>
+<symbol id="i-right" viewBox="0 0 1024 1024"><path fill="currentColor" d="M754.8 480H160a32 32 0 1 0 0 64h594.8L521.3 777.3a32 32 0 0 0 45.4 45.4l288-288a32 32 0 0 0 0-45.4l-288-288a32 32 0 1 0-45.4 45.4z"/></symbol>
+<symbol id="i-loading" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64a32 32 0 0 1 32 32v192a32 32 0 0 1-64 0V96a32 32 0 0 1 32-32m0 640a32 32 0 0 1 32 32v192a32 32 0 1 1-64 0V736a32 32 0 0 1 32-32m448-192a32 32 0 0 1-32 32H736a32 32 0 1 1 0-64h192a32 32 0 0 1 32 32m-640 0a32 32 0 0 1-32 32H96a32 32 0 0 1 0-64h192a32 32 0 0 1 32 32M195.2 195.2a32 32 0 0 1 45.2 0l136 135.8a32 32 0 0 1-45.3 45.3L195.2 240.4a32 32 0 0 1 0-45.2m452.5 452.5a32 32 0 0 1 45.3 0l135.8 135.9a32 32 0 0 1-45.2 45.2L647.7 693a32 32 0 0 1 0-45.3m181.1-452.4a32 32 0 0 1 0 45.1L693 376.4a32 32 0 0 1-45.3-45.3l135.9-135.8a32 32 0 0 1 45.2 0M376.3 647.7a32 32 0 0 1 0 45.3L240.4 828.8a32 32 0 0 1-45.2-45.2L331 647.7a32 32 0 0 1 45.3 0"/></symbol>
+<symbol id="i-upload" viewBox="0 0 1024 1024"><path fill="currentColor" d="M160 832h704a32 32 0 1 1 0 64H160a32 32 0 1 1 0-64m384-578.3V704h-64V247.3L237.2 490L192 444.8L508.8 128l316.8 316.8l-45.3 45.2z"/></symbol>
+<symbol id="i-printer" viewBox="0 0 1024 1024"><path fill="currentColor" d="M256 768H105c-14.2 0-19.4-1.5-24.6-4.3a29 29 0 0 1-12.2-12c-2.7-5.3-4.2-10.5-4.2-24.7V379c0-42.7 4.5-58.2 12.8-74a88 88 0 0 1 36.3-36.2c15.7-8.3 31.2-12.8 74-12.8H256V64h512v192h69c42.7 0 58.2 4.5 74 12.8a88 88 0 0 1 36.2 36.3c8.3 15.7 12.8 31.2 12.8 74V727c0 14.2-1.5 19.4-4.3 24.6a29 29 0 0 1-12 12.2c-5.3 2.7-10.5 4.2-24.7 4.2H768v192H256zm64-192v320h384V576zm-64 128V512h512v192h128V379c0-29.3-1.4-36.4-5.2-43.7a23 23 0 0 0-10.1-10c-7.2-3.9-14.4-5.3-43.8-5.3H187.1c-29.4 0-36.5 1.4-43.8 5.2a23 23 0 0 0-10 10.1c-3.9 7.2-5.3 14.4-5.3 43.8V704zm64-448h384V128H320zm-64 128h64v64h-64zm128 0h64v64h-64z"/></symbol>
+<symbol id="i-connection" viewBox="0 0 1024 1024"><path fill="currentColor" d="M640 384v64H448a128 128 0 0 0-128 128v128a128 128 0 0 0 128 128h320a128 128 0 0 0 128-128V576a128 128 0 0 0-64-110.8v-70.3a192 192 0 0 1 128 181v128a192 192 0 0 1-192 192H448a192 192 0 0 1-192-192V576a192 192 0 0 1 192-192z"/><path fill="currentColor" d="M384 640v-64h192a128 128 0 0 0 128-128V320a128 128 0 0 0-128-128H256a128 128 0 0 0-128 128v128a128 128 0 0 0 64 110.8v70.3A192 192 0 0 1 64 448V320a192 192 0 0 1 192-192h320a192 192 0 0 1 192 192v128a192 192 0 0 1-192 192z"/></symbol>
+<symbol id="i-share" viewBox="0 0 1024 1024"><path fill="currentColor" d="M679.9 348.8L378 537.4a128 128 0 0 1 5.1 52.2l280 105a128 128 0 1 1-22.5 59.8l-279.9-105a128 128 0 1 1-16.6-166.2l301.7-188.6a128 128 0 1 1 34 54.3z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 1024 1024"><path fill="currentColor" d="M640 384v256H384V384zm64 0h192v256H704zm-64 512H384V704h256zm64 0V704h192v192zm-64-768v192H384V128zm64 0h192v192H704zM320 384v256H128V384zm0 512H128V704h192zm0-768v192H128V128z"/></symbol>
+<symbol id="i-list" viewBox="0 0 1024 1024"><path fill="currentColor" d="M704 192h160v736H160V192h160v64h384zM288 512h448v-64H288zm0 256h448v-64H288zm96-576V96h256v96z"/></symbol>
+<symbol id="i-filter" viewBox="0 0 1024 1024"><path fill="currentColor" d="M384 523.4V928a32 32 0 0 0 46.3 28.6l192-96A32 32 0 0 0 640 832V523.4l280.8-343.1a32 32 0 1 0-49.6-40.6l-288 352A32 32 0 0 0 576 512v300.2l-128 64V512a32 32 0 0 0-7.2-20.3L195.5 192H704a32 32 0 1 0 0-64H128a32 32 0 0 0-24.8 52.3z"/></symbol>
+<symbol id="i-sort" viewBox="0 0 1024 1024"><path fill="currentColor" d="M384 96a32 32 0 0 1 64 0v786.8a32 32 0 0 1-54.6 22.6L96 608a32 32 0 0 1 0-45.3h.2a32 32 0 0 1 45.1 0l242.8 243zm192 45.2a32 32 0 0 1 54.6-22.5L928 416a32 32 0 0 1 0 45.3h-.2a32 32 0 0 1-45.1 0L640 218.5V928a32 32 0 1 1-64 0z"/></symbol>
+<symbol id="i-link" viewBox="0 0 1024 1024"><path fill="currentColor" d="m715.6 625.2l-45.2-45.3l90.5-90.6c75-74.9 85.1-186.3 22.7-248.9c-62.6-62.4-174-52.3-249 22.7l-90.4 90.5l-45.3-45.2l90.5-90.5c100-100 252-110.1 339.5-22.7c87.5 87.5 77.3 239.4-22.7 339.5l-90.5 90.5zm-90.4 90.4l-90.5 90.5c-100 100-252 110.1-339.5 22.7c-87.5-87.5-77.3-239.4 22.7-339.5l90.5-90.5l45.2 45.3l-90.5 90.6c-75 74.9-85.1 186.3-22.7 248.9c62.6 62.4 174 52.3 249-22.7l90.5-90.5zm0-362l45.2 45.2l-271.6 271.6l-45.2-45.2z"/></symbol>
+<symbol id="i-comment" viewBox="0 0 1024 1024"><path fill="currentColor" d="M736 504a56 56 0 1 1 0-112a56 56 0 0 1 0 112m-224 0a56 56 0 1 1 0-112a56 56 0 0 1 0 112m-224 0a56 56 0 1 1 0-112a56 56 0 0 1 0 112M128 128v640h192v160l224-160h352V128z"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 1024 1024"><path fill="currentColor" d="M544 768v128h192a32 32 0 1 1 0 64H288a32 32 0 0 1 0-64h192V768H192A128 128 0 0 1 64 640V256a128 128 0 0 1 128-128h640a128 128 0 0 1 128 128v384a128 128 0 0 1-128 128zM192 192a64 64 0 0 0-64 64v384a64 64 0 0 0 64 64h640a64 64 0 0 0 64-64V256a64 64 0 0 0-64-64z"/></symbol>
+<symbol id="i-message" viewBox="0 0 1024 1024"><path fill="currentColor" d="M128 224v512a64 64 0 0 0 64 64h640a64 64 0 0 0 64-64V224zm0-64h768a64 64 0 0 1 64 64v512a128 128 0 0 1-128 128H192A128 128 0 0 1 64 736V224a64 64 0 0 1 64-64"/><path fill="currentColor" d="M904 224L656.5 506.9a192 192 0 0 1-289 0L120 224zm-699 0l210.6 240.7a128 128 0 0 0 192.7 0L819 224z"/></symbol>
+<symbol id="i-folder" viewBox="0 0 1024 1024"><path fill="currentColor" d="M128 192v640h768V320H485.8L357.5 192zm-32-64h287.9l128.4 128H928a32 32 0 0 1 32 32v576a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32"/></symbol>
+</svg>
+
+<!-- ============ 左侧悬浮白卡侧栏 ============ -->
+<aside class="sidenav" aria-label="主导航">
+  <div class="brand">
+    <span class="brand-logo"><svg class="ic" aria-hidden="true"><use href="#i-milk-tea"/></svg></span>
+    <span class="brand-txt">
+      <span class="brand-name">清梧茶研</span><br>
+      <span class="brand-sub">连锁运营中台</span>
+    </span>
+  </div>
+  <nav class="menu" id="menu">
+    <button class="mitem" data-nav="work" title="工作台"><svg class="ic" aria-hidden="true"><use href="#i-odometer"/></svg><span class="mlabel">工作台</span></button>
+    <div class="mgroup">门店运营</div>
+    <button class="mitem sub on" data-nav="stores" title="门店管理"><svg class="ic" aria-hidden="true"><use href="#i-shop"/></svg><span class="mlabel">门店管理</span></button>
+    <button class="mitem sub" data-nav="goods" title="商品管理"><svg class="ic" aria-hidden="true"><use href="#i-milk-tea"/></svg><span class="mlabel">商品管理</span></button>
+    <button class="mitem sub" data-nav="orders" title="订单管理"><svg class="ic" aria-hidden="true"><use href="#i-document"/></svg><span class="mlabel">订单管理</span></button>
+    <button class="mitem sub" data-nav="member" title="会员管理"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span class="mlabel">会员管理</span></button>
+    <div class="mgroup">供应链</div>
+    <button class="mitem sub" data-nav="stock" title="库存管理"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><span class="mlabel">库存管理</span></button>
+    <button class="mitem sub" data-nav="purchase" title="采购订单"><svg class="ic" aria-hidden="true"><use href="#i-shopping-cart"/></svg><span class="mlabel">采购订单</span></button>
+    <div class="mgroup">数据中心</div>
+    <button class="mitem sub" data-nav="report" title="经营报表"><svg class="ic" aria-hidden="true"><use href="#i-trend-charts"/></svg><span class="mlabel">经营报表</span></button>
+    <div class="mgroup">系统管理</div>
+    <button class="mitem sub" data-nav="users" title="用户管理"><svg class="ic" aria-hidden="true"><use href="#i-avatar"/></svg><span class="mlabel">用户管理</span></button>
+    <button class="mitem sub" data-nav="roles" title="角色权限"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span class="mlabel">角色权限</span></button>
+    <button class="mitem sub" data-nav="settings" title="系统设置"><svg class="ic" aria-hidden="true"><use href="#i-setting"/></svg><span class="mlabel">系统设置</span></button>
+  </nav>
+  <div class="sidenav-foot">
+    <button class="mitem" id="collapseBtn" title="收起菜单"><svg class="ic" id="collapseIc" aria-hidden="true"><use href="#i-fold"/></svg><span class="mlabel" id="collapseTxt">收起菜单</span></button>
+  </div>
+</aside>
+
+<!-- ============ 主区：纯白顶栏 + 页签 + 内容 ============ -->
+<div class="main">
+  <header class="topbar">
+    <button class="btn-icon" id="collapseBtn2" aria-label="折叠侧栏"><svg class="ic" id="collapseIc2" aria-hidden="true"><use href="#i-fold"/></svg></button>
+    <nav class="crumb" id="crumb" aria-label="面包屑">
+      <span>首页</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>门店运营</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg><b>门店管理</b>
+    </nav>
+    <div class="top-right">
+      <button class="btn-icon" id="searchBtn" aria-label="搜索菜单"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <button class="btn-icon" id="bellBtn" aria-label="通知"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-dot" id="bellDot"></span></button>
+      <button class="btn-icon" id="themeBtn" aria-label="切换暗色主题"><svg class="ic" id="themeIc" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button class="btn-icon" id="fsBtn" aria-label="全屏"><svg class="ic" aria-hidden="true"><use href="#i-full-screen"/></svg></button>
+      <span class="vdiv"></span>
+      <button class="userbtn" id="userBtn" aria-label="用户菜单">
+        <span class="uava">苏</span><span class="uname">苏晚晴</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="tagsbar" id="tagsbar" aria-label="页签">
+    <div id="tagsList" style="display:flex;gap:6px;align-items:center"></div>
+    <div class="tags-right">
+      <button class="btn-icon" id="tagsRefresh" aria-label="刷新当前页"><svg class="ic ic-14" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+      <button class="btn-icon" id="tagsMore" aria-label="页签操作"><svg class="ic ic-14" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+    </div>
+  </div>
+
+  <main class="content">
+    <!-- ============ 视图一：门店管理（列表页三段式） ============ -->
+    <section class="view active" id="view-stores">
+      <div class="pnl qform expanded" id="qform">
+        <div class="qrow">
+          <div class="qfield"><label class="qlabel" for="qName">门店名称</label><input class="inp w-input" id="qName" type="text" placeholder="请输入名称或编码"></div>
+          <div class="qfield"><label class="qlabel" for="qDistrict">所属区域</label><span class="selwrap w-input"><select class="inp" id="qDistrict"><option value="">全部区域</option></select><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></span></div>
+          <div class="qfield"><label class="qlabel" for="qStatus">门店状态</label><span class="selwrap w-input"><select class="inp" id="qStatus"><option value="">全部状态</option><option>营业中</option><option>筹备中</option><option>装修中</option><option>暂停营业</option></select><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></span></div>
+          <div class="qactions">
+            <button class="btn btn-primary" id="qSearch"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>查询</button>
+            <button class="btn btn-plain" id="qReset"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>重置</button>
+            <button class="btn btn-text qexpand" id="qExpand">收起<svg class="ic ic-14" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+          </div>
+        </div>
+        <div class="qrow extra">
+          <div class="qfield"><label class="qlabel" for="qFrom">开业日期</label>
+            <span class="daterange"><input class="inp" type="date" id="qFrom" aria-label="开业日期起"><span class="sep">至</span><input class="inp" type="date" id="qTo" aria-label="开业日期止"></span>
+          </div>
+          <div class="qfield"><label class="qlabel" for="qMgr">店长</label><input class="inp w-input" id="qMgr" type="text" placeholder="请输入店长姓名"></div>
+          <div class="qfield"><label class="qlabel" for="qPhone">联系电话</label><input class="inp w-input" id="qPhone" type="text" placeholder="请输入手机号"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <div class="tbl-toolbar">
+          <span class="tbl-title">门店列表</span><span class="cnt" id="tblCnt"></span>
+          <button class="btn btn-primary-plain" id="addBtn"><svg class="ic" aria-hidden="true"><use href="#i-add"/></svg>新增门店</button>
+          <button class="btn btn-plain" id="exportBtn"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>导出</button>
+          <button class="btn btn-plain" id="batchDelBtn"><svg class="ic" aria-hidden="true"><use href="#i-delete"/></svg>批量删除</button>
+          <span class="sel-info" id="selInfo"></span>
+          <div class="tbl-tools">
+            <button class="btn-icon" id="tblRefresh" aria-label="刷新列表"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            <button class="btn-icon" id="colBtn" aria-label="列设置"><svg class="ic" aria-hidden="true"><use href="#i-operation"/></svg></button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="dtable" id="storeTable" aria-label="门店列表">
+            <colgroup id="storeCols"></colgroup>
+            <thead id="storeHead"></thead>
+            <tbody id="storeBody"></tbody>
+          </table>
+          <div class="empty" id="storeEmpty" hidden>
+            <svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>
+            <p>未找到符合条件的门店</p>
+            <button class="btn btn-text btn-sm" id="emptyClear">清空筛选条件</button>
+          </div>
+        </div>
+        <div class="pgn">
+          <span class="pgn-total" id="pgnTotal"></span>
+          <div class="pgn-right">
+            <span class="selwrap pgn-size"><select class="inp" id="pgnSize" aria-label="每页条数"><option value="10">10条/页</option><option value="20">20条/页</option><option value="50">50条/页</option></select><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg></span>
+            <div class="pager" id="pager"></div>
+            <span class="pgn-jump">前往<input class="inp" id="pgnJump" type="text" inputmode="numeric" aria-label="跳转页码">页</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 视图二：工作台 ============ -->
+    <section class="view" id="view-work">
+      <div class="whead">
+        <div>
+          <div class="wtitle">工作台</div>
+          <div class="wdate">2026年11月23日 星期一 · 杭州 多云 12℃ · 数据更新于 09:40</div>
+        </div>
+        <div class="wacts">
+          <button class="btn btn-primary" id="wAddBtn"><svg class="ic" aria-hidden="true"><use href="#i-add"/></svg>新增门店</button>
+          <button class="btn btn-plain" data-goto="report"><svg class="ic" aria-hidden="true"><use href="#i-trend-charts"/></svg>经营报表</button>
+          <button class="btn btn-plain" id="wExportBtn"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>导出日报</button>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="grid12">
+        <div class="pnl span8">
+          <div class="pnl-head">
+            <span class="pnl-title">近7日营收趋势</span>
+            <span class="pnl-sub">单位：万元 · 含堂食与外卖渠道</span>
+          </div>
+          <div class="trend">
+            <div class="trend-plot" id="trendPlot"></div>
+            <div class="trend-x" id="trendX"></div>
+            <div class="trend-legend"><span><span class="lg-sw"></span>日营收</span><span><span class="lg-avg"></span>7日均值</span></div>
+          </div>
+        </div>
+        <div class="pnl span4">
+          <div class="pnl-head">
+            <span class="pnl-title">品类销售占比</span>
+            <span class="pnl-sub">今日</span>
+          </div>
+          <div class="cats" id="cats"></div>
+        </div>
+      </div>
+      <div class="grid12">
+        <div class="pnl span8">
+          <div class="pnl-head">
+            <span class="pnl-title">最新订单</span>
+            <button class="pnl-more" data-goto="orders">全部订单<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+          <div class="orders-wrap">
+            <table class="dtable" aria-label="最新订单">
+              <colgroup><col style="width:140px"><col style="width:160px"><col style="width:96px"><col style="width:90px"><col style="width:96px"><col style="width:80px"><col style="width:64px"></colgroup>
+              <thead><tr><th>订单号</th><th>门店</th><th>渠道</th><th class="num">金额</th><th>状态</th><th>下单时间</th><th class="sticky-col">操作</th></tr></thead>
+              <tbody id="orderBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pnl span4">
+          <div class="pnl-head">
+            <span class="pnl-title">待办事项</span>
+            <span class="pnl-sub" id="todoCnt"></span>
+          </div>
+          <div class="todos" id="todos"></div>
+        </div>
+      </div>
+      <div class="grid12" style="margin-bottom:0">
+        <div class="pnl span3" style="grid-column:1 / -1;padding:0;border:none;background:transparent">
+          <div class="pnl-head" style="padding:0 0 10px">
+            <span class="pnl-title">热销单品 TOP4</span>
+            <button class="pnl-more" data-goto="goods">商品管理<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+          <div class="prods" id="prods"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ 浮层容器 ============ -->
+<div class="dd dd-search" id="ddSearch" role="dialog" aria-label="搜索菜单">
+  <div style="padding:4px"><input class="inp" id="srInput" type="text" placeholder="搜索菜单，如：门店"></div>
+  <div class="sr-list" id="srList"></div>
+</div>
+<div class="dd dd-bell" id="ddBell" role="dialog" aria-label="通知">
+  <div class="dd-head"><span id="bellTitle">通知（3）</span><button class="dd-link" id="bellReadAll">全部已读</button></div>
+  <div id="bellList"></div>
+</div>
+<div class="dd" id="ddUser" role="menu" aria-label="用户菜单">
+  <div class="dd-user"><span class="uava">苏</span><span><span class="n">苏晚晴</span><br><span class="r">运营总监 · 华东大区</span></span></div>
+  <div class="dd-sep"></div>
+  <button class="dd-item" data-act="profile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>个人中心</button>
+  <button class="dd-item" data-act="pwd"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>修改密码</button>
+  <div class="dd-sep"></div>
+  <button class="dd-item danger" data-act="logout"><svg class="ic" aria-hidden="true"><use href="#i-switch-button"/></svg>退出登录</button>
+</div>
+<div class="dd" id="ddTags" role="menu" aria-label="页签操作">
+  <button class="dd-item" data-act="refresh"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>刷新当前页</button>
+  <button class="dd-item" data-act="closeOthers"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>关闭其他页签</button>
+  <button class="dd-item" data-act="closeAll"><svg class="ic" aria-hidden="true"><use href="#i-circle-close"/></svg>关闭全部页签</button>
+</div>
+<div class="dd dd-cols" id="ddCols" role="menu" aria-label="列设置">
+  <div class="dd-head"><span>列显示</span></div>
+  <div id="colList"></div>
+</div>
+<div class="dd" id="ddRow" role="menu" aria-label="门店操作"></div>
+
+<div class="mask" id="mask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-head"><span class="m-title" id="mTitle">新增门店</span><button class="btn-icon" id="mClose" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="m-body" id="mBody"></div>
+    <div class="m-foot" id="mFoot"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ============ 工具 ============ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const ic = (n, c) => '<svg class="ic ' + (c || '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmtMoney = n => '¥' + n.toLocaleString('zh-CN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fmtWan = n => (n / 10000).toFixed(1);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rng = mulberry32(20261123);
+const pad = (n, w) => String(n).padStart(w, '0');
+const dstr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2);
+
+/* ============ 假数据：128 家门店，数字自洽 ============ */
+const DISTRICTS = ['西湖区','上城区','拱墅区','滨江区','余杭区','萧山区','钱塘区','临平区'];
+const ROADS = ['文一路','文三路','教工路','古墩路','丰潭路','紫荆花路','申花路','莫干山路','湖墅南路','大关路','上塘路','东新路','石桥路','丁桥','笕桥','彭埠','九堡','乔司','南苑','临平大道','邱山大街','星光街','北大街','南大街','市心北路','金城路','工人路','育才路','回澜路','萧然西路','闻堰','义桥','浦沿','长河','西兴','江南大道','滨盛路','伟业路','信诚路','江虹路','江汉路','网商路','海创园','梦想小镇','五常','仓前','闲林','老余杭','瓶窑','径山','塘栖','崇贤','仁和','勾庄','三墩','蒋村','留下','小和山','转塘','之江','双浦','龙坞','灵隐','满觉陇','虎跑路','南山路','北山街','龙井路','梅家坞','茅家埠','浴鹄湾','九溪','六和塔','之江路','复兴路','南星桥','望江东路','近江','四季青','采荷','凯旋路','景芳','钱江路','富春路','解放东路','秋涛路','艮山西路','环城北路','体育场路','凤起路','庆春路','平海路','东坡路','延安路','建国路','新华路','中河路','上塘高架','德胜路','香积寺路','大关苑路','和睦路','小河路','拱宸桥','丽水路','湖州街','石祥路','康桥','半山','田园','笕丁路','机场路','天城路','新塘路','环站北路','明月桥路','之江东路','钱塘江路','学源街','学林街','文泽路','文渊路','银海街','云涛路','幸福南路','海达南路','下沙路','乔莫线','翁梅','良熟','星桥','天都城','藕花洲大街','世纪大道','迎宾路','玩月街','河南埭路','北沙路','振兴路','沿山路','邱山隧道','东湖路','星河路','宏达路','兴元路','顺风路','兴超路','宁桥大道','兴中路','昌达路','望梅路','小白线','东湖北路','运河路','亭趾','博陆','五杭','塘宁路','东塘路','獐山','云会','栅庄桥','良渚路','玉鸟路','大陆村','安溪','良上线','长下线','104国道','东西大道','疏港公路','仁河大道','仁和大道','獐山路','良塘线','塘康路','崇超路','三家村','独山','新洲','东湖高架','望梅高架','秋石高架','留石高架','上塘高架南','中河高架','时代高架','风情大道','建设一路','建设二路','建设三路','建设四路','北塘路','金惠路','山阴路','城北路','潘水路','湘湖路','越王路','休博路','乐园路','长江路','江晖路','江陵路','丹枫路','物联网街','西兴路','固陵路','青春路','东信大道','六和路','新生路','浦沿路','杨家墩','明德路','至仁路','怀德路','咏渡路','诵和路','闻涛路','观澜路','听涛路','映波路','跨虹桥','锁澜桥','压堤桥','东浦桥','锦带桥','映山桥','翠苑','文新','古荡','西溪','留下东','龙坞西','转塘南','之江北','双浦东','袁浦','周浦','铜鉴湖','灵山','风水洞','白龙潭','大清谷','未来世界','极地海洋','湘湖','跨湖桥','下孙','城山','越王城山','老虎洞','石岩山','先照寺','一览亭','湘浦','观荷','梦湖','枕流','澄碧','涵虚','凝翠','叠翠','掬星','揽月','栖霞','卧虹','拂柳','听莺','望湖','涌金','清波','钱王祠','柳浪','长桥','雷峰','净慈','南屏','苏堤春晓','曲院','平湖','断桥残雪','宝石','保俶','葛岭','栖霞岭','岳庙','玉泉','植物园','灵峰','青芝坞','外桐坞','何家村','上城埭','长埭村','慈母桥','龙门坎','大清','龙坞茶镇','九街','茶博','双峰','茅乡','三台山','八盘岭','五老峰','南高峰','北高峰','美人峰','龙门山','石人岭','天竺','法喜','法净','法镜','永福','韬光','灵隐寺','飞来峰','冷泉','壑雷','春淙','听壑','翠微','云林','禅源','天目山','径山寺','陆羽泉','双溪','竹海','漂流','山沟沟','太公堂','彩虹谷','仙山谷','大麓寺','九龙瀑','龙潭飞瀑','白龙禅寺','釜托寺','独松关','杭宣古道','百丈','鸬鸟','仙岩','前庄','后庄','山前','山后','溪口','港口','码头','渡口','埠头','驿站','关隘','烽燧','戍楼','营盘','校场','演武','点将','誓师','凯旋','庆功','封赏','论功','行赏','犒军','劳军','慰劳','抚恤','赈济','施粥','放粮','开仓','平粜','劝分','义仓','社仓','常平','惠民','广惠','养济','安济','居养','漏泽','义冢','丛葬','乱葬','荒冢','古冢','疑冢','衣冠','剑冢','笔冢','墨冢','诗冢','词冢','曲冢','赋冢','文冢','字冢','画冢','书冢','琴冢','棋冢','茶冢','酒冢','花冢','月冢','雪冢','风冢','云冢','雨冢','露冢','霜冢','雾冢','霞冢','虹冢','雷冢','电冢','星冢','河冢','汉冢','斗冢','牛冢','女冢','虚冢','危冢','室冢','壁冢','奎冢','娄冢','胃冢','昴冢','毕冢','觜冢','参冢','井冢','鬼冢','柳冢','星宿','张宿','翼宿','轸宿','角宿','亢宿','氐宿','房宿','心宿','尾宿','箕宿'];
+const MANAGERS = ['沈清禾','陆晚晴','顾言舟','唐书瑶','何景行','宋知夏','白鹭汀','温言秋','池屿白','江暮雪','林听澜','叶知秋','秦望舒','许南乔','周砚青','吴羡鱼','郑舒窈','王叙白','冯静姝','陈屿森','褚云岫','卫阑珊','蒋牧遥','韩拾光','杨未央','朱颜辞','尤溪月','施暮云','张既明','孔繁星','曹惊鸿','严望川','华清越','金穗安','魏澜音','陶知许','姜晚柠','戚砚辞','谢临川','邹映真'];
+const STATUS_TAG = {'营业中':'success','筹备中':'warning','装修中':'warning','暂停营业':'info'};
+
+const stores = [];
+const HAND = [
+  ['湖滨步行街店','西湖区','沈清禾','13857120046','营业中',18642.50,'2023-04-18'],
+  ['望江路店','上城区','陆晚晴','13906531272','营业中',15208.00,'2023-06-02'],
+  ['滨江江陵路店','滨江区','顾言舟','13758240916','营业中',12976.80,'2023-09-15'],
+  ['西溪文二西路店','西湖区','唐书瑶','15869012375','装修中',null,'2024-01-20'],
+  ['拱墅运河广场店','拱墅区','何景行','13605718842','营业中',11432.60,'2024-03-08'],
+  ['钱江新城店','上城区','宋知夏','15968123704','营业中',16890.20,'2024-05-26'],
+  ['下沙学院街店','钱塘区','白鹭汀','13857196023','暂停营业',null,'2024-08-11'],
+  ['良渚古城店','余杭区','温言秋','15068723419','营业中',9864.30,'2024-11-30'],
+  ['未来科技城店','余杭区','池屿白','13957186240','筹备中',null,'2026-12-08'],
+  ['萧山市心路店','萧山区','江暮雪','13705712986','营业中',13527.90,'2025-02-14']
+];
+HAND.forEach((h, i) => {
+  stores.push({id: i + 1, code: 'QW-HZ-' + pad(i + 1, 3), name: h[0], district: h[1], manager: h[2], phone: h[3], status: h[4], revenue: h[5], open: h[6], addr: '杭州市' + h[1] + h[0].replace(/店$/, '') + ' 88 号', fav: i === 0});
+});
+const usedNames = new Set(stores.map(s => s.name));
+for (let i = 11; i <= 128; i++) {
+  const district = DISTRICTS[i % DISTRICTS.length];
+  let base = ROADS[Math.floor(rng() * ROADS.length)] + '店';
+  let name = base, k = 2;
+  while (usedNames.has(name)) { name = base.replace(/店$/, '') + ['二','三','四','五'][k - 2] + '店'; k++; }
+  usedNames.add(name);
+  const r = rng();
+  const status = r < 0.05 ? '装修中' : r < 0.09 ? '暂停营业' : r < 0.13 ? '筹备中' : '营业中';
+  const revenue = status === '营业中' ? Math.round((6000 + rng() * 16000) * 100) / 100 : null;
+  let open;
+  if (status === '筹备中') { open = dstr(new Date(2026, 11, 8 + Math.floor(rng() * 40))); }
+  else { open = dstr(new Date(2023, 0, 10 + Math.floor(rng() * 1300))); }
+  const phone = '1' + [3,5,7,8,9][Math.floor(rng() * 5)] + pad(Math.floor(rng() * 1000000000), 9);
+  stores.push({id: i, code: 'QW-HZ-' + pad(i, 3), name, district, manager: MANAGERS[i % MANAGERS.length], phone, status, revenue, open, addr: '杭州市' + district + name.replace(/店$/, '') + ' ' + (1 + Math.floor(rng() * 200)) + ' 号', fav: false});
+}
+
+/* ============ 状态 ============ */
+const state = {
+  view: 'stores', page: 1, size: 10,
+  q: {name: '', district: '', status: '', from: '', to: '', mgr: '', phone: ''},
+  sort: {key: null, dir: 1},
+  sel: new Set(),
+  cols: {manager: true, phone: true, revenue: true, open: true},
+  tabs: ['work', 'stores'],
+  bellRead: false,
+  trendDone: false
+};
+const VIEW_META = {
+  work: {title: '工作台', crumb: ['首页', '工作台']},
+  stores: {title: '门店管理', crumb: ['首页', '门店运营', '门店管理']}
+};
+const MENU = [
+  {icon: 'odometer', label: '工作台', nav: 'work'},
+  {icon: 'shop', label: '门店管理', nav: 'stores'},
+  {icon: 'milk-tea', label: '商品管理', nav: 'goods'},
+  {icon: 'document', label: '订单管理', nav: 'orders'},
+  {icon: 'user', label: '会员管理', nav: 'member'},
+  {icon: 'box', label: '库存管理', nav: 'stock'},
+  {icon: 'shopping-cart', label: '采购订单', nav: 'purchase'},
+  {icon: 'trend-charts', label: '经营报表', nav: 'report'},
+  {icon: 'avatar', label: '用户管理', nav: 'users'},
+  {icon: 'lock', label: '角色权限', nav: 'roles'},
+  {icon: 'setting', label: '系统设置', nav: 'settings'}
+];
+
+/* ============ 轻提示 ============ */
+function toast(msg, type) {
+  type = type || 'success';
+  const icons = {success: 'circle-check', warning: 'warning', danger: 'circle-close', info: 'info-filled'};
+  const el = document.createElement('div');
+  el.className = 'toast toast-' + type;
+  el.innerHTML = ic(icons[type]) + '<span>' + esc(msg) + '</span>';
+  $('#toasts').appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 220); }, 2400);
+}
+
+/* ============ 下拉浮层 ============ */
+let openDD = null;
+function showDD(el, anchor, place) {
+  closeDD();
+  el.classList.add('open');
+  openDD = el;
+  const r = anchor.getBoundingClientRect();
+  const w = el.offsetWidth, h = el.offsetHeight;
+  let left = place === 'left' ? r.left : r.right - w;
+  let top = r.bottom + 6;
+  left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+  if (top + h > window.innerHeight - 8) top = r.top - h - 6;
+  el.style.left = left + 'px';
+  el.style.top = Math.max(8, top) + 'px';
+}
+function closeDD() { if (openDD) { openDD.classList.remove('open'); openDD = null; } }
+document.addEventListener('click', e => {
+  if (openDD && !openDD.contains(e.target) && !e.target.closest('[data-dd]')) closeDD();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeDD(); closeModal(); }
+});
+
+/* ============ 列表页渲染 ============ */
+function filtered() {
+  const q = state.q;
+  let list = stores.filter(s => {
+    if (q.name && !(s.name.toLowerCase().includes(q.name.toLowerCase()) || s.code.toLowerCase().includes(q.name.toLowerCase()))) return false;
+    if (q.district && s.district !== q.district) return false;
+    if (q.status && s.status !== q.status) return false;
+    if (q.from && s.open < q.from) return false;
+    if (q.to && s.open > q.to) return false;
+    if (q.mgr && !s.manager.includes(q.mgr)) return false;
+    if (q.phone && !s.phone.includes(q.phone)) return false;
+    return true;
+  });
+  if (state.sort.key) {
+    const k = state.sort.key, d = state.sort.dir;
+    list = list.slice().sort((a, b) => {
+      const av = a[k], bv = b[k];
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return (av > bv ? 1 : av < bv ? -1 : 0) * d;
+    });
+  }
+  return list;
+}
+const COLDEF = [
+  {key: 'ck', label: '', w: 44, fixed: true},
+  {key: 'name', label: '门店名称', w: 220, fixed: true},
+  {key: 'district', label: '所属区域', w: 100, fixed: true},
+  {key: 'manager', label: '店长', w: 120, toggle: true},
+  {key: 'phone', label: '联系电话', w: 130, toggle: true},
+  {key: 'status', label: '门店状态', w: 104, fixed: true},
+  {key: 'revenue', label: '今日营收', w: 120, toggle: true, num: true, sort: true},
+  {key: 'open', label: '开业日期', w: 112, toggle: true, sort: true},
+  {key: 'acts', label: '操作', w: 130, fixed: true, sticky: true}
+];
+function activeCols() { return COLDEF.filter(c => !c.toggle || state.cols[c.key]); }
+function sortCarets(key) {
+  const on = state.sort.key === key;
+  const up = on && state.sort.dir === 1, dn = on && state.sort.dir === -1;
+  return '<span class="sort-carets">' + ic('caret-top', up ? 'on' : '') + ic('caret-bottom', dn ? 'on' : '') + '</span>';
+}
+function renderTable() {
+  const cols = activeCols();
+  $('#storeCols').innerHTML = cols.map(c => '<col style="width:' + c.w + 'px">').join('');
+  $('#storeHead').innerHTML = '<tr>' + cols.map(c => {
+    let inner = c.label;
+    if (c.key === 'ck') inner = '<input type="checkbox" class="ck" id="ckAll" aria-label="全选本页">';
+    if (c.sort) inner = '<span data-sort="' + c.key + '">' + c.label + sortCarets(c.key) + '</span>';
+    const cls = [c.num ? 'num' : '', c.sticky ? 'sticky-col' : '', c.sort ? 'sortable' : ''].filter(Boolean).join(' ');
+    return '<th class="' + cls + '"' + (c.sort ? ' data-sort="' + c.key + '"' : '') + '>' + inner + '</th>';
+  }).join('') + '</tr>';
+  const list = filtered();
+  const pages = Math.max(1, Math.ceil(list.length / state.size));
+  if (state.page > pages) state.page = pages;
+  const rows = list.slice((state.page - 1) * state.size, state.page * state.size);
+  $('#tblCnt').textContent = '共 ' + list.length + ' 家';
+  $('#storeEmpty').hidden = rows.length > 0;
+  $('#storeTable').style.display = rows.length ? '' : 'none';
+  $('#storeBody').innerHTML = rows.map(s => {
+    const sel = state.sel.has(s.id);
+    const cells = cols.map(c => {
+      let v = '', cls = '';
+      switch (c.key) {
+        case 'ck': v = '<input type="checkbox" class="ck row-ck" data-id="' + s.id + '"' + (sel ? ' checked' : '') + ' aria-label="选择' + esc(s.name) + '">'; break;
+        case 'name': v = '<span class="cell-name"><span class="nm">' + esc(s.name) + (s.fav ? ' ' + ic('star', 'ic-12') : '') + '</span><span class="cd">' + esc(s.code) + '</span></span>'; cls = 'strong'; break;
+        case 'district': v = esc(s.district); break;
+        case 'manager': v = '<span class="cell-mgr"><span class="mava">' + esc(s.manager[0]) + '</span>' + esc(s.manager) + '</span>'; break;
+        case 'phone': v = esc(s.phone); break;
+        case 'status': v = '<span class="tag tag-' + STATUS_TAG[s.status] + '"><span class="dot"></span>' + s.status + '</span>'; break;
+        case 'revenue': v = s.revenue == null ? '<span style="color:var(--t4)">—</span>' : fmtMoney(s.revenue); cls = 'num strong'; break;
+        case 'open': v = esc(s.open); break;
+        case 'acts': v = '<span class="acts">' +
+          '<button class="act-btn" data-act="edit" data-id="' + s.id + '" title="编辑" aria-label="编辑' + esc(s.name) + '">' + ic('edit') + '</button>' +
+          '<button class="act-btn" data-act="view" data-id="' + s.id + '" title="查看" aria-label="查看' + esc(s.name) + '">' + ic('view') + '</button>' +
+          '<button class="act-btn" data-act="more" data-id="' + s.id + '" title="更多" aria-label="更多操作' + esc(s.name) + '">' + ic('more') + '</button></span>'; cls = 'sticky-col'; break;
+      }
+      return '<td class="' + cls + '">' + v + '</td>';
+    }).join('');
+    return '<tr class="' + (sel ? 'sel' : '') + '" data-id="' + s.id + '">' + cells + '</tr>';
+  }).join('');
+  syncCkAll(rows);
+  renderSelInfo();
+  renderPager(list.length, pages);
+}
+function syncCkAll(rows) {
+  const all = $('#ckAll');
+  if (!all) return;
+  const n = rows.filter(s => state.sel.has(s.id)).length;
+  all.checked = rows.length > 0 && n === rows.length;
+  all.indeterminate = n > 0 && n < rows.length;
+}
+function renderSelInfo() {
+  const n = state.sel.size;
+  $('#selInfo').innerHTML = n ? '已选 <b style="color:var(--primary)">' + n + '</b> 项 <button class="btn btn-text btn-sm" id="selClear" style="height:24px">清空</button>' : '';
+  const b = $('#selClear');
+  if (b) b.onclick = () => { state.sel.clear(); renderTable(); };
+}
+function renderPager(total, pages) {
+  $('#pgnTotal').textContent = '共 ' + total + ' 条';
+  const p = state.page;
+  let nums = [];
+  if (pages <= 7) { for (let i = 1; i <= pages; i++) nums.push(i); }
+  else {
+    nums.push(1);
+    if (p > 3) nums.push('…');
+    for (let i = Math.max(2, p - 1); i <= Math.min(pages - 1, p + 1); i++) nums.push(i);
+    if (p < pages - 2) nums.push('…');
+    nums.push(pages);
+  }
+  $('#pager').innerHTML =
+    '<button class="pg-btn" data-pg="' + (p - 1) + '"' + (p <= 1 ? ' disabled' : '') + ' aria-label="上一页">' + ic('arrow-left') + '</button>' +
+    nums.map(n => n === '…' ? '<span class="pg-ellipsis">…</span>' : '<button class="pg-btn' + (n === p ? ' on' : '') + '" data-pg="' + n + '">' + n + '</button>').join('') +
+    '<button class="pg-btn" data-pg="' + (p + 1) + '"' + (p >= pages ? ' disabled' : '') + ' aria-label="下一页">' + ic('arrow-right') + '</button>';
+  $('#pgnJump').value = p;
+}
+
+/* ============ 列表页交互 ============ */
+$('#storeHead').addEventListener('click', e => {
+  const th = e.target.closest('th[data-sort]');
+  if (!th) return;
+  const key = th.dataset.sort;
+  if (state.sort.key === key) state.sort.dir *= -1; else { state.sort.key = key; state.sort.dir = key === 'revenue' ? -1 : 1; }
+  renderTable();
+});
+$('#storeHead').addEventListener('change', e => {
+  if (e.target.id !== 'ckAll') return;
+  const list = filtered();
+  const rows = list.slice((state.page - 1) * state.size, state.page * state.size);
+  rows.forEach(s => e.target.checked ? state.sel.add(s.id) : state.sel.delete(s.id));
+  renderTable();
+});
+$('#storeBody').addEventListener('change', e => {
+  const ck = e.target.closest('.row-ck');
+  if (!ck) return;
+  const id = +ck.dataset.id;
+  ck.checked ? state.sel.add(id) : state.sel.delete(id);
+  ck.closest('tr').classList.toggle('sel', ck.checked);
+  const list = filtered();
+  syncCkAll(list.slice((state.page - 1) * state.size, state.page * state.size));
+  renderSelInfo();
+});
+$('#storeBody').addEventListener('click', e => {
+  const btn = e.target.closest('.act-btn');
+  if (!btn) return;
+  const id = +btn.dataset.id, act = btn.dataset.act;
+  const s = stores.find(x => x.id === id);
+  if (act === 'edit') openForm(s);
+  else if (act === 'view') openDetail(s);
+  else if (act === 'more') { e.stopPropagation(); openRowDD(s, btn); }
+});
+$('#pager').addEventListener('click', e => {
+  const b = e.target.closest('.pg-btn');
+  if (!b || b.disabled) return;
+  state.page = +b.dataset.pg;
+  renderTable();
+});
+$('#pgnSize').addEventListener('change', e => { state.size = +e.target.value; state.page = 1; renderTable(); });
+$('#pgnJump').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const pages = Math.max(1, Math.ceil(filtered().length / state.size));
+  const v = parseInt(e.target.value, 10);
+  if (!isNaN(v)) { state.page = Math.max(1, Math.min(pages, v)); renderTable(); }
+});
+function readQuery() {
+  state.q = {name: $('#qName').value.trim(), district: $('#qDistrict').value, status: $('#qStatus').value, from: $('#qFrom').value, to: $('#qTo').value, mgr: $('#qMgr').value.trim(), phone: $('#qPhone').value.trim()};
+  state.page = 1;
+  renderTable();
+}
+$('#qSearch').addEventListener('click', readQuery);
+$('#qName').addEventListener('keydown', e => { if (e.key === 'Enter') readQuery(); });
+$('#qReset').addEventListener('click', () => {
+  ['qName','qDistrict','qStatus','qFrom','qTo','qMgr','qPhone'].forEach(id => { $('#' + id).value = ''; });
+  readQuery();
+  toast('筛选条件已重置', 'info');
+});
+$('#emptyClear').addEventListener('click', () => $('#qReset').click());
+$('#qExpand').addEventListener('click', () => {
+  const f = $('#qform');
+  f.classList.toggle('expanded');
+  $('#qExpand').firstChild.textContent = f.classList.contains('expanded') ? '收起' : '展开';
+});
+$('#addBtn').addEventListener('click', () => openForm(null));
+$('#wAddBtn').addEventListener('click', () => openForm(null));
+$('#exportBtn').addEventListener('click', () => toast('已导出当前筛选结果（' + filtered().length + ' 条）', 'success'));
+$('#wExportBtn').addEventListener('click', () => toast('经营日报已生成并发送至邮箱', 'success'));
+$('#batchDelBtn').addEventListener('click', () => {
+  if (!state.sel.size) { toast('请先勾选需要删除的门店', 'warning'); return; }
+  const n = state.sel.size;
+  for (let i = stores.length - 1; i >= 0; i--) if (state.sel.has(stores[i].id)) stores.splice(i, 1);
+  state.sel.clear();
+  renderTable();
+  toast('已删除 ' + n + ' 家门店', 'success');
+});
+function refreshView() {
+  const v = $('#view-' + state.view);
+  v.classList.add('refreshing');
+  setTimeout(() => { renderTable(); if (state.view === 'work') renderWork(); v.classList.remove('refreshing'); }, 160);
+}
+$('#tblRefresh').addEventListener('click', refreshView);
+$('#tagsRefresh').addEventListener('click', refreshView);
+$('#colBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  const list = $('#colList');
+  list.innerHTML = COLDEF.filter(c => c.toggle).map(c =>
+    '<label class="dd-item"><input type="checkbox" class="ck" data-col="' + c.key + '"' + (state.cols[c.key] ? ' checked' : '') + '>' + c.label + '</label>'
+  ).join('');
+  showDD($('#ddCols'), $('#colBtn'), 'right');
+});
+$('#colList').addEventListener('change', e => {
+  const ck = e.target.closest('[data-col]');
+  if (!ck) return;
+  state.cols[ck.dataset.col] = ck.checked;
+  renderTable();
+});
+function openRowDD(s, btn) {
+  const dd = $('#ddRow');
+  dd.innerHTML =
+    '<button class="dd-item" data-ract="fav">' + ic('star') + (s.fav ? '取消收藏' : '收藏门店') + '</button>' +
+    '<button class="dd-item" data-ract="transfer">' + ic('location') + '转移区域</button>' +
+    '<button class="dd-item" data-ract="suspend">' + ic('switch-button') + (s.status === '暂停营业' ? '恢复营业' : '停用门店') + '</button>' +
+    '<div class="dd-sep"></div>' +
+    '<button class="dd-item danger" data-ract="remove">' + ic('delete') + '删除门店</button>';
+  dd.dataset.id = s.id;
+  showDD(dd, btn, 'right');
+}
+$('#ddRow').addEventListener('click', e => {
+  const b = e.target.closest('[data-ract]');
+  if (!b) return;
+  const s = stores.find(x => x.id === +$('#ddRow').dataset.id);
+  closeDD();
+  if (!s) return;
+  const act = b.dataset.ract;
+  if (act === 'fav') { s.fav = !s.fav; renderTable(); toast(s.fav ? '已收藏「' + s.name + '」' : '已取消收藏', 'info'); }
+  else if (act === 'transfer') toast('区域转移申请已提交至大区审批', 'info');
+  else if (act === 'suspend') {
+    if (s.status === '暂停营业') { s.status = '营业中'; s.revenue = Math.round((6000 + rng() * 16000) * 100) / 100; toast('「' + s.name + '」已恢复营业', 'success'); }
+    else { s.status = '暂停营业'; s.revenue = null; toast('「' + s.name + '」已停用', 'warning'); }
+    renderTable();
+  }
+  else if (act === 'remove') {
+    stores.splice(stores.indexOf(s), 1);
+    state.sel.delete(s.id);
+    renderTable();
+    toast('已删除「' + s.name + '」', 'success');
+  }
+});
+
+/* ============ 弹层：新增 / 编辑 / 详情 ============ */
+let modalMode = null, modalId = null, lastFocus = null;
+function openModal() {
+  lastFocus = document.activeElement;
+  $('#mask').classList.add('open');
+  const f = $('#mBody input, #mBody select, #mBody textarea');
+  if (f) setTimeout(() => f.focus(), 60);
+}
+function closeModal() {
+  if (!$('#mask').classList.contains('open')) return;
+  $('#mask').classList.remove('open');
+  modalMode = null;
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$('#mClose').addEventListener('click', closeModal);
+$('#mask').addEventListener('click', e => { if (e.target === $('#mask')) closeModal(); });
+function districtOpts(sel) {
+  return DISTRICTS.map(d => '<option' + (d === sel ? ' selected' : '') + '>' + d + '</option>').join('');
+}
+function openForm(s) {
+  modalMode = s ? 'edit' : 'add';
+  modalId = s ? s.id : null;
+  $('#mTitle').textContent = s ? '编辑门店' : '新增门店';
+  const nextCode = 'QW-HZ-' + pad(stores.reduce((m, x) => Math.max(m, x.id), 0) + 1, 3);
+  $('#mBody').innerHTML =
+    '<div class="fgrid">' +
+    '<div class="fitem"><label class="flabel req" for="fName">门店名称</label><input class="inp" id="fName" type="text" placeholder="如：滨江江陵路店" value="' + esc(s ? s.name : '') + '"><div class="ferr">请输入门店名称</div></div>' +
+    '<div class="fitem"><label class="flabel" for="fCode">门店编码</label><input class="inp" id="fCode" type="text" value="' + (s ? s.code : nextCode) + '" disabled></div>' +
+    '<div class="fitem"><label class="flabel req" for="fDistrict">所属区域</label><span class="selwrap" style="width:100%"><select class="inp" id="fDistrict">' + districtOpts(s ? s.district : DISTRICTS[0]) + '</select>' + ic('arrow-down') + '</span><div class="ferr">请选择区域</div></div>' +
+    '<div class="fitem"><label class="flabel req" for="fMgr">店长</label><input class="inp" id="fMgr" type="text" placeholder="请输入店长姓名" value="' + esc(s ? s.manager : '') + '"><div class="ferr">请输入店长姓名</div></div>' +
+    '<div class="fitem"><label class="flabel req" for="fPhone">联系电话</label><input class="inp" id="fPhone" type="text" placeholder="11 位手机号" value="' + esc(s ? s.phone : '') + '"><div class="ferr">请输入 11 位手机号</div></div>' +
+    '<div class="fitem"><label class="flabel req" for="fOpen">开业日期</label><input class="inp" id="fOpen" type="date" value="' + (s ? s.open : '2026-12-01') + '"><div class="ferr">请选择开业日期</div></div>' +
+    '<div class="fitem full"><label class="flabel" for="fAddr">门店地址</label><input class="inp" id="fAddr" type="text" placeholder="杭州市 ×× 区 ×× 路 ×× 号" value="' + esc(s ? s.addr : '') + '"></div>' +
+    '<div class="fitem full"><label class="flabel" for="fNote">备注</label><textarea class="inp" id="fNote" placeholder="筹备进度、商圈特点等（选填）">' + esc(s && s.note ? s.note : '') + '</textarea></div>' +
+    '</div>';
+  $('#mFoot').innerHTML = '<button class="btn btn-plain" id="mCancel">取消</button><button class="btn btn-primary" id="mSave">' + (s ? '保存修改' : '确定创建') + '</button>';
+  $('#mCancel').onclick = closeModal;
+  $('#mSave').onclick = saveForm;
+  openModal();
+}
+function saveForm() {
+  const name = $('#fName').value.trim(), mgr = $('#fMgr').value.trim(), phone = $('#fPhone').value.trim(), open = $('#fOpen').value;
+  let ok = true;
+  const mark = (id, bad) => { $('#' + id).closest('.fitem').classList.toggle('bad', bad); if (bad) ok = false; };
+  mark('fName', !name);
+  mark('fMgr', !mgr);
+  mark('fPhone', !/^1\d{10}$/.test(phone));
+  mark('fOpen', !open);
+  if (!ok) { toast('请完善必填项后再提交', 'warning'); return; }
+  const district = $('#fDistrict').value, addr = $('#fAddr').value.trim(), note = $('#fNote').value.trim();
+  if (modalMode === 'edit') {
+    const s = stores.find(x => x.id === modalId);
+    Object.assign(s, {name, manager: mgr, phone, open, district, addr: addr || s.addr, note});
+    toast('「' + name + '」已保存', 'success');
+  } else {
+    const id = stores.reduce((m, x) => Math.max(m, x.id), 0) + 1;
+    stores.unshift({id, code: $('#fCode').value, name, district, manager: mgr, phone, status: '筹备中', revenue: null, open, addr: addr || '杭州市' + district + name.replace(/店$/, ''), note, fav: false});
+    state.page = 1;
+    state.sort = {key: null, dir: 1};
+    toast('门店「' + name + '」已创建，进入筹备流程', 'success');
+  }
+  closeModal();
+  renderTable();
+}
+function openDetail(s) {
+  modalMode = 'detail';
+  $('#mTitle').textContent = '门店详情';
+  const item = (k, v, full) => '<div class="ditem' + (full ? ' full' : '') + '"><div class="dk">' + k + '</div><div class="dv">' + v + '</div></div>';
+  $('#mBody').innerHTML = '<div class="dgrid">' +
+    item('门店名称', esc(s.name) + (s.fav ? ' ' + ic('star', 'ic-12') : '')) +
+    item('门店编码', esc(s.code)) +
+    item('所属区域', esc(s.district)) +
+    item('门店状态', '<span class="tag tag-' + STATUS_TAG[s.status] + '"><span class="dot"></span>' + s.status + '</span>') +
+    item('店长', esc(s.manager)) +
+    item('联系电话', esc(s.phone)) +
+    item('开业日期', esc(s.open)) +
+    item('今日营收', s.revenue == null ? '—' : fmtMoney(s.revenue)) +
+    item('门店地址', esc(s.addr), true) +
+    item('备注', esc(s.note || '暂无备注'), true) +
+    '</div>';
+  $('#mFoot').innerHTML = '<button class="btn btn-plain" id="mCancel">关闭</button><button class="btn btn-primary" id="mEdit">编辑门店</button>';
+  $('#mCancel').onclick = closeModal;
+  $('#mEdit').onclick = () => openForm(s);
+  openModal();
+}
+
+/* ============ 顶栏浮层 ============ */
+$('#searchBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  $('#srInput').value = '';
+  renderSearch('');
+  showDD($('#ddSearch'), $('#searchBtn'), 'right');
+  setTimeout(() => $('#srInput').focus(), 60);
+});
+$('#srInput').addEventListener('input', e => renderSearch(e.target.value.trim()));
+$('#srInput').addEventListener('click', e => e.stopPropagation());
+function renderSearch(kw) {
+  const hits = MENU.filter(m => !kw || m.label.includes(kw));
+  $('#srList').innerHTML = hits.length
+    ? hits.map(m => '<button class="dd-item" data-nav="' + m.nav + '">' + ic(m.icon) + m.label + '</button>').join('')
+    : '<div class="sr-empty">未找到匹配的菜单</div>';
+}
+$('#srList').addEventListener('click', e => {
+  const b = e.target.closest('[data-nav]');
+  if (!b) return;
+  closeDD();
+  nav(b.dataset.nav);
+});
+const NOTIFS = [
+  {icon: 'warning', tone: 'warning', t: '库存预警', d: '3 家门店「青山乳茶」基底库存低于安全线，请及时补货。', time: '2 小时前'},
+  {icon: 'promotion', tone: 'primary', t: '营销审批', d: '「冬季暖饮计划」满减活动已提交，等待运营总监审批。', time: '5 小时前'},
+  {icon: 'van', tone: 'info', t: '配送确认', d: '未来科技城店首批物料将于 11-24 送达，请确认收货安排。', time: '昨天 17:20'}
+];
+function renderBell() {
+  $('#bellTitle').textContent = state.bellRead ? '通知（0）' : '通知（' + NOTIFS.length + '）';
+  $('#bellDot').style.display = state.bellRead ? 'none' : '';
+  $('#bellReadAll').style.display = state.bellRead ? 'none' : '';
+  $('#bellList').innerHTML = NOTIFS.map((n, i) =>
+    '<div class="ntf' + (state.bellRead ? ' read' : '') + '" data-ntf="' + i + '">' +
+    '<span class="ntf-ic" style="background:var(--' + (n.tone === 'primary' ? 'primary-l9' : n.tone + '-l9') + ');color:var(--' + (n.tone === 'primary' ? 'primary' : n.tone) + ')">' + ic(n.icon) + '</span>' +
+    '<span style="flex:1;min-width:0"><span class="ntf-t">' + n.t + '</span><div class="ntf-d">' + n.d + '</div><div class="ntf-time">' + n.time + '</div></span></div>'
+  ).join('');
+}
+$('#bellBtn').addEventListener('click', e => { e.stopPropagation(); renderBell(); showDD($('#ddBell'), $('#bellBtn'), 'right'); });
+$('#bellReadAll').addEventListener('click', e => { e.stopPropagation(); state.bellRead = true; renderBell(); toast('全部通知已标记为已读', 'info'); });
+$('#bellList').addEventListener('click', e => {
+  const n = e.target.closest('[data-ntf]');
+  if (!n) return;
+  closeDD();
+  toast('已打开「' + NOTIFS[+n.dataset.ntf].t + '」处理页（演示）', 'info');
+});
+$('#userBtn').addEventListener('click', e => { e.stopPropagation(); showDD($('#ddUser'), $('#userBtn'), 'right'); });
+$('#ddUser').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  closeDD();
+  const map = {profile: '个人中心', pwd: '修改密码', logout: '退出登录'};
+  toast(map[b.dataset.act] + '（演示环境不执行）', 'info');
+});
+$('#themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme !== 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  $('#themeIc').innerHTML = '<use href="#i-' + (dark ? 'sunny' : 'moon') + '"/>';
+  $('#themeBtn').setAttribute('aria-label', dark ? '切换亮色主题' : '切换暗色主题');
+});
+$('#fsBtn').addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => toast('当前环境不支持全屏', 'warning'));
+});
+
+/* ============ 侧栏折叠 / 导航 / 页签 ============ */
+function toggleCollapse() {
+  const c = document.body.classList.toggle('collapsed');
+  $('#collapseIc').innerHTML = '<use href="#i-' + (c ? 'expand' : 'fold') + '"/>';
+  $('#collapseIc2').innerHTML = '<use href="#i-' + (c ? 'expand' : 'fold') + '"/>';
+  $('#collapseTxt').textContent = c ? '展开菜单' : '收起菜单';
+  $('#collapseBtn').title = c ? '展开菜单' : '收起菜单';
+}
+$('#collapseBtn').addEventListener('click', toggleCollapse);
+$('#collapseBtn2').addEventListener('click', toggleCollapse);
+function nav(key) {
+  if (!VIEW_META[key]) {
+    const m = MENU.find(x => x.nav === key);
+    toast('「' + (m ? m.label : key) + '」模块未在本演示中开放', 'info');
+    return;
+  }
+  state.view = key;
+  if (!state.tabs.includes(key)) state.tabs.push(key);
+  $$('.view').forEach(v => v.classList.remove('active'));
+  $('#view-' + key).classList.add('active');
+  $$('#menu .mitem').forEach(m => m.classList.toggle('on', m.dataset.nav === key));
+  const meta = VIEW_META[key];
+  $('#crumb').innerHTML = meta.crumb.map((c, i) =>
+    (i ? ic('arrow-right') : '') + (i === meta.crumb.length - 1 ? '<b>' + c + '</b>' : '<span>' + c + '</span>')
+  ).join('');
+  renderTags();
+  if (key === 'work') renderWork();
+  window.scrollTo({top: 0});
+}
+$('#menu').addEventListener('click', e => {
+  const m = e.target.closest('.mitem');
+  if (m && m.dataset.nav) nav(m.dataset.nav);
+});
+$$('[data-goto]').forEach(b => b.addEventListener('click', () => nav(b.dataset.goto)));
+function renderTags() {
+  $('#tagsList').innerHTML = state.tabs.map(t => {
+    const on = t === state.view;
+    const close = t === 'work' ? '' : '<button class="tclose" data-close="' + t + '" aria-label="关闭' + VIEW_META[t].title + '">' + ic('close') + '</button>';
+    return '<span class="tagitem' + (on ? ' on' : '') + '" data-tab="' + t + '">' + ic(t === 'work' ? 'odometer' : 'shop', 'ic-12') + VIEW_META[t].title + close + '</span>';
+  }).join('');
+}
+$('#tagsList').addEventListener('click', e => {
+  const c = e.target.closest('[data-close]');
+  if (c) {
+    e.stopPropagation();
+    const t = c.dataset.close;
+    state.tabs = state.tabs.filter(x => x !== t);
+    if (state.view === t) nav(state.tabs[state.tabs.length - 1] || 'work');
+    else renderTags();
+    return;
+  }
+  const tab = e.target.closest('[data-tab]');
+  if (tab) nav(tab.dataset.tab);
+});
+$('#tagsMore').addEventListener('click', e => { e.stopPropagation(); showDD($('#ddTags'), $('#tagsMore'), 'right'); });
+$('#ddTags').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  closeDD();
+  const act = b.dataset.act;
+  if (act === 'refresh') refreshView();
+  else if (act === 'closeOthers') { state.tabs = ['work', state.view].filter((v, i, a) => a.indexOf(v) === i); renderTags(); toast('已关闭其他页签', 'info'); }
+  else if (act === 'closeAll') { state.tabs = ['work']; nav('work'); toast('已关闭全部页签', 'info'); }
+});
+
+/* ============ 工作台渲染（数据由门店集推导，保持自洽） ============ */
+function todaySum() { return stores.reduce((a, s) => a + (s.revenue || 0), 0); }
+function renderWork() {
+  const sum = todaySum();
+  const openN = stores.filter(s => s.status === '营业中').length;
+  const prepN = stores.filter(s => s.status === '筹备中').length;
+  const decoN = stores.filter(s => s.status === '装修中').length;
+  const stopN = stores.filter(s => s.status === '暂停营业').length;
+  const orders = Math.round(sum / 36.8);
+  const stat = (label, val, delta) =>
+    '<div class="pnl stat"><div class="stat-top"><span class="stat-label">' + label + '</span></div>' +
+    '<div class="stat-val">' + val + '</div><div class="stat-delta">' + delta + '</div></div>';
+  $('#stats').innerHTML =
+    stat('今日营收', fmtMoney(sum), '<span class="up">' + ic('caret-top') + '12.4%</span> 较昨日') +
+    stat('今日订单', orders.toLocaleString('zh-CN'), '<span class="up">' + ic('caret-top') + '8.2%</span> 较昨日') +
+    stat('活跃会员', '46,210', '<span class="up">' + ic('caret-top') + '218</span> 今日新增') +
+    stat('营业门店', openN + ' <span style="font-size:15px;color:var(--t3);font-weight:400">/ ' + stores.length + '</span>', '筹备 ' + prepN + ' · 装修 ' + decoN + ' · 暂停 ' + stopN);
+  renderTrend(sum);
+  renderCats(sum);
+  renderOrders();
+  renderTodos(decoN, stopN);
+  renderProds();
+}
+function renderTrend(sum) {
+  const factors = [0.84, 0.87, 0.90, 0.98, 1.12, 1.08, 1.00];
+  const days = ['11-17','11-18','11-19','11-20','11-21','11-22','11-23'];
+  const vals = factors.map(f => Math.round(sum * f));
+  const max = Math.ceil(Math.max.apply(null, vals) / 10000 / 4) * 4 * 10000;
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  let grid = '';
+  for (let i = 4; i >= 0; i--) grid += '<div class="gl"><span>' + (max / 10000 / 4 * i) + '</span></div>';
+  $('#trendPlot').innerHTML = '<div class="trend-grid">' + grid + '</div>' +
+    '<div class="avg-line" style="bottom:' + (avg / max * 100) + '%"></div>' +
+    vals.map((v, i) =>
+      '<div class="trend-col"><div class="trend-bar" style="height:' + (v / max * 100) + '%"><span class="trend-tip">' + fmtWan(v) + ' 万</span></div></div>'
+    ).join('');
+  $('#trendX').innerHTML = days.map((d, i) => '<span class="' + (i === 6 ? 'today' : '') + '">' + d + '</span>').join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$('#trendPlot .trend-bar').forEach(b => { b.style.transform = 'scaleY(1)'; });
+  }));
+}
+function renderCats(sum) {
+  const cats = [
+    {icon: 'milk-tea', name: '乳茶系列', pct: 38},
+    {icon: 'apple', name: '鲜果茶', pct: 29},
+    {icon: 'coffee-cup', name: '纯茶清饮', pct: 18},
+    {icon: 'lollipop', name: '季节限定', pct: 15}
+  ];
+  $('#cats').innerHTML = cats.map(c =>
+    '<div class="cat"><span class="cat-ic">' + ic(c.icon) + '</span><div class="cat-main">' +
+    '<div class="cat-top"><span class="cat-name">' + c.name + '</span><span class="cat-pct">' + c.pct + '%</span></div>' +
+    '<div class="cat-track"><div class="cat-fill" style="width:' + c.pct + '%"></div></div>' +
+    '<div class="cat-amt">' + fmtMoney(Math.round(sum * c.pct / 100)) + '</div></div></div>'
+  ).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$('#cats .cat-fill').forEach(f => { f.style.transform = 'scaleX(1)'; });
+  }));
+}
+function renderOrders() {
+  const channels = ['小程序', '堂食', '外卖平台'];
+  const statuses = [['已完成','success'],['制作中','warning'],['已完成','success'],['待支付','info'],['已完成','success'],['已退款','danger']];
+  const times = ['09:38','09:31','09:24','09:12','08:57','08:42'];
+  let html = '';
+  for (let i = 0; i < 6; i++) {
+    const s = stores[(i * 7 + 2) % stores.length];
+    const amount = Math.round((18 + rng() * 50) * 100) / 100;
+    const st = statuses[i];
+    html += '<tr><td class="strong">QW261123' + pad(842 - i * 17, 4) + '</td><td>' + esc(s.name) + '</td>' +
+      '<td><span class="tag tag-' + (i === 1 ? 'primary' : 'info') + '">' + channels[i % 3] + '</span></td>' +
+      '<td class="num strong">' + fmtMoney(amount) + '</td>' +
+      '<td><span class="tag tag-' + st[1] + '"><span class="dot"></span>' + st[0] + '</span></td>' +
+      '<td>' + times[i] + '</td>' +
+      '<td class="sticky-col"><span class="acts"><button class="act-btn" data-order="' + i + '" title="查看订单" aria-label="查看订单">' + ic('view') + '</button></span></td></tr>';
+  }
+  $('#orderBody').innerHTML = html;
+}
+$('#orderBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-order]');
+  if (b) toast('订单详情抽屉未在本演示中开放', 'info');
+});
+function renderTodos(decoN, stopN) {
+  const todos = [
+    {icon: 'warning', tone: 'warning', t: '库存预警', d: '3 家门店「青山乳茶」基底低于安全库存线', time: '2 小时前', act: '处理'},
+    {icon: 'promotion', tone: 'primary', t: '营销审批', d: '「冬季暖饮计划」满减活动待审批', time: '5 小时前', act: '审批'},
+    {icon: 'van', tone: 'info', t: '配送确认', d: '未来科技城店 11-24 首批物料待确认', time: '昨天 17:20', act: '确认'},
+    {icon: 'ticket', tone: 'success', t: '会员活动', d: '12 月会员日双倍积分方案待发布', time: '昨天 10:05', act: '发布'}
+  ];
+  $('#todoCnt').textContent = todos.length + ' 项待处理';
+  $('#todos').innerHTML = todos.map((t, i) =>
+    '<div class="todo"><span class="todo-ic" style="background:var(--' + (t.tone === 'primary' ? 'primary-l9' : t.tone + '-l9') + ');color:var(--' + (t.tone === 'primary' ? 'primary' : t.tone) + ')">' + ic(t.icon) + '</span>' +
+    '<div class="todo-main"><div class="todo-t">' + t.t + '</div><div class="todo-d">' + t.d + '</div><div class="todo-time">' + t.time + '</div></div>' +
+    '<span class="todo-act"><button class="btn btn-text btn-sm" data-todo="' + i + '">' + t.act + '</button></span></div>'
+  ).join('');
+}
+$('#todos').addEventListener('click', e => {
+  const b = e.target.closest('[data-todo]');
+  if (b) toast('待办处理页未在本演示中开放', 'info');
+});
+const PRODUCTS = [
+  {name: '青山乳茶', cat: '乳茶系列', price: 22, sales: 1286, img: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=120&h=120&q=80'},
+  {name: '莓莓雪山', cat: '鲜果茶', price: 28, sales: 1054, img: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=120&h=120&q=80'},
+  {name: '柠檬青露', cat: '鲜果茶', price: 19, sales: 986, img: 'https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=120&h=120&q=80'},
+  {name: '桂雨乌龙', cat: '纯茶清饮', price: 16, sales: 742, img: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=120&h=120&q=80'}
+];
+function renderProds() {
+  const max = Math.max.apply(null, PRODUCTS.map(p => p.sales));
+  $('#prods').innerHTML = PRODUCTS.map((p, i) =>
+    '<div class="pnl prod"><span class="prod-rank' + (i < 3 ? ' top' : '') + '">TOP ' + (i + 1) + '</span>' +
+    '<img class="prod-img" src="' + p.img + '" alt="' + p.name + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
+    '<span class="prod-fallback">' + ic('milk-tea') + '</span>' +
+    '<div class="prod-main"><div class="prod-name">' + p.name + '</div><div class="prod-cat">' + p.cat + ' · ' + fmtMoney(p.price) + '</div>' +
+    '<div class="prod-nums"><span>' + p.sales.toLocaleString('zh-CN') + ' 杯</span><span>' + fmtMoney(p.price * p.sales) + '</span></div>' +
+    '<div class="prod-track"><div class="prod-fill" style="width:' + Math.round(p.sales / max * 100) + '%"></div></div></div></div>'
+  ).join('');
+}
+
+/* ============ 初始化 ============ */
+DISTRICTS.forEach(d => {
+  const o = document.createElement('option');
+  o.textContent = d;
+  $('#qDistrict').appendChild(o);
+});
+renderTags();
+renderTable();
+renderWork();
+</script>
+</body>
+</html>
