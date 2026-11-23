@@ -20,7 +20,7 @@ window.DSW.card["element-plus"]["cases"]={
   },
   {
    "name": "若依管理系统在线演示（RuoYi-Vue3）",
-   "desc": "国内最流行的 Java 管理后台框架若依的官方在线演示（Vue3+Element Plus 版）：#409EFF 登录主按钮、灰白底高密度表格与查询表单、4px 圆角、极浅阴影，典型 Element Plus 中后台脸。",
+   "desc": "国内最流行的 Java 管理后台框架若依的官方在线演示（Vue3+Element Plus 版），也是『官方基准皮零二次设计直接投产』的现役样本：源码级比对在案——语义四色即官方默认值 #409EFF/#67C23A/#E6A23C/#F56C6C、4px 圆角、32px 控件高、官方动效曲线逐项一致，全站唯一自定视觉是深色侧栏与 Chrome 式页签（布局层），组件风格与官方基准无一处偏离。",
    "url": "http://vue.ruoyi.vip/"
   }
  ],

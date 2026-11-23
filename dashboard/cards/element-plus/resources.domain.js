@@ -15,6 +15,12 @@ window.DSW.card["element-plus"]["resources"]={
    "note": "RuoYi 系企业级后台脚手架（Vue3 + Element Plus）"
   },
   {
+   "name": "RuoYi-Vue3 前端源码（基准皮现役实现）",
+   "url": "https://gitcode.com/yangzongzhuan/RuoYi-Vue3",
+   "type": "脚手架",
+   "note": "若依官方 Vue3 前端（另有 Gitee 镜像 y_project/RuoYi-Vue 系列文档指向）：语义四色/4px 圆角/32px 控件高与官方基准逐项一致，是『Element Plus 默认皮直接投产』的参照源码"
+  },
+  {
    "name": "Element Plus llms.txt 官方文档索引",
    "url": "https://element-plus.org/llms.txt",
    "type": "官方AI资源",
