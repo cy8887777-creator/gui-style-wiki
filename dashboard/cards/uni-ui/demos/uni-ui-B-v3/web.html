@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青鸾充电 · 桌面版</title>
+<style>
+/* ============ 设计令牌（uni-ui 出厂基准 + uni.scss 换主色：青碧，与移动端同源） ============ */
+:root{
+  --pri:#008F82;--pri-dis:rgba(0,143,130,.38);--pri-bg:rgba(0,143,130,.08);--pri-bg2:rgba(0,143,130,.14);
+  --ok:#4CD964;--ok-bg:rgba(76,217,100,.14);--ok-tx:#2E9E44;
+  --warn:#F0AD4E;--warn-bg:rgba(240,173,78,.16);--warn-tx:#A4701C;
+  --err:#DD524D;--err-bg:rgba(221,82,77,.10);--err-tx:#B83A36;
+  --info:#909399;--info-bg:rgba(144,147,153,.12);--info-tx:#6B6E76;
+  --tx1:#333333;--tx2:#666666;--tx3:#999999;--tx4:#C0C0C0;
+  --bd1:#DCDFE6;--bd2:#E4E7ED;--bd3:#EBEEF5;--bd4:#F2F3F5;
+  --bg:#F8F8F8;--card:#FFFFFF;
+  --r1:5px;--r2:10px;--rp:999px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{
+  background:var(--bg);color:var(--tx1);
+  font-family:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-size:14px;line-height:1.6;
+}
+button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
+.ic{width:1em;height:1em;display:block;fill:currentColor;flex:none}
+:focus-visible{outline:2px solid rgba(0,143,130,.5);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 15px}
+
+/* ============ 按压反馈：统一「加深 10% 黑」配方 ============ */
+.press{position:relative}
+.press::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.1);opacity:0;pointer-events:none;transition:opacity .12s;border-radius:inherit}
+.press:active::after{opacity:1}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-weight:500;transition:filter .12s;user-select:none}
+.btn:active{filter:brightness(.9)}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-ghost{border:1px solid var(--bd1);color:var(--pri);background:var(--card)}
+.btn-line{border:1px solid var(--bd1);color:var(--tx2);background:var(--card)}
+.btn-err{border:1px solid rgba(221,82,77,.45);color:var(--err-tx);background:var(--card)}
+.btn-capsule{border-radius:var(--rp);padding:6px 16px;font-size:13px}
+.btn-mini{border-radius:var(--rp);padding:3px 11px;font-size:12px}
+.btn-block{border-radius:var(--r1);padding:11px 0;font-size:15px;width:100%}
+.btn:disabled{background:var(--pri-dis);border-color:transparent;color:#fff;cursor:default;filter:none}
+
+/* ============ 顶部导航（桌面版壳层） ============ */
+.nav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--bd3)}
+.nav-in{display:flex;align-items:center;height:56px;gap:26px}
+.brand{display:flex;align-items:center;gap:9px;flex:none}
+.brand-logo{width:28px;height:28px;border-radius:var(--r1);background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center}
+.brand-logo .ic{font-size:16px}
+.brand b{font-size:16px;font-weight:600}
+.nav-links{display:flex;gap:6px;min-width:0;overflow:hidden}
+.nav-link{padding:6px 12px;font-size:14px;color:var(--tx2);border-radius:var(--r1);position:relative;white-space:nowrap}
+.nav-link.on{color:var(--pri);font-weight:600;background:var(--pri-bg)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex:none}
+.nav-city{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--tx2)}
+.nav-city .ic{font-size:14px;color:var(--tx3)}
+.nav-bell{position:relative;padding:4px}
+.nav-bell .ic{font-size:18px;color:var(--tx2)}
+.nav-bell i{position:absolute;top:2px;right:1px;width:7px;height:7px;background:var(--err);border-radius:50%;border:1.5px solid var(--card)}
+.nav-user{display:flex;align-items:center;gap:7px}
+.nav-avatar{width:30px;height:30px;border-radius:50%;background:var(--pri-bg);color:var(--pri);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.nav-user span{font-size:13px;color:var(--tx1)}
+
+/* ============ 页头 ============ */
+.pagehead{padding:30px 0 4px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:14px}
+.pagehead h1{font-size:20px;font-weight:600;line-height:1.25}
+.pagehead p{font-size:13px;color:var(--tx3);margin-top:3px}
+.pagehead .seg-current{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--warn-tx);background:var(--warn-bg);border-radius:var(--rp);padding:4px 12px}
+.pagehead .seg-current .ic{font-size:13px}
+
+/* ============ 布局：主列 + 右栏 ============ */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:15px;padding:16px 0 40px;align-items:start}
+.col-main,.col-rail{min-width:0;display:flex;flex-direction:column;gap:15px}
+.card{background:var(--card);border:1px solid var(--bd3);border-radius:var(--r2)}
+.card-hd{display:flex;align-items:center;padding:15px 15px 0;gap:8px}
+.card-hd b{font-size:15px;font-weight:600}
+.card-hd .hd-sub{font-size:12px;color:var(--tx3)}
+.card-hd .more{margin-left:auto;font-size:13px;color:var(--tx3);display:flex;align-items:center;gap:2px}
+.card-hd .more .ic{font-size:12px}
+
+/* 充电中（桌面横向布局） */
+.charging{padding:15px}
+.chg-top{display:flex;align-items:center;gap:8px}
+.chg-top .ic{font-size:18px;color:var(--ok-tx);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.chg-top b{font-size:15px;font-weight:600}
+.chg-body{display:flex;gap:26px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.chg-left{flex:1;min-width:300px}
+.chg-num{display:flex;align-items:baseline;gap:10px}
+.chg-pct{font-size:28px;font-weight:600}
+.chg-sub{font-size:12px;color:var(--tx3)}
+.progress{height:6px;background:var(--bd4);border-radius:var(--rp);margin-top:10px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--pri);border-radius:var(--rp);width:100%;transform:scaleX(.42);transform-origin:0 50%;transition:transform .6s ease}
+.num,.chg-pct,.chg-stats b,.td-num,.price-val,.sta-price,.chg-cell b,.numbox b{font-variant-numeric:tabular-nums}
+.chg-right{flex:1.2;min-width:300px}
+.chg-stats{display:flex}
+.chg-stats>div{flex:1;min-width:0;text-align:center;border-left:1px solid var(--bd3)}
+.chg-stats>div:first-child{border-left:0}
+.chg-stats em{display:block;font-style:normal;font-size:12px;color:var(--tx3)}
+.chg-stats b{font-size:16px;font-weight:600;white-space:nowrap}
+.chg-meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.meta-chip{font-size:12px;color:var(--tx2);background:var(--bg);border-radius:var(--rp);padding:3px 11px;white-space:nowrap}
+.chg-btns{display:flex;gap:10px;margin-top:14px}
+
+/* 分段器 uni-segmented */
+.segmented{display:inline-flex;background:var(--bd4);border-radius:var(--rp);padding:2px}
+.segmented button{padding:5px 16px;border-radius:var(--rp);font-size:13px;color:var(--tx2)}
+.segmented button.on{background:var(--card);color:var(--pri);font-weight:600}
+.hd-tools{margin-left:auto;display:flex;align-items:center;gap:10px}
+
+/* 桩站行（桌面多列） */
+.sta{display:flex;align-items:center;gap:12px;padding:13px 15px}
+.sta + .sta{border-top:1px solid var(--bd4)}
+.sta-ico{width:40px;height:40px;border-radius:var(--r2);background:var(--pri-bg);display:flex;align-items:center;justify-content:center;flex:none}
+.sta-ico .ic{font-size:20px;color:var(--pri)}
+.sta-main{flex:1;min-width:0}
+.sta-l1{display:flex;align-items:center;gap:7px}
+.sta-name{font-size:14px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sta-addr{font-size:12px;color:var(--tx3);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sta-price{flex:none;width:120px;font-size:13px;color:var(--tx1)}
+.sta-price small{display:block;font-size:11px;color:var(--tx3);font-weight:400}
+.sta-free{flex:none;width:104px;display:flex;align-items:center;gap:5px;font-size:12px;color:var(--tx3);white-space:nowrap;overflow:hidden}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.err{background:var(--err)}.dot.info{background:var(--info)}
+.sta-rate{flex:none;width:52px;display:flex;align-items:center;gap:2px;font-size:12px;color:var(--tx3)}
+.sta-rate .ic{font-size:12px;color:var(--warn)}
+.sta-dist{flex:none;width:52px;font-size:12px;color:var(--tx3)}
+.sta-acts{flex:none;display:flex;gap:6px}
+.tag{flex:none;font-size:11px;line-height:1;padding:3px 7px;border-radius:var(--rp)}
+.tag.pri{background:var(--pri-bg2);color:var(--pri)}
+.tag.ok{background:var(--ok-bg);color:var(--ok-tx)}
+.tag.warn{background:var(--warn-bg);color:var(--warn-tx)}
+.tag.err{background:var(--err-bg);color:var(--err-tx)}
+.tag.info{background:var(--info-bg);color:var(--info-tx)}
+
+/* 订单表格 uni-table */
+.table-wrap{padding:12px 15px 15px;overflow-x:auto}
+table.uni-table{width:100%;border-collapse:collapse;min-width:640px}
+.uni-table th{font-size:12px;font-weight:600;color:var(--tx2);text-align:left;background:var(--bg);padding:9px 12px;border-bottom:1px solid var(--bd2);white-space:nowrap}
+.uni-table td{font-size:13px;padding:11px 12px;border-bottom:1px solid var(--bd4);vertical-align:middle}
+.uni-table tr:last-child td{border-bottom:0}
+.td-r{text-align:right}
+.td-num{font-weight:600;white-space:nowrap}
+.td-sub{font-size:12px;color:var(--tx3)}
+.ord-id{color:var(--tx2);white-space:nowrap}
+.ord-link{color:var(--pri);font-size:13px}
+.ord-link + .ord-link{margin-left:10px}
+.t-empty td{padding:36px 12px;text-align:center}
+.t-empty .ic{font-size:40px;color:var(--tx4);margin:0 auto 8px}
+.t-empty p{font-size:13px;color:var(--tx3);margin-bottom:12px}
+
+/* 右栏：宫格 */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0}
+.grid-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 0;border-radius:var(--r1)}
+.grid-item .ic{font-size:22px;color:var(--pri)}
+.grid-item span{font-size:12px;color:var(--tx1);line-height:1.4}
+
+/* 电价表 */
+.price-tb{padding:6px 15px 15px}
+.price-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd4)}
+.price-row:last-of-type{border-bottom:0}
+.price-tag{flex:none;width:30px;text-align:center;font-size:12px;font-weight:600;border-radius:var(--rp);padding:2px 0}
+.price-tag.f{background:var(--warn-bg);color:var(--warn-tx)}
+.price-tag.p{background:var(--info-bg);color:var(--info-tx)}
+.price-tag.g{background:var(--ok-bg);color:var(--ok-tx)}
+.price-span{flex:1;min-width:0;font-size:12px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.price-val{flex:none;font-size:13px;font-weight:600;white-space:nowrap}
+.price-note{font-size:12px;color:var(--tx3);margin-top:9px;padding-top:9px;border-top:1px dashed var(--bd2);display:flex;align-items:center;gap:5px}
+.price-note .ic{font-size:13px;flex:none}
+
+/* 我的预约 */
+.bk{padding:12px 15px 15px}
+.bk-row{display:flex;align-items:center;gap:10px}
+.bk-date{flex:none;width:52px;text-align:center;background:var(--pri-bg);border-radius:var(--r1);padding:6px 0}
+.bk-date b{display:block;font-size:15px;color:var(--pri);line-height:1.3}
+.bk-date em{font-style:normal;font-size:11px;color:var(--tx3)}
+.bk-info{flex:1;min-width:0}
+.bk-t{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-s{font-size:12px;color:var(--tx3);margin-top:1px}
+.bk-acts{display:flex;gap:6px;margin-top:10px}
+
+/* 业务横幅（扁平，无渐变） */
+.banner{position:relative;overflow:hidden;background:#E9F6F3;border-radius:var(--r2);padding:15px;display:flex;align-items:center}
+.banner-deco{position:absolute;border-radius:50%;border:1px solid rgba(0,143,130,.16);z-index:0}
+.banner-deco.a{width:46px;height:46px;right:88px;bottom:-18px}
+.banner-deco.b{width:12px;height:12px;background:rgba(0,143,130,.14);border:0;right:120px;top:9px}
+.banner-body{flex:1;min-width:0;position:relative;z-index:1}
+.banner-t{font-size:16px;font-weight:600;color:#0A6B60;line-height:1.4}
+.banner-s{font-size:12px;color:#5F8B83;margin-top:2px}
+.banner .btn{position:relative;z-index:1;flex:none;margin-left:12px}
+
+/* 底部 */
+.foot{border-top:1px solid var(--bd3);background:var(--card)}
+.foot-in{max-width:1180px;margin:0 auto;padding:18px 15px;display:flex;align-items:center;gap:16px;font-size:12px;color:var(--tx3);flex-wrap:wrap}
+.foot-in .r{margin-left:auto;display:flex;align-items:center;gap:14px}
+.foot-link{color:var(--tx3)}
+.foot-link:active{color:var(--pri)}
+
+/* ============ 弹层（桌面居中弹窗为主） ============ */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.mask.show{opacity:1;pointer-events:auto}
+.dialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;background:var(--card);border-radius:var(--r2);z-index:62;transition:transform .2s,opacity .2s;overflow:hidden;width:min(560px,92vw);overscroll-behavior:contain}
+.dialog.small{width:min(300px,86vw)}
+.dialog.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.dlg-hd{display:flex;align-items:center;padding:15px;border-bottom:1px solid var(--bd4)}
+.dlg-hd b{font-size:16px;font-weight:600}
+.dlg-hd button{margin-left:auto;color:var(--tx3);padding:4px;display:flex}
+.dlg-hd .ic{font-size:16px}
+.dlg-ft{padding:12px 15px;border-top:1px solid var(--bd4);display:flex;gap:10px;justify-content:flex-end}
+.dlg-row{display:flex;align-items:center;padding:10px 15px;gap:8px;border-bottom:1px solid var(--bd4)}
+.dlg-row em{font-style:normal;font-size:13px;color:var(--tx3);flex:none}
+.dlg-row b{font-size:14px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.chg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 15px 0}
+.chg-cell{background:var(--bg);border-radius:var(--r1);padding:9px 12px;display:flex;flex-direction:column}
+.chg-cell em{font-style:normal;font-size:11px;color:var(--tx3)}
+.chg-cell b{font-size:14px;font-weight:600;white-space:nowrap}
+.numbox{display:flex;align-items:center;gap:10px}
+.numbox button{width:30px;height:30px;border:1px solid var(--bd1);border-radius:var(--r1);font-size:16px;color:var(--tx2);line-height:1;background:var(--card)}
+.numbox button:disabled{color:var(--tx4);border-color:var(--bd3)}
+.numbox b{min-width:48px;text-align:center;font-size:14px}
+.sect-label{font-size:13px;color:var(--tx3);padding:14px 15px 0}
+.dlg-note{font-size:12px;color:var(--tx3);padding:8px 15px 12px}
+.dlg-bd{padding:20px 18px 16px;text-align:center}
+.dlg-t{font-size:16px;font-weight:600}
+.dlg-s{font-size:14px;color:var(--tx2);margin-top:8px;line-height:1.7}
+
+/* 步骤条 uni-steps */
+.steps{display:flex;align-items:flex-start;padding:6px 4px 2px}
+.step{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
+.step i{width:10px;height:10px;border-radius:50%;background:#D8DADD}
+.step.done i{background:var(--pri)}
+.step.doing i{background:var(--pri);box-shadow:0 0 0 3px var(--pri-bg2)}
+.step span{font-size:11px;color:var(--tx3);white-space:nowrap}
+.step.done span{color:var(--tx1)}
+.step.doing span{color:var(--pri)}
+.step-line{flex:1;height:2px;background:var(--bd3);margin-top:4px}
+.step-line.done{background:var(--pri)}
+
+/* 预约 */
+.days{display:flex;gap:8px;flex-wrap:wrap;padding:12px 15px 2px}
+.day{text-align:center;border:1px solid var(--bd2);border-radius:var(--r1);padding:6px 12px;font-size:12px;color:var(--tx2)}
+.day small{display:block;font-size:11px;color:var(--tx3)}
+.day.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.day.on small{color:rgba(255,255,255,.8)}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px 15px}
+.slot{text-align:center;border:1px solid var(--bd2);border-radius:var(--r1);padding:8px 0;font-size:13px;color:var(--tx2)}
+.slot.full{background:var(--bg);border-color:var(--bd3);color:var(--tx4)}
+.slot.booked{background:var(--warn-bg);border-color:transparent;color:var(--warn-tx)}
+.slot.sel{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s;max-width:80vw;text-align:center}
+.toast.show{opacity:1}
+@media (max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .chg-top .ic,.progress i{animation:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 图标 sprite：mingcute 圆角线性（Apache-2.0），经 icon-provisioner 供给，与移动端同源 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="m18.994 18.994l.006-.051V16c.042-.639.603-1.142 1.259-.966c.453.122.711.515.741.966v3.057c-.019.326-.051.524-.198.825c-.334.683-1 1.075-1.745 1.118H15c-.451-.03-.844-.288-.966-.741c-.176-.656.327-1.217.966-1.259h3.943Zm-13.988 0l.051.006H9c.639.042 1.142.603.966 1.259c-.122.453-.515.711-.966.741H4.943c-.745-.043-1.411-.435-1.745-1.118c-.147-.301-.179-.499-.198-.825V16c.03-.451.288-.844.741-.966c.656-.176 1.217.327 1.259.966v2.943Zm-1.265-6.028C2.643 12.672 2.796 11.079 4 11h16c.543.036 1 .428 1 1s-.457.964-1 1H4Zm15.253-7.96L18.943 5H15c-.639-.042-1.142-.603-.966-1.259c.122-.453.515-.711.966-.741h4.057c.745.043 1.411.435 1.745 1.118c.147.301.179.499.198.825V8c-.03.451-.288.844-.741.966c-.656.176-1.217-.327-1.259-.966V5.057Zm-13.988 0L5 5.057V8c-.042.639-.603 1.142-1.259.966C3.288 8.844 3.03 8.451 3 8V4.943c.019-.326.051-.524.198-.825c.334-.683 1-1.075 1.745-1.118H9c.451.03.844.288.966.741C10.142 4.397 9.639 4.958 9 5H5.057Z"/></symbol>
+<symbol id="i-flash" viewBox="0 0 24 24"><path d="M9.711 15H4c-.872-.055-1.284-.935-.768-1.64l10-12c.691-.73 1.801-.263 1.763.742L14.289 9H20c.872.055 1.284.935.768 1.64l-10 12c-.691.73-1.801.263-1.763-.742Zm1.617 3.844L17.865 11h-4.683c-.612-.043-1.015-.488-.995-1.102l.485-4.742L6.135 13h4.683c.612.043 1.015.488.995 1.102Z"/></symbol>
+<symbol id="i-map2" viewBox="0 0 24 24"><path d="M21 19.057c-.063 1.1-.843 1.88-1.943 1.943H4.943c-.445-.026-.846-.153-1.198-.435c-.47-.377-.711-.915-.745-1.508V4.943c.026-.445.153-.846.435-1.198c.377-.47.915-.711 1.508-.745h14.114c.593.034 1.131.275 1.508.745c.282.352.409.753.435 1.198ZM5 17.414l.006 1.58l12.58.006l-7.086-7.086ZM6.414 5L19 17.586l-.006-12.58ZM5 14.586L9.086 10.5L5 6.414Z"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24"><path d="m10.185 13.811l-.045-.023l-7.296-2.855l-.392-.281l-.253-.527l.008-.562l.267-.52l.4-.269l17.003-6.121l.445-.051l.511.187l.373.373l.188.512l-.051.444l-6.121 17.003l-.27.4l-.52.268l-.562.007l-.527-.253l-.28-.392l-2.855-7.296ZM5.673 9.892l5.293 2.071a2.05 2.05 0 0 1 1.066 1.067l2.072 5.293L18.846 5.15Z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M7 5V4a1.04 1.04 0 0 1 .22-.625c.51-.637 1.568-.401 1.754.396L9 4v1h6V4a1.04 1.04 0 0 1 .22-.625c.51-.637 1.568-.401 1.754.396L17 4v1h2c.641.026 1.229.293 1.614.819c.257.351.369.751.386 1.181v12c-.046 1.146-.854 1.954-2 2H5c-.535-.022-1.03-.202-1.414-.586S3.022 19.535 3 19V7c.022-.535.202-1.03.586-1.414S4.465 5.022 5 5Zm12 7H5v7h14ZM5 10h14V7H5Z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M15.659 12.013C17.538 12.239 17.356 15 15.5 15c-1.506 0-2.069-2.044-.755-2.792c.278-.158.596-.234.914-.195m.6-7.979c1.098.294.945 1.887-.259 1.966H5.545c-.254.015-.483.139-.533.409c-.064.348.215.573.533.591H19c.96.035 1.799.689 1.967 1.656L21 9v9c-.042 1.135-.865 1.958-2 2H5c-.494-.018-.961-.18-1.333-.513c-.428-.384-.646-.918-.667-1.487V6.5C3.046 5.085 4.084 4.046 5.5 4H16ZM5.006 17.994h13.988V9.006L18.943 9H5.5L5 8.946Z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M20 20.057c-.063 1.1-.843 1.88-1.943 1.943H5.943c-.593-.034-1.131-.275-1.508-.745c-.282-.352-.409-.753-.435-1.198V3.943c.034-.593.275-1.131.745-1.508c.352-.282.753-.409 1.198-.435h7.692c.514.025.949.205 1.33.551l4.484 4.484c.346.381.526.816.551 1.33ZM12 4l-5.994.006v15.988h11.988L18 10h-4.58c-.808-.065-1.355-.612-1.42-1.42Zm2 4h3.586L14 4.414Z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12.068 19H20c1.322.087 1.322 1.914 0 2H9.251l-.012.001H3.996c-.271-.018-.51-.097-.707-.293c-.196-.197-.275-.436-.293-.707v-5.243a2.13 2.13 0 0 1 .586-1.414L13.896 3.03c.487-.45 1.135-.673 1.795-.545c.394.077.74.274 1.033.545l4.243 4.243c.771.834.771 1.994 0 2.828Zm-7.067-4.24l-.005 4.241l4.241-.005L19.541 8.687L15.31 4.456Z"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="m16.975 13.064l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077Zm-9 0l.418.216c.985.72.742 2.274-.418 2.656l-.475.077l-.475-.077l-.418-.216c-.985-.72-.742-2.274.418-2.656l.475-.077ZM19.83 8.423c.367-.153.825-.449 1.239-.421c.754.052 1.183.929.761 1.556c-.239.355-.73.502-1.104.658l.975 1.949c.187.414.281.814.299 1.268v2.607c-.035.858-.369 1.648-1.027 2.212l.027.168v1.16c-.027.331-.075.533-.28.813c-.72.985-2.274.742-2.656-.418C17.969 19.689 18 19.28 18 19H6c0 .28.031.689-.064.975c-.382 1.16-1.936 1.403-2.656.418c-.205-.28-.253-.482-.28-.813v-1.16l.027-.168c-.658-.564-.992-1.354-1.027-2.212v-2.607a3.3 3.3 0 0 1 .299-1.268l.975-1.949c-.374-.156-.865-.303-1.104-.658c-.422-.627.007-1.504.761-1.556c.414-.028.872.268 1.239.421l1.401-2.801c.381-.692.966-1.224 1.724-1.474c.337-.111.552-.134.901-.148h7.608c.349.014.564.037.901.148c.758.25 1.343.782 1.724 1.474ZM5.166 10.904L4.123 12.99c-.08.176-.116.328-.123.521v2.449c.025.622.418 1.015 1.04 1.04h13.92c.622-.025 1.015-.418 1.04-1.04v-2.449a1.3 1.3 0 0 0-.123-.521l-1.043-2.086c-4.669 1.435-8.999 1.435-13.668 0m.907-1.814c4.002 1.193 7.852 1.193 11.854 0l-1.251-2.501A1.07 1.07 0 0 0 15.724 6H8.276a1.07 1.07 0 0 0-.952.589Z"/></symbol>
+<symbol id="i-coupon" viewBox="0 0 24 24"><path d="M9.034 9.741c.226-.842 1.396-.996 1.832-.241c.101.175.121.302.134.5v4c-.03.451-.288.844-.741.966c-.656.176-1.217-.327-1.259-.966v-4ZM4.92 19.997C3.253 19.885 2.051 18.684 2 17v-2.171a1 1 0 0 1 .107-.451c.174-.343.465-.429.785-.589a2.02 2.02 0 0 0 1.09-2.047a2.02 2.02 0 0 0-1.09-1.531c-.244-.121-.473-.179-.656-.395A1.05 1.05 0 0 1 2 9.171V7c.023-.778.294-1.493.827-2.065C3.391 4.328 4.183 4.025 5 4h14c.817.025 1.609.328 2.173.935c.533.572.804 1.287.827 2.065v2.171a1.05 1.05 0 0 1-.236.645c-.183.216-.412.274-.656.395a2.02 2.02 0 0 0-1.09 1.531a2.02 2.02 0 0 0 .88 1.925c.446.296.928.315 1.075.931l.027.231V17c-.051 1.697-1.303 2.949-3 3H5ZM20 8.542V7.04c-.025-.622-.418-1.015-1.04-1.04H5.04c-.622.025-1.015.418-1.04 1.04v1.502c2.649 1.532 2.649 5.384 0 6.916v1.502c.025.622.418 1.015 1.04 1.04h13.92c.622-.025 1.015-.418 1.04-1.04v-1.502c-2.649-1.532-2.649-5.384 0-6.916"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M16.462 6H19c1.135.042 1.958.865 2 2v3c-.027.735-.383 1.335-1 1.727V18a3.16 3.16 0 0 1-.536 1.709c-.556.82-1.489 1.262-2.464 1.291H7c-1.697-.051-2.949-1.303-3-3v-5.273c-.617-.392-.973-.992-1-1.727V8c.042-1.135.865-1.958 2-2h2.538A4.4 4.4 0 0 1 7 4c-.007-.271-.016-.549.038-.817c.104-.51.497-.944.991-1.107c.325-.108.706-.087 1.038-.074c1.134.046 2.179.504 2.933 1.361c.754-.857 1.799-1.315 2.933-1.361c.332-.013.713-.034 1.038.074c.494.163.887.597.991 1.107c.054.268.045.546.038.817a4.4 4.4 0 0 1-.538 2M6 13v4.96c.025.622.418 1.015 1.04 1.04H11v-6Zm7 0v6h3.96c.622-.025 1.015-.418 1.04-1.04V13ZM5.006 8.006v2.988L11 11V8ZM13 8v3l5.994-.006V8.006Zm.002-2.002c1.176-.079 1.917-.82 1.996-1.996c-1.176.079-1.917.82-1.996 1.996m-2.004 0c-.079-1.176-.82-1.917-1.996-1.996c.079 1.176.82 1.917 1.996 1.996"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m17.176 15.762l3.652 3.652c.359.41.405 1.01 0 1.414c-.404.405-1.004.359-1.414 0l-3.652-3.652c-1.145.85-2.399 1.459-3.814 1.702C5.871 19.921.72 14.327 2.272 8.355a8.5 8.5 0 0 1 1.979-3.618A8.55 8.55 0 0 1 7.68 2.478c6.112-2.146 12.292 3.095 11.198 9.47c-.243 1.415-.852 2.669-1.702 3.814M9.938 4.025a6.5 6.5 0 0 0-3.844 1.697a6.5 6.5 0 0 0-1.727 2.622c-1.558 4.436 2.021 9.03 6.695 8.631a6.5 6.5 0 0 0 3.844-1.697a6.5 6.5 0 0 0 1.727-2.622c1.558-4.436-2.021-9.03-6.695-8.631"/></symbol>
+<symbol id="i-loc" viewBox="0 0 24 24"><path d="M12.541 7.034a4 4 0 0 1 3.318 2.903c.757 2.757-1.57 5.411-4.4 5.029a4 4 0 0 1-3.318-2.903c-.757-2.757 1.57-5.411 4.4-5.029m-.814 1.987c-.43.058-.833.26-1.14.566c-1.345 1.345-.195 3.647 1.686 3.392c.43-.058.833-.26 1.14-.566c1.345-1.345.195-3.647-1.686-3.392m1.01-6.992c5.217.423 9.079 5.345 8.12 10.522c-.478 2.581-2.106 4.784-4.003 6.525a21.6 21.6 0 0 1-3.374 2.52c-.312.191-.641.421-1 .516l-.48.063l-.48-.063c-.359-.095-.688-.325-1-.516c-1.2-.73-2.339-1.57-3.374-2.52c-2.084-1.913-3.84-4.398-4.11-7.289c-.518-5.546 4.175-10.206 9.701-9.758M12 20.147c2.646-1.522 5.509-3.895 6.578-6.833C20.224 8.792 16.782 4.001 12 4.001s-8.224 4.791-6.578 9.313c1.069 2.938 3.932 5.311 6.578 6.833"/></symbol>
+<symbol id="i-notice" viewBox="0 0 24 24"><path d="M8.128 18H4.162c-.73-.031-1.263-.714-1.047-1.433l.063-.159l1.699-3.398c.055-.121.088-.2.108-.328L5 12.489V9c.009-.449.04-.84.118-1.282c.583-3.276 3.605-5.764 6.929-5.717c3.319.047 6.248 2.416 6.835 5.717c.078.442.109.833.118 1.282v3.489l.015.193c.02.128.053.207.108.328l1.699 3.398l.063.159c.216.719-.316 1.402-1.047 1.433h-3.966c-1.148 3.988-6.596 3.988-7.744 0m2.142 0c.89 1.338 2.57 1.338 3.46 0Zm-4.652-2h12.764l-1.065-2.13a3.2 3.2 0 0 1-.29-.957L17 12.528V9.024a5.5 5.5 0 0 0-.201-1.428c-1.203-4.126-6.756-4.887-9.038-1.248c-.509.813-.738 1.723-.761 2.676v3.504l-.027.385a3.2 3.2 0 0 1-.29.957Z"/></symbol>
+<symbol id="i-time" viewBox="0 0 24 24"><path d="m13 11.586l2.707 2.707c.359.409.404 1.01 0 1.414s-1.005.359-1.414 0l-3-3l-.159-.207c-.101-.175-.121-.302-.134-.5V7c.03-.451.288-.844.741-.966c.656-.176 1.217.327 1.259.966Zm-1.742 10.386c-1.75-.119-3.446-.731-4.895-1.712C1.054 16.668.538 9.075 5.166 4.701a9.8 9.8 0 0 1 3.148-1.999a10.2 10.2 0 0 1 4.428-.674c1.75.119 3.446.731 4.895 1.712c5.309 3.592 5.825 11.185 1.197 15.559a9.8 9.8 0 0 1-3.148 1.999a10.2 10.2 0 0 1-4.428.674m.116-17.947a8 8 0 0 0-4.377 1.733C2.03 9.744 3.51 17.709 9.585 19.629a8 8 0 0 0 7.418-1.387c4.967-3.985 3.487-11.951-2.588-13.871a8.1 8.1 0 0 0-3.041-.346"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m13.586 12l-4.95-4.95c-.574-.654-.22-1.707.707-1.707c.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159c-.588-.34-.629-1.092-.207-1.573Z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M10.586 12.001L4.929 6.344c-.359-.41-.404-1.01 0-1.414c.404-.405 1.005-.359 1.414 0L12 10.586l5.657-5.656c.409-.359 1.01-.404 1.414 0s.359 1.005 0 1.414l-5.657 5.657l5.657 5.656c.359.41.404 1.011 0 1.415s-1.005.359-1.414 0L12 13.415l-5.657 5.657c-.409.359-1.01.404-1.414 0s-.359-1.005 0-1.414Z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M12.75 13.022c2.566.154 5.641 1.2 7.328 3.241c.893 1.081 1.347 2.552.391 3.761c-.914 1.154-2.707 1.521-4.081 1.719c-1.451.209-2.924.257-4.388.257c-1.675 0-3.373-.054-5.023-.361c-1.215-.225-2.64-.597-3.446-1.615c-1.094-1.384-.345-3.044.741-4.146c2.097-2.129 5.57-3.031 8.478-2.856m-1.38 1.998a10.4 10.4 0 0 0-2.88.588a8.7 8.7 0 0 0-1.823.896c-.584.382-1.193.87-1.519 1.504c-.088.17-.18.394-.131.591c.159.634 1.816.979 2.325 1.073c1.284.239 2.601.301 3.904.322c1.418.023 2.845-.001 4.256-.156c.715-.078 3.092-.383 3.451-1.156c.286-.615-.857-1.624-1.254-1.922c-1.773-1.333-4.142-1.872-6.329-1.74m1.212-12.988a5.03 5.03 0 0 1 2.955 1.431a5.03 5.03 0 0 1 1.333 2.391c.787 3.362-2.024 6.511-5.452 6.114a5.03 5.03 0 0 1-2.955-1.431A5.03 5.03 0 0 1 7.13 8.146c-.787-3.362 2.024-6.511 5.452-6.114m-.933 1.99a3 3 0 0 0-1.524.638c-2.339 1.876-.751 5.663 2.226 5.318a3 3 0 0 0 1.524-.638c2.339-1.876.751-5.663-2.226-5.318"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 19.093l-5.18 2.282l-.423.087l-.509-.117l-.411-.299l-.269-.448l-.048-.429l.57-5.632l-3.772-4.221l-.213-.375l-.046-.521l.157-.483l.344-.394l.393-.179l5.532-1.198l2.849-4.891l.291-.319l.481-.204h.508l.481.204l.291.319l2.849 4.891l5.533 1.198l.393.179l.343.394l.157.483l-.046.52l-.213.376l-3.772 4.221l.57 5.632l-.048.429l-.269.448l-.411.299l-.509.117l-.423-.087Zm7.621-9.069l-4.594-.995c-.356-.117-.44-.178-.661-.481L12 4.487L9.634 8.549c-.221.302-.305.363-.661.48l-4.594.995l3.132 3.505c.219.303.251.403.252.777l-.473 4.677l4.301-1.896c.357-.114.461-.114.818 0l4.301 1.896l-.473-4.677c.001-.374.033-.473.252-.777Z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M11 12c-.466-.061-.834-.25-.966-.741a1 1 0 0 1 .1-.759c.186-.322.506-.476.866-.5h1c.571.037.963.429 1 1v5.134c.182.14.248.162.366.366A1.01 1.01 0 0 1 13 17.866c-.292.169-.679.155-1 .134c-.271-.018-.511-.096-.707-.293c-.197-.196-.275-.436-.293-.707Zm.741-3.034a1 1 0 0 1-.607-.466c-.439-.76.29-1.69 1.127-1.466c.254.068.475.238.607.466c.439.76-.29 1.69-1.127 1.466m-.483 13.006c-1.75-.119-3.446-.731-4.895-1.712C1.054 16.668.538 9.075 5.166 4.701a9.8 9.8 0 0 1 3.148-1.999a10.2 10.2 0 0 1 4.428-.674c1.75.119 3.446.731 4.895 1.712c5.309 3.592 5.825 11.185 1.197 15.559a9.8 9.8 0 0 1-3.148 1.999a10.2 10.2 0 0 1-4.428.674m.116-17.947a8 8 0 0 0-4.377 1.733C2.03 9.744 3.51 17.709 9.585 19.629a8 8 0 0 0 7.418-1.387c4.967-3.985 3.487-11.951-2.588-13.871a8.1 8.1 0 0 0-3.041-.346"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M16.065 4.911c-.31-.689.26-1.482 1.012-1.406c.398.04.772.374 1.059.597a10.06 10.06 0 0 1 3.592 5.568c1.574 6.597-3.752 12.822-10.508 12.301a10 10 0 0 1-4.268-1.336c-4.03-2.36-5.905-7.252-4.473-11.703A10.04 10.04 0 0 1 5.294 4.58l.57-.478c.455-.353.965-.787 1.57-.514a1.01 1.01 0 0 1 .364 1.545c-.157.192-.574.447-.705.549l-.456.383a8.04 8.04 0 0 0-2.253 3.48c-1.423 4.421 1.258 9.183 5.781 10.243c5.788 1.357 10.996-3.871 9.616-9.654a8.02 8.02 0 0 0-2.874-4.452c-.299-.233-.677-.406-.842-.771m-5.031-2.17C11.328 1.643 12.921 1.796 13 3v10c-.036.543-.428 1-1 1s-.964-.457-1-1V3Z"/></symbol>
+<symbol id="i-battery" viewBox="0 0 24 24"><path d="M4 8v8h2c.544.031 1 .431 1 1a1 1 0 0 1-.22.625c-.197.246-.473.357-.78.375H4c-1.146-.046-1.954-.854-2-2V8c.013-.325.072-.628.223-.919C2.574 6.403 3.252 6.03 4 6h3c.383.022.725.206.898.56a1.01 1.01 0 0 1-.669 1.414L7 8Zm15 7c0 .093.027.998-.026 1.324c-.16.984-1.005 1.637-1.974 1.676h-3c-.307-.018-.583-.129-.78-.375a1.01 1.01 0 0 1 .34-1.523A1 1 0 0 1 14 16h3V8h-2l-.229-.026c-.797-.186-1.033-1.244-.396-1.754A1.04 1.04 0 0 1 15 6h2c.969.039 1.814.692 1.974 1.676C19.027 8.002 19 8.907 19 9c1.167.094 1.951.795 2 2v2c-.049 1.205-.833 1.906-2 2m-8.266-2H8.5c-.288-.015-.55-.114-.746-.334c-.302-.339-.311-.791-.111-1.18l3-5c.215-.317.549-.516.942-.483c.629.054 1.061.7.868 1.301l-.096.21L10.266 11H12.5c.288.015.55.114.746.334c.302.339.311.791.111 1.18l-3 5.001c-.215.316-.549.515-.942.482a1.01 1.01 0 0 1-.868-1.301l.096-.211Z"/></symbol>
+</svg>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <div class="brand"><span class="brand-logo"><svg class="ic"><use href="#i-flash"/></svg></span><b>青鸾充电</b></div>
+    <div class="nav-links">
+      <button class="nav-link on" data-go="top">首页</button>
+      <button class="nav-link" data-go="stations">桩站</button>
+      <button class="nav-link" data-go="orders">订单中心</button>
+      <button class="nav-link" onclick="toast('客服热线 400-060-1966（演示）')">帮助中心</button>
+    </div>
+    <div class="nav-right">
+      <span class="nav-city"><svg class="ic"><use href="#i-loc"/></svg>上海市</span>
+      <button class="nav-bell" onclick="toast('暂无新消息')" aria-label="消息通知"><svg class="ic"><use href="#i-notice"/></svg><i></i></button>
+      <div class="nav-user"><span class="nav-avatar">李</span><span>李青</span></div>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="pagehead">
+    <div>
+      <h1>上午好，李青</h1>
+      <p>3月18日 周三 · 上海市 · 今天已充 <span data-live="kwh">18.60</span> kWh，低碳出行 5.2 kg</p>
+    </div>
+    <span class="seg-current"><svg class="ic"><use href="#i-time"/></svg>当前峰段 1.65 元/kWh · 23:00 后转谷 1.13</span>
+  </div>
+
+  <div class="layout">
+    <!-- ===== 主列 ===== -->
+    <div class="col-main">
+
+      <div class="card charging" id="top">
+        <div class="chg-top">
+          <svg class="ic"><use href="#i-battery"/></svg><b>正在充电</b>
+          <span class="tag ok">充电中</span>
+          <span style="font-size:12px;color:var(--tx3);margin-left:auto">星汇广场超充站 · 3号桩 · 120kW 直流</span>
+        </div>
+        <div class="chg-body">
+          <div class="chg-left">
+            <div class="chg-num">
+              <span class="chg-pct"><span data-live="pct">42</span>%</span>
+              <span class="chg-sub">电量 <span data-live="soc">26.0</span> / 62.0 kWh · 车牌 沪A·Q9K6</span>
+            </div>
+            <div class="progress"><i id="progFill"></i></div>
+          </div>
+          <div class="chg-right">
+            <div class="chg-stats">
+              <div><em>已充电量</em><b><span data-live="kwh">18.60</span> kWh</b></div>
+              <div><em>充电时长</em><b data-live="dur">00:42:18</b></div>
+              <div><em>本次金额</em><b>¥<span data-live="amt">30.69</span></b></div>
+            </div>
+            <div class="chg-meta">
+              <span class="meta-chip">电压 402 V</span>
+              <span class="meta-chip">电流 96.4 A</span>
+              <span class="meta-chip">功率 38.7 kW</span>
+              <span class="meta-chip">单价 ¥1.65/kWh</span>
+              <span class="meta-chip">剩余约 <span data-live="rem">51</span> 分钟</span>
+            </div>
+            <div class="chg-btns">
+              <button class="btn btn-ghost btn-capsule" onclick="openPopup('dlgCharge')"><svg class="ic"><use href="#i-battery"/></svg>充电详情</button>
+              <button class="btn btn-err btn-capsule" onclick="openPopup('dlgStop')"><svg class="ic"><use href="#i-power"/></svg>停止充电</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="stations">
+        <div class="card-hd"><b>附近桩站</b><span class="hd-sub">按距离排序</span>
+          <div class="hd-tools">
+            <div class="segmented" id="staSeg">
+              <button class="on" data-f="all">全部</button>
+              <button data-f="fast">快充</button>
+              <button data-f="slow">慢充</button>
+            </div>
+          </div>
+        </div>
+        <div id="staList" style="margin-top:8px">
+          <div class="sta press" data-type="fast">
+            <div class="sta-ico"><svg class="ic"><use href="#i-flash"/></svg></div>
+            <div class="sta-main">
+              <div class="sta-l1"><span class="sta-name">星汇广场超充站</span><span class="tag pri">快充</span><span class="tag ok">24h</span></div>
+              <div class="sta-addr">浦东新区樱花路 128 号 B1 层</div>
+            </div>
+            <div class="sta-price">1.20 起<small>元/kWh · 峰段</small></div>
+            <div class="sta-free"><span class="dot ok"></span>空闲 12/16</div>
+            <div class="sta-rate"><svg class="ic"><use href="#i-star"/></svg>4.8</div>
+            <div class="sta-dist">0.4km</div>
+            <div class="sta-acts">
+              <button class="btn btn-line btn-mini"><svg class="ic"><use href="#i-nav"/></svg>导航</button>
+              <button class="btn btn-ghost btn-mini" onclick="openPopup('dlgBook')">预约</button>
+            </div>
+          </div>
+          <div class="sta press" data-type="fast">
+            <div class="sta-ico"><svg class="ic"><use href="#i-flash"/></svg></div>
+            <div class="sta-main">
+              <div class="sta-l1"><span class="sta-name">滨江公园充电站</span><span class="tag pri">快充</span><span class="tag ok">24h</span></div>
+              <div class="sta-addr">浦东新区滨江大道 3001 号</div>
+            </div>
+            <div class="sta-price">0.98 起<small>元/kWh · 平段</small></div>
+            <div class="sta-free"><span class="dot ok"></span>空闲 6/8</div>
+            <div class="sta-rate"><svg class="ic"><use href="#i-star"/></svg>4.6</div>
+            <div class="sta-dist">1.2km</div>
+            <div class="sta-acts">
+              <button class="btn btn-line btn-mini"><svg class="ic"><use href="#i-nav"/></svg>导航</button>
+              <button class="btn btn-ghost btn-mini" onclick="openPopup('dlgBook')">预约</button>
+            </div>
+          </div>
+          <div class="sta press" data-type="slow">
+            <div class="sta-ico"><svg class="ic"><use href="#i-flash"/></svg></div>
+            <div class="sta-main">
+              <div class="sta-l1"><span class="sta-name">云锦路地下车库站</span><span class="tag info">慢充</span></div>
+              <div class="sta-addr">徐汇区云锦路 55 弄 P2 层</div>
+            </div>
+            <div class="sta-price">0.68 起<small>元/kWh · 谷段</small></div>
+            <div class="sta-free"><span class="dot ok"></span>空闲 3/12</div>
+            <div class="sta-rate"><svg class="ic"><use href="#i-star"/></svg>4.3</div>
+            <div class="sta-dist">2.6km</div>
+            <div class="sta-acts">
+              <button class="btn btn-line btn-mini"><svg class="ic"><use href="#i-nav"/></svg>导航</button>
+              <button class="btn btn-ghost btn-mini" onclick="openPopup('dlgBook')">预约</button>
+            </div>
+          </div>
+          <div class="sta press" data-type="fast">
+            <div class="sta-ico"><svg class="ic"><use href="#i-flash"/></svg></div>
+            <div class="sta-main">
+              <div class="sta-l1"><span class="sta-name">科技城公交枢纽站</span><span class="tag pri">快充</span></div>
+              <div class="sta-addr">闵行区紫星路 999 号</div>
+            </div>
+            <div class="sta-price">1.10 起<small>元/kWh · 峰段</small></div>
+            <div class="sta-free"><span class="dot warn"></span>忙碌 6/8</div>
+            <div class="sta-rate"><svg class="ic"><use href="#i-star"/></svg>4.1</div>
+            <div class="sta-dist">4.8km</div>
+            <div class="sta-acts">
+              <button class="btn btn-line btn-mini"><svg class="ic"><use href="#i-nav"/></svg>导航</button>
+              <button class="btn btn-ghost btn-mini" onclick="openPopup('dlgBook')">预约</button>
+            </div>
+          </div>
+          <div class="sta press" data-type="fast">
+            <div class="sta-ico"><svg class="ic"><use href="#i-flash"/></svg></div>
+            <div class="sta-main">
+              <div class="sta-l1"><span class="sta-name">老城厢中心站</span><span class="tag pri">快充</span></div>
+              <div class="sta-addr">黄浦区复兴东路 420 号</div>
+            </div>
+            <div class="sta-price">1.05 起<small>元/kWh · 平段</small></div>
+            <div class="sta-free"><span class="dot err"></span>2 桩故障维修中</div>
+            <div class="sta-rate"><svg class="ic"><use href="#i-star"/></svg>3.9</div>
+            <div class="sta-dist">6.5km</div>
+            <div class="sta-acts">
+              <button class="btn btn-line btn-mini"><svg class="ic"><use href="#i-nav"/></svg>导航</button>
+              <button class="btn btn-ghost btn-mini" onclick="openPopup('dlgBook')">预约</button>
+            </div>
+          </div>
+          <div class="sta press" data-type="slow">
+            <div class="sta-ico"><svg class="ic"><use href="#i-flash"/></svg></div>
+            <div class="sta-main">
+              <div class="sta-l1"><span class="sta-name">会展中心停车场站</span><span class="tag info">慢充</span></div>
+              <div class="sta-addr">闵行区春申路 2188 号</div>
+            </div>
+            <div class="sta-price">1.18 起<small>元/kWh · 平段</small></div>
+            <div class="sta-free"><span class="dot info"></span>离线检修</div>
+            <div class="sta-rate"><svg class="ic"><use href="#i-star"/></svg>4.0</div>
+            <div class="sta-dist">8.2km</div>
+            <div class="sta-acts">
+              <button class="btn btn-line btn-mini"><svg class="ic"><use href="#i-nav"/></svg>导航</button>
+              <button class="btn btn-ghost btn-mini" onclick="openPopup('dlgBook')">预约</button>
+            </div>
+          </div>
+          <div class="t-empty" id="staEmpty" style="display:none">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <p>该条件下暂无可用桩站</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="orders">
+        <div class="card-hd"><b>充电订单</b>
+          <div class="hd-tools">
+            <div class="segmented" id="ordSeg">
+              <button class="on" data-f="all">全部</button>
+              <button data-f="charging">进行中</button>
+              <button data-f="unpaid">待支付</button>
+              <button data-f="done">已完成</button>
+              <button data-f="refund">已退款</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="uni-table">
+            <thead>
+              <tr><th>订单号</th><th>桩站</th><th>开始时间</th><th class="td-r">电量</th><th class="td-r">金额</th><th>状态</th><th style="text-align:right">操作</th></tr>
+            </thead>
+            <tbody id="ordBody">
+              <tr data-status="charging">
+                <td class="ord-id">2026031809</td>
+                <td>星汇广场超充站 · 3号桩<div class="td-sub">峰段 1.65 元/kWh</div></td>
+                <td>03-18 08:42</td>
+                <td class="td-r td-num"><span data-live="kwh">18.60</span> kWh</td>
+                <td class="td-r td-num">¥<span data-live="amt">30.69</span></td>
+                <td><span class="tag ok">充电中</span></td>
+                <td class="td-r"><button class="ord-link" onclick="openPopup('dlgCharge')">详情</button></td>
+              </tr>
+              <tr data-status="unpaid">
+                <td class="ord-id">2026031512</td>
+                <td>滨江公园充电站<div class="td-sub">平段 1.43 元/kWh</div></td>
+                <td>03-15 21:07</td>
+                <td class="td-r td-num">24.10 kWh</td>
+                <td class="td-r td-num">¥34.46</td>
+                <td><span class="tag warn">待支付</span></td>
+                <td class="td-r"><button class="ord-link" onclick="toast('演示模式 · 拉起收银台')">去支付</button><button class="ord-link" onclick="toast('演示模式 · 订单详情')">详情</button></td>
+              </tr>
+              <tr data-status="done">
+                <td class="ord-id">2026031214</td>
+                <td>云锦路地下车库站<div class="td-sub">谷段 1.13 元/kWh</div></td>
+                <td>03-12 23:45</td>
+                <td class="td-r td-num">38.66 kWh</td>
+                <td class="td-r td-num">¥43.69</td>
+                <td><span class="tag info">已完成</span></td>
+                <td class="td-r"><button class="ord-link" onclick="toast('演示模式 · 订单详情')">详情</button></td>
+              </tr>
+              <tr data-status="done">
+                <td class="ord-id">2026030808</td>
+                <td>科技城公交枢纽站<div class="td-sub">谷段 1.13 元/kWh</div></td>
+                <td>03-08 07:15</td>
+                <td class="td-r td-num">12.48 kWh</td>
+                <td class="td-r td-num">¥14.10</td>
+                <td><span class="tag info">已完成</span></td>
+                <td class="td-r"><button class="ord-link" onclick="toast('演示模式 · 订单详情')">详情</button></td>
+              </tr>
+              <tr data-status="refund">
+                <td class="ord-id">2026030517</td>
+                <td>老城厢中心站<div class="td-sub">峰段 1.65 元/kWh · 启动失败自动退款</div></td>
+                <td>03-05 14:20</td>
+                <td class="td-r td-num">0.00 kWh</td>
+                <td class="td-r td-num">¥0.00</td>
+                <td><span class="tag err">已退款</span></td>
+                <td class="td-r"><button class="ord-link" onclick="toast('演示模式 · 退款进度')">详情</button></td>
+              </tr>
+              <tr class="t-empty" id="ordEmpty" style="display:none">
+                <td colspan="7">
+                  <svg class="ic"><use href="#i-file"/></svg>
+                  <p>该状态下暂无订单</p>
+                  <button class="btn btn-ghost btn-mini" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'})">去充电</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 右栏 ===== -->
+    <div class="col-rail">
+      <div class="banner">
+        <i class="banner-deco a"></i><i class="banner-deco b"></i>
+        <div class="banner-body">
+          <div class="banner-t">春日充电季</div>
+          <div class="banner-s">领 30 元充电礼包 · 满 100 立减 15</div>
+        </div>
+        <button class="btn btn-pri btn-mini" onclick="toast('礼包已领取，下单自动抵扣')">领取</button>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><b>快捷功能</b></div>
+        <div class="grid">
+          <button class="grid-item press" onclick="openPopup('dlgScan')"><svg class="ic"><use href="#i-scan"/></svg><span>扫码充电</span></button>
+          <button class="grid-item press" onclick="toast('演示模式 · 桩站地图')"><svg class="ic"><use href="#i-map2"/></svg><span>桩站地图</span></button>
+          <button class="grid-item press" onclick="openPopup('dlgBook')"><svg class="ic"><use href="#i-cal"/></svg><span>预约充电</span></button>
+          <button class="grid-item press" onclick="toast('演示模式 · 余额充值')"><svg class="ic"><use href="#i-wallet"/></svg><span>余额充值</span></button>
+          <button class="grid-item press" onclick="document.getElementById('orders').scrollIntoView({behavior:'smooth'})"><svg class="ic"><use href="#i-file"/></svg><span>充电账单</span></button>
+          <button class="grid-item press" onclick="toast('演示模式 · 发票服务')"><svg class="ic"><use href="#i-edit"/></svg><span>发票服务</span></button>
+          <button class="grid-item press" onclick="toast('演示模式 · 我的车辆')"><svg class="ic"><use href="#i-car"/></svg><span>我的车辆</span></button>
+          <button class="grid-item press" onclick="toast('3 张可用：满100减15 x1、8折券 x2')"><svg class="ic"><use href="#i-coupon"/></svg><span>优惠券</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><b>电价时段</b><span class="hd-sub">含服务费 0.45 元/kWh</span></div>
+        <div class="price-tb">
+          <div class="price-row"><span class="price-tag f">峰</span><span class="price-span">08:00-11:00 / 18:00-21:00</span><span class="price-val">1.65</span></div>
+          <div class="price-row"><span class="price-tag p">平</span><span class="price-span">11:00-18:00 / 21:00-23:00</span><span class="price-val">1.43</span></div>
+          <div class="price-row"><span class="price-tag g">谷</span><span class="price-span">23:00 - 次日 08:00</span><span class="price-val">1.13</span></div>
+          <div class="price-note"><svg class="ic"><use href="#i-info"/></svg>谷时错峰充电，每度可省 0.52 元</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><b>我的预约</b><button class="more" onclick="openPopup('dlgBook')">新预约<svg class="ic"><use href="#i-right"/></svg></button></div>
+        <div class="bk">
+          <div class="bk-row">
+            <div class="bk-date"><b>03-19</b><em>周四</em></div>
+            <div class="bk-info">
+              <div class="bk-t">09:00 - 10:00 · 星汇广场超充站</div>
+              <div class="bk-s">3号桩 120kW 直流 · 已锁桩位</div>
+            </div>
+            <span class="tag pri">已预约</span>
+          </div>
+          <div class="bk-acts">
+            <button class="btn btn-line btn-mini" onclick="openPopup('dlgBook')">改期</button>
+            <button class="btn btn-line btn-mini" onclick="toast('演示模式 · 已取消预约')">取消预约</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><b>账户</b></div>
+        <div class="price-tb">
+          <div class="price-row"><span class="price-span">账户余额</span><span class="price-val">¥128.40</span><button class="btn btn-pri btn-mini" onclick="toast('演示模式 · 余额充值')">充值</button></div>
+          <div class="price-row"><span class="price-span">优惠券</span><span class="price-val">3 张</span></div>
+          <div class="price-row"><span class="price-span">积分</span><span class="price-val">1,860</span></div>
+          <div class="price-row"><span class="price-span">碳积分</span><span class="price-val">5.2 kg</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span>© 2026 青鸾新能源服务有限公司 · 沪ICP备2026009985号</span>
+    <div class="r">
+      <button class="foot-link" onclick="toast('客服热线 400-060-1966（演示）')">联系客服</button>
+      <span>App / 小程序 / H5 多端同源</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 遮罩 -->
+<div class="mask" id="mask" onclick="closeAllPopups()"></div>
+
+<!-- 充电详情（居中弹窗，桌面习惯） -->
+<div class="dialog" id="dlgCharge" role="dialog" aria-label="充电详情">
+  <div class="dlg-hd"><b>充电详情</b><button onclick="closeAllPopups()" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="dlg-row"><em>桩站</em><b>星汇广场超充站 · 3号桩</b><span class="tag pri">120kW 直流</span></div>
+  <div class="dlg-row"><em>车牌</em><b>沪A·Q9K6</b><span class="tag ok" style="display:inline-flex;align-items:center;gap:3px"><svg class="ic"><use href="#i-battery"/></svg>充电中</span></div>
+  <div class="chg-grid">
+    <div class="chg-cell"><em>输出电压</em><b>402 V</b></div>
+    <div class="chg-cell"><em>输出电流</em><b>96.4 A</b></div>
+    <div class="chg-cell"><em>实时功率</em><b>38.7 kW</b></div>
+    <div class="chg-cell"><em>综合单价</em><b>¥1.65 / kWh</b></div>
+    <div class="chg-cell"><em>预计剩余</em><b><span data-live="rem">51</span> 分钟</b></div>
+    <div class="chg-cell"><em>本次金额</em><b>¥<span data-live="amt">30.69</span></b></div>
+  </div>
+  <div class="sect-label">定时充电（到点自动停止结算）</div>
+  <div class="dlg-row">
+    <em>定时</em>
+    <div class="numbox">
+      <button id="nbMinus" aria-label="减少">−</button>
+      <b id="nbVal">2 小时</b>
+      <button id="nbPlus" aria-label="增加">+</button>
+    </div>
+    <span style="font-size:12px;color:var(--tx3);margin-left:auto">满电量自动停止</span>
+  </div>
+  <div class="dlg-ft">
+    <button class="btn btn-err btn-capsule" onclick="closeAllPopups();openPopup('dlgStop')"><svg class="ic"><use href="#i-power"/></svg>停止充电</button>
+    <button class="btn btn-pri btn-capsule" onclick="closeAllPopups()">好的</button>
+  </div>
+</div>
+
+<!-- 预约充电 -->
+<div class="dialog" id="dlgBook" role="dialog" aria-label="预约充电">
+  <div class="dlg-hd"><b>预约充电 · 星汇广场超充站</b><button onclick="closeAllPopups()" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="days" id="dayChips">
+    <button class="day on" data-d="03-18 周三">今天<small>03-18</small></button>
+    <button class="day" data-d="03-19 周四">明天<small>03-19</small></button>
+    <button class="day" data-d="03-20 周五">周五<small>03-20</small></button>
+    <button class="day" data-d="03-21 周六">周六<small>03-21</small></button>
+    <button class="day" data-d="03-22 周日">周日<small>03-22</small></button>
+    <button class="day" data-d="03-23 周一">周一<small>03-23</small></button>
+  </div>
+  <div class="slots" id="slotGrid">
+    <button class="slot" data-t="08:00">08:00</button>
+    <button class="slot booked" data-t="09:00">09:00 已约</button>
+    <button class="slot" data-t="10:00">10:00</button>
+    <button class="slot full" data-t="11:00">11:00 已满</button>
+    <button class="slot" data-t="13:00">13:00</button>
+    <button class="slot" data-t="14:00">14:00</button>
+    <button class="slot full" data-t="15:00">15:00 已满</button>
+    <button class="slot" data-t="16:00">16:00</button>
+    <button class="slot" data-t="17:00">17:00</button>
+    <button class="slot full" data-t="18:00">18:00 已满</button>
+    <button class="slot" data-t="19:00">19:00</button>
+    <button class="slot" data-t="20:00">20:00</button>
+  </div>
+  <div class="dlg-ft" style="justify-content:stretch">
+    <button class="btn btn-pri btn-block" onclick="confirmBook()">确认预约</button>
+  </div>
+</div>
+
+<!-- 扫码启动 -->
+<div class="dialog small" id="dlgScan" role="dialog" aria-label="扫码充电">
+  <div class="dlg-bd">
+    <div class="dlg-t">扫码充电</div>
+    <div class="dlg-s">星汇广场超充站 · 3号桩<br>120kW 直流 · 空闲</div>
+    <div class="steps" style="margin-top:12px">
+      <div class="step done"><i></i><span>连接枪</span></div>
+      <div class="step-line done"></div>
+      <div class="step doing"><i></i><span>启动中</span></div>
+      <div class="step-line"></div>
+      <div class="step"><i></i><span>充电中</span></div>
+    </div>
+    <div class="dlg-s" style="font-size:12px;color:var(--tx3);margin-top:10px">请确认充电枪已插入车辆充电口</div>
+  </div>
+  <div class="dlg-ft">
+    <button class="btn btn-line btn-capsule" onclick="closeAllPopups()">取消</button>
+    <button class="btn btn-pri btn-capsule" onclick="startCharge()">开始充电</button>
+  </div>
+</div>
+
+<!-- 停止充电 -->
+<div class="dialog small" id="dlgStop" role="dialog" aria-label="停止充电">
+  <div class="dlg-bd">
+    <div class="dlg-t">停止充电</div>
+    <div class="dlg-s">确认结束本次充电吗？<br>已充电 <span data-live="kwh">18.60</span> kWh，预计支付 ¥<span data-live="amt">30.69</span></div>
+  </div>
+  <div class="dlg-ft" style="justify-content:stretch;display:flex;gap:0">
+    <button style="flex:1;padding:12px 0;font-size:15px;border-right:1px solid var(--bd4)" onclick="closeAllPopups()">取消</button>
+    <button style="flex:1;padding:12px 0;font-size:15px;color:var(--pri);font-weight:600" onclick="stopCharge()">确认停止</button>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+(function(){
+  'use strict';
+  /* ---- 数据口径（与移动端一致） ---- */
+  var st = { kwh:18.60, soc0:7.4, cap:62, sec:2538, price:1.65, power:38.7, stopped:false, timer:null };
+  function fmtDur(s){
+    var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60;
+    var p=function(n){return (n<10?'0':'')+n};
+    return p(h)+':'+p(m)+':'+p(x);
+  }
+  function setLive(k,v){
+    var els=document.querySelectorAll('[data-live="'+k+'"]');
+    for(var i=0;i<els.length;i++){els[i].textContent=v;}
+  }
+  function tick(){
+    if(st.stopped) return;
+    st.kwh += 0.03; st.sec += 3;
+    var soc = st.soc0 + st.kwh;
+    var pct = Math.min(100, Math.round(soc/st.cap*100));
+    var amt = (st.kwh*st.price).toFixed(2);
+    var rem = Math.max(1, Math.ceil((st.cap*0.95 - soc)/st.power*60));
+    setLive('kwh', st.kwh.toFixed(2));
+    setLive('pct', String(pct));
+    setLive('soc', soc.toFixed(1));
+    setLive('dur', fmtDur(st.sec));
+    setLive('amt', amt);
+    setLive('rem', String(rem));
+    var fill=document.getElementById('progFill');
+    if(fill) fill.style.transform = 'scaleX(' + (pct/100) + ')';
+  }
+  st.timer = setInterval(tick, 3000);
+
+  /* ---- 顶部导航锚点 ---- */
+  var links=document.querySelectorAll('.nav-link[data-go]');
+  var targets={top:'top',stations:'stations',orders:'orders'};
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click', function(){
+      for(var k=0;k<links.length;k++) links[k].classList.remove('on');
+      this.classList.add('on');
+      var go=targets[this.getAttribute('data-go')];
+      var el=document.getElementById(go);
+      if(el) el.scrollIntoView({behavior:'smooth',block:go==='top'?'start':'start'});
+    });
+  }
+
+  /* ---- 弹层 ---- */
+  var mask=document.getElementById('mask');
+  var popups=['dlgCharge','dlgBook','dlgScan','dlgStop'];
+  window.openPopup=function(id){
+    closeAllPopups(true);
+    mask.classList.add('show');
+    var el=document.getElementById(id); if(el) el.classList.add('show');
+  };
+  window.closeAllPopups=function(keepMask){
+    for(var i=0;i<popups.length;i++){
+      var el=document.getElementById(popups[i]); if(el) el.classList.remove('show');
+    }
+    if(!keepMask) mask.classList.remove('show');
+  };
+  window.toast=function(msg){
+    var el=document.getElementById('toastEl');
+    el.textContent=msg; el.classList.add('show');
+    clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('show')},1600);
+  };
+
+  /* ---- 桩站筛选（含空态分支） ---- */
+  var segs1=document.querySelectorAll('#staSeg button');
+  for(var a=0;a<segs1.length;a++){
+    segs1[a].addEventListener('click', function(){
+      for(var k=0;k<segs1.length;k++) segs1[k].classList.remove('on');
+      this.classList.add('on');
+      var f=this.getAttribute('data-f');
+      var rows=document.querySelectorAll('#staList .sta');
+      var vis=0;
+      for(var r=0;r<rows.length;r++){
+        var show=(f==='all')||(rows[r].getAttribute('data-type')===f);
+        rows[r].style.display=show?'':'none';
+        if(show) vis++;
+      }
+      document.getElementById('staEmpty').style.display = vis===0 ? 'block' : 'none';
+    });
+  }
+
+  /* ---- 订单筛选（含空态分支） ---- */
+  var segs=document.querySelectorAll('#ordSeg button');
+  for(var s=0;s<segs.length;s++){
+    segs[s].addEventListener('click', function(){
+      for(var k=0;k<segs.length;k++) segs[k].classList.remove('on');
+      this.classList.add('on');
+      var f=this.getAttribute('data-f');
+      var rows=document.querySelectorAll('#ordBody tr[data-status]');
+      var vis=0;
+      for(var r=0;r<rows.length;r++){
+        var show=(f==='all')||(rows[r].getAttribute('data-status')===f);
+        rows[r].style.display=show?'':'none';
+        if(show) vis++;
+      }
+      document.getElementById('ordEmpty').style.display = vis===0 ? '' : 'none';
+    });
+  }
+
+  /* ---- 数字步进器 uni-number-box ---- */
+  var nb=2, nbMin=1, nbMax=12;
+  var nbV=document.getElementById('nbVal'), nbM=document.getElementById('nbMinus'), nbP=document.getElementById('nbPlus');
+  function nbRender(){
+    nbV.textContent = nb + ' 小时';
+    nbM.disabled = nb<=nbMin; nbP.disabled = nb>=nbMax;
+  }
+  nbM.addEventListener('click', function(){ if(nb>nbMin){nb--;nbRender();} });
+  nbP.addEventListener('click', function(){ if(nb<nbMax){nb++;nbRender();} });
+  nbRender();
+
+  /* ---- 预约：日 chips + 时段选择 ---- */
+  var days=document.querySelectorAll('#dayChips .day');
+  for(var d=0;d<days.length;d++){
+    days[d].addEventListener('click', function(){
+      for(var k=0;k<days.length;k++) days[k].classList.remove('on');
+      this.classList.add('on');
+    });
+  }
+  var slots=document.querySelectorAll('#slotGrid .slot');
+  for(var q=0;q<slots.length;q++){
+    slots[q].addEventListener('click', function(){
+      if(this.classList.contains('full')||this.classList.contains('booked')){ toast('该时段不可预约'); return; }
+      for(var k=0;k<slots.length;k++) slots[k].classList.remove('sel');
+      this.classList.add('sel');
+    });
+  }
+  window.confirmBook=function(){
+    var sel=document.querySelector('#slotGrid .slot.sel');
+    var day=document.querySelector('#dayChips .day.on');
+    if(!sel){ toast('请先选择一个充电时段'); return; }
+    closeAllPopups();
+    toast('预约成功：' + day.getAttribute('data-d') + ' ' + sel.getAttribute('data-t'));
+  };
+
+  /* ---- 扫码启动 / 停止充电 ---- */
+  window.startCharge=function(){
+    closeAllPopups();
+    toast('充电已启动');
+  };
+  window.stopCharge=function(){
+    closeAllPopups();
+    st.stopped=true; clearInterval(st.timer);
+    var hd=document.querySelector('.chg-top b'); if(hd) hd.textContent='已停止';
+    var ic=document.querySelector('.chg-top .ic'); if(ic) ic.style.animation='none';
+    toast('已停止充电，正在结算');
+  };
+})();
+</script>
+</body>
+</html>

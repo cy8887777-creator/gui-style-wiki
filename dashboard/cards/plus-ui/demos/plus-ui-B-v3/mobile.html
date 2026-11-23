@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>青驿充电运营平台 · 移动工作台</title>
+<style>
+/* ============ plus-ui 定参令牌：圆角 14/10 双档 · 三层轻阴影 · slate 冷灰 · 业务主色 #0D9488（与 web 端同源） ============ */
+:root{
+  --page:#F1F5F9; --panel:#FFFFFF;
+  --line:#E2E8F0; --line-strong:#CBD5E1; --row-line:#ECF1F7;
+  --t1:#0F172A; --t2:#475569; --t3:#94A3B8; --thead-bg:#F8FAFC;
+  --pri:#0D9488; --pri-h:#0F766E; --pri-a:#115E59;
+  --pri-06:rgba(13,148,136,.06); --pri-08:rgba(13,148,136,.08); --pri-12:rgba(13,148,136,.12);
+  --pri-25:rgba(13,148,136,.25); --pri-35:rgba(13,148,136,.35); --pri-ring:rgba(13,148,136,.18);
+  --suc-t:#529B2B; --suc-12:rgba(103,194,58,.12); --suc-25:rgba(103,194,58,.28);
+  --warn-t:#B88230; --warn-12:rgba(230,162,60,.14); --warn-25:rgba(230,162,60,.32);
+  --dan:#F56C6C; --dan-t:#C45656; --dan-12:rgba(245,108,108,.12);
+  --inf-t:#73767A; --inf-10:rgba(144,147,153,.12); --inf-25:rgba(144,147,153,.30);
+  --r-lg:14px; --r-md:10px;
+  --sh1:0 1px 2px rgba(15,23,42,.06);
+  --sh3:0 -14px 32px rgba(15,23,42,.14);
+  --ease:cubic-bezier(.645,.045,.355,1);
+  --ease-out:cubic-bezier(.2,0,0,1);
+  --ff:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --fm:Consolas,"Courier New",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding-top:52px}
+body{font-family:var(--ff);font-size:14px;color:var(--t1);background:var(--page);-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent}
+button{font-family:var(--ff);cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:var(--ff);color:var(--t1)}
+.ic{width:16px;height:16px;flex:none;display:block;fill:currentColor}
+.mono{font-family:var(--fm)}
+::-webkit-scrollbar{width:0;height:0}
+
+/* ============ 顶栏 ============ */
+.top{position:sticky;top:0;z-index:20;height:52px;background:var(--panel);border-bottom:1px solid var(--line);
+  box-shadow:var(--sh1);display:flex;align-items:center;gap:10px;padding:0 14px}
+.logo{width:30px;height:30px;border-radius:var(--r-md);background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.logo .ic{width:16px;height:16px}
+.top b{font-size:14.5px;font-weight:600;letter-spacing:.3px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top small{font-size:11px;color:var(--t3);white-space:nowrap}
+.top-sp{flex:1}
+.top .icon-btn{position:relative}
+.icon-btn{width:32px;height:32px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;
+  color:var(--t2);transition:background .18s var(--ease),color .18s var(--ease)}
+.icon-btn:active{background:var(--page);color:var(--pri)}
+.badge-dot{position:absolute;top:4px;right:4px;min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:var(--dan);
+  color:#fff;font-size:10px;font-weight:600;line-height:15px;text-align:center;font-style:normal}
+.ava{width:28px;height:28px;border-radius:50%;background:var(--pri-12);color:var(--pri);font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;flex:none}
+
+/* ============ 内容 ============ */
+.wrap{padding:12px 12px calc(76px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);min-width:0}
+/* 搜索 */
+.search{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;background:var(--panel);
+  border:1px solid var(--line-strong);border-radius:var(--r-md);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.search:focus-within{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri-ring)}
+.search .ic{width:15px;height:15px;color:var(--t3)}
+.search input{flex:1;min-width:0;border:none;outline:none;background:none;font-size:13.5px}
+.search input::placeholder{color:var(--t3)}
+/* 状态筛选 chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px;margin:-2px}
+.chip{flex:none;height:30px;padding:0 13px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);
+  font-size:12.5px;color:var(--t2);display:flex;align-items:center;white-space:nowrap;
+  transition:color .18s var(--ease),border-color .18s var(--ease),background .18s var(--ease)}
+.chip:active{transform:translateY(1px)}
+.chip.on{color:var(--pri);border-color:var(--pri-35);background:var(--pri-08);font-weight:500}
+/* 概览统计 2×2 */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{padding:12px 14px}
+.stat .lb{font-size:12px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .fig{font-size:21px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.25}
+.stat .fig small{font-size:12px;font-weight:400;color:var(--t3);margin-left:2px}
+.stat .sub-ln{margin-top:3px;font-size:11px;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.delta-up{color:var(--suc-t);font-weight:500}
+/* 待办提醒（图标 + 标签 + 计数徽章 + 箭头：分宽与对齐纪律） */
+.todo-h{display:flex;align-items:baseline;gap:6px;padding:12px 14px 6px}
+.todo-h b{font-size:13.5px;font-weight:600}
+.todo-h span{font-size:11px;color:var(--t3)}
+.todo-row{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:background .15s var(--ease)}
+.todo-row:active{background:var(--thead-bg)}
+.todo-row+.todo-row{border-top:1px solid var(--row-line)}
+.todo-ic{width:30px;height:30px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;flex:none}
+.todo-ic .ic{width:15px;height:15px}
+.todo-ic.warn{background:var(--warn-12);color:var(--warn-t)}
+.todo-ic.dan{background:var(--dan-12);color:var(--dan-t)}
+.todo-ic.inf{background:var(--inf-10);color:var(--inf-t)}
+.todo-lb{flex:1;min-width:0;font-size:13px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.todo-n{flex:none;min-width:20px;height:18px;padding:0 6px;border-radius:var(--r-md);background:var(--page);
+  font-size:11px;font-weight:600;color:var(--t2);line-height:18px;text-align:center;font-variant-numeric:tabular-nums}
+.todo-row>.ic{flex:none;width:13px;height:13px;color:var(--t3)}
+/* 订单区 */
+.sec-h{display:flex;align-items:baseline;gap:6px}
+.sec-h b{font-size:14px;font-weight:600}
+.sec-h span{font-size:11.5px;color:var(--t3);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order{padding:12px 14px 10px}
+.o-hd{display:flex;align-items:center;gap:8px}
+.o-hd .mono{flex:1;min-width:0;font-size:12px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-tag{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--r-md);font-size:11px;font-weight:500;
+  border:1px solid transparent;white-space:nowrap}
+.st-tag.suc{background:var(--suc-12);color:var(--suc-t);border-color:var(--suc-25)}
+.st-tag.pri{background:var(--pri-12);color:var(--pri-h);border-color:var(--pri-35)}
+.st-tag.warn{background:var(--warn-12);color:var(--warn-t);border-color:var(--warn-25)}
+.st-tag.inf{background:var(--inf-10);color:var(--inf-t);border-color:var(--inf-25)}
+.o-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}
+.o-it{min-width:0}
+.o-it label{display:block;font-size:11px;color:var(--t3);margin-bottom:2px}
+.o-it p{font-size:13px;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.o-it p.money{font-weight:600}
+.o-ft{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--row-line)}
+.o-ft span{flex:1;min-width:0;font-size:11.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.op{width:28px;height:28px;border-radius:var(--r-md);background:var(--pri-08);color:var(--pri);
+  display:flex;align-items:center;justify-content:center;transition:background .15s var(--ease),color .15s var(--ease)}
+.op:active{background:var(--pri-12);color:var(--pri-h)}
+.op .ic{width:14px;height:14px}
+.more-btn{width:100%;height:38px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--panel);
+  font-size:13px;color:var(--t2);transition:color .18s var(--ease),border-color .18s var(--ease),background .18s var(--ease)}
+.more-btn:active{background:var(--pri-06);color:var(--pri);border-color:var(--pri-35)}
+.empty{padding:44px 0 48px;text-align:center;color:var(--t3)}
+.empty .ic{width:38px;height:38px;margin:0 auto 12px;opacity:.55}
+.empty p{font-size:13px;margin-bottom:6px}
+.empty button{font-size:12.5px;color:var(--pri);cursor:pointer}
+/* 底部页签 */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:1px solid var(--line);
+  display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;color:var(--t3);cursor:pointer;
+  transition:color .18s var(--ease);position:relative}
+.tb .ic{width:20px;height:20px}
+.tb span{font-size:10.5px;line-height:1.2}
+.tb.on{color:var(--pri)}
+.tb .badge-dot{top:5px;left:calc(50% + 6px);right:auto}
+/* 底部弹层（高浮） */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--panel);border-radius:var(--r-lg) var(--r-lg) 0 0;
+  box-shadow:var(--sh3);max-height:82vh;display:flex;flex-direction:column;transform:translateY(106%);
+  transition:transform .3s var(--ease-out)}
+.sheet.show{transform:translateY(0)}
+.sh-bar{width:36px;height:4px;border-radius:2px;background:var(--line-strong);margin:8px auto 0;flex:none}
+.sh-h{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 10px;border-bottom:1px solid var(--line);flex:none}
+.sh-h b{font-size:15px;font-weight:600}
+.sh-b{flex:1;min-height:0;overflow-y:auto;padding:14px 18px 18px}
+.sh-no{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.sh-no .mono{font-size:13px;font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-sec>b{display:block;font-size:12px;color:var(--t3);font-weight:500;margin-bottom:8px}
+.sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.sh-it{min-width:0}
+.sh-it label{display:block;font-size:11px;color:var(--t3);margin-bottom:2px}
+.sh-it p{font-size:13px;font-weight:500;color:var(--t1);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{background:var(--thead-bg);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 13px;margin-bottom:14px}
+.prog .ln{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--t2);margin-bottom:7px;font-variant-numeric:tabular-nums}
+.prog .tr{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .fl{height:100%;border-radius:4px;background:var(--pri)}
+.sh-f{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);flex:none}
+.sh-f.hide{display:none}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:var(--r-md);font-size:13.5px;
+  border:1px solid transparent;white-space:nowrap;transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease)}
+.btn .ic{width:14px;height:14px}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:active{background:var(--pri-a)}
+.btn-plain{background:var(--panel);border-color:var(--line-strong);color:var(--t2)}
+.btn-plain:active{color:var(--pri);border-color:var(--pri-35);background:var(--pri-06)}
+.btn-dan-plain{background:rgba(245,108,108,.06);border-color:rgba(245,108,108,.38);color:var(--dan-t)}
+.btn-dan-plain:active{background:var(--dan-12)}
+.msk{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.msk.show{opacity:1;pointer-events:auto}
+/* 全局消息 */
+.msgs{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;
+  width:max-content;max-width:92vw;pointer-events:none}
+.msg{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);
+  box-shadow:0 8px 24px rgba(15,23,42,.10);padding:9px 14px;font-size:13px;color:var(--t1);animation:msg-in .25s var(--ease-out)}
+.msg.out{opacity:0;transform:translateY(-8px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.msg .ic{width:15px;height:15px}
+.msg.ok .ic{color:#67C23A}
+.msg.warn .ic{color:#E6A23C}
+@keyframes msg-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<!-- 供给记录：Element Plus Icons（Iconify ep 集合，MIT）线性一套贯穿，与 web 端同源 sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-odometer" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896"/><path fill="currentColor" d="M192 512a320 320 0 1 1 640 0a32 32 0 1 1-64 0a256 256 0 1 0-512 0a32 32 0 0 1-64 0"/><path fill="currentColor" d="M570.4 627.8a96 96 0 1 1-60.8-19.8l61-187.8a32 32 0 1 1 60.8 19.8zm-68.3 106.7a32 32 0 1 0 19.8-61a32 32 0 0 0-19.8 61"/></symbol>
+<symbol id="i-tickets" viewBox="0 0 1024 1024"><path fill="currentColor" d="M192 128v768h640V128zm-32-64h704a32 32 0 0 1 32 32v832a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V96a32 32 0 0 1 32-32m160 448h384v64H320zm0-192h192v64H320zm0 384h384v64H320z"/></symbol>
+<symbol id="i-warning" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64a448 448 0 1 1 0 896a448 448 0 0 1 0-896m0 832a384 384 0 0 0 0-768a384 384 0 0 0 0 768m48-176a48 48 0 1 1-96 0a48 48 0 0 1 96 0m-48-464a32 32 0 0 1 32 32v288a32 32 0 0 1-64 0V288a32 32 0 0 1 32-32"/></symbol>
+<symbol id="i-user" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 512a192 192 0 1 0 0-384a192 192 0 0 0 0 384m0 64a256 256 0 1 1 0-512a256 256 0 0 1 0 512m320 320v-96a96 96 0 0 0-96-96H288a96 96 0 0 0-96 96v96a32 32 0 1 1-64 0v-96a160 160 0 0 1 160-160h448a160 160 0 0 1 160 160v96a32 32 0 1 1-64 0"/></symbol>
+<symbol id="i-search" viewBox="0 0 1024 1024"><path fill="currentColor" d="m795.9 750.7l125 125a32 32 0 0 1-45.3 45.2l-125-125a416 416 0 1 1 45.3-45.2M480 832a352 352 0 1 0 0-704a352 352 0 0 0 0 704"/></symbol>
+<symbol id="i-view" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 160c320 0 512 352 512 352S832 864 512 864S0 512 0 512s192-352 512-352m0 64c-225.3 0-384.1 208-436.8 288c52.6 79.9 211.5 288 436.8 288s384.1-208 436.8-288C896.2 432.1 737.3 224 512 224m0 64a224 224 0 1 1 0 448a224 224 0 0 1 0-448m0 64a160 160 0 0 0-160 160c0 88.2 71.7 160 160 160s160-71.8 160-160s-71.7-160-160-160"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 1024 1024"><path fill="currentColor" d="M340.9 149.3a30.6 30.6 0 0 0 0 42.8L652.7 512L341 831.9a30.6 30.6 0 0 0 0 42.7a29 29 0 0 0 41.7 0l331.6-340.3a32 32 0 0 0 0-44.6L382.6 149.4a29 29 0 0 0-41.7 0z"/></symbol>
+<symbol id="i-box" viewBox="0 0 1024 1024"><path fill="currentColor" d="M317 128L128 344v552h768V344L707 128zm-14.5-64h419a32 32 0 0 1 24 10.9l206.6 236A32 32 0 0 1 960 332v596a32 32 0 0 1-32 32H96a32 32 0 0 1-32-32V332a32 32 0 0 1 8-21L278.3 75a32 32 0 0 1 24.1-11"/><path fill="currentColor" d="M64 320h896v64H64z"/><path fill="currentColor" d="M448 327.9V640h128V327.9L526 128h-28zM448 64h128l64 256v352a32 32 0 0 1-32 32H416a32 32 0 0 1-32-32V320z"/></symbol>
+<symbol id="i-close" viewBox="0 0 1024 1024"><path fill="currentColor" d="M764.3 214.6L512 466.9L259.7 214.6a32 32 0 0 0-45.1 45.1L466.8 512L214.5 764.2a32 32 0 1 0 45.1 45.2L512 557.2l252.3 252.3a32 32 0 0 0 45.1-45.1L557.1 512l252.3-252.4a32 32 0 1 0-45.1-45.2z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 64a64 64 0 0 1 64 64v64H448v-64a64 64 0 0 1 64-64"/><path fill="currentColor" d="M256 768h512V448a256 256 0 1 0-512 0zm256-640a320 320 0 0 1 320 320v384H192V448a320 320 0 0 1 320-320"/><path fill="currentColor" d="M96 768h832q32 0 32 32t-32 32H96q-32 0-32-32t32-32m352 128h128a64 64 0 0 1-128 0"/></symbol>
+<symbol id="i-refresh-left" viewBox="0 0 1024 1024"><path fill="currentColor" d="M289 296.7h93a32 32 0 0 1 0 64H233a32 32 0 0 1-32-32v-149a32 32 0 0 1 64 0v50.6a384 384 0 0 1 643.8 282.9a384 384 0 0 1-384 384a384 384 0 0 1-384-384h64a320 320 0 1 0 640 0a320 320 0 0 0-555.6-216.5z"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 1024 1024"><path fill="currentColor" d="M512 896a384 384 0 1 0 0-768a384 384 0 0 0 0 768m0 64a448 448 0 1 1 0-896a448 448 0 0 1 0 896"/><path fill="currentColor" d="M745.3 361.3a32 32 0 0 1 45.4 45.4l-288 288a32 32 0 0 1-45.4 0l-160-160a32 32 0 1 1 45.4-45.4L480 626.8z"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <span class="logo"><svg class="ic"><use href="#i-odometer"/></svg></span>
+  <div style="min-width:0"><b>青驿充电·运营</b><br><small>滨江超级充电站</small></div>
+  <span class="top-sp"></span>
+  <button class="icon-btn" id="bellBtn" aria-label="通知"><svg class="ic"><use href="#i-bell"/></svg><i class="badge-dot num">5</i></button>
+  <span class="ava">陈</span>
+</header>
+
+<main class="wrap">
+  <label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="kw" type="text" placeholder="搜订单号 / 用户 / 桩号" aria-label="搜索订单"></label>
+
+  <div class="chips" id="chips">
+    <button class="chip on" data-st="">全部</button>
+    <button class="chip" data-st="充电中">充电中</button>
+    <button class="chip" data-st="待支付">待支付</button>
+    <button class="chip" data-st="已完成">已完成</button>
+    <button class="chip" data-st="已退款">已退款</button>
+    <button class="chip" data-st="已取消">已取消</button>
+  </div>
+
+  <div class="stats">
+    <div class="card stat"><div class="lb">今日订单</div><div class="fig">1,286<small>笔</small></div><div class="sub-ln">较昨日 <span class="delta-up">+12.4%</span></div></div>
+    <div class="card stat"><div class="lb">今日充电量</div><div class="fig">18,432<small>度</small></div><div class="sub-ln">较昨日 <span class="delta-up">+8.2%</span></div></div>
+    <div class="card stat"><div class="lb">今日营收</div><div class="fig">¥26,173</div><div class="sub-ln">较昨日 <span class="delta-up">+9.6%</span></div></div>
+    <div class="card stat"><div class="lb">实时充电中</div><div class="fig">87<small>把枪</small></div><div class="sub-ln">全平台在线率 96.2%</div></div>
+  </div>
+
+  <div class="card" id="todoCard">
+    <div class="todo-h"><b>待办提醒</b><span>全部场站 · 今日</span></div>
+    <div class="todo-row" data-todo="pay"><span class="todo-ic warn"><svg class="ic"><use href="#i-warning"/></svg></span><span class="todo-lb">待支付订单，需跟进收银</span><span class="todo-n">12</span><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+    <div class="todo-row" data-todo="alarm"><span class="todo-ic dan"><svg class="ic"><use href="#i-warning"/></svg></span><span class="todo-lb">待处理设备告警</span><span class="todo-n">5</span><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+    <div class="todo-row" data-todo="gd"><span class="todo-ic inf"><svg class="ic"><use href="#i-tickets"/></svg></span><span class="todo-lb">待派发运维工单</span><span class="todo-n">3</span><svg class="ic"><use href="#i-arrow-right"/></svg></div>
+  </div>
+
+  <div class="sec-h" id="orderSec"><b>最新订单</b><span id="secNote">青驿·滨江超级充电站 · 2024-11-23</span></div>
+  <div id="olist" style="display:flex;flex-direction:column;gap:10px"></div>
+  <button class="more-btn" id="moreBtn">加载更多</button>
+</main>
+
+<nav class="tabbar">
+  <div class="tb on" data-tab="home"><svg class="ic"><use href="#i-odometer"/></svg><span>工作台</span></div>
+  <div class="tb" data-tab="orders"><svg class="ic"><use href="#i-tickets"/></svg><span>订单</span></div>
+  <div class="tb" data-tab="alarm"><svg class="ic"><use href="#i-warning"/></svg><i class="badge-dot">5</i><span>告警</span></div>
+  <div class="tb" data-tab="me"><svg class="ic"><use href="#i-user"/></svg><span>我的</span></div>
+</nav>
+
+<!-- 订单详情底部弹层 -->
+<div class="msk" id="msk"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="订单详情">
+  <div class="sh-bar"></div>
+  <div class="sh-h"><b>订单详情</b><button class="icon-btn" id="shClose" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="sh-b" id="shBody"></div>
+  <div class="sh-f" id="shFoot"></div>
+</div>
+
+<div class="msgs" id="msgs"></div>
+
+<script>
+/* 数据口径与 web 端一致：青驿·滨江超级充电站 2024-11-23，金额 = 电量 × 1.42 元/度 */
+var ST_MAP={"已完成":"suc","充电中":"pri","待支付":"warn","已退款":"inf","已取消":"inf"};
+var FT_MAP={"已完成":"已支付完成","充电中":"充电进行中","待支付":"待用户支付","已退款":"已原路退回","已取消":"未开始充电"};
+var ROWS=[
+ ["08:03","王振宇","186****3315","A-01 · 1号枪",62,44.2,"微信支付","已完成"],
+ ["08:12","张　伟","138****2648","A-02 · 2号枪",86,58.7,"支付宝","已完成"],
+ ["08:31","李　慧","159****7023","B-03 · 1号枪",0,0,"—","已取消"],
+ ["09:05","陈雨桐","137****9860","A-03 · 1号枪",41,29.8,"微信支付","已完成"],
+ ["09:18","刘　畅","150****5471","C-02 · 2号枪",118,62.3,"对公账户","已完成"],
+ ["09:40","赵启明","188****2243","A-05 · 1号枪",54,38.9,"微信支付","已完成"],
+ ["09:52","孙　艺","135****7198","B-01 · 2号枪",77,51.4,"支付宝","已完成"],
+ ["10:06","周明轩","176****4052","A-06 · 2号枪",33,22.6,"账户余额","已完成"],
+ ["10:24","郑晓兰","133****2917","C-05 · 1号枪",92,60.1,"微信支付","已完成"],
+ ["10:38","何俊驰","158****6349","A-08 · 1号枪",28,19.3,"微信支付","已退款"],
+ ["10:47","吴思远","189****8836","B-04 · 2号枪",65,45.8,"支付宝","已完成"],
+ ["11:02","林芷若","185****9024","A-09 · 2号枪",71,49.5,"微信支付","已完成"],
+ ["11:19","高一鸣","136****4570","C-01 · 1号枪",0,0,"—","已取消"],
+ ["11:34","沈梦洁","187****5621","A-10 · 1号枪",48,33.7,"账户余额","已完成"],
+ ["11:51","韩志强","152****7384","B-06 · 1号枪",39,27.2,"微信支付","已完成"],
+ ["12:08","许安然","138****9163","A-11 · 2号枪",83,55.6,"支付宝","已完成"],
+ ["12:26","苏子豪","158****2049","C-03 · 2号枪",64,47.3,"—","待支付"],
+ ["12:44","罗静怡","133****8802","A-12 · 1号枪",57,40.4,"微信支付","已完成"],
+ ["13:01","唐启文","187****3355","B-07 · 2号枪",96,63.8,"对公账户","已完成"],
+ ["13:15","冯晓婷","150****6628","A-04 · 2号枪",16,22.1,"支付宝","已退款"],
+ ["13:33","曹俊杰","176****9180","C-06 · 1号枪",44,31.0,"微信支付","已完成"],
+ ["13:52","潘雨欣","135****5746","A-07 · 2号枪",26,15.8,"—","充电中"],
+ ["14:08","姜文博","189****2073","B-02 · 1号枪",8,4.6,"—","充电中"],
+ ["14:23","谢明玉","138****4091","A-02 · 1号枪",58,41.7,"—","待支付"],
+ ["14:47","顾清羽","158****7634","B-05 · 2号枪",52,36.6,"微信支付","已完成"],
+ ["15:26","龚雪松","187****6852","A-05 · 2号枪",18,12.4,"支付宝","已完成"]
+].map(function(r,i){return {no:"QY20241123"+String(i+1).padStart(3,"0"),t:r[0],user:r[1],tel:r[2],pile:r[3],dur:r[4],kwh:r[5],pay:r[6],st:r[7],amt:r[5]?Math.round(r[5]*1.42*100)/100:0};});
+
+var stFilter="",shown=10;
+var $=function(id){return document.getElementById(id)};
+function money(n){return n.toFixed(2)}
+
+function filtered(){
+  var kw=$("kw").value.trim();
+  return ROWS.filter(function(r){
+    if(stFilter&&r.st!==stFilter)return false;
+    if(kw&&r.no.indexOf(kw)<0&&r.user.indexOf(kw)<0&&r.pile.indexOf(kw)<0)return false;
+    return true;});
+}
+function render(){
+  var list=filtered(),tb=$("olist");
+  $("secNote").textContent="青驿·滨江超级充电站 · 今日 "+list.length+" 条";
+  if(!list.length){
+    tb.innerHTML='<div class="card"><div class="empty"><svg class="ic"><use href="#i-box"/></svg><p>暂无符合条件的订单</p><button id="emptyReset">清空筛选</button></div></div>';
+    $("moreBtn").style.display="none";
+    $("emptyReset").onclick=function(){$("kw").value="";stFilter="";syncChips();shown=10;render();};
+    return;
+  }
+  var slice=list.slice(0,shown);
+  tb.innerHTML=slice.map(function(r){
+    var i=ROWS.indexOf(r);
+    return '<div class="card order">'
+      +'<div class="o-hd"><span class="mono">'+r.no+'</span><span class="st-tag '+ST_MAP[r.st]+'">'+r.st+'</span></div>'
+      +'<div class="o-grid">'
+      +'<div class="o-it"><label>桩号 · 枪</label><p>'+r.pile+'</p></div>'
+      +'<div class="o-it"><label>开始时间</label><p>今天 '+r.t+'</p></div>'
+      +'<div class="o-it"><label>电量（度）</label><p>'+r.kwh.toFixed(1)+'</p></div>'
+      +'<div class="o-it"><label>金额（元）</label><p class="money">'+money(r.amt)+'</p></div>'
+      +'</div>'
+      +'<div class="o-ft"><span>'+(r.pay==="—"?FT_MAP[r.st]:(FT_MAP[r.st]+" · "+r.pay))+'</span>'
+      +'<button class="op" data-view="'+i+'" aria-label="详情"><svg class="ic"><use href="#i-view"/></svg></button>'
+      +'</div></div>';
+  }).join("");
+  $("moreBtn").style.display=shown<list.length?"block":"none";
+  $("moreBtn").textContent="加载更多（剩 "+(list.length-shown)+" 条）";
+}
+function syncChips(){document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c.dataset.st===stFilter)})}
+
+$("chips").addEventListener("click",function(e){
+  var c=e.target.closest(".chip");if(!c)return;
+  stFilter=c.dataset.st;shown=10;syncChips();render();
+});
+$("kw").addEventListener("input",function(){shown=10;render()});
+$("moreBtn").onclick=function(){shown+=10;render()};
+
+/* 详情弹层 */
+var sheet=$("sheet");
+function addMin(t,m){var h=+t.slice(0,2),mi=+t.slice(3);var s=h*60+mi+m;return String(Math.floor(s/60)%24).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function openSheet(r){
+  var prog="";
+  if(r.st==="充电中"){var pc=Math.min(92,Math.round(r.kwh*2.2)),left=Math.max(4,Math.round((32-r.kwh)/0.62));
+    prog='<div class="prog"><div class="ln"><span>当前电量 '+r.kwh.toFixed(1)+' 度</span><span>约 '+left+' 分钟后完成</span></div><div class="tr"><div class="fl" style="width:'+pc+'%"></div></div></div>';}
+  $("shBody").innerHTML='<div class="sh-no"><span class="mono">'+r.no+'</span><span class="st-tag '+ST_MAP[r.st]+'">'+r.st+'</span></div>'
+    +prog
+    +'<div class="sh-sec"><b>订单信息</b><div class="sh-grid">'
+    +'<div class="sh-it"><label>用户</label><p>'+r.user+" "+r.tel+'</p></div>'
+    +'<div class="sh-it"><label>桩号 · 枪</label><p>'+r.pile+'</p></div>'
+    +'<div class="sh-it"><label>开始时间</label><p>今天 '+r.t+'</p></div>'
+    +'<div class="sh-it"><label>充电时长</label><p>'+(r.dur?r.dur+" 分钟":"—")+'</p></div>'
+    +'<div class="sh-it"><label>充电电量</label><p>'+r.kwh.toFixed(1)+' 度</p></div>'
+    +'<div class="sh-it"><label>订单金额</label><p>¥'+money(r.amt)+'</p></div>'
+    +'<div class="sh-it"><label>综合电价</label><p>¥1.42 / 度</p></div>'
+    +'<div class="sh-it"><label>支付方式</label><p>'+r.pay+'</p></div>'
+    +'</div></div>';
+  var f=$("shFoot");f.className="sh-f";
+  if(r.st==="已完成")f.innerHTML='<button class="btn btn-dan-plain" id="shRefund">申请退款</button><button class="btn btn-pri" id="shInv">开具发票</button>';
+  else if(r.st==="充电中")f.innerHTML='<button class="btn btn-plain" id="shCall">联系用户</button>';
+  else if(r.st==="待支付")f.innerHTML='<button class="btn btn-dan-plain" id="shCancel">取消订单</button><button class="btn btn-pri" id="shPay">去收银台</button>';
+  else{f.innerHTML="";f.className="sh-f hide";}
+  var rf=$("shRefund");if(rf)rf.onclick=function(){toast("退款申请已提交，预计 1-3 个工作日到账","ok");closeSheet();};
+  var iv=$("shInv");if(iv)iv.onclick=function(){toast("发票已申请，次日 24 点前开出","ok")};
+  var cl=$("shCall");if(cl)cl.onclick=function(){toast("已向用户 "+r.tel+" 发送提醒","ok")};
+  var cc=$("shCancel");if(cc)cc.onclick=function(){r.st="已取消";r.pay="—";render();closeSheet();toast("订单已取消","ok")};
+  var pp=$("shPay");if(pp)pp.onclick=function(){toast("收银台链接已发送至用户","ok")};
+  sheet.classList.add("show");$("msk").classList.add("show");
+}
+function closeSheet(){sheet.classList.remove("show");$("msk").classList.remove("show")}
+$("shClose").onclick=closeSheet;$("msk").onclick=closeSheet;
+$("olist").addEventListener("click",function(e){
+  var b=e.target.closest("[data-view]");if(b)openSheet(ROWS[+b.dataset.view]);
+});
+
+/* 底部页签：演示端内定位 */
+document.querySelector(".tabbar").addEventListener("click",function(e){
+  var t=e.target.closest(".tb");if(!t)return;
+  this.querySelectorAll(".tb").forEach(function(o){o.classList.remove("on")});t.classList.add("on");
+  var tab=t.dataset.tab;
+  if(tab==="home")window.scrollTo({top:0,behavior:"smooth"});
+  else if(tab==="orders")$("orderSec").scrollIntoView({behavior:"smooth",block:"start"});
+  else if(tab==="alarm")$("todoCard").scrollIntoView({behavior:"smooth",block:"center"});
+  else toast("演示页仅开放工作台","warn");
+});
+$("todoCard").addEventListener("click",function(e){
+  var row=e.target.closest(".todo-row");
+  if(row){$("orderSec").scrollIntoView({behavior:"smooth",block:"start"});toast("已定位到订单列表","ok");}
+});
+$("bellBtn").onclick=function(){toast("今日告警 5 条，3 条待处理","warn")};
+
+/* 全局消息 */
+function toast(text,kind){
+  var m=document.createElement("div");m.className="msg "+(kind||"ok");
+  m.innerHTML='<svg class="ic"><use href="'+(kind==="warn"?"#i-warning":"#i-circle-check")+'"/></svg>'+text;
+  $("msgs").appendChild(m);
+  setTimeout(function(){m.classList.add("out");setTimeout(function(){m.remove()},220)},2400);
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+render();
+</script>
+</body>
+</html>
