@@ -15,8 +15,8 @@ window.DSW.card["uni-ui"]["gen"]={
   "mobile": "cards/uni-ui/demos/uni-ui-B-v4/mobile.html",
   "made_at": "2026-11-23",
   "agent_cost": "运行时未暴露",
-  "bytes_web": 27439,
-  "bytes_mobile": 29934
+  "bytes_web": 27389,
+  "bytes_mobile": 29889
   },
   {
   "n": 2,
