@@ -1,4 +1,4 @@
-# 提示词 — RuoYi-Plus 轻圆角清爽后台
+# 提示词 — RuoYi plus ui
 
 ## 九段合并版（v2）
 

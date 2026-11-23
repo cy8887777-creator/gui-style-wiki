@@ -1,6 +1,6 @@
 ---
 id: plus-ui
-zh: RuoYi-Plus 轻圆角清爽后台
+zh: RuoYi plus ui
 en: Plus UI
 family: grid-module
 era: 2020s
@@ -16,7 +16,7 @@ gui_tier: main
 heat: 52
 ---
 
-# RuoYi-Plus 轻圆角清爽后台（Plus UI）
+# RuoYi plus ui
 
 > 家族：grid-module · 年代：2020s · 通用性：通用
 
