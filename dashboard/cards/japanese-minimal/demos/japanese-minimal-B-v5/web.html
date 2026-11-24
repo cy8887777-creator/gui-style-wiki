@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>白盞 · 怀石料理 — 一盏白，藏四时</title>
+<style>
+/* ============ 基调 ============ */
+:root{
+  --paper:#F6F3EC;      /* 和纸白 */
+  --paper-deep:#EFEBE0; /* 容器纸色差 */
+  --paper-soft:#FBF9F4; /* 提亮纸 */
+  --ink:#3A3733;        /* 墨 */
+  --ink-mid:#5B564D;    /* 次级墨 */
+  --ink-note:#6F695D;   /* 注释灰（AA 达标） */
+  --line:#D9D2C3;       /* 细墨线（浅） */
+  --line-deep:#B9B1A0;  /* 细墨线（深） */
+  --accent:#B3402E;
+  --ink-error:#8A4B3B;
+  --line-input:#8E8778;        /* 朱印红（全页仅预订按钮一处） */
+  --ease:cubic-bezier(.4,0,.2,1); /* 呼吸档统一曲线：Elegance/Premium，0 overshoot */
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --sans:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:0.9375rem;
+  line-height:2.0;
+  letter-spacing:.12em;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+
+/* 和纸纹理（极淡噪点，CSS 生成，非渐变非阴影） */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:repeating-linear-gradient(0deg,rgba(58,55,51,.012) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(58,55,51,.010) 0 1px,transparent 1px 4px);
+}
+.wrap{position:relative;z-index:1}
+
+/* ============ 通用排版 ============ */
+.serif-note{font-family:var(--sans);letter-spacing:.18em;font-weight:400}
+.sec{padding:120px 0 0}
+.inner{max-width:1160px;margin:0 auto;padding:0 40px}
+.sec-head{display:flex;align-items:flex-end;gap:32px;margin-bottom:72px}
+.sec-head .jp{
+  writing-mode:vertical-rl;font-size:0.8125rem;color:var(--ink-note);
+  letter-spacing:.5em;line-height:1;border-left:1px solid var(--line-deep);padding-left:14px;min-height:96px;
+}
+.sec-head h2{font-size:1.375rem;font-weight:400;letter-spacing:.3em;line-height:1.6}
+.sec-head .en{font-family:var(--sans);font-size:0.6875rem;color:var(--ink-note);letter-spacing:.34em;display:block;margin-top:10px}
+.hr-ink{border:none;border-top:1px solid var(--line);width:100%}
+
+/* 呼吸淡入（JS 加 .in） */
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.hero-visual.rv{transition-delay:.15s}
+
+/* ============ 头部导航 ============ */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(246,243,236,.94);
+  border-bottom:1px solid var(--line);
+}
+.nav{max-width:1160px;margin:0 auto;padding:0 40px;height:76px;display:flex;align-items:center;gap:48px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .mark{
+  width:40px;height:40px;border:1.5px solid var(--ink);border-radius:50%;
+  border-left-color:transparent;transform:rotate(-45deg); /* 円相：收笔留缺口 */
+  flex:none;
+}
+.brand .name{font-size:1.1875rem;letter-spacing:.42em;line-height:1}
+.brand .sub{font-family:var(--sans);font-size:0.625rem;color:var(--ink-note);letter-spacing:.3em;margin-top:6px}
+.nav nav{display:flex;gap:36px;margin-left:auto}
+.nav nav a{font-family:var(--sans);font-size:0.8125rem;letter-spacing:.22em;color:var(--ink-mid);padding:4px 2px;border-bottom:1px solid transparent;transition:border-color .4s var(--ease),color .4s var(--ease)}
+.nav nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.btn-shu{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--accent);color:#FFFFFF;border-radius:2px;
+  font-family:var(--sans);font-size:0.8125rem;letter-spacing:.3em;text-indent:.3em;
+  padding:12px 26px;transition:opacity .4s var(--ease);
+}
+.btn-shu:hover{opacity:.82}
+.btn-shu .ic{width:16px;height:16px;flex:none}
+
+/* ============ Hero ============ */
+.hero{padding:88px 0 120px}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:96px;align-items:start}
+.hero-copy{padding-top:24px}
+.hero-copy .kicker{font-family:var(--sans);font-size:0.6875rem;letter-spacing:.4em;color:var(--ink-note);margin-bottom:44px}
+.hero-copy h1{
+  font-size:2.125rem;font-weight:400;line-height:2.0;letter-spacing:.2em;margin-bottom:48px;
+}
+.hero-copy h1 .small{display:block;font-size:0.9375rem;color:var(--ink-mid);letter-spacing:.28em;margin-top:22px}
+.hero-copy p{color:var(--ink-mid);max-width:34em;margin-bottom:56px}
+.hero-actions{display:flex;align-items:center;gap:40px}
+.hero-actions .more{font-family:var(--sans);font-size:0.8125rem;letter-spacing:.24em;color:var(--ink-mid);border-bottom:1px solid var(--line-deep);padding-bottom:6px;transition:color .4s var(--ease),border-color .4s var(--ease)}
+.hero-actions .more:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.hero-visual{position:relative}
+.hero-visual .ph{width:82%;margin-left:auto;position:relative}
+.hero-visual .ph img{width:100%;height:560px;object-fit:cover}
+.hero-visual .cap{
+  position:absolute;left:-72px;bottom:36px;writing-mode:vertical-rl;
+  font-size:0.75rem;color:var(--ink-note);letter-spacing:.42em;line-height:1.9;
+}
+.hero-visual .enso{
+  position:absolute;left:-24px;top:-34px;width:120px;height:120px;pointer-events:none;
+}
+
+/* ============ 理念 ============ */
+.about{background:var(--paper-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:120px 0;margin-top:120px}
+.about-grid{display:grid;grid-template-columns:4fr 6fr 3fr;gap:80px;align-items:start}
+.about-side .vt{writing-mode:vertical-rl;font-size:1.25rem;letter-spacing:.5em;line-height:2.0;min-height:300px}
+.about-body h3{font-size:1.0625rem;font-weight:400;letter-spacing:.26em;margin-bottom:36px}
+.about-body p{color:var(--ink-mid);margin-bottom:28px;max-width:36em}
+.about-body .sig{margin-top:44px;font-size:0.8125rem;color:var(--ink-note);letter-spacing:.3em}
+.about-visual{display:grid;gap:28px}
+.about-visual img{width:100%;object-fit:cover}
+.about-visual .va{height:320px}
+.about-visual .vb{height:220px;width:82%}
+.about-visual .cap{font-family:var(--sans);font-size:0.6875rem;color:var(--ink-note);letter-spacing:.3em;margin-top:2px}
+
+/* ============ 菜单 ============ */
+.menu-tabs{display:flex;gap:56px;border-bottom:1px solid var(--line);margin-bottom:64px}
+.menu-tabs .tab{
+  font-family:var(--sans);font-size:0.8125rem;letter-spacing:.26em;color:var(--ink-note);
+  padding:14px 4px;border-bottom:1px solid transparent;margin-bottom:-1px;
+  transition:color .4s var(--ease),border-color .4s var(--ease);
+}
+.menu-tabs .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.menu-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 64px;animation:fadeup .5s var(--ease)}
+.dish{display:grid;grid-template-columns:1fr;gap:0}
+.dish .ph{position:relative;overflow:hidden}
+.dish .ph img{width:100%;height:300px;object-fit:cover}
+.dish .no{position:absolute;top:0;left:0;font-size:0.75rem;color:var(--ink-note);background:var(--paper);padding:8px 16px;letter-spacing:.3em}
+.dish .info{padding:26px 4px 0;display:flex;align-items:baseline;gap:24px;border-top:1px solid var(--line-deep);margin-top:0}
+.dish .nm{font-size:1rem;letter-spacing:.22em;min-width:0}
+.dish .jp2{font-family:var(--sans);font-size:0.6875rem;color:var(--ink-note);letter-spacing:.2em}
+.dish .pr{margin-left:auto;font-size:0.9375rem;letter-spacing:.14em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dish .desc{grid-column:1/-1;color:var(--ink-note);font-size:0.8125rem;font-family:var(--sans);letter-spacing:.14em;line-height:1.9;margin-top:8px;min-width:0}
+.menu-note{margin-top:64px;font-family:var(--sans);font-size:0.75rem;color:var(--ink-note);letter-spacing:.2em;line-height:2.2;border-top:1px solid var(--line);padding-top:28px}
+
+/* ============ 职人 ============ */
+.chef-grid{display:grid;grid-template-columns:5fr 6fr;gap:96px;align-items:center}
+.chef-grid .ph img{width:100%;height:520px;object-fit:cover}
+.chef-copy .role{font-family:var(--sans);font-size:0.6875rem;letter-spacing:.4em;color:var(--ink-note);margin-bottom:28px}
+.chef-copy h3{font-size:1.25rem;font-weight:400;letter-spacing:.3em;margin-bottom:40px}
+.chef-copy h3 .jpname{font-family:var(--sans);font-size:0.75rem;color:var(--ink-note);letter-spacing:.3em;margin-left:18px}
+.chef-copy p{color:var(--ink-mid);margin-bottom:26px;max-width:34em}
+.chef-meta{display:grid;gap:0;border-top:1px solid var(--line);margin-top:44px}
+.chef-meta .row{display:flex;align-items:baseline;gap:28px;border-bottom:1px solid var(--line);padding:16px 4px}
+.chef-meta .k{font-family:var(--sans);font-size:0.75rem;color:var(--ink-note);letter-spacing:.3em;flex:none}
+.chef-meta .v{font-size:0.875rem;letter-spacing:.16em;min-width:0}
+
+/* ============ 空间 ============ */
+.space{background:var(--paper-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:120px 0;margin-top:120px}
+.space-grid{display:grid;grid-template-columns:6fr 5fr;gap:96px;align-items:start}
+.space-grid .ph img{width:100%;height:440px;object-fit:cover}
+.space-grid .cap{font-family:var(--sans);font-size:0.6875rem;color:var(--ink-note);letter-spacing:.3em;margin-top:14px}
+.space-copy p{color:var(--ink-mid);margin-bottom:48px;max-width:32em}
+.space-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.space-stats .st{border-left:1px solid var(--line-deep);padding:4px 0 4px 24px}
+.space-stats .num{font-size:1.875rem;letter-spacing:.08em;line-height:1.4;font-variant-numeric:tabular-nums}
+.space-stats .num small{font-size:0.8125rem;color:var(--ink-note);letter-spacing:.2em;margin-left:6px}
+.space-stats .lb{font-family:var(--sans);font-size:0.6875rem;color:var(--ink-note);letter-spacing:.3em;margin-top:12px}
+
+/* ============ 预订 ============ */
+.reserve-grid{display:grid;grid-template-columns:4fr 7fr;gap:96px;align-items:start}
+.reserve-side p{color:var(--ink-mid);font-size:0.875rem;margin:32px 0 44px;max-width:26em}
+.reserve-side .tel{display:flex;align-items:center;gap:14px;font-family:var(--sans);font-size:0.875rem;letter-spacing:.14em;color:var(--ink-mid)}
+.reserve-side .tel .ic{width:16px;height:16px;color:var(--ink-note);flex:none}
+form.rsv{border-top:1px solid var(--line-deep)}
+.r-row{display:grid;grid-template-columns:160px 1fr;gap:32px;border-bottom:1px solid var(--line);padding:30px 0;align-items:start}
+.r-row>label,.r-row>.k{font-family:var(--sans);font-size:0.8125rem;letter-spacing:.3em;color:var(--ink-mid);padding-top:10px;flex:none}
+.r-input,.r-select,.r-area{
+  width:100%;background:transparent;border:none;border-bottom:1px solid var(--line-input);
+  font-family:var(--serif);font-size:0.9375rem;letter-spacing:.14em;color:var(--ink);
+  padding:10px 2px;border-radius:0;min-width:0;
+}
+.r-input:focus,.r-select:focus,.r-area:focus{outline:none;border-bottom-color:var(--ink)}
+.r-input::placeholder,.r-area::placeholder{color:var(--ink-note);letter-spacing:.2em}
+.r-area{resize:vertical;min-height:88px;line-height:1.9}
+.r-select{appearance:none;background-image:none;cursor:pointer}
+.r-wrap{position:relative}
+.r-wrap .ic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--ink-note);pointer-events:none}
+.seg{display:flex;gap:0;border:1px solid var(--line-input);border-radius:2px;width:max-content}
+.seg button{font-family:var(--sans);font-size:0.8125rem;letter-spacing:.22em;color:var(--ink-mid);padding:12px 28px;border-right:1px solid var(--line-deep);transition:background-color .4s var(--ease),color .4s var(--ease)}
+.seg button:last-child{border-right:none}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line-input);border-radius:2px;width:max-content}
+.stepper button{width:46px;height:44px;font-size:1.125rem;color:var(--ink-mid);transition:color .4s var(--ease);line-height:1}
+.stepper button:hover{color:var(--ink)}
+.stepper .val{min-width:72px;text-align:center;font-size:0.9375rem;letter-spacing:.2em;border-left:1px solid var(--line-deep);border-right:1px solid var(--line-deep);padding:8px 0;font-variant-numeric:tabular-nums}
+.radios{display:flex;flex-direction:column;gap:18px}
+.radios label{display:flex;align-items:flex-start;gap:16px;font-family:var(--sans);font-size:0.8125rem;letter-spacing:.18em;color:var(--ink-mid);cursor:pointer;line-height:1.8}
+.radios label > span{min-width:0}
+.radios input{position:absolute;opacity:0;pointer-events:none}
+.radios .dot{width:16px;height:16px;border:1px solid var(--line-input);border-radius:50%;flex:none;margin-top:6px;transition:border-color .4s var(--ease);position:relative}
+.radios input:checked + .dot{border-color:var(--ink)}
+.radios input:checked + .dot::after{content:"";position:absolute;inset:3px;background:var(--ink);border-radius:50%}
+.radios input:focus-visible + .dot{outline:1px solid var(--ink);outline-offset:2px}
+.radios .d{display:block;font-size:0.6875rem;color:var(--ink-note);letter-spacing:.12em;margin-top:4px;min-width:0}
+.r-actions{display:flex;align-items:center;gap:32px;padding:44px 0 8px}
+.r-actions .btn-shu{padding:16px 48px;font-size:0.875rem}
+.r-note{font-family:var(--sans);font-size:0.75rem;color:var(--ink-note);letter-spacing:.16em;line-height:2.0;min-width:0}
+.r-err{font-family:var(--sans);font-size:0.75rem;letter-spacing:.16em;color:var(--ink-error);min-height:24px;padding-top:12px}
+.r-done{display:none;border:1px solid var(--line-input);border-radius:2px;padding:56px 48px;text-align:left}
+.r-done.show{display:block;animation:fadeup .5s var(--ease)}
+.r-done h4{font-size:1.0625rem;font-weight:400;letter-spacing:.26em;margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.r-done h4 .ic{width:16px;height:16px;color:var(--ink);flex:none}
+.r-done p{font-family:var(--sans);font-size:0.8125rem;color:var(--ink-mid);letter-spacing:.16em;line-height:2.1}
+
+/* ============ 顾客声 ============ */
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px}
+.voice{border-top:1px solid var(--line-deep);padding-top:28px}
+.voice .q{font-size:0.875rem;color:var(--ink-mid);letter-spacing:.14em;line-height:2.2;margin-bottom:32px}
+.voice .who{font-family:var(--sans);font-size:0.6875rem;color:var(--ink-note);letter-spacing:.24em}
+
+/* ============ 新着情报 ============ */
+.news{display:grid;gap:0;border-top:1px solid var(--line-deep)}
+.news .row{
+  display:flex;align-items:baseline;gap:40px;padding:24px 8px;border-bottom:1px solid var(--line);
+  transition:background-color .4s var(--ease);
+}
+.news .row:hover{background:var(--paper-soft)}
+.news .dt{font-family:var(--sans);font-size:0.75rem;color:var(--ink-note);letter-spacing:.2em;flex:none;font-variant-numeric:tabular-nums}
+.news .ct{font-family:var(--sans);font-size:0.6875rem;color:var(--ink-mid);border:1px solid var(--line-deep);border-radius:2px;padding:2px 12px;letter-spacing:.2em;flex:none}
+.news .tt{font-size:0.875rem;letter-spacing:.14em;color:var(--ink-mid);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.news .row:hover .tt{color:var(--ink)}
+
+/* ============ FAQ ============ */
+.faq{border-top:1px solid var(--line-deep)}
+.faq .item{border-bottom:1px solid var(--line)}
+.faq .q{
+  width:100%;text-align:left;display:flex;align-items:center;gap:28px;
+  padding:26px 8px;font-size:0.875rem;letter-spacing:.18em;color:var(--ink-mid);
+  transition:color .4s var(--ease);
+}
+.faq .q:hover{color:var(--ink)}
+.faq .q .mk{font-family:var(--sans);font-size:0.75rem;color:var(--ink-note);flex:none;letter-spacing:.2em}
+.faq .q .tx{flex:1;min-width:0}
+.faq .q .ic{width:16px;height:16px;color:var(--ink-note);flex:none;margin-left:auto;transition:transform .6s var(--ease)}
+.faq .item.open .q .ic{transform:rotate(180deg)}
+.faq .a{max-height:0;overflow:hidden;transition:max-height .7s var(--ease)}
+.faq .item.open .a{max-height:240px}
+.faq .a .in2{padding:0 8px 30px 58px;font-family:var(--sans);font-size:0.8125rem;color:var(--ink-mid);letter-spacing:.14em;line-height:2.1;min-width:0}
+
+/* ============ 信息 ============ */
+.info{background:var(--paper-soft);border-top:1px solid var(--line);padding:120px 0;margin-top:120px}
+.info-grid{display:grid;grid-template-columns:5fr 6fr;gap:96px;align-items:start}
+.info h2{font-size:1.375rem;font-weight:400;letter-spacing:.3em;margin-bottom:56px}
+.info .shop{font-size:1.0625rem;letter-spacing:.24em;margin-bottom:14px}
+.info .shop-en{font-family:var(--sans);font-size:0.6875rem;color:var(--ink-note);letter-spacing:.34em;margin-bottom:48px}
+.info-list{display:grid;gap:0}
+.info-list .row{display:flex;align-items:flex-start;gap:22px;padding:20px 4px;border-bottom:1px solid var(--line)}
+.info-list .ic{width:16px;height:16px;color:var(--ink-note);flex:none;margin-top:8px}
+.info-list .k{font-family:var(--sans);font-size:0.75rem;color:var(--ink-note);letter-spacing:.3em;flex:none;width:64px}
+.info-list .v{font-size:0.875rem;letter-spacing:.14em;color:var(--ink-mid);min-width:0}
+.info-list .v small{display:block;font-family:var(--sans);font-size:0.6875rem;color:var(--ink-note);letter-spacing:.2em;margin-top:6px}
+.space-note{font-family:var(--sans);font-size:0.75rem;color:var(--ink-note);letter-spacing:.2em;line-height:2.2;margin-top:48px}
+.map-note{font-family:var(--sans);font-size:0.75rem;color:var(--ink-note);letter-spacing:.2em;line-height:2.2;margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
+
+/* FAQ 段在信息右侧 */
+.faq-wrap h3{font-size:1rem;font-weight:400;letter-spacing:.3em;margin-bottom:40px}
+
+/* ============ footer ============ */
+footer{border-top:1px solid var(--line-deep);padding:64px 0 48px;margin-top:120px}
+.foot{max-width:1160px;margin:0 auto;padding:0 40px;display:flex;align-items:flex-start;gap:64px}
+.foot .brand .name{font-size:1rem}
+.foot nav{display:flex;gap:32px;margin-left:auto;flex-wrap:wrap}
+.foot nav a{font-family:var(--sans);font-size:0.75rem;letter-spacing:.22em;color:var(--ink-note);transition:color .4s var(--ease)}
+.foot nav a:hover{color:var(--ink)}
+.foot .legal{max-width:1160px;margin:44px auto 0;padding:28px 40px 0;border-top:1px solid var(--line);display:flex;gap:24px;align-items:center}
+.foot .legal p{font-family:var(--sans);font-size:0.6875rem;color:var(--ink-note);letter-spacing:.2em}
+.foot .legal .top{margin-left:auto;font-family:var(--sans);font-size:0.6875rem;letter-spacing:.3em;color:var(--ink-mid);display:inline-flex;align-items:center;gap:8px;transition:color .4s var(--ease)}
+.foot .legal .top:hover{color:var(--ink)}
+.foot .legal .top .ic{width:14px;height:14px;transform:rotate(180deg)}
+
+/* 焦点可见性 */
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+
+/* 窄屏兜底（demo 以 1440 为基准，仅防崩） */
+@media (max-width:1120px){
+  .hero-grid,.about-grid,.chef-grid,.space-grid,.reserve-grid,.info-grid{grid-template-columns:1fr;gap:56px}
+  .menu-panel{grid-template-columns:1fr}
+  .voices{grid-template-columns:1fr;gap:48px}
+  .nav nav{display:none}
+  .sec-head .jp{display:none}
+  .hero-visual .cap{position:static;writing-mode:horizontal-tb;margin-top:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 图标 sprite（lucide，MIT/ISC；stroke-width 1.5 细线适配侘寂） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16m-8-8v8m-4 8l-2 3m12 0l-2-3m-8-4h.01M16 15h.01"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M8 2v3m8-3v3"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></g></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6 9l6 6l6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 6L9 17l-5-5"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= header ================= -->
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="白盞 首页">
+      <span class="mark" aria-hidden="true"></span>
+      <span>
+        <span class="name">白盞</span>
+        <span class="sub">SHIRASAKA · KAISEKI</span>
+      </span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="#about">理念</a>
+      <a href="#menu">菜单</a>
+      <a href="#chef">职人</a>
+      <a href="#space">空间</a>
+      <a href="#news">情报</a>
+      <a href="#info">信息</a>
+    </nav>
+    <a class="btn-shu" href="#reserve" style="margin-left:40px">
+      <svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>预订
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= hero ================= -->
+<section class="hero">
+  <div class="inner hero-grid">
+    <div class="hero-copy rv">
+      <p class="kicker">洛北 · 山の手 · 怀石料理</p>
+      <h1>一盏白，藏四时
+        <span class="small">以器盛季，以间留心 —— 请在留白处落座</span>
+      </h1>
+      <p>白盞取「素器盛白味」之意。我们不追赶季节，而是等季节到来：旬之初物、器之素色、水之软硬，皆按当日定。席间不设喧哗的演出，只有一道菜与一段间（ま）。</p>
+      <div class="hero-actions">
+        <a class="btn-shu" href="#reserve">
+          <svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>预订席位
+        </a>
+        <a class="more" href="#menu">先看当季菜单</a>
+      </div>
+    </div>
+    <figure class="hero-visual rv">
+        <svg class="enso" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M81 24 A42 42 0 1 0 98 78" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <div class="ph">
+        <img src="https://images.pexels.com/photos/38432857/pexels-photo-38432857.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="茶室一隅：挂轴円相与障子暖光" loading="eager">
+        <figcaption class="cap">茶室「半白」· 挂轴円相 · 摄于霜月</figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 理念 ================= -->
+<section class="about" id="about">
+  <div class="inner">
+    <div class="sec-head rv">
+      <h2>侘之心<span class="en">ABOUT / わびしん</span></h2>
+      <span class="jp">侘び　寂び　一期一会</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-side rv">
+        <p class="vt">空の器に、季を盛る</p>
+      </div>
+      <div class="about-body rv">
+        <h3>不完美，即味道的一部分</h3>
+        <p>开店十四年，我们只做减法：减去多余的调味、多余的装饰、多余的解释。砂锅边缘的指痕、刷毛不过分均匀的釉色、一日只出三叠的半白茶室——这些「不齐」，我们视为待客的一部分，而非瑕疵。</p>
+        <p>主厨每天清晨只去一次市场，看到什么，决定晚上做什么。菜单因此每日手写，住客常见的那道「汤叶真薯」，也会因为当日的豆与水，在唇上留下不同的余韵。</p>
+        <p class="sig">—— 白盞 主人　记</p>
+      </div>
+      <div class="about-visual rv">
+        <div class="va"><img src="https://images.unsplash.com/photo-1615361200141-f45040f367be?w=800&q=80&auto=format&fit=crop" alt="黑底前筷子夹起一枚握寿司" loading="lazy"></div>
+        <div class="vb"><img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80&auto=format&fit=crop" alt="木架上叠放的手作陶碗" loading="lazy"></div>
+        <p class="cap">素器 · 每周从长野的窑元补一次货</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 菜单 ================= -->
+<section class="sec" id="menu">
+  <div class="inner">
+    <div class="sec-head rv">
+      <h2>当季菜单<span class="en">OMAKASE / お品書き</span></h2>
+      <span class="jp">旬を　一皿に</span>
+    </div>
+    <div class="rv">
+      <div class="menu-tabs" role="tablist" aria-label="菜单类别">
+        <button class="tab" role="tab" aria-selected="true" data-panel="p-dinner">会席 · 夜</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-lunch">懐石 · 昼</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="p-tea">茶与酒</button>
+      </div>
+
+      <div class="menu-panel" id="p-dinner" role="tabpanel">
+        <article class="dish">
+          <div class="ph"><img src="https://images.pexels.com/photos/38909840/pexels-photo-38909840.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="大皿盛放的刺身拼盘" loading="lazy"><span class="no">一 · 先付</span></div>
+          <div class="info"><span class="nm">夜膳「半白」</span><span class="jp2">よぜん はんはく</span><span class="pr">¥ 888 / 位</span></div>
+          <p class="desc">八寸 · 汤叶真薯 · 鲤鱼洗 · 焼物「甘鲷鳞烧」 · 食事「越光釜饭与香物」 · 水物 —— 全十品，约两小时半</p>
+        </article>
+        <article class="dish">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=1000&q=80&auto=format&fit=crop" alt="木船盛放的寿司拼盘" loading="lazy"><span class="no">二 · 刺身</span></div>
+          <div class="info"><span class="nm">夜膳「白妙」</span><span class="jp2">よぜん しろたえ</span><span class="pr">¥ 1,288 / 位</span></div>
+          <p class="desc">主厨配膳（おまかせ）：当日市场选物，不预设菜单，饭前一盏薄茶；仅限板前八席</p>
+        </article>
+        <article class="dish">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=1000&q=80&auto=format&fit=crop" alt="石板上的三文鱼握寿司与酱油小皿" loading="lazy"><span class="no">三 · 焼物</span></div>
+          <div class="info"><span class="nm">单点 · 刺身盛合</span><span class="jp2">たんてん さしみ</span><span class="pr">¥ 388 / 份</span></div>
+          <p class="desc">本日鲜鱼五至七种，以素器盛之；可依喜好去山葵、减脂。单点于板前或个室均可</p>
+        </article>
+        <article class="dish">
+          <div class="ph"><img src="https://images.pexels.com/photos/15837551/pexels-photo-15837551.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="身着黑红法被的料理人以火枪炙烤" loading="lazy"><span class="no">四 · 强肴</span></div>
+          <div class="info"><span class="nm">炙烤 · 本日一物</span><span class="jp2">あぶり ほんじつ</span><span class="pr">¥ 168 / 份</span></div>
+          <p class="desc">以备长炭与火枪炙出脂香，佐柚子盐；当日食材为准，售罄即止</p>
+        </article>
+      </div>
+
+      <div class="menu-panel" id="p-lunch" role="tabpanel" hidden>
+        <article class="dish">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1563612116625-3012372fccce?w=1000&q=80&auto=format&fit=crop" alt="木板上摆放的握寿司与卷物" loading="lazy"><span class="no">昼 · 一</span></div>
+          <div class="info"><span class="nm">昼懐石「小布施」</span><span class="jp2">ひるかいせき</span><span class="pr">¥ 288 / 位</span></div>
+          <p class="desc">先付 · 椀物 · 刺身三色 · 焼物 · 食事 · 水物，六品；适中午小歇，约一小时</p>
+        </article>
+        <article class="dish">
+          <div class="ph"><img src="https://images.pexels.com/photos/11064614/pexels-photo-11064614.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="白皿盛放的炸物拼盘" loading="lazy"><span class="no">昼 · 二</span></div>
+          <div class="info"><span class="nm">单点 · 揚物盛合</span><span class="jp2">あげもの もりあわせ</span><span class="pr">¥ 128 / 份</span></div>
+          <p class="desc">海老 · 穴子 · 时蔬天妇罗与手作可乐饼三样；可单点，亦可为昼懐石加一道强肴</p>
+        </article>
+      </div>
+
+      <div class="menu-panel" id="p-tea" role="tabpanel" hidden>
+        <article class="dish">
+          <div class="ph"><img src="https://images.pexels.com/photos/8474069/pexels-photo-8474069.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="白底前的茶筅木碗与抹茶粉" loading="lazy"><span class="no">茶 · 一</span></div>
+          <div class="info"><span class="nm">饭后一盏 · 薄茶</span><span class="jp2">あとそのいちさん</span><span class="pr">¥ 38 / 位</span></div>
+          <p class="desc">宇治白川茶园月度直送，茶筅现点；茶器出自信乐烧窑元</p>
+        </article>
+        <article class="dish">
+          <div class="ph"><img src="https://images.pexels.com/photos/33726833/pexels-photo-33726833.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="暗调中的抹茶罐茶碗与竹筅" loading="lazy"><span class="no">酒 · 一</span></div>
+          <div class="info"><span class="nm">热燗 · 本酿造</span><span class="jp2">あつかん</span><span class="pr">¥ 88 / 壶</span></div>
+          <p class="desc">山田锦本酿造，一合壶温燗；配香物一碟。冷酒另有三款，见当日木札</p>
+        </article>
+      </div>
+
+      <p class="menu-note">※ 菜单随当日市场与手写札为准，图片为示意；过敏与忌口请于预订时告知，我们按当日条件尽量调整，不另收费。价格含税，收服务费 10%。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 职人 ================= -->
+<section class="sec" id="chef">
+  <div class="inner">
+    <div class="sec-head rv">
+      <h2>职人<span class="en">ITAMAE / いたまえ</span></h2>
+      <span class="jp">指先に　四季</span>
+    </div>
+    <div class="chef-grid">
+      <figure class="rv">
+        <img src="https://images.pexels.com/photos/16388600/pexels-photo-16388600.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="板前主厨在灯下为石板摆盘" loading="lazy">
+      </figure>
+      <div class="chef-copy rv">
+        <p class="role">板长 · 第 三 代</p>
+        <h3>桐生 白太<span class="jpname">きりゅう はくた</span></h3>
+        <p>十九岁入洛北老铺「洗心」修行十一年，削过三万根山葵，也刷过十年的灶。2012 年回到这条街，开了只有二十四个座位的白盞。</p>
+        <p>他的规矩写在板前的小木牌上：「鱼见三日，饭见一年，客见一生。」所以预订以「周」为单位排，一晚只接两轮客。</p>
+        <div class="chef-meta">
+          <div class="row"><span class="k">修行</span><span class="v">洛北「洗心」· 十一年 · 板前担当</span></div>
+          <div class="row"><span class="k">执刀</span><span class="v">堺孝利 本霞 · 三本 · 每月自砥</span></div>
+          <div class="row"><span class="k">信条</span><span class="v">先净其手，后净其心</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 空间 ================= -->
+<section class="space" id="space">
+  <div class="inner">
+    <div class="sec-head rv">
+      <h2>空间<span class="en">ROOMS / しつらい</span></h2>
+      <span class="jp">间に　座る</span>
+    </div>
+    <div class="space-grid">
+      <figure class="rv">
+        <img src="https://images.pexels.com/photos/39356920/pexels-photo-39356920.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="榻榻米个室：书法挂轴与纸灯笼" loading="lazy">
+        <figcaption class="cap">个室「落雁」· 四人挂分 · 手写挂轴每月一换</figcaption>
+      </figure>
+      <div class="space-copy rv">
+        <p>店面藏在山手町的一排老仓库之后。进门先过一小段飞石，让脚步慢下来。室内不设背景音乐，只听得见釜饭的水声与障子外的风。</p>
+        <div class="space-stats">
+          <div class="st"><p class="num">8<small>席</small></p><p class="lb">板前</p></div>
+          <div class="st"><p class="num">4<small>间</small></p><p class="lb">个室</p></div>
+          <div class="st"><p class="num">1<small>室</small></p><p class="lb">茶室「半白」</p></div>
+        </div>
+        <p class="space-note">※ 茶室「半白」仅夜膳第一轮开放，需提前两周预约；板前席为吧台高椅，个室备掘り炬燵。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 预订 ================= -->
+<section class="sec" id="reserve">
+  <div class="inner">
+    <div class="sec-head rv">
+      <h2>预订<span class="en">RESERVE / ご予約</span></h2>
+      <span class="jp">席を　ひとつ</span>
+    </div>
+    <div class="reserve-grid">
+      <div class="reserve-side rv">
+        <p>预订以周为单位受理。提交后我们会在一个营业日内致电确认；未接到确认电话前，席位尚未成立。</p>
+        <a class="tel" href="tel:+861065123377">
+          <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>010 - 6512 - 3377（11:00 - 21:00）
+        </a>
+      </div>
+      <div class="rv">
+        <form class="rsv" id="rsvForm" novalidate>
+          <div class="r-row">
+            <label for="f-name">姓名<span aria-hidden="true">＊</span></label>
+            <input class="r-input" id="f-name" name="name" type="text" placeholder="怎么称呼您" autocomplete="name">
+          </div>
+          <div class="r-row">
+            <label for="f-tel">联系电话<span aria-hidden="true">＊</span></label>
+            <input class="r-input" id="f-tel" name="tel" type="tel" placeholder="方便接听的手机号" autocomplete="tel">
+          </div>
+          <div class="r-row">
+            <label for="f-date">用餐日期<span aria-hidden="true">＊</span></label>
+            <div class="r-wrap" style="width:100%">
+              <input class="r-input" id="f-date" name="date" type="date">
+            </div>
+          </div>
+          <div class="r-row">
+            <span class="k" id="lbl-slot">时段</span>
+            <div class="seg" role="group" aria-labelledby="lbl-slot">
+              <button type="button" data-slot="昼 11:30" aria-pressed="false">昼 · 11:30</button>
+              <button type="button" data-slot="昼 13:00" aria-pressed="false">昼 · 13:00</button>
+              <button type="button" data-slot="夜 17:30" aria-pressed="false">夜 · 17:30</button>
+              <button type="button" data-slot="夜 19:30" aria-pressed="false">夜 · 19:30</button>
+            </div>
+          </div>
+          <div class="r-row">
+            <span class="k" id="lbl-num">人数</span>
+            <div class="stepper" role="group" aria-labelledby="lbl-num">
+              <button type="button" id="numMinus" aria-label="减少一位">−</button>
+              <span class="val" id="numVal" aria-live="polite">2 位</span>
+              <button type="button" id="numPlus" aria-label="增加一位">＋</button>
+            </div>
+          </div>
+          <div class="r-row">
+            <span class="k">席型</span>
+            <div class="radios">
+              <label><input type="radio" name="seat" value="板前" checked><span class="dot" aria-hidden="true"></span><span>板前 · 八席<span class="d">吧台高椅，可直面主厨执刀；十二岁以下恕不接待</span></span></label>
+              <label><input type="radio" name="seat" value="个室"><span class="dot" aria-hidden="true"></span><span>个室 · 四间<span class="d">掘り炬燵，二至六人；较适合家宴与商谈</span></span></label>
+              <label><input type="radio" name="seat" value="茶室"><span class="dot" aria-hidden="true"></span><span>茶室「半白」· 一室<span class="d">仅夜膳第一轮，需提前两周，四人为限</span></span></label>
+            </div>
+          </div>
+          <div class="r-row">
+            <label for="f-memo">备注</label>
+            <textarea class="r-area" id="f-memo" name="memo" placeholder="过敏、忌口、纪念日等"></textarea>
+          </div>
+          <div class="r-actions">
+            <button class="btn-shu" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>提交预订</button>
+            <p class="r-note">提交即视为同意到店消费；周一定休与月末盘点日不可选。</p>
+          </div>
+          <p class="r-err" id="rErr" aria-live="polite"></p>
+        </form>
+        <div class="r-done" id="rDone" role="status">
+          <h4><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>已收到您的预订意向</h4>
+          <p id="rDoneText"></p>
+          <p style="margin-top:18px">如需修改或取消，请于用餐前一日 18 时前致电。我们期待与您相见。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 顾客声 ================= -->
+<section class="sec">
+  <div class="inner">
+    <div class="sec-head rv">
+      <h2>客声<span class="en">VOICES / おもてなしより</span></h2>
+      <span class="jp">客の　言葉</span>
+    </div>
+    <div class="voices">
+      <blockquote class="voice rv">
+        <p class="q">「那晚落了小雨，主厨把个室的障子推开一条缝，让我们听雨。汤叶真薯上来的时候，忽然明白什么叫『留白也是一道菜』。」</p>
+        <footer class="who">匿名客人 · 个室「落雁」· 2026 年 10 月</footer>
+      </blockquote>
+      <blockquote class="voice rv">
+        <p class="q">「为了父亲七十九岁的生日订的茶室。他们提前一天打电话确认了忌口，当晚的椀物特意改了出汁。父亲一路没怎么说话，回家路上只说：还想再来。」</p>
+        <footer class="who">周女士 · 茶室「半白」· 2026 年 9 月</footer>
+      </blockquote>
+      <blockquote class="voice rv">
+        <p class="q">「一个人坐在板前，起初怕尴尬。结果主厨话不多，但每一道都讲一句来历。两个半小时，手机一次都没掏出来。」</p>
+        <footer class="who">匿名客人 · 板前 · 2026 年 8 月</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 新着情报 ================= -->
+<section class="sec" id="news">
+  <div class="inner">
+    <div class="sec-head rv">
+      <h2>新着情报<span class="en">NEWS / おしらせ</span></h2>
+      <span class="jp">日々の　こと</span>
+    </div>
+    <div class="news rv">
+      <a class="row" href="#news"><span class="dt">2026 · 11 · 20</span><span class="ct">营业</span><span class="tt">12 月営業日表を公開 —— 年末年始の棚払い休業のお知らせ</span></a>
+      <a class="row" href="#news"><span class="dt">2026 · 11 · 08</span><span class="ct">菜单</span><span class="tt">初冬の献立入れ替わり：「鰆柚子焼」と「湯葉真薯」が戻ります</span></a>
+      <a class="row" href="#news"><span class="dt">2026 · 10 · 27</span><span class="ct">茶室</span><span class="tt">茶室「半白」12 月の開室日を抽出受付開始（各回四名様まで）</span></a>
+      <a class="row" href="#news"><span class="dt">2026 · 10 · 15</span><span class="ct">器物</span><span class="tt">信乐焼 窯元「秋山窯」の茶碗が揃いました —— 板前でご覧いただけます</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 信息 + FAQ ================= -->
+<section class="info" id="info">
+  <div class="inner info-grid">
+    <div class="rv">
+      <h2>店铺信息<span class="en" style="font-family:var(--sans);font-size:0.6875rem;color:var(--ink-note);letter-spacing:.34em;display:block;margin-top:10px">ACCESS / あんない</span></h2>
+      <p class="shop">怀石料理 白盞</p>
+      <p class="shop-en">SHIRASAKA · SINCE 2012</p>
+      <div class="info-list">
+        <div class="row">
+          <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+          <span class="k">地址</span>
+          <span class="v">山手町 · 仓屋敷通 4 丁目 17 番<small>老仓库排屋尽头，进门请走飞石小径</small></span>
+        </div>
+        <div class="row">
+          <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>
+          <span class="k">时间</span>
+          <span class="v">昼 11:30 - 14:00（最后入席 13:00）<small>夜 17:30 - 22:00（最后入席 19:30）</small></span>
+        </div>
+        <div class="row">
+          <svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>
+          <span class="k">定休</span>
+          <span class="v">每周一 · 月末盘点日<small>年末年始 12 月 31 日 - 1 月 4 日休</small></span>
+        </div>
+        <div class="row">
+          <svg class="ic" aria-hidden="true"><use href="#i-train"/></svg>
+          <span class="k">交通</span>
+          <span class="v">山手线「仓屋敷」站北口 · 步行六分<small>自设停车场两席，需预订时注明</small></span>
+        </div>
+        <div class="row">
+          <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
+          <span class="k">电话</span>
+          <span class="v">010 - 6512 - 3377<small>受理时间 11:00 - 21:00（定休日除外）</small></span>
+        </div>
+      </div>
+      <p class="map-note">※ 地图与停车指南可致电索取；夜间山手町路灯较暗，备一盏小灯更安心。</p>
+    </div>
+    <div class="faq-wrap rv">
+      <h3>よくあるご質問</h3>
+      <div class="faq">
+        <div class="item">
+          <button class="q" type="button" aria-expanded="false">
+            <span class="mk">问一</span><span class="tx">着装有什么要求吗？</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>
+          </button>
+          <div class="a"><div class="in2">无硬性要求，舒适即可。板前席建议避免浓烈香水——它会盖过出汁的香气。个室与茶室备有室内拖鞋。</div></div>
+        </div>
+        <div class="item">
+          <button class="q" type="button" aria-expanded="false">
+            <span class="mk">问二</span><span class="tx">可以带孩子吗？</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>
+          </button>
+          <div class="a"><div class="in2">个室欢迎小学以上的儿童，备有「お子様昼膳」（¥ 98）。板前席因节奏与安全考虑，十二岁以下恕不接待，请谅解。</div></div>
+        </div>
+        <div class="item">
+          <button class="q" type="button" aria-expanded="false">
+            <span class="mk">问三</span><span class="tx">过敏与忌口能调整吗？</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>
+          </button>
+          <div class="a"><div class="in2">预订时备注即可，不另收费。但怀石以当日食材成菜，极端忌口（如全麸质·全贝类）可能无法完整呈现十品，我们会先致电与您商量替代方案。</div></div>
+        </div>
+        <div class="item">
+          <button class="q" type="button" aria-expanded="false">
+            <span class="mk">问四</span><span class="tx">可以拍照吗？</span>
+            <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>
+          </button>
+          <div class="a"><div class="in2">请拍您的料理与器物，快门声请调静音；板前执刀时请勿使用闪光灯。挂轴与茶室的「半白」为非公开内容，谢绝拍摄。</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <a class="brand" href="#top" aria-label="回到页首">
+      <span class="mark" aria-hidden="true"></span>
+      <span>
+        <span class="name">白盞</span>
+        <span class="sub">SHIRASAKA · KAISEKI</span>
+      </span>
+    </a>
+    <nav aria-label="页脚导航">
+      <a href="#about">理念</a>
+      <a href="#menu">菜单</a>
+      <a href="#chef">职人</a>
+      <a href="#space">空间</a>
+      <a href="#news">情报</a>
+      <a href="#info">信息</a>
+      <a href="#reserve">预订</a>
+    </nav>
+  </div>
+  <div class="legal">
+    <p>© 2026 白盞 SHIRASAKA · 本页为设计风格演示，店铺与人物均为虚构</p>
+    <a class="top" href="#top">页首<svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- 呼吸淡入（500ms 起，缓慢柔和，无弹跳） ---- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  },{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+
+  /* ---- 菜单 tab ---- */
+  var tabs = document.querySelectorAll(".menu-tabs .tab");
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      tabs.forEach(function(x){ x.setAttribute("aria-selected","false"); });
+      t.setAttribute("aria-selected","true");
+      ["p-dinner","p-lunch","p-tea"].forEach(function(id){
+        var p = document.getElementById(id);
+        if(id === t.dataset.panel){ p.removeAttribute("hidden"); }
+        else{ p.setAttribute("hidden",""); }
+      });
+    });
+  });
+
+  /* ---- 人数 stepper ---- */
+  var num = 2, numVal = document.getElementById("numVal");
+  function renderNum(){ numVal.textContent = num + " 位"; }
+  document.getElementById("numMinus").addEventListener("click", function(){
+    if(num > 1){ num--; renderNum(); }
+  });
+  document.getElementById("numPlus").addEventListener("click", function(){
+    if(num < 12){ num++; renderNum(); } else { numVal.textContent = "满 12 位"; }
+  });
+
+  /* ---- 时段 seg ---- */
+  var slot = "";
+  document.querySelectorAll(".seg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".seg button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      slot = b.dataset.slot;
+    });
+  });
+
+  /* ---- 席型 radio（点文字整行可点已由 label 包裹；无需 JS） ---- */
+
+  /* ---- FAQ 手风琴 ---- */
+  document.querySelectorAll(".faq .item").forEach(function(it){
+    var q = it.querySelector(".q");
+    q.addEventListener("click", function(){
+      var open = it.classList.toggle("open");
+      q.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* ---- 预订表单：校验 + 确认态 ---- */
+  var form = document.getElementById("rsvForm");
+  var err = document.getElementById("rErr");
+  var done = document.getElementById("rDone");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var tel = document.getElementById("f-tel").value.trim();
+    var date = document.getElementById("f-date").value;
+    var seat = form.querySelector('input[name="seat"]:checked').value;
+    var msgs = [];
+    if(!name){ msgs.push("请留下称呼"); }
+    if(!/^1\d{10}$/.test(tel.replace(/[\s-]/g,""))){ msgs.push("联系电话请填 11 位手机号"); }
+    if(!date){ msgs.push("请选择用餐日期"); }
+    else{
+      var d = new Date(date + "T23:59:59");
+      var today = new Date(); today.setHours(23,59,59,999);
+      if(d < today){ msgs.push("用餐日期需在今日之后"); }
+      else if(d.getDay() === 1){ msgs.push("周一定休，请另择日期"); }
+    }
+    if(!slot){ msgs.push("请选择时段"); }
+    if(seat === "茶室"){
+      var diff = (new Date(date) - new Date()) / 86400000;
+      if(date && diff < 14){ msgs.push("茶室「半白」需提前两周预订"); }
+    }
+    if(msgs.length){
+      err.textContent = "＊ " + msgs.join("；");
+      done.classList.remove("show");
+      return;
+    }
+    err.textContent = "";
+    var dt = new Date(date);
+    var shown = (dt.getMonth()+1) + " 月 " + dt.getDate() + " 日（" + ["日","一","二","三","四","五","六"][dt.getDay()] + "）" + slot;
+    document.getElementById("rDoneText").textContent =
+      "姓名 " + name + " · " + shown + " · " + num + " 位 · " + seat + "席。我们将在一个营业日内致电 " + tel.replace(/(\d{3})\d{4}(\d{4})/, "$1****$2") + " 与您确认。";
+    form.style.display = "none";
+    done.classList.add("show");
+  });
+})();
+</script>
+</body>
+</html>
