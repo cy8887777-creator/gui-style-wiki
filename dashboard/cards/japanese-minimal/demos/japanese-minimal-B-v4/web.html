@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汀月 TEIGETSU · 怀石料理</title>
+<style>
+/* ========== 基底 ========== */
+:root{
+  --paper:#F6F3EC;        /* 和纸白 */
+  --paper-2:#EFEAE0;      /* 纸色差容器 */
+  --ink:#3A3733;          /* 墨色 */
+  --ink-70:rgba(58,55,51,.70);
+  --ink-55:rgba(58,55,51,.55);
+  --ink-38:rgba(58,55,51,.38);
+  --ink-14:rgba(58,55,51,.14);
+  --ink-08:rgba(58,55,51,.08);
+  --shu:#B3402E;          /* 朱印红 · 全页唯一 */
+  --serif:Georgia,"Times New Roman","STSong","SimSun","Noto Serif SC","Noto Serif JP",serif;
+  --sans:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:2.1;
+  letter-spacing:.05em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* 和纸纹理 · 极淡噪点（feTurbulence 内联，无外链） */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.23 0 0 0 0 0.21 0 0 0 0 0.18 0 0 0 0.05 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 96px}
+
+/* ========== 顶部导航 ========== */
+.site-nav{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  background:rgba(246,243,236,.96);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s cubic-bezier(.4,0,.2,1);
+}
+.site-nav.scrolled{border-bottom-color:var(--ink-14)}
+.site-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-size:20px;letter-spacing:.34em;display:flex;align-items:baseline;gap:14px}
+.brand .en{font-family:var(--sans);font-size:10px;letter-spacing:.28em;color:var(--ink-55);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:40px;font-size:13.5px;letter-spacing:.22em}
+.nav-links a{color:var(--ink-70);transition:color .2s ease}
+@media (hover:hover){
+  .nav-links a:hover{color:var(--ink)}
+}
+.nav-links a.nav-reserve{
+  border:1px solid var(--ink);padding:8px 20px;border-radius:2px;color:var(--ink);
+  transition:background-color .25s cubic-bezier(.4,0,.2,1),color .25s cubic-bezier(.4,0,.2,1);
+}
+@media (hover:hover){
+  .nav-links a.nav-reserve:hover{background:var(--ink);color:var(--paper)}
+}
+
+/* ========== Hero ========== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center}
+.hero .wrap{width:100%}
+.hero-inner{position:relative;padding:76px 0 40px;min-height:calc(100vh - 76px)}
+.hero-title{
+  position:absolute;left:6.5%;top:12%;
+  writing-mode:vertical-rl;
+  font-size:52px;letter-spacing:.42em;line-height:1.28;
+  color:var(--ink);
+}
+.hero-sub{
+  position:absolute;left:6.5%;top:12%;
+  writing-mode:vertical-rl;margin-left:96px;
+  font-family:var(--sans);font-size:12px;letter-spacing:.5em;
+  color:var(--ink-55);padding-top:6px;
+}
+/* 朱印 · 全页唯一朱红 */
+.hanko{
+  position:absolute;left:calc(6.5% + 148px);top:calc(12% + 322px);
+  width:44px;height:44px;background:var(--shu);border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:none;
+}
+.hanko::after{content:"";position:absolute;inset:3px;border:1px solid rgba(246,243,236,.45);border-radius:0}
+.hanko span{writing-mode:vertical-rl;color:#F6F3EC;font-size:15px;letter-spacing:.14em;line-height:1.1;font-weight:400}
+/* 円相 · 枯墨圆，收笔留缺口 */
+.ensho{position:absolute;right:7%;top:50%;transform:translateY(-54%);width:440px;height:440px}
+.ensho svg{width:100%;height:100%;overflow:visible}
+.ensho .ring{stroke-dasharray:1018;stroke-dashoffset:1018}
+.loaded .ensho .ring{transition:stroke-dashoffset 1.6s cubic-bezier(.25,.1,.25,1) .3s;stroke-dashoffset:0}
+.ensho .wash{opacity:0}
+.loaded .ensho .wash{transition:opacity 1.2s ease 1.2s;opacity:1}
+.hero-intro{position:absolute;left:6.5%;bottom:14%;max-width:430px}
+.hero-intro p{font-size:19px;letter-spacing:.12em;line-height:2.3;color:var(--ink)}
+.hero-intro .note{font-family:var(--sans);font-size:12px;letter-spacing:.3em;color:var(--ink-55);margin-top:26px}
+.hero-scroll{
+  position:absolute;right:8%;bottom:10%;
+  display:flex;align-items:center;gap:16px;
+  font-family:var(--sans);font-size:11px;letter-spacing:.42em;color:var(--ink-38);
+}
+.hero-scroll .line{width:64px;height:1px;background:var(--ink-38)}
+
+/* ========== 通用区块 ========== */
+.sect{padding:168px 0 0}
+.sect-label{
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.5em;
+  color:var(--ink-38);margin-bottom:34px;
+}
+.sect-title{font-size:34px;letter-spacing:.3em;line-height:1.7;font-weight:400;margin-bottom:44px}
+.sect p.body{max-width:560px;color:var(--ink-70);font-size:16px}
+.fat-line{width:72px;height:1px;background:var(--ink-38);margin-top:64px}
+
+/* 理念 */
+.philosophy .grid{display:flex;gap:96px}
+.philosophy .col-a{flex:0 0 62%}
+.philosophy .col-b{flex:1;position:relative}
+.philosophy .side-word{
+  position:absolute;right:0;top:8px;
+  writing-mode:vertical-rl;
+  font-size:14px;letter-spacing:.6em;color:var(--ink-38);line-height:1.6;
+}
+
+/* 会席 */
+.kaiseki .grid{display:flex;gap:120px}
+.kaiseki .col-a{flex:0 0 26%}
+.kaiseki .col-a .season{font-family:var(--sans);font-size:12px;letter-spacing:.3em;color:var(--ink-55);margin-bottom:18px}
+.kaiseki .col-a .price{margin-top:56px}
+.kaiseki .col-a .price dt{font-family:var(--sans);font-size:11px;letter-spacing:.32em;color:var(--ink-38);margin-bottom:6px}
+.kaiseki .col-a .price dd{font-size:17px;letter-spacing:.12em;margin-bottom:28px}
+.kaiseki .col-a .price dd small{font-size:12px;color:var(--ink-55);margin-left:10px;letter-spacing:.08em}
+.menu-list{flex:1;min-width:0}
+.menu-item{
+  display:flex;align-items:baseline;gap:36px;
+  padding:30px 0;border-bottom:1px solid var(--ink-08);
+}
+.menu-item:first-child{border-top:1px solid var(--ink-08)}
+.menu-item .no{flex:none;font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--ink-38);width:34px}
+.menu-item .name{flex:none;width:150px;font-size:18px;letter-spacing:.18em}
+.menu-item .kana{flex:none;width:118px;font-size:12px;color:var(--ink-38);letter-spacing:.1em}
+.menu-item .desc{flex:1;min-width:0;font-size:13.5px;color:var(--ink-55);letter-spacing:.06em;line-height:1.95}
+.menu-note{font-family:var(--sans);font-size:12px;letter-spacing:.18em;color:var(--ink-38);margin-top:36px}
+
+/* 职人 */
+.artisan .grid{display:flex;gap:120px}
+.artisan .col-a{flex:0 0 26%}
+.artisan .col-b{flex:1;min-width:0;position:relative}
+.artisan .chef{font-size:26px;letter-spacing:.24em;font-weight:400;margin-bottom:34px}
+.artisan .vword{
+  position:absolute;right:0;top:-14px;
+  writing-mode:vertical-rl;font-size:13px;letter-spacing:.5em;
+  color:var(--ink-38);
+}
+.artisan .meta{font-family:var(--sans);font-size:12px;letter-spacing:.26em;color:var(--ink-38);margin-top:44px}
+
+/* 空间 */
+.space .stats{display:flex;gap:120px;margin:64px 0 56px;align-items:baseline}
+.space .stat .num{font-size:56px;letter-spacing:.08em;line-height:1.4}
+.space .stat .num small{font-size:18px;letter-spacing:.2em;color:var(--ink-55);margin-left:8px}
+.space .stat .cap{font-family:var(--sans);font-size:12px;letter-spacing:.3em;color:var(--ink-55);margin-top:10px}
+.space p.body{max-width:600px}
+
+/* 预约 */
+.reserve .grid{display:flex;gap:120px;align-items:flex-start}
+.reserve .col-a{flex:0 0 26%}
+.reserve .col-b{flex:1;min-width:0}
+.info-list{max-width:520px}
+.info-row{display:flex;align-items:flex-start;gap:18px;padding:22px 0;border-bottom:1px solid var(--ink-08)}
+.info-row:first-child{border-top:1px solid var(--ink-08)}
+.info-row .ic{flex:none;width:20px;height:20px;color:var(--ink-55);margin-top:8px}
+.info-row .ic svg{width:100%;height:100%}
+.info-row .k{flex:none;width:64px;font-family:var(--sans);font-size:12px;letter-spacing:.28em;color:var(--ink-38);margin-top:6px}
+.info-row .v{flex:1;min-width:0;font-size:15px;letter-spacing:.08em;line-height:1.9}
+.info-row .v small{display:block;font-size:12.5px;color:var(--ink-55);letter-spacing:.06em}
+.reserve-actions{display:flex;gap:24px;align-items:center;margin-top:56px}
+.btn-primary{
+  display:inline-block;background:var(--ink);color:var(--paper);
+  font-family:var(--sans);font-size:14px;letter-spacing:.32em;
+  padding:18px 54px 18px 58px;border-radius:2px;border:1px solid var(--ink);
+  transition:background-color .3s cubic-bezier(.4,0,.2,1),border-color .3s cubic-bezier(.4,0,.2,1);
+}
+@media (hover:hover){
+  .btn-primary:hover{background:#26241F;border-color:#26241F}
+}
+.btn-ghost{
+  display:inline-block;border:1px solid var(--ink-38);color:var(--ink-70);
+  font-family:var(--sans);font-size:13px;letter-spacing:.26em;
+  padding:17px 40px 17px 44px;border-radius:2px;
+  transition:border-color .25s ease,color .25s ease;
+}
+@media (hover:hover){
+  .btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+}
+.btn-primary:active,.btn-ghost:active,.nav-links a.nav-reserve:active{transform:translateY(1px)}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:4px;border-radius:2px}
+.reserve-note{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--ink-38);margin-top:34px}
+
+/* 页脚 */
+.site-footer{margin-top:184px;border-top:1px solid var(--ink-14);padding:64px 0 72px}
+.site-footer .wrap{display:flex;justify-content:space-between;align-items:baseline}
+.site-footer .f-brand{font-size:18px;letter-spacing:.3em}
+.site-footer .f-en{font-family:var(--sans);font-size:10px;letter-spacing:.26em;color:var(--ink-38);margin-top:10px}
+.site-footer .f-meta{font-family:var(--sans);font-size:11.5px;letter-spacing:.16em;color:var(--ink-38);text-align:right;line-height:2}
+
+/* ========== 动效（卡基调：缓慢淡入 500ms+ · 无弹跳 · 滚动柔和） ========== */
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:translateY(0);transition:opacity .7s cubic-bezier(.25,.1,.25,1),transform .7s cubic-bezier(.25,.1,.25,1)}
+.hero-anim{opacity:0;transform:translateY(10px)}
+.loaded .hero-anim{opacity:1;transform:translateY(0);transition:opacity .9s cubic-bezier(.25,.1,.25,1),transform .9s cubic-bezier(.25,.1,.25,1)}
+.loaded .hero-anim.d1{transition-delay:.15s}
+.loaded .hero-anim.d2{transition-delay:.5s}
+.loaded .hero-anim.d3{transition-delay:.6s}
+.loaded .hero-anim.d4{transition-delay:.9s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.hero-anim{opacity:1;transform:none;transition:none}
+  .ensho .ring{stroke-dashoffset:0;transition:none}
+  .ensho .wash{opacity:1;transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="site-nav" id="siteNav">
+  <div class="wrap">
+    <a class="brand" href="#top">汀月<span class="en">Teigetsu</span></a>
+    <div class="nav-links">
+      <a href="#philosophy">理念</a>
+      <a href="#kaiseki">会席</a>
+      <a href="#artisan">职人</a>
+      <a href="#space">空间</a>
+      <a class="nav-reserve" href="#reserve">预约</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 首屏 -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-inner">
+      <h1 class="hero-title hero-anim">汀月怀石</h1>
+      <div class="hero-sub hero-anim d1">旬を巡る、一席の静けさ</div>
+      <div class="hanko hero-anim d2" aria-label="汀月 朱印"><span>汀月</span></div>
+
+      <div class="ensho hero-anim d3" aria-hidden="true">
+        <svg viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 円相主弧 · 315°，收笔留缺口 -->
+          <path class="ring" d="M295.4 87.7 A162 162 0 1 1 171.5 93.2"
+                stroke="#3A3733" stroke-opacity="0.88" stroke-width="15" stroke-linecap="round"/>
+          <!-- 飞白叠弧 -->
+          <path class="wash" d="M295.4 87.7 A162 162 0 1 1 171.5 93.2"
+                stroke="#3A3733" stroke-opacity="0.32" stroke-width="6" stroke-linecap="round"
+                stroke-dasharray="300 130 260 150 190"/>
+        </svg>
+      </div>
+
+      <div class="hero-intro hero-anim d4">
+        <p>以一句「多谢款待」，<br>收束一晚的四季。</p>
+        <div class="note">临江 · 澄川 · 怀石料理汀月</div>
+      </div>
+
+      <div class="hero-scroll hero-anim d4"><span class="line"></span>缓缓向下</div>
+    </div>
+  </div>
+</header>
+
+<!-- 理念 -->
+<section class="sect philosophy" id="philosophy">
+  <div class="wrap">
+    <div class="grid">
+      <div class="col-a">
+        <div class="sect-label reveal">理念</div>
+        <h2 class="sect-title reveal">一期一会</h2>
+        <p class="body reveal">汀月的席面以旬为序。十一月，是柿与蛤的时节——我们只做当下刚好的料理，多余的一概省去。</p>
+        <div class="fat-line reveal"></div>
+      </div>
+      <div class="col-b">
+        <div class="side-word reveal">味自旬中求</div>
+      </div>
+    </div>
+    <p class="body reveal" style="margin-top:72px;margin-left:36%">留白不是空缺。器与器之间的空，让每一道菜被完整地看见，也让席间的人，被完整地对待。</p>
+  </div>
+</section>
+
+<!-- 会席 -->
+<section class="sect kaiseki" id="kaiseki">
+  <div class="wrap">
+    <div class="grid">
+      <div class="col-a">
+        <div class="sect-label reveal">会席</div>
+        <h2 class="sect-title reveal">十一月<br>之巡</h2>
+        <div class="season reveal">随旬更换 · 今月席面</div>
+        <dl class="price reveal">
+          <dt>会席 · 汀</dt>
+          <dd>1,580<small>每席</small></dd>
+          <dt>会席 · 月</dt>
+          <dd>2,280<small>每席</small></dd>
+        </dl>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item reveal">
+          <span class="no">一</span><span class="name">先付</span><span class="kana">さきづくり</span>
+          <span class="desc">柿子胡麻豆腐凉和，初冬柿的甜涩以胡麻缓开</span>
+        </div>
+        <div class="menu-item reveal">
+          <span class="no">二</span><span class="name">八寸</span><span class="kana">はっすん</span>
+          <span class="desc">山椒、柚皮、栗麸等七品，盛于烧杉方盘</span>
+        </div>
+        <div class="menu-item reveal">
+          <span class="no">三</span><span class="name">向付</span><span class="kana">むこうづくり</span>
+          <span class="desc">本日鲜鱼两种，佐山葵与梅肉泥</span>
+        </div>
+        <div class="menu-item reveal">
+          <span class="no">四</span><span class="name">盖物</span><span class="kana">ふたもの</span>
+          <span class="desc">蛤真薯清汤，出汁取昆布与鲣花，器为信乐烧</span>
+        </div>
+        <div class="menu-item reveal">
+          <span class="no">五</span><span class="name">烧物</span><span class="kana">やきもの</span>
+          <span class="desc">银鳕西京烧，味噌渍一夜，表皮焦香</span>
+        </div>
+        <div class="menu-item reveal">
+          <span class="no">六</span><span class="name">强肴</span><span class="kana">しいざかな</span>
+          <span class="desc">和牛肩腴与白大根文火慢煮</span>
+        </div>
+        <div class="menu-item reveal">
+          <span class="no">七</span><span class="name">食事</span><span class="kana">しょくじ</span>
+          <span class="desc">釜炊越光米饭与香物，锅巴佐后</span>
+        </div>
+        <div class="menu-item reveal">
+          <span class="no">八</span><span class="name">水物</span><span class="kana">みずもの</span>
+          <span class="desc">柿白玉与抹茶糕点</span>
+        </div>
+        <div class="menu-note reveal">菜单随旬更换，以当日揭示为准 · 全席预约制 · 服务费另计一成</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 职人 -->
+<section class="sect artisan" id="artisan">
+  <div class="wrap">
+    <div class="grid">
+      <div class="col-b">
+        <div class="vword reveal">出汁は席の呼吸</div>
+        <div class="chef reveal">京都修行十二年，归临江开汀月</div>
+        <p class="body reveal">他相信出汁是席面的呼吸——昆布静置四小时，鲣花只浸十秒；多一秒，海的味道便老了一分。</p>
+        <div class="meta reveal">一日两巡 · 每巡十四席 · 炉端即讲席</div>
+      </div>
+      <div class="col-a">
+        <div class="sect-label reveal">职人</div>
+        <h2 class="sect-title reveal">板长<br>月冈叙</h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 空间 -->
+<section class="sect space" id="space">
+  <div class="wrap">
+    <div class="sect-label reveal">空间</div>
+    <h2 class="sect-title reveal">六席之数</h2>
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="num">6<small>席</small></div>
+        <div class="cap">カウンター · 炉端正对</div>
+      </div>
+      <div class="stat">
+        <div class="num">8<small>席</small></div>
+        <div class="cap">桌席 · 临窗</div>
+      </div>
+      <div class="stat">
+        <div class="num">2<small>间</small></div>
+        <div class="cap">个室 · 椿与枫</div>
+      </div>
+    </div>
+    <p class="body reveal">吧台席可看板长执器；个室以障子相隔，宜四至六人静聚。全席禁烟——店内只有炉声与人声。</p>
+  </div>
+</section>
+
+<!-- 预约 -->
+<section class="sect reserve" id="reserve">
+  <div class="wrap">
+    <div class="grid">
+      <div class="col-a">
+        <div class="sect-label reveal">预约</div>
+        <h2 class="sect-title reveal">预约<br>一席</h2>
+      </div>
+      <div class="col-b">
+        <div class="info-list">
+          <div class="info-row reveal">
+            <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg></span>
+            <span class="k">地址</span>
+            <span class="v">临江市澄川区白汀路 14 号<small>鈴兰巷内 · 巷口有石灯笼一盏</small></span>
+          </div>
+          <div class="info-row reveal">
+            <span class="ic"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></svg></span>
+            <span class="k">电话</span>
+            <span class="v">021-6689-0416<small>受理时段 10:00 – 19:00</small></span>
+          </div>
+          <div class="info-row reveal">
+            <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></svg></span>
+            <span class="k">营业</span>
+            <span class="v">傍晚五时半 — 深夜十一时<small>最后入店 九时半</small></span>
+          </div>
+          <div class="info-row reveal">
+            <span class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M8 2v3m8-3v3"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></g></svg></span>
+            <span class="k">定休</span>
+            <span class="v">每周星期一<small>遇节庆顺延，以月历为准</small></span>
+          </div>
+        </div>
+        <div class="reserve-actions reveal">
+          <a class="btn-primary" href="#reserve">预约席面</a>
+          <a class="btn-ghost" href="tel:02166890416">来电咨询</a>
+        </div>
+        <div class="reserve-note reveal">预约自前月一日起受理 · 当日空席请来电垂询</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <div class="f-brand">汀月</div>
+      <div class="f-en">TEIGETSU · KAISEKI</div>
+    </div>
+    <div class="f-meta">
+      临江市澄川区白汀路 14 号<br>
+      © 2026 TEIGETSU
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* 导航滚动细线 */
+  var nav=document.getElementById('siteNav');
+  var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>24)};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* 首屏入汤式淡入（円相描画随 loaded 启动） */
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    document.body.classList.add('loaded');
+  })});
+
+  /* 滚动柔和淡入 · 卡基调 500ms+，无弹跳 */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
