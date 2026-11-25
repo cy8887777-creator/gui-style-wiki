@@ -1,6 +1,6 @@
 # inspect.py - fetch a page, print image candidates with probe results. Usage: inspect.py URL
 import sys, re, json, urllib.request, urllib.parse
-sys.path.insert(0, r'C:\Users\admin\Desktop\design-style-wiki\assets\cases\_tools')
+sys.path.insert(0, r'D:\design-style-wiki\assets\cases\_tools')
 from harvest import extract_imgs, probe, fetch
 
 def main():
