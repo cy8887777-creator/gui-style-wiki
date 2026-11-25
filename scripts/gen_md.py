@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""gen_md.py — 从 dashboard/data.js 生成 MD 知识库（INDEX + cards + 合订本）并做三处数量对账。
+"""gen_md.py — 从 dashboard/cards/*/card.json + *.domain.js 生成 MD 知识库（INDEX + cards + 合订本）。
 
 用法：python scripts/gen_md.py
+真源：card.json（索引层）+ <slug>/*.domain.js（数据域）；families/scenes 来自 scripts/data/data.meta.json
 产物：
   atlas/INDEX.md
   atlas/cards/<slug>/card.md  × N
@@ -10,34 +11,52 @@
 import io
 import json
 import os
-import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "dashboard", "data.js")
+CARDS = os.path.join(ROOT, "dashboard", "cards")
 ATLAS = os.path.join(ROOT, "atlas")
-CARDS = os.path.join(ATLAS, "cards")
 DIST = os.path.join(ROOT, "dist")
+META = os.path.join(ROOT, "scripts", "data", "data.meta.json")
+DOMAINS = ["prompt", "gui", "cases", "official", "resources", "gen"]
 
 
-def load_styles():
-    txt = io.open(DATA, encoding="utf-8").read()
-    head = txt.split("=", 1)[1].split("};", 1)[0] + "}"
-    base = json.loads(head)
-    styles = list(base["styles"])
-    families = base["families"]
-    scenes = base["scenes"]
-    for m in re.finditer(r"concat\(", txt):
-        i = m.end()
-        depth = 0
-        for j in range(i, len(txt)):
-            if txt[j] == "[":
-                depth += 1
-            elif txt[j] == "]":
-                depth -= 1
-                if depth == 0:
-                    styles.extend(json.loads(txt[i:j + 1]))
-                    break
-    return families, scenes, styles
+def load_meta():
+    m = json.load(io.open(META, encoding="utf-8"))
+    return m.get("families", []), m.get("scenes", [])
+
+
+def extract_domain(slug, path, domain):
+    """从 window.DSW.card["slug"]["domain"]={...} 提取 JSON 对象。"""
+    if not os.path.exists(path):
+        return {}
+    txt = io.open(path, encoding="utf-8").read()
+    marker = '["%s"]["%s"]=' % (slug, domain)
+    i = txt.find(marker)
+    if i < 0:
+        return {}
+    brace = txt.find("{", i + len(marker))
+    if brace < 0:
+        return {}
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(txt[brace:])
+        return obj
+    except Exception:
+        return {}
+
+
+def load_cards():
+    styles = []
+    for slug in sorted(os.listdir(CARDS)):
+        d = os.path.join(CARDS, slug)
+        p = os.path.join(d, "card.json")
+        if not os.path.isfile(p):
+            continue
+        s = json.load(io.open(p, encoding="utf-8"))
+        s["id"] = slug
+        s["_domains"] = {dm: extract_domain(slug, os.path.join(d, dm + ".domain.js"), dm) for dm in DOMAINS}
+        styles.append(s)
+    styles.sort(key=lambda s: -(s.get("heat") if isinstance(s.get("heat"), (int, float)) else 0))
+    return styles
 
 
 def y(v):
@@ -46,28 +65,27 @@ def y(v):
 
 
 def fingerprint_yaml(fp):
-    lines = ["fingerprint:"]
-    for k, v in (fp or {}).items():
-        lines.append("  %s: %s" % (k, y(v)))
-    return "\n".join(lines)
+    """fp 现为字符串数组（每项一条指纹）。"""
+    return "fingerprint:\n" + "\n".join("  - " + json.dumps(x, ensure_ascii=False) for x in (fp or []))
 
 
-def card_md(s, fam):
-    f = fam.get(s["family"], {})
-    confuse = s.get("confuse") or []
-    conf_lines = []
-    for c in confuse:
-        conf_lines.append("- **vs %s**：%s" % (c.get("id", "?"), c.get("txt", "")))
+def card_md(s, fam, domains):
+    gui = domains.get("gui", {})
+    cases = domains.get("cases", {})
+    pd = domains.get("prompt", {})
+    prompt = pd.get("prompt_v2") or pd.get("prompt") or pd.get("anchor") or ""
+    confuse = cases.get("confuse") or []
+    conf_lines = ["- **vs %s**：%s" % (c.get("id", "?"), c.get("txt", "")) for c in confuse]
     conf_md = "\n".join(conf_lines) if conf_lines else "—（暂无）"
     colors = s.get("colors") or []
     color_rows = "\n".join(
         "| `%s` | %s | %s |" % (c.get("h", ""), c.get("name", ""), c.get("use", ""))
         for c in colors
     ) or "| — | — | — |"
-    search_terms = [s["zh"], s["en"]] + (s.get("tags") or [])[:4]
+    search_terms = [s.get("zh", ""), s.get("en", "")] + (s.get("tags") or [])[:4]
     verified = s.get("source", "known")
-    fp = s.get("fp") or {}
-    fp_inline = " · ".join("%s %s" % (k, v) for k, v in fp.items())
+    fp = s.get("fp") or []
+    fp_inline = " · ".join(str(x) for x in fp)
 
     return """---
 id: {id}
@@ -139,40 +157,42 @@ verified: "{verified_label}"
 - 来源状态：`{source}`（{verified_label}）
 - 血统说明：{lineage}
 """.format(
-        id=s["id"], zh=s["zh"], en=s["en"], family=s["family"], era=s["era"],
-        mode=s.get("mode", "both"), tags=y(s.get("tags") or []),
+        id=s["id"], zh=s.get("zh", ""), en=s.get("en", ""), family=s.get("family", ""),
+        era=s.get("era", ""), mode=s.get("mode", "both"), tags=y(s.get("tags") or []),
         best_for=y(s.get("best_for") or []), avoid_for=y(s.get("avoid_for") or []),
         search_terms=y(search_terms), source=verified,
-        verified_label={"csv": "本地数据有据", "known": "补写待核验", "ref": "官方规范"}[verified],
+        verified_label={"csv": "本地数据有据", "known": "补写待核验", "ref": "官方规范"}.get(verified, verified),
         fp_yaml=fingerprint_yaml(fp),
-        fam_zh=f.get("zh", s["family"]),
+        fam_zh=fam.get("zh", s.get("family", "")),
         one=s.get("one", ""), feel=s.get("feel", ""),
         origin=s.get("origin", ""), conf_md=conf_md,
-        structure=s.get("structure", ""), fonts=s.get("fonts", ""),
+        structure=gui.get("structure", ""), fonts=gui.get("fonts", ""),
         color_rows=color_rows,
-        color_note=s.get("colorNote", ""),
-        type=s.get("type", ""), motion=s.get("motion", ""),
-        donts=s.get("donts", ""), material=s.get("material", ""),
+        color_note=gui.get("colorNote", ""),
+        type=s.get("type", ""), motion=gui.get("motion", ""),
+        donts=gui.get("donts", ""), material=gui.get("material", ""),
         best_for_str="、".join(s.get("best_for") or []),
         avoid_for_str="、".join(s.get("avoid_for") or []),
         fp_inline=fp_inline or "—",
-        prompt=s.get("prompt", ""),
-        lineage=s.get("lineage", ""),
+        prompt=prompt,
+        lineage=cases.get("lineage", ""),
     )
 
 
 def index_md(families, styles):
     rows = []
+    fam_by_id = {f["id"]: f for f in families}
     for s in styles:
-        fam = next((f for f in families if f["id"] == s["family"]), {})
-        badge = {"csv": "csv", "known": "待核验", "ref": "ref"}[s.get("source", "known")]
-        fp = s.get("fp") or {}
-        fp_sum = "·".join(str(v) for v in list(fp.values())[:3])
+        fam = fam_by_id.get(s.get("family"), {})
+        badge = {"csv": "csv", "known": "待核验", "ref": "ref"}.get(s.get("source", "known"), s.get("source", "known"))
+        fp = s.get("fp") or []
+        fp_sum = "·".join(str(x) for x in fp[:3])
         rows.append("| %s | %s（%s） | %s | %s | %s | %s |" % (
-            s["id"], s["zh"], s["en"], fam.get("zh", ""), s.get("one", "")[:24], fp_sum, badge))
+            s["id"], s.get("zh", ""), s.get("en", ""), fam.get("zh", ""),
+            (s.get("one") or "")[:24], fp_sum, badge))
     return """# 设计风格 Wiki · INDEX
 
-> AI 消费入口。卡片共 %d 张，与站点 dashboard/data.js 完全同源（由 scripts/gen_md.py 生成）。
+> AI 消费入口。卡片共 %d 张，真源为 dashboard/cards/*/card.json + *.domain.js（索引由 scripts/build_data.py 维护；本知识库由 scripts/gen_md.py 生成）。
 
 ## ① 查询协议（AI 必读，4 步）
 
@@ -213,25 +233,27 @@ def index_md(families, styles):
 %s
 """ % (
         len(styles),
-        "\n".join("| %s | %s |" % (f["zh"], f["desc"]) for f in families),
+        "\n".join("| %s | %s |" % (f.get("zh", f.get("id", "")), f.get("desc", "")) for f in families),
         len(styles),
         "\n".join(rows),
     )
 
 
 def main():
-    families, scenes, styles = load_styles()
-    if not os.path.isdir(CARDS):
-        os.makedirs(CARDS)
+    families, scenes = load_meta()
+    styles = load_cards()
+    if not os.path.isdir(os.path.join(ATLAS, "cards")):
+        os.makedirs(os.path.join(ATLAS, "cards"), exist_ok=True)
     if not os.path.isdir(DIST):
         os.makedirs(DIST)
 
     fam_by_id = {f["id"]: f for f in families}
     n_cards = 0
     for s in styles:
-        path = os.path.join(CARDS, s["id"], "card.md")
+        path = os.path.join(ATLAS, "cards", s["id"], "card.md")
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        io.open(path, "w", encoding="utf-8", newline="\n").write(card_md(s, fam_by_id.get(s["family"], {})))
+        io.open(path, "w", encoding="utf-8", newline="\n").write(
+            card_md(s, fam_by_id.get(s.get("family"), {}), s["_domains"]))
         n_cards += 1
 
     io.open(os.path.join(ATLAS, "INDEX.md"), "w", encoding="utf-8", newline="\n").write(
@@ -240,20 +262,20 @@ def main():
     full = ["# 设计风格 Wiki · 全库合订本（%d 卡）\n" % len(styles),
             "> 由 scripts/gen_md.py 生成，勿手工编辑；单卡见 atlas/cards/。\n"]
     for f in families:
-        members = [s for s in styles if s["family"] == f["id"]]
+        members = [s for s in styles if s.get("family") == f["id"]]
         if not members:
             continue
-        full.append("\n\n---\n\n# 家族 · %s（%s）\n\n%s\n" % (f["zh"], f["en"], f["desc"]))
+        full.append("\n\n---\n\n# 家族 · %s（%s）\n\n%s\n" % (f.get("zh", ""), f.get("en", ""), f.get("desc", "")))
         for s in members:
-            full.append("\n\n---\n\n" + card_md(s, f))
+            full.append("\n\n---\n\n" + card_md(s, f, s["_domains"]))
     io.open(os.path.join(DIST, "style-wiki-full.md"), "w", encoding="utf-8", newline="\n").write("".join(full))
 
-    print("对账：站点风格数 = %d ｜ 卡片数 = %d ｜ INDEX 总表行 = %d" % (len(styles), n_cards, len(styles)))
-    src = {"csv": 0, "known": 0, "ref": 0}
+    print("对账：卡片数 = %d ｜ INDEX 总表行 = %d" % (len(styles), len(styles)))
+    src = {}
     for s in styles:
         src[s.get("source", "known")] = src.get(s.get("source", "known"), 0) + 1
     print("血统统计：", src)
-    print("家族分布：", {f["zh"]: sum(1 for s in styles if s["family"] == f["id"]) for f in families})
+    print("家族分布：", {f.get("zh", f["id"]): sum(1 for s in styles if s.get("family") == f["id"]) for f in families})
 
 
 if __name__ == "__main__":

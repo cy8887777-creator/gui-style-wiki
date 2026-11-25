@@ -45,7 +45,7 @@ def main():
         light['summary'] = (s.get('summary') or '')[:120]
         manifest.append(light)
     out = {'styles': manifest, 'families': [], 'scenes': []}
-    mp = BASE + r'/.tmp-session-log/v4-rebuild/.tmp-build/data.meta.json'
+    mp = BASE + r'/scripts/data/data.meta.json'
     if os.path.exists(mp):
         meta = json.load(open(mp, encoding='utf-8'))
         out['families'] = meta.get('families', [])
