@@ -7,7 +7,7 @@ window.DSW.card["minimalism"]["gui"]={
  "fonts": "Inter / SF Pro / 思源黑体，一到两个字重（400/600）；标题 600、正文 400，绝不加粗到压迫。",
  "motion": "淡入与位移 200-300ms，缓动轻；能不动的都不动。",
  "donts": "不要装饰图形、不要多色、不要把「空」做成「没做完」。",
- "material": "高质量摄影或干脆无图；图标细线；插画几乎禁用。",
+ "material": "高质量摄影或干脆无图；图标细线；插画极少：仅单幅极简点睛。",
  "design_md": {
   "status": "none",
   "content_md": "",

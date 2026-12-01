@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岚晴天气 — 城市气象门户 · 玻璃拟态</title>
+<style>
+:root{
+  --txt:#FFFFFF;
+  --txt-2:rgba(255,255,255,.82);
+  --txt-3:rgba(255,255,255,.72);
+  --line:rgba(255,255,255,.22);
+  --line-strong:rgba(255,255,255,.32);
+  --glow-warm:#FFC773;
+  --accent:#F7A65A;
+  --mint:#7ED9A0;
+  --mint-txt:#A9ECC5;
+  --sky:#9CCDF8;
+  --radius-card:24px;
+  --ease:cubic-bezier(.2,0,0,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color:var(--txt);
+  background:#241543;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+/* ---------- 彩光背板：颜色只写在这一层 ---------- */
+.bg-scene{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,#241543 0%,#341A56 30%,#4F2761 56%,#6F3158 80%,#7E3D51 100%);
+  transition:filter .6s ease;
+}
+body.city-hangzhou .bg-scene{filter:hue-rotate(24deg) saturate(.82)}
+body.city-beijing .bg-scene{filter:hue-rotate(-14deg) saturate(.72) brightness(.92)}
+body.city-sanya .bg-scene{filter:hue-rotate(-32deg) saturate(1.08)}
+.blob{position:absolute;border-radius:50%;opacity:.5}
+.b1{width:820px;height:820px;left:-140px;top:-180px;
+  background:radial-gradient(circle at 40% 40%,rgba(232,93,158,.55) 0%,rgba(232,93,158,0) 68%)}
+.b2{width:760px;height:760px;right:-160px;top:-120px;
+  background:radial-gradient(circle at 55% 45%,rgba(247,169,90,.60) 0%,rgba(247,169,90,0) 66%)}
+.b3{width:940px;height:940px;right:6%;bottom:-320px;
+  background:radial-gradient(circle at 50% 50%,rgba(139,92,246,.50) 0%,rgba(139,92,246,0) 70%)}
+.b4{width:560px;height:560px;left:4%;bottom:-180px;
+  background:radial-gradient(circle at 50% 50%,rgba(78,168,222,.42) 0%,rgba(78,168,222,0) 70%)}
+.aurora{position:absolute;left:8%;right:8%;top:9%;height:300px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(242,153,74,.32) 0%,rgba(232,93,158,.19) 42%,rgba(139,92,246,0) 72%);
+  transform:rotate(-7deg)}
+/* ---------- 玻璃三层叠加母题 ---------- */
+.glass{
+  background:rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border:1px solid var(--line);
+  border-radius:var(--radius-card);
+  box-shadow:0 8px 32px rgba(15,10,40,.25);
+  transition:transform .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.glass:hover:not(.topbar){transform:translateY(-2px);border-color:var(--line-strong);
+  box-shadow:0 12px 36px rgba(15,10,40,.30)}
+.glass-strong{
+  background:rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius-card);
+  box-shadow:0 12px 40px rgba(15,10,40,.30);
+  transition:transform .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.glass-strong:hover{transform:translateY(-2px);
+  box-shadow:0 16px 44px rgba(15,10,40,.34)}
+/* ---------- 顶栏 ---------- */
+.topbar{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:50;
+  width:min(1280px,calc(100% - 48px));height:64px;
+  display:flex;align-items:center;gap:18px;padding:0 22px;
+  text-shadow:0 1px 8px rgba(30,16,60,.35)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand-name{font-size:18px;font-weight:600;letter-spacing:.028em;white-space:nowrap}
+.brand-tag{font-size:12px;color:var(--txt-3);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.searchbox{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:42px;
+  background:rgba(255,255,255,.10);border:1px solid var(--line);border-radius:999px;padding:0 16px;
+  color:var(--txt-3);transition:background .2s var(--ease),border-color .2s var(--ease)}
+.searchbox:focus-within{background:rgba(255,255,255,.16);border-color:var(--line-strong)}
+.searchbox input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--txt);
+  font:inherit;font-size:14px}
+.searchbox input::placeholder{color:rgba(255,255,255,.62)}
+@media (max-width:820px){.searchbox input{font-size:16px}}
+.icon-btn{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);
+  color:var(--txt-2);cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),transform .15s var(--ease)}
+.icon-btn.spin svg{animation:spin-once .45s var(--ease)}
+@keyframes spin-once{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.icon-btn:hover{background:rgba(255,255,255,.16);color:#fff}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:19px;height:19px}
+.loc-chip{display:flex;align-items:center;gap:6px;height:42px;padding:0 14px;flex:none;
+  border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.08);
+  font-size:13px;color:var(--txt-2);white-space:nowrap}
+.loc-chip svg{width:16px;height:16px}
+.avatar{width:42px;height:42px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;
+  background:#E8834E;font-size:15px;font-weight:600;color:#241543;
+  border:1px solid rgba(255,255,255,.40)}
+/* ---------- 布局 ---------- */
+main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:112px 24px 40px;
+  display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.span7{grid-column:span 7}.span5{grid-column:span 5}
+@media (max-width:1080px){
+  .span7,.span5{grid-column:span 12}
+  .loc-chip .loc-city{display:none}
+}
+/* ---------- Hero 实况板（最实的一层） ---------- */
+.hero{padding:32px 32px 24px;position:relative;overflow:hidden}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.hero-city{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:600}
+.hero-city svg{width:20px;height:20px;color:var(--txt-2)}
+.hero-live{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--txt-3);margin-top:6px}
+.hero-live i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block}
+.hero-main{display:flex;align-items:center;gap:26px;margin:24px 0 8px;flex-wrap:wrap}
+.hero-temp{font-size:124px;font-weight:200;line-height:1;letter-spacing:-0.032em;
+  text-shadow:0 2px 24px rgba(30,16,60,.35)}
+.hero-temp sup{font-size:44px;font-weight:300;vertical-align:38px;letter-spacing:0}
+.hero-side{min-width:0}
+.hero-desc{font-size:22px;font-weight:500}
+.hero-desc-sub{font-size:14px;color:var(--txt-2);margin-top:8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero-desc-sub b{font-weight:600;color:var(--txt)}
+.hero-desc-sub .up{color:var(--glow-warm)}
+.hero-desc-sub .down{color:var(--sky)}
+.hero-heroicon{margin-left:auto;width:120px;height:120px;color:var(--glow-warm);opacity:.95;
+  filter:drop-shadow(0 6px 24px rgba(247,198,115,.22))}
+.hero-heroicon.is-night{color:rgba(255,255,255,.85);
+  filter:drop-shadow(0 6px 24px rgba(255,255,255,.14))}
+.hero-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.metric{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 14px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px}
+.metric svg{width:20px;height:20px;flex:none;color:var(--txt-2)}
+.metric .m-label{font-size:12px;color:var(--txt-3);white-space:nowrap}
+.metric .m-value{font-size:16px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-sun{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.sun-arc{display:block;width:100%;height:86px}
+.sun-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--txt-3)}
+.sun-meta span{display:flex;align-items:center;gap:6px}
+.sun-meta svg{width:16px;height:16px}
+.sun-meta b{color:var(--txt-2);font-weight:600}
+/* ---------- 卡片通用头 ---------- */
+.card{padding:24px 26px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card-title{font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card-title svg{width:18px;height:18px;color:var(--txt-2)}
+.card-note{font-size:12px;color:var(--txt-3)}
+/* ---------- 24 小时逐时 ---------- */
+.hourly-card{display:flex;flex-direction:column}
+.hourly-card .card-head{margin-bottom:8px}
+.hourly-row{flex:1;display:flex;gap:6px;align-items:center;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.25) transparent}
+.hourly-row::-webkit-scrollbar{height:5px}
+.hourly-row::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:3px}
+.h-cell{flex:0 0 62px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:12px 0 10px;border-radius:14px;min-width:0;transition:background .2s var(--ease)}
+.h-cell:hover{background:rgba(255,255,255,.10)}
+.h-time{font-size:12px;color:var(--txt-3);white-space:nowrap}
+.h-cell svg{width:22px;height:22px;color:var(--txt-2)}
+.h-cell svg.is-warm{color:var(--glow-warm)}
+.h-temp{font-size:15px;font-weight:600;white-space:nowrap}
+.h-pop{font-size:12px;color:var(--sky);white-space:nowrap;height:14px}
+/* ---------- 7 日预报 ---------- */
+.week-list{display:flex;flex-direction:column}
+.w-row{display:flex;align-items:center;gap:14px;padding:12px 4px;min-width:0;
+  border-top:1px solid rgba(255,255,255,.09);transition:background .2s var(--ease);border-radius:10px}
+.w-row:first-child{border-top:none}
+.w-row:hover{background:rgba(255,255,255,.07)}
+.w-day{width:74px;flex:none}
+.w-day .d-name{font-size:14px;font-weight:600}
+.w-day .d-date{font-size:12px;color:var(--txt-3);margin-top:2px}
+.w-ico{width:34px;height:34px;flex:none;color:var(--txt-2)}
+.w-ico svg{width:26px;height:26px}
+.w-ico svg.is-warm{color:var(--glow-warm)}
+.w-desc{flex:1;min-width:0;font-size:13px;color:var(--txt-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-pop{width:52px;flex:none;font-size:12px;color:var(--sky);text-align:right;white-space:nowrap}
+.w-bar{flex:1.6;min-width:90px;position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.13)}
+.w-bar i{position:absolute;top:0;height:6px;border-radius:3px;
+  background:linear-gradient(90deg,#8FC3F5,#F7A65A)}
+.w-bar em{position:absolute;top:-2.5px;width:11px;height:11px;border-radius:50%;
+  background:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:0 0 6px rgba(255,255,255,.45)}
+.w-range{width:88px;flex:none;text-align:right;font-size:13px;white-space:nowrap}
+.w-range .lo{color:var(--txt-3)}
+.w-range .hi{color:var(--txt);font-weight:600}
+/* ---------- 空气质量 ---------- */
+.aqi-card{display:flex;flex-direction:column}
+.aqi-body{flex:1;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.aqi-ring{flex:none;position:relative;width:132px;height:132px}
+.aqi-ring svg{width:132px;height:132px;transform:rotate(-90deg)}
+.aqi-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.aqi-num{font-size:38px;font-weight:200;line-height:1}
+.aqi-grade{font-size:13px;margin-top:4px;color:var(--mint-txt);font-weight:600}
+.aqi-items{flex:1;min-width:200px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.aqi-item{min-width:0}
+.aqi-item .ai-top{display:flex;justify-content:space-between;font-size:12px;color:var(--txt-3);margin-bottom:5px}
+.aqi-item .ai-top b{color:var(--txt-2);font-weight:600}
+.ai-track{height:5px;border-radius:3px;background:rgba(255,255,255,.13);position:relative}
+.ai-track i{position:absolute;left:0;top:0;height:5px;border-radius:3px;background:var(--mint)}
+.aqi-tip{margin-top:14px;padding:10px 14px;border-radius:12px;background:rgba(126,217,160,.10);
+  border:1px solid rgba(126,217,160,.22);font-size:13px;color:var(--mint-txt)}
+/* ---------- 生活指数 ---------- */
+.life-card{display:flex;flex-direction:column}
+.life-grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:12px}
+@media (max-width:1080px){.life-grid{grid-template-columns:repeat(2,1fr)}}
+.life-item{height:100%;padding:16px;border-radius:16px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.13);display:flex;flex-direction:column;gap:8px;min-width:0;
+  transition:background .2s var(--ease)}
+.life-item:hover{background:rgba(255,255,255,.12)}
+.life-item svg{width:22px;height:22px;color:var(--txt-2)}
+.life-name{font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.life-lv{font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap;font-weight:500}
+.lv-good{background:rgba(126,217,160,.16);color:var(--mint-txt)}
+.lv-mid{background:rgba(143,195,245,.16);color:#B9D9F8}
+.life-advice{font-size:12px;color:var(--txt-3);line-height:1.55}
+/* ---------- 城市速览 ---------- */
+.city-list{display:flex;flex-direction:column;gap:8px}
+.city-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;min-width:0;
+  border:1px solid transparent;background:none;cursor:pointer;text-align:left;width:100%;
+  color:var(--txt);font:inherit;transition:background .2s var(--ease),border-color .2s var(--ease)}
+.city-row:hover{background:rgba(255,255,255,.09)}
+.city-row.active{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.26)}
+.city-row .c-name{font-size:15px;font-weight:600;flex:none}
+.city-row .c-prov{font-size:12px;color:var(--txt-3);flex:none}
+.city-row .c-ico{width:24px;height:24px;flex:none;color:var(--txt-2)}
+.city-row .c-ico svg{width:20px;height:20px}
+.city-row .c-desc{flex:1;min-width:0;font-size:13px;color:var(--txt-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.city-row .c-temp{font-size:18px;font-weight:600;flex:none}
+.city-row .c-temp small{font-size:12px;color:var(--txt-3);font-weight:400;margin-left:2px}
+.city-row .c-right{width:16px;height:16px;flex:none;color:rgba(255,255,255,.5)}
+.city-row .c-right svg{width:16px;height:16px}
+/* ---------- 实色关键按钮母题 ---------- */
+.btn-solid{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border:none;
+  border-radius:999px;background:#F2994A;color:#241543;
+  font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;
+  box-shadow:0 6px 20px rgba(15,10,40,.28);transition:background .2s var(--ease),transform .15s var(--ease)}
+.btn-solid:hover{background:#F7A65A}
+.btn-solid:active{transform:scale(.96)}
+/* ---------- 页脚 ---------- */
+footer{position:relative;z-index:1;text-align:center;padding:8px 24px 32px;color:rgba(255,255,255,.75);font-size:12px}
+footer .f-line{margin-top:4px;color:rgba(255,255,255,.75)}
+/* 焦点可达 */
+.icon-btn:focus-visible,.city-row:focus-visible,.btn-solid:focus-visible,.tab:focus-visible,
+.round-btn:focus-visible,.searchbox input:focus-visible{
+  outline:1.5px solid rgba(255,255,255,.65);outline-offset:2px}
+/* 数值等宽 */
+.h-temp,.w-range,.m-value,.aqi-num,.c-temp,.hero-temp,.hero-desc-sub b,.h-time,.d-date,.sun-meta b{
+  font-variant-numeric:tabular-nums}
+/* ---------- 入场（克制 0.3s） ---------- */
+.rise{opacity:0;transform:translateY(12px)}
+.rise.in{opacity:1;transform:translateY(0);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+@media (prefers-reduced-motion:reduce){
+  .rise{opacity:1;transform:none}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body class="city-xiamen">
+
+<!-- 图标 sprite（mingcute 线性库，细线浅色母题） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="13.4" cy="9.2" r="4.6" fill="#F7A65A"/><path d="M4.2 17.6c-1 0-1.8-.8-1.8-1.8s.8-1.8 1.8-1.8c.1-2 1.7-3.5 3.7-3.5 1.3 0 2.5.7 3.2 1.7.5-.2 1.1-.4 1.7-.4 2.2 0 4 1.8 4 4 0 .1 0 .2 0 .3h.9c1 0 1.8.8 1.8 1.8s-.8 1.8-1.8 1.8H4.2Z" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M4 11c-.63 0-1.46.162-1.851-.48a1 1 0 0 1-.139-.398a1 1 0 0 1 .379-.913l8.383-6.521c.398-.285.864-.445 1.358-.412a2.1 2.1 0 0 1 1.098.412l8.383 6.521c.161.144.251.243.327.45c.089.243.077.519-.03.754c-.345.754-1.237.587-1.908.587v8c-.016.419-.13.819-.376 1.162c-.38.531-.979.814-1.624.838H6c-1.135-.042-1.958-.865-2-2Zm1.622-1.772c.24.219.356.442.378.772v8.943l.006.051L9 19v-5a3.16 3.16 0 0 1 .536-1.708a3 3 0 0 1 1.442-1.111c1.736-.653 3.604.477 3.967 2.256L15 14v5l2.994-.006l.006-.051V10c.022-.33.138-.553.378-.772L12 4.278ZM11 19h2v-4.96c-.023-.557-.411-1.037-1-1.037s-.978.48-1 1.037Z"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><path fill="currentColor" d="M4.407 18.508C1.963 15.66 1.323 11.565 2.785 8.107c.402-.949.951-1.834 1.622-2.616c.377-.44.797-.979 1.451-.83c.631.143.964.869.663 1.441c-.117.222-.491.571-.595.692l-.382.482a7.995 7.995 0 0 0 .382 9.929c.249.291.595.541.685.937c.168.737-.548 1.4-1.27 1.177c-.387-.12-.696-.533-.934-.811M17.389 5.857c-.168-.736.548-1.4 1.271-1.177c.386.12.695.534.933.811q.502.585.909 1.24c1.837 2.96 1.985 6.772.382 9.865a10 10 0 0 1-1.291 1.912c-.314.367-.658.835-1.191.855c-.755.029-1.275-.797-.922-1.466c.117-.222.49-.571.594-.692l.382-.482a8 8 0 0 0 1.438-3.424a8.04 8.04 0 0 0-1.093-5.512a8 8 0 0 0-.727-.993c-.249-.291-.595-.541-.685-.937M7.427 15.886c-1.587-1.866-1.873-4.593-.703-6.747q.276-.51.646-.957c.337-.409.725-.822 1.307-.695a1 1 0 0 1 .786.93c.023.466-.277.71-.549 1.039a4 4 0 0 0-.201 4.821c.303.437.831.76.812 1.35c-.024.755-.885 1.216-1.527.818c-.178-.11-.479-.451-.571-.559m7.161-7.191c-.149-.741.583-1.387 1.3-1.145c.347.117.613.465.825.733c1.469 1.862 1.695 4.494.563 6.578c-.299.551-.972 1.639-1.693 1.673a1.01 1.01 0 0 1-1.025-1.211c.074-.339.317-.524.528-.78a4 4 0 0 0 .054-5.476Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path fill="currentColor" d="M15.771 16.974c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948m-4 0c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948m-4 0c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948m8-3c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948m-4 0c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948m-4 0c-1.283-.299-.815-2.247.468-1.948s.815 2.247-.468 1.948M7 5V4a1.04 1.04 0 0 1 .22-.625c.51-.637 1.568-.401 1.754.396L9 4v1h6V4a1.04 1.04 0 0 1 .22-.625c.51-.637 1.568-.401 1.754.396L17 4v1h2c.641.026 1.229.293 1.614.819c.257.351.369.751.386 1.181v12c-.046 1.146-.854 1.954-2 2H5c-.535-.022-1.03-.202-1.414-.586S3.022 19.535 3 19V7c.022-.535.202-1.03.586-1.414S4.465 5.022 5 5Zm12 6H5v8h14ZM5 9h14V7H5Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M18.809 19.325a10 10 0 0 1-3.791 2.212a10.1 10.1 0 0 1-4.563.345a10 10 0 0 1-3.503-1.247C1.179 17.254.289 9.233 5.192 4.675a10 10 0 0 1 3.79-2.212a10.1 10.1 0 0 1 4.563-.345a10 10 0 0 1 3.503 1.247c5.773 3.381 6.663 11.402 1.761 15.96M8 18.928c2.671 1.434 5.329 1.434 8 0V16.04c-.009-.23-.057-.44-.195-.628c-.204-.28-.509-.398-.845-.412H9.04c-.622.025-1.015.418-1.04 1.04ZM9.363 13a4 4 0 0 1-1.222-1.937a4.03 4.03 0 0 1 .172-2.621c1.365-3.233 6.009-3.233 7.374 0c.349.825.409 1.758.172 2.621A4 4 0 0 1 14.637 13c.289 0 .56-.011.848.036a3.03 3.03 0 0 1 2.479 2.479c.071.439.036 1.616.036 1.768c.996-1.152 1.67-2.533 1.904-4.044c.908-5.854-4.662-10.655-10.319-8.868a8.02 8.02 0 0 0-5.373 5.794a8.1 8.1 0 0 0 0 3.67c.302 1.288.926 2.451 1.788 3.448c0-.152-.035-1.329.036-1.768a3.03 3.03 0 0 1 2.479-2.479c.288-.047.559-.036.848-.036m2.364-4.979c-.43.058-.833.26-1.14.566c-1.345 1.345-.195 3.647 1.686 3.392c.43-.058.833-.26 1.14-.566c1.345-1.345.195-3.647-1.686-3.392"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path fill="currentColor" d="m17.176 15.762l3.652 3.652c.359.41.405 1.01 0 1.414c-.404.405-1.004.359-1.414 0l-3.652-3.652c-1.145.85-2.399 1.459-3.814 1.702C5.871 19.921.72 14.327 2.272 8.355a8.5 8.5 0 0 1 1.979-3.618A8.55 8.55 0 0 1 7.68 2.478c6.112-2.146 12.292 3.095 11.198 9.47c-.243 1.415-.852 2.669-1.702 3.814M9.938 4.025a6.5 6.5 0 0 0-3.844 1.697a6.5 6.5 0 0 0-1.727 2.622c-1.558 4.436 2.021 9.03 6.695 8.631a6.5 6.5 0 0 0 3.844-1.697a6.5 6.5 0 0 0 1.727-2.622c1.558-4.436-2.021-9.03-6.695-8.631"/></symbol>
+    <symbol id="i-location" viewBox="0 0 24 24"><path fill="currentColor" d="M12.541 7.034a4 4 0 0 1 3.318 2.903c.757 2.757-1.57 5.411-4.4 5.029a4 4 0 0 1-3.318-2.903c-.757-2.757 1.57-5.411 4.4-5.029m-.814 1.987c-.43.058-.833.26-1.14.566c-1.345 1.345-.195 3.647 1.686 3.392c.43-.058.833-.26 1.14-.566c1.345-1.345.195-3.647-1.686-3.392m1.01-6.992c5.217.423 9.079 5.345 8.12 10.522c-.478 2.581-2.106 4.784-4.003 6.525a21.6 21.6 0 0 1-3.374 2.52c-.312.191-.641.421-1 .516l-.48.063l-.48-.063c-.359-.095-.688-.325-1-.516c-1.2-.73-2.339-1.57-3.374-2.52c-2.084-1.913-3.84-4.398-4.11-7.289c-.518-5.546 4.175-10.206 9.701-9.758M12 20.147c2.646-1.522 5.509-3.895 6.578-6.833C20.224 8.792 16.782 4.001 12 4.001s-8.224 4.791-6.578 9.313c1.069 2.938 3.932 5.311 6.578 6.833"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path fill="currentColor" d="M14.003 21.967a3.5 3.5 0 0 1-1.733-.766c-.691-.571-1.904-2.371-.727-3.063a1.01 1.01 0 0 1 1.369.355c.12.205.097.284.176.507c.182.518.653.905 1.197.982c1.155.164 2.067-1.051 1.574-2.113c-.259-.557-.799-.847-1.396-.869H8c-.869-.057-1.362-1.052-.707-1.707c.196-.197.436-.275.707-.293h6.537c1.918.07 3.466 1.541 3.466 3.5c0 2.123-1.899 3.766-4 3.467M2.741 12.966C1.643 12.672 1.796 11.079 3 11h15.463c.235-.009.454-.042.668-.141c1.332-.619 1.047-2.625-.408-2.84a1.51 1.51 0 0 0-1.555.795c-.211.408-.164.795-.625 1.056a1.01 1.01 0 0 1-1.461-.619c-.078-.303.015-.634.115-.918c.959-2.718 4.668-3.16 6.241-.741c.272.42.454.897.527 1.392c.317 2.151-1.3 3.938-3.428 4.016H3Zm2-4C3.643 8.672 3.796 7.079 5 7h5.463c.597-.022 1.137-.312 1.396-.869c.539-1.159-.552-2.424-1.778-2.07A1.51 1.51 0 0 0 9.088 5c-.126.355-.187.667-.545.87c-.658.373-1.499-.122-1.493-.878c.004-.5.303-1.105.582-1.503c1.418-2.019 4.46-1.967 5.806.103c.272.42.454.897.527 1.392c.317 2.151-1.3 3.938-3.428 4.016H5Z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M11.382 2.214L12 3zc.474-.278.762-.278 1.236 0L12 3l.618-.786c2.897 2.339 6.147 6.01 7.095 9.652C21.044 16.979 17.338 22 12 22s-9.044-5.021-7.713-10.134c.948-3.642 4.198-7.313 7.095-9.652M12 4.308C9.625 6.39 6.816 9.536 6.144 12.696C5.347 16.45 8.136 20 12 20s6.653-3.55 5.856-7.304C17.184 9.536 14.375 6.39 12 4.308m.618-.522"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path fill="currentColor" d="M15.446 12.237c-.837 1.246-1.389 2.48-2.978 2.73c-2.391.375-4.237-2.131-3.158-4.302c.198-.399.486-.751.836-1.026l1.616-1.087l.287 1.881a2.01 2.01 0 0 0 1.517 1.516ZM12.752 4.03c3.401.273 6.907 2.548 8.539 5.554c.4.737.711 1.567.711 2.416c0 1.224-.616 2.403-1.315 3.37c-2.12 2.935-5.783 4.895-9.439 4.6c-3.401-.273-6.907-2.548-8.539-5.554c-.4-.737-.711-1.567-.711-2.416c0-1.224.616-2.403-1.315-3.37c2.12-2.935 5.783-4.895 9.439-4.6m-1.343 1.995c-1.155.093-2.276.461-3.291 1.012c-1.547.839-3.09 2.223-3.825 3.852c-.155.345-.291.727-.291 1.111c0 .791.488 1.582.933 2.199c1.834 2.538 5.085 4.209 8.237 3.706c1.137-.181 2.225-.621 3.2-1.227c1.366-.85 2.664-2.08 3.335-3.567c.155-.345.291-.727.291-1.111c0-.791-.488-1.582-.933-2.199c-1.714-2.372-4.693-4.015-7.656-3.776"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path fill="currentColor" d="M10 17h4c-.174 2.66-3.826 2.66-4 0m2.485-14.964c1.469.238 2.456 1.466 2.515 2.924v7.944c.052.232.371.396.512.535l.372.409c.472.581.811 1.268.983 1.996c.74 3.128-1.654 6.158-4.867 6.158s-5.607-3.03-4.867-6.158a5 5 0 0 1 .983-1.996l.372-.409c.141-.139.46-.303.512-.535V4.96c.074-1.83 1.636-3.224 3.485-2.924m-.649 1.98c-.515.085-.816.527-.836 1.024v7.972c-.077 1.419-1.144 1.559-1.689 2.659c-.981 1.982.482 4.327 2.689 4.327s3.67-2.345 2.689-4.327c-.545-1.1-1.612-1.24-1.689-2.659V5.04c-.025-.618-.515-1.13-1.164-1.024"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path fill="currentColor" d="M11.034 19.741c.196-.73 1.139-.983 1.673-.448c.197.196.275.436.293.707v1c-.018.271-.096.511-.293.707c-.25.25-.624.351-.966.259c-.453-.122-.711-.515-.741-.966v-1Zm5.757-1.584c-.378-.654.11-1.5.866-1.5c.278 0 .503.114.707.293l.707.707c.179.204.293.43.293.707c0 .354-.193.689-.5.866c-.407.235-.868.139-1.207-.159l-.707-.707ZM6.602 16.691c.255.068.475.237.607.466c.235.406.139.867-.159 1.207l-.707.707c-.339.298-.8.394-1.207.159a1 1 0 0 1-.466-.607c-.096-.36.021-.695.259-.966l.707-.707c.271-.238.607-.356.966-.259m4.786 1.279a6.02 6.02 0 0 1-5.119-4.186C4.997 9.691 8.354 5.598 12.612 6.03a6.02 6.02 0 0 1 5.119 4.186c1.272 4.093-2.085 8.186-6.343 7.754m.202-9.948a4 4 0 0 0-2.133.892c-3.04 2.508-.966 7.461 2.953 7.064a4 4 0 0 0 2.133-.892c3.04-2.508.966-7.461-2.953-7.064m-8.849 4.944c-.73-.196-.983-1.139-.448-1.673c.196-.197.436-.275.707-.293h1c.271.018.511.096.707.293c.25.25.351.624.259.966c-.122.453-.515.711-.966.741H3Zm17 0c-.73-.196-.983-1.139-.448-1.673c.196-.197.436-.275.707-.293h1c.271.018.511.096.707.293c.25.25.351.624.259.966c-.122.453-.515.711-.966.741h-1ZM4.77 6.136c-.378-.654.11-1.5.866-1.5c.278 0 .503.114.707.293l.707.707c.179.204.293.429.293.707c0 .354-.193.689-.5.866c-.406.235-.867.139-1.207-.159l-.707-.707Zm14.53-1.466c.254.068.475.237.607.466c.235.406.139.867-.159 1.207l-.707.707c-.34.298-.8.394-1.207.159a1 1 0 0 1-.466-.607c-.096-.36.021-.695.259-.966l.707-.707c.271-.238.606-.355.966-.259M11.034 2.44c.196-.73 1.139-.983 1.673-.448c.197.196.275.436.293.707v1c-.018.271-.096.511-.293.707c-.25.25-.624.351-.966.259c-.453-.122-.711-.515-.741-.966v-1Z"/></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path fill="currentColor" d="M2.771 16.973c-.797-.186-1.033-1.244-.396-1.754a1.04 1.04 0 0 1 .625-.22h1c.307.018.583.129.78.375c.192.238.263.557.194.854c-.109.466-.514.745-.974.771H3Zm17 0c-.797-.186-1.033-1.244-.396-1.754a1.04 1.04 0 0 1 .625-.22h1c.307.018.583.129.78.375c.192.238.263.557.194.854c-.109.466-.514.745-.974.771h-1ZM4.766 10.129c-.373-.654.119-1.494.87-1.494c.279 0 .502.114.707.293l.707.707c.237.271.355.603.261.961a1 1 0 0 1-.474.616c-.406.232-.863.133-1.201-.163l-.707-.707Zm12.424 8.87H20a1 1 0 0 1 .44.102c.967.473.599 1.838-.44 1.898H4c-1.039-.06-1.407-1.425-.44-1.898a1 1 0 0 1 .44-.102h2.81a6 6 0 0 1-.782-2.418c-.474-4.934 4.945-8.308 9.156-5.669a6.05 6.05 0 0 1 1.903 1.903c.596.951.913 2.062.913 3.184a6.03 6.03 0 0 1-.81 3m-7.827 0h5.274a3.95 3.95 0 0 0 1.25-2.051a4.04 4.04 0 0 0-.12-2.298a4 4 0 0 0-1.265-1.772c-2.78-2.23-6.896.075-6.473 3.604c.116.969.595 1.88 1.334 2.517m8.788-7.787c-.654.373-1.494-.119-1.494-.87c0-.278.114-.502.293-.707l.707-.707c.27-.237.602-.355.961-.261c.259.068.483.241.616.474c.232.406.132.863-.163 1.201l-.707.707ZM11 5.293c-.254.254-.5.578-.868.675c-.726.19-1.217-.327-1.259-.966c-.018-.271.06-.511.293-.707l.707-.707c.204-.179.429-.293.707-.293c.354 0 .689.193.866.5c.235.407.139.868-.159 1.207Z"/></symbol>
+    <symbol id="i-sunset" viewBox="0 0 24 24"><path fill="currentColor" d="M2.771 16.975c-.797-.186-1.033-1.244-.396-1.754a1.04 1.04 0 0 1 .625-.22h1c.307.018.583.129.78.375c.192.238.263.557.194.854c-.109.466-.514.745-.974.771H3Zm17 0c-.797-.186-1.033-1.244-.396-1.754a1.04 1.04 0 0 1 .625-.22h1c.307.018.583.129.78.375c.192.238.263.557.194.854c-.109.466-.514.745-.974.771h-1ZM4.766 10.131c-.373-.654.119-1.494.87-1.494c.279 0 .502.114.707.293l.707.707c.237.271.355.603.261.961a1 1 0 0 1-.474.616c-.406.232-.863.133-1.201-.163l-.707-.707Zm12.424 8.87H20a1 1 0 0 1 .44.102c.967.473.599 1.838-.44 1.898H4c-1.039-.06-1.407-1.425-.44-1.898a1 1 0 0 1 .44-.102h2.81a6 6 0 0 1-.782-2.418c-.474-4.934 4.945-8.308 9.156-5.669a6.05 6.05 0 0 1 1.903 1.903c.596.951.913 2.062.913 3.184a6.03 6.03 0 0 1-.81 3m-7.827 0h5.274a3.95 3.95 0 0 0 1.25-2.051a4.04 4.04 0 0 0-.12-2.298a4 4 0 0 0-1.265-1.772c-2.78-2.23-6.896.075-6.473 3.604c.116.969.595 1.88 1.334 2.517m8.788-7.787c-.654.373-1.494-.119-1.494-.87c0-.279.114-.502.293-.707l.707-.707c.27-.237.602-.355.961-.261c.259.068.483.241.616.474c.232.406.132.863-.163 1.201l-.707.707ZM11 5.585V2.879c.06-1.039 1.425-1.408 1.898-.44a1.04 1.04 0 0 1 .102.44v2.706c-.254.254-.5.578-.868.675c-.726.19-1.217-.327-1.259-.966c-.018-.271.06-.511.293-.707Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path fill="currentColor" d="M4.481 14.719c1.373 3.981 5.82 6.148 9.818 4.944a8.06 8.06 0 0 0 4.001-2.731a8 8 0 0 0 .692-1.042c.188-.339.304-.763.649-.99c.632-.414 1.503.025 1.546.78c.023.403-.252.823-.427 1.146a10 10 0 0 1-2.481 2.957c-4.022 3.275-10.078 2.857-13.595-.965a10.2 10.2 0 0 1-2.586-5.408a9 9 0 0 1-.099-1.299c0-.33.12-.636.371-.861c.386-.344.91-.339 1.341-.09l2.677 1.804c.145.113.267.232.356.393c.381.694-.137 1.595-.926 1.615c-.375.01-1.208-.224-1.337-.253m15.038-5.438c-1.373-3.981-5.82-6.147-9.818-4.944A8.06 8.06 0 0 0 5.7 7.068a8 8 0 0 0-.692 1.042c-.188.339-.304.764-.649.99c-.632.414-1.503-.025-1.546-.78c-.023-.402.252-.823.427-1.145a10 10 0 0 1 2.481-2.958c4.022-3.275 10.078-2.856 13.595.965a10.2 10.2 0 0 1 2.586 5.408c.063.418.1.875.099 1.299c0 .33-.12.637-.371.861c-.386.345-.91.339-1.34.09l-2.678-1.804a1.3 1.3 0 0 1-.356-.393c-.381-.694.137-1.594.926-1.615c.375-.01 1.208.225 1.337.253"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path fill="currentColor" d="M13 13v6c-.036.543-.428 1-1 1s-.964-.457-1-1v-6H5c-.543-.036-1-.428-1-1s.457-.964 1-1h6V5c.036-.543.428-1 1-1s.964.457 1 1v6h6c.543.036 1 .428 1 1s-.457.964-1 1Z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.541c-.839.476-1.922.615-2.848.304c-1.449-.488-2.401-2.011-2.098-3.534c.125-.63.421-1.174.86-1.639l3.379-3.379c.204-.179.429-.293.707-.293s.503.114.707.293l3.379 3.379c.556.59.879 1.314.911 2.128c.055 1.401-.934 2.727-2.288 3.086A3.65 3.65 0 0 1 12 21.541m0-6.127l-2.644 2.644c-.533.577-.461 1.485.294 1.836c.27.126.606.133.896.084c.608-.102.832-.694 1.454-.694c.393 0 .592.226.88.445c.391.298 1.02.375 1.47.165c.567-.264.809-.965.525-1.522a1.3 1.3 0 0 0-.231-.314ZM2.459 12c-.476-.839-.615-1.922-.304-2.848c.488-1.449 2.011-2.401 3.534-2.098c.63.125 1.174.421 1.639.86l3.379 3.379c.179.204.293.429.293.707s-.114.503-.293.707l-3.379 3.379a3.24 3.24 0 0 1-2.128.911c-1.401.055-2.727-.934-3.086-2.288A3.65 3.65 0 0 1 2.459 12m6.127 0L5.942 9.356c-.577-.533-1.485-.461-1.836.294c-.126.27-.133.606-.084.896c.102.608.694.832.694 1.454c0 .393-.226.592-.445.88c-.298.391-.375 1.02-.165 1.47c.264.567.965.809 1.522.525a1.3 1.3 0 0 0 .314-.231Zm12.955 0c.476.839.615 1.922.304 2.848c-.488 1.449-2.011 2.401-3.534 2.098a3.3 3.3 0 0 1-1.639-.86l-3.379-3.379C13.114 12.503 13 12.278 13 12s.114-.503.293-.707l3.379-3.379c.59-.556 1.314-.879 2.128-.911c1.401-.055 2.727.934 3.086 2.288A3.65 3.65 0 0 1 21.541 12m-6.127 0l2.644-2.644c.577-.533 1.485-.461 1.836.294c.126.27.133.606.084.896c-.102.608-.694.832-.694 1.454c0 .393.226.592.445.88c.298.391.375 1.02.165 1.47c-.264.567-.965.809-1.522.525a1.3 1.3 0 0 0-.314-.231Z"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><path fill="currentColor" d="m13.024 11.025l-.611 2.476a2.5 2.5 0 0 1-.332.699l1.666 1.238c.443.354.713.823.795 1.384L14.895 20c.219.01.408.02.605.134a1.01 1.01 0 0 1 .207 1.573c-.196.196-.436.275-.707.293h-1c-.528-.032-.904-.369-.994-.89l-.446-4.016l-.011-.048l-.036-.034l-3.109-2.309c-.664-.565-1.002-1.262-.818-2.146l.796-3.228l-1.592.485c-.314.822-.509 1.687-.841 2.502c-.242.593-.933.893-1.5.519c-.392-.259-.512-.714-.398-1.151l.836-2.508c.099-.263.234-.507.425-.715c.246-.269.555-.451.898-.568l3.441-1.032c-.523-.688-.771-1.566-.596-2.425c.363-1.778 2.231-2.908 3.966-2.255c2.907 1.093 2.51 5.183-.554 5.779l1.438 2.301l1.724-.689c.517-.169 1.087.026 1.299.557c.098.244.095.523-.009.765c-.109.255-.303.417-.548.534l-2.112.845a1.6 1.6 0 0 1-.956.05c-.661-.174-.944-.762-1.279-1.298m-.188-7.009c-1.286.211-.967 2.18.328 1.968c1.286-.211.967-2.18-.328-1.968M4.614 17.278c-.763.556-1.835-.085-1.58-1.037c.101-.378.494-.717.759-.948c.377-.329.827-.373 1.262-.125l2.213 1.475L8.2 15.4c.567-.661 1.659-.459 1.79.459c.039.275-.042.514-.19.741l-1.216 1.622c-.29.355-.703.59-1.169.599a1.6 1.6 0 0 1-.863-.251Z"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path fill="currentColor" d="M11.301 13.983a14 14 0 0 1-1.325-.125c-.954-.133-1.9-.362-2.801-.701c-.27-.101-.603-.206-.827-.398a1.01 1.01 0 0 1-.249-1.192a1.01 1.01 0 0 1 1.086-.55c.172.033.338.126.499.192l.786.276a12.3 12.3 0 0 0 4.744.456a12 12 0 0 0 1.945-.35l.952-.302c.496-.186.928-.473 1.453-.115a1 1 0 0 1 .088 1.585c-.224.192-.557.297-.827.398c-.901.339-1.847.568-2.801.701l-1.276.122a15 15 0 0 1-1.447.003M15 19H9c-.084 1.14-.827 1.957-2 2H5.118c-.726-.026-1.359-.382-1.733-1.009l-.056-.097l-1.118-2.236l-.124-.323A2.3 2.3 0 0 1 2 16.764v-4.498c.014-.352.101-.68.264-.993l3.58-6.265c.205-.331.476-.606.825-.785c.285-.146.593-.212.911-.223h8.84l.317.028c.604.097 1.101.465 1.419.98l3.58 6.265c.163.313.25.641.264.993v4.498a2.3 2.3 0 0 1-.211.894l-1.118 2.236a2.1 2.1 0 0 1-.648.745a2.1 2.1 0 0 1-1.141.361H17c-1.173-.043-1.916-.86-2-2m2.006-.006h1.872l.029-.044l1.067-2.134l.019-.054l.007-.056v-4.375l-.032-.122l-3.522-6.163l-.029-.041H7.583l-.029.041l-3.522 6.163l-.032.122v4.375l.007.056l.019.054l1.067 2.134l.029.044h1.872c.013-.35-.061-.877.04-1.253c.122-.453.515-.711.966-.741h8c.451.03.844.288.966.741c.101.376.027.903.04 1.253"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path fill="currentColor" d="m18.622 12.414l.272 5.436c.013.623-.126 1.238-.47 1.765c-.566.869-1.498 1.355-2.526 1.385H8.102c-1.753-.051-3.033-1.396-2.996-3.15l.272-5.436c-.71.136-1.363-.024-1.9-.522L2 10.414l-.251-.313C1.219 9.3 1.362 8.276 2 7.586l3.707-3.707l.298-.259c.522-.41 1.167-.6 1.823-.62h1.343c.241.014.457.077.645.236c.216.183.274.412.395.656a2.02 2.02 0 0 0 2.047 1.09a2.02 2.02 0 0 0 1.531-1.09c.121-.244.179-.473.395-.656c.188-.159.404-.222.645-.236h1.343a3.15 3.15 0 0 1 2.121.879L22 7.586c.271.293.468.639.545 1.033c.129.66-.094 1.308-.545 1.795l-1.478 1.478c-.537.498-1.19.658-1.9.522M8.542 5c-.56 0-1.023-.072-1.449.321L3.462 8.953L3.425 9l1.466 1.467c.283-.345.519-.728.809-1.067c.228-.267.532-.429.892-.396c.17.016.333.075.474.172c.298.204.428.523.433.874l-.393 7.862c-.008.621.414 1.065 1.034 1.088h7.72c.62-.023 1.042-.467 1.034-1.088l-.393-7.862c.003-.193.016-.318.103-.494c.114-.229.315-.409.556-.496c.429-.155.855.006 1.14.34c.29.339.526.722.809 1.067L20.575 9l-.037-.047l-3.631-3.632C16.481 4.928 16.019 5 15.458 5c-1.532 2.649-5.384 2.649-6.916 0"/></symbol>
+    <symbol id="i-umbrella" viewBox="0 0 24 24"><path fill="currentColor" d="M11 13H4c-.203-.014-.335-.035-.513-.141a1 1 0 0 1-.462-.636c-.055-.242-.002-.856.007-.97a9 9 0 0 1 .498-2.292c.876-2.498 2.933-4.555 5.431-5.431A10 10 0 0 1 11 3.062c.017-.209.025-.374.134-.562c.436-.755 1.606-.601 1.832.241c.093.348.021.156.034.321c.7.092 1.371.233 2.039.468c2.498.876 4.555 2.933 5.431 5.431a9 9 0 0 1 .498 2.292c.009.114.062.728.007.97a1 1 0 0 1-.462.636c-.178.106-.31.127-.513.141h-7v5.96c.033.813.88 1.364 1.588.845c.776-.568.132-1.588.546-2.305a1.01 1.01 0 0 1 1.125-.466c.453.122.711.515.741.966c.11 1.682-.254 3.17-1.979 3.819c-.754.284-1.606.219-2.329-.121C11.644 21.205 11.034 20.134 11 19Zm-5.921-2h13.842a6.9 6.9 0 0 0-1.556-3.495c-2.943-3.511-8.477-3.269-11.102.486A6.86 6.86 0 0 0 5.079 11"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><path fill="currentColor" d="m13 11.586l2.707 2.707c.359.409.404 1.01 0 1.414s-1.005.359-1.414 0l-3-3l-.159-.207c-.101-.175-.121-.302-.134-.5V7c.03-.451.288-.844.741-.966c.656-.176 1.217.327 1.259.966Zm-1.742 10.386c-1.75-.119-3.446-.731-4.895-1.712C1.054 16.668.538 9.075 5.166 4.701a9.8 9.8 0 0 1 3.148-1.999a10.2 10.2 0 0 1 4.428-.674c1.75.119 3.446.731 4.895 1.712c5.309 3.592 5.825 11.185 1.197 15.559a9.8 9.8 0 0 1-3.148 1.999a10.2 10.2 0 0 1-4.428.674m.116-17.947a8 8 0 0 0-4.377 1.733C2.03 9.744 3.51 17.709 9.585 19.629a8 8 0 0 0 7.418-1.387c4.967-3.985 3.487-11.951-2.588-13.871a8.1 8.1 0 0 0-3.041-.346"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path fill="currentColor" d="m13.586 12l-4.95-4.95c-.574-.654-.22-1.707.707-1.707c.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159c-.588-.34-.629-1.092-.207-1.573Z"/></symbol>
+    <symbol id="i-suncloudy" viewBox="0 0 24 24"><path fill="currentColor" d="M5.012 12.256c-.174-3.383 2.463-6.079 5.787-6.247c.552-.869 1.205-1.591 2.086-2.137c.918-.569 1.986-.85 3.06-.871a6 6 0 0 1 2.872.702c3.457 1.811 4.228 6.487 1.603 9.347c.39.767.594 1.641.579 2.504c-.056 3.078-2.451 5.378-5.499 5.446h-9c-.758-.019-1.502-.183-2.168-.557c-3.392-1.907-2.988-6.872.68-8.187m10.314-.422c-.356-.252-.383-.617-.501-1.005a4 4 0 0 0-.301-.721A4.03 4.03 0 0 0 11 8.001c-1.873 0-3.542 1.355-3.917 3.192a4 4 0 0 0-.06 1.223c.044.431.17.804-.105 1.188c-.259.361-.612.372-1.007.468a2.4 2.4 0 0 0-.565.212c-1.213.632-1.697 2.181-1.052 3.39c.449.842 1.302 1.297 2.237 1.326h8.942c.512-.014 1.003-.099 1.472-.312c2.019-.916 2.689-3.495 1.363-5.276a3.52 3.52 0 0 0-2.117-1.342c-.308-.062-.599-.048-.865-.236m-2.32-5.484c1.811.665 3.045 1.984 3.695 3.786c.94.241 1.741.647 2.481 1.279A4 4 0 0 0 19.999 9c0-2.721-2.701-4.661-5.282-3.789c-.678.23-1.217.633-1.711 1.139"/></symbol>
+    <symbol id="i-mooncloudy" viewBox="0 0 24 24"><path fill="currentColor" d="M5.012 12.256a5.96 5.96 0 0 1 .691-3.073c1.824-3.481 6.412-4.204 9.32-1.631c.147-.579.213-1.152.149-1.75a4.6 4.6 0 0 0-.206-.948c-.181-.545-.464-.987-.021-1.506c.412-.482.993-.341 1.531-.204a7.3 7.3 0 0 1 3.366 1.937c2.397 2.433 2.882 6.273 1.013 9.17c.169.79.187 1.581.028 2.375c-.518 2.594-2.789 4.316-5.383 4.374h-9c-.938-.023-1.854-.284-2.619-.842c-2.934-2.142-2.294-6.674 1.131-7.902m10.317-.419c-.38-.267-.393-.669-.527-1.079a4 4 0 0 0-.389-.843a4.03 4.03 0 0 0-3.414-1.914c-1.872-.002-3.542 1.357-3.916 3.192a4 4 0 0 0-.06 1.223c.044.431.17.804-.105 1.188c-.259.361-.612.372-1.007.468a2.4 2.4 0 0 0-.565.212c-1.213.632-1.697 2.181-1.052 3.39c.449.842 1.302 1.297 2.237 1.326h8.942c.512-.014 1.003-.099 1.472-.312c2.015-.915 2.688-3.486 1.369-5.267a3.52 3.52 0 0 0-2.121-1.351c-.308-.062-.598-.047-.864-.233m1.088-2.415l.286.714c1.187.306 2.235.897 3.022 1.852c.809-2.436-.279-5.241-2.569-6.437c.119 1.414-.109 2.602-.739 3.871"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M10.625 20.896a9 9 0 0 1-3.67-1.443a9.06 9.06 0 0 1-3.259-3.982a9 9 0 0 1-.42-1.26c-.164-.651-.327-1.384.419-1.736c.195-.092.419-.118.63-.074c.274.057.521.206.787.294l.607.167c.428.094.842.137 1.281.138a6.03 6.03 0 0 0 4.777-2.369a6.03 6.03 0 0 0 1.188-4.282a6 6 0 0 0-.269-1.237c-.188-.568-.537-1.046-.105-1.603a1 1 0 0 1 .331-.276c.198-.103.411-.127.63-.097c1.457.2 3.024.979 4.153 1.905c5.506 4.515 3.804 13.395-2.988 15.542a9.1 9.1 0 0 1-4.092.313m-5.001-6.015a7.1 7.1 0 0 0 1.849 2.457a7 7 0 0 0 3.887 1.633c4.849.439 8.686-4.14 7.387-8.84a7 7 0 0 0-1.409-2.658a7.1 7.1 0 0 0-2.457-1.849c.089.683.148 1.343.092 2.032c-.294 3.636-3.074 6.653-6.675 7.239c-.901.147-1.774.104-2.674-.014"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="currentColor" d="M16.573 9.019c.535-.025 1.047-.012 1.573.111c2.464.578 4.113 2.941 3.822 5.452a5 5 0 0 1-1.066 2.547c-.954 1.188-2.364 1.827-3.873 1.871H9.478c-3.149-.071-5.899-1.899-7.009-4.883C.327 8.362 5.684 2.592 11.582 4.292a7.5 7.5 0 0 1 3.409 2.098a7.6 7.6 0 0 1 1.582 2.629m-1.922.565a5.47 5.47 0 0 0-2.262-2.764a5.5 5.5 0 0 0-2.89-.819c-3.81-.004-6.483 3.847-5.154 7.418c.824 2.215 2.849 3.529 5.177 3.581h7.449c1.039-.03 1.994-.502 2.561-1.393c1.546-2.43-.956-5.439-3.62-4.402a3.04 3.04 0 0 0-1.164.815c-.394.442-.545 1.015-1.263.979a1.01 1.01 0 0 1-.84-.543c-.257-.503-.003-.963.294-1.376c.461-.64 1.043-1.093 1.712-1.496"/></symbol>
+    <symbol id="i-cloudsunrain" viewBox="0 0 24 24"><path fill="currentColor" d="M9.104 18.947c.254.068.475.238.607.466c.139.241.153.493.1.759l-.259.966c-.175.515-.673.855-1.225.707a1 1 0 0 1-.607-.466c-.139-.241-.153-.493-.1-.759l.259-.966c.175-.515.672-.855 1.225-.707m4.669-1.155c.255.069.476.238.608.466c.139.241.152.493.1.759l-.259.966c-.175.516-.673.855-1.225.707a1 1 0 0 1-.607-.466c-.139-.24-.153-.492-.1-.759l.259-.966c.175-.515.672-.855 1.224-.707m-8.759-6.537C4.888 8.611 6.672 6.148 9.15 5.301c.537-.183 1.086-.262 1.649-.292c.552-.868 1.205-1.591 2.086-2.137c.918-.569 1.986-.85 3.06-.871a6 6 0 0 1 2.872.702c3.457 1.811 4.228 6.487 1.603 9.347c1.006 1.979.664 4.489-.833 6.129a5.5 5.5 0 0 1-1.779 1.313c-.144.066-.483.218-.679.244a1.01 1.01 0 0 1-.923-.384a1.01 1.01 0 0 1 .186-1.402c.271-.207.627-.279.918-.455a3.53 3.53 0 0 0 1.669-2.618a3.53 3.53 0 0 0-2.081-3.585a3.4 3.4 0 0 0-.707-.222c-.395-.079-.754-.067-1.04-.393c-.29-.332-.295-.824-.459-1.217a4.04 4.04 0 0 0-3.28-2.438c-2.025-.206-3.911 1.244-4.324 3.222a3.8 3.8 0 0 0-.064 1.174c.043.431.169.803-.107 1.187c-.259.361-.611.371-1.006.467a2.52 2.52 0 0 0-1.831 1.807a2.52 2.52 0 0 0 .829 2.547c.309.256.732.362.948.722a1.01 1.01 0 0 1-.581 1.476c-.425.122-.787-.083-1.14-.296c-.964-.583-1.655-1.541-1.968-2.614c-.665-2.28.64-4.67 2.846-5.459m7.992-5.905c1.811.665 3.045 1.984 3.695 3.786c.94.241 1.741.647 2.481 1.279A4 4 0 0 0 19.999 9c0-2.721-2.701-4.661-5.282-3.789c-.678.23-1.217.633-1.711 1.139Z"/></symbol>
+    <symbol id="i-cloudmoonrain" viewBox="0 0 24 24"><path fill="currentColor" d="M9.104 18.947c.254.068.475.238.607.466c.139.241.153.493.1.759l-.259.966c-.175.515-.673.855-1.225.707a1 1 0 0 1-.607-.466c-.139-.241-.153-.493-.1-.759l.259-.966c.175-.515.672-.855 1.225-.707m4.669-1.155c.552.148.814.691.707 1.225l-.258.966c-.116.342-.348.611-.707.707a1 1 0 0 1-.518 0c-.552-.148-.813-.691-.707-1.225l.259-.966c.116-.341.347-.61.707-.707c.169-.045.348-.045.517 0m-8.759-6.535c-.059-1.24.313-2.469.985-3.507c2.022-3.127 6.253-3.648 9.024-1.196c.147-.579.213-1.152.149-1.75a4.6 4.6 0 0 0-.206-.948c-.181-.546-.464-.988-.021-1.506c.412-.482.993-.341 1.531-.204a7.3 7.3 0 0 1 3.366 1.937c2.397 2.433 2.882 6.273 1.013 9.17c.414 1.934-.169 3.985-1.659 5.321c-.471.421-1.44 1.082-2.067 1.164a1.006 1.006 0 0 1-1.053-.611a1 1 0 0 1 .001-.765c.176-.425.54-.516.92-.697a3.52 3.52 0 0 0 1.982-2.786a3.535 3.535 0 0 0-2.077-3.584a3.5 3.5 0 0 0-.709-.223c-.394-.079-.752-.066-1.038-.389c-.234-.264-.248-.599-.353-.923a4 4 0 0 0-.389-.843c-.861-1.421-2.591-2.176-4.217-1.829c-1.676.357-2.988 1.845-3.169 3.543q-.043.394-.003.789c.043.431.169.803-.107 1.187c-.258.36-.611.371-1.006.466a2.52 2.52 0 0 0-1.889 2.111a2.52 2.52 0 0 0 1.137 2.426c.265.169.528.257.698.54c.389.647-.083 1.501-.839 1.515c-.326.006-.614-.174-.882-.336c-.798-.482-1.412-1.228-1.781-2.078c-1.036-2.382.25-5.132 2.646-5.867Z"/></symbol>
+    <symbol id="i-fog" viewBox="0 0 24 24"><path fill="currentColor" d="M7.741 20.966C6.643 20.672 6.796 19.079 8 19h9c.543.036 1 .428 1 1s-.457.964-1 1H8Zm-4-4C2.643 16.672 2.796 15.079 4 15h16c.543.036 1 .428 1 1s-.457.964-1 1H4Zm1.262-8.544c.019-.413.04-.794.124-1.202a6.6 6.6 0 0 1 1.956-3.488c2.472-2.316 6.444-2.295 8.889.052c.723.694 1.23 1.508 1.613 2.429c.405.127.78.253 1.158.451c1.594.835 2.794 2.366 3.138 4.145c.079.409.124.823.118 1.24c-.009.625-.082 1.271-.813 1.429a1 1 0 0 1-.753-.138c-.531-.342-.433-.798-.434-1.339a4 4 0 0 0-.72-2.291a4.02 4.02 0 0 0-2.23-1.57c-.328-.089-.646-.095-.91-.334c-.265-.24-.304-.561-.424-.882a4.4 4.4 0 0 0-.363-.75a4.54 4.54 0 0 0-4.287-2.152c-1.957.186-3.612 1.69-3.983 3.622a4.5 4.5 0 0 0-.081.852c.002.372.101.732-.078 1.079c-.259.504-.81.515-1.264.742a3.02 3.02 0 0 0-1.478 1.659c-.112.309-.106.655-.246.952c-.152.32-.47.54-.823.569a1 1 0 0 1-.728-.235c-.461-.391-.366-.973-.23-1.493a5.04 5.04 0 0 1 2.849-3.347"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path fill="currentColor" d="m17.414 13l2.293 2.293c.131.149.207.254.259.448c.068.255.032.531-.1.759c-.34.588-1.092.629-1.573.207L14.586 13H13v1.586l3.707 3.707c.499.569.33 1.464-.448 1.673a1 1 0 0 1-.518 0c-.194-.052-.299-.128-.448-.259L13 17.414V21c-.013.198-.033.325-.134.5a1 1 0 0 1-.607.466c-.656.176-1.217-.327-1.259-.966v-3.586l-2.293 2.293c-.149.131-.254.207-.448.259a1 1 0 0 1-.759-.1c-.588-.34-.629-1.092-.207-1.573L11 14.586V13H9.414l-3.707 3.707c-.569.499-1.464.33-1.673-.448a1 1 0 0 1 0-.518c.052-.194.128-.299.259-.448L6.586 13H3c-.755-.05-1.269-.802-.866-1.5c.088-.152.214-.278.366-.366c.175-.101.302-.121.5-.134h3.586L4.293 8.707c-.131-.149-.207-.254-.259-.448a1 1 0 0 1 .1-.759c.34-.588 1.092-.629 1.573-.207L9.414 11H11V9.414L7.293 5.707c-.499-.569-.33-1.464.448-1.673a1 1 0 0 1 .518 0c.194.052.299.128.448.259L11 6.586V3c.05-.755.802-1.269 1.5-.866c.152.088.278.214.366.366c.101.175.121.302.134.5v3.586l2.293-2.293c.149-.131.254-.207.448-.259c.255-.068.531-.032.759.1c.588.34.629 1.092.207 1.573L13 9.414V11h1.586l3.707-3.707c.569-.499 1.464-.33 1.673.448c.045.17.045.348 0 .518c-.052.194-.128.299-.259.448L17.414 11H21c.198.013.325.033.5.134c.228.132.398.353.466.607c.176.656-.327 1.217-.966 1.259Z"/></symbol>
+    <symbol id="i-flash" viewBox="0 0 24 24"><path fill="currentColor" d="M9.711 15H4c-.872-.055-1.284-.935-.768-1.64l10-12c.691-.73 1.801-.263 1.763.742L14.289 9H20c.872.055 1.284.935.768 1.64l-10 12c-.691.73-1.801.263-1.763-.742Zm1.617 3.844L17.865 11h-4.683c-.612-.043-1.015-.488-.995-1.102l.485-4.742L6.135 13h4.683c.612.043 1.015.488.995 1.102Z"/></symbol>
+    <symbol id="i-sunfog" viewBox="0 0 24 24"><path fill="currentColor" d="M6.741 20.966C5.643 20.672 5.796 19.079 7 19h10c.543.036 1 .428 1 1s-.457.964-1 1H7Zm-3-4C2.643 16.672 2.796 15.079 4 15h16c.543.036 1 .428 1 1s-.457.964-1 1H4Zm2.288-4.359c-.453-4.505 4.127-7.903 8.307-6.136a6.005 6.005 0 0 1 3.635 6.136c-.054.533-.145 1.104-.706 1.324a1.005 1.005 0 0 1-1.17-.338c-.281-.381-.16-.755-.117-1.186a4 4 0 0 0-.061-1.214C15.542 9.356 13.872 8.001 12 8.001s-3.542 1.355-3.917 3.192a4 4 0 0 0-.061 1.214c.043.431.164.805-.117 1.186c-.448.609-1.418.5-1.721-.192c-.085-.194-.141-.655-.155-.794m-3.288.359c-.73-.196-.983-1.139-.448-1.673c.196-.197.436-.275.707-.293h1c.271.018.511.096.707.293c.25.25.351.624.259.966c-.122.453-.515.711-.966.741H3Zm17 0c-.73-.196-.983-1.139-.448-1.673c.196-.197.436-.275.707-.293h1c.271.018.511.096.707.293c.25.25.351.624.259.966c-.122.453-.515.711-.966.741h-1ZM4.77 6.136c-.378-.654.11-1.5.866-1.5c.278 0 .503.114.707.293l.707.707c.179.204.293.429.293.707c0 .354-.193.689-.5.866c-.406.235-.867.139-1.207-.159l-.707-.707ZM18.623 4.67c.254.068.475.237.607.466c.235.406.139.867-.159 1.207l-.707.707c-.34.298-.8.394-1.207.159a1 1 0 0 1-.466-.607c-.096-.36.021-.695.259-.966l.707-.707c.271-.238.606-.355.966-.259m-7.589-1.929c.196-.73 1.139-.983 1.673-.448c.197.196.275.436.293.707v1c-.018.271-.096.511-.293.707c-.25.25-.624.351-.966.259c-.453-.122-.711-.515-.741-.966v-1Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path fill="currentColor" d="M12.474 8.029a3.9 3.9 0 0 1 2.02.845c3.12 2.54 1.029 7.522-2.968 7.096a3.9 3.9 0 0 1-2.02-.845c-3.12-2.541-1.029-7.522 2.968-7.096m-.747 1.991c-.43.058-.833.26-1.14.566c-1.345 1.345-.195 3.647 1.686 3.393a2 2 0 0 0 1.14-.567c1.345-1.345.195-3.646-1.686-3.392m3.589-6.026c.892.027 1.792-.028 2.684.005c1.135.042 1.958.865 2 2c.033.893-.022 1.792.005 2.684c.612.65 1.288 1.247 1.894 1.902c.772.834.772 1.994 0 2.828c-.606.656-1.282 1.252-1.894 1.902c-.027.892.028 1.792-.005 2.684c-.042 1.135-.865 1.958-2 2c-.893.033-1.792-.021-2.684.005c-.65.612-1.247 1.288-1.902 1.895c-.834.771-1.994.771-2.828 0c-.656-.607-1.252-1.282-1.902-1.895c-.892-.026-1.792.028-2.684-.005c-1.135-.042-1.958-.865-2-2c-.033-.892.021-1.792-.005-2.684c-.612-.65-1.288-1.246-1.895-1.902c-.771-.834-.771-1.994 0-2.828c.607-.656 1.282-1.252 1.895-1.902c.026-.892-.028-1.792.005-2.684c.042-1.135.865-1.958 2-2c.892-.033 1.792.022 2.684-.005c.65-.612 1.247-1.288 1.902-1.894c.834-.772 1.994-.772 2.828 0c.656.606 1.252 1.282 1.902 1.894m-9.31 2.011c-.033.89.024 1.79-.006 2.68a2.13 2.13 0 0 1-.586 1.415c-.609.652-1.289 1.237-1.888 1.899c.599.662 1.279 1.247 1.888 1.9c.37.396.567.872.586 1.414c.03.89-.027 1.79.006 2.68c.89.033 1.79-.024 2.68.006a2.13 2.13 0 0 1 1.414.586c.653.609 1.238 1.289 1.9 1.888c.662-.599 1.247-1.247 1.9-1.888a2.13 2.13 0 0 1 1.414-.586c.89-.03 1.79.027 2.68-.006c.033-.89-.024-1.79.006-2.68a2.13 2.13 0 0 1 .586-1.414c.609-.653 1.238-1.238 1.888-1.9c-.662-.662-1.247-1.247-1.888-1.899a2.13 2.13 0 0 1-.586-1.415c-.03-.89.027-1.79-.006-2.68c-.89-.033-1.79.024-2.68-.006a2.13 2.13 0 0 1-1.414-.586c-.653-.609-1.238-1.289-1.9-1.888c-.662.599-1.247 1.279-1.9 1.888a2.13 2.13 0 0 1-1.414.586c-.89.03-1.79-.027-2.68.006Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- 彩光背板 -->
+<div class="bg-scene">
+  <div class="aurora"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+</div>
+
+<!-- 顶栏：玻璃导航 -->
+<header class="topbar glass">
+  <div class="brand">
+    <svg class="brand-mark"><use href="#i-logo"/></svg>
+    <span class="brand-name">岚晴天气</span>
+    <span class="brand-tag">城市气象门户</span>
+  </div>
+  <div class="searchbox">
+    <svg width="17" height="17" style="flex:none;color:rgba(255,255,255,.6)"><use href="#i-search"/></svg>
+    <input type="text" placeholder="搜索城市，如：杭州、三亚、乌鲁木齐" aria-label="搜索城市">
+  </div>
+  <span class="loc-chip"><svg><use href="#i-location"/></svg><span class="loc-city">厦门 · 思明区</span></span>
+  <button class="icon-btn" aria-label="刷新数据"><svg><use href="#i-refresh"/></svg></button>
+  <button class="icon-btn" aria-label="设置"><svg><use href="#i-settings"/></svg></button>
+  <span class="avatar">岚</span>
+</header>
+
+<main>
+  <!-- Hero 实况板：最实的玻璃层 -->
+  <section class="hero glass-strong span7 rise" id="heroPanel">
+    <div class="hero-top">
+      <div>
+        <div class="hero-city"><svg><use href="#i-location"/></svg><span id="hCity">厦门</span></div>
+        <div class="hero-live"><i></i><span id="hLive">实时更新 · 17:12 · 霞光指数 高</span></div>
+      </div>
+      <svg class="hero-heroicon" id="hBigIcon"><use href="#i-suncloudy"/></svg>
+    </div>
+    <div class="hero-main">
+      <div class="hero-temp" id="hTemp">19<sup>°</sup></div>
+      <div class="hero-side">
+        <div class="hero-desc" id="hDesc">晚霞满天 · 晴间多云</div>
+        <div class="hero-desc-sub">
+          <span>最高 <b class="up" id="hHi">22°</b></span>
+          <span>最低 <b class="down" id="hLo">15°</b></span>
+          <span><span id="hDate">12月1日 周二</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-metrics" id="hMetrics"></div>
+    <div class="hero-sun">
+      <svg class="sun-arc" viewBox="0 0 560 86" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="arcLit" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8FC3F5" stop-opacity=".9"/>
+            <stop offset=".55" stop-color="#FFC773" stop-opacity=".95"/>
+            <stop offset="1" stop-color="#F7A65A"/>
+          </linearGradient>
+        </defs>
+        <line x1="8" y1="74" x2="552" y2="74" stroke="rgba(255,255,255,.30)" stroke-width="1.5" stroke-linecap="round"/>
+        <path id="arcPath" d="M24,74 Q280,-30 536,74" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+        <path d="M24,74 Q280,-30 536,74" fill="none" stroke="url(#arcLit)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="700 800" />
+        <circle id="sunDot" cx="523" cy="69" r="5.5" fill="#FFC773"/>
+        <circle id="sunGlow" cx="523" cy="69" r="11" fill="#FFC773" opacity=".25"/>
+        <text id="arcRise" x="24" y="85" fill="rgba(255,255,255,.68)" font-size="12">06:38</text>
+        <text id="arcSet" x="536" y="85" fill="rgba(255,255,255,.68)" font-size="12" text-anchor="end">17:28</text>
+      </svg>
+      <div class="sun-meta">
+        <span><svg><use href="#i-sunrise"/></svg>日出 <b id="hRise">06:38</b></span>
+        <span><svg><use href="#i-sunset"/></svg>日落 <b id="hSet">17:28</b></span>
+        <span><svg><use href="#i-eye"/></svg>能见度 <b id="hVis">24 km</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 小时逐时 -->
+  <aside class="card glass span5 hourly-card rise">
+    <div class="card-head">
+      <div class="card-title"><svg><use href="#i-time"/></svg>24 小时逐时</div>
+      <span class="card-note">滑块可横向查看</span>
+    </div>
+    <div class="hourly-row" id="hourlyRow"></div>
+  </aside>
+
+  <!-- 7 日预报 -->
+  <section class="card glass span7 rise">
+    <div class="card-head">
+      <div class="card-title"><svg><use href="#i-calendar"/></svg>七日趋势</div>
+      <span class="card-note" id="weekNote">未来 7 天 · 降水集中在周五</span>
+    </div>
+    <div class="week-list" id="weekList"></div>
+  </section>
+
+  <!-- 空气质量 -->
+  <aside class="card glass span5 aqi-card rise">
+    <div class="card-head">
+      <div class="card-title"><svg><use href="#i-leaf"/></svg>空气质量</div>
+      <span class="card-note" id="aqiTime">17:00 发布</span>
+    </div>
+    <div class="aqi-body">
+      <div class="aqi-ring">
+        <svg viewBox="0 0 132 132">
+          <circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10"/>
+          <circle id="aqiArc" cx="66" cy="66" r="56" fill="none" stroke="#7ED9A0" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="56.4 351.8"/>
+        </svg>
+        <div class="aqi-center">
+          <span class="aqi-num" id="aqiNum">32</span>
+          <span class="aqi-grade" id="aqiGrade">优</span>
+        </div>
+      </div>
+      <div class="aqi-items" id="aqiItems">
+        <div class="aqi-item"><div class="ai-top"><span>PM2.5</span><b>8 μg/m³</b></div><div class="ai-track"><i style="width:11%"></i></div></div>
+        <div class="aqi-item"><div class="ai-top"><span>PM10</span><b>15 μg/m³</b></div><div class="ai-track"><i style="width:10%"></i></div></div>
+        <div class="aqi-item"><div class="ai-top"><span>NO₂</span><b>12 μg/m³</b></div><div class="ai-track"><i style="width:15%"></i></div></div>
+        <div class="aqi-item"><div class="ai-top"><span>O₃</span><b>46 μg/m³</b></div><div class="ai-track"><i style="width:29%"></i></div></div>
+      </div>
+    </div>
+    <div class="aqi-tip" id="aqiTip">空气清新，适合开窗通风与户外散步。</div>
+  </aside>
+
+  <!-- 生活指数 -->
+  <section class="card glass span7 life-card rise">
+    <div class="card-head">
+      <div class="card-title"><svg><use href="#i-sun"/></svg>今日生活指数</div>
+      <span class="card-note">依 17:12 实况测算</span>
+    </div>
+    <div class="life-grid" id="lifeGrid"></div>
+  </section>
+
+  <!-- 城市速览 -->
+  <aside class="card glass span5 rise">
+    <div class="card-head">
+      <div class="card-title"><svg><use href="#i-radar"/></svg>城市实况速览</div>
+      <span class="card-note">点击切换主面板城市</span>
+    </div>
+    <div class="city-list" id="cityList"></div>
+    <div style="margin-top:16px">
+      <button class="btn-solid" id="compareBtn"><svg width="16" height="16"><use href="#i-add"/></svg>对比更多城市</button>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  岚晴天气 · 演示页面，数据为虚构示例<br>
+  <span class="f-line">晨曦与晚霞之间，看见每一天的天气 — 本页面不构成出行依据</span>
+</footer>
+
+<script>
+/* ---------- 假数据（12 月初，自洽） ---------- */
+var CITIES = {
+  xiamen:{ name:"厦门", prov:"福建", cls:"city-xiamen",
+    temp:19, desc:"晚霞满天 · 晴间多云", hi:22, lo:15, date:"12月1日 周二",
+    live:"实时更新 · 17:12 · 霞光指数 高",
+    rise:"06:38", set:"17:28", vis:"24 km",
+    metrics:[["thermo","体感","18°"],["drop","湿度","62%"],["wind","东北风","3 级"],["sun","紫外线","弱"]],
+    icon:"suncloudy", warm:true,
+    aqi:{num:32,grade:"优",color:"#7ED9A0",pct:18,items:[["PM2.5","8 μg/m³",11],["PM10","15 μg/m³",10],["NO₂","12 μg/m³",15],["O₃","46 μg/m³",29]],tip:"空气清新，适合开窗通风与夜间观霞。"},
+    hourly:[
+      ["17时","suncloudy",19,0],["18时","suncloudy",18,0],["19时","moon",17,0],["20时","moon",17,0],
+      ["21时","moon",16,0],["22时","moon",16,0],["23时","mooncloudy",15,0],["00时","mooncloudy",15,0],
+      ["01时","mooncloudy",15,0],["02时","mooncloudy",14,0],["03时","moon",14,0],["04时","moon",14,0]],
+    week:[
+      ["今天","12/01","suncloudy","晴间多云",0,15,22,true],
+      ["周三","12/02","suncloudy","多云转晴",10,16,23,false],
+      ["周四","12/03","cloud","阴天",10,15,21,false],
+      ["周五","12/04","cloudsunrain","小雨",70,14,19,false],
+      ["周六","12/05","cloud","多云",10,13,20,false],
+      ["周日","12/06","sun","晴",0,14,22,false],
+      ["周一","12/07","sun","晴",0,15,23,false]],
+    life:[
+      ["shirt","穿衣","适宜","薄外套即可，海边夜风微凉","good"],
+      ["car","洗车","适宜","未来三日无雨，洗车正当时","good"],
+      ["run","运动","适宜","傍晚霞光正好，慢跑舒适","good"],
+      ["umbrella","雨具","无需","周五前降水概率低","mid"]]
+  },
+  hangzhou:{ name:"杭州", prov:"浙江", cls:"city-hangzhou",
+    temp:12, desc:"暮云低垂 · 阴", hi:14, lo:8, date:"12月1日 周二",
+    live:"实时更新 · 17:12 · 湿冷体感明显",
+    rise:"06:42", set:"17:02", vis:"12 km",
+    metrics:[["thermo","体感","10°"],["drop","湿度","71%"],["wind","北风","3 级"],["sun","紫外线","最弱"]],
+    icon:"cloud", warm:false,
+    aqi:{num:58,grade:"良",color:"#8FC3F5",pct:33,items:[["PM2.5","36 μg/m³",48],["PM10","52 μg/m³",35],["NO₂","38 μg/m³",48],["O₃","28 μg/m³",18]],tip:"空气质量一般，敏感人群外出建议佩戴口罩。"},
+    hourly:[
+      ["17时","cloud",12,0],["18时","cloud",11,0],["19时","cloud",11,0],["20时","mooncloudy",10,0],
+      ["21时","mooncloudy",10,0],["22时","mooncloudy",9,0],["23时","mooncloudy",9,0],["00时","mooncloudy",9,0],
+      ["01时","mooncloudy",8,0],["02时","mooncloudy",8,0],["03时","mooncloudy",7,0],["04时","mooncloudy",7,0]],
+    week:[
+      ["今天","12/01","cloud","阴",10,8,14,true],
+      ["周三","12/02","cloudmoonrain","小雨",80,7,12,false],
+      ["周四","12/03","cloud","阴转多云",20,6,11,false],
+      ["周五","12/04","suncloudy","多云",10,5,13,false],
+      ["周六","12/05","sun","晴",0,4,14,false],
+      ["周日","12/06","suncloudy","多云",10,6,15,false],
+      ["周一","12/07","cloudsunrain","小雨",60,7,13,false]],
+    life:[
+      ["shirt","穿衣","偏冷","毛呢外套加薄毛衣，湿冷明显","mid"],
+      ["car","洗车","一般","周三有小雨，建议改期","mid"],
+      ["run","运动","一般","湿冷气压低，室内运动更佳","mid"],
+      ["umbrella","雨具","建议","周三降水概率 80%，随身带伞","mid"]]
+  },
+  beijing:{ name:"北京", prov:"北京", cls:"city-beijing",
+    temp:3, desc:"夜幕初上 · 晴冷", hi:6, lo:-4, date:"12月1日 周二",
+    live:"实时更新 · 17:12 · 风寒效应显著",
+    rise:"07:12", set:"16:48", vis:"30 km",
+    metrics:[["thermo","体感","-1°"],["drop","湿度","28%"],["wind","西北风","4 级"],["sun","紫外线","弱"]],
+    icon:"moon", warm:false,
+    aqi:{num:41,grade:"优",color:"#7ED9A0",pct:23,items:[["PM2.5","12 μg/m³",16],["PM10","22 μg/m³",15],["NO₂","26 μg/m³",33],["O₃","18 μg/m³",11]],tip:"北风起，空气通透，夜里适合观星。"},
+    hourly:[
+      ["17时","moon",3,0],["18时","moon",2,0],["19时","moon",1,0],["20时","moon",0,0],
+      ["21时","moon",0,0],["22时","moon",-1,0],["23时","moon",-2,0],["00时","moon",-2,0],
+      ["01时","moon",-3,0],["02时","moon",-3,0],["03时","moon",-4,0],["04时","moon",-4,0]],
+    week:[
+      ["今天","12/01","moon","晴",0,-4,6,true],
+      ["周三","12/02","suncloudy","晴间多云",0,-3,5,false],
+      ["周四","12/03","cloud","多云",10,-2,4,false],
+      ["周五","12/04","snow","小雪",30,-5,2,false],
+      ["周六","12/05","suncloudy","多云转晴",10,-6,3,false],
+      ["周日","12/06","sun","晴",0,-5,4,false],
+      ["周一","12/07","sun","晴",0,-4,6,false]],
+    life:[
+      ["shirt","穿衣","寒冷","羽绒服必备，防风帽手套齐上","mid"],
+      ["car","洗车","一般","周五或有小雪，洗后注意覆盖","mid"],
+      ["run","运动","注意","风寒效应强，户外运动缩短时长","mid"],
+      ["umbrella","雨具","无需","降雪概率低，无需雨具","good"]]
+  },
+  sanya:{ name:"三亚", prov:"海南", cls:"city-sanya",
+    temp:26, desc:"海风轻拂 · 晴", hi:29, lo:21, date:"12月1日 周二",
+    live:"实时更新 · 17:12 · 紫外线仍强",
+    rise:"06:52", set:"18:04", vis:"28 km",
+    metrics:[["thermo","体感","28°"],["drop","湿度","68%"],["wind","东南风","2 级"],["sun","紫外线","强"]],
+    icon:"sun", warm:true,
+    aqi:{num:18,grade:"优",color:"#7ED9A0",pct:10,items:[["PM2.5","6 μg/m³",8],["PM10","11 μg/m³",7],["NO₂","7 μg/m³",9],["O₃","32 μg/m³",20]],tip:"空气极佳，傍晚海边散步的黄金时段。"},
+    hourly:[
+      ["17时","sun",26,0],["18时","sun",26,0],["19时","moon",25,0],["20时","moon",25,0],
+      ["21时","moon",24,0],["22时","moon",24,0],["23时","moon",24,0],["00时","moon",23,0],
+      ["01时","moon",23,0],["02时","moon",23,0],["03时","moon",22,0],["04时","moon",22,0]],
+    week:[
+      ["今天","12/01","sun","晴",0,21,29,true],
+      ["周三","12/02","cloudsunrain","阵雨",50,22,28,false],
+      ["周四","12/03","suncloudy","多云",10,21,28,false],
+      ["周五","12/04","sun","晴",0,20,29,false],
+      ["周六","12/05","sun","晴",0,21,30,false],
+      ["周日","12/06","suncloudy","多云",10,22,29,false],
+      ["周一","12/07","sun","晴",0,21,30,false]],
+    life:[
+      ["shirt","穿衣","炎热","短袖即可，正午注意防晒","good"],
+      ["car","洗车","适宜","连晴天气，随时可洗","good"],
+      ["run","运动","适宜","傍晚海风起，跑步体感舒适","good"],
+      ["umbrella","雨具","无需","周三前以晴为主","good"]]
+  }
+};
+var ORDER = ["xiamen","hangzhou","beijing","sanya"];
+var current = "xiamen";
+var prevTemp = null;
+
+/* 温度数字补间：状态变化带数值过渡（250ms，0 overshoot） */
+function tweenTemp(to){
+  var el = document.getElementById('hTemp');
+  if(prevTemp === null || prevTemp === to){ prevTemp = to; el.innerHTML = to + '<sup>°</sup>'; return; }
+  var from = prevTemp, t0 = performance.now(), dur = 250;
+  function step(t){
+    var p = Math.min(1, (t - t0) / dur);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.innerHTML = Math.round(from + (to - from) * eased) + '<sup>°</sup>';
+    if(p < 1) requestAnimationFrame(step); else prevTemp = to;
+  }
+  requestAnimationFrame(step);
+  prevTemp = to;
+}
+
+function icon(name, warm, cls){
+  return '<svg class="'+(cls||'')+(warm?' is-warm':'')+'"><use href="#i-'+name+'"/></svg>';
+}
+function setUse(id, name, warm){
+  var el = document.getElementById(id);
+  el.innerHTML = '<use href="#i-'+name+'"/>';
+  el.classList.toggle('is-warm', !!warm);
+  /* 夜象与中性天象图标转月光银白，昼象保持霞光金 */
+  var night = (name==='moon'||name==='mooncloudy'||name==='cloud'||name==='cloudsunrain'||name==='cloudmoonrain');
+  el.classList.toggle('is-night', night && id==='hBigIcon');
+}
+
+function render(key){
+  var c = CITIES[key];
+  current = key;
+  document.body.className = c.cls;
+  document.getElementById('hCity').textContent = c.name;
+  document.getElementById('hLive').textContent = c.live;
+  tweenTemp(c.temp);
+  document.getElementById('hDesc').textContent = c.desc;
+  document.getElementById('hHi').textContent = c.hi + '°';
+  document.getElementById('hLo').textContent = c.lo + '°';
+  document.getElementById('hDate').textContent = c.date;
+  setUse('hBigIcon', c.icon, c.warm);
+  document.getElementById('hRise').textContent = c.rise;
+  document.getElementById('hSet').textContent = c.set;
+  document.getElementById('hVis').textContent = c.vis;
+  updateSunArc(c.rise, c.set);
+  document.getElementById('hMetrics').innerHTML = c.metrics.map(function(m){
+    return '<div class="metric"><svg><use href="#i-'+m[0]+'"/></svg><div style="min-width:0">'+
+      '<div class="m-label">'+m[1]+'</div><div class="m-value">'+m[2]+'</div></div></div>';
+  }).join('');
+  /* 逐时 */
+  document.getElementById('hourlyRow').innerHTML = c.hourly.map(function(h){
+    var warm = (h[1]==='sun'||h[1]==='suncloudy');
+    return '<div class="h-cell"><span class="h-time">'+h[0]+'</span>'+
+      icon(h[1], warm, '')+'<span class="h-temp">'+h[2]+'°</span>'+
+      '<span class="h-pop">'+(h[3]>0?h[3]+'%':'&nbsp;')+'</span></div>';
+  }).join('');
+  /* 七日 */
+  var lo = Math.min.apply(null, c.week.map(function(w){return w[5]}));
+  var hi = Math.max.apply(null, c.week.map(function(w){return w[6]}));
+  var span = hi - lo || 1;
+  document.getElementById('weekList').innerHTML = c.week.map(function(w){
+    var left = (w[5]-lo)/span*100, width = (w[6]-w[5])/span*100;
+    var nowPt = w[7] ? '<em style="left:calc('+((c.temp-lo)/span*100).toFixed(1)+'% - 5px)"></em>' : '';
+    return '<div class="w-row">'+
+      '<div class="w-day"><div class="d-name">'+w[0]+'</div><div class="d-date">'+w[1]+'</div></div>'+
+      '<div class="w-ico">'+icon(w[2], w[2]==='sun'||w[2]==='suncloudy')+'</div>'+
+      '<div class="w-desc">'+w[3]+'</div>'+
+      '<div class="w-pop">'+(w[4]>0?w[4]+'%':'&nbsp;')+'</div>'+
+      '<div class="w-bar"><i style="left:'+left.toFixed(1)+'%;width:'+width.toFixed(1)+'%"></i>'+nowPt+'</div>'+
+      '<div class="w-range"><span class="lo">'+w[5]+'°</span> / <span class="hi">'+w[6]+'°</span></div>'+
+    '</div>';
+  }).join('');
+  /* 空气 */
+  document.getElementById('aqiNum').textContent = c.aqi.num;
+  document.getElementById('aqiGrade').textContent = c.aqi.grade;
+  document.getElementById('aqiGrade').style.color = c.aqi.color==='#8FC3F5' ? '#B9D9F8' : '#A9ECC5';
+  var arc = document.getElementById('aqiArc');
+  var circ = 2*Math.PI*56;
+  arc.setAttribute('stroke', c.aqi.color);
+  arc.setAttribute('stroke-dasharray', (circ*c.aqi.pct/100).toFixed(1) + ' ' + circ.toFixed(1));
+  document.getElementById('aqiItems').innerHTML = c.aqi.items.map(function(it){
+    return '<div class="aqi-item"><div class="ai-top"><span>'+it[0]+'</span><b>'+it[1]+'</b></div>'+
+      '<div class="ai-track"><i style="width:'+it[2]+'%'+(c.aqi.color==='#8FC3F5'?';background:#8FC3F5':'')+'"></i></div></div>';
+  }).join('');
+  document.getElementById('aqiTip').textContent = c.aqi.tip;
+  /* 生活 */
+  document.getElementById('lifeGrid').innerHTML = c.life.map(function(l){
+    return '<div class="life-item"><svg><use href="#i-'+l[0]+'"/></svg>'+
+      '<div class="life-name">'+l[1]+'<span class="life-lv '+(l[4]==='good'?'lv-good':'lv-mid')+'">'+l[2]+'</span></div>'+
+      '<div class="life-advice">'+l[3]+'</div></div>';
+  }).join('');
+  /* 城市列表 */
+  document.getElementById('cityList').innerHTML = ORDER.map(function(k){
+    var d = CITIES[k];
+    var w = (d.icon==='sun'||d.icon==='suncloudy');
+    return '<button class="city-row'+(k===current?' active':'')+'" data-city="'+k+'"'+
+      (k===current?' aria-current="true"':'')+'>'+
+      '<span class="c-name">'+d.name+'</span><span class="c-prov">'+d.prov+'</span>'+
+      '<span class="c-ico">'+icon(d.icon, w)+'</span>'+
+      '<span class="c-desc">'+d.desc.split(' · ')[1]+'</span>'+
+      '<span class="c-temp">'+d.temp+'°<small>/'+d.lo+'°</small></span>'+
+      '<span class="c-right"><svg><use href="#i-right"/></svg></span></button>';
+  }).join('');
+  /* 七日注脚 */
+  var wet = c.week.filter(function(w){return w[4]>=50});
+  document.getElementById('weekNote').textContent = wet.length
+    ? '未来 7 天 · 降水集中在 ' + wet.map(function(w){return w[0]==='今天'?'今天':w[0]}).join('、')
+    : '未来 7 天 · 以晴到多云为主';
+}
+
+/* 日弧：按城市日出日落计算太阳位置（当前时刻 17:12） */
+function updateSunArc(riseStr, setStr){
+  function mins(t){ var p=t.split(':'); return +p[0]*60 + +p[1]; }
+  var now = 17*60+12, rise = mins(riseStr), set = mins(setStr);
+  var t = (now - rise) / ((set - rise) || 1);
+  var clamped = Math.max(0, Math.min(1, t));
+  /* 二次贝塞尔 P0(24,74) P1(280,-30) P2(536,74) */
+  var u = 1 - clamped;
+  var x = u*u*24 + 2*u*clamped*280 + clamped*clamped*536;
+  var y = u*u*74 + 2*u*clamped*(-30) + clamped*clamped*74;
+  var dot = document.getElementById('sunDot'), glow = document.getElementById('sunGlow');
+  dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
+  glow.setAttribute('cx', x.toFixed(1)); glow.setAttribute('cy', y.toFixed(1));
+  var down = t > 1 ? .35 : 1;   /* 已日落则点变暗 */
+  dot.setAttribute('opacity', down);
+  document.getElementById('arcRise').textContent = riseStr;
+  document.getElementById('arcSet').textContent = setStr;
+}
+
+/* 城市切换 */
+document.getElementById('cityList').addEventListener('click', function(e){
+  var row = e.target.closest('.city-row');
+  if(row && row.dataset.city) render(row.dataset.city);
+});
+document.getElementById('compareBtn').addEventListener('click', function(){
+  var next = ORDER[(ORDER.indexOf(current)+1) % ORDER.length];
+  render(next);
+});
+/* 刷新按钮：单次旋转反馈 */
+document.querySelectorAll('.icon-btn[aria-label="刷新数据"]').forEach(function(b){
+  b.addEventListener('click', function(){
+    b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin');
+  });
+});
+
+/* 首帧渲染 + 入场 */
+render('xiamen');
+requestAnimationFrame(function(){
+  document.querySelectorAll('.rise').forEach(function(el, i){
+    setTimeout(function(){ el.classList.add('in'); }, 60*i);
+  });
+});
+</script>
+</body>
+</html>

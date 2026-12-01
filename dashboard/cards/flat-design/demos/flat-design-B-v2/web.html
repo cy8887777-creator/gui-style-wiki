@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>霁空天气 · 气象工作台</title>
+<style>
+/* ============ 令牌：扁平设计 · 高饱和纯色 · 零阴影零渐变 ============ */
+:root{
+  --ink:#16323D;          /* 墨蓝黑 · 正文与深色块 */
+  --ink2:#4C6874;         /* 次级文字 */
+  --base:#EFF6FA;         /* 页面承托底 */
+  --tile:#FFFFFF;         /* 白色块 */
+  --line:#D9E6EC;         /* 极细分隔线 */
+  --blue:#2FA3C7;         /* 湖蓝 · 主色 */
+  --blue-d:#1F7A99;       /* 湖蓝深档 · 白字块 */
+  --blue-dd:#186281;      /* 湖蓝更深档 */
+  --blue-deep:#124E66;    /* 湖蓝最深档 · 按下 */
+  --blue-h:#1D7E9E;       /* 控件悬停档（白字可读） */
+  --blue-mid:#A5D5E7;     /* 湖蓝浅档 */
+  --blue-pale:#DCEFF7;    /* 湖蓝最浅档 */
+  --yellow:#FFD54F;       /* 明黄 · 强调 */
+  --yellow-h:#EFC23C;--yellow-a:#E8BC30;
+  --orange:#FF6B4A;       /* 珊瑚橙 · 暖档 */
+  --green:#17824F;        /* 深绿 · 优档 */
+  --r:2px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:var(--base);color:var(--ink);font-size:1rem;line-height:1.5;font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+button,input{font-family:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+.wrap{width:min(1240px,calc(100% - 96px));margin:0 auto}
+.ic{width:24px;height:24px;flex:none}
+.mk{display:inline-block;width:12px;height:12px;flex:none;margin-right:12px}
+
+/* ============ 顶部黄条 + 页头 ============ */
+.strip{height:4px;background:var(--yellow)}
+header{position:sticky;top:0;z-index:9;background:var(--tile);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;letter-spacing:.1em;color:var(--ink)}
+nav{display:flex;gap:4px;margin-left:8px}
+nav a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:var(--r);transition:background-color .15s,color .15s}
+nav a:hover{color:var(--ink);background:var(--blue-pale)}
+.hd-meta{margin-left:auto;text-align:right;font-size:12px;color:var(--ink2);line-height:1.4}
+.hd-meta b{display:block;font-size:14px;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:3px;padding:12px 20px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);background:var(--yellow);transition:background-color .15s}
+.btn:hover{background:var(--yellow-h)}
+.btn:active{background:var(--yellow-a)}
+.btn .ic{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ============ 全景实况块 ============ */
+.hero{background:var(--blue-d);color:#FFFFFF}
+.hero-in{display:grid;grid-template-columns:1fr 480px;gap:48px;padding:56px 0 0;align-items:end}
+.hero-kicker{font-size:12px;font-weight:600;letter-spacing:.34em;color:#FFFFFF}
+.hero-city{font-size:28px;font-weight:700;margin:14px 0 0}
+.hero-en{font-size:12px;letter-spacing:.5em;font-weight:600;color:#FFFFFF;margin-top:2px}
+.hero-temp{display:flex;align-items:flex-start;font-weight:300;font-size:132px;line-height:1;letter-spacing:-.03em;margin:12px 0 0}
+.hero-temp .deg{font-size:56px;font-weight:300;margin-top:14px}
+.hero-phen{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:28px;font-weight:600}
+.hero-phen .ic{width:32px;height:32px}
+.hero-hilo{font-size:16px;margin-top:8px;color:#FFFFFF}
+.hero-hilo b{font-weight:700}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 0;font-size:14px}
+.hero-stats span{display:inline-flex;align-items:center;gap:8px}
+.hero-stats .ic{width:18px;height:18px;color:var(--blue-mid)}
+.hero-up{font-size:12px;color:#FFFFFF;margin:18px 0 0;display:flex;align-items:center;gap:6px}
+.hero-up .ic{width:14px;height:14px}
+.hero-art{display:flex;align-items:flex-end;justify-content:center}
+.hero-art svg{display:block}
+.city-tabs{display:flex;gap:6px;margin-top:44px;padding:0}
+.city-tabs button{border:0;border-radius:var(--r) var(--r) 0 0;padding:12px 24px;font-size:14px;font-weight:700;cursor:pointer;background:var(--blue-dd);color:#FFFFFF;transition:background-color .15s,color .15s}
+.city-tabs button:hover{background:var(--blue-h)}
+.city-tabs button:active{background:var(--blue-deep)}
+.city-tabs button.on{background:var(--tile);color:var(--ink)}
+
+/* ============ 分区标题 ============ */
+section{padding:56px 0 0}
+.sec-hd{display:flex;align-items:baseline;gap:6px;margin-bottom:20px}
+.sec-hd .mk{align-self:center}
+.sec-hd h2{font-size:28px;font-weight:700}
+.sec-hd p{font-size:14px;color:var(--ink2);margin-left:14px}
+
+/* ============ 逐时 tile 条 ============ */
+.hourly{background:var(--tile);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.h-cell{border-radius:var(--r);padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.h-cell .t{font-size:12px;font-weight:600;color:inherit}
+.h-cell .ic{width:26px;height:26px}
+.h-cell .v{font-size:20px;font-weight:700}
+.h-cell .p{font-size:12px;display:flex;align-items:center;gap:4px}
+.h-cell .p .ic{width:12px;height:12px}
+.c-s1{background:var(--blue-pale);color:var(--ink)}
+.c-s2{background:var(--blue-mid);color:var(--ink)}
+.c-s3{background:var(--blue);color:var(--ink)}
+.c-s4{background:var(--blue-d);color:#FFFFFF}
+.c-s0{background:var(--base);color:var(--ink)}
+
+/* ============ 七日 + 趋势图 ============ */
+.duo{display:grid;grid-template-columns:7fr 5fr;gap:20px}
+.card{background:var(--tile);border-radius:var(--r);padding:24px}
+.card h3{font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h3 .ic{width:20px;height:20px;color:var(--blue-d)}
+.drow{display:grid;grid-template-columns:92px 108px 84px 1fr 118px;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid var(--line);font-size:14px}
+.drow:first-of-type{border-top:0}
+.drow .day{font-weight:700}
+.drow .day small{display:block;font-weight:400;font-size:12px;color:var(--ink2)}
+.drow .w{display:flex;align-items:center;gap:8px}
+.drow .w .ic{width:20px;height:20px;color:var(--blue-d)}
+.drow .pr{color:var(--ink2);display:flex;align-items:center;gap:6px}
+.drow .pr .ic{width:14px;height:14px;color:var(--blue-d)}
+.range{position:relative;height:6px;background:var(--blue-pale);border-radius:3px}
+.range i{position:absolute;top:0;height:6px;background:var(--blue-d);border-radius:3px}
+.drow .tt{text-align:right}
+.drow .tt b{font-size:16px}
+.drow .tt span{color:var(--ink2)}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:220px;padding-top:26px;position:relative}
+.chart .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.chart .col b{font-size:14px}
+.chart .bar{width:100%;background:var(--blue-d);border-radius:2px 2px 0 0;transition:background-color .15s}
+.chart .col:hover .bar{background:var(--blue-dd)}
+.chart .col span{font-size:12px;color:var(--ink2);margin-top:8px}
+.chart .zero{position:absolute;left:0;right:0;bottom:20px;height:2px;background:var(--line)}
+.chart-note{font-size:12px;color:var(--ink2);margin-top:12px}
+
+/* ============ 生活指数 live tile 阵 ============ */
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{border-radius:var(--r);padding:18px;min-height:150px;display:flex;flex-direction:column;transition:background-color .15s;cursor:default}
+.tile .ic{width:26px;height:26px}
+.tile .lb{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.tile .big{font-size:44px;font-weight:300;line-height:1.1;margin-top:auto}
+.tile .big small{font-size:16px;font-weight:700;margin-left:6px}
+.tile .adv{font-size:13px;margin-top:6px;line-height:1.45}
+.tile .tag{font-size:26px;font-weight:700;margin-top:auto}
+.t-yellow{background:var(--yellow);color:var(--ink)}
+.t-blue{background:var(--blue);color:var(--ink)}
+.t-green{background:var(--green);color:#FFFFFF}
+.t-orange{background:var(--orange);color:var(--ink)}
+.t-white{background:var(--tile);color:var(--ink)}
+.t-white .ic{color:var(--blue-d)}
+.span2{grid-column:span 2}
+
+/* ============ 三联数据条 ============ */
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.sunline{margin-top:18px}
+.sun-track{position:relative;height:8px;background:var(--blue-pale);border-radius:4px;margin:14px 0 8px}
+.sun-track i{position:absolute;top:-6px;width:20px;height:20px;background:var(--yellow);border:2px solid var(--ink);border-radius:50%;transform:translateX(-50%)}
+.sun-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
+.sun-ends span{display:flex;align-items:center;gap:6px}
+.sun-ends .ic{width:16px;height:16px;color:var(--blue)}
+.sun-now{font-size:12px;color:var(--ink2);text-align:center;margin-top:6px}
+.airrow{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:10px;padding:9px 0;font-size:13px}
+.airrow .bar{height:8px;background:var(--blue-pale);border-radius:4px;position:relative}
+.airrow .bar i{position:absolute;left:0;top:0;height:8px;background:var(--blue-d);border-radius:4px}
+.airrow em{font-style:normal;text-align:right;font-weight:700}
+.tips li{list-style:none;display:flex;gap:10px;padding:9px 0;font-size:14px;color:var(--ink2);border-top:1px solid var(--line)}
+.tips li:first-child{border-top:0}
+.tips li::before{content:"";width:8px;height:8px;background:var(--blue);flex:none;margin-top:6px}
+.tips li b{color:var(--ink)}
+
+/* ============ 页脚 ============ */
+footer{background:var(--ink);color:#FFFFFF;margin-top:64px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding:44px 0 36px}
+.ft .brand{color:#FFFFFF}
+.ft h4{font-size:12px;letter-spacing:.25em;color:#8FB3C2;font-weight:600;margin-bottom:14px}
+.ft a{display:block;color:#D7E4EA;text-decoration:none;font-size:14px;padding:5px 0;transition:color .15s}
+.ft a:hover{color:var(--yellow)}
+.ft .slogan{font-size:14px;color:#B7CBD4;margin-top:14px;line-height:1.7}
+.ft-bottom{border-top:1px solid #2B4A57;padding:18px 0;font-size:12px;color:#8FB3C2;display:flex;justify-content:space-between}
+.ft-bottom .en{text-transform:uppercase;letter-spacing:.08em}
+
+/* ============ 入场动效：淡入 + 轻位移 ============ */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.rise{opacity:0;animation:rise .3s ease-out forwards}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+  .rise{opacity:1}
+}
+
+@media (max-width:1100px){
+  .wrap{width:calc(100% - 40px)}
+  .hero-in{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .duo,.trio{grid-template-columns:1fr}
+  .mosaic{grid-template-columns:repeat(2,1fr)}
+  .hourly{grid-template-columns:repeat(4,1fr)}
+  nav{display:none}
+  .ft{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- 图标 sprite · tabler icons v3.50 · MIT · 统一 24 网格 2px 线宽 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0m-5 0h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.657 18C4.085 18 2 15.993 2 13.517s2.085-4.482 4.657-4.482c.393-1.762 1.794-3.2 3.675-3.773c1.88-.572 3.956-.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486s-1.551 3.487-3.465 3.487H6.657"/></symbol>
+    <symbol id="i-cloud-rain" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 18a4.6 4.4 0 0 1 0-9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7m-8-5v2m0 3v2m4-5v2m0 3v2"/></symbol>
+    <symbol id="i-cloud-fog" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4.6 4.4 0 0 1 0-9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7zm-2 4h14"/></symbol>
+    <symbol id="i-cloud-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 18a4.6 4.4 0 0 1 0-9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7m-8-3v.01m0 3v.01m0 3v.01m4-4v.01m0 3v.01"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h8.5a2.5 2.5 0 1 0-2.34-3.24M3 12h15.5a2.5 2.5 0 1 1-2.34 3.24M4 16h5.5a2.5 2.5 0 1 1-2.34 3.24"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0s3.262-5.708 1.566-8.546l-4.89-7.26c-.42-.625-1.287-.803-1.936-.397a1.4 1.4 0 0 0-.41.397l-4.893 7.26C4.24 13.715 4.9 17.318 7.502 19.423"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0m2.41-1.41L16 8m-9 4a5 5 0 0 1 5-5"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0"/><path d="M21 12q-3.6 6-9 6t-9-6q3.6-6 9-6t9 6"/></g></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17h1m16 0h1M5.6 10.6l.7.7m12.1-.7l-.7.7M8 17a4 4 0 0 1 8 0M3 21h18M12 9V3l3 3M9 6l3-3"/></symbol>
+    <symbol id="i-sunset" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17h1m16 0h1M5.6 10.6l.7.7m12.1-.7l-.7.7M8 17a4 4 0 0 1 8 0M3 21h18M12 3v6l3-3M9 6l3 3"/></symbol>
+    <symbol id="i-sun-high" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 1 0-5.656-5.656a4 4 0 0 0 5.656 5.656m-8.485 2.829l-1.414 1.414M6.343 6.343L4.929 4.929m12.728 1.414l1.414-1.414m-1.414 12.728l1.414 1.414M4 12H2m10-8V2m8 10h2m-10 8v2"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 21c.5-4.5 2.5-8 7-10"/><path d="M9 18c6.218 0 10.5-3.288 11-12V4h-4.014c-9 0-11.986 4-12 9c0 1 0 3 2 5z"/></g></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0m10 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M5 17H3v-6l2-5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0H9m-6-6h15m-6 0V6"/></g></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 17l5 1l.75-1.5M15 21v-4l-4-3l1-6"/><path d="M7 12V9l5-1l3 3l3 1"/></g></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 4l6 2v5h-3v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8H3V6l6-2a3 3 0 0 0 6 0"/></symbol>
+    <symbol id="i-beach" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M17.553 16.75a7.5 7.5 0 0 0-10.606 0M18 3.804A6 6 0 0 0 9.804 6l10.392 6A6 6 0 0 0 18 3.804"/><path d="M16.732 10C18.39 7.13 18.957 4.356 18 3.804S14.925 5.13 13.268 8M15 9l-3 5.196M3 19.25A2.4 2.4 0 0 1 4 19a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1a2.4 2.4 0 0 1 2-1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1a2.4 2.4 0 0 1 2-1a2.4 2.4 0 0 1 1 .25"/></g></symbol>
+    <symbol id="i-thermometer" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 5a2.83 2.83 0 0 1 0 4l-8 8H7v-4l8-8a2.83 2.83 0 0 1 4 0m-3 2l-1.5-1.5M13 10l-1.5-1.5M10 13l-1.5-1.5M7 17l-3 3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m-7-7h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4m-4 4a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+    <symbol id="i-umbrella" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12a8 8 0 0 1 16 0zm8 0v6a2 2 0 0 0 4 0"/></symbol>
+  </defs>
+</svg>
+
+<div class="strip"></div>
+<header>
+  <div class="wrap hd">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="2" fill="#2FA3C7"/><circle cx="14" cy="12" r="6" fill="#FFD54F"/><rect x="4" y="17" width="20" height="7" fill="#FFFFFF"/></svg>
+      霁空天气
+    </div>
+    <nav>
+      <a href="#now">今日实况</a>
+      <a href="#hourly">逐时预报</a>
+      <a href="#days">七日趋势</a>
+      <a href="#index">生活指数</a>
+      <a href="#detail">数据详情</a>
+    </nav>
+    <div class="hd-meta">
+      <b id="hd-city">三亚 · 晴 26°</b>
+      2026年12月1日 星期二
+    </div>
+    <button class="btn" id="add-city"><svg class="ic"><use href="#i-plus"/></svg>添加城市</button>
+  </div>
+</header>
+
+<!-- 全景实况 -->
+<div class="hero" id="now">
+  <div class="wrap">
+    <div class="hero-in">
+      <div id="hero-text">
+        <div class="hero-kicker">当前实况</div>
+        <div class="hero-city" id="h-city">三亚</div>
+        <div class="hero-en" id="h-en">SANYA</div>
+        <div class="hero-temp" id="h-temp">26<span class="deg">°</span></div>
+        <div class="hero-phen"><svg class="ic" id="h-phen-ic"><use href="#i-sun"/></svg><span id="h-phen">晴</span></div>
+        <div class="hero-hilo">最高 <b id="h-hi">28°</b> · 最低 <b id="h-lo">21°</b></div>
+        <div class="hero-stats">
+          <span><svg class="ic"><use href="#i-thermometer"/></svg>体感 <b id="h-feel">27°</b></span>
+          <span><svg class="ic"><use href="#i-droplet"/></svg>湿度 <b id="h-hum">64%</b></span>
+          <span><svg class="ic"><use href="#i-wind"/></svg><b id="h-wind">东南风 3 级</b></span>
+          <span><svg class="ic"><use href="#i-eye"/></svg>能见度 <b id="h-vis">24 km</b></span>
+          <span><svg class="ic"><use href="#i-gauge"/></svg>气压 <b id="h-pres">1012 hPa</b></span>
+        </div>
+        <div class="hero-up"><svg class="ic"><use href="#i-refresh"/></svg><span id="h-up">12月1日 09:30 更新 · 霁空气象台（演示数据）</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- 纯色块几何插画：日出海面 -->
+        <svg width="460" height="300" viewBox="0 0 460 300">
+          <g fill="#FFD54F">
+            <rect x="332" y="18" width="10" height="22" rx="2"/>
+            <rect x="332" y="180" width="10" height="22" rx="2"/>
+            <rect x="276" y="102" width="22" height="10" rx="2"/>
+            <rect x="376" y="102" width="22" height="10" rx="2"/>
+            <rect x="292" y="58" width="10" height="22" rx="2" transform="rotate(-45 297 69)"/>
+            <rect x="372" y="134" width="10" height="22" rx="2" transform="rotate(-45 377 145)"/>
+            <rect x="372" y="58" width="10" height="22" rx="2" transform="rotate(45 377 69)"/>
+            <rect x="292" y="134" width="10" height="22" rx="2" transform="rotate(45 297 145)"/>
+          </g>
+          <circle cx="337" cy="110" r="58" fill="#FFD54F"/>
+          <path fill="#FFFFFF" d="M96 150a26 26 0 0 1 26-26a34 34 0 0 1 64-8a24 24 0 0 1 10 46H110a26 26 0 0 1-14-12z"/>
+          <path fill="#DCEFF7" d="M172 96a18 18 0 0 1 24-6a24 24 0 0 1 44 4a16 16 0 0 1-4 30h-48a18 18 0 0 1-16-28z"/>
+          <rect x="0" y="226" width="460" height="74" fill="#186281"/>
+          <path fill="#FFFFFF" d="M118 258h44l-10 16h-26z"/>
+          <path fill="#FF6B4A" d="M138 228l2 28h-4z"/>
+          <rect x="220" y="252" width="60" height="4" rx="2" fill="#2FA3C7"/>
+          <rect x="300" y="268" width="36" height="4" rx="2" fill="#2FA3C7"/>
+          <rect x="60" y="268" width="30" height="4" rx="2" fill="#2FA3C7"/>
+        </svg>
+      </div>
+    </div>
+    <div class="city-tabs" id="city-tabs" role="tablist" aria-label="城市切换">
+      <button class="on" data-city="sanya" role="tab" aria-selected="true">三亚</button>
+      <button data-city="hangzhou" role="tab" aria-selected="false">杭州</button>
+      <button data-city="chengdu" role="tab" aria-selected="false">成都</button>
+      <button data-city="harbin" role="tab" aria-selected="false">哈尔滨</button>
+    </div>
+  </div>
+</div>
+
+<!-- 逐时预报 -->
+<section id="hourly">
+  <div class="wrap">
+    <div class="sec-hd"><span class="mk" style="background:#2FA3C7"></span><h2>今日逐时</h2><p>每 3 小时一档 · 温度以湖蓝深浅分档，色块即数据</p></div>
+    <div class="hourly rise" id="hourly-grid"></div>
+  </div>
+</section>
+
+<!-- 七日预报 + 温度趋势 -->
+<section id="days">
+  <div class="wrap">
+    <div class="sec-hd"><span class="mk" style="background:#FFD54F"></span><h2>七日预报</h2><p id="days-sub">12月1日 — 12月7日</p></div>
+    <div class="duo">
+      <div class="card rise" id="days-list"></div>
+      <div class="card rise">
+        <h3><svg class="ic"><use href="#i-gauge"/></svg>七日最高温走势</h3>
+        <div class="chart" id="chart"></div>
+        <div class="chart-note">单位：°C · 柱高按本周区间归一，纯色实心，不设渐变</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 生活指数 -->
+<section id="index">
+  <div class="wrap">
+    <div class="sec-hd"><span class="mk" style="background:#FF6B4A"></span><h2>生活指数</h2><p>色块承载内容 · 一块一档，深浅跳变不设过渡</p></div>
+    <div class="mosaic" id="mosaic"></div>
+  </div>
+</section>
+
+<!-- 数据详情 -->
+<section id="detail">
+  <div class="wrap">
+    <div class="sec-hd"><span class="mk" style="background:#17824F"></span><h2>数据详情</h2><p>日出日落 · 空气成分 · 今日提示</p></div>
+    <div class="trio">
+      <div class="card rise">
+        <h3><svg class="ic"><use href="#i-sunrise"/></svg>日出日落</h3>
+        <div class="sunline">
+          <div class="sun-track"><i id="sun-dot"></i></div>
+          <div class="sun-ends">
+            <span><svg class="ic"><use href="#i-sunrise"/></svg>日出 <b id="sun-rise">06:48</b></span>
+            <span><svg class="ic"><use href="#i-sunset"/></svg>日落 <b id="sun-set">18:12</b></span>
+          </div>
+          <div class="sun-now" id="sun-now">当前白昼进度 20%（09:30 实况）</div>
+        </div>
+      </div>
+      <div class="card rise">
+        <h3><svg class="ic"><use href="#i-leaf"/></svg>空气成分</h3>
+        <div id="air-rows"></div>
+        <div class="chart-note">单位 μg/m³ · 浓度条按 100 归一</div>
+      </div>
+      <div class="card rise">
+        <h3><svg class="ic"><use href="#i-umbrella"/></svg>今日提示</h3>
+        <ul class="tips" id="tips"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <div class="brand">
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="2" fill="#2FA3C7"/><circle cx="14" cy="12" r="6" fill="#FFD54F"/><rect x="4" y="17" width="20" height="7" fill="#FFFFFF"/></svg>
+          霁空天气
+        </div>
+        <div class="slogan">把天气还原成一块一块的简单。<br>纯色 · 直角 · 少即是多。</div>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="#now">气象工作台</a>
+        <a href="#index">生活指数</a>
+        <a href="#days">七日趋势</a>
+      </div>
+      <div>
+        <h4>开放能力</h4>
+        <a href="javascript:void(0)">数据接口</a>
+        <a href="javascript:void(0)">城市覆盖清单</a>
+        <a href="javascript:void(0)">站点接入指引</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="javascript:void(0)">霁空团队</a>
+        <a href="javascript:void(0)">联系与合作</a>
+        <a href="javascript:void(0)">风格演示说明</a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 霁空气象工作室 · 本页为设计风格演示，全部数据为虚构</span>
+      <span class="en">Jikong Weather · Flat Edition</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= 假数据 · 2026-12-01 冬季实况 ================= */
+const CITIES = {
+  sanya:{
+    name:'三亚',en:'SANYA',temp:26,hi:28,lo:21,feel:27,hum:'64%',wind:'东南风 3 级',vis:'24 km',pres:'1012 hPa',
+    phen:{icon:'sun',text:'晴'},up:'12月1日 09:30 更新 · 霁空气象台（演示数据）',
+    rise:'06:48',set:'18:12',
+    air:[['PM2.5',12],['PM10',28],['二氧化氮',8],['臭氧',46]],
+    tips:[['紫外线很强','10:00–16:00 外出请防晒，遮阳帽与防晒霜安排上。'],['海滨风力温和','适宜赶海与环岛骑行，午后浪高 0.8 m。'],['森林火险','近期无降水，林区禁止野外用火。']],
+    idx:{uv:['8','强','10:00–16:00 减少长时间日晒'],aqi:[32,'优','空气质量令人满意'],sport:['适宜','海边慢跑与泳训的好天气'],wash:['适宜','未来三天无雨，洗车正当时'],dress:['短袖 · 薄外套','午热早晚凉，备一件薄外套'],travel:['旅行黄金期','冬季避寒游首选，酒店提前订']},
+    hourly:[['09时','sun',25],['12时','sun',27],['15时','sun',26],['18时','sunset',24],['21时','moon',22],['00时','moon',21],['03时','moon',20],['06时','sunrise',21]],
+    days:[['周二','12/01','sun','晴',10,21,29],['周三','12/02','sun','晴',10,20,29],['周四','12/03','cloud','多云',20,20,27],['周五','12/04','sun','多云转晴',10,21,28],['周六','12/05','cloud-rain','阵雨',60,19,26],['周日','12/06','cloud','多云',30,20,27],['周一','12/07','sun','晴',10,21,28]]
+  },
+  hangzhou:{
+    name:'杭州',en:'HANGZHOU',temp:12,hi:16,lo:8,feel:10,hum:'58%',wind:'北风 4 级',vis:'12 km',pres:'1024 hPa',
+    phen:{icon:'cloud',text:'多云'},up:'12月1日 09:30 更新 · 霁空气象台（演示数据）',
+    rise:'06:32',set:'17:03',
+    air:[['PM2.5',38],['PM10',56],['二氧化氮',31],['臭氧',22]],
+    tips:[['冷空气活动','今天夜里起北风增大，气温下降 3–5°C。'],['西湖能见度','12 km，摄影条件一般，明晨转好。'],['干燥提醒','相对湿度偏低，注意补水与用电安全。']],
+    idx:{uv:['2','弱','无需特别防护'],aqi:[58,'良','极少数敏感人群应减少户外活动'],sport:['适宜','午后气温回升，适合慢跑'],wash:['适宜','今明两天无降水'],dress:['毛衣 · 厚外套','早晚偏冷，通勤注意保暖'],travel:['注意保暖','断桥残雪未至，先赏残桂']},
+    hourly:[['09时','cloud',11],['12时','cloud',14],['15时','cloud',15],['18时','cloud',12],['21时','moon',10],['00时','moon',9],['03时','moon',8],['06时','sunrise',8]],
+    days:[['周二','12/01','cloud','多云',20,8,16],['周三','12/02','sun','晴',10,7,15],['周四','12/03','sun','晴',10,6,14],['周五','12/04','cloud','多云',20,8,15],['周六','12/05','cloud','多云转阴',30,9,16],['周日','12/06','cloud-rain','小雨',70,10,15],['周一','12/07','cloud-rain','小雨',60,9,13]]
+  },
+  chengdu:{
+    name:'成都',en:'CHENGDU',temp:10,hi:13,lo:7,feel:9,hum:'82%',wind:'静风 1 级',vis:'6 km',pres:'1018 hPa',
+    phen:{icon:'cloud-fog',text:'多云有雾'},up:'12月1日 09:30 更新 · 霁空气象台（演示数据）',
+    rise:'07:32',set:'18:20',
+    air:[['PM2.5',52],['PM10',68],['二氧化氮',36],['臭氧',18]],
+    tips:[['大雾黄色预警','绕城高速部分路段封闭，出行预留时间。'],['湿冷体感','湿度 82%，体感比实况低 1–2°C。'],['晨练建议','雾未散尽前不宜户外晨练，改室内为宜。']],
+    idx:{uv:['1','最弱','几乎无紫外线影响'],aqi:[76,'良','易感人群减少长时间户外活动'],sport:['一般','雾天建议改室内运动'],wash:['一般','后天有雨，洗车性价比不高'],dress:['风衣 · 薄棉服','湿冷明显，护住脖颈脚踝'],travel:['留意能见度','雾天自驾减速慢行，错峰出行']},
+    hourly:[['09时','cloud-fog',9],['12时','cloud',11],['15时','cloud',12],['18时','cloud-fog',10],['21时','cloud',9],['00时','cloud',8],['03时','cloud-fog',8],['06时','cloud-fog',8]],
+    days:[['周二','12/01','cloud-fog','多云有雾',20,7,13],['周三','12/02','cloud-fog','雾',10,7,12],['周四','12/03','cloud','多云',10,6,11],['周五','12/04','cloud','多云',30,7,12],['周六','12/05','cloud-rain','小雨',60,8,12],['周日','12/06','cloud-rain','小雨',70,8,11],['周一','12/07','cloud','多云',30,7,11]]
+  },
+  harbin:{
+    name:'哈尔滨',en:'HARBIN',temp:-9,hi:-4,lo:-16,feel:-13,hum:'40%',wind:'西北风 5 级',vis:'20 km',pres:'1030 hPa',
+    phen:{icon:'cloud-snow',text:'晴有阵雪'},up:'12月1日 09:30 更新 · 霁空气象台（演示数据）',
+    rise:'06:58',set:'15:42',
+    air:[['PM2.5',24],['PM10',41],['二氧化氮',19],['臭氧',12]],
+    tips:[['严寒预警','体感 -13°C，户外活动单次不宜超过 30 分钟。'],['冰雪大世界','园区 12 月中旬开园，冰建进度 60%。'],['路面结冰','昼融夜冻，出行穿防滑鞋底。']],
+    idx:{uv:['2','弱','雪面反射略强，护目即可'],aqi:[41,'优','冷空气带来优良空气'],sport:['不宜户外','改滑冰馆或室内雪训'],wash:['不适宜','低温易结冰，洗后车门冻结'],dress:['羽绒服 · 两层保暖','长款羽绒加抓绒，护住头部'],travel:['冰雪旅游季','防滑防冻装备先行，相机电池贴身保暖']},
+    hourly:[['09时','cloud-snow',-10],['12时','cloud-snow',-6],['15时','sun',-5],['18时','moon',-9],['21时','moon',-12],['00时','moon',-14],['03时','moon',-15],['06时','sunrise',-15]],
+    days:[['周二','12/01','cloud-snow','晴有阵雪',10,-16,-4],['周三','12/02','sun','晴',10,-15,-3],['周四','12/03','cloud','多云',20,-14,-6],['周五','12/04','cloud-snow','小雪',70,-12,-5],['周六','12/05','cloud','多云',30,-13,-7],['周日','12/06','sun','晴',10,-17,-8],['周一','12/07','sun','晴',10,-18,-9]]
+  }
+};
+const WEEK_MIN = -18, WEEK_MAX = 29; /* 全站温度分档（绝对刻度，档间跳变） */
+function step(t){ /* 返回 [底色类, 前景色不适用则类内自定] */
+  if(t>=24) return 'c-s4';
+  if(t>=16) return 'c-s3';
+  if(t>=6)  return 'c-s2';
+  if(t>=-6) return 'c-s1';
+  return 'c-s0';
+}
+const $=id=>document.getElementById(id);
+const icon=(n,cls)=>'<svg class="'+(cls||'ic')+'"><use href="#i-'+n+'"/></svg>';
+function stagger(box){
+  const kids=box.children;
+  for(let i=0;i<kids.length;i++){
+    kids[i].classList.remove('rise'); void kids[i].offsetWidth;
+    kids[i].style.animationDelay=(i*24)+'ms';
+    kids[i].classList.add('rise');
+  }
+}
+function toMin(s){const a=s.split(':');return +a[0]*60+ +a[1];}
+
+function render(key){
+  const c=CITIES[key];
+  $('h-city').textContent=c.name; $('h-en').textContent=c.en;
+  $('h-temp').innerHTML=c.temp+'<span class="deg">°</span>';
+  $('h-phen').textContent=c.phen.text;
+  $('h-phen-ic').innerHTML='<use href="#i-'+c.phen.icon+'"/>';
+  $('h-hi').textContent=c.hi+'°'; $('h-lo').textContent=c.lo+'°';
+  $('h-feel').textContent=c.feel+'°'; $('h-hum').textContent=c.hum;
+  $('h-wind').textContent=c.wind; $('h-vis').textContent=c.vis; $('h-pres').textContent=c.pres;
+  $('h-up').textContent=c.up;
+  $('hd-city').textContent=c.name+' · '+c.phen.text+' '+c.temp+'°';
+  $('days-sub').textContent='12月1日 — 12月7日 · '+c.name;
+
+  /* 逐时条 */
+  const hg=$('hourly-grid'); hg.innerHTML='';
+  c.hourly.forEach(h=>{
+    const d=document.createElement('div');
+    d.className='h-cell '+step(h[2]);
+    d.innerHTML='<div class="t">'+h[0]+'</div>'+icon(h[1],'ic')+'<div class="v">'+h[2]+'°</div>';
+    hg.appendChild(d);
+  });
+  stagger(hg);
+
+  /* 七日列表 */
+  const mins=c.days.map(d=>d[5]),maxs=c.days.map(d=>d[6]);
+  const lo=Math.min.apply(null,mins),hi=Math.max.apply(null,maxs),span=hi-lo;
+  let html='';
+  c.days.forEach(d=>{
+    const l=((d[5]-lo)/span*100).toFixed(1), w=((d[6]-d[5])/span*100).toFixed(1);
+    html+='<div class="drow">'
+      +'<div class="day">'+d[0]+'<small>'+d[1]+'</small></div>'
+      +'<div class="w">'+icon(d[2])+d[3]+'</div>'
+      +'<div class="pr">'+icon('droplet')+(d[4]>=40?'<b style="color:#16323D">'+d[4]+'%</b>':d[4]+'%')+'</div>'
+      +'<div class="range"><i style="left:'+l+'%;width:'+w+'%"></i></div>'
+      +'<div class="tt"><b>'+d[6]+'°</b> <span>/ '+d[5]+'°</span></div>'
+      +'</div>';
+  });
+  $('days-list').innerHTML=html;
+
+  /* 温度柱图 */
+  const ch=$('chart'); ch.innerHTML='<div class="zero"></div>';
+  const chMax=Math.max(hi,10), chMin=Math.min(lo,0), chSpan=chMax-chMin;
+  c.days.forEach(d=>{
+    const col=document.createElement('div');col.className='col';
+    const h=((d[6]-chMin)/chSpan*100).toFixed(1);
+    col.innerHTML='<b>'+d[6]+'°</b><div class="bar" style="height:'+h+'%"></div><span>'+d[0]+' '+d[1]+'</span>';
+    ch.appendChild(col);
+  });
+
+  /* 生活指数 live tiles */
+  const aqiLv=c.idx.aqi[1]==='优'?'t-green':'t-yellow';
+  const m=$('mosaic');
+  m.innerHTML=
+    '<div class="tile t-yellow span2"><div class="lb">'+icon('sun-high')+'紫外线指数</div><div class="big">'+c.idx.uv[0]+'<small>'+c.idx.uv[1]+'</small></div><div class="adv">'+c.idx.uv[2]+'</div></div>'
+   +'<div class="tile '+aqiLv+'"><div class="lb">'+icon('leaf')+'空气质量</div><div class="big">'+c.idx.aqi[0]+'<small>'+c.idx.aqi[1]+'</small></div><div class="adv">'+c.idx.aqi[2]+'</div></div>'
+   +'<div class="tile t-blue"><div class="lb">'+icon('run')+'运动指数</div><div class="tag">'+c.idx.sport[0]+'</div><div class="adv">'+c.idx.sport[1]+'</div></div>'
+   +'<div class="tile t-white"><div class="lb">'+icon('car')+'洗车指数</div><div class="tag">'+c.idx.wash[0]+'</div><div class="adv">'+c.idx.wash[1]+'</div></div>'
+   +'<div class="tile t-white"><div class="lb">'+icon('shirt')+'穿衣指数</div><div class="tag" style="font-size:18px;line-height:1.3">'+c.idx.dress[0]+'</div><div class="adv">'+c.idx.dress[1]+'</div></div>'
+   +'<div class="tile t-orange span2"><div class="lb">'+icon('beach')+'旅行指数</div><div class="big" style="font-size:28px;font-weight:700">'+c.idx.travel[0]+'</div><div class="adv">'+c.idx.travel[1]+'</div></div>';
+  stagger(m);
+
+  /* 日出日落 */
+  $('sun-rise').textContent=c.rise; $('sun-set').textContent=c.set;
+  const rm=toMin(c.rise),sm=toMin(c.set),now=toMin('09:30');
+  const pct=Math.max(0,Math.min(100,(now-rm)/(sm-rm)*100));
+  $('sun-dot').style.left=pct+'%';
+  $('sun-now').textContent='当前白昼进度 '+Math.round(pct)+'%（09:30 实况）';
+
+  /* 空气成分 */
+  let ah='';
+  c.air.forEach(a=>{const w=Math.min(100,a[1]);ah+='<div class="airrow"><span>'+a[0]+'</span><div class="bar"><i style="width:'+w+'%"></i></div><em>'+a[1]+'</em></div>';});
+  $('air-rows').innerHTML=ah;
+
+  /* 提示 */
+  let th='';
+  c.tips.forEach(t=>{th+='<li><span><b>'+t[0]+' · </b>'+t[1]+'</span></li>';});
+  $('tips').innerHTML=th;
+}
+
+/* 城市切换 */
+$('city-tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#city-tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});
+  render(b.dataset.city);
+});
+
+/* 添加城市：演示反馈 */
+$('add-city').addEventListener('click',()=>{
+  const t=$('add-city');
+  t.textContent='演示版暂未开放'; t.style.background='#FFD54F';
+  setTimeout(()=>{t.innerHTML='<svg class="ic"><use href="#i-plus"/></svg>添加城市';},1200);
+});
+
+render('sanya');
+</script>
+</body>
+</html>

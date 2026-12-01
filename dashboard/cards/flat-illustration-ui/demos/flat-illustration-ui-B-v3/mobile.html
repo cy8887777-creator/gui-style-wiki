@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾蔬 App — 阳台菜园助手</title>
+<style>
+:root{
+  --ink:#2F2E41;
+  --ink-2:#5D5C72;
+  --ink-3:#6C6B84;
+  --purple:#6C63FF;
+  --purple-2:#8583E8;
+  --purple-deep:#4A44B8;
+  --purple-soft:#EFEEFB;
+  --purple-mist:#E7E6F8;
+  --pink:#FF6584;
+  --pink-soft:#FDE9ED;
+  --mist-1:#D6D6E3;
+  --mist-2:#E6E6E6;
+  --mist-3:#F2F2F2;
+  --page:#FBFBFE;
+  --line-soft:#ECEBF3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Segoe UI",-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:var(--page);color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  max-width:480px;margin:0 auto;min-height:100vh;
+  padding-bottom:96px;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;border:none;cursor:pointer;background:none}
+img{display:block}
+
+/* ---------- 状态栏与顶栏 ---------- */
+.statusbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 22px 6px;font-size:13px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.statusbar .ic{width:16px;height:16px;color:var(--ink)}
+.statusbar .right{display:flex;gap:6px;align-items:center}
+.topbar{
+  display:flex;align-items:center;gap:12px;padding:10px 20px 4px;
+}
+.topbar .hello{flex:1}
+.topbar .hello p{font-size:12px;color:var(--ink-3);margin-bottom:2px}
+.topbar .hello h1{font-size:20px;font-weight:700;letter-spacing:.015em}
+.topbar .hello h1 em{font-style:normal;color:var(--purple)}
+.avatar{
+  width:40px;height:40px;border-radius:16px;flex:none;
+  background:linear-gradient(135deg,#6C63FF,#8583E8);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+}
+.avatar .ic{width:20px;height:20px}
+.bell{
+  position:relative;width:40px;height:40px;border-radius:16px;flex:none;
+  background:#fff;box-shadow:0 2px 8px rgba(47,46,65,.07);
+  display:flex;align-items:center;justify-content:center;color:var(--ink-2);
+}
+.bell .ic{width:19px;height:19px}
+.bell .dot{
+  position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;
+  background:var(--pink);border:1.5px solid #fff;
+}
+
+/* ---------- 通用 ---------- */
+.ic{width:18px;height:18px;flex:none}
+.sec{padding:22px 20px 0}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-head h2{font-size:17px;font-weight:700;letter-spacing:.02em}
+.sec-head .more{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--purple-deep);font-weight:600}
+.band{background:#fff;border-radius:22px;box-shadow:0 2px 10px rgba(47,46,65,.05)}
+
+/* ---------- 今日 banner：大插画叙事 ---------- */
+.banner-sec{padding:16px 20px 0}
+.banner{
+  position:relative;overflow:hidden;border-radius:28px;min-height:300px;
+  background:linear-gradient(150deg,#F1F0FD 0%,#E9E8FA 100%);
+  transition:opacity .3s ease;
+}
+.banner-inner{transition:transform .3s ease}
+.banner.switching{opacity:0}
+.banner.switching .banner-inner{transform:translateY(6px)}
+.banner-inner{display:grid;grid-template-columns:1.05fr 1fr;gap:4px;padding:26px 0 0 24px;align-items:end}
+.banner-copy{padding-bottom:26px;position:relative;z-index:2}
+.banner-copy .tag{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;
+  font-size:12px;font-weight:700;background:rgba(255,255,255,.85);color:var(--purple-deep);margin-bottom:12px;
+}
+.banner-copy h2{font-size:20px;font-weight:700;line-height:1.4;margin-bottom:8px}
+.banner-copy p{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin-bottom:16px}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  font-weight:700;font-size:13px;line-height:1;padding:11px 18px;
+  background:linear-gradient(135deg,#5B51EC,#6057F1);color:#fff;
+  box-shadow:0 4px 12px rgba(108,99,255,.18);
+  transition:filter .25s ease,transform .25s ease;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.97)}
+.btn .ic{width:15px;height:15px}
+.banner-art{position:relative;align-self:end;padding-right:6px}
+.banner-art .ill{width:100%;max-width:190px;margin:0 auto}
+.banner-art .ill-fallback{
+  display:none;width:100%;height:170px;border-radius:18px 18px 0 0;
+  background:rgba(255,255,255,.55);align-items:center;justify-content:center;color:#5D5C72;font-size:12px;
+}
+.dots{display:flex;justify-content:center;gap:7px;padding:16px 0 2px}
+.dots button{
+  width:7px;height:7px;border-radius:50%;background:var(--mist-1);
+  transition:background .3s ease,width .3s ease;padding:0;
+}
+.dots button.on{background:var(--purple);width:20px;border-radius:99px}
+
+/* ---------- 快捷入口（色圆图标） ---------- */
+.quick{display:flex;justify-content:space-between;gap:10px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
+.quick .ball{
+  width:54px;height:54px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+  transition:transform .25s ease,filter .25s ease;
+}
+.quick a:active .ball{transform:scale(.94)}
+.quick span{font-size:12px;color:var(--ink-2);font-weight:600}
+.ball-purple{background:var(--purple-soft);color:var(--purple)}
+.ball-pink{background:var(--pink-soft);color:var(--pink)}
+.ball-mist{background:var(--mist-3);color:var(--ink-2)}
+.ball-lilac{background:var(--purple-mist);color:var(--purple-deep)}
+.quick .ball .ic{width:22px;height:22px}
+
+/* ---------- 菜床列表 ---------- */
+.bed{
+  display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;margin-bottom:12px;
+  background:#fff;box-shadow:0 2px 10px rgba(47,46,65,.05);
+  transition:transform .25s ease;
+}
+.bed:active{transform:scale(.985)}
+.bed .pot{
+  width:48px;height:48px;border-radius:18px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.bed .pot .ic{width:22px;height:22px}
+.bed .info{flex:1;min-width:0}
+.bed .info h3{font-size:15px;font-weight:700;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bed .info .meta{font-size:12px;color:var(--ink-3);margin-bottom:8px}
+.bar{height:6px;border-radius:99px;background:var(--mist-3);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.bar-purple i{background:linear-gradient(90deg,#6C63FF,#8583E8)}
+.bar-pink i{background:linear-gradient(90deg,#FF6584,#FF8FA6)}
+.bed .pct{font-size:12px;font-weight:700;color:var(--ink-2);align-self:flex-end;padding-bottom:2px;font-variant-numeric:tabular-nums}
+.bed-empty{
+  display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:6px;
+  border-radius:22px;margin-bottom:12px;overflow:hidden;min-height:150px;
+  background:linear-gradient(140deg,#F1F0FD,#E9E8FA);
+}
+.bed-empty .copy{padding:18px 0 18px 20px}
+.bed-empty .copy .tag{
+  display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 10px;
+  font-size:12px;font-weight:700;background:rgba(255,255,255,.85);color:var(--pink);margin-bottom:8px;
+}
+.bed-empty .copy h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.bed-empty .copy p{font-size:12px;line-height:1.6;color:var(--ink-2);margin-bottom:12px}
+.bed-empty .copy .btn{padding:9px 14px;font-size:12px}
+.bed-empty .art{align-self:end;padding-right:10px}
+.bed-empty .art .ill{width:100%;max-width:150px;margin:0 auto}
+.bed-empty .art .ill-fallback{display:none;height:110px;border-radius:16px 16px 0 0;background:rgba(255,255,255,.5)}
+
+/* ---------- 今日待办 ---------- */
+.todo-list{padding:4px 0}
+.todo{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;
+  border-bottom:1px solid var(--line-soft);
+  transition:opacity .3s ease;
+}
+.todo:last-child{border-bottom:none}
+.todo .tick{
+  width:24px;height:24px;border-radius:50%;flex:none;
+  border:2px solid var(--mist-1);display:flex;align-items:center;justify-content:center;
+  color:#fff;transition:background .3s ease,border-color .3s ease;padding:0;
+}
+.todo .tick .ic{width:13px;height:13px;opacity:0;transform:scale(.4);transition:opacity .3s ease,transform .25s ease}
+.todo.done .tick{background:var(--purple);border-color:var(--purple)}
+.todo.done .tick .ic{opacity:1;transform:scale(1)}
+.todo .what{flex:1;min-width:0}
+.todo .what h4{font-size:14px;font-weight:600;transition:color .3s ease}
+.todo.done .what h4{color:var(--ink-3);text-decoration:line-through}
+.todo .what p{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.todo .when{
+  font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;flex:none;
+  background:var(--purple-soft);color:var(--purple-deep);
+}
+.todo .when.late{background:var(--pink-soft);color:#B92F53}
+.todo-prog{font-size:12px;color:var(--ink-3);padding:10px 16px 12px;border-top:1px solid var(--line-soft)}
+.todo-prog b{color:#4A44B8;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ---------- 邻里动态 ---------- */
+.post{padding:16px;border-radius:22px;margin-bottom:12px;background:#fff;box-shadow:0 2px 10px rgba(47,46,65,.05)}
+.post .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.post .who .face{
+  width:36px;height:36px;border-radius:14px;flex:none;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+}
+.post .who h4{font-size:14px;font-weight:700}
+.post .who p{font-size:12px;color:var(--ink-3);margin-top:1px}
+.post .txt{font-size:13.5px;line-height:1.7;color:var(--ink-2);margin-bottom:12px}
+.post .txt em{font-style:normal;color:var(--purple-deep);font-weight:600}
+.post .acts{display:flex;align-items:center;gap:18px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.post .acts button{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-3);
+  transition:color .2s ease;padding:0;font-variant-numeric:tabular-nums;
+}
+.post .acts button .ic{width:15px;height:15px}
+.post .acts button.on{color:#B92F53;font-variant-numeric:tabular-nums}
+
+/* ---------- 节气细带 ---------- */
+.term{
+  display:flex;align-items:center;gap:10px;margin:22px 20px 0;
+  border-radius:18px;padding:12px 16px;background:var(--purple-soft);
+}
+.term .ic{width:17px;height:17px;color:var(--purple)}
+.term p{font-size:12px;color:var(--ink-2);line-height:1.5}
+.term b{color:var(--purple-deep)}
+
+/* ---------- 底部导航 ---------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  max-width:480px;margin:0 auto;
+  background:rgba(251,251,254,.95);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line-soft);
+  display:flex;padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px));
+}
+.tabbar button{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:10.5px;color:var(--ink-3);padding:6px 0;border-radius:16px;
+  transition:color .2s ease;
+}
+.tabbar button .ic{width:22px;height:22px}
+.tabbar button.on{color:#4A44B8;font-weight:700}
+.tab-fab{
+  position:absolute;right:18px;bottom:calc(76px + env(safe-area-inset-bottom,0px));
+  width:52px;height:52px;border-radius:22px;z-index:59;
+  background:linear-gradient(135deg,#5B51EC,#6057F1);color:#fff;
+  box-shadow:0 8px 20px rgba(108,99,255,.22);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .25s ease,filter .25s ease;
+}
+.tab-fab .ic{width:22px;height:22px}
+.tab-fab:hover{filter:brightness(1.06)}
+.tab-fab:active{transform:scale(.94)}
+
+/* ---------- 浮动道具 ---------- */
+.doodle{position:absolute;pointer-events:none}
+.floaty{animation:floaty 6s ease-in-out 2}
+.floaty-2{animation:floaty 7s ease-in-out 1.1s 2}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.dash-curve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* ---------- 入场一次触发 ---------- */
+.rise{opacity:0;transform:translateY(14px);animation:rise .55s ease forwards}
+.rise-1{animation-delay:.05s}
+.rise-2{animation-delay:.14s}
+.rise-3{animation-delay:.23s}
+.rise-4{animation-delay:.32s}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m-home" viewBox="0 0 24 24"><path fill="currentColor" d="M20 11v8c-.046 1.147-.853 1.954-2 2h-4v-6a2.1 2.1 0 0 0-.223-.919a2.02 2.02 0 0 0-1.145-.979c-1.333-.443-2.577.545-2.632 1.898v6H6c-1.146-.046-1.954-.853-2-2v-8h-.997l-.227-.024c-.62-.136-.961-.867-.669-1.431c.077-.15.154-.225.281-.336l8.384-6.521c.422-.296.892-.461 1.414-.412c.392.036.723.188 1.042.412l8.384 6.521c.621.538.466 1.58-.388 1.767l-.227.024Z"/></symbol>
+  <symbol id="m-leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.541c-.839.476-1.922.615-2.848.304c-1.449-.488-2.401-2.011-2.098-3.534c.125-.63.421-1.174.86-1.639l3.379-3.379c.204-.179.429-.293.707-.293s.503.114.707.293l3.379 3.379c.556.59.879 1.314.911 2.128c.055 1.401-.934 2.727-2.288 3.086A3.65 3.65 0 0 1 12 21.541m0-6.127l-2.644 2.644c-.533.577-.461 1.485.294 1.836c.27.126.606.133.896.084c.608-.102.832-.694 1.454-.694c.393 0 .592.226.88.445c.391.298 1.02.375 1.47.165c.567-.264.809-.965.525-1.522a1.3 1.3 0 0 0-.231-.314ZM2.459 12c-.476-.839-.615-1.922-.304-2.848c.488-1.449 2.011-2.401 3.534-2.098c.63.125 1.174.421 1.639.86l3.379 3.379c.179.204.293.429.293.707s-.114.503-.293.707l-3.379 3.379a3.24 3.24 0 0 1-2.128.911c-1.401.055-2.727-.934-3.086-2.288A3.65 3.65 0 0 1 2.459 12m6.127 0L5.942 9.356c-.577-.533-1.485-.461-1.836.294c-.126.27-.133.606-.084.896c.102.608.694.832.694 1.454c0 .393-.226.592-.445.88c-.298.391-.375 1.02-.165 1.47c.264.567.965.809 1.522.525a1.3 1.3 0 0 0 .314-.231Zm12.955 0c.476.839.615 1.922.304 2.848c-.488 1.449-2.011 2.401-3.534 2.098a3.3 3.3 0 0 1-1.639-.86l-3.379-3.379C13.114 12.503 13 12.278 13 12s.114-.503.293-.707l3.379-3.379a3.24 3.24 0 0 1 2.128-.911c1.401-.055 2.727.935 3.086 2.288c.24.905.116 1.896-.345 2.709m-6.127 0l2.644 2.644c.109.1.184.165.314.231a1.13 1.13 0 0 0 1.522-.525c.21-.45.133-1.079-.165-1.47c-.219-.288-.445-.487-.445-.88c0-.622.592-.846.694-1.454c.049-.29.042-.626-.084-.896c-.351-.755-1.259-.827-1.836-.294ZM12 2.459c.839-.476 1.922-.615 2.848-.304c1.449.488 2.401 2.011 2.098 3.534a3.3 3.3 0 0 1-.86 1.639l-3.379 3.379c-.204.179-.429.293-.707.293s-.503-.114-.707-.293L7.914 7.328A3.24 3.24 0 0 1 7.003 5.2c-.055-1.401.935-2.727 2.288-3.086A3.65 3.65 0 0 1 12 2.459m0 6.127l2.644-2.644c.1-.109.165-.184.231-.314a1.13 1.13 0 0 0-.525-1.522c-.45-.21-1.079-.133-1.47.165c-.288.219-.487.445-.88.445c-.622 0-.846-.592-1.454-.694c-.29-.049-.626-.042-.896.084c-.755.351-.827 1.259-.294 1.836Z"/></symbol>
+  <symbol id="m-leaf-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.541c-.839.476-1.922.615-2.848.304c-1.449-.488-2.401-2.011-2.098-3.534c.125-.63.421-1.174.86-1.639l3.379-3.379c.204-.179.429-.293.707-.293s.503.114.707.293l3.379 3.379c.556.59.879 1.314.911 2.128c.055 1.401-.934 2.727-2.288 3.086A3.65 3.65 0 0 1 12 21.541m0-6.127l-2.644 2.644c-.533.577-.461 1.485.294 1.836c.27.126.606.133.896.084c.608-.102.832-.694 1.454-.694c.393 0 .592.226.88.445c.391.298 1.02.375 1.47.165c.567-.264.809-.965.525-1.522a1.3 1.3 0 0 0-.231-.314ZM2.459 12c-.476-.839-.615-1.922-.304-2.848c.488-1.449 2.011-2.401 3.534-2.098c.63.125 1.174.421 1.639.86l3.379 3.379c.179.204.293.429.293.707s-.114.503-.293.707l-3.379 3.379a3.24 3.24 0 0 1-2.128.911c-1.401.055-2.727-.934-3.086-2.288A3.65 3.65 0 0 1 2.459 12m6.127 0L5.942 9.356c-.577-.533-1.485-.461-1.836.294c-.126.27-.133.606-.084.896c.102.608.694.832.694 1.454c0 .393-.226.592-.445.88c-.298.391-.375 1.02-.165 1.47c.264.567.965.809 1.522.525a1.3 1.3 0 0 0 .314-.231Zm12.955 0c.476.839.615 1.922.304 2.848c-.488 1.449-2.011 2.401-3.534 2.098a3.3 3.3 0 0 1-1.639-.86l-3.379-3.379C13.114 12.503 13 12.278 13 12s.114-.503.293-.707l3.379-3.379a3.24 3.24 0 0 1 2.128-.911c1.401-.055 2.727.935 3.086 2.288c.24.905.116 1.896-.345 2.709m-6.127 0l2.644 2.644c.109.1.184.165.314.231a1.13 1.13 0 0 0 1.522-.525c.21-.45.133-1.079-.165-1.47c-.219-.288-.445-.487-.445-.88c0-.622.592-.846.694-1.454c.049-.29.042-.626-.084-.896c-.351-.755-1.259-.827-1.836-.294ZM12 2.459c.839-.476 1.922-.615 2.848-.304c1.449.488 2.401 2.011 2.098 3.534a3.3 3.3 0 0 1-.86 1.639l-3.379 3.379c-.204.179-.429.293-.707.293s-.503-.114-.707-.293L7.914 7.328A3.24 3.24 0 0 1 7.003 5.2c-.055-1.401.935-2.727 2.288-3.086A3.65 3.65 0 0 1 12 2.459m0 6.127l2.644-2.644c.1-.109.165-.184.231-.314a1.13 1.13 0 0 0-.525-1.522c-.45-.21-1.079-.133-1.47.165c-.288.219-.487.445-.88.445c-.622 0-.846-.592-1.454-.694c-.29-.049-.626-.042-.896.084c-.755.351-.827 1.259-.294 1.836Z"/></symbol>
+  <symbol id="m-msg" viewBox="0 0 24 24"><path fill="currentColor" d="m15.303 19l-2.61 1.739c-.457.267-.929.267-1.386 0L8.697 19H5c-.308-.01-.5-.026-.798-.107C2.866 18.526 2.046 17.356 2 16V6c.031-.933.418-1.796 1.167-2.375C3.702 3.212 4.33 3.022 5 3h14c.308.01.5.026.798.107C21.134 3.474 21.954 4.644 22 6v10c-.046 1.356-.866 2.526-2.202 2.893c-.298.081-.49.097-.798.107Zm-.073-8.976a1.516 1.516 0 0 0-1.206 1.746a1.516 1.516 0 0 0 1.746 1.206a1.516 1.516 0 0 0 1.206-1.746a1.516 1.516 0 0 0-1.746-1.206m-7 0a1.516 1.516 0 0 0-1.206 1.746a1.516 1.516 0 0 0 1.746 1.206a1.516 1.516 0 0 0 1.206-1.746a1.516 1.516 0 0 0-1.746-1.206"/></symbol>
+  <symbol id="m-msg-line" viewBox="0 0 24 24"><path fill="currentColor" d="M15.659 10.013C17.538 10.239 17.356 13 15.5 13c-1.506 0-2.069-2.044-.755-2.792c.278-.158.596-.234.914-.195m-7 0c1.411.17 1.853 2.063.596 2.779a1.5 1.5 0 0 1-.914.195c-1.411-.17-1.853-2.063-.596-2.779c.278-.158.596-.234.914-.195m10.421-7.01C20.747 3.115 21.949 4.316 22 6v10c-.015.505-.122 1.003-.374 1.446C21.08 18.411 20.1 18.967 19 19h-3.648c-.136.028.038-.025-.09.027l-2.569 1.713a1.3 1.3 0 0 1-1.386 0l-2.569-1.713l-.042-.022L8.648 19H5c-.817-.025-1.609-.328-2.173-.935C2.294 17.493 2.023 16.778 2 16V6c.051-1.697 1.303-2.949 3-3h14ZM12 18.798l2.193-1.462l.438-.217c.217-.078.442-.111.672-.119h3.657c.622-.025 1.015-.418 1.04-1.04V6.04c-.016-.389-.184-.741-.542-.926A1.14 1.14 0 0 0 18.96 5H5.04c-.622.025-1.015.418-1.04 1.04v9.92c.007.177.032.339.114.498c.185.358.537.526.926.542h3.657c.403.014.767.124 1.11.336Z"/></symbol>
+  <symbol id="m-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12.79 13.025a12.3 12.3 0 0 1 3.606.779c1.904.726 4.977 2.658 4.571 5.104c-.131.79-.664 1.414-1.326 1.83c-.949.597-2.11.836-3.2.997c-1.156.171-2.327.232-3.494.256c-1.793.036-3.611.007-5.388-.256c-1.381-.204-3.192-.585-4.079-1.787c-1.005-1.362-.278-2.97.769-4.046c2.098-2.155 5.616-3.062 8.541-2.877m-.279-10.999a5 5 0 0 1 2.669 1.116a5 5 0 0 1 1.595 2.371c1.06 3.412-1.737 6.821-5.286 6.461a5 5 0 0 1-2.669-1.116a5 5 0 0 1-1.595-2.371c-1.06-3.412 1.737-6.821 5.286-6.461"/></symbol>
+  <symbol id="m-user-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12.75 13.022c2.566.154 5.641 1.2 7.328 3.241c.893 1.081 1.347 2.552.391 3.761c-.914 1.154-2.707 1.521-4.081 1.719c-1.451.209-2.924.257-4.388.257c-1.675 0-3.373-.054-5.023-.361c-1.215-.225-2.64-.597-3.446-1.615c-1.094-1.384-.345-3.044.741-4.146c2.097-2.129 5.57-3.031 8.478-2.856m-1.38 1.998a10.4 10.4 0 0 0-2.88.588a8.7 8.7 0 0 0-1.823.896c-.584.382-1.193.87-1.519 1.504c-.088.17-.18.394-.131.591c.159.634 1.816.979 2.325 1.073c1.284.239 2.601.301 3.904.322c1.418.023 2.845-.001 4.256-.156c.715-.078 3.092-.383 3.451-1.156c.286-.615-.857-1.624-1.254-1.922c-1.773-1.333-4.142-1.872-6.329-1.74m1.212-12.988a5.03 5.03 0 0 1 2.955 1.431a5.03 5.03 0 0 1 1.333 2.391c.787 3.362-2.024 6.511-5.452 6.114a5.03 5.03 0 0 1-2.955-1.431A5.03 5.03 0 0 1 7.13 8.146c-.787-3.362 2.024-6.511 5.452-6.114m-.933 1.99a3 3 0 0 0-1.524.638c-2.339 1.876-.751 5.663 2.226 5.318a3 3 0 0 0 1.524-.638c2.339-1.876.751-5.663-2.226-5.318"/></symbol>
+  <symbol id="m-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 21a2.5 2.5 0 0 0 5 0h-5Zm9.3-4.5H5.2c-.7 0-1.2-.8-.8-1.4l1.1-1.7c.3-.5.5-1 .5-1.6V9a6 6 0 0 1 4-5.7V3a1.5 1.5 0 0 1 3 0v.3A6 6 0 0 1 17 9v2.8c0 .6.2 1.1.5 1.6l1.1 1.7c.4.6-.1 1.4-.8 1.4Z"/></symbol>
+  <symbol id="m-camera" viewBox="0 0 24 24"><path fill="currentColor" d="M12.582 7.532a5.03 5.03 0 0 1 2.955 1.431a5.03 5.03 0 0 1 1.333 2.391c.787 3.362-2.024 6.511-5.452 6.114a5.03 5.03 0 0 1-2.955-1.431a5.03 5.03 0 0 1-1.333-2.391c-.787-3.362 2.024-6.511 5.452-6.114m-.933 1.99a3 3 0 0 0-1.524.638c-2.339 1.876-.751 5.663 2.226 5.318a3 3 0 0 0 1.524-.638c2.339-1.876.751-5.663-2.226-5.318m5.767-4.527c.88.026 1.762-.045 2.641.005l.401.046c.9.21 1.49.995 1.542 1.897v12.114c-.034.593-.275 1.131-.745 1.508c-.352.282-.753.409-1.198.435H3.943c-1.1-.063-1.88-.843-1.943-1.943V6.943c.052-.902.642-1.687 1.542-1.897L3.943 5c.879-.05 1.761.021 2.641-.005c.496-.468.945-.986 1.451-1.444c.207-.188.347-.293.612-.403s.438-.134.718-.148h5.27c.514.025.949.205 1.33.551c.506.458.955.976 1.451 1.444m-8 .01c-.496.468-.945.986-1.451 1.444A2.05 2.05 0 0 1 6.635 7c-.873.043-1.755-.027-2.629.006v11.988h15.988V7.006c-.873-.032-1.756.037-2.629-.006a2.05 2.05 0 0 1-1.33-.551c-.506-.458-.955-.976-1.451-1.444Z"/></symbol>
+  <symbol id="m-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.7c3.4 4 6.5 7.9 6.5 11.6a6.5 6.5 0 1 1-13 0C5.5 10.6 8.6 6.7 12 2.7Zm0 3.3c-2.5 3.1-4.5 6-4.5 8.3a4.5 4.5 0 1 0 9 0c0-2.3-2-5.2-4.5-8.3Z"/></symbol>
+  <symbol id="m-book" viewBox="0 0 24 24"><path fill="currentColor" d="M9.741 8.966C8.899 8.74 8.745 7.57 9.5 7.134c.175-.101.302-.121.5-.134h4c.451.03.844.288.966.741c.176.656-.327 1.217-.966 1.259h-4ZM6.92 21.997C5.253 21.885 4.051 20.684 4 19V5a3.16 3.16 0 0 1 .536-1.709C5.092 2.471 6.025 2.029 7 2h11c.343.013.675.089.976.258c.639.358.997 1.021 1.024 1.742v13c-.037.64-.55 1.124-.722 1.729c-.282.992 1.371 2.045.429 2.978c-.194.192-.439.276-.707.293H7ZM17.416 20a3 3 0 0 1 0-2H7.05c-.557.022-1.037.411-1.037 1s.48.978 1.037 1ZM6 16.177A3.5 3.5 0 0 1 7.01 16H18l-.006-11.994L17.943 4H7.04c-.622.025-1.015.418-1.04 1.04Z"/></symbol>
+  <symbol id="m-basket" viewBox="0 0 24 24"><path fill="currentColor" d="M15.164 12.014c.564.094.877.609.822 1.15l-.5 3c-.124.531-.587.916-1.15.822c-.564-.094-.877-.609-.822-1.15l.5-3c.124-.531.587-.916 1.15-.822m-7.159.889c.084-.868 1.213-1.212 1.767-.539c.128.156.169.278.214.472l.5 3c.045.449-.144.88-.572 1.074c-.618.281-1.254-.122-1.4-.746l-.5-3ZM6.532 8l3.932-4.718c.856-.951 2.216-.951 3.072 0L17.468 8h2.985c.191.008.37.04.551.108a1.5 1.5 0 0 1 .919 1.119c.086.479-.074 1.187-.141 1.672c-.201 1.464-.451 2.929-.817 4.362a22 22 0 0 1-1.458 4.015c-.217.454-.422.943-.819 1.272c-.358.296-.794.436-1.253.452H6.554c-.453-.016-.884-.152-1.238-.441c-.497-.406-.748-1.087-1.006-1.654c-1.082-2.377-1.646-4.93-2.026-7.504l-.137-1.005c-.095-.756-.234-1.42.389-2.003c.274-.257.637-.378 1.007-.393Zm-2.419 2c.377 3.102 1.01 6.209 2.47 8.998l10.827-.001c1.469-2.83 2.084-5.856 2.472-8.997Zm5.022-2h5.73L12 4.573Z"/></symbol>
+  <symbol id="m-pot" viewBox="0 0 24 24"><path fill="currentColor" d="M18.983 13.738a17.2 17.2 0 0 1-1.344 6.242c-.211.498-.427 1.071-.813 1.462c-.363.367-.853.541-1.361.558h-6.93a2.3 2.3 0 0 1-.495-.065a1.9 1.9 0 0 1-.866-.493c-.386-.391-.602-.964-.813-1.462a17.2 17.2 0 0 1-1.344-6.242C4.392 13.341 4.028 12.747 4 12v-2c.027-.721.385-1.384 1.024-1.742c.301-.169.633-.245.976-.258h2.672a4.9 4.9 0 0 1-1.313-1.153a5.8 5.8 0 0 1-.693-1.139c-.28-.603-.782-2.219-.613-2.918a1 1 0 0 1 .737-.737c.698-.168 2.315.333 2.918.613q.61.28 1.139.693a5.1 5.1 0 0 1 1.351 1.662c.608-1.223 1.76-2.007 3.028-2.436c.413-.14.862-.287 1.274-.049a1 1 0 0 1 .352.343c.352.572.411 2.029.347 2.652a4.5 4.5 0 0 1-.187.919c-.189.594-.506 1.083-.912 1.55H18c.419.016.819.13 1.162.376c.531.38.814.979.838 1.624v2c-.028.747-.392 1.341-1.017 1.738M7.032 14c.144 2.076.589 4.139 1.548 6h6.84c.959-1.861 1.404-3.924 1.548-6Zm-1.026-3.994v1.988h11.988v-1.988Zm7.774-2.757c1.092-.6 1.482-1.251 1.44-2.498c-1.092.6-1.481 1.251-1.44 2.498m-3.031-.499c-.443-1.365-1.134-2.056-2.499-2.499c.444 1.364 1.135 2.055 2.499 2.499"/></symbol>
+  <symbol id="m-check" viewBox="0 0 24 24"><path fill="currentColor" d="M9.171 16.072L19.778 5.465c.409-.359 1.01-.404 1.414 0c.404.405.359 1.005 0 1.415L9.878 18.193c-.204.179-.429.293-.707.293s-.503-.114-.707-.293l-5.657-5.657c-.297-.339-.393-.8-.159-1.207c.34-.588 1.092-.629 1.574-.207Z"/></symbol>
+  <symbol id="m-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4.347c4.146-3.374 9.327.044 9.931 4.814c.537 4.244-2.433 7.339-5.649 9.606c-.713.503-1.453.969-2.207 1.407c-.398.231-.797.494-1.229.657a2.5 2.5 0 0 1-.997.144c-.798-.041-1.518-.552-2.183-.953a31 31 0 0 1-1.914-1.231C4.135 16.27.954 12.663 2.324 7.962C3.555 3.738 8.311 1.345 12 4.347m-1.44 1.407c-2.08-1.532-4.577-.53-5.793 1.558a5.7 5.7 0 0 0-.756 2.551c-.181 3.179 2.493 5.611 4.872 7.279c.18.126 2.729 1.878 3.165 1.833c.266-.027.539-.253.76-.379c.79-.453 1.564-.932 2.309-1.454c2.952-2.07 6.007-5.161 4.489-9.057c-.392-1.008-1.086-1.914-2.01-2.489c-1.172-.729-2.604-.79-3.8-.079a4.6 4.6 0 0 0-.712.527c-.34.303-.586.661-1.084.661c-.628 0-.984-.616-1.44-.951"/></symbol>
+  <symbol id="m-msgb" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.5 2 2 5.9 2 10.7c0 2.6 1.3 4.9 3.4 6.5c-.1 1-.5 2.3-1.6 3.4c1.9 0 3.4-.7 4.4-1.5c1.2.4 2.5.6 3.8.6c5.5 0 10-3.9 10-8.7S17.5 2 12 2Z"/></symbol>
+  <symbol id="m-sun" viewBox="0 0 24 24"><path fill="currentColor" d="M12 17a5 5 0 1 1 0-10a5 5 0 0 1 0 10m0-2a3 3 0 1 0 0-6a3 3 0 0 0 0 6M11 1h2v3h-2V1Zm0 19h2v3h-2v-3ZM1 11h3v2H1v-2Zm19 0h3v2h-3v-2ZM4.22 2.81l2.12 2.12L4.93 6.34 2.81 4.22 4.22 2.8Zm13.44 13.44l2.12 2.12-1.41 1.42-2.13-2.13 1.42-1.41ZM19.78 2.8l1.41 1.42-2.12 2.12-1.41-1.42 2.12-2.12ZM4.93 17.66l1.41 1.41-2.12 2.13-1.41-1.42 2.12-2.12Z"/></symbol>
+  <symbol id="m-plus" viewBox="0 0 24 24"><path fill="currentColor" d="M15 15v4.057c-.019.326-.051.524-.198.825c-.334.683-1 1.075-1.745 1.118h-2.114c-.745-.043-1.411-.435-1.745-1.118c-.147-.301-.179-.499-.198-.825V15H4.943c-.326-.019-.524-.051-.825-.198c-.683-.334-1.075-1-1.118-1.745v-2.114c.043-.745.435-1.411 1.118-1.745c.301-.147.499-.179.825-.198H9V4.943c.019-.326.051-.524.198-.825c.334-.683 1-1.075 1.745-1.118h2.114c.745.043 1.411.435 1.745 1.118c.147.301.179.499.198.825V9h4.057c.326.019.524.051.825.198c.683.334 1.075 1 1.118 1.745v2.114c-.043.745-.435 1.411-1.118 1.745c-.301.147-.499.179-.825.198Zm-9.994-3.994v1.988L11 13l.006 5.994h1.988L13 13l5.994-.006v-1.988L13 11l-.006-5.994h-1.988L11 11Z"/></symbol>
+  <symbol id="m-wifi" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20a1.6 1.6 0 1 0 0-3.2a1.6 1.6 0 0 0 0 3.2Zm0-6.5c1.5 0 2.9.5 4 1.4a1 1 0 0 0 1.3-1.5A8 8 0 0 0 12 11.5a8 8 0 0 0-5.3 1.9a1 1 0 1 0 1.3 1.5a6 6 0 0 1 4-1.4Zm0-5.5c2.7 0 5.2 1 7.1 2.7a1 1 0 0 0 1.4-1.5A12.5 12.5 0 0 0 12 6A12.5 12.5 0 0 0 3.5 9.2a1 1 0 0 0 1.4 1.5A10.5 10.5 0 0 1 12 8Z"/></symbol>
+  <symbol id="m-batt" viewBox="0 0 24 24"><path fill="currentColor" d="M4 8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1h1a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Zm2 0v8h11V8H6Zm2 1.5h6v5H8v-5Z"/></symbol>
+</svg>
+
+<div class="statusbar">
+  <span>8:12</span>
+  <span class="right"><svg class="ic"><use href="#m-wifi"/></svg><svg class="ic"><use href="#m-batt"/></svg></span>
+</div>
+
+<header class="topbar rise rise-1">
+  <div class="hello">
+    <p>6 月 1 日 · 芒种前 4 天 · 晴 24°C</p>
+    <h1>早安，<em>小满</em></h1>
+  </div>
+  <button class="bell" aria-label="通知">
+    <svg class="ic"><use href="#m-bell"/></svg>
+    <span class="dot"></span>
+  </button>
+  <button class="avatar" aria-label="我的"><svg class="ic"><use href="#m-user"/></svg></button>
+</header>
+
+<!-- 今日 banner：大插画叙事 -->
+<section class="banner-sec rise rise-2">
+  <div class="banner" id="banner">
+    <svg class="dash-curve" viewBox="0 0 390 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-10 70 C 80 110, 150 30, 240 80 S 360 130, 420 90" fill="none" stroke="#B9B6EC" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 12" opacity=".7"/>
+    </svg>
+    <svg class="doodle floaty" style="top:22px;right:26px" width="22" height="22" viewBox="0 0 26 26" aria-hidden="true">
+      <path d="M13 2 C 15 8, 21 10, 21 16 a8 8 0 1 1 -16 0 C 5 10, 11 8, 13 2Z" fill="#FF6584"/>
+    </svg>
+    <div class="banner-inner">
+      <div class="banner-copy" id="bCopy">
+        <span class="tag" id="bTag"><svg class="ic" style="width:12px;height:12px"><use href="#m-drop"/></svg>下一件事 · 17:30</span>
+        <h2 id="bTitle">给罗勒 A2 追次肥</h2>
+        <p id="bText">发苗期用 1:800 的稀薄液肥，贴盆边浇别碰到叶面。做完这件，晚上再给 B1 铺育苗土。</p>
+        <button class="btn" id="bBtn"><svg class="ic"><use href="#m-check"/></svg><span>去追肥打卡</span></button>
+      </div>
+      <div class="banner-art">
+        <img class="ill" id="bImg" src="https://cdn.undraw.co/illustration/watering-plants_64af.svg" alt="给植物浇水" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="ill-fallback" id="bFallback"><svg class="ic"><use href="#m-pot"/></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="dots" id="dots">
+    <button class="on" aria-label="第 1 屏"></button>
+    <button aria-label="第 2 屏"></button>
+    <button aria-label="第 3 屏"></button>
+  </div>
+</section>
+
+<!-- 快捷入口 -->
+<section class="sec rise rise-3">
+  <div class="quick">
+    <a href="#top"><span class="ball ball-purple"><svg class="ic"><use href="#m-camera"/></svg></span><span>拍照问诊</span></a>
+    <a href="#top"><span class="ball ball-pink"><svg class="ic"><use href="#m-drop"/></svg></span><span>浇水记录</span></a>
+    <a href="#top"><span class="ball ball-lilac"><svg class="ic"><use href="#m-book"/></svg></span><span>种植学堂</span></a>
+    <a href="#top"><span class="ball ball-mist"><svg class="ic"><use href="#m-basket"/></svg></span><span>邻里市集</span></a>
+  </div>
+</section>
+
+<!-- 我的菜地 -->
+<section class="sec">
+  <div class="sec-head">
+    <h2>我的菜地 · 2 块在种</h2>
+    <a class="more" href="#top">管理<svg class="ic" style="width:14px;height:14px"><use href="#m-msg"/></svg></a>
+  </div>
+
+  <div class="bed">
+    <span class="pot ball-lilac"><svg class="ic"><use href="#m-pot"/></svg></span>
+    <div class="info">
+      <h3>A1 · 樱桃番茄「小灯笼」</h3>
+      <p class="meta">播种第 34 天 · 结果期 · 预计 6 月 18 日采收</p>
+      <div class="bar bar-purple"><i style="width:78%"></i></div>
+    </div>
+    <span class="pct">78%</span>
+  </div>
+
+  <div class="bed">
+    <span class="pot ball-pink"><svg class="ic"><use href="#m-leaf"/></svg></span>
+    <div class="info">
+      <h3>A2 · 罗勒「九层塔」</h3>
+      <p class="meta">播种第 12 天 · 发芽期 · 已出苗 5 株</p>
+      <div class="bar bar-pink"><i style="width:42%"></i></div>
+    </div>
+    <span class="pct">42%</span>
+  </div>
+
+  <!-- 空菜床：全插画空状态 -->
+  <div class="bed-empty">
+    <div class="copy">
+      <span class="tag"><svg class="ic" style="width:12px;height:12px"><use href="#m-sun"/></svg>B1 空着呢</span>
+      <h3>这块床还空着</h3>
+      <p>芒种前正适合点一茬苋菜，20 天就能掐头吃。</p>
+      <button class="btn">去选种</button>
+    </div>
+    <div class="art">
+      <img class="ill floaty" src="https://cdn.undraw.co/illustration/plant_qrwe.svg" alt="空菜床里的幼苗" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="ill-fallback"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 今日待办 -->
+<section class="sec">
+  <div class="sec-head">
+    <h2>今日待办</h2>
+    <span class="more" id="todoProg" style="color:var(--ink-3);font-variant-numeric:tabular-nums">1 / 3 已完成</span>
+  </div>
+  <div class="band todo-list" id="todoList">
+    <div class="todo done">
+      <button class="tick" aria-label="完成"><svg class="ic"><use href="#m-check"/></svg></button>
+      <div class="what"><h4>樱桃番茄 A1 浇透水</h4><p>表土干 2 指深，绕盆慢浇</p></div>
+      <span class="when">08:00</span>
+    </div>
+    <div class="todo">
+      <button class="tick" aria-label="完成"><svg class="ic"><use href="#m-check"/></svg></button>
+      <div class="what"><h4>罗勒 A2 追一次稀薄液肥</h4><p>发苗期 1:800 稀释，别碰到叶面</p></div>
+      <span class="when">17:30</span>
+    </div>
+    <div class="todo">
+      <button class="tick" aria-label="完成"><svg class="ic"><use href="#m-check"/></svg></button>
+      <div class="what"><h4>给 B1 铺育苗土</h4><p>为今晚移栽番茄侧枝做准备</p></div>
+      <span class="when late">20:00</span>
+    </div>
+    <div class="todo-prog">做完这 3 件，今天的菜地就照顾好了 · 平均还要 <b>6 分钟</b></div>
+  </div>
+</section>
+
+<!-- 邻里动态 -->
+<section class="sec">
+  <div class="sec-head">
+    <h2>邻里菜友圈</h2>
+    <a class="more" href="#top">进入圈子<svg class="ic" style="width:14px;height:14px"><use href="#m-msg"/></svg></a>
+  </div>
+
+  <div class="post">
+    <div class="who">
+      <span class="face" style="background:linear-gradient(135deg,#6C63FF,#8583E8)">周</span>
+      <div><h4>三楼的老周</h4><p>南阳台 · 5 号楼菜友圈 · 10 分钟前</p></div>
+    </div>
+    <p class="txt">第二茬小白菜出苗了，间苗间下来一堆苗苗，<em>#幼苗分享</em> 需要的邻居来拿，门口绿筐自取。</p>
+    <div class="acts">
+      <button class="like"><svg class="ic"><use href="#m-heart"/></svg>24</button>
+      <button><svg class="ic"><use href="#m-msgb"/></svg>6</button>
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="who">
+      <span class="face" style="background:linear-gradient(135deg,#FF6584,#FF8FA6)">M</span>
+      <div><h4>Momo 的种植笔记</h4><p>东阳台 · 市集达人 · 1 小时前</p></div>
+    </div>
+    <p class="txt">樱桃番茄整枝记录：只留主干，侧枝 10cm 内掐掉，通风好了果然没再招<em>#红蜘蛛</em>。方法整理在学堂里了。</p>
+    <div class="acts">
+      <button class="like on"><svg class="ic"><use href="#m-heart"/></svg>57</button>
+      <button><svg class="ic"><use href="#m-msgb"/></svg>12</button>
+    </div>
+  </div>
+</section>
+
+<!-- 节气细带 -->
+<div class="term rise rise-4">
+  <svg class="ic"><use href="#m-sun"/></svg>
+  <p><b>芒种将至</b>：未来一周宜播种苋菜、空心菜、秋黄瓜；梅雨前把 B1 的排水孔通一遍。</p>
+</div>
+
+<!-- 浮动新建 -->
+<button class="tab-fab" aria-label="新建记录"><svg class="ic"><use href="#m-plus"/></svg></button>
+
+<!-- 底部导航 -->
+<nav class="tabbar" id="tabbar">
+  <button class="on"><svg class="ic"><use href="#m-home"/></svg>首页</button>
+  <button data-line="m-leaf-line" data-fill="m-leaf"><svg class="ic"><use href="#m-leaf-line"/></svg>菜地</button>
+  <button data-line="m-msg-line" data-fill="m-msg"><svg class="ic"><use href="#m-msg-line"/></svg>市集</button>
+  <button data-line="m-user-line" data-fill="m-user"><svg class="ic"><use href="#m-user-line"/></svg>我的</button>
+</nav>
+
+<script>
+// banner 三屏轮播（圆点分页器，短过渡切换）
+var screens=[
+  {
+    tag:'下一件事 · 17:30',icon:'m-drop',
+    title:'给罗勒 A2 追次肥',
+    text:'发苗期用 1:800 的稀薄液肥，贴盆边浇别碰到叶面。做完这件，晚上再给 B1 铺育苗土。',
+    btn:'去追肥打卡',img:'https://cdn.undraw.co/illustration/watering-plants_64af.svg',alt:'给植物浇水'
+  },
+  {
+    tag:'B1 还空着',icon:'m-sun',
+    title:'芒种前，点一茬苋菜',
+    text:'B1 这块床晒了三天土，正好下种。苋菜 20 天掐头吃，热的天气里长得飞快。',
+    btn:'去选种',img:'https://cdn.undraw.co/illustration/plant_qrwe.svg',alt:'空菜床里的幼苗'
+  },
+  {
+    tag:'本周农情',icon:'m-basket',
+    title:'A1 预计 6 月 18 日采收',
+    text:'樱桃番茄进入转色期，少水多光能让甜度上来。采收那天记得拍照，记进收获相册。',
+    btn:'看生长时间轴',img:'https://cdn.undraw.co/illustration/garden-harvest_r6yu.svg',alt:'收获菜篮'
+  }
+];
+var dots=document.querySelectorAll('#dots button');
+var banner=document.getElementById('banner');
+var cur=0,lock=false;
+function show(i){
+  if(i===cur||lock)return;lock=true;
+  cur=i;
+  dots.forEach(function(d,k){d.classList.toggle('on',k===i);});
+  banner.classList.add('switching');
+  setTimeout(function(){
+    var s=screens[i];
+    document.getElementById('bTag').innerHTML='<svg class="ic" style="width:12px;height:12px"><use href="#'+s.icon+'"/></svg>'+s.tag;
+    document.getElementById('bTitle').textContent=s.title;
+    document.getElementById('bText').textContent=s.text;
+    document.getElementById('bBtn').querySelector('span').textContent=s.btn;
+    var img=document.getElementById('bImg');
+    img.style.display='';document.getElementById('bFallback').style.display='none';
+    img.src=s.img;img.alt=s.alt;
+    banner.classList.remove('switching');
+    lock=false;
+  },300);
+}
+dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);});});
+
+// 待办勾选
+var todos=document.querySelectorAll('.todo');
+function syncProg(){
+  var done=document.querySelectorAll('.todo.done').length;
+  document.getElementById('todoProg').textContent=done+' / '+todos.length+' 已完成';
+}
+todos.forEach(function(t){
+  t.querySelector('.tick').addEventListener('click',function(){
+    t.classList.toggle('done');syncProg();
+  });
+});
+syncProg();
+
+// 点赞切换
+document.querySelectorAll('.like').forEach(function(b){
+  b.addEventListener('click',function(){
+    var n=parseInt(b.textContent,10);
+    var on=b.classList.toggle('on');
+    b.innerHTML='<svg class="ic"><use href="#m-heart"/></svg>'+(on?n+1:n-1);
+  });
+});
+
+// 底部导航选中态（fill/line 切换）
+var tabs=document.querySelectorAll('#tabbar button');
+tabs.forEach(function(t){
+  t.addEventListener('click',function(){
+    tabs.forEach(function(o){
+      o.classList.remove('on');
+      var ic=o.querySelector('.ic');
+      if(o.dataset.line){ic.querySelector('use').setAttribute('href','#'+o.dataset.line);}
+    });
+    t.classList.add('on');
+    var ic=t.querySelector('.ic');
+    if(t.dataset.fill){ic.querySelector('use').setAttribute('href','#'+t.dataset.fill);}
+  });
+});
+</script>
+</body>
+</html>
