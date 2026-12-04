@@ -1,13 +1,13 @@
 /* 域真源：shadcn / gui — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["shadcn"]=window.DSW.card["shadcn"]||{};
 window.DSW.card["shadcn"]["gui"]={
- "visual": "纯白底：黑字黑按钮（8px 圆角）、细边框卡片（14px xl 圆角）、等宽 kbd 键帽——Tailwind 默认灰阶的一切。",
+ "visual": "中性克制的开发者界面风格：白底黑字（暗色模式近黑底浅字），层次靠 zinc 中性灰阶与 1px 细边框表达，几乎不用阴影与彩色装饰。官方自述原话——'shadcn/ui is a set of beautifully-designed, accessible components and a code distribution platform'，并声明 'This is not a component library. It is how you build your component library'——它不是装进项目就完事的黑盒，而是复制进你代码库的起点；官方原则 'Beautiful Defaults'（'Carefully chosen default styles, so you get great design out-of-the-box'）说得更直白：美是出厂预调好的，且归你所有。朴素紧凑、工程感强——像一套「代码即规范」的现代 SaaS 界面，而非品牌展示页。它的美学立场是「可拥有的美」：美不锁在黑盒组件里，长在你自己的代码里——黑白灰默认主题是底稿不是成品，改变量、改圆角、改灰阶，改完仍是同一套骨骼。写它的页面时，你的品味体现在把默认值当自己的代码对待：该换肤整组换、该收紧就收紧，守住「边框分层、灰阶说话、黑白灰打底」的骨架——照抄默认而不知其所以然，才是对这个风格最大的辜负。",
  "colorNote": "Tailwind zinc 灰阶 + HSL 主题变量一键换肤。",
  "structure": "Tailwind 约定：4px 基数、1px 边框、radius 8px；组件即代码可改。",
  "fonts": "Inter（等宽字族不作锁定）。",
  "motion": "微过渡。",
  "donts": "不要重阴影、不要默认蓝。",
- "material": "lucide-react 图标。",
+ "material": "页面元素基本无阴影：层次靠 1px 边框加底色深浅表达；浮层可用轻阴影与遮罩辅助分层，整体保持边框为主的平面感；不用玻璃拟态、渐变、噪点等重材质。材质的立场是代码感的实体化：界面长得像它来自的那段代码——平、直、清爽，每层边界都能用一条 1px 边框指认；阴影只授予浮层作功能件，不参与气氛——美在骨架里，不在光效里。",
  "color_variants": [
   {
    "name": "暗色 zinc",

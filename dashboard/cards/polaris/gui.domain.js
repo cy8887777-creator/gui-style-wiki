@@ -1,13 +1,13 @@
 /* 域真源：polaris / gui — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["polaris"]=window.DSW.card["polaris"]||{};
 window.DSW.card["polaris"]["gui"]={
- "visual": "浅灰底白卡片：墨绿 #008060 主按钮、Polaris 表格与导航、温和的圆角与阴影。",
+ "visual": "浅灰底白卡片：墨绿 #008060 主按钮、Polaris 表格与导航、温和的圆角与阴影——官方原则「精致而不做装饰」，给商家的可信赖效率感。",
  "colorNote": "墨绿主色+中性阶；语义色齐全。",
  "structure": "Admin 框架：顶导航+卡片 Page；圆角 8px；间距 base 16px。",
  "fonts": "Inter。",
  "motion": "柔和 0.2s。",
  "donts": "不要刺眼色。",
- "material": "Polaris 图标。",
+ "material": "Polaris 图标：单色线性小件；描边与轻影只为分层与指认，光不为好看而存在。",
  "color_variants": [
   {
    "name": "全局色板 12 色相基色（Polaris 全局色板，官方 @shopify/polaris-tokens token 数据）",

@@ -1,13 +1,13 @@
 /* 域真源：vercel-geist / gui — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["vercel-geist"]=window.DSW.card["vercel-geist"]||{};
 window.DSW.card["vercel-geist"]["gui"]={
- "visual": "纯黑底白色三角 logo，一行等宽小字「▲ DEPLOY」，一条半透白线——全部内容。",
+ "visual": "纯黑底白色三角 logo，一行等宽小字「▲ DEPLOY」，一条半透白线——全部内容。克制即工程（官方自我定义「building consistent web experiences」）：设计退到工程后面，界面没有一处需要设计感撑场。",
  "colorNote": "严格黑白灰；状态色只在语义出现。",
  "structure": "黑白极简布局：黑底白字白三角；1px #333 边框分区；无影。",
  "fonts": "Geist Sans（紧字距）+ Geist Mono。",
  "motion": "克制；hover 反馈轻，浮层有短促进出过渡。",
  "donts": "不要彩色大面积、不要大圆角；阴影只给浮层并按档位取轻。",
- "material": "几何三角、细边框。",
+ "material": "几何三角、细边框。官方最佳实践：按层级选「能表达抬升的最低一档」——抬升是层级的记账不是装饰的表演；阴影保持半透明，材质是功能档位不是审美选项。",
  "color_variants": [
   {
    "name": "Geist 蓝色阶 100-1000（Vercel Geist 官方 Colors 文档色板）",

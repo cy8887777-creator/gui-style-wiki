@@ -1,13 +1,13 @@
 /* 域真源：fluent / gui — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["fluent"]=window.DSW.card["fluent"]||{};
 window.DSW.card["fluent"]["gui"]={
- "visual": "深蓝底上一块 Mica 面板（微微透出壁纸色），圆角卡片带柔影与高光描边，Fluent 细线图标。",
+ "visual": "微软 Fluent Design（Windows 11 形态）：安静的界面底色 + 精致材质——官方四条设计原则里最核心的是 Natural（\"adapt to the device you're on and build off the familiar\"）与 Built for focus（\"inspire action, drawing you forward, simply and seamlessly\"），落到观感就是 Windows 官方口径的 calm：界面安静得像背景，用户的注意力永远在内容上，不在界面上。窗口与浮层是分层体系——Mica 基材微透桌面色调，Acrylic 只给临时浮层；圆角柔和、描边极细、强调色克制点缀交互。它的材质是初代 Fluent 五要素（光、深度、动效、材质、比例）在 2.0 时代的收敛版：不再炫耀特效，而是用材质层次替你导航——看到磨砂就知道这是临时层，看到实底就知道这是常驻层。沉稳、专业、现代；写它的页面时，克制是默认态，材质只在需要引导认知的地方出现。",
  "colorNote": "主题色+材质透色；亮暗模式一等公民。",
  "structure": "窗口层叠 + Mica/Acrylic 材质分区；圆角 8px；reveal 高光描边随指针。",
  "fonts": "Segoe UI Variable（可变字重）。",
  "motion": "connected animation（元素跨页连续）、reveal 高光、微视差。",
  "donts": "不要滥用 Acrylic（性能与可读性）。",
- "material": "Mica/Acrylic 材质、Fluent 图标（细线→填充态）。",
+ "material": "三种官方材质各司其职：Mica 不透明、汲桌面壁纸色调做窗口基底；Acrylic 半透明磨砂只给 flyout 等临时浮层；Smoke 30% 黑遮罩压暗弹窗底层。这套材质体系的叙事是\"材质即层级语言\"：Mica 是地基（常驻、安静、与环境相融），Acrylic 是浮起（临时、聚焦、与背景分离）——用户不用学习，凭质感就知道自己在哪一层。阴影克制低扩散，层级更多靠描边与图层透明度。不要把 Acrylic 当全局背景滥用，不要重投影拟物。",
  "color_variants": [
   {
    "name": "暗色主题",

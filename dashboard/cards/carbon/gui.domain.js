@@ -1,13 +1,13 @@
 /* 域真源：carbon / gui — 由 build 维护，页面按需 script 加载；人工可编辑（对象字面量） */
 window.DSW=window.DSW||{};window.DSW.card=window.DSW.card||{};window.DSW.card["carbon"]=window.DSW.card["carbon"]||{};
 window.DSW.card["carbon"]["gui"]={
- "visual": "IBM 灰底黑字卡片：IBM 蓝 #0F62FE 按钮、Plex 字体标题、直角直线的绝对秩序。",
+ "visual": "IBM 灰底黑字卡片：IBM 蓝 #0F62FE 按钮、Plex 字体标题、直角直线的绝对秩序。网格即秩序——一切视觉元素落在 2x Grid 键线上，精确即美、克制即秩序。",
  "colorNote": "64 色板 + 语义 token；灰阶 10 档命名。",
  "structure": "2×2 网格（间距 8 倍数纪律）；直角容器；图标 32px 网格。",
  "fonts": "IBM Plex Sans/Serif/Mono 全家桶。",
  "motion": "生产性动效（不做装饰）。",
  "donts": "不要脱离 2×2 网格。",
- "material": "Carbon 图标。",
+ "material": "近乎全平：图层可计算——表面只有平涂灰阶与 1px 边框分层，阴影只作轻量提示；层级是信息结构不是光影表演，一切浮起都可被网格测量。",
  "color_variants": [
   {
    "name": "Carbon v10 灰阶 9 档（IBM Carbon 官方 v10 色彩规范页色板）",
